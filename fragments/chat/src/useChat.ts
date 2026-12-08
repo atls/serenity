@@ -4,8 +4,8 @@ import { useEffect }   from 'react'
 import { useReducer }  from 'react'
 import gql             from 'graphql-tag'
 
-import { useMutation } from '@apollo/client'
-import { useQuery }    from '@apollo/client'
+import { useMutation } from '@apollo/client/react/index.js'
+import { useQuery }    from '@apollo/client/react/index.js'
 
 export const query = gql`
   query Me {

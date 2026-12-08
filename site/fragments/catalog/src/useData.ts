@@ -1,6 +1,6 @@
 import gql          from 'graphql-tag'
 
-import { useQuery } from '@apollo/client'
+import { useQuery } from '@apollo/client/react/index.js'
 
 export const query = gql`
   query Categorys {

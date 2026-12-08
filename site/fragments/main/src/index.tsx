@@ -1,4 +1,4 @@
-import { useRouter }   from 'next/router'
+import { useRouter }   from 'next/router.js'
 import { useCallback } from 'react'
 import { useIntl }     from 'react-intl'
 import React           from 'react'

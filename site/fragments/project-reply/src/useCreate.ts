@@ -5,7 +5,7 @@ import { useReducer }  from 'react'
 import { useState }    from 'react'
 import gql             from 'graphql-tag'
 
-import { useMutation } from '@apollo/client'
+import { useMutation } from '@apollo/client/react/index.js'
 
 const messageMutation = gql`
   mutation AddProjectReply($input: AddProjectReplyInput!) {

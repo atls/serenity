@@ -1,22 +1,22 @@
 import { defineMessages } from 'react-intl'
 
-import { name }           from '../package.json'
+import metadata from '../package.json' with { type: 'json' }
 
 export default defineMessages({
   selected: {
-    id: `${name}.selected`,
+    id: `${metadata.name}.selected`,
     defaultMessage: 'Исполнитель выбран',
   },
   notSelected: {
-    id: `${name}.not_selected`,
+    id: `${metadata.name}.not_selected`,
     defaultMessage: 'Исполнитель не выбран',
   },
   notYouSelected: {
-    id: `${name}.not_you_selected`,
+    id: `${metadata.name}.not_you_selected`,
     defaultMessage: 'Заказчик выбрал другого исполнителя',
   },
   replyCount: {
-    id: `${name}.reply_count`,
+    id: `${metadata.name}.reply_count`,
     defaultMessage: `{сount, plural,
       one { отклик}
       few { отклика}
@@ -25,7 +25,7 @@ export default defineMessages({
     }`,
   },
   views: {
-    id: `${name}.views`,
+    id: `${metadata.name}.views`,
     defaultMessage: `{сount, plural,
       one { просмотр}
       few { просмотра}
@@ -34,19 +34,19 @@ export default defineMessages({
     }`,
   },
   draft: {
-    id: `${name}.draft`,
+    id: `${metadata.name}.draft`,
     defaultMessage: 'Черновик',
   },
   published: {
-    id: `${name}.published`,
+    id: `${metadata.name}.published`,
     defaultMessage: 'Открытый',
   },
   performed: {
-    id: `${name}.performed`,
+    id: `${metadata.name}.performed`,
     defaultMessage: 'В работе',
   },
   completed: {
-    id: `${name}.completed`,
+    id: `${metadata.name}.completed`,
     defaultMessage: 'Завершенный',
   },
 })
