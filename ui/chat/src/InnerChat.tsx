@@ -62,7 +62,7 @@ const ChatMessage = styled.div<ChatMessageProps>(
     display: 'flex',
     padding: '8px 12px',
     margin: '8px 12px',
-    position: 'relative',
+    position: 'relative' as const,
     /*
     '&::after': {
       display: unread ? 'block' : 'none',

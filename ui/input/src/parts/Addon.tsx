@@ -1,3 +1,5 @@
+import { createElement, forwardRef } from 'react'
+import type { ComponentProps, ComponentRef } from 'react'
 import { border }     from 'styled-system'
 import { color }      from 'styled-system'
 import { styleFn }    from 'styled-system'
@@ -48,19 +50,11 @@ const position: styleFn = switchProp('position', () => ({
   },
 }))
 
-const Addon = Object.assign(
-  styled.span<AddonProps | any>(base, typography, border, color, size, position),
-  {
-    defaultProps: {
-      position: 'before',
-      fontFamily: 'primary',
-      fontWeight: 'medium',
-      borderRadius: 'extra',
-      border: 'black',
-      color: 'black',
-      bg: 'white',
-    },
-  }
+const BaseAddon = styled.span<AddonProps | any>(base, typography, border, color, size, position)
+
+const Addon = forwardRef<ComponentRef<typeof BaseAddon>, ComponentProps<typeof BaseAddon>>(
+  ({ position = 'before', fontFamily = 'primary', fontWeight = 'medium', borderRadius = 'extra', border = 'black', color = 'black', bg = 'white', ...props }, ref) =>
+    createElement(BaseAddon, { ...props, position, fontFamily, fontWeight, borderRadius, border, color, bg, ref })
 )
 
 export { Addon }

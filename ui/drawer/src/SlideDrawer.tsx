@@ -8,7 +8,7 @@ import { layout }       from 'styled-system'
 import { position }     from 'styled-system'
 import React            from 'react'
 import ScrollLock       from 'react-scrolllock'
-import document         from 'global/document'
+import document         from 'global/document.js'
 
 import styled           from '@emotion/styled'
 

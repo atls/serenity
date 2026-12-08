@@ -17,7 +17,7 @@ const Container = styled.label(({ theme }: any) => ({
   '& input:checked ~ div:after': {
     display: 'block',
   },
-}))
+} as const))
 
 const Input = styled.input({
   position: 'absolute',
@@ -48,7 +48,7 @@ const CheckMark = styled.div(({ theme }: any) => ({
     borderWidth: '0 2px 2px 0',
     transform: 'rotate(45deg)',
   },
-}))
+} as const))
 
 export const Checkbox = ({ children, ...props }) => (
   <Container>

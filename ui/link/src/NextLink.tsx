@@ -1,4 +1,4 @@
-import { withRouter }  from 'next/router'
+import { withRouter }  from 'next/router.js'
 import type { ReactNode } from 'react'
 import React           from 'react'
 

@@ -1,4 +1,4 @@
-import { useRouter } from 'next/router'
+import { useRouter } from 'next/router.js'
 import React         from 'react'
 
 import { Accordion } from '@ui/accordion'
@@ -32,7 +32,7 @@ export const Filters = ({
       <Box border='black' borderRadius='extra' boxSizing='border-box'>
         <Column>
           {data.map((item: any) => (
-            <Accordion activeKey={activeKey} title={item.name} onChange={onChange}>
+            <Accordion key={item.id} title={item.name}>
               <Column>
                 {(item as any).children.map((category: any) => (
                   <Box key={category.id}>

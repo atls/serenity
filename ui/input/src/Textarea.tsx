@@ -9,22 +9,17 @@ const Input = ({ onChange, ...props }) => (
   <StyledInput {...props} onChange={({ target: { value } }) => onChange && onChange(value)} />
 )
 
-const Textarea = Object.assign(
-  styled(Input)(
+const Base = styled(Input)(
     () => ({
       padding: '17px 20px',
-      resize: 'none',
+      resize: 'none' as const,
       height: 'auto',
     }),
     boxShadow
-  ),
-  {
-    defaultProps: {
-      ...StyledInput.defaultProps,
-      as: 'textarea',
-      size: 'normal',
-    },
-  }
+  )
+
+const Textarea = ({ size = 'normal', ...props }: React.ComponentProps<typeof Base>) => (
+  <Base {...props} as='textarea' size={size} />
 )
 
 export { Textarea }

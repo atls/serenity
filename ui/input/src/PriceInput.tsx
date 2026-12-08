@@ -1,5 +1,5 @@
 import React            from 'react'
-import createNumberMask from 'text-mask-addons/dist/createNumberMask'
+import numberMask from 'text-mask-addons/dist/createNumberMask.js'
 
 import { Input }        from './Input.js'
 
@@ -7,6 +7,7 @@ const doNothing = (...args) => {
   // do nothing
 }
 
+const createNumberMask = typeof numberMask === 'function' ? numberMask : numberMask.default
 const mask = createNumberMask({
   prefix: '',
   suffix: ' ₽',

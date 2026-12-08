@@ -26,7 +26,7 @@ export const SidebarLink: any = styled.a<SidebarProps>(
     '&:hover': {
       color: theme.colors.black,
     },
-  }),
+  } as const),
   ifProp('active', ({ theme }: any) => ({
     color: theme.colors.black,
     cursor: 'auto',
