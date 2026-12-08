@@ -11,6 +11,8 @@ import { ThemeProvider } from '@ui/theme'
 import { Main } from '../Main.js'
 
 it('searches after typing, submits free text and selects a suggested category', async (t) => {
+  Object.defineProperty(globalThis, "ResizeObserver", { configurable: true, value: class { observe() {} unobserve() {} disconnect() {} } })
+  t.after(() => Reflect.deleteProperty(globalThis, "ResizeObserver"))
   const search = t.mock.fn()
   const submit = t.mock.fn()
   const select = t.mock.fn()

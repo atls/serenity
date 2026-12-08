@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
-import type { SelectProps as RcSelectProps } from 'rc-select'
-import selectModule from 'rc-select'
+import type { SelectProps as RcSelectProps } from '@rc-component/select'
+import selectModule from '@rc-component/select'
 import type { ReactNode }      from 'react'
 import React                   from 'react'
 
@@ -33,10 +33,10 @@ export const Select = ({
 }: SelectProps) => (
   <RcSelect
     className={`${selectStyles} ${rounded ? selectRoundedStyles : ''}`}
-    dropdownClassName={dropdownStyles}
+    popupClassName={dropdownStyles}
     showSearch={false}
     mode={multiple ? 'multiple' : undefined}
-    suffixIcon={<ArrowDownIcon color='#999999' width={8} height={8} />}
+    suffix={<ArrowDownIcon color='#999999' width={8} height={8} />}
     style={invalid ? { borderColor: 'rgb(236,27,52)' } : {}}
     {...props}
   >

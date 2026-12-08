@@ -30,7 +30,7 @@ export const selectStyles = css`
   &.rc-select-disabled {
     cursor: not-allowed;
 
-    .rc-select-selector {
+    .rc-select-content {
       opacity: 0.3;
       background-color: #dedede;
     }
@@ -40,7 +40,7 @@ export const selectStyles = css`
     border: 1px solid rgba(0, 0, 0, 0.08);
   }
 
-  .rc-select-arrow {
+  .rc-select-suffix {
     height: 100%;
     position: absolute;
     display: flex;
@@ -56,7 +56,7 @@ export const selectStyles = css`
     }
   }
 
-  .rc-select-selector {
+  .rc-select-content {
     outline: none;
     user-select: none;
     box-sizing: border-box;
@@ -65,24 +65,17 @@ export const selectStyles = css`
     width: 100%;
     height: 100%;
 
-    .rc-select-selection-wrap {
-      display: flex;
-      align-items: center;
-      width: 100%;
+    .rc-select-placeholder {
+      position: absolute;
+      top: 50%;
+      font-weight: 500;
+      color: #bebebe;
+      cursor: text;
+    }
+
+    ul {
       height: 100%;
-
-      .rc-select-selection-placeholder {
-        position: absolute;
-        top: 50%;
-        font-weight: 500;
-        color: #bebebe;
-        cursor: text;
-      }
-
-      ul {
-        height: 100%;
-        width: 100%;
-      }
+      width: 100%;
     }
   }
 
@@ -115,41 +108,18 @@ export const selectStyles = css`
     }
   }
 
-  .rc-select-selection-search {
+  .rc-select-input {
+    border: none;
+    background: transparent;
+    outline: 0px;
     width: 100%;
     height: 100%;
-    padding: 0;
-    display: flex;
-    align-items: center;
-
-    .rc-select-selection-search-input {
-      border: none;
-      background: transparent;
-      outline: 0px;
-      width: 100%;
-      height: 100%;
-      padding: 0px;
-      font-weight: 500;
-      display: inline-block;
-    }
-
-    .rc-select-selection-search {
-      height: 100%;
-      width: 100%;
-      padding-top: 10px;
-      padding-bottom: 10px;
-      box-sizing: border-box;
-    }
-
-    .rc-select-selection-search-mirror {
-      position: absolute;
-      top: -999px;
-      left: 0;
-      white-space: pre;
-    }
+    padding: 0px;
+    font-weight: 500;
+    display: inline-block;
   }
 
-  .rc-select-selection-item {
+  .rc-select-content-value {
     opacity: 1 !important;
     position: absolute;
     top: 50%;
@@ -161,7 +131,7 @@ export const selectSizeNormal = css`
   min-height: 58px;
   box-shadow: 0 2px 4px 0 rgba(0,0,0,0.03);
 
-  .rc-select-selector {
+  .rc-select-content {
     padding-left: 50px;
     padding-right: 24px;
     @media (min-width: 40em) {
@@ -169,13 +139,13 @@ export const selectSizeNormal = css`
     }
   }
 
-  .rc-select-selection-placeholder {
+  .rc-select-placeholder {
     font-size: 13px;
     line-height: 1;
     margin-top: -6.5px;
   }
 
-  .rc-select-selection-search-input {
+  .rc-select-input {
     font-size: 13px;
   }
 `
@@ -183,7 +153,7 @@ export const selectSizeNormal = css`
 export const selectSizeLarge = css`
   min-height: 64px;
 
-  .rc-select-selector {
+  .rc-select-content {
     padding-left: 50px;
     padding-right: 50px;
     @media (min-width: 40em) {
@@ -191,13 +161,13 @@ export const selectSizeLarge = css`
     }
   }
 
-  .rc-select-selection-placeholder {
+  .rc-select-placeholder {
     font-size: 15px;
     line-height: 1;
     margin-top: -7.5px;
   }
 
-  .rc-select-selection-search-input {
+  .rc-select-input {
     font-size: 15px;
   }
 `

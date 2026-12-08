@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState }         from 'react'
 import { switchProp }       from 'styled-tools'
 import type { ComponentType } from 'react'
-import type { SelectProps as RcSelectProps } from 'rc-select'
-import selectModule from 'rc-select'
+import type { SelectProps as RcSelectProps } from '@rc-component/select'
+import selectModule from '@rc-component/select'
 import React                from 'react'
 
 import { ArrowForwardIcon } from '@ui/icons'
@@ -97,11 +97,11 @@ export const Search = ({
   return (
     <Container>
       <StyledSelect
-        dropdownClassName={dropdownClassName}
+        popupClassName={dropdownClassName}
         onSearch={fetchData}
         onSelect={onSelect}
         onChange={onChange}
-        suffixIcon={showArrow ? (
+        suffix={showArrow ? (
           <ArrowForwardIcon
             width={24}
             height={24}

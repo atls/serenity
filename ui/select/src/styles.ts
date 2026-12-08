@@ -31,7 +31,7 @@ export const selectStyles = css`
   &.rc-select-disabled {
     cursor: not-allowed;
 
-    .rc-select-selector {
+    .rc-select-content {
       opacity: 0.3;
       background-color: #dedede;
     }
@@ -41,7 +41,7 @@ export const selectStyles = css`
     border: 1px solid rgba(0, 0, 0, 0.08);
   }
 
-  .rc-select-arrow {
+  .rc-select-suffix {
     height: 100%;
     position: absolute;
     display: flex;
@@ -50,12 +50,12 @@ export const selectStyles = css`
     right: 20px;
   }
 
-  &:hover .rc-select-arrow rect,
-  &.rc-select-focused .rc-select-arrow rect {
+  &:hover .rc-select-suffix rect,
+  &.rc-select-focused .rc-select-suffix rect {
     fill: #000000;
   }
 
-  .rc-select-selector {
+  .rc-select-content {
     outline: none;
     user-select: none;
     box-sizing: border-box;
@@ -65,15 +65,10 @@ export const selectStyles = css`
     height: 100%;
     padding: 0 40px 5px 20px;
 
-    .rc-select-selection-wrap {
-      display: flex;
-      align-items: center;
-
-      .rc-select-selection-placeholder {
-        position: absolute;
-        top: 50%;
-        margin-top: -7.5px;
-      }
+    .rc-select-placeholder {
+      position: absolute;
+      top: 50%;
+      margin-top: -7.5px;
     }
   }
 
@@ -106,33 +101,21 @@ export const selectStyles = css`
     }
   }
 
-  .rc-select-selection-search {
-    position: static;
-    float: left;
-    width: auto;
-    max-width: 100%;
-    padding: 0;
-    margin-top: 5px;
-    height: 30px;
-    display: flex;
-    align-items: center;
-
-    .rc-select-selection-search-input {
-      border: none;
-      font-size: 16px;
-      background: transparent;
-      outline: 0px;
-      width: 2px;
-      padding: 0px;
-      cursor: pointer;
-      display: inline-block;
-      @media (max-width: 640px) {
-        display: none;
-      }
+  .rc-select-input {
+    border: none;
+    font-size: 16px;
+    background: transparent;
+    outline: 0px;
+    width: 2px;
+    padding: 0px;
+    cursor: pointer;
+    display: inline-block;
+    @media (max-width: 640px) {
+      display: none;
     }
   }
 
-  .rc-select-selection-item {
+  .rc-select-content-value {
     opacity: 1 !important;
     position: absolute;
     top: 50%;
@@ -148,7 +131,7 @@ export const selectRoundedStyles = css`
   &.rc-select-disabled {
     background-color: transparent;
 
-    .rc-select-selector {
+    .rc-select-content {
       opacity: 0.5;
       background-color: transparent;
     }
