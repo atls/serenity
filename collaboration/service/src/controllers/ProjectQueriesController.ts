@@ -1,11 +1,14 @@
+import { Inject }                from '@nestjs/common'
 import { Controller }            from '@nestjs/common'
+import { GrpcMethod }            from '@nestjs/microservices'
 
 import { ProjectQueriesService } from '@collaboration/application'
-import { GrpcMethod }            from '@nestjs/microservices'
 
 @Controller()
 export class ProjectQueriesController {
-  constructor(private readonly projectService: ProjectQueriesService) {}
+  constructor(
+    @Inject(ProjectQueriesService) private readonly projectService: ProjectQueriesService
+  ) {}
 
   @GrpcMethod('CollaborationService', 'getProjects')
   getProjects({ filters, pager }) {

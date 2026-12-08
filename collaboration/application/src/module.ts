@@ -1,5 +1,7 @@
 import { Module }                         from '@nestjs/common'
 
+import { PersistenceModule }              from '@collaboration/persistence'
+
 import { ProjectReplyCountHandler }       from './handlers/index.js'
 import { RecalculateRatingHandler }       from './handlers/index.js'
 import { SpecialistReviewCreatedHandler } from './handlers/index.js'
@@ -17,6 +19,7 @@ import { SpecialistQueriesService }       from './services/index.js'
 import { SpecialistService }              from './services/index.js'
 
 @Module({
+  imports: [PersistenceModule],
   providers: [
     SpecialistReviewCreatedHandler,
     ProjectReplyCountHandler,

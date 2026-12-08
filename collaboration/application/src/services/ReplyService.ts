@@ -1,3 +1,4 @@
+import { Inject }                     from '@nestjs/common'
 import { Injectable }                 from '@nestjs/common'
 
 import { DiscussionEntityRepository } from '@collaboration/persistence'
@@ -11,10 +12,11 @@ import { ChangeReplyStatusCommand }   from '../commands/index.js'
 @Injectable()
 export class ReplyService {
   constructor(
-    private readonly projectRepository: ProjectEntityRepository,
-    private readonly messageRepository: MessageEntityRepository,
+    @Inject(ProjectEntityRepository) private readonly projectRepository: ProjectEntityRepository,
+    @Inject(MessageEntityRepository) private readonly messageRepository: MessageEntityRepository,
+    @Inject(DiscussionEntityRepository)
     private readonly discussionRepository: DiscussionEntityRepository,
-    private readonly replyRepository: ReplyEntityRepository
+    @Inject(ReplyEntityRepository) private readonly replyRepository: ReplyEntityRepository
   ) {}
 
   async addMessage(command: AddReplyMessageCommand): Promise<any> {

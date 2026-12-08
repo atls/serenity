@@ -1,3 +1,5 @@
+import { Inject }                     from '@nestjs/common'
+
 import { ReviewCreated }              from '@collaboration/domain'
 import { SpecialistEntityRepository } from '@collaboration/persistence'
 
@@ -5,7 +7,8 @@ import { ReviewQueriesService }       from '../services/index.js'
 
 export class RecalculateRatingHandler {
   constructor(
-    private readonly reviewService: ReviewQueriesService,
+    @Inject(ReviewQueriesService) private readonly reviewService: ReviewQueriesService,
+    @Inject(SpecialistEntityRepository)
     private readonly specialistRepository: SpecialistEntityRepository
   ) {}
 
