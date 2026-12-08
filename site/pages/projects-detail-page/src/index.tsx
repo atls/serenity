@@ -1,5 +1,5 @@
 import { useUser }                              from '@atls/react-user'
-import { useRouter }                            from 'next/router'
+import { useRouter }                            from 'next/router.js'
 import React                                    from 'react'
 
 import { ProjectsDetailPage as ProjectsDetail } from './ProjectsDetailPage.js'

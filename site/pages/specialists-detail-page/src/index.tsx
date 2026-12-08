@@ -1,4 +1,4 @@
-import { useRouter }                                  from 'next/router'
+import { useRouter }                                  from 'next/router.js'
 import React                                          from 'react'
 
 import { Seo }                                        from './Seo.js'
