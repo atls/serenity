@@ -1,5 +1,6 @@
+import type { CatalogViewProps } from './catalog.interfaces.js'
 import React                from 'react'
-import Masonry              from 'react-masonry-component'
+import BaseMasonry              from 'react-masonry-component'
 
 import { SlideDrawer }      from '@ui/drawer'
 import { Box }              from '@ui/layout'
@@ -8,7 +9,9 @@ import { Layout }           from '@ui/layout'
 import { NextLink as Link } from '@ui/link'
 import { Text }             from '@ui/text'
 
-export const Desktop = ({ data, visible, linksPath }) => (
+const Masonry: React.ComponentType<React.PropsWithChildren<React.ComponentProps<typeof BaseMasonry>>> = BaseMasonry
+
+export const Desktop = ({ data, visible, linksPath }: CatalogViewProps) => (
   <SlideDrawer visible={visible} top={56}>
     <Box position='absolute' width='100%' flexDirection='column'>
       <Masonry style={{ padding: '60px 20px 0' }}>
