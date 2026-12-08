@@ -1,3 +1,4 @@
+import { Inject }                   from '@nestjs/common'
 import { Injectable }               from '@nestjs/common'
 
 import { Category }                 from '@catalog/domain'
@@ -9,7 +10,9 @@ import { UpdateCategoryCommand }    from '../commands/index.js'
 
 @Injectable()
 export class CategoryService {
-  constructor(private readonly categoryRepository: CategoryEntityRepository) {}
+  constructor(
+    @Inject(CategoryEntityRepository) private readonly categoryRepository: CategoryEntityRepository
+  ) {}
 
   async create(command: CreateCategoryCommand): Promise<any> {
     const category = await Category.create(command.id, command.groupId, command.name)

@@ -1,19 +1,22 @@
 import { MapValidationErrorsInterceptor } from '@atls/nestjs-map-errors-interceptor'
 import { Controller }                     from '@nestjs/common'
+import { Inject }                         from '@nestjs/common'
 import { UseInterceptors }                from '@nestjs/common'
 import { UsePipes }                       from '@nestjs/common'
 import { ValidationPipe }                 from '@nestjs/common'
+import { GrpcMethod }                     from '@nestjs/microservices'
 
 import { CategoryGroupService }           from '@catalog/application'
 import { CreateCategoryGroupCommand }     from '@catalog/application'
 import { DeleteCategoryGroupCommand }     from '@catalog/application'
 import { UpdateCategoryGroupCommand }     from '@catalog/application'
-import { GrpcMethod }                     from '@nestjs/microservices'
 
 @Controller()
 @UseInterceptors(MapValidationErrorsInterceptor)
 export class CategoryGroupController {
-  constructor(private readonly categoryGroupService: CategoryGroupService) {}
+  constructor(
+    @Inject(CategoryGroupService) private readonly categoryGroupService: CategoryGroupService
+  ) {}
 
   @GrpcMethod('CatalogService', 'createCategoryGroup')
   @UsePipes(new ValidationPipe({ transform: true }))
