@@ -13,7 +13,8 @@ import { selectSizeNormal } from './styles.js'
 import { selectStyles }     from './styles.js'
 
 // Node exposes the CommonJS namespace; webpack selects the package's ESM entry.
-const RcSelect = 'default' in selectModule ? selectModule.default : selectModule
+const entry: typeof selectModule | { default: typeof selectModule } = selectModule
+const RcSelect = 'default' in entry ? (entry as { default: typeof selectModule }).default : entry
 
 interface IconProps {
   size: 'normal' | 'large'
