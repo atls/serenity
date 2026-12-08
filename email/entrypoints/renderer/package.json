@@ -4,7 +4,7 @@
   "license": "BSD-3-Clause",
   "main": "src/index.ts",
   "scripts": {
-    "build": "yarn renderer build",
+    "build": "yarn renderer build && yarn service build",
     "dev": "yarn renderer dev",
     "start": "yarn node dist/index.js"
   },
