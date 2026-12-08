@@ -1,5 +1,5 @@
 import type { Category } from './catalog.interfaces.js'
-import gql          from 'graphql-tag'
+import { gql } from 'graphql-tag'
 
 import { useQuery } from '@apollo/client/react/index.js'
 

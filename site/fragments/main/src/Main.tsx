@@ -1,3 +1,4 @@
+import type { IntlShape } from 'react-intl'
 import React        from 'react'
 
 import { Box }      from '@ui/layout'
@@ -10,9 +11,14 @@ import { Text }     from '@ui/text'
 
 import messages     from './messages.js'
 
-const doNothing = (...args) => {
-  // do nothing
+interface MainProps {
+  intl: IntlShape
+  data?: { id: string; name: string }[]
+  onChangeSearch?: (value: string) => void
+  onSelectOption?: (id: string) => void
+  onSelectValue?: (value: string) => void
 }
+const doNothing = () => {}
 
 export const Main = ({
   intl,
@@ -20,7 +26,7 @@ export const Main = ({
   onChangeSearch = doNothing,
   onSelectOption = doNothing,
   onSelectValue = doNothing,
-}) => (
+}: MainProps) => (
   <Box justifyContent='center' bg='stardust' height='calc(100vh - 56px)'>
     <Layout maxWidth={1200} px={[20, 20, 40]} boxSizing='border-box' width='100%'>
       <Column justifyContent='center'>

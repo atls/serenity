@@ -3,7 +3,7 @@ import { useCallback } from 'react'
 import { useEffect }   from 'react'
 import { useReducer }  from 'react'
 import { useState }    from 'react'
-import gql             from 'graphql-tag'
+import { gql } from 'graphql-tag'
 
 import { useMutation } from '@apollo/client/react/index.js'
 

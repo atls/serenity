@@ -10,15 +10,23 @@ import { Layout }    from '@ui/layout'
 import { Row }       from '@ui/layout'
 import { Text }      from '@ui/text'
 
+import type { CategoryGroup } from './useData.js'
+
+export interface FiltersProps {
+  data?: CategoryGroup[]
+  title?: string
+  activeCategory?: string
+  selectCategory?: (id: string) => void
+  check?: boolean
+}
+
 export const Filters = ({
   data = [],
   check,
   title,
   activeCategory,
   selectCategory,
-  activeKey,
-  onChange,
-}) => {
+}: FiltersProps) => {
   const router = useRouter()
 
   return (
@@ -31,10 +39,10 @@ export const Filters = ({
       <Layout flexBasis={20} />
       <Box border='black' borderRadius='extra' boxSizing='border-box'>
         <Column>
-          {data.map((item: any) => (
+          {data.map((item) => (
             <Accordion key={item.id} title={item.name}>
               <Column>
-                {(item as any).children.map((category: any) => (
+                {item.children.map((category) => (
                   <Box key={category.id}>
                     <Layout flexBasis={24} flexShrink={0} />
                     <Column>
@@ -57,7 +65,7 @@ export const Filters = ({
                           fontSize='normal'
                           color='stormdust'
                           lineHeight='default'
-                          onClick={() => selectCategory(category.id)}
+                          onClick={() => selectCategory?.(category.id)}
                           cursor='pointer'
                         >
                           {category.name}
