@@ -11,6 +11,7 @@ import { Row }                  from '@ui/layout'
 import { Text }                 from '@ui/text'
 import styled                   from '@emotion/styled'
 
+import type { ActiveChat, Discussion } from './discussion.interfaces.js'
 import { InnerChat }            from './InnerChat.js'
 
 interface ActiveProps {
@@ -83,6 +84,20 @@ const doNothing = () => {
   // do nothing
 }
 
+interface ChatProps {
+  discussions?: Discussion[]
+  messages?: Record<string, string>
+  title?: string
+  inputPlaceholder?: string
+  disable?: boolean
+  activeChat?: ActiveChat
+  owner?: string
+  onClose?: () => void
+  onSend?: (recipient: string) => void
+  onChange?: (value: string, recipient: string) => void
+  onOpenChat: (chat: ActiveChat) => void
+}
+
 export const Chat = ({
   discussions = [],
   messages = {},
@@ -95,12 +110,12 @@ export const Chat = ({
   onSend = doNothing,
   onChange = doNothing,
   onOpenChat,
-}: any) => (
+}: ChatProps) => (
   <Container>
     <Box bg='whitesmoke' flexBasis={56} boxShadow='inner-black'>
       <Row alignItems='center'>
         <Icons
-          active={activeChat.id}
+          active={Boolean(activeChat.id)}
           onClick={() => {
             onOpenChat({ id: '' })
           }}
@@ -147,7 +162,7 @@ export const Chat = ({
                 width={40}
                 height={40}
                 color='alto'
-                src={(item.recipient.profile.photo && item.recipient.profile.photo.url) || null}
+                src={item.recipient.profile.photo?.url}
               />
             </Layout>
             <Layout flexBasis={16} />
@@ -168,8 +183,7 @@ export const Chat = ({
                         <Layout flexBasis={20} />
                         <Layout>
                           <Text fontSize='micro' color='silver'>
-                            {item.messages[item.messages.length - 1].sendDate &&
-                              item.messages[item.messages.length - 1].sendDate.toLocaleString(
+                            {item.messages[item.messages.length - 1].sendDate?.toLocaleString(
                                 'ru',
                                 {
                                   day: 'numeric',

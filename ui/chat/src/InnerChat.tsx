@@ -14,6 +14,8 @@ import { RelativeTime } from '@ui/relative-time'
 import { Text }         from '@ui/text'
 import styled           from '@emotion/styled'
 
+import type { ActiveChat, Discussion } from './discussion.interfaces.js'
+
 interface ActiveProps {
   active: boolean
 }
@@ -94,12 +96,11 @@ export const InnerChat = ({
   owner,
   onSend,
   onChange,
-}) => {
-  const node = useRef(null)
+}: { item: Discussion; disable: boolean; activeChat: ActiveChat; inputValue?: string; placeholder: string; owner: string; onSend: () => void; onChange: (value: string) => void }) => {
+  const node = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    // @ts-ignore
-    node.current.scrollTop = node.current.scrollHeight
+    if (node.current) node.current.scrollTop = node.current.scrollHeight
   }, [item])
 
   return (
