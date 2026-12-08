@@ -3,7 +3,7 @@ import React        from 'react'
 
 import { Template } from './Template.js'
 
-const EmailVerificationTemplate = ({ url }) => {
+const EmailVerificationTemplate = ({ url }: { url: { query?: { email?: { verificationToken: string }; webVersionUrl?: string } } }) => {
   const data = url.query || {}
   const intl = useIntl()
 
