@@ -1,14 +1,15 @@
+import { Inject }             from '@nestjs/common'
 import { Controller }         from '@nestjs/common'
+import { GrpcMethod }         from '@nestjs/microservices'
 
 import { FileQueriesService } from '@files/application'
-import { GrpcMethod }         from '@nestjs/microservices'
 
 @Controller()
 export class FileQueriesController {
-  constructor(private readonly fileService: FileQueriesService) {}
+  constructor(@Inject(FileQueriesService) private readonly fileService: FileQueriesService) {}
 
   @GrpcMethod('FilesService', 'getFiles')
-  getFiles({ filters }) {
+  getFiles({ filters }: { filters?: { id?: string[] } }) {
     return this.fileService.findAll(filters)
   }
 }
