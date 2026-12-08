@@ -104,18 +104,25 @@ const Name = styled.span(({ theme }: any) => ({
   },
 }))
 
-export const BaseGallery = ({ images, name = '', onClose }) => {
+interface GalleryContentProps {
+  images: ReadonlyArray<{ id: string | number; url: string }>
+  name?: string
+  onClose: () => void
+}
+
+export const BaseGallery = ({ images, name = '', onClose }: GalleryContentProps) => {
   const [enableTransition, setEnableTransition] = useState(true)
   const [innerWidth, setInnerWidth] = useState(0)
   const [fullWidth, setFullWidth] = useState(0)
   const [buttonLeftDisabled, setButtonLeftDisabled] = useState(true)
   const [buttonRightDisabled, setButtonRightDisabled] = useState(images.length <= 1)
   const [left, setLeft] = useState(0)
-  const containerNode = useRef(null)
-  const screenNode = useRef(null)
+  const containerNode = useRef<HTMLDivElement>(null)
+  const screenNode = useRef<HTMLDivElement>(null)
   const { innerWidth: widthWindow } = useWindowSize()
 
   const setWidth = () => {
+    if (!containerNode.current || !screenNode.current) return
     setInnerWidth(contentWidth(containerNode.current))
     setFullWidth(contentWidth(screenNode.current))
   }
@@ -154,7 +161,7 @@ export const BaseGallery = ({ images, name = '', onClose }) => {
     setEnableTransition(false)
   }
 
-  const handleClick = (direction) => {
+  const handleClick = (direction: 'left' | 'right') => {
     setEnableTransition(true)
     let newLeft = 0
     if (direction === 'left') {
@@ -237,7 +244,7 @@ export const BaseGallery = ({ images, name = '', onClose }) => {
   )
 }
 
-export const Gallery = ({ images, name, visible, onClose }) => (
+export const Gallery = ({ images, name, visible, onClose }: GalleryContentProps & { visible: boolean }) => (
   <Modal visible={visible} onClose={onClose}>
     <BaseGallery images={images} name={name} onClose={onClose} />
   </Modal>

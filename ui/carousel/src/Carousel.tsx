@@ -51,19 +51,17 @@ export const Carousel = ({ children, disableButton = false }: CarouselProps) => 
   const [enableTransition, setEnableTransition] = useState(true)
   const [innerWidth, setInnerWidth] = useState(0)
   const [fullWidth, setFullWidth] = useState(0)
-  const [childWidth, setChildWidth] = useState([])
+  const [childWidth, setChildWidth] = useState<number[]>([])
   const [buttonLeftDisabled, setButtonLeftDisabled] = useState(true)
   const [buttonRightDisabled, setButtonRightDisabled] = useState(false)
   const [left, setLeft] = useState(0)
-  const containerNode = useRef(null)
-  const screenNode = useRef(null)
+  const containerNode = useRef<HTMLDivElement>(null)
+  const screenNode = useRef<HTMLDivElement>(null)
 
   const setWidth = useCallback(() => {
+    if (!containerNode.current || !screenNode.current) return
     setInnerWidth(contentWidth(containerNode.current))
-    setChildWidth(
-      // @ts-ignore
-      Array.prototype.map.call(screenNode.current.children, (item) => widthWithMargin(item))
-    )
+    setChildWidth(Array.from(screenNode.current.children, widthWithMargin))
     if (!disableButton && innerWidth === fullWidth) {
       setButtonRightDisabled(true)
     }
@@ -73,13 +71,12 @@ export const Carousel = ({ children, disableButton = false }: CarouselProps) => 
   }, [disableButton, innerWidth, fullWidth])
 
   useEffect(() => {
-    setFullWidth(contentWidth(screenNode.current))
+    if (screenNode.current) setFullWidth(contentWidth(screenNode.current))
   }, [])
 
   useEffect(() => {
-    setTimeout(() => {
-      setWidth()
-    }, 100)
+    const timer = setTimeout(setWidth, 100)
+    return () => clearTimeout(timer)
   }, [fullWidth, setWidth])
 
   useEffect(() => {

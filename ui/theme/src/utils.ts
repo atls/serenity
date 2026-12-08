@@ -1,20 +1,24 @@
 import { injectGlobal } from '@emotion/css'
 
-const fontFace = (family, type, weight, style = 'normal') => ({
+import type { fontFaces } from './theme/fontFaces.js'
+
+type FontFace = (typeof fontFaces)[number]
+
+const fontFace = ({ family, type, weight }: FontFace) => ({
   '@font-face': {
     fontFamily: family,
     fontWeight: weight,
-    fontStyle: style,
+    fontStyle: 'normal' as const,
     src: `local('${family}-${type}'),
           url('${require(`../fonts/${family}-${type}.woff`)}') format('woff'),
           url('${require(`../fonts/${family}-${type}.woff2`)}') format('woff2')`,
   },
 })
 
-export const injectFontFaces = (fontFaces = []) =>
-  fontFaces.forEach(({ family, type, weight }) => {
+export const injectFontFaces = (faces: readonly FontFace[]) =>
+  faces.forEach((face) => {
     try {
-      injectGlobal(fontFace(family, type, weight))
+      injectGlobal(fontFace(face))
     } catch (error) {
       console.log(error) // eslint-disable-line
     }
