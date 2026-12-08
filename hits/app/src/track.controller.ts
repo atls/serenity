@@ -1,4 +1,5 @@
 import { Controller }   from '@nestjs/common'
+import { Inject }       from '@nestjs/common'
 import { Get }          from '@nestjs/common'
 import { Header }       from '@nestjs/common'
 import { Req }          from '@nestjs/common'
@@ -8,7 +9,7 @@ import { TrackService } from '@hits/commands'
 
 @Controller()
 export class TrackController {
-  constructor(private readonly trackService: TrackService) {}
+  constructor(@Inject(TrackService) private readonly trackService: TrackService) {}
 
   @Get('/track/:id.js')
   @Header('Content-Type', 'application/javascript')
