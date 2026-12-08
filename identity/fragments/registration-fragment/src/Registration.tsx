@@ -55,7 +55,7 @@ export const Registration = ({ intl }: any) => {
                 {...attributes}
                 placeholder={intl.formatMessage(messages.enterPassword)}
                 value={value}
-                onChange={(newValue) => {
+                onChange={(newValue: string) => {
                   setPassword(newValue)
                   onChange(newValue)
                 }}
