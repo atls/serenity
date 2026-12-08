@@ -5,17 +5,20 @@
   "type": "module",
   "main": "src/index.ts",
   "dependencies": {
+    "@atls/nestjs-mikro-orm-config": "1.0.0",
+    "@mikro-orm/core": "7.2.13",
+    "@mikro-orm/decorators": "7.2.13",
+    "@mikro-orm/migrations": "7.2.13",
+    "@mikro-orm/nestjs": "7.1.0",
+    "@mikro-orm/postgresql": "7.2.13",
     "@nestjs/common": "11.1.27",
-    "@nestjs/typeorm": "11.0.2",
-    "pg": "8.5.1",
-    "rxjs": "7.8.2",
-    "typeorm": "1.0.0"
+    "@nestjs/core": "11.1.27",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2"
   },
   "devDependencies": {
+    "@nestjs/testing": "11.1.27",
     "@types/node": "12.12.14",
     "typescript": "5.5.4"
-  },
-  "peerDependencies": {
-    "@nestjs/core": "*"
   }
 }
