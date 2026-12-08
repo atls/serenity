@@ -1,27 +1,42 @@
-import { Global }                        from '@nestjs/common'
+import { MikroORMConfig }                from '@atls/nestjs-mikro-orm-config'
+import { MikroORM }                      from '@mikro-orm/core'
+import { MikroOrmModule }                from '@mikro-orm/nestjs'
+import { PostgreSqlDriver }              from '@mikro-orm/postgresql'
+import { Inject }                        from '@nestjs/common'
 import { Module }                        from '@nestjs/common'
-import { TypeOrmModule }                 from '@nestjs/typeorm'
+import { type OnModuleInit }             from '@nestjs/common'
 
-import { Category }                      from './entities/index.js'
-import { CategoryGroup }                 from './entities/index.js'
 import { DomainEventPublisher }          from './events/index.js'
 import { CategoryEntityRepository }      from './repositories/index.js'
 import { CategoryGroupEntityRepository } from './repositories/index.js'
-import config                            from './config.js'
+import { catalogDatabaseConfig }         from './config.js'
+import { categorySchema }                from './entities/index.js'
+import { categoryGroupSchema }           from './entities/index.js'
 
-const feature = TypeOrmModule.forFeature([CategoryGroup, Category])
-
-@Global()
 @Module({
-  imports: [feature.module, TypeOrmModule.forRoot(config)],
-  // @ts-ignore
-  providers: [
-    ...feature.providers,
-    DomainEventPublisher,
-    CategoryGroupEntityRepository,
-    CategoryEntityRepository,
+  imports: [
+    MikroOrmModule.forRootAsync({
+      driver: PostgreSqlDriver,
+      imports: [catalogDatabaseConfig],
+      inject: [MikroORMConfig],
+      useFactory: (config: MikroORMConfig) => {
+        const options = config.createMikroOrmOptions()
+        return {
+          ...options,
+          entities: [categorySchema, categoryGroupSchema],
+          registerRequestContext: false,
+          migrations: { ...options.migrations, snapshot: false },
+        }
+      },
+    }),
   ],
-  // @ts-ignore
-  exports: [...feature.exports, CategoryGroupEntityRepository, CategoryEntityRepository],
+  providers: [CategoryEntityRepository, CategoryGroupEntityRepository, DomainEventPublisher],
+  exports: [CategoryEntityRepository, CategoryGroupEntityRepository],
 })
-export class PersistenceModule {}
+export class PersistenceModule implements OnModuleInit {
+  constructor(@Inject(MikroORM) private readonly orm: MikroORM) {}
+
+  async onModuleInit(): Promise<void> {
+    await this.orm.migrator.up()
+  }
+}
