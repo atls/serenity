@@ -38,6 +38,7 @@ it('adopts legacy file and upload rows and confirms uploads without storing sign
       DB_PORT: '5432',
       DB_NAME: database,
       DB_USERNAME: user,
+      GCS_BUCKET: 'fixture-bucket',
     })
     const { ApplicationModule, FileQueriesService, UploadService } =
       await import('../../src/index.js')
@@ -54,7 +55,10 @@ it('adopts legacy file and upload rows and confirms uploads without storing sign
     const id = '11111111-1111-4111-8111-111111111111'
     const fields = [{ key: 'Content-Type', value: 'image/png' }]
     const signer = {
-      generateWriteUrl: async () => ({ url: 'https://storage.example/file?sig=test', fields }),
+      generateWriteUrl: async (bucket: string) => {
+        assert.equal(bucket, 'fixture-bucket')
+        return { url: 'https://storage.example/file?sig=test' }
+      },
     }
     for (const existing of [false, true]) {
       execFileSync(join(bindir, 'createdb'), [...connection, database])
@@ -87,7 +91,7 @@ it('adopts legacy file and upload rows and confirms uploads without storing sign
           assert.deepEqual((await read.findAll()).rows, [])
           await uploads.create({ id, name: 'img.png', type: 'image/png' })
         }
-        assert.deepEqual((await repository.getById(id)).fields, fields)
+        assert.deepEqual((await repository.getById(id)).fields, existing ? fields : [])
         await uploads.confirm({ id })
         const result = await read.findAll({ id: [id] })
         assert.deepEqual(

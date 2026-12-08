@@ -25,13 +25,11 @@ export class UploadService {
       ext: extname(command.name),
     })
 
-    const { url, fields } = await this.signedUrlSigner.generateWriteUrl(
-      process.env.GCS_BUCKET,
-      filename,
-      {
-        contentType: command.type,
-      }
-    )
+    const bucket = process.env.GCS_BUCKET
+    if (!bucket) throw new Error('GCS_BUCKET is required to sign uploads')
+    const { url, fields = [] } = await this.signedUrlSigner.generateWriteUrl(bucket, filename, {
+      contentType: command.type,
+    })
 
     const upload = Upload.create(command.id, command.type, command.name, url, fields)
 
