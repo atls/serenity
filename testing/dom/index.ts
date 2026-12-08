@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs'
 import { createSerializer } from '@emotion/jest'
 import { render } from '@testing-library/react'
 import { MemoryRouterProvider } from 'next-router-mock/MemoryRouterProvider/next-13.5'
-import { format, plugins } from 'pretty-format'
+import format from 'pretty-format'
 
 export function renderFragment(context: TestContext, element: ReactElement) {
   const view = render(element, { wrapper: MemoryRouterProvider })
@@ -18,7 +18,7 @@ export function renderFragment(context: TestContext, element: ReactElement) {
 
 export function assertFragmentSnapshot(fragment: DocumentFragment, fixture: URL) {
   const actual = format(fragment, {
-    plugins: [createSerializer(), plugins.DOMElement],
+    plugins: [createSerializer(), format.plugins.DOMElement],
   })
   assert.equal(actual, readFileSync(fixture, 'utf8').trimEnd())
 }
