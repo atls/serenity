@@ -1,6 +1,0 @@
-export * from './1571560505539-AddView.js'
-export * from './1571560862676-AddCounter.js'
-export * from './1571562091269-AddDefaultCounter.js'
-export * from './1571562710180-ChangeCounterPrimaryColumn.js'
-export * from './1571563700681-ChangeViewPrimaryColumn.js'
-export * from './1572419993237-AddActivity.js'

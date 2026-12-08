@@ -1,21 +1,38 @@
-import { Global }               from '@nestjs/common'
-import { Module }               from '@nestjs/common'
-import { TypeOrmModule }        from '@nestjs/typeorm'
+import { MikroORMConfig }     from '@atls/nestjs-mikro-orm-config'
+import { MikroORM }           from '@mikro-orm/core'
+import { MikroOrmModule }     from '@mikro-orm/nestjs'
+import { PostgreSqlDriver }   from '@mikro-orm/postgresql'
+import { Inject }             from '@nestjs/common'
+import { Module }             from '@nestjs/common'
+import { type OnModuleInit }  from '@nestjs/common'
 
-import { Activity }             from './entities/index.js'
-import { Counter }              from './entities/index.js'
-import { View }                 from './entities/index.js'
-import { DomainEventPublisher } from './events/index.js'
-import config                   from './config.js'
+import { hitsDatabaseConfig } from './config.js'
+import { activitySchema }     from './entities/index.js'
+import { counterSchema }      from './entities/index.js'
+import { viewSchema }         from './entities/index.js'
 
-const feature = TypeOrmModule.forFeature([Counter, View, Activity])
-
-@Global()
 @Module({
-  imports: [feature.module, TypeOrmModule.forRoot(config)],
-  // @ts-ignore
-  providers: [...feature.providers, DomainEventPublisher],
-  // @ts-ignore
-  exports: [...feature.exports],
+  imports: [
+    MikroOrmModule.forRootAsync({
+      driver: PostgreSqlDriver,
+      imports: [hitsDatabaseConfig],
+      inject: [MikroORMConfig],
+      useFactory: (config: MikroORMConfig) => {
+        const options = config.createMikroOrmOptions()
+        return {
+          ...options,
+          entities: [activitySchema, counterSchema, viewSchema],
+          registerRequestContext: false,
+          migrations: { ...options.migrations, snapshot: false },
+        }
+      },
+    }),
+  ],
 })
-export class PersistenceModule {}
+export class PersistenceModule implements OnModuleInit {
+  constructor(@Inject(MikroORM) private readonly orm: MikroORM) {}
+
+  async onModuleInit(): Promise<void> {
+    await this.orm.migrator.up()
+  }
+}
