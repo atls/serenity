@@ -1,68 +1,50 @@
-import { Injectable }                 from '@nestjs/common'
-import { Connection }                 from 'typeorm'
-import { Repository }                 from 'typeorm'
+import type { PostgreSqlDriver } from '@mikro-orm/postgresql'
 
-import { Customer as CustomerEntity } from '@collaboration/domain'
+import { MikroORM }              from '@mikro-orm/core'
+import { Inject }                from '@nestjs/common'
+import { Injectable }            from '@nestjs/common'
 
-import { Customer }                   from '../entities/index.js'
-import { DomainEventPublisher }       from '../events/index.js'
+import { Customer as Aggregate } from '@collaboration/domain'
+
+import { Customer }              from '../entities/index.js'
+import { DomainEventPublisher }  from '../events/index.js'
 
 @Injectable()
-// @ts-ignore
 export class CustomerEntityRepository {
-  protected readonly repository: Repository<Customer>
-
   constructor(
-    connection: Connection,
-    private readonly bus: DomainEventPublisher
-  ) {
-    this.repository = connection.getRepository(Customer)
+    @Inject(MikroORM) private readonly orm: MikroORM<PostgreSqlDriver>,
+    @Inject(DomainEventPublisher) private readonly publisher: DomainEventPublisher
+  ) {}
+  async getById(id: string): Promise<Aggregate> {
+    const em = this.orm.em.fork()
+    let row = await em.findOne(Customer, { id })
+    if (!row) {
+      await em.execute('insert into customer (id) values (?) on conflict (id) do nothing', [id])
+      row = await em.findOneOrFail(Customer, { id })
+    }
+    return this.toAggregate(row)
   }
-
-  async save(aggregateRoot: CustomerEntity): Promise<void> {
-    const events = aggregateRoot.pullDomainEvents?.() || []
-
-    if (aggregateRoot.isDeleted?.()) {
-      await (this.repository as any).delete(aggregateRoot.id)
+  private toAggregate(row: Customer): Aggregate {
+    return Object.assign(new Aggregate(row.id), {
+      version: row.version,
+      openProjects: row.openProjects,
+      completedProjects: row.completedProjects,
+    })
+  }
+  async save(root: Aggregate): Promise<void> {
+    const em = this.orm.em.fork()
+    if (root.isDeleted()) {
+      await em.nativeDelete(Customer, { id: root.id })
     } else {
-      await this.repository.save(this.toWriteModel(aggregateRoot) as any)
+      const row = (await em.findOne(Customer, { id: root.id })) ?? new Customer()
+      Object.assign(row, {
+        id: root.id,
+        version: root.version,
+        openProjects: root.openProjects,
+        completedProjects: root.completedProjects,
+      })
+      await em.persist(row).flush()
     }
-
-    for (const event of events) {
-      await this.bus.publish(event)
-    }
-  }
-
-  private toAggregateRoot(writeModel: Customer): CustomerEntity {
-    const aggregateRoot = new CustomerEntity(writeModel.id)
-
-    Object.assign(aggregateRoot, writeModel)
-    aggregateRoot.pullDomainEvents?.()
-
-    return aggregateRoot
-  }
-
-  private toWriteModel(aggregateRoot: CustomerEntity): Customer {
-    const writeModel = this.repository.create() as Customer
-
-    for (const [key, value] of Object.entries(aggregateRoot)) {
-      if (key !== 'domainEvents' && key !== 'removed') {
-        ;(writeModel as any)[key] = value
-      }
-    }
-
-    return writeModel
-  }
-
-  async getById(id: string): Promise<CustomerEntity> {
-    let writeModel = await this.repository.findOne(id)
-
-    if (writeModel === undefined) {
-      writeModel = this.repository.create({ id })
-
-      await this.repository.save(writeModel)
-    }
-
-    return this.toAggregateRoot(writeModel)
+    for (const event of root.pullDomainEvents()) await this.publisher.publish(event)
   }
 }
