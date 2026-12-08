@@ -5,15 +5,14 @@
   "type": "module",
   "main": "src/index.tsx",
   "dependencies": {
-    "react": "19.2.7",
-    "react-helmet": "^5.2.0"
+    "next": "16.2.9",
+    "react": "19.2.7"
   },
   "devDependencies": {
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
     "@testing-library/react": "9.5.0",
     "@types/react": "19.2.17",
-    "@types/react-helmet": "6.1.11",
     "@ui/button": "workspace:ui/button",
     "@ui/icons": "workspace:ui/icons",
     "@ui/input": "workspace:ui/input",

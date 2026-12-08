@@ -41,9 +41,10 @@
     "pino": "6.13.4",
     "react": "19.2.7",
     "react-dom": "19.2.7",
-    "react-intl": "5.18.3",
+    "react-intl": "7.1.14",
     "typeorm": "1.0.0",
-    "typescript": "5.5.4"
+    "typescript": "5.9.3",
+    "@types/redis@npm:*": "2.8.32"
   },
   "devDependencies": {
     "@atls/raijin": "2.1.2",
@@ -54,7 +55,7 @@
     "@types/react": "19.2.17",
     "eslint": "8.4.1",
     "husky": "5.2.0",
-    "typescript": "5.5.4"
+    "typescript": "5.9.3"
   },
   "dependenciesMeta": {
     "apollo-server-core@3.6.2": {

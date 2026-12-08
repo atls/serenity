@@ -14,7 +14,7 @@
     "@atls/next-app-with-apollo": "^0.2.67",
     "@atls/next-config-with-extract-intl-messages": "^0.0.1",
     "@atls/next-config-with-pnp-workspaces": "^0.0.1",
-    "@emotion/cache": "^11.4.0",
+    "@emotion/cache": "11.14.0",
     "@emotion/css": "^11.1.3",
     "@emotion/react": "11.14.0",
     "@emotion/server": "^11.4.0",
@@ -35,9 +35,7 @@
   },
   "devDependencies": {
     "@apollo/client": "3.14.1",
-    "@atls/next-app-with-helmet": "^0.2.63",
     "@atls/next-app-with-provider": "^0.2.63",
-    "@atls/next-document-with-helmet": "^0.2.64",
     "@atls/react-auth": "^0.1.41",
     "@atls/react-locale": "^0.1.39",
     "@atls/react-user": "^0.1.40",
@@ -50,14 +48,15 @@
     "@types/node": "^15.6.0",
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
+    "@types/recompose": "0.30.15",
     "@ui/chat": "workspace:ui/chat",
     "@ui/theme": "workspace:ui/theme",
     "react": "19.2.7",
     "react-dom": "19.2.7",
-    "react-helmet": "5.2.1",
     "react-intl": "5.3.2",
     "recompose": "0.30.0",
     "typescript": "5.5.4",
     "universal-cookie": "^4.0.4"
-  }
+  },
+  "type": "module"
 }

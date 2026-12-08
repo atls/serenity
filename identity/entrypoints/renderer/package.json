@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@atls/next-config-with-pnp-workspaces": "^0.0.1",
-    "@atls/next-identity-integration": "^0.0.8",
+    "@atls/next-identity-integration": "1.0.5",
     "@emotion/server": "^11.4.0",
     "@grpc/proto-loader": "0.5.5",
     "@identity/login-fragment": "workspace:identity/fragments/login-fragment",
@@ -42,32 +42,33 @@
     "passport-oauth2-refresh": "1.1.0"
   },
   "devDependencies": {
-    "@atls/next-app-with-helmet": "^0.2.63",
     "@atls/next-config-with-extract-intl-messages": "^0.0.1",
     "@atls/next-document-with-emotion": "^0.2.63",
-    "@atls/next-document-with-helmet": "^0.2.64",
     "@atls/react-locale": "^0.1.39",
-    "@emotion/cache": "^11.4.0",
+    "@emotion/cache": "11.14.0",
     "@emotion/css": "^11.1.3",
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
+    "@types/connect-redis": "0.0.17",
     "@types/cookie": "^0",
     "@types/events": "^3",
-    "@types/express-session": "1.15.16",
+    "@types/express": "4.17.13",
+    "@types/express-session": "1.19.0",
     "@types/node": "^15.12.0",
     "@types/passport": "1.0.4",
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
+    "@types/recompose": "0.30.15",
     "@ui/theme": "0.0.5",
     "cookie": "^0.4.1",
     "events": "^3.3.0",
     "react": "19.2.7",
     "react-dom": "19.2.7",
-    "react-helmet": "5.2.1",
     "react-intl": "5.3.2",
     "recompose": "0.30.0",
     "redis": "^3.1.2",
     "typescript": "5.5.4",
     "universal-cookie": "4.0.4"
-  }
+  },
+  "type": "module"
 }

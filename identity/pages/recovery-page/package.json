@@ -5,16 +5,15 @@
   "type": "module",
   "main": "src/index.tsx",
   "dependencies": {
-    "react": "19.2.7",
-    "react-helmet": "^5.2.0"
+    "next": "16.2.9",
+    "react": "19.2.7"
   },
   "devDependencies": {
-    "@atls/next-identity-integration": "^0.0.8",
+    "@atls/next-identity-integration": "1.0.5",
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
     "@identity/recovery-fragment": "workspace:identity/fragments/recovery-fragment",
     "@types/react": "19.2.17",
-    "@types/react-helmet": "6.1.11",
     "@ui/icons": "workspace:ui/icons",
     "@ui/layout": "workspace:ui/layout",
     "@ui/link": "workspace:ui/link",
