@@ -1,14 +1,11 @@
-/**
- * @jest-environment jsdom
- */
-
+import { it } from 'node:test'
+import { assertFragmentSnapshot, renderFragment } from '@testing/fragment-dom'
 import { MockedProvider } from '@apollo/react-testing'
 import { IntlProvider }   from 'react-intl'
 import { useIntl }        from 'react-intl'
 import React              from 'react'
 
 import { ThemeProvider }  from '@ui/theme'
-import { render }         from '@testing-library/react'
 
 import { ProjectReply }   from '../ProjectReply.js'
 
@@ -18,10 +15,8 @@ const TestComponent = () => {
   return <ProjectReply intl={intl} />
 }
 
-describe('Project reply', () => {
-  describe('snapshots', () => {
-    it('should match latest render snapshot', () => {
-      const { asFragment } = render(
+it('renders the Project reply', (t) => {
+  const fragment = renderFragment(t,
         <MockedProvider mocks={[]} addTypename={false}>
           <IntlProvider locale='ru' defaultLocale='ru' messages={{}}>
             <ThemeProvider>
@@ -31,7 +26,5 @@ describe('Project reply', () => {
         </MockedProvider>
       )
 
-      expect(asFragment()).toMatchSnapshot()
-    })
-  })
+  assertFragmentSnapshot(fragment, new URL('./ProjectReply.snapshot.txt', import.meta.url))
 })

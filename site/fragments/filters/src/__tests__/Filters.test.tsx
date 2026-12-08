@@ -1,15 +1,12 @@
-/**
- * @jest-environment jsdom
- */
-
+import { it } from 'node:test'
+import { assertFragmentSnapshot, renderFragment } from '@testing/fragment-dom'
 import { MockedProvider } from '@apollo/react-testing'
 import React              from 'react'
 
 import { ThemeProvider }  from '@ui/theme'
-import { render }         from '@testing-library/react'
 
 import { query }          from '../useData.js'
-import Filters            from '..'
+import Filters            from '../index.js'
 
 const mocks = [
   {
@@ -35,10 +32,8 @@ const mocks = [
   },
 ]
 
-describe('Filters fragment', () => {
-  describe('snapshots', () => {
-    it('should match latest render snapshot', () => {
-      const { asFragment } = render(
+it('renders the Filters fragment', (t) => {
+  const fragment = renderFragment(t,
         <MockedProvider mocks={mocks} addTypename={false}>
           <ThemeProvider>
             <Filters />
@@ -46,7 +41,5 @@ describe('Filters fragment', () => {
         </MockedProvider>
       )
 
-      expect(asFragment()).toMatchSnapshot()
-    })
-  })
+  assertFragmentSnapshot(fragment, new URL('./Filters.snapshot.txt', import.meta.url))
 })

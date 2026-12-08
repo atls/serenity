@@ -1,19 +1,14 @@
-/**
- * @jest-environment jsdom
- */
-
+import { it } from 'node:test'
+import { assertFragmentSnapshot, renderFragment } from '@testing/fragment-dom'
 import { IntlProvider }      from 'react-intl'
 import React                 from 'react'
 
 import { ThemeProvider }     from '@ui/theme'
-import { render }            from '@testing-library/react'
 
-import ChooseSpecialistModal from '..'
+import ChooseSpecialistModal from '../index.js'
 
-describe('Choose specialist modal fragment', () => {
-  describe('snapshots', () => {
-    it('should match latest render snapshot', () => {
-      const { asFragment } = render(
+it('renders the Choose specialist modal fragment', (t) => {
+  const fragment = renderFragment(t,
         <IntlProvider locale='ru' defaultLocale='ru' messages={{}}>
           <ThemeProvider>
             <ChooseSpecialistModal />
@@ -21,7 +16,5 @@ describe('Choose specialist modal fragment', () => {
         </IntlProvider>
       )
 
-      expect(asFragment()).toMatchSnapshot()
-    })
-  })
+  assertFragmentSnapshot(fragment, new URL('./ChooseSpecialistModal.snapshot.txt', import.meta.url))
 })

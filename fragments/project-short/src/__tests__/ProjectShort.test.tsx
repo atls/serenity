@@ -1,13 +1,10 @@
-/**
- * @jest-environment jsdom
- */
-
+import { it } from 'node:test'
+import { assertFragmentSnapshot, renderFragment } from '@testing/fragment-dom'
 import { IntlProvider }  from 'react-intl'
 import { useIntl }       from 'react-intl'
 import React             from 'react'
 
 import { ThemeProvider } from '@ui/theme'
-import { render }        from '@testing-library/react'
 
 import { ProjectShort }  from '../ProjectShort.js'
 
@@ -17,10 +14,8 @@ const TestComponent = () => {
   return <ProjectShort intl={intl} />
 }
 
-describe('Customer projects list', () => {
-  describe('snapshots', () => {
-    it('should match latest render snapshot', () => {
-      const { asFragment } = render(
+it('renders the Customer projects list', (t) => {
+  const fragment = renderFragment(t,
         <IntlProvider locale='ru' defaultLocale='ru' messages={{}}>
           <ThemeProvider>
             <TestComponent />
@@ -28,7 +23,5 @@ describe('Customer projects list', () => {
         </IntlProvider>
       )
 
-      expect(asFragment()).toMatchSnapshot()
-    })
-  })
+  assertFragmentSnapshot(fragment, new URL('./ProjectShort.snapshot.txt', import.meta.url))
 })

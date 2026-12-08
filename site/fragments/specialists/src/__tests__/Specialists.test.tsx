@@ -1,14 +1,12 @@
-/**
- * @jest-environment jsdom
- */
-
+import { it } from 'node:test'
+import { renderFragment } from '@testing/fragment-dom'
+import assert from 'node:assert/strict'
 import { MockedProvider } from '@apollo/react-testing'
 import { IntlProvider }   from 'react-intl'
 import { useIntl }        from 'react-intl'
 import React              from 'react'
 
 import { ThemeProvider }  from '@ui/theme'
-import { render }         from '@testing-library/react'
 
 import { Specialists }    from '../Specialists.js'
 
@@ -18,10 +16,8 @@ const TestComponent = () => {
   return <Specialists intl={intl} />
 }
 
-describe('Specialists fragment', () => {
-  describe('snapshots', () => {
-    it('should match latest render snapshot', () => {
-      const { asFragment } = render(
+it('renders the Specialists fragment', (t) => {
+  const fragment = renderFragment(t,
         <MockedProvider mocks={[]} addTypename={false}>
           <IntlProvider locale='ru' defaultLocale='ru' messages={{}}>
             <ThemeProvider>
@@ -31,7 +27,5 @@ describe('Specialists fragment', () => {
         </MockedProvider>
       )
 
-      expect(asFragment()).toBeTruthy()
-    })
-  })
+  assert.ok(fragment.hasChildNodes())
 })
