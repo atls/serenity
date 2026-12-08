@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState }         from 'react'
 import { switchProp }       from 'styled-tools'
+import type { ComponentType } from 'react'
+import type { SelectProps as RcSelectProps } from 'rc-select'
 import selectModule from 'rc-select'
 import React                from 'react'
 
@@ -13,8 +15,10 @@ import { selectSizeNormal } from './styles.js'
 import { selectStyles }     from './styles.js'
 
 // Node exposes the CommonJS namespace; webpack selects the package's ESM entry.
-const entry: typeof selectModule | { default: typeof selectModule } = selectModule
-const RcSelect = 'default' in entry ? (entry as { default: typeof selectModule }).default : entry
+function resolveSelect(entry: ComponentType<RcSelectProps> | { default: ComponentType<RcSelectProps> }) {
+  return 'default' in entry ? entry.default : entry
+}
+const RcSelect = resolveSelect(selectModule)
 
 interface IconProps {
   size: 'normal' | 'large'
@@ -78,9 +82,9 @@ export const Search = ({
     timer.current = setTimeout(() => onSearch(query), 500)
   }
 
-  const onChange = (changValue) => setValue(changValue)
+  const onChange = (changedValue: string) => setValue(changedValue)
 
-  const onKeyDown = (e) => {
+  const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.keyCode === 13) {
       if (onSelectValue) {
         onSelectValue(value)

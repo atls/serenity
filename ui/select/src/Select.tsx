@@ -1,3 +1,5 @@
+import type { ComponentType } from 'react'
+import type { SelectProps as RcSelectProps } from 'rc-select'
 import selectModule from 'rc-select'
 import type { ReactNode }      from 'react'
 import React                   from 'react'
@@ -9,8 +11,10 @@ import { selectRoundedStyles } from './styles.js'
 import { selectStyles }        from './styles.js'
 
 // Node exposes the CommonJS namespace; webpack selects the package's ESM entry.
-const entry: typeof selectModule | { default: typeof selectModule } = selectModule
-const RcSelect = 'default' in entry ? (entry as { default: typeof selectModule }).default : entry
+function resolveSelect(entry: ComponentType<RcSelectProps> | { default: ComponentType<RcSelectProps> }) {
+  return 'default' in entry ? entry.default : entry
+}
+const RcSelect = resolveSelect(selectModule)
 
 interface SelectProps {
   [key: string]: any
