@@ -1,14 +1,17 @@
-import { useContainer }  from 'class-validator'
+import type { GrpcOptions } from '@nestjs/microservices'
 
-import { NestFactory }   from '@nestjs/core'
-import { serverOptions } from '@protos/identity'
+import { NestFactory }      from '@nestjs/core'
+import { useContainer }     from 'class-validator'
 
-import { ServiceModule } from './module.js'
+import { serverOptions }    from '@protos/identity'
 
-declare const module: any
+import { ServiceModule }    from './module.js'
 
 const bootstrap = async () => {
-  const app = await NestFactory.createMicroservice(ServiceModule, serverOptions as any)
+  const app = await NestFactory.createMicroservice<GrpcOptions>(
+    ServiceModule,
+    serverOptions as GrpcOptions
+  )
 
   // eslint-disable-next-line react-hooks/rules-of-hooks
   useContainer(app.select(ServiceModule), {
@@ -16,12 +19,7 @@ const bootstrap = async () => {
     fallbackOnErrors: true,
   })
 
-  await app.listenAsync()
-
-  if (module.hot) {
-    module.hot.accept()
-    module.hot.dispose(() => app.close())
-  }
+  await app.listen()
 }
 
 bootstrap()
