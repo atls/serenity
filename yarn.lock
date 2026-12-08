@@ -3874,19 +3874,11 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@identity/application@workspace:identity/application"
   dependencies:
-    "@atls/nestjs-map-errors-interceptor": "npm:^0.1.36"
-    "@identity/domain": "npm:0.3.1"
     "@identity/kratos-adapter": "workspace:0.0.1"
     "@nestjs/common": "npm:11.1.27"
-    "@nestjs/core": "npm:11.1.27"
-    "@nestjs/microservices": "npm:11.1.27"
-    "@nestjs/testing": "npm:11.1.27"
-    argon2: "npm:0.25.0"
-    class-transformer: "npm:0.5.1"
     class-validator: "npm:0.15.1"
-    rxjs: "npm:6.5.3"
-    typeorm: "npm:1.0.0"
-    uuid: "npm:3.3.3"
+    reflect-metadata: "npm:0.2.2"
+    rxjs: "npm:7.8.2"
   languageName: unknown
   linkType: soft
 
@@ -3905,17 +3897,10 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@identity/kratos-adapter@workspace:identity/adapters/kratos-adapter"
   dependencies:
-    "@identity/domain": "npm:0.3.1"
     "@nestjs/common": "npm:11.1.27"
-    "@nestjs/core": "npm:11.1.27"
-    "@nestjs/microservices": "npm:11.1.27"
-    "@nestjs/testing": "npm:11.1.27"
-    "@nestjs/typeorm": "npm:11.0.2"
     "@ory/kratos-client": "npm:0.8.2-alpha.1"
-    class-transformer: "npm:0.5.1"
-    class-validator: "npm:0.15.1"
-    rxjs: "npm:6.5.3"
-    uuid: "npm:3.3.3"
+    reflect-metadata: "npm:0.2.2"
+    rxjs: "npm:7.8.2"
   languageName: unknown
   linkType: soft
 
@@ -4229,6 +4214,8 @@ __metadata:
   resolution: "@identity/service@workspace:identity/service"
   dependencies:
     "@atlantis-lab/nestjs-map-errors-interceptor": "npm:0.1.4"
+    "@grpc/grpc-js": "npm:1.14.7"
+    "@grpc/proto-loader": "npm:0.8.1"
     "@identity/application": "npm:0.3.1"
     "@identity/domain": "npm:0.3.1"
     "@nestjs/common": "npm:11.1.27"
@@ -4240,8 +4227,8 @@ __metadata:
     "@types/node": "npm:12.12.14"
     amqplib: "npm:^0.8.0"
     class-validator: "npm:0.15.1"
-    reflect-metadata: "npm:0.1.13"
-    rxjs: "npm:6.5.3"
+    reflect-metadata: "npm:0.2.2"
+    rxjs: "npm:7.8.2"
     typescript: "npm:5.5.4"
   languageName: unknown
   linkType: soft
@@ -5384,19 +5371,6 @@ __metadata:
     rxjs: ^7.2.0
     typeorm: ^0.2.34
   checksum: 10/ad7fe5c2f03faf0a3bc950fc20c0e21848598ead852206cadbf24c958fa60c6552ceec75fa097a5078d39ba8070e54faf0be93fbf21b673499e6e33a6260bb2d
-  languageName: node
-  linkType: hard
-
-"@nestjs/typeorm@npm:11.0.2":
-  version: 11.0.2
-  resolution: "@nestjs/typeorm@npm:11.0.2"
-  peerDependencies:
-    "@nestjs/common": ^10.0.0 || ^11.0.0
-    "@nestjs/core": ^10.0.0 || ^11.0.0
-    reflect-metadata: ^0.1.13 || ^0.2.0
-    rxjs: ^7.2.0
-    typeorm: ^0.3.0 || ^1.0.0-dev
-  checksum: 10/4f20770005a2fa7fa3e8e007ff34718882959c95b2889a3dc91b212ec222f5d89b6c962e55aaf1e1608ab1ada1d1b64d3d6c4d66f685b809bc61396ef5b0a538
   languageName: node
   linkType: hard
 
