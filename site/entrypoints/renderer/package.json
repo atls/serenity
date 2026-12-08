@@ -9,9 +9,9 @@
     "start": "yarn node dist/index.js"
   },
   "dependencies": {
+    "@apollo/client": "3.14.1",
     "@apollo/link-error": "^2.0.0-beta.3",
     "@atls/nestjs-oathkeeper": "0.1.1",
-    "@atls/next-app-with-apollo": "^0.2.67",
     "@atls/next-config-with-extract-intl-messages": "^0.0.1",
     "@atls/next-config-with-pnp-workspaces": "^0.0.1",
     "@emotion/cache": "11.14.0",
@@ -34,8 +34,6 @@
     "rxjs": "7.8.2"
   },
   "devDependencies": {
-    "@apollo/client": "3.14.1",
-    "@atls/next-app-with-provider": "^0.2.63",
     "@atls/react-auth": "^0.1.41",
     "@atls/react-locale": "^0.1.39",
     "@atls/react-user": "^0.1.40",

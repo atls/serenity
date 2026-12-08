@@ -24,6 +24,7 @@
     "react-intl": "*"
   },
   "dependencies": {
+    "@ui/page-metadata": "workspace:*",
     "next": "16.2.9"
   }
 }
