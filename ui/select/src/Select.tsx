@@ -1,4 +1,4 @@
-import RcSelect                from 'rc-select'
+import selectModule from 'rc-select'
 import type { ReactNode }      from 'react'
 import React                   from 'react'
 
@@ -7,6 +7,9 @@ import { ArrowDownIcon }       from '@ui/icons'
 import { dropdownStyles }      from './styles.js'
 import { selectRoundedStyles } from './styles.js'
 import { selectStyles }        from './styles.js'
+
+// Node exposes the CommonJS namespace; webpack selects the package's ESM entry.
+const RcSelect = 'default' in selectModule ? selectModule.default : selectModule
 
 interface SelectProps {
   [key: string]: any
@@ -25,12 +28,10 @@ export const Select = ({
 }: SelectProps) => (
   <RcSelect
     className={`${selectStyles} ${rounded ? selectRoundedStyles : ''}`}
-    // @ts-ignore
-    dropdownClassName={dropdownStyles.name}
+    dropdownClassName={dropdownStyles}
     showSearch={false}
-    multiple={multiple}
-    showArrow
-    inputIcon={<ArrowDownIcon color='#999999' width={8} height={8} />}
+    mode={multiple ? 'multiple' : undefined}
+    suffixIcon={<ArrowDownIcon color='#999999' width={8} height={8} />}
     style={invalid ? { borderColor: 'rgb(236,27,52)' } : {}}
     {...props}
   >

@@ -1,15 +1,19 @@
-import { useState }         from 'react'
+import { useEffect, useRef, useState }         from 'react'
 import { switchProp }       from 'styled-tools'
-import RcSelect             from 'rc-select'
+import selectModule from 'rc-select'
 import React                from 'react'
 
 import { ArrowForwardIcon } from '@ui/icons'
 import { SearchIcon }       from '@ui/icons'
 import styled               from '@emotion/styled'
 
+import { dropdownClassName } from './styles.js'
 import { selectSizeLarge }  from './styles.js'
 import { selectSizeNormal } from './styles.js'
 import { selectStyles }     from './styles.js'
+
+// Node exposes the CommonJS namespace; webpack selects the package's ESM entry.
+const RcSelect = 'default' in selectModule ? selectModule.default : selectModule
 
 interface IconProps {
   size: 'normal' | 'large'
@@ -56,25 +60,21 @@ const doNothing = () => {
 export const Search = ({
   children,
   size = 'normal',
-  multiple = true,
+  showArrow = true,
   defaultValue = '',
   onSearch = doNothing,
   onSelect = doNothing,
   onSelectValue,
   ...props
 }: any) => {
-  const [interval, setInterval] = useState(null)
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const [value, setValue] = useState(defaultValue)
 
-  const fetchData = (fetchValue) => {
-    if (interval) {
-      // @ts-ignore
-      clearTimeout(interval)
-      setInterval(null)
-    }
+  useEffect(() => () => clearTimeout(timer.current), [])
 
-    // @ts-ignore
-    setInterval(setTimeout(() => onSearch(fetchValue), 500))
+  const fetchData = (query: string) => {
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => onSearch(query), 500)
   }
 
   const onChange = (changValue) => setValue(changValue)
@@ -92,23 +92,23 @@ export const Search = ({
   return (
     <Container>
       <StyledSelect
-        style={selectStyles}
+        dropdownClassName={dropdownClassName}
         onSearch={fetchData}
         onSelect={onSelect}
         onChange={onChange}
-        inputIcon={
+        suffixIcon={showArrow ? (
           <ArrowForwardIcon
             width={24}
             height={24}
             onClick={() => (onSelectValue ? onSelectValue(value) : onSelect(value))}
           />
-        }
+        ) : null}
         notFoundContent=''
         defaultActiveFirstOption={false}
         value={value}
         onInputKeyDown={onKeyDown}
         showSearch
-        combobox
+        mode='combobox'
         {...props}
       >
         {children}
