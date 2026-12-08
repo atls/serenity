@@ -1,5 +1,9 @@
 {
   "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.15.0 <25"
+  },
   "workspaces": [
     "catalog/**/*",
     "collaboration/**/*",
@@ -41,7 +45,7 @@
     "typescript": "5.5.4"
   },
   "devDependencies": {
-    "@atls/code-runtime": "2.1.34",
+    "@atls/raijin": "2.1.2",
     "@jest/core": "^27.4.7",
     "@types/eslint": "^8",
     "@types/jest": "^26.0.23",
@@ -59,7 +63,7 @@
       "unplugged": true
     }
   },
-  "packageManager": "yarn@4.17.0",
+  "packageManager": "yarn@4.18.0",
   "linterIgnorePatterns": [
     "project.types.d.ts"
   ]
