@@ -20,6 +20,7 @@
     "@svgr/core": "5.5.0",
     "@types/glob": "^7",
     "@types/prettier": "^2",
+    "@types/react": "19.2.17",
     "camelcase": "6.0.0",
     "fs-extra-promise": "1.0.1",
     "glob": "^7.1.7",

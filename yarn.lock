@@ -7908,6 +7908,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/styled-system__should-forward-prop@npm:5.1.4":
+  version: 5.1.4
+  resolution: "@types/styled-system__should-forward-prop@npm:5.1.4"
+  checksum: 10/f8dafb4afc76b80092275568c7587d5f1ad1de6958efdf862ae8de621db91a94f1d26a8bd517c281aae660c6eff3f56637f0b9866105a46c708689fe232661c3
+  languageName: node
+  linkType: hard
+
 "@types/testing-library__dom@npm:*":
   version: 7.0.2
   resolution: "@types/testing-library__dom@npm:7.0.2"
@@ -8260,6 +8267,7 @@ __metadata:
     "@emotion/css": "npm:^11.7.1"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
+    "@types/react": "npm:19.2.17"
     "@types/styled-system": "npm:^5"
     "@ui/button": "workspace:0.3.1"
     "@ui/condition": "workspace:0.0.0"
@@ -8290,6 +8298,7 @@ __metadata:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@types/react": "npm:19.2.17"
+    "@types/styled-system": "npm:5.1.4"
     react: "npm:19.2.7"
     styled-system: "npm:^5.1.0"
     styled-tools: "npm:^1.7.0"
@@ -8308,6 +8317,7 @@ __metadata:
     "@styled-system/should-forward-prop": "npm:5.1.5"
     "@types/react": "npm:19.2.17"
     "@types/styled-system": "npm:5.1.4"
+    "@types/styled-system__should-forward-prop": "npm:5.1.4"
     "@ui/icons": "npm:0.1.1"
     "@ui/text": "npm:0.3.1"
     react: "npm:19.2.7"
@@ -8368,6 +8378,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@ui/condition@workspace:ui/condition"
   dependencies:
+    "@types/react": "npm:19.2.17"
     react: "npm:19.2.7"
     react-dom: "npm:19.2.7"
   peerDependencies:
@@ -8483,6 +8494,7 @@ __metadata:
     "@svgr/core": "npm:5.5.0"
     "@types/glob": "npm:^7"
     "@types/prettier": "npm:^2"
+    "@types/react": "npm:19.2.17"
     camelcase: "npm:6.0.0"
     fs-extra-promise: "npm:1.0.1"
     glob: "npm:^7.1.7"
@@ -8523,6 +8535,7 @@ __metadata:
     "@types/react": "npm:19.2.17"
     "@types/react-text-mask": "npm:^5"
     "@types/styled-system": "npm:^5.1.11"
+    "@types/styled-system__should-forward-prop": "npm:5.1.4"
     "@ui/icons": "npm:0.1.1"
     react: "npm:19.2.7"
     react-text-mask: "npm:^5.4.3"
@@ -8615,6 +8628,7 @@ __metadata:
   dependencies:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
+    "@types/react": "npm:19.2.17"
     framer-motion: "npm:12.43.0"
     global: "npm:4.4.0"
     react: "npm:19.2.7"
@@ -8633,6 +8647,7 @@ __metadata:
   dependencies:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
+    "@types/react": "npm:19.2.17"
     "@types/styled-system": "npm:^5.1.11"
     react: "npm:19.2.7"
     styled-system: "npm:^5.1.0"
@@ -8665,6 +8680,7 @@ __metadata:
   dependencies:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
+    "@types/react": "npm:19.2.17"
     "@ui/layout": "npm:0.0.5"
     react: "npm:19.2.7"
   peerDependencies:
@@ -8679,6 +8695,7 @@ __metadata:
   dependencies:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
+    "@types/react": "npm:19.2.17"
     react: "npm:19.2.7"
     react-intl: "npm:5.3.2"
   peerDependencies:
@@ -8712,6 +8729,7 @@ __metadata:
   dependencies:
     "@emotion/css": "npm:11.13.5"
     "@emotion/react": "npm:11.14.0"
+    "@types/react": "npm:19.2.17"
     "@ui/icons": "npm:0.1.1"
     rc-select: "npm:14.16.8"
     react: "npm:19.2.7"
