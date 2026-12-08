@@ -1,19 +1,17 @@
-import { NestFactory }   from '@nestjs/core'
-import { serverOptions } from '@protos/portfolio'
+import type { GrpcOptions } from '@nestjs/microservices'
 
-import { ServiceModule } from './module.js'
+import { NestFactory }      from '@nestjs/core'
 
-declare const module: any
+import { serverOptions }    from '@protos/portfolio'
+
+import { ServiceModule }    from './module.js'
 
 const bootstrap = async () => {
-  const app = await NestFactory.createMicroservice(ServiceModule, serverOptions as any)
-
-  await app.listenAsync()
-
-  if (module.hot) {
-    module.hot.accept()
-    module.hot.dispose(() => app.close())
-  }
+  const app = await NestFactory.createMicroservice<GrpcOptions>(
+    ServiceModule,
+    serverOptions as GrpcOptions
+  )
+  await app.listen()
 }
 
-bootstrap()
+void bootstrap()
