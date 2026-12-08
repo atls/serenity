@@ -1,6 +1,8 @@
-const { existsSync } = require('node:fs')
-const { join } = require('node:path')
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+import { createRequire } from 'node:module'
 
+const require = createRequire(import.meta.url)
 const { withExtractIntlMessages } = require('@atls/next-config-with-extract-intl-messages')
 const withPlugins = require('next-compose-plugins')
 const withImages = require('next-images')
@@ -18,7 +20,7 @@ const withWorkspaces = (() => {
 
 const nextConfig = {
   output: 'standalone',
-  outputFileTracingRoot: join(__dirname, '../../..'),
+  outputFileTracingRoot: join(import.meta.dirname, '../../..'),
   experimental: {
     externalDir: true,
     workerThreads: true,
@@ -41,7 +43,7 @@ const nextConfig = {
   },
 }
 
-module.exports = withPlugins(
+export default withPlugins(
   [withWorkspaces, withExtractIntlMessages, withImages, withFonts],
   nextConfig
 )
