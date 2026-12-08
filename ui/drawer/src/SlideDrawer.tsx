@@ -7,8 +7,7 @@ import { color }        from 'styled-system'
 import { layout }       from 'styled-system'
 import { position }     from 'styled-system'
 import React            from 'react'
-import ScrollLock       from 'react-scrolllock'
-import document         from 'global/document.js'
+import { RemoveScroll } from 'react-remove-scroll'
 
 import styled           from '@emotion/styled'
 
@@ -25,12 +24,12 @@ const variants = {
       },
     },
   },
-  hidden: ({ direction }) => ({
+  hidden: (direction: string) => ({
     y: direction === 'top' ? '-100%' : '100%',
     opacity: 0,
     transition: {
       duration: 0.3,
-      ease: 'linear',
+      ease: 'linear' as const,
     },
   }),
 }
@@ -94,7 +93,7 @@ export const SlideDrawer = ({
 
     if (visible || close) {
       return createPortal(
-        <ScrollLock isActive={lockScroll}>
+        <RemoveScroll forwardProps enabled={lockScroll}>
           <StyledContainer
             animate={open ? 'visible' : 'hidden'}
             variants={variants}
@@ -104,7 +103,7 @@ export const SlideDrawer = ({
           >
             {children}
           </StyledContainer>
-        </ScrollLock>,
+        </RemoveScroll>,
         document.body
       )
     }

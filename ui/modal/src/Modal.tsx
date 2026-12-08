@@ -1,10 +1,8 @@
 import { motion }       from 'framer-motion'
 import type { ReactNode } from 'react'
-import { useRef }       from 'react'
 import { createPortal } from 'react-dom'
 import React            from 'react'
-import ScrollLock       from 'react-scrolllock'
-import document         from 'global/document.js'
+import { RemoveScroll } from 'react-remove-scroll'
 
 import styled           from '@emotion/styled'
 
@@ -40,27 +38,25 @@ interface ModalProps {
 }
 
 export const Modal = ({ children, visible = false, onClose, opacity = 'large' }: ModalProps) => {
-  const node = useRef(null)
   if (typeof window !== 'undefined') {
-    const handleClick = (event) => {
-      if (!(node.current && node.current.children[0].contains(event.target))) {
+    const handleClick = (event: React.MouseEvent<HTMLElement>) => {
+      if (event.target === event.currentTarget) {
         onClose?.()
       }
     }
 
     if (visible) {
       return createPortal(
-        <ScrollLock>
+        <RemoveScroll forwardProps>
           <StyledContainer
             onClick={handleClick}
             animate={visible ? 'visible' : 'hidden'}
             variants={variants}
             backdrop={opacity}
-            ref={node}
           >
             {children}
           </StyledContainer>
-        </ScrollLock>,
+        </RemoveScroll>,
         document.body
       )
     }

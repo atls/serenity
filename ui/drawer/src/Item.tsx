@@ -42,7 +42,7 @@ export const Item = withRouter(({ router, href, children, icon, onClick, ...prop
     aria-current={router.pathname === href ? 'page' : undefined}
     onClick={
       onClick ||
-      ((event) => {
+      ((event: React.MouseEvent<HTMLAnchorElement>) => {
         event.preventDefault()
 
         if (router) {
