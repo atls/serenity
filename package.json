@@ -21,7 +21,8 @@
     "email/**/*",
     "ui/**/*",
     "types/**/*",
-    "backend/**/*"
+    "backend/**/*",
+    "testing/*"
   ],
   "scripts": {
     "seed:local": "bash ./devops/seed/apply.local.seed.sh"

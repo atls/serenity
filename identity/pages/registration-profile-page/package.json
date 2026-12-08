@@ -9,8 +9,8 @@
     "react-helmet": "^5.2.0"
   },
   "devDependencies": {
-    "@emotion/react": "^11.7.1",
-    "@emotion/styled": "^11.6.0",
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
     "@testing-library/react": "9.5.0",
     "@ui/button": "workspace:ui/button",
     "@ui/icons": "workspace:ui/icons",

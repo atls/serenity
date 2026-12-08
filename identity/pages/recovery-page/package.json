@@ -10,8 +10,8 @@
   },
   "devDependencies": {
     "@atls/next-identity-integration": "^0.0.8",
-    "@emotion/react": "^11.7.1",
-    "@emotion/styled": "^11.6.0",
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
     "@identity/recovery-fragment": "workspace:identity/fragments/recovery-fragment",
     "@ui/icons": "workspace:ui/icons",
     "@ui/layout": "workspace:ui/layout",

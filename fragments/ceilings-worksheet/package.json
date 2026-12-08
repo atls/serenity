@@ -17,5 +17,9 @@
   },
   "devDependencies": {
     "@testing-library/react": "^11.2.7"
+  },
+  "exports": {
+    ".": "./src/index.tsx",
+    "./messages": "./src/messages.ts"
   }
 }
