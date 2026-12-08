@@ -13,13 +13,22 @@ import { MikroORM }     from '@mikro-orm/core'
 import { Test }         from '@nestjs/testing'
 
 it('adopts populated sending storage and initializes a fresh database without replaying destructive migrations', async (t) => {
+  const bindir = execFileSync('pg_config', ['--bindir'], { encoding: 'utf8' }).trim()
   const root = await mkdtemp(join(tmpdir(), 'mailer-'))
   t.after(() => rm(root, { recursive: true, force: true }))
   const data = join(root, 'pg')
   const socket = join(root, 'socket')
   await mkdir(socket)
-  execFileSync('initdb', ['-D', data, '-U', 'mailer_test', '-A', 'trust', '--no-locale'])
-  execFileSync('pg_ctl', [
+  execFileSync(join(bindir, 'initdb'), [
+    '-D',
+    data,
+    '-U',
+    'mailer_test',
+    '-A',
+    'trust',
+    '--no-locale',
+  ])
+  execFileSync(join(bindir, 'pg_ctl'), [
     '-D',
     data,
     '-l',
@@ -31,11 +40,11 @@ it('adopts populated sending storage and initializes a fresh database without re
   ])
   try {
     for (const database of ['fresh', 'existing']) {
-      execFileSync('createdb', ['-h', socket, '-U', 'mailer_test', database])
+      execFileSync(join(bindir, 'createdb'), ['-h', socket, '-U', 'mailer_test', database])
       // A private socket and cluster, never the developer's configured DB_HOST.
       const sql = (query: string) =>
         execFileSync(
-          'psql',
+          join(bindir, 'psql'),
           [
             '-XAt',
             '-v',
@@ -92,6 +101,6 @@ it('adopts populated sending storage and initializes a fresh database without re
       }
     }
   } finally {
-    execFileSync('pg_ctl', ['-D', data, '-m', 'fast', '-w', 'stop'])
+    execFileSync(join(bindir, 'pg_ctl'), ['-D', data, '-m', 'fast', '-w', 'stop'])
   }
 })
