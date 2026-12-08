@@ -1,11 +1,11 @@
-import { useTheme }  from '@emotion/react'
+import type { IconProps } from '../icons.interfaces.js'
 
-/* eslint-disable */
-import React         from 'react'
-
-import { IconProps } from '../icons.interfaces.js'
+import { useTheme }       from '@emotion/react'
+import React              from 'react'
 export const ArrowBackwardIcon = (props: IconProps) => {
-  const theme: any = useTheme()
+  const theme: {
+    colors?: Readonly<Record<string, string>>
+  } = useTheme()
   return (
     <svg
       width='1em'
@@ -37,7 +37,7 @@ export const ArrowBackwardIcon = (props: IconProps) => {
           y={-28}
           width={80}
           height={80}
-          fill={theme?.colors?.[props.color] || props.color || '#999999'}
+          fill={(props.color && theme.colors?.[props.color]) || props.color || '#999999'}
         />
       </g>
     </svg>

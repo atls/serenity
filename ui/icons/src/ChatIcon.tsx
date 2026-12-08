@@ -1,11 +1,11 @@
-import { useTheme }  from '@emotion/react'
+import type { IconProps } from '../icons.interfaces.js'
 
-/* eslint-disable */
-import React         from 'react'
-
-import { IconProps } from '../icons.interfaces.js'
+import { useTheme }       from '@emotion/react'
+import React              from 'react'
 export const ChatIcon = (props: IconProps) => {
-  const theme: any = useTheme()
+  const theme: {
+    colors?: Readonly<Record<string, string>>
+  } = useTheme()
   return (
     <svg
       width='1em'
