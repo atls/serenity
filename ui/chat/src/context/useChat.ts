@@ -1,3 +1,4 @@
+import type { ActiveChat } from '../discussion.interfaces.js'
 import { useCallback } from 'react'
 import { useContext }  from 'react'
 import { useEffect }   from 'react'
@@ -15,12 +16,12 @@ export const useChat = (id: string) => {
   }
 
   const [visible, setVisible] = useState(false)
-  const [activeChat, setActiveChat] = useState('')
+  const [activeChat, setActiveChat] = useState<ActiveChat>({})
 
   useEffect(() => {
-    const update = (visibleChat: boolean, active?: string) => {
+    const update = (visibleChat: boolean, active?: ActiveChat) => {
       setVisible(visibleChat)
-      setActiveChat(active ?? '')
+      setActiveChat(active ?? {})
     }
     store.addListener(id, update)
 
@@ -32,7 +33,7 @@ export const useChat = (id: string) => {
   const open = useMemo(() => store.open.bind(store, id), [id, store])
   const close = useMemo(() => store.close.bind(store, id), [id, store])
   const openChat = useCallback(
-    (recipientId: string) => store.openChat(id, recipientId),
+    (recipient: ActiveChat) => store.openChat(id, recipient),
     [id, store]
   )
 

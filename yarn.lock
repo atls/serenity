@@ -429,15 +429,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@atlantis-lab/react-user@npm:0.1.10":
-  version: 0.1.10
-  resolution: "@atlantis-lab/react-user@npm:0.1.10"
-  peerDependencies:
-    react: ^16.13.1
-  checksum: 10/ae8b808602b83eadd23bcd3981563f33f57f8fb0ce21ab488246f1dbe8d31554822a7752ae42ede58f81854a96262f6ef72ffd626a8712016ee99fc9e021d123
-  languageName: node
-  linkType: hard
-
 "@atls/nestjs-dataloader@npm:0.0.14":
   version: 0.0.14
   resolution: "@atls/nestjs-dataloader@npm:0.0.14"
@@ -3444,7 +3435,7 @@ __metadata:
   dependencies:
     "@apollo/client": "npm:3.14.1"
     "@apollo/react-testing": "npm:4.0.0"
-    "@atlantis-lab/react-user": "npm:0.1.10"
+    "@atls/react-user": "npm:^0.1.40"
     "@testing-library/react": "npm:9.5.0"
     "@types/react": "npm:19.2.17"
     "@ui/chat": "npm:0.0.1"

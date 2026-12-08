@@ -6,6 +6,7 @@
   "main": "src/index.tsx",
   "dependencies": {
     "@apollo/client": "3.14.1",
+    "@atls/react-user": "^0.1.40",
     "graphql": "^16.3.0",
     "graphql-tag": "^2.10.0",
     "react": "19.2.7",
@@ -13,7 +14,6 @@
   },
   "devDependencies": {
     "@apollo/react-testing": "4.0.0",
-    "@atlantis-lab/react-user": "0.1.10",
     "@testing-library/react": "9.5.0",
     "@types/react": "19.2.17",
     "@ui/chat": "0.0.1",
