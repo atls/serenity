@@ -1,3 +1,6 @@
+import type { IntlShape } from 'react-intl'
+import type { Reply, ReplyFragmentProps } from './reply.interfaces.js'
+import type { useCreate } from './useCreate.js'
 import { WithUser as BaseWithUser }       from '@atls/react-user'
 import { WithoutUser as BaseWithoutUser } from '@atls/react-user'
 import type { ComponentType }             from 'react'
@@ -27,17 +30,26 @@ import messages              from './messages.js'
 const WithUser = BaseWithUser as ComponentType<PropsWithChildren>
 const WithoutUser = BaseWithoutUser as ComponentType<PropsWithChildren>
 
+type ViewProps = Partial<ReturnType<typeof useCreate>> & Pick<ReplyFragmentProps, 'profile' | 'ownerName' | 'status'> & {
+  intl: IntlShape
+  activeFilter?: string
+  onFilterReplies?: (key: string) => void
+  onOpenSpecialist?: (id: string) => void
+  onRegistration?: () => void
+  onLogin?: () => void
+}
+
 export const ProjectReply = ({
   intl,
   message,
   profile = {},
-  replies,
+  replies = [],
   loading,
-  errors,
-  comments,
+  errors = {},
+  comments = {},
   visible,
-  status,
-  ownerName,
+  status = '',
+  ownerName = {},
   replyChooseData,
   activeFilter,
   onChangeMessage,
@@ -53,7 +65,7 @@ export const ProjectReply = ({
   onAcceptProject,
   onRejectProject,
   onFilterReplies,
-}: any) => (
+}: ViewProps) => (
   <>
     <WithUser>
       {profile && (profile.type === 'specialist' || profile.type === 'owner') && (
@@ -133,7 +145,7 @@ export const ProjectReply = ({
                     <Row>
                       <Layout>
                         <Avatar
-                          src={profile.photo && profile.photo.url}
+                          src={profile.photo?.url}
                           width={56}
                           height={56}
                           color='alto'
@@ -196,11 +208,7 @@ export const ProjectReply = ({
                                       width={index === 0 ? 56 : 32}
                                       height={index === 0 ? 56 : 32}
                                       color='alto'
-                                      src={
-                                        (replyMessage.author.photo &&
-                                          replyMessage.author.photo.url) ||
-                                        null
-                                      }
+                                      src={replyMessage.author.photo?.url}
                                     />
                                   </Layout>
                                   <Layout flexBasis={13} />
@@ -236,7 +244,7 @@ export const ProjectReply = ({
                                               as={replyMessage.member ? Link : Text}
                                               onClick={() => {
                                                 if (replyMessage.member) {
-                                                  onOpenSpecialist(replyMessage.member.id)
+                                                  onOpenSpecialist?.(replyMessage.member.id)
                                                 }
                                               }}
                                             >
@@ -249,7 +257,7 @@ export const ProjectReply = ({
                                           </Layout>
                                           {index === 0 &&
                                             replyMessage.member &&
-                                            replyMessage.member.specialisation.main && (
+                                            replyMessage.member.specialisation?.main && (
                                               <Layout alignItems='center'>
                                                 <Layout>
                                                   <Text
@@ -257,13 +265,13 @@ export const ProjectReply = ({
                                                     lineHeight='medium'
                                                     wordBreak='break-word'
                                                   >
-                                                    {replyMessage.member.specialisation.main
+                                                    {replyMessage.member.specialisation?.main
                                                       .map((item) => item.name)
                                                       .join(', ')}
                                                   </Text>
                                                 </Layout>
                                                 <Layout>
-                                                  {replyMessage.member.specialisation.additional &&
+                                                  {replyMessage.member.specialisation?.additional &&
                                                     replyMessage.member.specialisation
                                                       .additional[0] && (
                                                       <Box
@@ -277,7 +285,7 @@ export const ProjectReply = ({
                                                         <Text
                                                           color='silver'
                                                           fontWeight='medium'
-                                                        >{`+${replyMessage.member.specialisation.additional.length}`}</Text>
+                                                        >{`+${replyMessage.member.specialisation?.additional.length}`}</Text>
                                                       </Box>
                                                     )}
                                                 </Layout>
@@ -296,8 +304,8 @@ export const ProjectReply = ({
                                               status === 'completed'
                                             }
                                             value={reply.status}
-                                            onChange={(value) =>
-                                              onChangeStatus(value, status, {
+                                            onChange={(value: string) =>
+                                              onChangeStatus?.(value, status, {
                                                 photo: replyMessage.author.photo,
                                                 personalInformation:
                                                   replyMessage.author.personalInformation,
@@ -375,13 +383,13 @@ export const ProjectReply = ({
                               width={32}
                               height={32}
                               color='alto'
-                              src={(profile.photo && profile.photo.url) || null}
+                              src={profile.photo?.url}
                             />
                           }
                           value={comments[reply.id]}
                           placeholder={intl.formatMessage(messages.commentPlaceholder)}
-                          onChange={(value) => onChangeComment(value, reply.id)}
-                          onEnter={() => onSaveComment(reply.id)}
+                          onChange={(value: string) => onChangeComment?.(value, reply.id)}
+                          onEnter={() => onSaveComment?.(reply.id)}
                         />
                       </Layout>
                       <Layout flexBasis={24} />
@@ -398,7 +406,7 @@ export const ProjectReply = ({
                       <Layout>
                         <SidebarLink
                           active={activeFilter === ''}
-                          onClick={() => onFilterReplies('')}
+                          onClick={() => onFilterReplies?.('')}
                         >
                           {intl.formatMessage(messages.allResponsesSidebar)}
                         </SidebarLink>
@@ -407,7 +415,7 @@ export const ProjectReply = ({
                       <Layout>
                         <SidebarLink
                           active={activeFilter === 'new'}
-                          onClick={() => onFilterReplies('new')}
+                          onClick={() => onFilterReplies?.('new')}
                         >
                           {intl.formatMessage(messages.newResponsesSidebar)}
                         </SidebarLink>
@@ -416,7 +424,7 @@ export const ProjectReply = ({
                       <Layout>
                         <SidebarLink
                           active={activeFilter === 'candidate'}
-                          onClick={() => onFilterReplies('candidate')}
+                          onClick={() => onFilterReplies?.('candidate')}
                         >
                           {intl.formatMessage(messages.candidatesSidebar)}
                         </SidebarLink>
@@ -425,7 +433,7 @@ export const ProjectReply = ({
                       <Layout>
                         <SidebarLink
                           active={activeFilter === 'denied'}
-                          onClick={() => onFilterReplies('denied')}
+                          onClick={() => onFilterReplies?.('denied')}
                         >
                           {intl.formatMessage(messages.deniedSidebar)}
                         </SidebarLink>

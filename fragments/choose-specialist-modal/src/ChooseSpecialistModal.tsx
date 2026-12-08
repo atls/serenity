@@ -17,7 +17,7 @@ interface ChooseSpecialistProps {
   visible?: boolean
   onClose?: () => void
   onSave?: () => void
-  data?: { photo?: { url: string }; personalInformation?: { firstName: string; lastName: string } }
+  data?: { photo?: { url: string } | null; personalInformation?: { firstName: string; lastName: string } }
 }
 
 export const ChooseSpecialistModal = ({ intl, visible, onClose, onSave, data = {} }: ChooseSpecialistProps) => (
@@ -53,7 +53,7 @@ export const ChooseSpecialistModal = ({ intl, visible, onClose, onSave, data = {
         alignItems='center'
       >
         <Layout>
-          <Avatar src={data.photo && data.photo.url} width={56} height={56} color='alto' />
+          <Avatar src={data.photo?.url} width={56} height={56} color='alto' />
         </Layout>
         <Layout flexBasis={16} />
         <Layout>

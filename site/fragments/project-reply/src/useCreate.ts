@@ -1,3 +1,5 @@
+import { initialState, reducer } from './reply.reducer.js'
+import type { Reply, ReplyAuthor, ReplyMessage } from './reply.interfaces.js'
 /* eslint-disable no-else-return */
 import { useCallback } from 'react'
 import { useEffect }   from 'react'
@@ -100,68 +102,26 @@ const rejectMutation = gql`
   }
 `
 
-const initialState = {
-  comments: {},
-  message: '',
-  replies: [],
-  activeId: '',
-}
-
-const reducer = (state, action) => {
-  if (action.type === 'CHANGE') {
-    return {
-      ...state,
-      [action.field]: action.value,
-    }
-  } else if (action.type === 'CHANGE_COMMENTS') {
-    return {
-      ...state,
-      comments: { ...state.comments, [action.id]: action.value },
-    }
-  } else if (action.type === 'LOAD') {
-    const comments = {}
-    const { length } = Object.keys(state.comments)
-    if (length === 0) {
-      action.replies.forEach((item) => {
-        comments[item.id] = ''
-      })
-    }
-
-    return {
-      ...state,
-      replies: action.replies,
-      comments: length === 0 ? comments : state.comments,
-    }
-  }
-
-  return state
-}
-
-export const useCreate = (projectId, replies) => {
+export const useCreate = (projectId: string, replies?: Reply[]) => {
   const [state, dispatch] = useReducer(reducer, initialState)
   const [visible, setVisible] = useState(false)
-  const [replyChooseData, setReplyChooseData]: any = useState({})
+  const [replyChooseData, setReplyChooseData] = useState<(ReplyAuthor & { id: string }) | undefined>()
 
   useEffect(() => {
-    if (replies && replies[0]) {
-      dispatch({
-        type: 'LOAD',
-        replies,
-      })
-    }
+    if (replies) dispatch({ type: 'LOAD', replies })
   }, [replies])
 
   const onChangeMessage = useCallback(
-    (value) => dispatch({ type: 'CHANGE', field: 'message', value }),
+    (value: string) => dispatch({ type: 'MESSAGE', value }),
     []
   )
 
   const onChangeComment = useCallback(
-    (value, id) => dispatch({ type: 'CHANGE_COMMENTS', id, value }),
+    (value: string, id: string) => dispatch({ type: 'COMMENT', id, value }),
     []
   )
 
-  const [onSaveMessage, { data: messageData, loading }] = useMutation<any>(messageMutation, {
+  const [onSaveMessage, { data: messageData, loading }] = useMutation<{ addProjectReply?: { result?: Reply } }>(messageMutation, {
     variables: {
       input: {
         projectId,
@@ -170,23 +130,25 @@ export const useCreate = (projectId, replies) => {
     },
   })
 
-  const [saveComment, { data: commentData }] = useMutation<any>(commentMutation)
+  const [saveComment, { data: commentData }] = useMutation<{ addReplyMessage?: { result?: ReplyMessage; errors?: { message?: string } } }>(commentMutation)
 
-  const onSaveComment = (id) => {
-    dispatch({ type: 'CHANGE', field: 'activeId', value: id })
-    saveComment({
+  const onSaveComment = async (id: string) => {
+    const sent = state.comments[id] ?? ''
+    const { data } = await saveComment({
       variables: {
         input: {
           replyId: id,
-          message: state.comments[id],
+          message: sent,
         },
       },
     })
+    const result = data?.addReplyMessage?.result
+    if (result) dispatch({ type: 'COMMENT_SAVED', id, sent, result })
   }
 
-  const [changeStatus] = useMutation<any>(statusMutation)
+  const [changeStatus] = useMutation(statusMutation)
 
-  const onChangeStatus = (value, status, replyData) => {
+  const onChangeStatus = (value: string, status: string, replyData: ReplyAuthor & { id: string }) => {
     if (status === 'draft' || status === 'published') {
       if (value === 'chosen') {
         setReplyChooseData(replyData)
@@ -204,10 +166,10 @@ export const useCreate = (projectId, replies) => {
     }
   }
 
-  const [chooseSpecialist, { data: chooseData }] = useMutation<any>(chooseMutation, {
+  const [chooseSpecialist, { data: chooseData }] = useMutation(chooseMutation, {
     variables: {
       input: {
-        replyId: replyChooseData.id,
+        replyId: replyChooseData?.id,
       },
     },
     refetchQueries: ['Me'],
@@ -219,7 +181,7 @@ export const useCreate = (projectId, replies) => {
 
   const closeChooseSpecialist = () => setVisible(false)
 
-  const [onAcceptProject] = useMutation<any>(acceptMutation, {
+  const [onAcceptProject] = useMutation(acceptMutation, {
     variables: {
       input: {
         projectId,
@@ -228,7 +190,7 @@ export const useCreate = (projectId, replies) => {
     refetchQueries: ['Me', 'Projects'],
   })
 
-  const [onRejectProject] = useMutation<any>(rejectMutation, {
+  const [onRejectProject] = useMutation(rejectMutation, {
     variables: {
       input: {
         projectId,
@@ -254,31 +216,7 @@ export const useCreate = (projectId, replies) => {
     }
   }, [responseMessage])
 
-  useEffect(() => {
-    if (responseComment && responseComment.result) {
-      dispatch({
-        type: 'CHANGE',
-        field: 'comments',
-        value: {
-          ...state.comments,
-          [state.activeId]: '',
-        },
-      })
-
-      dispatch({
-        type: 'LOAD',
-        replies: state.replies.map((item) => {
-          if (item.id === state.activeId) {
-            item.discussion.messages.push(responseComment.result)
-          }
-          return item
-        }),
-      })
-    }
-  }, [responseComment, state.activeId, state.comments, state.replies])
-
-  const errors =
-    (responseMessage && responseMessage.errors) || (responseComment && responseComment.errors) || {}
+  const errors = responseComment?.errors ?? {}
 
   return {
     ...state,
