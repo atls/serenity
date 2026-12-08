@@ -7,7 +7,7 @@ import { useState }    from 'react'
 import { ChatContext } from './ChatContext.js'
 import { ChatStore }   from './ChatStore.js'
 
-export const useChat = (id) => {
+export const useChat = (id: string) => {
   const store: ChatStore = useContext(ChatContext)
 
   if (!store) {
@@ -18,20 +18,21 @@ export const useChat = (id) => {
   const [activeChat, setActiveChat] = useState('')
 
   useEffect(() => {
-    store.addListener(id, (visibleChat, active) => {
+    const update = (visibleChat: boolean, active?: string) => {
       setVisible(visibleChat)
-      setActiveChat(active)
-    })
+      setActiveChat(active ?? '')
+    }
+    store.addListener(id, update)
 
     return () => {
-      store.removeListener(id, setVisible)
+      store.removeListener(id, update)
     }
   }, [id, store])
 
   const open = useMemo(() => store.open.bind(store, id), [id, store])
   const close = useMemo(() => store.close.bind(store, id), [id, store])
   const openChat = useCallback(
-    (recipientId) => store.openChat.bind(store, id, recipientId)(),
+    (recipientId: string) => store.openChat(id, recipientId),
     [id, store]
   )
 

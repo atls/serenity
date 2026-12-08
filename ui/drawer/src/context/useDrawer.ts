@@ -6,7 +6,7 @@ import { useState }      from 'react'
 import { DrawerContext } from './DrawerContext.js'
 import { DrawerStore }   from './DrawerStore.js'
 
-export const useDrawer = (id) => {
+export const useDrawer = (id: string) => {
   const store: DrawerStore = useContext(DrawerContext)
 
   if (!store) {
