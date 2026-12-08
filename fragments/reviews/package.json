@@ -13,6 +13,7 @@
     "react": "19.2.7"
   },
   "devDependencies": {
-    "@testing/fragment-dom": "workspace:*"
+    "@testing/fragment-dom": "workspace:*",
+    "@types/react": "19.2.17"
   }
 }

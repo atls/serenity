@@ -11,6 +11,7 @@
     "@atls/next-identity-integration": "^0.0.8",
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
+    "@types/react": "19.2.17",
     "@ui/button": "workspace:ui/button",
     "@ui/input": "workspace:ui/input",
     "@ui/layout": "workspace:ui/layout",

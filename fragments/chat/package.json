@@ -15,6 +15,7 @@
     "@apollo/react-testing": "4.0.0",
     "@atlantis-lab/react-user": "0.1.10",
     "@testing-library/react": "9.5.0",
+    "@types/react": "19.2.17",
     "@ui/chat": "0.0.1",
     "@ui/drawer": "0.3.1",
     "@ui/theme": "0.0.5"

@@ -14,6 +14,7 @@
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
     "@testing-library/react": "9.3.2",
+    "@types/react": "19.2.17",
     "@ui/avatar": "0.0.1",
     "@ui/divider": "0.0.1",
     "@ui/icons": "0.1.1",
