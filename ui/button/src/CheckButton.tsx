@@ -5,7 +5,7 @@ import { Text }      from '@ui/text'
 
 import { Button }    from './Button.js'
 
-export const CheckButton = ({ active = false, name, text, onClick }) => (
+export const CheckButton = ({ active = false, name, text, onClick }: { active?: boolean; name: string; text: React.ReactNode; onClick: (name: string) => void }) => (
   <Button
     size='huge'
     borderRadius='4px'

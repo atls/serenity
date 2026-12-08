@@ -26,9 +26,9 @@ const StyledText = styled.p(({ theme }: any) => ({
   marginTop: 18,
 }))
 
-export const ReadMore = ({ text, activeTitle, inactiveTitle = '' }) => {
+export const ReadMore = ({ text, activeTitle, inactiveTitle = '' }: { text: string; activeTitle: string; inactiveTitle?: string }) => {
   const [active, setActive] = useState(false)
-  const index = text.slice(450).indexOf('.', '!', '?')
+  const index = text.slice(450).indexOf('.')
 
   if (index === -1) return <StyledText>{text}</StyledText>
 

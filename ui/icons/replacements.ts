@@ -14,8 +14,8 @@
  * />
  * */
 
-const getReplacement = (...themeProps) =>
-  (color) => ({
+const getReplacement = (...themeProps: string[]) =>
+  (color: string) => ({
     [color]: `{(theme?.colors${themeProps.reduce(
       (str, prop) => `${str}.${prop}`,
       ''

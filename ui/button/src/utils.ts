@@ -25,7 +25,7 @@ export const combinePureChildren = (children: ReactNode): ReactNode[] => {
 
 export const divideChildren = (
   children: ReactNode,
-  Wrapper,
+  Wrapper: React.ElementType<{ children?: ReactNode }>,
   props = {}
 ): ReactNode | ReactNode[] => {
   if (Children.count(children) > 1) {

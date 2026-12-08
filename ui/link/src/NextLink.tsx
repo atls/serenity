@@ -30,7 +30,7 @@ export const NextLink = withRouter(({ router, href, children, ...props }: NextLi
   <BaseLink
     {...props}
     href={href}
-    onClick={(event) => {
+    onClick={(event: React.MouseEvent<HTMLAnchorElement>) => {
       event.preventDefault()
 
       if (router) {
@@ -47,7 +47,7 @@ export const NextNavLink = withRouter(({ router, href, children, ...props }: Nex
     {...props}
     href={href}
     active={router && router.pathname === href}
-    onClick={(event) => {
+    onClick={(event: React.MouseEvent<HTMLAnchorElement>) => {
       event.preventDefault()
 
       if (router) {
@@ -69,7 +69,7 @@ export const NextSidebarLink = withRouter(({
     {...props}
     href={href}
     active={router && router.asPath === href}
-    onClick={(event) => {
+    onClick={(event: React.MouseEvent<HTMLAnchorElement>) => {
       event.preventDefault()
 
       if (router && href) {
