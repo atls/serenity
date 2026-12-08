@@ -2,9 +2,8 @@
 /* eslint-disable no-underscore-dangle */
 
 import { withApollo }         from '@atls/next-app-with-apollo'
-import { withHelmet }         from '@atls/next-app-with-helmet'
 import App                    from 'next/app'
-import compose                from 'recompose/compose'
+import { compose } from 'recompose'
 
 import { ChatProvider }       from '@ui/chat'
 import { ThemeProvider }      from '@ui/theme'
@@ -53,7 +52,6 @@ export const withProviders = compose(
     Provider: ThemeProvider,
     injectGlobalStyles,
   }),
-  withHelmet(),
   withProvider(ChatProvider)
 )
 

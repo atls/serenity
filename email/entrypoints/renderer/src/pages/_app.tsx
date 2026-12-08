@@ -1,5 +1,5 @@
 import App                    from 'next/app'
-import compose                from 'recompose/compose'
+import { compose } from 'recompose'
 
 import { ThemeProvider }      from '@ui/theme'
 import { injectGlobalStyles } from '@ui/theme'
