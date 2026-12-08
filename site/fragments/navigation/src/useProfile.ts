@@ -1,6 +1,5 @@
-import { useEffect } from 'react'
-import { useState }  from 'react'
-import gql           from 'graphql-tag'
+import type { NavigationProfile } from './navigation.interfaces.js'
+import { gql } from 'graphql-tag'
 
 import { useQuery }  from '@apollo/client/react/index.js'
 
@@ -29,23 +28,22 @@ export const query = gql`
   }
 `
 
-export const useProfile = () => {
-  const [state, setProfile] = useState({})
-  const { data = {} }: any = useQuery(query)
+interface ProfileQuery {
+  me?: {
+    profile?: { type: string; personalInformation: { firstName: string }; photo?: NavigationProfile['photo'] }
+    member?: { interaction: { formOfWork: string; name: string }; account?: NavigationProfile['account'] }
+  }
+}
 
-  useEffect(() => {
-    if (data.me && data.me.profile) {
-      setProfile({
-        name:
-          data.me.member && data.me.member.interaction.formOfWork === 'company'
-            ? data.me.member.interaction.name
-            : data.me.profile.personalInformation.firstName,
-        account: data.me.member && data.me.member.account,
-        type: data.me.profile.type,
-        photo: data.me.profile.photo,
-      })
-    }
-  }, [data.me])
-
-  return state
+export const useProfile = (): NavigationProfile => {
+  const { data } = useQuery<ProfileQuery>(query)
+  const me = data?.me
+  if (!me?.profile) return {}
+  return {
+    name: me.member?.interaction.formOfWork === 'company'
+      ? me.member.interaction.name : me.profile.personalInformation.firstName,
+    account: me.member?.account,
+    type: me.profile.type,
+    photo: me.profile.photo,
+  }
 }
