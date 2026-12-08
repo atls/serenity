@@ -13,7 +13,7 @@ import { Text }        from '@ui/text'
 
 import messages        from './messages.js'
 
-const ceilingTypes = {
+const ceilingTypes: Record<string, { id: string; name: string; children: { id: string; name: string }[] }> = {
   stretch: {
     id: 'stretch',
     name: 'Натяжной потолок',
@@ -62,7 +62,7 @@ export const CeilingsWorksheet = ({
             <Select
               optionLabelProp='label'
               value={ceilingType.group}
-              onChange={(value) => onChangeCeilingType('group', value)}
+              onChange={(value: string) => onChangeCeilingType('group', value)}
               placeholder={intl.formatMessage(messages.ceilingTypePlaceholder)}
             >
               {Object.keys(ceilingTypes).map((item) => (
@@ -81,7 +81,7 @@ export const CeilingsWorksheet = ({
             <Select
               optionLabelProp='label'
               value={ceilingType.type}
-              onChange={(value) => onChangeCeilingType('type', value)}
+              onChange={(value: string) => onChangeCeilingType('type', value)}
               placeholder={intl.formatMessage(messages.ceilingTypePlaceholder)}
               disabled={!ceilingType.group}
             >
@@ -113,7 +113,7 @@ export const CeilingsWorksheet = ({
               type='number'
               min={0}
               value={size.length || ''}
-              onChange={(value) => onChangeSize('length', value)}
+              onChange={(value: string) => onChangeSize('length', value)}
               placeholder={intl.formatMessage(messages.length)}
               addonAfter={intl.formatMessage(messages.sizeMeter)}
             />
@@ -124,7 +124,7 @@ export const CeilingsWorksheet = ({
               type='number'
               min={0}
               value={size.width || ''}
-              onChange={(value) => onChangeSize('width', value)}
+              onChange={(value: string) => onChangeSize('width', value)}
               placeholder={intl.formatMessage(messages.width)}
               addonAfter={intl.formatMessage(messages.sizeMeter)}
             />
