@@ -1,11 +1,17 @@
-import Trigger from 'rc-trigger'
+import triggerModule from 'rc-trigger'
+import type { TriggerProps } from 'rc-trigger'
 import type { ReactNode } from 'react'
 import React   from 'react'
 
 import styled  from '@emotion/styled'
 
+function resolveTrigger(entry: React.ComponentType<TriggerProps> | { default: React.ComponentType<TriggerProps> }) {
+  return 'default' in entry ? entry.default : entry
+}
+const Trigger = resolveTrigger(triggerModule)
+
 interface DropdownItemProps {
-  menu?: any
+  menu?: ReactNode
   children?: ReactNode
 }
 
@@ -15,7 +21,7 @@ const DropdownItemStyled = styled.div({
   position: 'relative',
 })
 
-export const DropdownTrigger = ({ menu = {}, children }: DropdownItemProps) => (
+export const DropdownTrigger = ({ menu = null, children }: DropdownItemProps) => (
   <Trigger action={['click']} popup={menu} destroyPopupOnHide popupAlign={{ points: ['tr', 'br'] }}>
     <DropdownItemStyled>{children}</DropdownItemStyled>
   </Trigger>
