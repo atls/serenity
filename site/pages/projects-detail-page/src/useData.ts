@@ -101,7 +101,7 @@ export const queryReplies = gql`
   }
 `
 
-export const useDataProjects = (id) => {
+export const useDataProjects = (id: string | null) => {
   const { data } = useQuery(queryProjects, {
     variables: {
       filters: {
@@ -113,7 +113,7 @@ export const useDataProjects = (id) => {
   return (data && data.projects && data.projects.rows[0]) || {}
 }
 
-export const useDataReplies = (id) => {
+export const useDataReplies = (id: string | null) => {
   const { data } = useQuery(queryReplies, {
     variables: {
       projectId: id,

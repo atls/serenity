@@ -1,3 +1,4 @@
+import type { Specialist } from './specialist.interfaces.js'
 import { gql } from 'graphql-tag'
 
 import { useQuery } from '@apollo/client/react/index.js'
@@ -44,8 +45,8 @@ export const query = gql`
   }
 `
 
-export const useData = (searchQuery, searchCategory) => {
-  const { data = {} }: any = useQuery(query, {
+export const useData = (searchQuery: string, searchCategory: string) => {
+  const { data } = useQuery<{ search?: { specialists?: { rows: Specialist[] } } }>(query, {
     variables: {
       query: searchQuery,
       filters: searchCategory

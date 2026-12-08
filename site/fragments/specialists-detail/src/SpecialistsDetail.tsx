@@ -1,3 +1,6 @@
+import type { IntlShape } from 'react-intl'
+import type { ActiveChat } from '@ui/chat'
+import type { PortfolioImage, SpecialistDetail } from './specialist-detail.interfaces.js'
 import React            from 'react'
 
 import { Avatar }       from '@ui/avatar'
@@ -36,13 +39,13 @@ export const SpecialistsDetail = ({
   pro = false,
   portfolio,
   rating,
-  visible,
+  visible = false,
   name,
-  images,
+  images = [],
   openGallery,
-  closeGallery,
+  closeGallery = () => {},
   onContact,
-}: any) => (
+}: SpecialistDetail & { intl: IntlShape; visible?: boolean; name?: string; images?: PortfolioImage[]; openGallery?: (images: PortfolioImage[], name: string) => void; closeGallery?: () => void; onContact?: (recipient: ActiveChat) => void }) => (
   <Column overflow='hidden'>
     <Layout flexBasis={46} />
     <Layout justifyContent='center'>
@@ -97,10 +100,10 @@ export const SpecialistsDetail = ({
                   {intl.formatMessage(messages.specializes)}
                 </Text>
                 {specialisation.main &&
-                  specialisation.main.map((item, number) => {
+                  specialisation.main.map((item, number, entries) => {
                     if (
-                      specialisation.main.length <= 1 ||
-                      specialisation.main.length === number + 1
+                      entries.length <= 1 ||
+                      entries.length === number + 1
                     ) {
                       return (
                         <Text
@@ -115,7 +118,7 @@ export const SpecialistsDetail = ({
                         </Text>
                       )
                     }
-                    if (specialisation.main.length === number + 2) {
+                    if (entries.length === number + 2) {
                       return (
                         <Text
                           key={item.id}
@@ -159,7 +162,7 @@ export const SpecialistsDetail = ({
               width={[100, 100, 160]}
               height={[100, 100, 160]}
               color='alto'
-              src={(profile.photo && profile.photo.url) || null}
+              src={profile.photo?.url}
             />
           </Layout>
         </Row>
@@ -279,7 +282,7 @@ export const SpecialistsDetail = ({
                       color='stormdust'
                       borderRadius={28}
                       onClick={() =>
-                        onContact({
+                        onContact?.({
                           id,
                           photo: (profile.photo && profile.photo.url) || null,
                           firstName:
@@ -493,7 +496,7 @@ export const SpecialistsDetail = ({
                           src={item.images[0].url}
                           cursor='pointer'
                           draggable='false'
-                          onClick={() => openGallery(item.images, item.name)}
+                          onClick={() => openGallery?.(item.images, item.name)}
                         />
                       </Layout>
                       <Layout flexBasis={15} />

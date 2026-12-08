@@ -7,7 +7,8 @@ import { useData }                                    from './useData.js'
 
 const SpecialistsDetailPage = () => {
   const router = useRouter()
-  const id = (router && router.query && router.query.id) || null
+  const param = router.query.id
+  const id = (Array.isArray(param) ? param[0] : param) ?? null
   const specialist = useData(id)
 
   return (

@@ -10,7 +10,8 @@ import { useData }     from './useData.js'
 
 const SpecialistsFragment = ({ activeCategory = '' }) => {
   const router = useRouter()
-  const searchDefaultValue = (router && router.query && router.query.q) || ''
+  const rawQuery = router.query.q
+  const searchDefaultValue = (Array.isArray(rawQuery) ? rawQuery[0] : rawQuery) ?? ''
   const [query, onSearch] = useState(searchDefaultValue)
   const intl = useIntl()
   const data = useData(query, activeCategory)

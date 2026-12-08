@@ -9,13 +9,14 @@ import { Seo }                      from './Seo.js'
 const ProjectsPage = () => {
   const intl = useIntl()
   const router = useRouter()
-  const defaultCategory = (router && router.query && router.query.catId) || ''
+  const category = router.query.catId
+  const defaultCategory = (Array.isArray(category) ? category[0] : category) ?? ''
   const [activeCategory, setActiveCategory] = useState(defaultCategory)
 
-  const selectCategory = (id) => {
+  const selectCategory = (id: string) => {
     if (typeof window !== 'undefined') {
       setActiveCategory(id)
-      window.history.replaceState({ catId: id }, '', `/projects?catId=${[id]}`)
+      window.history.replaceState({ catId: id }, '', `/projects?catId=${encodeURIComponent(id)}`)
     }
   }
 

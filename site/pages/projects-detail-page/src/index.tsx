@@ -11,7 +11,8 @@ import { useDataReplies }                       from './useData.js'
 const ProjectsDetailPage = () => {
   const router = useRouter()
   const user = useUser()
-  const id = (router && router.query && router.query.id) || null
+  const param = router.query.id
+  const id = (Array.isArray(param) ? param[0] : param) ?? null
   const project = useDataProjects(id)
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const replies = user ? useDataReplies(id) : {}
