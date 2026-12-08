@@ -8,9 +8,16 @@ import { Row }    from '@ui/layout'
 import { Rating } from '@ui/rating'
 import { Text }   from '@ui/text'
 
-export const Reviews = ({ reviews = [] }) => (
+interface Review {
+  id: string
+  customer: { photo?: { url: string } | null; personalInformation: { firstName: string; lastName: string } }
+  rating: number
+  comment: string
+}
+
+export const Reviews = ({ reviews = [] }: { reviews?: Review[] }) => (
   <Column>
-    {reviews.map((review: any) => (
+    {reviews.map((review) => (
       <Box
         key={review.id}
         my='7px'
@@ -25,7 +32,7 @@ export const Reviews = ({ reviews = [] }) => (
             width={56}
             height={56}
             color='alto'
-            src={(review.customer.photo && review.customer.photo.url) || null}
+            src={review.customer.photo?.url}
           />
         </Layout>
         <Layout flexBasis={16} flexShrink={0} />

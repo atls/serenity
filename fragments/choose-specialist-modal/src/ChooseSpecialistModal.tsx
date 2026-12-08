@@ -1,3 +1,4 @@
+import type { IntlShape } from 'react-intl'
 import React      from 'react'
 
 import { Avatar } from '@ui/avatar'
@@ -11,7 +12,15 @@ import { Text }   from '@ui/text'
 
 import messages   from './messages.js'
 
-export const ChooseSpecialistModal = ({ intl, visible, onClose, onSave, data = {} }: any) => (
+interface ChooseSpecialistProps {
+  intl: IntlShape
+  visible?: boolean
+  onClose?: () => void
+  onSave?: () => void
+  data?: { photo?: { url: string }; personalInformation?: { firstName: string; lastName: string } }
+}
+
+export const ChooseSpecialistModal = ({ intl, visible, onClose, onSave, data = {} }: ChooseSpecialistProps) => (
   <Modal visible={visible} onClose={onClose} opacity='small'>
     <Box
       maxWidth={['none', 512]}
