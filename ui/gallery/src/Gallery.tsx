@@ -1,6 +1,7 @@
 import { useEffect }         from 'react'
 import { useRef }            from 'react'
 import { useState }          from 'react'
+import type { SwipeEventData } from 'react-swipeable'
 import { useSwipeable }      from 'react-swipeable'
 import React                 from 'react'
 
@@ -136,12 +137,12 @@ export const BaseGallery = ({ images, name = '', onClose }: GalleryContentProps)
     return () => window.removeEventListener('resize', setWidth)
   }, [])
 
-  const swiping = (data) => {
+  const swiping = (data: SwipeEventData) => {
     if (innerWidth >= fullWidth) {
       return
     }
-    let newLeft = 0
-    newLeft = data.event.movementX * 2 + left
+    const movement = 'movementX' in data.event ? data.event.movementX : data.deltaX
+    const newLeft = movement * 2 + left
 
     if (newLeft >= -5) {
       setButtonLeftDisabled(true)
@@ -157,7 +158,7 @@ export const BaseGallery = ({ images, name = '', onClose }: GalleryContentProps)
 
     if (newLeft >= 2 || fullWidth <= innerWidth - newLeft - 2) return
 
-    setLeft(data.event.movementX * 2 + left)
+    setLeft(newLeft)
     setEnableTransition(false)
   }
 
@@ -197,7 +198,7 @@ export const BaseGallery = ({ images, name = '', onClose }: GalleryContentProps)
   }
 
   const handlers = useSwipeable({
-    onSwiping: (data) => ((widthWindow as any) >= 640 ? {} : swiping(data)),
+    onSwiping: (data) => ((widthWindow ?? 0) < 640 ? swiping(data) : undefined),
     preventDefaultTouchmoveEvent: true,
     trackMouse: true,
     trackTouch: true,

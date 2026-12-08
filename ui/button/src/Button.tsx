@@ -54,32 +54,14 @@ const colors = switchProp('color', ({ theme }: any) => ({
   },
 }))
 
-const sizes = switchProp('size', ({ theme, equal }: any) => ({
-  small: {
-    fontSize: theme.fontSizes.tiny,
-    padding: equal ? 0 : '0px 16px',
-    width: equal ? 36 : null,
-    height: 36,
-  },
-  normal: {
-    fontSize: theme.fontSizes.tiny,
-    padding: equal ? 0 : '0px 16px',
-    width: equal ? 40 : null,
-    height: 40,
-  },
-  large: {
-    fontSize: theme.fontSizes.tiny,
-    padding: equal ? 0 : '0px 16px',
-    width: equal ? 48 : null,
-    height: 48,
-  },
-  huge: {
-    fontSize: theme.fontSizes.tiny,
-    padding: equal ? 0 : '0px 16px',
-    width: equal ? 50 : null,
-    height: 50,
-  },
-}))
+const heights = { small: 36, normal: 40, large: 48, huge: 50 } as const
+
+const sizes = ({ theme, size = 'normal', equal }: StyledButtonProps & { theme: import('@emotion/react').Theme }) => ({
+  fontSize: (theme as typeof import('@ui/theme').theme).fontSizes.tiny,
+  padding: equal ? 0 : '0px 16px',
+  width: equal ? heights[size] : undefined,
+  height: heights[size],
+})
 
 const bg = system({
   bg: {
@@ -93,7 +75,6 @@ const shouldForwardProp = createShouldForwardProp(['fill', 'size', 'color', 'equ
 const StyledButton = styled('button', { shouldForwardProp })<StyledButtonProps>(
   base,
   fill,
-  // @ts-ignore
   sizes,
   colors,
   border,
