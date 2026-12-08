@@ -1,32 +1,40 @@
-import { Column }           from 'typeorm'
-import { CreateDateColumn } from 'typeorm'
-import { Entity }           from 'typeorm'
-import { PrimaryColumn }    from 'typeorm'
-import { UpdateDateColumn } from 'typeorm'
+import type { UploadField } from '@files/domain'
 
-@Entity()
+import { EntitySchema }     from '@mikro-orm/core'
+
 export class Upload {
-  @PrimaryColumn('uuid')
-  id: string
-
-  @Column({ default: 0 })
-  version: number = 0
-
-  @Column()
-  type: string
-
-  @Column()
-  name: string
-
-  @Column()
-  url: string
-
-  @Column('jsonb')
-  fields: any = []
-
-  @CreateDateColumn()
-  createdAt: Date
-
-  @UpdateDateColumn()
-  updatedAt: Date
+  id!: string
+  name!: string
+  version = 0
+  type!: string
+  url!: string
+  fields!: UploadField[]
+  createdAt = new Date()
+  updatedAt = new Date()
 }
+
+export const uploadSchema = new EntitySchema<Upload>({
+  class: Upload,
+  tableName: 'upload',
+  properties: {
+    id: { type: 'uuid', primary: true },
+    name: { type: 'string', columnType: 'character varying' },
+    type: { type: 'string', columnType: 'character varying' },
+    url: { type: 'string', columnType: 'character varying' },
+    fields: { type: 'json', columnType: 'jsonb' },
+    version: { type: 'integer', default: 0 },
+    createdAt: {
+      type: 'datetime',
+      columnType: 'timestamp',
+      fieldName: 'createdAt',
+      defaultRaw: 'now()',
+    },
+    updatedAt: {
+      type: 'datetime',
+      columnType: 'timestamp',
+      fieldName: 'updatedAt',
+      defaultRaw: 'now()',
+      onUpdate: () => new Date(),
+    },
+  },
+})
