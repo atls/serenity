@@ -5,8 +5,14 @@ import styled          from '@emotion/styled'
 
 import { StyledInput } from './parts/index.js'
 
-const Input = ({ onChange, ...props }) => (
-  <StyledInput {...props} onChange={({ target: { value } }) => onChange && onChange(value)} />
+interface TextareaProps extends Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, 'onChange'> {
+  size?: 'small' | 'normal' | 'large'
+  boxShadow?: string
+  onChange?: (value: string) => void
+}
+
+const Input = ({ onChange, ...props }: TextareaProps) => (
+  <StyledInput {...props} as='textarea' onChange={(event: React.ChangeEvent<HTMLTextAreaElement>) => onChange?.(event.target.value)} />
 )
 
 const Base = styled(Input)(
@@ -19,7 +25,7 @@ const Base = styled(Input)(
   )
 
 const Textarea = ({ size = 'normal', ...props }: React.ComponentProps<typeof Base>) => (
-  <Base {...props} as='textarea' size={size} />
+  <Base {...props} size={size} />
 )
 
 export { Textarea }

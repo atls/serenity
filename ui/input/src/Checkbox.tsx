@@ -50,14 +50,10 @@ const CheckMark = styled.div(({ theme }: any) => ({
   },
 } as const))
 
-export const Checkbox = ({ children, ...props }) => (
+export const Checkbox = ({ children, ...props }: React.InputHTMLAttributes<HTMLInputElement>) => (
   <Container>
     {children}
-    <Input
-      type='checkbox'
-      onChange={({ target }) => props.onChange && props.onChange(target.value)}
-      {...props}
-    />
+    <Input type='checkbox' {...props} />
     <CheckMark />
   </Container>
 )

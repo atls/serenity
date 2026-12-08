@@ -51,7 +51,13 @@ const Backward = styled.div<ActiveProps>(
   activeBackward
 )
 
-export const Listview = ({ data = [], path = '', closeIcon }) => {
+interface MenuEntry {
+  id: string
+  name: string
+  children?: MenuEntry[]
+}
+
+export const Listview = ({ data = [], path = '', closeIcon }: { data?: MenuEntry[]; path?: string; closeIcon?: React.ReactNode }) => {
   const [activeMenu, setActiveMenu] = useState('')
   const [activeMenuName, setActiveMenuName] = useState('')
 
@@ -83,7 +89,7 @@ export const Listview = ({ data = [], path = '', closeIcon }) => {
           position='absolute'
           overflow='auto'
         >
-          {data.map((item: any) => {
+          {data.map((item) => {
             if (!item.children) {
               return (
                 <Layout key={item.id} flexShrink={0}>
@@ -108,7 +114,7 @@ export const Listview = ({ data = [], path = '', closeIcon }) => {
           })}
           <Layout flexBasis={20} flexShrink={0} />
         </Box>
-        {data.map((item: any) => {
+        {data.map((item) => {
           if (!item.children) return false
 
           return (
