@@ -5,7 +5,7 @@ import { HomeBuildingWorksheet } from './HomeBuildingWorksheet.js'
 
 interface Choice { id?: string; name?: string }
 
-interface HomeBuildingWorksheetValue {
+export interface HomeBuildingWorksheetValue {
   houseType: Choice
   foundationType: Choice
   roofingType: Choice

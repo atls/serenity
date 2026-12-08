@@ -1,3 +1,5 @@
+import type { FloorsWorksheetValue } from '@fragments/floors-worksheet'
+import type { IntlShape } from 'react-intl'
 import React         from 'react'
 
 import { Column }    from '@ui/layout'
@@ -13,7 +15,7 @@ export const Floors = ({
   typeOfFlooring = {},
   foundationPreparation = {},
   additionalWork = {},
-}) => (
+}: FloorsWorksheetValue & { intl: IntlShape }) => (
   <Column>
     <Layout>
       {floorArea && (

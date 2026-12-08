@@ -3,7 +3,7 @@ import React               from 'react'
 
 import { FloorsWorksheet } from './FloorsWorksheet.js'
 
-interface FloorsWorksheetValue {
+export interface FloorsWorksheetValue {
   floorArea: string
   typeOfFlooring: Record<string, boolean>
   foundationPreparation: Record<string, boolean>

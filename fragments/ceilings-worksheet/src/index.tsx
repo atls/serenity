@@ -3,7 +3,7 @@ import React                 from 'react'
 
 import { CeilingsWorksheet } from './CeilingsWorksheet.js'
 
-interface CeilingsWorksheetValue {
+export interface CeilingsWorksheetValue {
   ceilingType: { group?: string; type?: string }
   size: { length?: string; width?: string }
   task: Record<string, boolean>

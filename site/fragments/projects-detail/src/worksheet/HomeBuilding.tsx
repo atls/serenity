@@ -1,3 +1,5 @@
+import type { HomeBuildingWorksheetValue } from '@fragments/home-building-worksheet'
+import type { IntlShape } from 'react-intl'
 import React         from 'react'
 
 import { Column }    from '@ui/layout'
@@ -17,7 +19,7 @@ export const HomeBuilding = ({
   floorsNumber,
   projectStage,
   requireAdditionally,
-}) => (
+}: HomeBuildingWorksheetValue & { intl: IntlShape }) => (
   <Column>
     <Layout>
       {houseType.id && (

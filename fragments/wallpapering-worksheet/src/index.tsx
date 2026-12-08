@@ -3,7 +3,7 @@ import React                     from 'react'
 
 import { WallpaperingWorksheet } from './WallpaperingWorksheet.js'
 
-interface WallpaperingWorksheetValue {
+export interface WallpaperingWorksheetValue {
   surfaceArea: string
   wallpaperType: Record<string, boolean>
   preparingWalls: Record<string, boolean>

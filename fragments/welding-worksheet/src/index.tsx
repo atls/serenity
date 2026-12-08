@@ -3,7 +3,7 @@ import React                from 'react'
 
 import { WeldingWorksheet } from './WeldingWorksheet.js'
 
-interface WeldingWorksheetValue {
+export interface WeldingWorksheetValue {
   needToWeld: Record<string, boolean>
   whereToWeld: Record<string, boolean>
   task: Record<string, boolean>
