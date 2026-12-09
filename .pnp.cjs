@@ -8617,10 +8617,12 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "./mailer/renderer/",\
         "packageDependencies": [\
           ["@mailer/renderer", "workspace:mailer/renderer"],\
-          ["@nestjs/common", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:11.1.27"],\
-          ["html-to-text", "npm:5.1.1"],\
-          ["isomorphic-fetch", "npm:2.2.1"],\
-          ["qs", "npm:6.9.1"],\
+          ["@nestjs/common", "virtual:a2c59bf057f2694f037ca7ada4e1bbf016f5ea3db95b16b221cd8a25df1a27bf7a9c5382e2a46202b7ad351fe71217b6176ba21df55d0bbb6d6ba4c788fd02f0#npm:11.1.27"],\
+          ["@types/html-to-text", "npm:9.0.4"],\
+          ["@types/qs", "npm:6.15.1"],\
+          ["html-to-text", "npm:10.0.1"],\
+          ["qs", "npm:6.17.1"],\
+          ["reflect-metadata", "npm:0.2.2"],\
           ["rxjs", "npm:7.8.2"]\
         ],\
         "linkType": "SOFT"\
@@ -20206,6 +20208,30 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["@selderee/plugin-htmlparser2", [\
+      ["npm:0.12.0", {\
+        "packageLocation": "../.yarn/berry/cache/@selderee-plugin-htmlparser2-npm-0.12.0-4984180867-10.zip/node_modules/@selderee/plugin-htmlparser2/",\
+        "packageDependencies": [\
+          ["@selderee/plugin-htmlparser2", "npm:0.12.0"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
+      ["virtual:151c2ab3a3c4c8fb349cc8638196e664725ca77b7b393c3d94dfa539137489f1eaff84427b29688aa8410cd59cb2fb09bf3d94df665f9b6a2b747aeb4c02cd6b#npm:0.12.0", {\
+        "packageLocation": "./.yarn/__virtual__/@selderee-plugin-htmlparser2-virtual-bdb540bf41/2/.yarn/berry/cache/@selderee-plugin-htmlparser2-npm-0.12.0-4984180867-10.zip/node_modules/@selderee/plugin-htmlparser2/",\
+        "packageDependencies": [\
+          ["@selderee/plugin-htmlparser2", "virtual:151c2ab3a3c4c8fb349cc8638196e664725ca77b7b393c3d94dfa539137489f1eaff84427b29688aa8410cd59cb2fb09bf3d94df665f9b6a2b747aeb4c02cd6b#npm:0.12.0"],\
+          ["@types/selderee", null],\
+          ["domelementtype", "npm:2.3.0"],\
+          ["domhandler", "npm:5.0.3"],\
+          ["selderee", "npm:0.12.0"]\
+        ],\
+        "packagePeers": [\
+          "@types/selderee",\
+          "selderee"\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["@sheerun/mutationobserver-shim", [\
       ["npm:0.3.3", {\
         "packageLocation": "../.yarn/berry/cache/@sheerun-mutationobserver-shim-npm-0.3.3-82efcfba08-10.zip/node_modules/@sheerun/mutationobserver-shim/",\
@@ -22861,6 +22887,15 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["@types/html-to-text", [\
+      ["npm:9.0.4", {\
+        "packageLocation": "../.yarn/berry/cache/@types-html-to-text-npm-9.0.4-e3b3acf51e-10.zip/node_modules/@types/html-to-text/",\
+        "packageDependencies": [\
+          ["@types/html-to-text", "npm:9.0.4"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["@types/http-cache-semantics", [\
       ["npm:4.2.0", {\
         "packageLocation": "../.yarn/berry/cache/@types-http-cache-semantics-npm-4.2.0-e5da51ac6d-10.zip/node_modules/@types/http-cache-semantics/",\
@@ -23080,6 +23115,13 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["@types/qs", [\
+      ["npm:6.15.1", {\
+        "packageLocation": "../.yarn/berry/cache/@types-qs-npm-6.15.1-c9a47e894d-10.zip/node_modules/@types/qs/",\
+        "packageDependencies": [\
+          ["@types/qs", "npm:6.15.1"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
       ["npm:6.9.7", {\
         "packageLocation": "../.yarn/berry/cache/@types-qs-npm-6.9.7-4a3e6ca0d0-10.zip/node_modules/@types/qs/",\
         "packageDependencies": [\
@@ -31877,6 +31919,15 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["deepmerge-ts", [\
+      ["npm:8.0.2", {\
+        "packageLocation": "../.yarn/berry/cache/deepmerge-ts-npm-8.0.2-81c70e8a92-10.zip/node_modules/deepmerge-ts/",\
+        "packageDependencies": [\
+          ["deepmerge-ts", "npm:8.0.2"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["defer-to-connect", [\
       ["npm:2.0.1", {\
         "packageLocation": "../.yarn/berry/cache/defer-to-connect-npm-2.0.1-9005cc8c60-10.zip/node_modules/defer-to-connect/",\
@@ -32227,6 +32278,16 @@ const RAW_RUNTIME_STATE =
           ["entities", "npm:2.2.0"]\
         ],\
         "linkType": "HARD"\
+      }],\
+      ["npm:2.0.0", {\
+        "packageLocation": "../.yarn/berry/cache/dom-serializer-npm-2.0.0-378ebc7200-10.zip/node_modules/dom-serializer/",\
+        "packageDependencies": [\
+          ["dom-serializer", "npm:2.0.0"],\
+          ["domelementtype", "npm:2.3.0"],\
+          ["domhandler", "npm:5.0.3"],\
+          ["entities", "npm:4.5.0"]\
+        ],\
+        "linkType": "HARD"\
       }]\
     ]],\
     ["dom-walk", [\
@@ -32250,6 +32311,13 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "../.yarn/berry/cache/domelementtype-npm-2.2.0-c37b3b15bf-10.zip/node_modules/domelementtype/",\
         "packageDependencies": [\
           ["domelementtype", "npm:2.2.0"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
+      ["npm:2.3.0", {\
+        "packageLocation": "../.yarn/berry/cache/domelementtype-npm-2.3.0-02de7cbfba-10.zip/node_modules/domelementtype/",\
+        "packageDependencies": [\
+          ["domelementtype", "npm:2.3.0"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -32288,6 +32356,14 @@ const RAW_RUNTIME_STATE =
           ["domhandler", "npm:4.3.0"]\
         ],\
         "linkType": "HARD"\
+      }],\
+      ["npm:5.0.3", {\
+        "packageLocation": "../.yarn/berry/cache/domhandler-npm-5.0.3-3ede73dc10-10.zip/node_modules/domhandler/",\
+        "packageDependencies": [\
+          ["domelementtype", "npm:2.3.0"],\
+          ["domhandler", "npm:5.0.3"]\
+        ],\
+        "linkType": "HARD"\
       }]\
     ]],\
     ["domutils", [\
@@ -32316,6 +32392,16 @@ const RAW_RUNTIME_STATE =
           ["domelementtype", "npm:2.2.0"],\
           ["domhandler", "npm:4.3.0"],\
           ["domutils", "npm:2.8.0"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
+      ["npm:3.2.2", {\
+        "packageLocation": "../.yarn/berry/cache/domutils-npm-3.2.2-290180a284-10.zip/node_modules/domutils/",\
+        "packageDependencies": [\
+          ["dom-serializer", "npm:2.0.0"],\
+          ["domelementtype", "npm:2.3.0"],\
+          ["domhandler", "npm:5.0.3"],\
+          ["domutils", "npm:3.2.2"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -32628,6 +32714,20 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "../.yarn/berry/cache/entities-npm-2.2.0-0fc8d5b2f7-10.zip/node_modules/entities/",\
         "packageDependencies": [\
           ["entities", "npm:2.2.0"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
+      ["npm:4.5.0", {\
+        "packageLocation": "../.yarn/berry/cache/entities-npm-4.5.0-7cdb83b832-10.zip/node_modules/entities/",\
+        "packageDependencies": [\
+          ["entities", "npm:4.5.0"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
+      ["npm:7.0.1", {\
+        "packageLocation": "../.yarn/berry/cache/entities-npm-7.0.1-61f8ba3430-10.zip/node_modules/entities/",\
+        "packageDependencies": [\
+          ["entities", "npm:7.0.1"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -35545,14 +35645,15 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["html-to-text", [\
-      ["npm:5.1.1", {\
-        "packageLocation": "../.yarn/berry/cache/html-to-text-npm-5.1.1-7634491fba-10.zip/node_modules/html-to-text/",\
+      ["npm:10.0.1", {\
+        "packageLocation": "../.yarn/berry/cache/html-to-text-npm-10.0.1-151c2ab3a3-10.zip/node_modules/html-to-text/",\
         "packageDependencies": [\
-          ["he", "npm:1.2.0"],\
-          ["html-to-text", "npm:5.1.1"],\
-          ["htmlparser2", "npm:3.10.1"],\
-          ["lodash", "npm:4.17.21"],\
-          ["minimist", "npm:1.2.5"]\
+          ["@selderee/plugin-htmlparser2", "virtual:151c2ab3a3c4c8fb349cc8638196e664725ca77b7b393c3d94dfa539137489f1eaff84427b29688aa8410cd59cb2fb09bf3d94df665f9b6a2b747aeb4c02cd6b#npm:0.12.0"],\
+          ["deepmerge-ts", "npm:8.0.2"],\
+          ["dom-serializer", "npm:2.0.0"],\
+          ["html-to-text", "npm:10.0.1"],\
+          ["htmlparser2", "npm:10.1.0"],\
+          ["selderee", "npm:0.12.0"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -35572,6 +35673,17 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["htmlparser2", [\
+      ["npm:10.1.0", {\
+        "packageLocation": "../.yarn/berry/cache/htmlparser2-npm-10.1.0-3c9ddb01b4-10.zip/node_modules/htmlparser2/",\
+        "packageDependencies": [\
+          ["domelementtype", "npm:2.3.0"],\
+          ["domhandler", "npm:5.0.3"],\
+          ["domutils", "npm:3.2.2"],\
+          ["entities", "npm:7.0.1"],\
+          ["htmlparser2", "npm:10.1.0"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
       ["npm:3.10.1", {\
         "packageLocation": "../.yarn/berry/cache/htmlparser2-npm-3.10.1-1bc462e640-10.zip/node_modules/htmlparser2/",\
         "packageDependencies": [\
@@ -37829,6 +37941,15 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["invert-kv", "npm:1.0.0"],\
           ["lcid", "npm:1.0.0"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["leac", [\
+      ["npm:0.7.0", {\
+        "packageLocation": "../.yarn/berry/cache/leac-npm-0.7.0-7251c7238a-10.zip/node_modules/leac/",\
+        "packageDependencies": [\
+          ["leac", "npm:0.7.0"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -40789,6 +40910,17 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["parseley", [\
+      ["npm:0.13.1", {\
+        "packageLocation": "../.yarn/berry/cache/parseley-npm-0.13.1-47f65f2e5e-10.zip/node_modules/parseley/",\
+        "packageDependencies": [\
+          ["leac", "npm:0.7.0"],\
+          ["parseley", "npm:0.13.1"],\
+          ["peberminta", "npm:0.10.0"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["parseurl", [\
       ["npm:1.3.3", {\
         "packageLocation": "../.yarn/berry/cache/parseurl-npm-1.3.3-1542397e00-10.zip/node_modules/parseurl/",\
@@ -40949,6 +41081,15 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "../.yarn/berry/cache/pause-npm-0.0.1-0c421a299d-10.zip/node_modules/pause/",\
         "packageDependencies": [\
           ["pause", "npm:0.0.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["peberminta", [\
+      ["npm:0.10.0", {\
+        "packageLocation": "../.yarn/berry/cache/peberminta-npm-0.10.0-7e2911c454-10.zip/node_modules/peberminta/",\
+        "packageDependencies": [\
+          ["peberminta", "npm:0.10.0"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -41864,6 +42005,15 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "HARD"\
       }],\
+      ["npm:6.17.1", {\
+        "packageLocation": "../.yarn/berry/cache/qs-npm-6.17.1-118653a5b1-10.zip/node_modules/qs/",\
+        "packageDependencies": [\
+          ["es-define-property", "npm:1.0.1"],\
+          ["qs", "npm:6.17.1"],\
+          ["side-channel", "npm:1.1.1"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
       ["npm:6.5.3", {\
         "packageLocation": "../.yarn/berry/cache/qs-npm-6.5.3-90b2635484-10.zip/node_modules/qs/",\
         "packageDependencies": [\
@@ -41875,13 +42025,6 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "../.yarn/berry/cache/qs-npm-6.7.0-15161a344c-10.zip/node_modules/qs/",\
         "packageDependencies": [\
           ["qs", "npm:6.7.0"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
-      ["npm:6.9.1", {\
-        "packageLocation": "../.yarn/berry/cache/qs-npm-6.9.1-8d42e91c8c-10.zip/node_modules/qs/",\
-        "packageDependencies": [\
-          ["qs", "npm:6.9.1"]\
         ],\
         "linkType": "HARD"\
       }],\
@@ -43843,6 +43986,16 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["selderee", [\
+      ["npm:0.12.0", {\
+        "packageLocation": "../.yarn/berry/cache/selderee-npm-0.12.0-71f9444efb-10.zip/node_modules/selderee/",\
+        "packageDependencies": [\
+          ["parseley", "npm:0.13.1"],\
+          ["selderee", "npm:0.12.0"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["semver", [\
       ["npm:5.7.1", {\
         "packageLocation": "../.yarn/berry/cache/semver-npm-5.7.1-40bcea106b-10.zip/node_modules/semver/",\
@@ -44297,6 +44450,18 @@ const RAW_RUNTIME_STATE =
           ["es-errors", "npm:1.3.0"],\
           ["object-inspect", "npm:1.13.4"],\
           ["side-channel", "npm:1.1.0"],\
+          ["side-channel-list", "npm:1.0.1"],\
+          ["side-channel-map", "npm:1.0.1"],\
+          ["side-channel-weakmap", "npm:1.0.2"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
+      ["npm:1.1.1", {\
+        "packageLocation": "../.yarn/berry/cache/side-channel-npm-1.1.1-3d97a5a6fb-10.zip/node_modules/side-channel/",\
+        "packageDependencies": [\
+          ["es-errors", "npm:1.3.0"],\
+          ["object-inspect", "npm:1.13.4"],\
+          ["side-channel", "npm:1.1.1"],\
           ["side-channel-list", "npm:1.0.1"],\
           ["side-channel-map", "npm:1.0.1"],\
           ["side-channel-weakmap", "npm:1.0.2"]\
