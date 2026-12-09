@@ -1,4 +1,6 @@
-import { ClientOptions }              from '@nestjs/microservices'
+import type { ClientOptions }         from '@nestjs/microservices'
+import type { GrpcOptions }           from '@nestjs/microservices'
+
 import { Transport }                  from '@nestjs/microservices'
 
 import { PROTO_PATH as COMMON_PROTO } from '@protos/common'
@@ -19,7 +21,7 @@ export const clientOptions: ClientOptions = {
   },
 }
 
-export const serverOptions: ClientOptions = {
+export const serverOptions: GrpcOptions = {
   transport: Transport.GRPC,
   options: {
     package: 'mailer',

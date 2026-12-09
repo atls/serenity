@@ -1,4 +1,4 @@
-import uuid                        from 'uuid'
+import { randomUUID }              from 'node:crypto'
 
 import { ReviewCreated }           from '../events/index.js'
 import { AggregateRoot }           from './AggregateRoot.js'
@@ -25,7 +25,7 @@ export class Review extends AggregateRoot implements AggregateRootProperties {
     rating: number,
     comment: string
   ) {
-    const review = new Review(uuid())
+    const review = new Review(randomUUID())
 
     review.when(
       new ReviewCreated(review.id, projectId, replyId, customerId, specialistId, rating, comment)
