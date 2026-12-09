@@ -2,11 +2,12 @@
   "name": "@email/renderer-entrypoint",
   "version": "0.1.1",
   "license": "BSD-3-Clause",
+  "type": "module",
   "main": "src/index.ts",
   "scripts": {
     "build": "yarn renderer build && yarn service build",
     "dev": "yarn renderer dev",
-    "start": "yarn node dist/index.js"
+    "start": "yarn service start"
   },
   "dependencies": {
     "@atls/next-config-with-extract-intl-messages": "^0.0.1",
@@ -51,6 +52,5 @@
     "react-intl": "5.3.2",
     "typescript": "5.5.4",
     "universal-cookie": "4.0.4"
-  },
-  "type": "module"
+  }
 }
