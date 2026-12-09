@@ -1,10 +1,11 @@
 import 'reflect-metadata'
 
+import { randomUUID }           from 'node:crypto'
+
 import { ClientsModule }        from '@nestjs/microservices'
 import { NestMicroservice }     from '@nestjs/microservices'
 import { Test }                 from '@nestjs/testing'
 import { firstValueFrom }       from 'rxjs'
-import uuid                     from 'uuid/v4.js'
 
 import { DomainEventPublisher } from '@collaboration/persistence'
 import { ServiceModule }        from '@collaboration/service/src/module'
@@ -47,9 +48,9 @@ describe('project reply', () => {
   it('create', async () => {
     const project = await collaborationService
       .createProject({
-        customerId: uuid(),
+        customerId: randomUUID(),
         name: 'project',
-        categoryId: uuid(),
+        categoryId: randomUUID(),
         description: 'description',
         photos: [],
         address: 'address',
@@ -62,7 +63,7 @@ describe('project reply', () => {
     const { result: reply } = await firstValueFrom(
       collaborationService.addProjectReply({
         projectId: (project as any).result.id,
-        specialistId: uuid(),
+        specialistId: randomUUID(),
         message: 'message',
       })
     )
