@@ -1,14 +1,22 @@
-import { useRouter } from 'next/router.js'
-import React         from 'react'
+import { useRouter }          from 'next/router.js'
+import React                  from 'react'
 
-import { Accordion } from '@ui/accordion'
-import { Condition } from '@ui/condition'
-import { CheckIcon } from '@ui/icons'
-import { Box }       from '@ui/layout'
-import { Column }    from '@ui/layout'
-import { Layout }    from '@ui/layout'
-import { Row }       from '@ui/layout'
-import { Text }      from '@ui/text'
+import { Accordion }          from '@ui/accordion'
+import { Condition }          from '@ui/condition'
+import { CheckIcon }          from '@ui/icons'
+import { Box }                from '@ui/layout'
+import { Column }             from '@ui/layout'
+import { Layout }             from '@ui/layout'
+import { Row }                from '@ui/layout'
+import { Text }               from '@ui/text'
+
+export interface FiltersProps {
+  data?: Array<CategoryGroup>
+  check: boolean
+  title: string
+  activeCategory: string
+  selectCategory: (id: string) => void
+}
 
 export const Filters = ({
   data = [],
@@ -16,9 +24,7 @@ export const Filters = ({
   title,
   activeCategory,
   selectCategory,
-  activeKey,
-  onChange,
-}) => {
+}: FiltersProps) => {
   const router = useRouter()
 
   return (
@@ -31,10 +37,10 @@ export const Filters = ({
       <Layout flexBasis={20} />
       <Box border='black' borderRadius='extra' boxSizing='border-box'>
         <Column>
-          {data.map((item: any) => (
+          {data.map((item) => (
             <Accordion key={item.id} title={item.name}>
               <Column>
-                {(item as any).children.map((category: any) => (
+                {item.children.map((category) => (
                   <Box key={category.id}>
                     <Layout flexBasis={24} flexShrink={0} />
                     <Column>
@@ -57,8 +63,10 @@ export const Filters = ({
                           fontSize='normal'
                           color='stormdust'
                           lineHeight='default'
-                          onClick={() => selectCategory(category.id)}
                           cursor='pointer'
+                          onClick={() => {
+                            selectCategory(category.id)
+                          }}
                         >
                           {category.name}
                         </Text>
@@ -75,3 +83,4 @@ export const Filters = ({
     </Column>
   )
 }
+import type { CategoryGroup } from './useData.js'
