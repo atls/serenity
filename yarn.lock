@@ -4909,7 +4909,7 @@ __metadata:
     "@protos/mailer": "workspace:^"
     "@types/node": "npm:12.12.14"
     amqp-connection-manager: "npm:5.0.1"
-    amqplib: "npm:^0.9.1"
+    amqplib: "npm:2.4.3"
     class-validator: "npm:0.15.1"
     reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
@@ -9609,6 +9609,13 @@ __metadata:
   peerDependencies:
     amqplib: "*"
   checksum: 10/06fef499e4853c731c6503dadee28307d79b064e532f47973bbf4fc0961ae7d0d3cea341420c97c4519e2246edd6c4c0051fedba3298926ec7d745d444a3f0af
+  languageName: node
+  linkType: hard
+
+"amqplib@npm:2.4.3":
+  version: 2.4.3
+  resolution: "amqplib@npm:2.4.3"
+  checksum: 10/8d169d9c3e02e29981c5787e0eab388681629b6a6370b61273405d5cfb3eedc3abe2f86974d8f20515e732cffbd270bc38e54964a9fddc7b6ce0764e9cd8d1f1
   languageName: node
   linkType: hard
 

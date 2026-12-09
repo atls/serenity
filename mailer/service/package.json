@@ -24,7 +24,7 @@
     "@protos/common": "workspace:^",
     "@protos/mailer": "workspace:^",
     "amqp-connection-manager": "5.0.1",
-    "amqplib": "^0.9.1",
+    "amqplib": "2.4.3",
     "class-validator": "0.15.1",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2"

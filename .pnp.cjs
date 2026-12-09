@@ -8648,7 +8648,7 @@ const RAW_RUNTIME_STATE =
           ["@protos/mailer", "virtual:812c3aa6a344cefb7be605bc798e1111b9bd95469b5e09156111a3b6c1184e5865eddb81b51cc92cd4a72ba252461e6d5f200e052fbf1a0aa5974f72c2177133#workspace:protos/mailer"],\
           ["@types/node", "npm:22.13.10"],\
           ["amqp-connection-manager", "virtual:812c3aa6a344cefb7be605bc798e1111b9bd95469b5e09156111a3b6c1184e5865eddb81b51cc92cd4a72ba252461e6d5f200e052fbf1a0aa5974f72c2177133#npm:5.0.1"],\
-          ["amqplib", "npm:0.9.1"],\
+          ["amqplib", "npm:2.4.3"],\
           ["class-validator", "npm:0.15.1"],\
           ["reflect-metadata", "npm:0.2.2"],\
           ["rxjs", "npm:7.8.2"],\
@@ -13006,7 +13006,7 @@ const RAW_RUNTIME_STATE =
           ["@types/reflect-metadata", null],\
           ["@types/rxjs", null],\
           ["amqp-connection-manager", "virtual:812c3aa6a344cefb7be605bc798e1111b9bd95469b5e09156111a3b6c1184e5865eddb81b51cc92cd4a72ba252461e6d5f200e052fbf1a0aa5974f72c2177133#npm:5.0.1"],\
-          ["amqplib", "npm:0.9.1"],\
+          ["amqplib", "npm:2.4.3"],\
           ["cache-manager", null],\
           ["ioredis", null],\
           ["iterare", "npm:1.2.1"],\
@@ -27543,7 +27543,7 @@ const RAW_RUNTIME_STATE =
           ["@types/amqplib", null],\
           ["@types/chai-as-promised", "npm:8.0.2"],\
           ["amqp-connection-manager", "virtual:812c3aa6a344cefb7be605bc798e1111b9bd95469b5e09156111a3b6c1184e5865eddb81b51cc92cd4a72ba252461e6d5f200e052fbf1a0aa5974f72c2177133#npm:5.0.1"],\
-          ["amqplib", "npm:0.9.1"],\
+          ["amqplib", "npm:2.4.3"],\
           ["promise-breaker", "npm:7.0.0"],\
           ["typed-emitter", "npm:2.1.0"]\
         ],\
@@ -27577,6 +27577,13 @@ const RAW_RUNTIME_STATE =
           ["buffer-more-ints", "npm:1.0.0"],\
           ["readable-stream", "npm:1.1.14"],\
           ["url-parse", "npm:1.5.10"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
+      ["npm:2.4.3", {\
+        "packageLocation": "../.yarn/berry/cache/amqplib-npm-2.4.3-1c332965ba-10.zip/node_modules/amqplib/",\
+        "packageDependencies": [\
+          ["amqplib", "npm:2.4.3"]\
         ],\
         "linkType": "HARD"\
       }]\
