@@ -69,6 +69,7 @@ const shouldForwardProp = createShouldForwardProp([
   'fontWeight',
   'borderRadius',
   'color',
+  'onEnter',
   'prefix',
 ])
 
