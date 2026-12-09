@@ -17,8 +17,7 @@
     "@nestjs/core": "11.1.27",
     "@nestjs/microservices": "11.1.27",
     "@nestjs/testing": "11.1.27",
-    "rxjs": "^7.0.1",
-    "uuid": "3.4.0"
+    "rxjs": "^7.0.1"
   },
   "peerDependencies": {
     "@nestjs/common": "*",

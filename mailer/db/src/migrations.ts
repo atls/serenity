@@ -1,15 +1,5 @@
-/* eslint-disable */
-let migrations = ['src/migrations/**{.ts,.js}']
+import { AddSenging1566134570391 }  from './migrations/1566134570391-AddSenging.js'
+import { DropSending1566149967071 } from './migrations/1566149967071-DropSending.js'
+import { AddSenging1566150091149 }  from './migrations/1566150091149-AddSenging.js'
 
-declare const __webpack_require__: any
-
-// @ts-ignore
-if (typeof __webpack_require__ === 'function') {
-  // @ts-ignore
-  const migrationsRequire = require.context('./migrations/.js', false, /.ts$/)
-
-  // @ts-ignore
-  migrations = migrationsRequire.keys().map(migrationsRequire).map(Object.values).flat()
-}
-
-export default migrations
+export default [AddSenging1566134570391, DropSending1566149967071, AddSenging1566150091149]
