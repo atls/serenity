@@ -7,7 +7,7 @@ export class Sending {
 
   template!: string
 
-  payload!: Record<string, unknown>
+  payload!: Record<string, unknown> | null
 
   createdAt = new Date()
 
