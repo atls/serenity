@@ -2356,7 +2356,6 @@ __metadata:
     "@catalog/application": "npm:0.1.1"
     "@catalog/domain": "npm:0.1.1"
     "@catalog/persistence": "npm:0.1.1"
-    "@godaddy/terminus": "npm:^4.10.2"
     "@grpc/grpc-js": "npm:1.14.7"
     "@grpc/proto-loader": "npm:0.8.1"
     "@nestjs/common": "npm:11.1.27"
@@ -2479,17 +2478,15 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@elastic/elasticsearch@npm:7.5.0":
-  version: 7.5.0
-  resolution: "@elastic/elasticsearch@npm:7.5.0"
+"@elastic/elasticsearch@npm:7.17.14":
+  version: 7.17.14
+  resolution: "@elastic/elasticsearch@npm:7.17.14"
   dependencies:
-    debug: "npm:^4.1.1"
-    decompress-response: "npm:^4.2.0"
-    into-stream: "npm:^5.1.0"
-    ms: "npm:^2.1.1"
-    once: "npm:^1.4.0"
-    pump: "npm:^3.0.0"
-  checksum: 10/52330de8eb855a84f9935d7db178f9da4b7e456f4fbf009780d418d092fb5f9df7242a1086d63f1cc9933be181eecb5fe4fa9dcd32b9c3b88b52b95251c67657
+    debug: "npm:^4.3.1"
+    hpagent: "npm:^0.1.1"
+    ms: "npm:^2.1.3"
+    secure-json-parse: "npm:^2.4.0"
+  checksum: 10/ef26489eb8db667f0a6c2be4641e9b388bc5badd2ab7791eb82dffa138653642678f7e6ab2741b914747e95e0d43bf9daa0821bc509318c14cb40869cc9ebbc9
   languageName: node
   linkType: hard
 
@@ -3436,22 +3433,12 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@godaddy/terminus@npm:*, @godaddy/terminus@npm:^4.10.2":
+"@godaddy/terminus@npm:*":
   version: 4.10.2
   resolution: "@godaddy/terminus@npm:4.10.2"
   dependencies:
     stoppable: "npm:^1.1.0"
   checksum: 10/d2afbab4524f68fc0932ab94ba34107032dc4290788265383777f6762726c491bae8629aa628952a7ac73fd85157f8ecd8aa18ce2e3c80859e0c1b140d788e98
-  languageName: node
-  linkType: hard
-
-"@godaddy/terminus@npm:4.3.1":
-  version: 4.3.1
-  resolution: "@godaddy/terminus@npm:4.3.1"
-  dependencies:
-    es6-promisify: "npm:^6.0.0"
-    stoppable: "npm:^1.0.5"
-  checksum: 10/1f724fa44192f9f4d5911aa7d07d8c1d1c81afd96fa45aaab337488b8e3f0f6793b948540cca668cb45611f88fb51cfa7ce8611f1c89b739ea55bf297c687401
   languageName: node
   linkType: hard
 
@@ -6164,12 +6151,14 @@ __metadata:
   dependencies:
     "@atls/nestjs-map-errors-interceptor": "npm:^0.1.36"
     "@collaboration/domain": "npm:0.0.1"
-    "@elastic/elasticsearch": "npm:7.5.0"
-    "@godaddy/terminus": "npm:4.3.1"
+    "@elastic/elasticsearch": "npm:7.17.14"
+    "@grpc/grpc-js": "npm:1.14.7"
+    "@grpc/proto-loader": "npm:0.8.1"
     "@nestjs/common": "npm:11.1.27"
     "@nestjs/core": "npm:11.1.27"
     "@nestjs/elasticsearch": "npm:11.1.0"
     "@nestjs/microservices": "npm:11.1.27"
+    "@nestjs/platform-express": "npm:11.1.27"
     "@nestjs/terminus": "npm:11.1.1"
     "@protos/catalog": "npm:0.1.1"
     "@protos/collaboration": "npm:0.0.1"
@@ -6177,11 +6166,11 @@ __metadata:
     "@protos/interfaces": "npm:0.1.1"
     "@protos/search": "npm:0.0.0"
     "@types/amqplib": "npm:^0"
-    "@types/elasticsearch": "npm:5.0.36"
     "@types/node": "npm:12.12.14"
+    amqp-connection-manager: "npm:5.0.1"
     amqplib: "npm:^0.9.1"
-    reflect-metadata: "npm:0.1.13"
-    rxjs: "npm:6.5.3"
+    reflect-metadata: "npm:0.2.2"
+    rxjs: "npm:7.8.2"
     typescript: "npm:5.5.4"
   languageName: unknown
   linkType: soft
@@ -7416,13 +7405,6 @@ __metadata:
   version: 4.0.2
   resolution: "@types/deep-eql@npm:4.0.2"
   checksum: 10/249a27b0bb22f6aa28461db56afa21ec044fa0e303221a62dff81831b20c8530502175f1a49060f7099e7be06181078548ac47c668de79ff9880241968d43d0c
-  languageName: node
-  linkType: hard
-
-"@types/elasticsearch@npm:5.0.36":
-  version: 5.0.36
-  resolution: "@types/elasticsearch@npm:5.0.36"
-  checksum: 10/f6917453ee61c9c8caa424a9640f85636e6aa9fc48a62db44889e76d0a9fca96c6d4094659f41e20d44fed346966ff4eefb0e04b44d294c9d628f9f3bff29c73
   languageName: node
   linkType: hard
 
@@ -13215,15 +13197,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"decompress-response@npm:^4.2.0":
-  version: 4.2.1
-  resolution: "decompress-response@npm:4.2.1"
-  dependencies:
-    mimic-response: "npm:^2.0.0"
-  checksum: 10/4e783ca4dfe9417354d61349750fe05236f565a4415a6ca20983a311be2371debaedd9104c0b0e7b36e5f167aeaae04f84f1a0b3f8be4162f1d7d15598b8fdba
-  languageName: node
-  linkType: hard
-
 "decompress-response@npm:^6.0.0":
   version: 6.0.0
   resolution: "decompress-response@npm:6.0.0"
@@ -14149,13 +14122,6 @@ __metadata:
     vitepress-plugin-sandpack@1.1.4:
       unplugged: true
   checksum: 10/a97323e731b1dfeb153674920134fb1ba0dd16d4981bd79823f0fcae372951f910a5f8bc2a6ac8f515e8525f462ed716c100b629276323005aa3e83243d87cc2
-  languageName: node
-  linkType: hard
-
-"es6-promisify@npm:^6.0.0":
-  version: 6.1.1
-  resolution: "es6-promisify@npm:6.1.1"
-  checksum: 10/e57dfa8b6533387e6cae115bdc1591e4e6e7648443741360c4f4f8f1d2c17d1f0fb293ccd3f86193f016c236ed15f336e075784eab7ec9a67af0aed2b949dd7c
   languageName: node
   linkType: hard
 
@@ -15522,16 +15488,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"from2@npm:^2.3.0":
-  version: 2.3.0
-  resolution: "from2@npm:2.3.0"
-  dependencies:
-    inherits: "npm:^2.0.1"
-    readable-stream: "npm:^2.0.0"
-  checksum: 10/9164fbe5bbf9a48864bb8960296ccd1173c570ba1301a1c20de453b06eee39b52332f72279f2393948789afe938d8e951d50fea01064ba69fb5674b909f102b6
-  languageName: node
-  linkType: hard
-
 "fs-extra-promise@npm:1.0.1":
   version: 1.0.1
   resolution: "fs-extra-promise@npm:1.0.1"
@@ -16449,6 +16405,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"hpagent@npm:^0.1.1":
+  version: 0.1.2
+  resolution: "hpagent@npm:0.1.2"
+  checksum: 10/bd033b3700bb523edc9a805f8683c71fddd622df901e73842b5e3357136ce062c2ddb2ab5e9f5b3d84e0977bfe439f5cdc51d755a11e99376eb95e4624312f0a
+  languageName: node
+  linkType: hard
+
 "hpagent@npm:^1.2.0":
   version: 1.2.0
   resolution: "hpagent@npm:1.2.0"
@@ -16961,16 +16924,6 @@ __metadata:
     "@formatjs/icu-messageformat-parser": "npm:2.0.5"
     tslib: "npm:^2.1.0"
   checksum: 10/2d9da7b153c525ac021a00d46a312b13cf08ef84c5069f67fda57a926d087af4eec305b46886f1871d4a9c48b9c8d19933d7250476d0b0bddddb3b7f893bf9c3
-  languageName: node
-  linkType: hard
-
-"into-stream@npm:^5.1.0":
-  version: 5.1.1
-  resolution: "into-stream@npm:5.1.1"
-  dependencies:
-    from2: "npm:^2.3.0"
-    p-is-promise: "npm:^3.0.0"
-  checksum: 10/0083447be98b44a19e1456b485ab45fb45759f6bbf6511f9650cb058891da2d7dcd4c624e7b3a5559c6d069fb6bbf8038ef9f3cd9974e8f30f29734ea44a2b2d
   languageName: node
   linkType: hard
 
@@ -19290,13 +19243,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"mimic-response@npm:^2.0.0":
-  version: 2.1.0
-  resolution: "mimic-response@npm:2.1.0"
-  checksum: 10/014fad6ab936657e5f2f48bd87af62a8e928ebe84472aaf9e14fec4fcb31257a5edff77324d8ac13ddc6685ba5135cf16e381efac324e5f174fb4ddbf902bf07
-  languageName: node
-  linkType: hard
-
 "mimic-response@npm:^3.1.0":
   version: 3.1.0
   resolution: "mimic-response@npm:3.1.0"
@@ -20940,13 +20886,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"p-is-promise@npm:^3.0.0":
-  version: 3.0.0
-  resolution: "p-is-promise@npm:3.0.0"
-  checksum: 10/161e526ce5ba4f053afce094110fdf6cae250d28002b874b30d5f7525d1abb18911ae040d7f0ed3d202af6df87c84acb04109f39e34d7072af6088b3fc6a27fa
-  languageName: node
-  linkType: hard
-
 "p-limit@npm:^2.0.0, p-limit@npm:^2.2.0":
   version: 2.3.0
   resolution: "p-limit@npm:2.3.0"
@@ -22497,7 +22436,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"readable-stream@npm:^2.0.0, readable-stream@npm:^2.0.2, readable-stream@npm:^2.0.6":
+"readable-stream@npm:^2.0.2, readable-stream@npm:^2.0.6":
   version: 2.3.7
   resolution: "readable-stream@npm:2.3.7"
   dependencies:
@@ -23446,6 +23385,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"secure-json-parse@npm:^2.4.0":
+  version: 2.7.0
+  resolution: "secure-json-parse@npm:2.7.0"
+  checksum: 10/974386587060b6fc5b1ac06481b2f9dbbb0d63c860cc73dc7533f27835fdb67b0ef08762dbfef25625c15bc0a0c366899e00076cb0d556af06b71e22f1dede4c
+  languageName: node
+  linkType: hard
+
 "secure-json-parse@npm:^4.1.0":
   version: 4.1.1
   resolution: "secure-json-parse@npm:4.1.1"
@@ -24344,7 +24290,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"stoppable@npm:^1.0.5, stoppable@npm:^1.1.0":
+"stoppable@npm:^1.1.0":
   version: 1.1.0
   resolution: "stoppable@npm:1.1.0"
   checksum: 10/63104fcbdece130bc4906fd982061e763d2ef48065ed1ab29895e5ad00552c625f8a4c50c9cd2e3bfa805c8a2c3bfdda0f07c5ae39694bd2d5cb0bee1618d1e9
