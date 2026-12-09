@@ -6470,7 +6470,9 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "./fragments/home-building-worksheet/",\
         "packageDependencies": [\
           ["@fragments/home-building-worksheet", "workspace:fragments/home-building-worksheet"],\
-          ["@testing-library/react", "virtual:982097f32d2213edc1746451c28c4f44a8e29accce2821c58382c33bce1a948a0f7a7ba9b130a72528160c84fec4a1959b3f7aca9bd8a534a3d1b9bed55c6ba4#npm:11.2.7"],\
+          ["@testing-library/dom", "npm:10.4.1"],\
+          ["@testing-library/react", "virtual:982097f32d2213edc1746451c28c4f44a8e29accce2821c58382c33bce1a948a0f7a7ba9b130a72528160c84fec4a1959b3f7aca9bd8a534a3d1b9bed55c6ba4#npm:16.3.3"],\
+          ["@testing/fragment-dom", "workspace:testing/dom"],\
           ["@types/react", "npm:19.2.17"],\
           ["@ui/button", "virtual:5204c4f9232dc7821ddfd02f4ebc49146832184aee724efb3d4f274a13f17c8fa258368c9284b2aa0177166c75eebf08be49933389ea1cc367eaa672ce4088e0#workspace:ui/button"],\
           ["@ui/divider", "virtual:5204c4f9232dc7821ddfd02f4ebc49146832184aee724efb3d4f274a13f17c8fa258368c9284b2aa0177166c75eebf08be49933389ea1cc367eaa672ce4088e0#workspace:ui/divider"],\
@@ -6480,6 +6482,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/text", "virtual:5204c4f9232dc7821ddfd02f4ebc49146832184aee724efb3d4f274a13f17c8fa258368c9284b2aa0177166c75eebf08be49933389ea1cc367eaa672ce4088e0#workspace:ui/text"],\
           ["@ui/theme", "virtual:5204c4f9232dc7821ddfd02f4ebc49146832184aee724efb3d4f274a13f17c8fa258368c9284b2aa0177166c75eebf08be49933389ea1cc367eaa672ce4088e0#workspace:ui/theme"],\
           ["react", "npm:19.2.7"],\
+          ["react-dom", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:19.2.7"],\
           ["react-intl", "virtual:60de3da57fc0bac6ccd7d19f2c54b3595603d96467bfda63de205d15f34b85d95482a7abca9d7cf34e0fb9c475e115d46c7db23c8136fd28c9ab301e466b63cd#npm:5.18.3"]\
         ],\
         "linkType": "SOFT"\
@@ -22556,20 +22559,24 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "HARD"\
       }],\
-      ["virtual:982097f32d2213edc1746451c28c4f44a8e29accce2821c58382c33bce1a948a0f7a7ba9b130a72528160c84fec4a1959b3f7aca9bd8a534a3d1b9bed55c6ba4#npm:11.2.7", {\
-        "packageLocation": "./.yarn/__virtual__/@testing-library-react-virtual-debd3889ba/2/.yarn/berry/cache/@testing-library-react-npm-11.2.7-3a0469c756-10.zip/node_modules/@testing-library/react/",\
+      ["virtual:982097f32d2213edc1746451c28c4f44a8e29accce2821c58382c33bce1a948a0f7a7ba9b130a72528160c84fec4a1959b3f7aca9bd8a534a3d1b9bed55c6ba4#npm:16.3.3", {\
+        "packageLocation": "./.yarn/__virtual__/@testing-library-react-virtual-270eece9d1/2/.yarn/berry/cache/@testing-library-react-npm-16.3.3-a6b9f2b0d0-10.zip/node_modules/@testing-library/react/",\
         "packageDependencies": [\
           ["@babel/runtime", "npm:7.13.7"],\
-          ["@testing-library/dom", "npm:7.31.2"],\
-          ["@testing-library/react", "virtual:982097f32d2213edc1746451c28c4f44a8e29accce2821c58382c33bce1a948a0f7a7ba9b130a72528160c84fec4a1959b3f7aca9bd8a534a3d1b9bed55c6ba4#npm:11.2.7"],\
+          ["@testing-library/dom", "npm:10.4.1"],\
+          ["@testing-library/react", "virtual:982097f32d2213edc1746451c28c4f44a8e29accce2821c58382c33bce1a948a0f7a7ba9b130a72528160c84fec4a1959b3f7aca9bd8a534a3d1b9bed55c6ba4#npm:16.3.3"],\
           ["@types/react", "npm:19.2.17"],\
           ["@types/react-dom", null],\
+          ["@types/testing-library__dom", null],\
           ["react", "npm:19.2.7"],\
           ["react-dom", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:19.2.7"]\
         ],\
         "packagePeers": [\
+          "@testing-library/dom",\
           "@types/react-dom",\
           "@types/react",\
+          "@types/testing-library__dom",\
+          "react-dom",\
           "react"\
         ],\
         "linkType": "HARD"\

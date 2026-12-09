@@ -1,17 +1,56 @@
-import React           from 'react'
+import type { IntlShape } from 'react-intl'
 
-import { CheckButton } from '@ui/button'
-import { Divider }     from '@ui/divider'
-import { Input }       from '@ui/input'
-import { Box }         from '@ui/layout'
-import { Column }      from '@ui/layout'
-import { Layout }      from '@ui/layout'
-import { Row }         from '@ui/layout'
-import { Option }      from '@ui/select'
-import { Select }      from '@ui/select'
-import { Text }        from '@ui/text'
+import React              from 'react'
 
-import messages        from './messages.js'
+import { CheckButton }    from '@ui/button'
+import { Divider }        from '@ui/divider'
+import { Input }          from '@ui/input'
+import { Box }            from '@ui/layout'
+import { Column }         from '@ui/layout'
+import { Layout }         from '@ui/layout'
+import { Row }            from '@ui/layout'
+import { Option }         from '@ui/select'
+import { Select }         from '@ui/select'
+import { Text }           from '@ui/text'
+
+import messages           from './messages.js'
+
+interface MaterialChoice {
+  id?: string
+  name?: string
+}
+
+export interface HomeBuildingWorksheetValue {
+  houseType?: MaterialChoice
+  foundationType?: MaterialChoice
+  roofingType?: MaterialChoice
+  houseArea?: string
+  floorsNumber?: number
+  projectStage?: Record<string, boolean>
+  requireAdditionally?: Record<string, boolean>
+}
+
+type ChangeMaterial = (id: string, name: string | undefined) => void
+type ChangeSelect = NonNullable<React.ComponentProps<typeof Select>['onChange']>
+
+interface HomeBuildingWorksheetProps extends HomeBuildingWorksheetValue {
+  intl: IntlShape
+  onChangeHouseType: ChangeMaterial
+  onChangeFoundationType: ChangeMaterial
+  onChangeRoofingType: ChangeMaterial
+  onChangeHouseArea: (value: string) => void
+  onChangeFloorsNumber: (value: number) => void
+  onChangeProjectStage: (name: string) => void
+  onChangeRequireAdditionally: (name: string) => void
+}
+
+const changeMaterial = (onChange: ChangeMaterial): ChangeSelect =>
+  (value, option) => {
+    if (typeof value !== 'string' || Array.isArray(option)) return
+
+    const label: unknown = option?.label
+    onChange(value, typeof label === 'string' ? label : undefined)
+  }
 
 const houseTypes = [
   {
@@ -62,7 +101,7 @@ export const HomeBuildingWorksheet = ({
   onChangeFloorsNumber,
   onChangeProjectStage,
   onChangeRequireAdditionally,
-}: any) => (
+}: HomeBuildingWorksheetProps) => (
   <Column>
     <Column px={30} boxSizing='border-box'>
       <Layout flexBasis={20} />
@@ -76,10 +115,8 @@ export const HomeBuildingWorksheet = ({
         <Select
           optionLabelProp='label'
           value={houseType.id}
-          onChange={(value, option) =>
-            onChangeHouseType(value, Array.isArray(option) ? undefined : option?.label)
-          }
           placeholder={intl.formatMessage(messages.houseTypePlaceholder)}
+          onChange={changeMaterial(onChangeHouseType)}
         >
           {houseTypes.map((item) => (
             <Option key={item.id} value={item.id} label={item.name}>
@@ -104,10 +141,8 @@ export const HomeBuildingWorksheet = ({
         <Select
           optionLabelProp='label'
           value={foundationType.id}
-          onChange={(value, option) =>
-            onChangeFoundationType(value, Array.isArray(option) ? undefined : option?.label)
-          }
           placeholder={intl.formatMessage(messages.foundationTypePlaceholder)}
+          onChange={changeMaterial(onChangeFoundationType)}
         >
           {foundationTypes.map((item) => (
             <Option key={item.id} value={item.id} label={item.name}>
@@ -132,10 +167,8 @@ export const HomeBuildingWorksheet = ({
         <Select
           optionLabelProp='label'
           value={roofingType.id}
-          onChange={(value, option) =>
-            onChangeRoofingType(value, Array.isArray(option) ? undefined : option?.label)
-          }
           placeholder={intl.formatMessage(messages.roofingTypePlaceholder)}
+          onChange={changeMaterial(onChangeRoofingType)}
         >
           {roofingTypes.map((item) => (
             <Option key={item.id} value={item.id} label={item.name}>
@@ -163,9 +196,9 @@ export const HomeBuildingWorksheet = ({
                 type='number'
                 min={0}
                 value={houseArea}
-                onChange={onChangeHouseArea}
                 placeholder={intl.formatMessage(messages.houseAreaPlaceholder)}
                 addonAfter={intl.formatMessage(messages.squareMeter)}
+                onChange={onChangeHouseArea}
               />
             </Layout>
           </Layout>
@@ -183,8 +216,10 @@ export const HomeBuildingWorksheet = ({
           <Layout minWidth={180}>
             <Select
               value={floorsNumber}
-              onChange={onChangeFloorsNumber}
               placeholder={intl.formatMessage(messages.floorsNumberPlaceholder)}
+              onChange={(value) => {
+                if (typeof value === 'number') onChangeFloorsNumber(value)
+              }}
             >
               <Option value={1}>1</Option>
               <Option value={2}>2</Option>
