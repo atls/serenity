@@ -1,4 +1,4 @@
-import uuid                   from 'uuid'
+import { randomUUID }         from 'node:crypto'
 
 import { ReplyCreated }       from '../events/index.js'
 import { ReplyStatusChanged } from '../events/index.js'
@@ -15,7 +15,7 @@ export class Reply extends AggregateRoot {
   status: ReplyStatus = ReplyStatus.new
 
   static create(projectId: string, specialistId: string, discussionId: string) {
-    const reply = new Reply(uuid())
+    const reply = new Reply(randomUUID())
 
     reply.when(new ReplyCreated(reply.id, projectId, specialistId, discussionId))
 

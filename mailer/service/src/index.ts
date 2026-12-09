@@ -12,7 +12,7 @@ const bootstrap = async () => {
 
   const app = await NestFactory.create(AppModule, new ExpressAdapter())
 
-  app.connectMicroservice(serverOptions as any)
+  app.connectMicroservice(serverOptions)
   app.connectMicroservice({
     transport: Transport.RMQ,
     options: {
