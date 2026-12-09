@@ -1,12 +1,16 @@
-import { it } from 'node:test'
-import { assertFragmentSnapshot, renderFragment } from '@testing/fragment-dom'
-import { MockedProvider } from '@apollo/react-testing'
-import React              from 'react'
+import '@testing/fragment-dom'
 
-import { ThemeProvider }  from '@ui/theme'
+import { it }                     from 'node:test'
 
-import { query }          from '../useData.js'
-import Catalog            from '../index.js'
+import { MockedProvider }         from '@apollo/react-testing'
+import React                      from 'react'
+
+import { ThemeProvider }          from '@ui/theme'
+import { assertFragmentSnapshot } from '@testing/fragment-dom'
+import { renderFragment }         from '@testing/fragment-dom'
+
+import { query }                  from '../useData.js'
+import Catalog                    from '../index.js'
 
 const mocks = [
   {
@@ -32,14 +36,15 @@ const mocks = [
   },
 ]
 
-it('renders the Catalog fragment', (t) => {
-  const fragment = renderFragment(t,
-        <MockedProvider mocks={mocks} addTypename={false}>
-          <ThemeProvider>
-            <Catalog />
-          </ThemeProvider>
-        </MockedProvider>
-      )
+it('renders the Catalog fragment', async (t) => {
+  const fragment = renderFragment(
+    t,
+    <MockedProvider mocks={mocks} addTypename={false}>
+      <ThemeProvider>
+        <Catalog />
+      </ThemeProvider>
+    </MockedProvider>
+  )
 
-  assertFragmentSnapshot(fragment, new URL('./Catalog.snapshot.txt', import.meta.url))
+  await assertFragmentSnapshot(fragment, new URL('./Catalog.snapshot.txt', import.meta.url))
 })

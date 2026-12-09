@@ -1,24 +1,26 @@
 import type { IntlShape } from 'react-intl'
-import React        from 'react'
 
-import { Box }      from '@ui/layout'
-import { Column }   from '@ui/layout'
-import { Layout }   from '@ui/layout'
-import { Option }   from '@ui/search'
-import { OptGroup } from '@ui/search'
-import { Search }   from '@ui/search'
-import { Text }     from '@ui/text'
+import React              from 'react'
 
-import messages     from './messages.js'
+import { Box }            from '@ui/layout'
+import { Column }         from '@ui/layout'
+import { Layout }         from '@ui/layout'
+import { Option }         from '@ui/search'
+import { OptGroup }       from '@ui/search'
+import { Search }         from '@ui/search'
+import { Text }           from '@ui/text'
+
+import messages           from './messages.js'
 
 interface MainProps {
   intl: IntlShape
-  data?: { id: string; name: string }[]
+  data?: Array<{ id: string; name: string }>
   onChangeSearch?: (value: string) => void
   onSelectOption?: (id: string) => void
   onSelectValue?: (value: string) => void
 }
-const doNothing = () => {}
+
+const doNothing = (): void => undefined
 
 export const Main = ({
   intl,
@@ -43,17 +45,17 @@ export const Main = ({
         <Layout flexBasis={[30, 30, 56]} />
         <Layout>
           <Search
-            onSearch={onChangeSearch}
-            onSelect={onSelectOption}
-            onSelectValue={onSelectValue}
             placeholder={intl.formatMessage(messages.looking)}
             size='large'
             optionFilterProp='label'
             autoFocus
             label={intl.formatMessage(messages.looking)}
+            onSearch={onChangeSearch}
+            onSelect={onSelectOption}
+            onSelectValue={onSelectValue}
           >
             <OptGroup label={`${intl.formatMessage(messages.matches)}:`}>
-              {data.map((item: any) => (
+              {data.map((item) => (
                 <Option key={item.id} value={item.id} label={item.name}>
                   {item.name}
                 </Option>

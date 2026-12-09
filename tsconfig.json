@@ -16,7 +16,8 @@
     "site/**/*",
     "email/**/*",
     "types/**/*",
-    "backend/**/*"
+    "backend/**/*",
+    "testing/**/*"
   ],
   "exclude": [
     "./**/**/src/stories",

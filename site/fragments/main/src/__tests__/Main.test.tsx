@@ -1,14 +1,19 @@
 import 'global-jsdom/register'
 
-import assert from 'node:assert/strict'
-import { it } from 'node:test'
-import { fireEvent, render, waitFor } from '@testing-library/react'
-import { MockedProvider } from '@apollo/react-testing'
-import { IntlProvider, useIntl } from 'react-intl'
-import React from 'react'
-import { ThemeProvider } from '@ui/theme'
+import assert             from 'node:assert/strict'
+import { it }             from 'node:test'
 
-import { Main } from '../Main.js'
+import { MockedProvider } from '@apollo/react-testing'
+import { fireEvent }      from '@testing-library/react'
+import { render }         from '@testing-library/react'
+import { waitFor }        from '@testing-library/react'
+import { IntlProvider }   from 'react-intl'
+import { useIntl }        from 'react-intl'
+import React              from 'react'
+
+import { ThemeProvider }  from '@ui/theme'
+
+import { Main }           from '../Main.js'
 
 it('searches after typing, submits free text and selects a suggested category', async (t) => {
   Object.defineProperty(globalThis, "ResizeObserver", { configurable: true, value: class { observe() {} unobserve() {} disconnect() {} } })
@@ -17,20 +22,29 @@ it('searches after typing, submits free text and selects a suggested category', 
   const submit = t.mock.fn()
   const select = t.mock.fn()
   const TestComponent = () => (
-    <Main intl={useIntl()} data={[{ id: 'repairs', name: 'Repair' }]}
-      onChangeSearch={search} onSelectValue={submit} onSelectOption={select} />
+    <Main
+      intl={useIntl()}
+      data={[{ id: 'repairs', name: 'Repair' }]}
+      onChangeSearch={search}
+      onSelectValue={submit}
+      onSelectOption={select}
+    />
   )
   const view = render(
     <MockedProvider mocks={[]} addTypename={false}>
       <IntlProvider locale='ru' defaultLocale='ru' messages={{}}>
-        <ThemeProvider><TestComponent /></ThemeProvider>
+        <ThemeProvider>
+          <TestComponent />
+        </ThemeProvider>
       </IntlProvider>
     </MockedProvider>
   )
   t.after(view.unmount)
   const input = view.getByRole('combobox')
   fireEvent.change(input, { target: { value: 'Rep' } })
-  await waitFor(() => assert.equal(search.mock.calls.at(-1)?.arguments[0], 'Rep'))
+  await waitFor(() => {
+    assert.equal(search.mock.calls.at(-1)?.arguments[0], 'Rep')
+  })
   fireEvent.keyDown(input, { key: 'Enter', keyCode: 13 })
   assert.equal(submit.mock.calls.at(-1)?.arguments[0], 'Rep')
   fireEvent.change(input, { target: { value: 'Re' } })
