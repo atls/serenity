@@ -13,6 +13,7 @@ yarn workspace @mailer/service build
 MAILER_TRANSPORT=smtp MAILER_SMTP_HOST=127.0.0.1 yarn workspace @mailer/service service start
 ```
 
-`MAILER_TRANSPORT=ses` selects AWS SES and uses the existing SES configuration.
+`MAILER_TRANSPORT=ses` selects AWS SES and uses the existing SES configuration
+and `ses:SendRawEmail` permission.
 Without an explicit transport, production builds use SES and development uses
 SMTP.
