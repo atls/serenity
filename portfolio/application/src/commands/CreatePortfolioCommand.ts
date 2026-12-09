@@ -1,9 +1,10 @@
-import { IsUUID }    from 'class-validator'
-import { MinLength } from 'class-validator'
-import uuid          from 'uuid'
+import { randomUUID } from 'node:crypto'
+
+import { IsUUID }     from 'class-validator'
+import { MinLength }  from 'class-validator'
 
 export class CreatePortfolioCommand {
-  id: string = uuid()
+  id: string = randomUUID()
 
   @IsUUID('4')
   userId: string
