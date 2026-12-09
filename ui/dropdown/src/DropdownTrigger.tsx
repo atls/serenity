@@ -1,11 +1,13 @@
-import triggerModule from 'rc-trigger'
 import type { TriggerProps } from 'rc-trigger'
-import type { ReactNode } from 'react'
-import React   from 'react'
+import type { ReactNode }    from 'react'
 
-import styled  from '@emotion/styled'
+import styled                from '@emotion/styled'
+import React                 from 'react'
+import triggerModule         from 'rc-trigger'
 
-function resolveTrigger(entry: React.ComponentType<TriggerProps> | { default: React.ComponentType<TriggerProps> }) {
+function resolveTrigger(
+  entry: React.ComponentType<TriggerProps> | { default: React.ComponentType<TriggerProps> }
+) {
   return 'default' in entry ? entry.default : entry
 }
 const Trigger = resolveTrigger(triggerModule)

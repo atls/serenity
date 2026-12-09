@@ -1,18 +1,22 @@
-import styled   from '@emotion/styled'
+import type { theme as serenityTheme } from '@ui/theme'
 
-import { Link } from './Link.js'
+import styled                          from '@emotion/styled'
 
-export const NavLink: any =
-  styled(Link)(({ theme }: any) => ({
-    display: 'flex',
-    alignItems: 'center',
-    fontWeight: theme.fontWeights.bold,
-    fontSize: theme.fontSizes.tiny,
-    textDecoration: 'none',
-    outline: 0,
-    whiteSpace: 'nowrap',
-    color: theme.colors.white,
-    '&::first-letter': {
-      textTransform: 'uppercase',
-    },
-  } as const))
+import { Link }                        from './Link.js'
+
+export const NavLink = styled(Link)<{ active?: boolean }>(
+  ({ theme }) =>
+    ({
+      display: 'flex',
+      alignItems: 'center',
+      fontWeight: (theme as typeof serenityTheme).fontWeights.bold,
+      fontSize: (theme as typeof serenityTheme).fontSizes.tiny,
+      textDecoration: 'none',
+      outline: 0,
+      whiteSpace: 'nowrap',
+      color: (theme as typeof serenityTheme).colors.white,
+      '&::first-letter': {
+        textTransform: 'uppercase',
+      },
+    }) as const
+)

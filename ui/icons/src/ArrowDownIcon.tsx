@@ -3,6 +3,7 @@ import type { IconProps } from '../icons.interfaces.js'
 import { useTheme }       from '@emotion/react'
 import React              from 'react'
 export const ArrowDownIcon = (props: IconProps) => {
+  const { color } = props
   const theme: {
     colors?: Readonly<Record<string, string>>
   } = useTheme()
@@ -19,7 +20,7 @@ export const ArrowDownIcon = (props: IconProps) => {
         <g
           id='order-(executor)'
           transform='translate(-270.000000, -25.000000)'
-          fill={(props.color && theme.colors?.[props.color]) || props.color || '#FFFFFF'}
+          fill={(color && theme.colors?.[color]) || color || '#FFFFFF'}
           fillRule='nonzero'
         >
           <g id='nav-bar'>

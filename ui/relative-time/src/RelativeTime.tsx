@@ -12,7 +12,7 @@ const getValueUnit = (diff: number): [number, 'day' | 'hour' | 'minute'] => {
   return [Math.round(diff / 60), 'minute']
 }
 
-export const RelativeTime = ({ value: relativeTime }: { value?: string | number | Date }) => {
+export const RelativeTime = ({ value: relativeTime }: { value?: Date | number | string }) => {
   if (!relativeTime) {
     return null
   }

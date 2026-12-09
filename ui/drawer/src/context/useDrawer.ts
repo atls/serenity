@@ -4,14 +4,9 @@ import { useMemo }       from 'react'
 import { useState }      from 'react'
 
 import { DrawerContext } from './DrawerContext.js'
-import { DrawerStore }   from './DrawerStore.js'
 
 export const useDrawer = (id: string) => {
-  const store: DrawerStore = useContext(DrawerContext)
-
-  if (!store) {
-    throw new Error('Missing <DrawerProvider>')
-  }
+  const store = useContext(DrawerContext)
 
   const [visible, setVisible] = useState(false)
 

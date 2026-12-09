@@ -3,6 +3,7 @@ import type { IconProps } from '../icons.interfaces.js'
 import { useTheme }       from '@emotion/react'
 import React              from 'react'
 export const ArrowRightIcon = (props: IconProps) => {
+  const { color } = props
   const theme: {
     colors?: Readonly<Record<string, string>>
   } = useTheme()
@@ -13,7 +14,7 @@ export const ArrowRightIcon = (props: IconProps) => {
       height='1em'
       viewBox='0 0 24 24'
       fill='none'
-      stroke={(props.color && theme.colors?.[props.color]) || props.color || '#000000'}
+      stroke={(color && theme.colors?.[color]) || color || '#000000'}
       strokeWidth={2}
       strokeLinecap='butt'
       strokeLinejoin='bevel'

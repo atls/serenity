@@ -3,6 +3,7 @@ import type { IconProps } from '../icons.interfaces.js'
 import { useTheme }       from '@emotion/react'
 import React              from 'react'
 export const StarIcon = (props: IconProps) => {
+  const { color } = props
   const theme: {
     colors?: Readonly<Record<string, string>>
   } = useTheme()
@@ -11,7 +12,7 @@ export const StarIcon = (props: IconProps) => {
       width='1em'
       height='1em'
       viewBox='0 0 16 15'
-      fill={(props.color && theme.colors?.[props.color]) || props.color || '#D8D8D8'}
+      fill={(color && theme.colors?.[color]) || color || '#D8D8D8'}
       xmlns='http://www.w3.org/2000/svg'
       {...props}
     >

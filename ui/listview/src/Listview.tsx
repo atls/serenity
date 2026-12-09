@@ -1,5 +1,5 @@
+import styled             from '@emotion/styled'
 import { useState }       from 'react'
-import { ifProp }         from 'styled-tools'
 import React              from 'react'
 
 import { Item }           from '@ui/drawer'
@@ -10,15 +10,11 @@ import { Column }         from '@ui/layout'
 import { Layout }         from '@ui/layout'
 import { Row }            from '@ui/layout'
 import { Text }           from '@ui/text'
-import styled             from '@emotion/styled'
 
 interface ActiveProps {
   active: boolean
 }
 
-const activeInnerMenu = ifProp('active', { left: 0 })
-
-// @ts-ignore
 const InnerMenu = styled.div<ActiveProps>(
   {
     display: 'flex',
@@ -34,12 +30,9 @@ const InnerMenu = styled.div<ActiveProps>(
     height: '100%',
     overflow: 'auto',
   },
-  activeInnerMenu
+  ({ active }) => (active ? { left: 0 } : undefined)
 )
 
-const activeBackward = ifProp('active', { cursor: 'pointer', opacity: 1 })
-
-// @ts-ignore
 const Backward = styled.div<ActiveProps>(
   {
     display: 'flex',
@@ -48,16 +41,24 @@ const Backward = styled.div<ActiveProps>(
     justifyContent: 'center',
     opacity: 0,
   },
-  activeBackward
+  ({ active }) => (active ? { cursor: 'pointer', opacity: 1 } : undefined)
 )
 
 interface MenuEntry {
   id: string
   name: string
-  children?: MenuEntry[]
+  children?: Array<MenuEntry>
 }
 
-export const Listview = ({ data = [], path = '', closeIcon }: { data?: MenuEntry[]; path?: string; closeIcon?: React.ReactNode }) => {
+export const Listview = ({
+  data = [],
+  path = '',
+  closeIcon,
+}: {
+  data?: Array<MenuEntry>
+  path?: string
+  closeIcon?: React.ReactNode
+}) => {
   const [activeMenu, setActiveMenu] = useState('')
   const [activeMenuName, setActiveMenuName] = useState('')
 
@@ -101,11 +102,11 @@ export const Listview = ({ data = [], path = '', closeIcon }: { data?: MenuEntry
             return (
               <Layout key={item.id} flexShrink={0}>
                 <Item
+                  icon={<ArrowRightIcon color='rgb(102,102,102)' />}
                   onClick={() => {
                     setActiveMenu(item.id)
                     setActiveMenuName(item.name)
                   }}
-                  icon={<ArrowRightIcon color='rgb(102,102,102)' />}
                 >
                   {item.name}
                 </Item>
@@ -118,7 +119,7 @@ export const Listview = ({ data = [], path = '', closeIcon }: { data?: MenuEntry
           if (!item.children) return false
 
           return (
-            <InnerMenu active={activeMenu === item.id} key={item.id}>
+            <InnerMenu key={item.id} active={activeMenu === item.id}>
               {item.children.map((links) => (
                 <Item key={links.id} href={`${path}${links.id}`}>
                   {links.name}

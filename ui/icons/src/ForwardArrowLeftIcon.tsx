@@ -3,6 +3,7 @@ import type { IconProps } from '../icons.interfaces.js'
 import { useTheme }       from '@emotion/react'
 import React              from 'react'
 export const ForwardArrowLeftIcon = (props: IconProps) => {
+  const { color } = props
   const theme: {
     colors?: Readonly<Record<string, string>>
   } = useTheme()
@@ -24,7 +25,7 @@ export const ForwardArrowLeftIcon = (props: IconProps) => {
             <polygon id='Path' points='0 0 24 0 24 24 0 24' />
             <polygon
               id='Path'
-              fill={(props.color && theme.colors?.[props.color]) || props.color || '#FFFFFF'}
+              fill={(color && theme.colors?.[color]) || color || '#FFFFFF'}
               fillRule='nonzero'
               points='12 4 10.59 5.41 16.17 11 4 11 4 13 16.17 13 10.59 18.59 12 20 20 12'
             />

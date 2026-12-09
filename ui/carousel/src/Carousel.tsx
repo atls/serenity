@@ -1,9 +1,12 @@
+import type { ReactNode }    from 'react'
+import type { EventData }    from 'react-swipeable'
+
+import styled                from '@emotion/styled'
 import { Children }          from 'react'
 import { useCallback }       from 'react'
 import { useEffect }         from 'react'
 import { useRef }            from 'react'
 import { useState }          from 'react'
-import type { ReactNode }    from 'react'
 import { useSwipeable }      from 'react-swipeable'
 import { layout }            from 'styled-system'
 import React                 from 'react'
@@ -12,7 +15,6 @@ import { ArrowBackwardIcon } from '@ui/icons'
 import { ArrowForwardIcon }  from '@ui/icons'
 import { contentWidth }      from '@ui/utils'
 import { widthWithMargin }   from '@ui/utils'
-import styled                from '@emotion/styled'
 
 import { SlideButton }       from './SlideButton.js'
 
@@ -51,7 +53,7 @@ export const Carousel = ({ children, disableButton = false }: CarouselProps) => 
   const [enableTransition, setEnableTransition] = useState(true)
   const [innerWidth, setInnerWidth] = useState(0)
   const [fullWidth, setFullWidth] = useState(0)
-  const [childWidth, setChildWidth] = useState<number[]>([])
+  const [childWidth, setChildWidth] = useState<Array<number>>([])
   const [buttonLeftDisabled, setButtonLeftDisabled] = useState(true)
   const [buttonRightDisabled, setButtonRightDisabled] = useState(false)
   const [left, setLeft] = useState(0)
@@ -76,23 +78,26 @@ export const Carousel = ({ children, disableButton = false }: CarouselProps) => 
 
   useEffect(() => {
     const timer = setTimeout(setWidth, 100)
-    return () => clearTimeout(timer)
+    return () => {
+      clearTimeout(timer)
+    }
   }, [fullWidth, setWidth])
 
   useEffect(() => {
     if (!disableButton) {
       window.addEventListener('resize', setWidth)
-      return () => window.removeEventListener('resize', setWidth)
+      return () => {
+        window.removeEventListener('resize', setWidth)
+      }
     }
     return undefined
   }, [disableButton, setWidth])
 
-  const swiping = (data: any) => {
-    if (innerWidth >= fullWidth) {
+  const swiping = ({ event }: EventData) => {
+    if (innerWidth >= fullWidth || !('movementX' in event)) {
       return
     }
-    let newLeft = 0
-    newLeft = data.event.movementX * 2 + left
+    const newLeft = event.movementX * 2 + left
 
     if (!disableButton) {
       if (newLeft >= -10) {
@@ -110,7 +115,7 @@ export const Carousel = ({ children, disableButton = false }: CarouselProps) => 
 
     if (newLeft >= 2 || fullWidth <= innerWidth - newLeft - 2) return
 
-    setLeft(data.event.movementX * 2 + left)
+    setLeft(newLeft)
     setEnableTransition(false)
   }
 
@@ -160,7 +165,9 @@ export const Carousel = ({ children, disableButton = false }: CarouselProps) => 
   }
 
   const handlers = useSwipeable({
-    onSwiping: (data) => swiping(data),
+    onSwiping: (data) => {
+      swiping(data)
+    },
     preventDefaultTouchmoveEvent: true,
     trackMouse: true,
     trackTouch: true,
@@ -170,9 +177,11 @@ export const Carousel = ({ children, disableButton = false }: CarouselProps) => 
   return (
     <Container show={Children.count(children) !== 0}>
       <SlideButton
-        onClick={() => handleClick('left')}
         disabled={disableButton || buttonLeftDisabled}
         direction='left'
+        onClick={() => {
+          handleClick('left')
+        }}
       >
         <ArrowBackwardIcon width={24} height={24} />
       </SlideButton>
@@ -187,9 +196,11 @@ export const Carousel = ({ children, disableButton = false }: CarouselProps) => 
         </StyledCarousel>
       </Screen>
       <SlideButton
-        onClick={() => handleClick('right')}
         disabled={disableButton || buttonRightDisabled}
         direction='right'
+        onClick={() => {
+          handleClick('right')
+        }}
       >
         <ArrowForwardIcon width={24} height={24} />
       </SlideButton>

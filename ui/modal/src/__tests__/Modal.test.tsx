@@ -1,16 +1,20 @@
 import 'global-jsdom/register'
 
-import assert from 'node:assert/strict'
-import { it } from 'node:test'
-import { render, fireEvent } from '@testing-library/react'
-import React from 'react'
+import assert        from 'node:assert/strict'
+import { it }        from 'node:test'
 
-import { Modal } from '../Modal.js'
+import { render }    from '@testing-library/react'
+import { fireEvent } from '@testing-library/react'
+import React         from 'react'
+
+import { Modal }     from '../Modal.js'
 
 it('locks the page only while open and requests dismissal only from the backdrop', (t) => {
   const close = t.mock.fn()
   const modal = (visible: boolean) => (
-    <Modal visible={visible} onClose={close}><button>Content</button></Modal>
+    <Modal visible={visible} onClose={close}>
+      <button type='button'>Content</button>
+    </Modal>
   )
   const view = render(modal(false))
   t.after(view.unmount)

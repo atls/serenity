@@ -3,6 +3,10 @@
   "version": "0.0.1",
   "license": "BSD-3-Clause",
   "type": "module",
+  "exports": {
+    ".": "./src/index.tsx",
+    "./messages": "./src/messages.ts"
+  },
   "main": "src/index.tsx",
   "dependencies": {
     "@ui/button": "workspace:ui/button",
@@ -16,11 +20,10 @@
     "react-intl": "5.3.2"
   },
   "devDependencies": {
-    "@testing-library/react": "^11.2.7",
-    "@types/react": "19.2.17"
-  },
-  "exports": {
-    ".": "./src/index.tsx",
-    "./messages": "./src/messages.ts"
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/react": "16.3.3",
+    "@testing/fragment-dom": "workspace:*",
+    "@types/react": "19.2.17",
+    "react-dom": "19.2.7"
   }
 }

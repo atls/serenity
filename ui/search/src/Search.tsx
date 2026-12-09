@@ -1,27 +1,32 @@
-import { useEffect, useRef, useState }         from 'react'
-import { switchProp }       from 'styled-tools'
-import type { ComponentType } from 'react'
 import type { SelectProps as RcSelectProps } from '@rc-component/select'
-import selectModule from '@rc-component/select'
-import React                from 'react'
+import type { ComponentType }                from 'react'
 
-import { ArrowForwardIcon } from '@ui/icons'
-import { SearchIcon }       from '@ui/icons'
-import styled               from '@emotion/styled'
+import styled                                from '@emotion/styled'
+import selectModule                          from '@rc-component/select'
+import { useEffect }                         from 'react'
+import { useRef }                            from 'react'
+import { useState }                          from 'react'
+import { switchProp }                        from 'styled-tools'
+import React                                 from 'react'
 
-import { dropdownClassName } from './styles.js'
-import { selectSizeLarge }  from './styles.js'
-import { selectSizeNormal } from './styles.js'
-import { selectStyles }     from './styles.js'
+import { ArrowForwardIcon }                  from '@ui/icons'
+import { SearchIcon }                        from '@ui/icons'
+
+import { dropdownClassName }                 from './styles.js'
+import { selectSizeLarge }                   from './styles.js'
+import { selectSizeNormal }                  from './styles.js'
+import { selectStyles }                      from './styles.js'
 
 // Node exposes the CommonJS namespace; webpack selects the package's ESM entry.
-function resolveSelect(entry: ComponentType<RcSelectProps> | { default: ComponentType<RcSelectProps> }) {
+function resolveSelect(
+  entry: ComponentType<RcSelectProps<string>> | { default: ComponentType<RcSelectProps<string>> }
+) {
   return 'default' in entry ? entry.default : entry
 }
 const RcSelect = resolveSelect(selectModule)
 
 interface IconProps {
-  size: 'normal' | 'large'
+  size: 'large' | 'normal'
 }
 
 const Container = styled.div({
@@ -55,12 +60,23 @@ const StyledSearchIcon = styled.div<IconProps>(
   iconSize
 )
 
-const StyledSelect = styled(RcSelect as any)<any>(selectStyles, ({ size }) =>
+const StyledSelect = styled(RcSelect)<{ size?: IconProps['size'] }>(selectStyles, ({ size }) =>
   size === 'normal' ? selectSizeNormal : selectSizeLarge)
 
-const doNothing = () => {
-  // do nothing
+interface SearchProps extends Omit<
+  RcSelectProps<string>,
+  'defaultValue' | 'onSearch' | 'onSelect'
+> {
+  defaultValue?: string
+  label?: string
+  onSearch?: (value: string) => void
+  onSelect?: (value: string) => void
+  onSelectValue?: (value: string) => void
+  showArrow?: boolean
+  size?: IconProps['size']
 }
+
+const doNothing = (): void => undefined
 
 export const Search = ({
   children,
@@ -71,26 +87,39 @@ export const Search = ({
   onSelect = doNothing,
   onSelectValue,
   ...props
-}: any) => {
+}: SearchProps) => {
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const [value, setValue] = useState(defaultValue)
 
-  useEffect(() => () => clearTimeout(timer.current), [])
+  useEffect(
+    () => () => {
+      clearTimeout(timer.current)
+    },
+    []
+  )
 
   const fetchData = (query: string) => {
     clearTimeout(timer.current)
-    timer.current = setTimeout(() => onSearch(query), 500)
+    timer.current = setTimeout(() => {
+      onSearch(query)
+    }, 500)
   }
 
-  const onChange = (changedValue: string) => setValue(changedValue)
+  const onChange = (changedValue: string) => {
+    setValue(changedValue)
+  }
 
-  const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.keyCode === 13) {
-      if (onSelectValue) {
-        onSelectValue(value)
-      } else {
-        onSelect(value)
-      }
+  const submitValue = () => {
+    if (onSelectValue) {
+      onSelectValue(value)
+    } else {
+      onSelect(value)
+    }
+  }
+
+  const onKeyDown = (event: React.KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    if (event.key === 'Enter') {
+      submitValue()
     }
   }
 
@@ -98,22 +127,17 @@ export const Search = ({
     <Container>
       <StyledSelect
         popupClassName={dropdownClassName}
-        onSearch={fetchData}
-        onSelect={onSelect}
-        onChange={onChange}
-        suffix={showArrow ? (
-          <ArrowForwardIcon
-            width={24}
-            height={24}
-            onClick={() => (onSelectValue ? onSelectValue(value) : onSelect(value))}
-          />
-        ) : null}
         notFoundContent=''
         defaultActiveFirstOption={false}
         value={value}
-        onInputKeyDown={onKeyDown}
-        showSearch
+        showSearch={{ onSearch: fetchData }}
         mode='combobox'
+        suffix={
+          showArrow ? <ArrowForwardIcon width={24} height={24} onClick={submitValue} /> : null
+        }
+        onSelect={onSelect}
+        onChange={onChange}
+        onInputKeyDown={onKeyDown}
         {...props}
       >
         {children}

@@ -1,43 +1,47 @@
-import type { IntlShape } from 'react-intl'
-import type { Reply, ReplyFragmentProps } from './reply.interfaces.js'
-import type { useCreate } from './useCreate.js'
-import { WithUser as BaseWithUser }       from '@atls/react-user'
-import { WithoutUser as BaseWithoutUser } from '@atls/react-user'
 import type { ComponentType }             from 'react'
 import type { PropsWithChildren }         from 'react'
+import type { IntlShape }                 from 'react-intl'
+
+import type { Reply }                     from './reply.interfaces.js'
+import type { ReplyFragmentProps }        from './reply.interfaces.js'
+import type { useCreate }                 from './useCreate.js'
+
+import { WithUser as BaseWithUser }       from '@atls/react-user'
+import { WithoutUser as BaseWithoutUser } from '@atls/react-user'
 import React                              from 'react'
 
-import { Avatar }            from '@ui/avatar'
-import { Button }            from '@ui/button'
-import { Divider }           from '@ui/divider'
-import { StarIcon }          from '@ui/icons'
-import { ThumbUpIcon }       from '@ui/icons'
-import { Input }             from '@ui/input'
-import { Textarea }          from '@ui/input'
-import { Box }               from '@ui/layout'
-import { Column }            from '@ui/layout'
-import { Layout }            from '@ui/layout'
-import { Row }               from '@ui/layout'
-import { Link }              from '@ui/link'
-import { SidebarLink }       from '@ui/link'
-import { Option }            from '@ui/select'
-import { Select }            from '@ui/select'
-import { Text }              from '@ui/text'
-import ChooseSpecialistModal from '@fragments/choose-specialist-modal'
+import { Avatar }                         from '@ui/avatar'
+import { Button }                         from '@ui/button'
+import { Divider }                        from '@ui/divider'
+import { StarIcon }                       from '@ui/icons'
+import { ThumbUpIcon }                    from '@ui/icons'
+import { Input }                          from '@ui/input'
+import { Textarea }                       from '@ui/input'
+import { Box }                            from '@ui/layout'
+import { Column }                         from '@ui/layout'
+import { Layout }                         from '@ui/layout'
+import { Row }                            from '@ui/layout'
+import { Link }                           from '@ui/link'
+import { SidebarLink }                    from '@ui/link'
+import { Option }                         from '@ui/select'
+import { Select }                         from '@ui/select'
+import { Text }                           from '@ui/text'
+import ChooseSpecialistModal              from '@fragments/choose-specialist-modal'
 
-import messages              from './messages.js'
+import messages                           from './messages.js'
 
 const WithUser = BaseWithUser as ComponentType<PropsWithChildren>
 const WithoutUser = BaseWithoutUser as ComponentType<PropsWithChildren>
 
-type ViewProps = Partial<ReturnType<typeof useCreate>> & Pick<ReplyFragmentProps, 'profile' | 'ownerName' | 'status'> & {
-  intl: IntlShape
-  activeFilter?: string
-  onFilterReplies?: (key: string) => void
-  onOpenSpecialist?: (id: string) => void
-  onRegistration?: () => void
-  onLogin?: () => void
-}
+type ViewProps = Partial<ReturnType<typeof useCreate>> &
+  Pick<ReplyFragmentProps, 'profile' | 'ownerName' | 'status'> & {
+    intl: IntlShape
+    activeFilter?: string
+    onFilterReplies?: (key: string) => void
+    onOpenSpecialist?: (id: string) => void
+    onRegistration?: () => void
+    onLogin?: () => void
+  }
 
 export const ProjectReply = ({
   intl,
@@ -125,11 +129,22 @@ export const ProjectReply = ({
                           </Layout>
                           <Layout flexBasis={26} />
                           <Layout>
-                            <Button borderRadius='large' onClick={onRejectProject}>
+                            <Button
+                              borderRadius='large'
+                              onClick={() => {
+                                void onRejectProject?.()
+                              }}
+                            >
                               {intl.formatMessage(messages.projectReject)}
                             </Button>
                             <Layout flexBasis={16} flexShrink={0} />
-                            <Button color='chicago' borderRadius='large' onClick={onAcceptProject}>
+                            <Button
+                              color='chicago'
+                              borderRadius='large'
+                              onClick={() => {
+                                void onAcceptProject?.()
+                              }}
+                            >
                               {intl.formatMessage(messages.projectAccept)}
                             </Button>
                           </Layout>
@@ -144,12 +159,7 @@ export const ProjectReply = ({
                   <Layout>
                     <Row>
                       <Layout>
-                        <Avatar
-                          src={profile.photo?.url}
-                          width={56}
-                          height={56}
-                          color='alto'
-                        />
+                        <Avatar src={profile.photo?.url} width={56} height={56} color='alto' />
                       </Layout>
                       <Layout flexBasis={22} />
                       <Layout flexGrow={1}>
@@ -170,7 +180,13 @@ export const ProjectReply = ({
                           </Layout>
                           <Layout flexBasis={22} />
                           <Layout>
-                            <Button onClick={onSaveMessage} disabled={loading} color='chicago'>
+                            <Button
+                              disabled={loading}
+                              color='chicago'
+                              onClick={() => {
+                                void onSaveMessage?.()
+                              }}
+                            >
                               {intl.formatMessage(messages.respondButton)}
                             </Button>
                           </Layout>
@@ -304,15 +320,16 @@ export const ProjectReply = ({
                                               status === 'completed'
                                             }
                                             value={reply.status}
-                                            onChange={(value: string) =>
+                                            optionLabelProp='label'
+                                            onChange={(value) => {
+                                              if (typeof value !== 'string') return
                                               onChangeStatus?.(value, status, {
                                                 photo: replyMessage.author.photo,
                                                 personalInformation:
                                                   replyMessage.author.personalInformation,
                                                 id: reply.id,
                                               })
-                                            }
-                                            optionLabelProp='label'
+                                            }}
                                           >
                                             <Option
                                               className='hidden'
@@ -379,12 +396,7 @@ export const ProjectReply = ({
                         <Input
                           size='medium'
                           prefix={
-                            <Avatar
-                              width={32}
-                              height={32}
-                              color='alto'
-                              src={profile.photo?.url}
-                            />
+                            <Avatar width={32} height={32} color='alto' src={profile.photo?.url} />
                           }
                           value={comments[reply.id]}
                           placeholder={intl.formatMessage(messages.commentPlaceholder)}

@@ -8,13 +8,13 @@ export interface Discussion {
     }
     member?: { interaction: { formOfWork: string; name: string } } | null
   }
-  messages: {
+  messages: Array<{
     id: string
     read: boolean
     content: string
     sendDate?: Date | string
     member?: { id: string } | null
-  }[]
+  }>
 }
 
 export interface ActiveChat {

@@ -1,15 +1,18 @@
-import { motion }       from 'framer-motion'
-import type { ReactNode } from 'react'
-import { useEffect }    from 'react'
-import { useState }     from 'react'
-import { createPortal } from 'react-dom'
-import { color }        from 'styled-system'
-import { layout }       from 'styled-system'
-import { position }     from 'styled-system'
-import React            from 'react'
-import { RemoveScroll } from 'react-remove-scroll'
+import type { ReactNode }     from 'react'
+import type { ColorProps }    from 'styled-system'
+import type { LayoutProps }   from 'styled-system'
+import type { PositionProps } from 'styled-system'
 
-import styled           from '@emotion/styled'
+import styled                 from '@emotion/styled'
+import { RemoveScroll }       from 'react-remove-scroll'
+import { motion }             from 'framer-motion'
+import { useEffect }          from 'react'
+import { useState }           from 'react'
+import { createPortal }       from 'react-dom'
+import { color }              from 'styled-system'
+import { layout }             from 'styled-system'
+import { position }           from 'styled-system'
+import React                  from 'react'
 
 const variants = {
   visible: {
@@ -34,7 +37,9 @@ const variants = {
   }),
 }
 
-const StyledContainer = styled(motion.div)<any>(
+type DrawerStyleProps = LayoutProps & Omit<ColorProps, 'color' | 'opacity'> & PositionProps
+
+const StyledContainer = styled(motion.div)<DrawerStyleProps>(
   {
     backgroundColor: 'transparent',
     position: 'fixed',
@@ -51,7 +56,7 @@ const StyledContainer = styled(motion.div)<any>(
   color
 )
 
-const defaultContainerProps = {
+const defaultContainerProps: DrawerStyleProps = {
   top: 0,
   bottom: 0,
   left: 0,
@@ -60,8 +65,7 @@ const defaultContainerProps = {
   bg: 'white',
 }
 
-interface SlideDrawerProps {
-  [key: string]: any
+interface SlideDrawerProps extends DrawerStyleProps {
   children?: ReactNode
   visible?: boolean
   lockScroll?: boolean

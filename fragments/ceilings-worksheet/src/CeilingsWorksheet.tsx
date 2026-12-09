@@ -13,7 +13,10 @@ import { Text }        from '@ui/text'
 
 import messages        from './messages.js'
 
-const ceilingTypes: Record<string, { id: string; name: string; children: { id: string; name: string }[] }> = {
+const ceilingTypes: Record<
+  string,
+  { id: string; name: string; children: { id: string; name: string }[] }
+> = {
   stretch: {
     id: 'stretch',
     name: 'Натяжной потолок',
@@ -62,8 +65,10 @@ export const CeilingsWorksheet = ({
             <Select
               optionLabelProp='label'
               value={ceilingType.group}
-              onChange={(value: string) => onChangeCeilingType('group', value)}
               placeholder={intl.formatMessage(messages.ceilingTypePlaceholder)}
+              onChange={(value) => {
+                if (typeof value === 'string') onChangeCeilingType('group', value)
+              }}
             >
               {Object.keys(ceilingTypes).map((item) => (
                 <Option
@@ -81,9 +86,11 @@ export const CeilingsWorksheet = ({
             <Select
               optionLabelProp='label'
               value={ceilingType.type}
-              onChange={(value: string) => onChangeCeilingType('type', value)}
               placeholder={intl.formatMessage(messages.ceilingTypePlaceholder)}
               disabled={!ceilingType.group}
+              onChange={(value) => {
+                if (typeof value === 'string') onChangeCeilingType('type', value)
+              }}
             >
               {ceilingTypes[ceilingType.group] &&
                 ceilingTypes[ceilingType.group].children.map((item) => (

@@ -1,15 +1,15 @@
 import type { theme as serenityTheme } from '@ui/theme'
-import styled from '@emotion/styled'
+
+import styled                          from '@emotion/styled'
 
 interface SlideButtonProps {
   disabled: boolean
   direction: 'left' | 'right'
 }
 
-export const SlideButton = styled.div<SlideButtonProps>(
-  ({ theme, disabled, direction }) => {
-    const palette = theme as typeof serenityTheme
-    return {
+export const SlideButton = styled.div<SlideButtonProps>(({ theme, disabled, direction }) => {
+  const palette = theme as typeof serenityTheme
+  return {
     position: 'absolute',
     top: 'calc(50% - 33px)',
     width: 64,
@@ -35,5 +35,4 @@ export const SlideButton = styled.div<SlideButtonProps>(
       height: 50,
     },
   } as const
-  }
-)
+})
