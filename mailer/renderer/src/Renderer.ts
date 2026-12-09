@@ -1,8 +1,5 @@
 import { Injectable } from '@nestjs/common'
-import { format }     from 'url'
-import { parse }      from 'url'
-import htmlToText     from 'html-to-text'
-import fetch          from 'isomorphic-fetch'
+import { convert }    from 'html-to-text'
 import qs             from 'qs'
 
 interface RenderResult {
@@ -16,26 +13,15 @@ export class Renderer {
   constructor(private url: string) {}
 
   async render(template: string, payload = {}): Promise<RenderResult> {
-    const templateUrl = format({
-      ...parse(this.url),
-      pathname: `/_render/${template}`,
-      search: qs.stringify(payload),
-    })
+    const templateUrl = new URL(`/_render/${template}`, this.url)
+    templateUrl.search = qs.stringify(payload)
 
     const response = await fetch(templateUrl)
 
     const html = await response.text()
 
-    const titleRegex = /<title>(.*?)<\/title>/gi
-
-    let subject = ''
-
-    if (titleRegex.test(html)) {
-      const [title] = html.match(titleRegex)
-      subject = title.replace('<title>', '').replace('</title>', '')
-    }
-
-    const text = htmlToText.fromString(html)
+    const subject = /<title>(.*?)<\/title>/i.exec(html)?.[1] ?? ''
+    const text = convert(html)
 
     return {
       subject,

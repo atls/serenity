@@ -1,6 +1,5 @@
 {
   "include": [
-    "project.types.d.ts",
     "catalog/**/*",
     "collaboration/**/*",
     "files/**/*",
@@ -19,7 +18,11 @@
     "types/**/*",
     "backend/**/*"
   ],
-  "exclude": ["./**/**/src/stories"],
+  "exclude": [
+    "./**/**/src/stories",
+    "**/entrypoints/renderer/.next",
+    "**/entrypoints/renderer/**/next-env.d.ts"
+  ],
   "compilerOptions": {
     "lib": ["dom", "dom.iterable", "esnext"],
     "declaration": false,
