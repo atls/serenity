@@ -1,12 +1,15 @@
-import { it } from 'node:test'
-import { renderFragment } from '@testing/fragment-dom'
-import assert from 'node:assert/strict'
+import '@testing/fragment-dom'
+
+import assert             from 'node:assert/strict'
+import { it }             from 'node:test'
+
 import { MockedProvider } from '@apollo/react-testing'
 import { IntlProvider }   from 'react-intl'
 import { useIntl }        from 'react-intl'
 import React              from 'react'
 
 import { ThemeProvider }  from '@ui/theme'
+import { renderFragment } from '@testing/fragment-dom'
 
 import { Projects }       from '../Projects.js'
 
@@ -17,15 +20,16 @@ const TestComponent = () => {
 }
 
 it('renders the Projects fragment', (t) => {
-  const fragment = renderFragment(t,
-        <MockedProvider mocks={[]} addTypename={false}>
-          <IntlProvider locale='ru' defaultLocale='ru' messages={{}}>
-            <ThemeProvider>
-              <TestComponent />
-            </ThemeProvider>
-          </IntlProvider>
-        </MockedProvider>
-      )
+  const fragment = renderFragment(
+    t,
+    <MockedProvider mocks={[]} addTypename={false}>
+      <IntlProvider locale='ru' defaultLocale='ru' messages={{}}>
+        <ThemeProvider>
+          <TestComponent />
+        </ThemeProvider>
+      </IntlProvider>
+    </MockedProvider>
+  )
 
   assert.ok(fragment.hasChildNodes())
 })

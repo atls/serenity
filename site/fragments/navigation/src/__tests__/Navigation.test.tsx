@@ -1,20 +1,25 @@
-import { it } from 'node:test'
-import { assertFragmentSnapshot, renderFragment } from '@testing/fragment-dom'
-import { IntlProvider }  from 'react-intl'
-import React             from 'react'
+import '@testing/fragment-dom'
 
-import { ThemeProvider } from '@ui/theme'
+import { it }                     from 'node:test'
 
-import Navigation        from '../index.js'
+import { IntlProvider }           from 'react-intl'
+import React                      from 'react'
 
-it('renders the Navigation fragment', (t) => {
-  const fragment = renderFragment(t,
-        <IntlProvider locale='ru' defaultLocale='ru' messages={{}}>
-          <ThemeProvider>
-            <Navigation />
-          </ThemeProvider>
-        </IntlProvider>
-      )
+import { ThemeProvider }          from '@ui/theme'
+import { assertFragmentSnapshot } from '@testing/fragment-dom'
+import { renderFragment }         from '@testing/fragment-dom'
 
-  assertFragmentSnapshot(fragment, new URL('./Navigation.snapshot.txt', import.meta.url))
+import Navigation                 from '../index.js'
+
+it('renders the Navigation fragment', async (t) => {
+  const fragment = renderFragment(
+    t,
+    <IntlProvider locale='ru' defaultLocale='ru' messages={{}}>
+      <ThemeProvider>
+        <Navigation />
+      </ThemeProvider>
+    </IntlProvider>
+  )
+
+  await assertFragmentSnapshot(fragment, new URL('./Navigation.snapshot.txt', import.meta.url))
 })
