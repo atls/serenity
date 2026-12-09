@@ -1,9 +1,9 @@
+import styled       from '@emotion/styled'
 import { useState } from 'react'
 import React        from 'react'
 
 import { Column }   from '@ui/layout'
 import { Layout }   from '@ui/layout'
-import styled       from '@emotion/styled'
 
 const ActiveItem = styled.span(({ theme }: any) => ({
   color: theme.colors.mountainmist,
@@ -26,7 +26,15 @@ const StyledText = styled.p(({ theme }: any) => ({
   marginTop: 18,
 }))
 
-export const ReadMore = ({ text, activeTitle, inactiveTitle = '' }: { text: string; activeTitle: string; inactiveTitle?: string }) => {
+export const ReadMore = ({
+  text,
+  activeTitle,
+  inactiveTitle = '',
+}: {
+  text: string
+  activeTitle: string
+  inactiveTitle?: string
+}) => {
   const [active, setActive] = useState(false)
   const index = text.slice(450).indexOf('.')
 
@@ -38,7 +46,11 @@ export const ReadMore = ({ text, activeTitle, inactiveTitle = '' }: { text: stri
         <StyledText>{active ? text : text.slice(0, index + 451)}</StyledText>
       </Layout>
       <Layout>
-        <ActiveItem onClick={() => setActive(!active)}>
+        <ActiveItem
+          onClick={() => {
+            setActive(!active)
+          }}
+        >
           {active ? inactiveTitle || activeTitle : activeTitle}
         </ActiveItem>
       </Layout>

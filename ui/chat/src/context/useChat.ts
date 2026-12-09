@@ -1,11 +1,12 @@
-import { useCallback } from 'react'
-import { useContext }  from 'react'
-import { useEffect }   from 'react'
-import { useMemo }     from 'react'
-import { useState }    from 'react'
+import type { ChatStore } from './ChatStore.js'
 
-import { ChatContext } from './ChatContext.js'
-import { ChatStore }   from './ChatStore.js'
+import { useCallback }    from 'react'
+import { useContext }     from 'react'
+import { useEffect }      from 'react'
+import { useMemo }        from 'react'
+import { useState }       from 'react'
+
+import { ChatContext }    from './ChatContext.js'
 
 export const useChat = (id: string) => {
   const store: ChatStore = useContext(ChatContext)
@@ -32,7 +33,9 @@ export const useChat = (id: string) => {
   const open = useMemo(() => store.open.bind(store, id), [id, store])
   const close = useMemo(() => store.close.bind(store, id), [id, store])
   const openChat = useCallback(
-    (recipientId: string) => store.openChat(id, recipientId),
+    (recipientId: string) => {
+      store.openChat(id, recipientId)
+    },
     [id, store]
   )
 

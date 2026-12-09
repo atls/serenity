@@ -1,16 +1,17 @@
+import type { ReactNode }          from 'react'
+
+import type { StyledButtonProps }  from './types.js'
+
 import { createShouldForwardProp } from '@styled-system/should-forward-prop'
+import styled                      from '@emotion/styled'
 import { border }                  from 'styled-system'
 import { flexbox }                 from 'styled-system'
 import { system }                  from 'styled-system'
 import { typography }              from 'styled-system'
 import { ifProp }                  from 'styled-tools'
 import { switchProp }              from 'styled-tools'
-import type { ReactNode }          from 'react'
 import React                       from 'react'
 
-import styled                      from '@emotion/styled'
-
-import { StyledButtonProps }       from './types.js'
 import { divideChildren }          from './utils.js'
 
 const base: any = ({ theme }: any) => ({
@@ -56,7 +57,11 @@ const colors = switchProp('color', ({ theme }: any) => ({
 
 const heights = { small: 36, normal: 40, large: 48, huge: 50 } as const
 
-const sizes = ({ theme, size = 'normal', equal }: StyledButtonProps & { theme: import('@emotion/react').Theme }) => ({
+const sizes = ({
+  theme,
+  size = 'normal',
+  equal,
+}: StyledButtonProps & { theme: import('@emotion/react').Theme }) => ({
   fontSize: (theme as typeof import('@ui/theme').theme).fontSizes.tiny,
   padding: equal ? 0 : '0px 16px',
   width: equal ? heights[size] : undefined,

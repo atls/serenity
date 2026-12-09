@@ -1,12 +1,12 @@
+import type { ReactNode }              from 'react'
 import type { theme as serenityTheme } from '@ui/theme'
-import { Children }     from 'react'
-import { cloneElement } from 'react'
-import type { ReactNode } from 'react'
-import { flexbox }      from 'styled-system'
-import { switchProp }   from 'styled-tools'
-import React            from 'react'
 
-import styled           from '@emotion/styled'
+import styled                          from '@emotion/styled'
+import { Children }                    from 'react'
+import { cloneElement }                from 'react'
+import { flexbox }                     from 'styled-system'
+import { switchProp }                  from 'styled-tools'
+import React                           from 'react'
 
 const base = ({ theme }: { theme: import('@emotion/react').Theme }) => ({
   display: 'flex',
@@ -29,7 +29,14 @@ const StyledSwitchButton = styled.div(base, colors)
 
 const SwitchButtonItem = styled.div(flexbox)
 
-interface ChoiceProps { value: string; fill?: boolean; bg?: string | null; border?: string | null; color?: string; onClick?: () => void }
+interface ChoiceProps {
+  value: string
+  fill?: boolean
+  bg?: string | null
+  border?: string | null
+  color?: string
+  onClick?: () => void
+}
 
 const cloneChild = (child: ReactNode, value: string, onChange?: (value: string) => void) => {
   if (!React.isValidElement<ChoiceProps>(child)) return child
@@ -53,12 +60,7 @@ interface SwitchButtonProps {
   onChange?: (value: string) => void
 }
 
-const SwitchButton = ({
-  children,
-  color = 'stormdust',
-  value,
-  onChange,
-}: SwitchButtonProps) => {
+const SwitchButton = ({ children, color = 'stormdust', value, onChange }: SwitchButtonProps) => {
   const width = `${100 / Children.count(children)}%`
 
   return (

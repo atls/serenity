@@ -1,6 +1,6 @@
-import { injectGlobal } from '@emotion/css'
-
 import type { fontFaces } from './theme/fontFaces.js'
+
+import { injectGlobal }   from '@emotion/css'
 
 type FontFace = (typeof fontFaces)[number]
 
@@ -15,7 +15,7 @@ const fontFace = ({ family, type, weight }: FontFace) => ({
   },
 })
 
-export const injectFontFaces = (faces: readonly FontFace[]) =>
+export const injectFontFaces = (faces: ReadonlyArray<FontFace>) => {
   faces.forEach((face) => {
     try {
       injectGlobal(fontFace(face))
@@ -23,3 +23,4 @@ export const injectFontFaces = (faces: readonly FontFace[]) =>
       console.log(error) // eslint-disable-line
     }
   })
+}

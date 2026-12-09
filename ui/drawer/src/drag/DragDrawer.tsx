@@ -52,7 +52,7 @@ interface DragDrawerProps {
   getModalRef?: (drawer: HTMLDivElement) => void
   dontApplyListeners?: boolean
   id?: string
-  parentElement?: Element | DocumentFragment
+  parentElement?: DocumentFragment | Element
 }
 
 export default class DragDrawer extends Component<DragDrawerProps> {
@@ -110,7 +110,7 @@ export default class DragDrawer extends Component<DragDrawerProps> {
     // in the process of opening the drawer
     if (open && !prevProps.open) {
       onOpen?.()
-      /* eslint-disable-next-line react/no-did-update-set-state */
+
       this.setState(() => ({
         open: true,
       }))
@@ -271,10 +271,11 @@ export default class DragDrawer extends Component<DragDrawerProps> {
 
     if (allowClose === false) {
       // if we aren't going to allow close, let's animate back to the default position
-      return this.setState(() => ({
+      this.setState(() => ({
         position: defaultPosition,
         thumb: 0,
       }))
+      return
     }
 
     this.setState(() => ({
@@ -350,7 +351,9 @@ export default class DragDrawer extends Component<DragDrawerProps> {
     return undefined
   }
 
-  stopPropagation = (event: React.SyntheticEvent) => event.stopPropagation()
+  stopPropagation = (event: React.SyntheticEvent) => {
+    event.stopPropagation()
+  }
 
   render() {
     const {
@@ -406,19 +409,19 @@ export default class DragDrawer extends Component<DragDrawerProps> {
         {({ translate }) => (
           <RemoveScroll forwardProps>
             <StyledDragDrawer
+              ref={getContainerRef}
               id={id}
               style={containerStyle}
+              className={containerElementClass || ''}
               onClick={this.hideDrawer}
               onKeyDown={this.hideDrawer}
-              className={containerElementClass || ''}
-              ref={getContainerRef}
             >
               <div
+                ref={disableDrag ? undefined : this.attachListeners}
+                style={this.getDrawerTransform(translate)}
+                className={modalElementClass || ''}
                 onClick={this.stopPropagation}
                 onKeyDown={this.stopPropagation}
-                style={this.getDrawerTransform(translate)}
-                ref={disableDrag ? undefined : this.attachListeners}
-                className={modalElementClass || ''}
               >
                 {children}
               </div>

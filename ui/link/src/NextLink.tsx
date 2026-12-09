@@ -1,19 +1,20 @@
-import { withRouter }  from 'next/router.js'
 import type { ReactNode } from 'react'
-import React           from 'react'
 
-import { Link }        from './Link.js'
-import { NavLink }     from './NavLink.js'
-import { SidebarLink } from './SidebarLink.js'
+import { withRouter }     from 'next/router.js'
+import React              from 'react'
+
+import { Link }           from './Link.js'
+import { NavLink }        from './NavLink.js'
+import { SidebarLink }    from './SidebarLink.js'
 
 const BaseLink: any = Link
 const BaseNavLink: any = NavLink
 const BaseSidebarLink: any = SidebarLink
 
 interface NextLinkProps {
-  fontWeight?: string | number | string[] | number[]
-  lineHeight?: string | number | string[] | number[]
-  fontSize?: string | number | string[] | number[]
+  fontWeight?: Array<number> | Array<string> | number | string
+  lineHeight?: Array<number> | Array<string> | number | string
+  fontSize?: Array<number> | Array<string> | number | string
   color?: string
   href: string
   children?: ReactNode

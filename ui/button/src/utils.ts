@@ -1,10 +1,11 @@
-import { Children }      from 'react'
-import { ReactNode }     from 'react'
-import { createElement } from 'react'
+import type { ReactNode } from 'react'
 
-export const combinePureChildren = (children: ReactNode): ReactNode[] => {
+import { Children }       from 'react'
+import { createElement }  from 'react'
+
+export const combinePureChildren = (children: ReactNode): Array<ReactNode> => {
   let isPrevChildPure: boolean = false
-  const childList: ReactNode[] = []
+  const childList: Array<ReactNode> = []
 
   Children.forEach(children, (child) => {
     const isCurrentChildPure = typeof child === 'string' || typeof child === 'number'
@@ -27,7 +28,7 @@ export const divideChildren = (
   children: ReactNode,
   Wrapper: React.ElementType<{ children?: ReactNode }>,
   props = {}
-): ReactNode | ReactNode[] => {
+): Array<ReactNode> | ReactNode => {
   if (Children.count(children) > 1) {
     const combinedChildren = combinePureChildren(children)
     const count = combinedChildren.length

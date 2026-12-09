@@ -1,17 +1,19 @@
-import { motion }       from 'framer-motion'
 import type { ReactNode } from 'react'
-import { createPortal } from 'react-dom'
-import React            from 'react'
-import { RemoveScroll } from 'react-remove-scroll'
 
-import styled           from '@emotion/styled'
+import styled             from '@emotion/styled'
+import { RemoveScroll }   from 'react-remove-scroll'
+import { motion }         from 'framer-motion'
+import { createPortal }   from 'react-dom'
+import React              from 'react'
 
 const variants = {
   visible: { opacity: 1 },
   hidden: { opacity: 0 },
 }
 
-const StyledContainer = styled(motion.nav, { shouldForwardProp: (key) => key !== 'backdrop' })<{ backdrop: string }>(
+const StyledContainer = styled(motion.nav, { shouldForwardProp: (key) => key !== 'backdrop' })<{
+  backdrop: string
+}>(
   {
     width: '100%',
     height: '100%',
@@ -27,7 +29,9 @@ const StyledContainer = styled(motion.nav, { shouldForwardProp: (key) => key !==
     justifyContent: 'center',
     alignItems: 'center',
   },
-  ({ backdrop }) => ({ background: backdrop === 'small' ? 'rgba(0, 0, 0, 0.2)' : 'rgba(0, 0, 0, 0.8)' })
+  ({ backdrop }) => ({
+    background: backdrop === 'small' ? 'rgba(0, 0, 0, 0.2)' : 'rgba(0, 0, 0, 0.8)',
+  })
 )
 
 interface ModalProps {
@@ -49,10 +53,10 @@ export const Modal = ({ children, visible = false, onClose, opacity = 'large' }:
       return createPortal(
         <RemoveScroll forwardProps>
           <StyledContainer
-            onClick={handleClick}
             animate={visible ? 'visible' : 'hidden'}
             variants={variants}
             backdrop={opacity}
+            onClick={handleClick}
           >
             {children}
           </StyledContainer>

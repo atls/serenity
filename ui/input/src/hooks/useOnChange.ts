@@ -5,6 +5,8 @@ export const useOnChange = ({ onChange }: Pick<InputHookProps, 'onChange'>) => {
   }
 
   return {
-    onChange: ({ target }: React.ChangeEvent<HTMLInputElement>) => onChange(target.value),
+    onChange: ({ target }: React.ChangeEvent<HTMLInputElement>) => {
+      onChange(target.value)
+    },
   }
 }

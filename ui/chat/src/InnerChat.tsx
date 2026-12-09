@@ -1,20 +1,21 @@
-import { useEffect }    from 'react'
-import { useRef }       from 'react'
-import { ifProp }       from 'styled-tools'
-import { switchProp }   from 'styled-tools'
-import React            from 'react'
+import type { ActiveChat } from './discussion.interfaces.js'
+import type { Discussion } from './discussion.interfaces.js'
 
-import { Divider }      from '@ui/divider'
-import { SendIcon }     from '@ui/icons'
-import { ThumbUpIcon }  from '@ui/icons'
-import { Input }        from '@ui/input'
-import { Box }          from '@ui/layout'
-import { Layout }       from '@ui/layout'
-import { RelativeTime } from '@ui/relative-time'
-import { Text }         from '@ui/text'
-import styled           from '@emotion/styled'
+import styled              from '@emotion/styled'
+import { useEffect }       from 'react'
+import { useRef }          from 'react'
+import { ifProp }          from 'styled-tools'
+import { switchProp }      from 'styled-tools'
+import React               from 'react'
 
-import type { ActiveChat, Discussion } from './discussion.interfaces.js'
+import { Divider }         from '@ui/divider'
+import { SendIcon }        from '@ui/icons'
+import { ThumbUpIcon }     from '@ui/icons'
+import { Input }           from '@ui/input'
+import { Box }             from '@ui/layout'
+import { Layout }          from '@ui/layout'
+import { RelativeTime }    from '@ui/relative-time'
+import { Text }            from '@ui/text'
 
 interface ActiveProps {
   active: boolean
@@ -96,7 +97,16 @@ export const InnerChat = ({
   owner,
   onSend,
   onChange,
-}: { item: Discussion; disable: boolean; activeChat: ActiveChat; inputValue?: string; placeholder: string; owner: string; onSend: () => void; onChange: (value: string) => void }) => {
+}: {
+  item: Discussion
+  disable: boolean
+  activeChat: ActiveChat
+  inputValue?: string
+  placeholder: string
+  owner: string
+  onSend: () => void
+  onChange: (value: string) => void
+}) => {
   const node = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -105,12 +115,12 @@ export const InnerChat = ({
 
   return (
     <StyledInnerChat active={activeChat.id === item.recipient.id}>
-      <Box flexDirection='column' width='100%' overflowY='scroll' ref={node}>
+      <Box ref={node} flexDirection='column' width='100%' overflowY='scroll'>
         {item.messages.map((message) => (
           <ChatMessage
+            key={message.id}
             align={!message.member || owner === message.member.id ? 'right' : 'left'}
             unread={!message.read}
-            key={message.id}
           >
             <Box display='inline'>
               <Text color='stormdust' lineHeight='extra' wordBreak='break-word'>
@@ -134,17 +144,17 @@ export const InnerChat = ({
           value={inputValue}
           placeholder={placeholder}
           border='none'
-          onEnter={!disable ? onSend : doNothing}
-          onChange={onChange}
           prefix={<ThumbUpIcon width={20} height={20} style={{ cursor: 'pointer ' }} />}
           suffix={
             <SendIcon
               width={20}
               height={20}
-              onClick={!disable ? onSend : doNothing}
               style={{ cursor: 'pointer ' }}
+              onClick={!disable ? onSend : doNothing}
             />
           }
+          onEnter={!disable ? onSend : doNothing}
+          onChange={onChange}
         />
       </Layout>
     </StyledInnerChat>

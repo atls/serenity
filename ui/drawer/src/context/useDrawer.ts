@@ -1,10 +1,11 @@
-import { useContext }    from 'react'
-import { useEffect }     from 'react'
-import { useMemo }       from 'react'
-import { useState }      from 'react'
+import type { DrawerStore } from './DrawerStore.js'
 
-import { DrawerContext } from './DrawerContext.js'
-import { DrawerStore }   from './DrawerStore.js'
+import { useContext }       from 'react'
+import { useEffect }        from 'react'
+import { useMemo }          from 'react'
+import { useState }         from 'react'
+
+import { DrawerContext }    from './DrawerContext.js'
 
 export const useDrawer = (id: string) => {
   const store: DrawerStore = useContext(DrawerContext)
