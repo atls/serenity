@@ -5,7 +5,7 @@
   "type": "module",
   "main": "src/index.tsx",
   "devDependencies": {
-    "@atls/next-identity-integration": "1.0.5",
+    "@atls/next-identity-integration": "1.0.6",
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
     "@identity/settings-fragment": "workspace:identity/fragments/settings-fragment",
@@ -25,6 +25,6 @@
   },
   "dependencies": {
     "@ui/page-metadata": "workspace:*",
-    "next": "16.2.9"
+    "next": "16.5.1"
   }
 }

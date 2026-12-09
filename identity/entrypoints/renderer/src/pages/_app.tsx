@@ -1,15 +1,18 @@
-import { KratosClient, KratosClientProvider } from '@atls/next-identity-integration'
-import App                    from 'next/app'
-import React                  from 'react'
-import { compose } from 'recompose'
+import { KratosClient }         from '@atls/next-identity-integration'
+import { KratosClientProvider } from '@atls/next-identity-integration'
+import App                      from 'next/app'
+import React                    from 'react'
 
-import { ThemeProvider }      from '@ui/theme'
-import { injectGlobalStyles } from '@ui/theme'
+import { ThemeProvider }        from '@ui/theme'
+import { injectGlobalStyles }   from '@ui/theme'
 
-import { withEmotion }        from '../providers/index.js'
-import { withIntl }           from '../providers/index.js'
+import { withEmotion }          from '../providers/index.js'
+import { withIntl }             from '../providers/index.js'
 
-const clientContext = { kratosClient: new KratosClient({ basePath: '/kratos' }), returnToSettingsUrl: '/profile/settings' }
+const clientContext = {
+  kratosClient: new KratosClient({ basePath: '/kratos' }),
+  returnToSettingsUrl: '/profile/settings',
+}
 
 class AccountsApp extends App {
   static async getInitialProps({ Component, ctx }: any): Promise<any> {
@@ -41,18 +44,14 @@ class AccountsApp extends App {
   render() {
     const { Component, ...props } = this.props
 
-    return <KratosClientProvider value={clientContext}><Component {...props} /></KratosClientProvider>
+    return (
+      <KratosClientProvider value={clientContext}>
+        <Component {...props} />
+      </KratosClientProvider>
+    )
   }
 }
 
-export const withProviders = compose(
-  withIntl({
-    default: 'ru',
-  }),
-  withEmotion({
-    Provider: ThemeProvider,
-    injectGlobalStyles,
-  })
+export default withIntl({ default: 'ru' })(
+  withEmotion({ Provider: ThemeProvider, injectGlobalStyles })(AccountsApp)
 )
-
-export default withProviders(AccountsApp)

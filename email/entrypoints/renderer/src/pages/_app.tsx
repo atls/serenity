@@ -1,5 +1,6 @@
+import type { AppProps }      from 'next/app'
+
 import App                    from 'next/app'
-import { compose } from 'recompose'
 
 import { ThemeProvider }      from '@ui/theme'
 import { injectGlobalStyles } from '@ui/theme'
@@ -7,14 +8,8 @@ import { injectGlobalStyles } from '@ui/theme'
 import { withEmotion }        from '../providers/index.js'
 import { withIntl }           from '../providers/index.js'
 
-export const withProviders = compose(
-  withIntl({
-    default: 'ru',
-  }),
-  withEmotion({
-    Provider: ThemeProvider,
-    injectGlobalStyles,
-  })
+export default withIntl({ default: 'ru' })(
+  withEmotion({ Provider: ThemeProvider, injectGlobalStyles })<
+    AppProps & { locale: string; messages: Record<string, string> }
+  >(App)
 )
-
-export default withProviders(App)
