@@ -1,10 +1,20 @@
-import React      from 'react'
-import numberMask from 'text-mask-addons/dist/createNumberMask.js'
+import type { createNumberMask as createNumberMaskType } from 'text-mask-addons'
 
-import { Input }  from './Input.js'
+import React                                             from 'react'
+import numberMask                                        from 'text-mask-addons/dist/createNumberMask.js'
 
-const createNumberMask = typeof numberMask === 'function' ? numberMask : numberMask.default
-const mask = createNumberMask({
+import { Input }                                         from './Input.js'
+
+const maskModule: unknown = numberMask
+const createNumberMask =
+  typeof maskModule === 'object' && maskModule !== null && 'default' in maskModule
+    ? maskModule.default
+    : maskModule
+
+if (typeof createNumberMask !== 'function') {
+  throw new TypeError('Expected createNumberMask from text-mask-addons')
+}
+const mask = (createNumberMask as typeof createNumberMaskType)({
   prefix: '',
   suffix: ' ₽',
   thousandsSeparatorSymbol: ' ',

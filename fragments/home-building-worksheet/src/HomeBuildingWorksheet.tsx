@@ -76,7 +76,9 @@ export const HomeBuildingWorksheet = ({
         <Select
           optionLabelProp='label'
           value={houseType.id}
-          onChange={(value, option) => onChangeHouseType(value, option.props.label)}
+          onChange={(value, option) =>
+            onChangeHouseType(value, Array.isArray(option) ? undefined : option?.label)
+          }
           placeholder={intl.formatMessage(messages.houseTypePlaceholder)}
         >
           {houseTypes.map((item) => (
@@ -102,7 +104,9 @@ export const HomeBuildingWorksheet = ({
         <Select
           optionLabelProp='label'
           value={foundationType.id}
-          onChange={(value, option) => onChangeFoundationType(value, option.props.label)}
+          onChange={(value, option) =>
+            onChangeFoundationType(value, Array.isArray(option) ? undefined : option?.label)
+          }
           placeholder={intl.formatMessage(messages.foundationTypePlaceholder)}
         >
           {foundationTypes.map((item) => (
@@ -128,7 +132,9 @@ export const HomeBuildingWorksheet = ({
         <Select
           optionLabelProp='label'
           value={roofingType.id}
-          onChange={(value, option) => onChangeRoofingType(value, option.props.label)}
+          onChange={(value, option) =>
+            onChangeRoofingType(value, Array.isArray(option) ? undefined : option?.label)
+          }
           placeholder={intl.formatMessage(messages.roofingTypePlaceholder)}
         >
           {roofingTypes.map((item) => (
