@@ -76,6 +76,7 @@ const CeilingsWorksheetFragment = ({ id = '', value, onChange }: CeilingsWorkshe
 
   return (
     <CeilingsWorksheet
+      intl={intl}
       onChangeCeilingType={onChangeCeilingType}
       onChangeSize={onChangeSize}
       onChangeMounting={onChangeMounting}
@@ -83,7 +84,6 @@ const CeilingsWorksheetFragment = ({ id = '', value, onChange }: CeilingsWorkshe
       onChangeInstallationRoom={onChangeInstallationRoom}
       onChangeProjectStage={onChangeProjectStage}
       onChangeRequireAdditionally={onChangeRequireAdditionally}
-      intl={intl}
       {...data}
     />
   )

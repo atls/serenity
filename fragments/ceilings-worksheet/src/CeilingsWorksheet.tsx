@@ -1,21 +1,25 @@
-import React           from 'react'
+import type { IntlShape }              from 'react-intl'
 
-import { CheckButton } from '@ui/button'
-import { Divider }     from '@ui/divider'
-import { Input }       from '@ui/input'
-import { Box }         from '@ui/layout'
-import { Column }      from '@ui/layout'
-import { Layout }      from '@ui/layout'
-import { Row }         from '@ui/layout'
-import { Option }      from '@ui/select'
-import { Select }      from '@ui/select'
-import { Text }        from '@ui/text'
+import type { CeilingsWorksheetValue } from './index.js'
 
-import messages        from './messages.js'
+import React                           from 'react'
+
+import { CheckButton }                 from '@ui/button'
+import { Divider }                     from '@ui/divider'
+import { Input }                       from '@ui/input'
+import { Box }                         from '@ui/layout'
+import { Column }                      from '@ui/layout'
+import { Layout }                      from '@ui/layout'
+import { Row }                         from '@ui/layout'
+import { Option }                      from '@ui/select'
+import { Select }                      from '@ui/select'
+import { Text }                        from '@ui/text'
+
+import messages                        from './messages.js'
 
 const ceilingTypes: Record<
   string,
-  { id: string; name: string; children: { id: string; name: string }[] }
+  { id: string; name: string; children: Array<{ id: string; name: string }> } | undefined
 > = {
   stretch: {
     id: 'stretch',
@@ -31,6 +35,17 @@ const ceilingTypes: Record<
       },
     ],
   },
+}
+
+interface CeilingsWorksheetProps extends Partial<Omit<CeilingsWorksheetValue, 'task' | 'type'>> {
+  intl: IntlShape
+  onChangeCeilingType: (name: 'group' | 'type', value: string) => void
+  onChangeSize: (name: 'length' | 'width', value: string) => void
+  onChangeMounting: (name: string) => void
+  onChangeInstallEngineeringSystems: (name: string) => void
+  onChangeInstallationRoom: (name: string) => void
+  onChangeProjectStage: (name: string) => void
+  onChangeRequireAdditionally: (name: string) => void
 }
 
 export const CeilingsWorksheet = ({
@@ -49,7 +64,7 @@ export const CeilingsWorksheet = ({
   onChangeInstallationRoom,
   onChangeProjectStage,
   onChangeRequireAdditionally,
-}: any) => (
+}: CeilingsWorksheetProps) => (
   <Column>
     <Column px={30} boxSizing='border-box'>
       <Layout flexBasis={20} />
@@ -70,15 +85,13 @@ export const CeilingsWorksheet = ({
                 if (typeof value === 'string') onChangeCeilingType('group', value)
               }}
             >
-              {Object.keys(ceilingTypes).map((item) => (
-                <Option
-                  key={ceilingTypes[item].id}
-                  value={ceilingTypes[item].id}
-                  label={ceilingTypes[item].name}
-                >
-                  {ceilingTypes[item].name}
-                </Option>
-              ))}
+              {Object.values(ceilingTypes)
+                .filter((item) => item !== undefined)
+                .map(({ id, name }) => (
+                  <Option key={id} value={id} label={name}>
+                    {name}
+                  </Option>
+                ))}
             </Select>
           </Layout>
           <Layout flexBasis={22} flexShrink={0} />
@@ -92,8 +105,8 @@ export const CeilingsWorksheet = ({
                 if (typeof value === 'string') onChangeCeilingType('type', value)
               }}
             >
-              {ceilingTypes[ceilingType.group] &&
-                ceilingTypes[ceilingType.group].children.map((item) => (
+              {ceilingType.group &&
+                ceilingTypes[ceilingType.group]?.children.map((item) => (
                   <Option key={item.id} value={item.id} label={item.name}>
                     {item.name}
                   </Option>
@@ -120,9 +133,11 @@ export const CeilingsWorksheet = ({
               type='number'
               min={0}
               value={size.length || ''}
-              onChange={(value: string) => onChangeSize('length', value)}
               placeholder={intl.formatMessage(messages.length)}
               addonAfter={intl.formatMessage(messages.sizeMeter)}
+              onChange={(value: string) => {
+                onChangeSize('length', value)
+              }}
             />
           </Layout>
           <Layout flexBasis={24} />
@@ -131,9 +146,11 @@ export const CeilingsWorksheet = ({
               type='number'
               min={0}
               value={size.width || ''}
-              onChange={(value: string) => onChangeSize('width', value)}
               placeholder={intl.formatMessage(messages.width)}
               addonAfter={intl.formatMessage(messages.sizeMeter)}
+              onChange={(value: string) => {
+                onChangeSize('width', value)
+              }}
             />
           </Layout>
         </Row>
