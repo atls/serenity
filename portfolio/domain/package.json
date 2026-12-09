@@ -6,7 +6,6 @@
   "main": "src/index.ts",
   "dependencies": {
     "@nestjs/common": "11.1.27",
-    "rxjs": "7.8.2",
-    "uuid": "3.4.0"
+    "rxjs": "7.8.2"
   }
 }

@@ -12,8 +12,7 @@
     "@nestjs/core": "11.1.27",
     "class-validator": "0.15.1",
     "reflect-metadata": "0.2.2",
-    "rxjs": "7.8.2",
-    "uuid": "3.4.0"
+    "rxjs": "7.8.2"
   },
   "devDependencies": {
     "@nestjs/microservices": "11.1.27",
