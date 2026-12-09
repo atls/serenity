@@ -8651,6 +8651,7 @@ __metadata:
     "@types/styled-system": "npm:^5.1.11"
     "@types/styled-system__should-forward-prop": "npm:5.1.4"
     "@ui/icons": "npm:0.1.1"
+    "@ui/theme": "workspace:^"
     react: "npm:19.2.7"
     react-text-mask: "npm:^5.4.3"
     styled-system: "npm:^5.1.0"

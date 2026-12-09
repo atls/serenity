@@ -19,6 +19,7 @@
     "@types/styled-system": "^5.1.11",
     "@types/styled-system__should-forward-prop": "5.1.4",
     "@ui/icons": "0.1.1",
+    "@ui/theme": "workspace:^",
     "styled-system": "^5.1.0",
     "styled-tools": "^1.7.0"
   },

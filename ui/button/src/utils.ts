@@ -13,7 +13,9 @@ export const combinePureChildren = (children: ReactNode): Array<ReactNode> => {
     if (isPrevChildPure && isCurrentChildPure) {
       const lastIndex = childList.length - 1
       const lastChild = childList[lastIndex]
-      childList[lastIndex] = [lastChild, child].join(' ')
+      if (typeof lastChild === 'string' || typeof lastChild === 'number') {
+        childList[lastIndex] = `${lastChild} ${child}`
+      }
     } else {
       childList.push(child)
     }
@@ -33,7 +35,7 @@ export const divideChildren = (
     const combinedChildren = combinePureChildren(children)
     const count = combinedChildren.length
 
-    return Children.map(combinedChildren, (child, index) => {
+    return Children.map(combinedChildren, (child, index): ReactNode => {
       if (index < count - 1) {
         return createElement(Wrapper, props, child)
       }
