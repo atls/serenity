@@ -22156,7 +22156,7 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.17"],\
           ["@svgr/babel-plugin-add-jsx-attribute", "virtual:787cd2a900f2b2d924f7d452399919c1af4f5649aa818911805226763b5e1524125869f29ff2317db51a4d4c91a383aa06e6b77fba937d1a8da46a2d8a0ed437#npm:8.0.0"],\
-          ["@types/babel__core", null]\
+          ["@types/babel__core", "npm:7.1.18"]\
         ],\
         "packagePeers": [\
           "@babel/core",\
@@ -22178,7 +22178,7 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.17"],\
           ["@svgr/babel-plugin-remove-jsx-attribute", "virtual:787cd2a900f2b2d924f7d452399919c1af4f5649aa818911805226763b5e1524125869f29ff2317db51a4d4c91a383aa06e6b77fba937d1a8da46a2d8a0ed437#npm:8.0.0"],\
-          ["@types/babel__core", null]\
+          ["@types/babel__core", "npm:7.1.18"]\
         ],\
         "packagePeers": [\
           "@babel/core",\
@@ -22200,7 +22200,7 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.17"],\
           ["@svgr/babel-plugin-remove-jsx-empty-expression", "virtual:787cd2a900f2b2d924f7d452399919c1af4f5649aa818911805226763b5e1524125869f29ff2317db51a4d4c91a383aa06e6b77fba937d1a8da46a2d8a0ed437#npm:8.0.0"],\
-          ["@types/babel__core", null]\
+          ["@types/babel__core", "npm:7.1.18"]\
         ],\
         "packagePeers": [\
           "@babel/core",\
@@ -22222,7 +22222,7 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.17"],\
           ["@svgr/babel-plugin-replace-jsx-attribute-value", "virtual:787cd2a900f2b2d924f7d452399919c1af4f5649aa818911805226763b5e1524125869f29ff2317db51a4d4c91a383aa06e6b77fba937d1a8da46a2d8a0ed437#npm:8.0.0"],\
-          ["@types/babel__core", null]\
+          ["@types/babel__core", "npm:7.1.18"]\
         ],\
         "packagePeers": [\
           "@babel/core",\
@@ -22244,7 +22244,7 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.17"],\
           ["@svgr/babel-plugin-svg-dynamic-title", "virtual:787cd2a900f2b2d924f7d452399919c1af4f5649aa818911805226763b5e1524125869f29ff2317db51a4d4c91a383aa06e6b77fba937d1a8da46a2d8a0ed437#npm:8.0.0"],\
-          ["@types/babel__core", null]\
+          ["@types/babel__core", "npm:7.1.18"]\
         ],\
         "packagePeers": [\
           "@babel/core",\
@@ -22266,7 +22266,7 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.17"],\
           ["@svgr/babel-plugin-svg-em-dimensions", "virtual:787cd2a900f2b2d924f7d452399919c1af4f5649aa818911805226763b5e1524125869f29ff2317db51a4d4c91a383aa06e6b77fba937d1a8da46a2d8a0ed437#npm:8.0.0"],\
-          ["@types/babel__core", null]\
+          ["@types/babel__core", "npm:7.1.18"]\
         ],\
         "packagePeers": [\
           "@babel/core",\
@@ -22288,7 +22288,7 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.17"],\
           ["@svgr/babel-plugin-transform-react-native-svg", "virtual:787cd2a900f2b2d924f7d452399919c1af4f5649aa818911805226763b5e1524125869f29ff2317db51a4d4c91a383aa06e6b77fba937d1a8da46a2d8a0ed437#npm:8.1.0"],\
-          ["@types/babel__core", null]\
+          ["@types/babel__core", "npm:7.1.18"]\
         ],\
         "packagePeers": [\
           "@babel/core",\
@@ -22309,12 +22309,13 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "./.yarn/__virtual__/@svgr-babel-plugin-transform-svg-component-virtual-0a98827934/2/.yarn/berry/cache/@svgr-babel-plugin-transform-svg-component-npm-8.0.0-2e9be9c6ad-10.zip/node_modules/@svgr/babel-plugin-transform-svg-component/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.17"],\
+          ["@babel/template", "npm:7.29.17"],\
           ["@svgr/babel-plugin-transform-svg-component", "virtual:787cd2a900f2b2d924f7d452399919c1af4f5649aa818911805226763b5e1524125869f29ff2317db51a4d4c91a383aa06e6b77fba937d1a8da46a2d8a0ed437#npm:8.0.0"],\
-          ["@types/babel__core", null]\
+          ["@types/babel__core", "npm:7.1.18"],\
+          ["@types/babel__template", "npm:7.4.0"]\
         ],\
         "packagePeers": [\
-          "@babel/core",\
-          "@types/babel__core"\
+          "@babel/core"\
         ],\
         "linkType": "HARD"\
       }]\
@@ -22340,11 +22341,10 @@ const RAW_RUNTIME_STATE =
           ["@svgr/babel-plugin-transform-react-native-svg", "virtual:787cd2a900f2b2d924f7d452399919c1af4f5649aa818911805226763b5e1524125869f29ff2317db51a4d4c91a383aa06e6b77fba937d1a8da46a2d8a0ed437#npm:8.1.0"],\
           ["@svgr/babel-plugin-transform-svg-component", "virtual:787cd2a900f2b2d924f7d452399919c1af4f5649aa818911805226763b5e1524125869f29ff2317db51a4d4c91a383aa06e6b77fba937d1a8da46a2d8a0ed437#npm:8.0.0"],\
           ["@svgr/babel-preset", "virtual:77cc138b8f03e76bc81b53d7c536b91810383e8b8e9f294aac9f969daaf6fd5a72e29c2099e3025b537aac701c45d44c7e6af1647a2799c9f61d4f4f9312b7a3#npm:8.1.0"],\
-          ["@types/babel__core", null]\
+          ["@types/babel__core", "npm:7.1.18"]\
         ],\
         "packagePeers": [\
-          "@babel/core",\
-          "@types/babel__core"\
+          "@babel/core"\
         ],\
         "linkType": "HARD"\
       }]\
@@ -22356,9 +22356,12 @@ const RAW_RUNTIME_STATE =
           ["@babel/core", "npm:7.29.17"],\
           ["@svgr/babel-preset", "virtual:77cc138b8f03e76bc81b53d7c536b91810383e8b8e9f294aac9f969daaf6fd5a72e29c2099e3025b537aac701c45d44c7e6af1647a2799c9f61d4f4f9312b7a3#npm:8.1.0"],\
           ["@svgr/core", "npm:8.1.0"],\
+          ["@types/babel__core", "npm:7.1.18"],\
           ["camelcase", "npm:6.2.0"],\
           ["cosmiconfig", "virtual:77cc138b8f03e76bc81b53d7c536b91810383e8b8e9f294aac9f969daaf6fd5a72e29c2099e3025b537aac701c45d44c7e6af1647a2799c9f61d4f4f9312b7a3#npm:8.3.6"],\
-          ["snake-case", "npm:3.0.4"]\
+          ["prettier", "npm:3.9.8"],\
+          ["snake-case", "npm:3.0.4"],\
+          ["svgo", "npm:3.3.2"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -22668,6 +22671,15 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "../.yarn/berry/cache/@tootallnate-once-npm-2.0.0-e36cf4f140-10.zip/node_modules/@tootallnate/once/",\
         "packageDependencies": [\
           ["@tootallnate/once", "npm:2.0.0"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@trysound/sax", [\
+      ["npm:0.2.0", {\
+        "packageLocation": "../.yarn/berry/cache/@trysound-sax-npm-0.2.0-9f763d0295-10.zip/node_modules/@trysound/sax/",\
+        "packageDependencies": [\
+          ["@trysound/sax", "npm:0.2.0"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -30602,6 +30614,13 @@ const RAW_RUNTIME_STATE =
           ["commander", "npm:2.20.3"]\
         ],\
         "linkType": "HARD"\
+      }],\
+      ["npm:7.2.0", {\
+        "packageLocation": "../.yarn/berry/cache/commander-npm-7.2.0-19178180f8-10.zip/node_modules/commander/",\
+        "packageDependencies": [\
+          ["commander", "npm:7.2.0"]\
+        ],\
+        "linkType": "HARD"\
       }]\
     ]],\
     ["commoner", [\
@@ -30975,6 +30994,38 @@ const RAW_RUNTIME_STATE =
           ["nth-check", "npm:1.0.2"]\
         ],\
         "linkType": "HARD"\
+      }],\
+      ["npm:5.2.2", {\
+        "packageLocation": "../.yarn/berry/cache/css-select-npm-5.2.2-6385fe3687-10.zip/node_modules/css-select/",\
+        "packageDependencies": [\
+          ["boolbase", "npm:1.0.0"],\
+          ["css-select", "npm:5.2.2"],\
+          ["css-what", "npm:6.2.2"],\
+          ["domhandler", "npm:5.0.3"],\
+          ["domutils", "npm:3.2.2"],\
+          ["nth-check", "npm:2.1.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["css-tree", [\
+      ["npm:2.2.1", {\
+        "packageLocation": "../.yarn/berry/cache/css-tree-npm-2.2.1-ee98ac48a8-10.zip/node_modules/css-tree/",\
+        "packageDependencies": [\
+          ["css-tree", "npm:2.2.1"],\
+          ["mdn-data", "npm:2.0.28"],\
+          ["source-map-js", "npm:1.3.0"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
+      ["npm:2.3.1", {\
+        "packageLocation": "../.yarn/berry/cache/css-tree-npm-2.3.1-6540d78e26-10.zip/node_modules/css-tree/",\
+        "packageDependencies": [\
+          ["css-tree", "npm:2.3.1"],\
+          ["mdn-data", "npm:2.0.30"],\
+          ["source-map-js", "npm:1.3.0"]\
+        ],\
+        "linkType": "HARD"\
       }]\
     ]],\
     ["css-what", [\
@@ -30984,6 +31035,13 @@ const RAW_RUNTIME_STATE =
           ["css-what", "npm:2.1.3"]\
         ],\
         "linkType": "HARD"\
+      }],\
+      ["npm:6.2.2", {\
+        "packageLocation": "../.yarn/berry/cache/css-what-npm-6.2.2-c497de3935-10.zip/node_modules/css-what/",\
+        "packageDependencies": [\
+          ["css-what", "npm:6.2.2"]\
+        ],\
+        "linkType": "HARD"\
       }]\
     ]],\
     ["cssfilter", [\
@@ -30991,6 +31049,16 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "../.yarn/berry/cache/cssfilter-npm-0.0.10-28e06ce546-10.zip/node_modules/cssfilter/",\
         "packageDependencies": [\
           ["cssfilter", "npm:0.0.10"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["csso", [\
+      ["npm:5.0.5", {\
+        "packageLocation": "../.yarn/berry/cache/csso-npm-5.0.5-b21e2a8b65-10.zip/node_modules/csso/",\
+        "packageDependencies": [\
+          ["css-tree", "npm:2.2.1"],\
+          ["csso", "npm:5.0.5"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -31735,6 +31803,16 @@ const RAW_RUNTIME_STATE =
           ["entities", "npm:2.2.0"]\
         ],\
         "linkType": "HARD"\
+      }],\
+      ["npm:2.0.0", {\
+        "packageLocation": "../.yarn/berry/cache/dom-serializer-npm-2.0.0-378ebc7200-10.zip/node_modules/dom-serializer/",\
+        "packageDependencies": [\
+          ["dom-serializer", "npm:2.0.0"],\
+          ["domelementtype", "npm:2.3.0"],\
+          ["domhandler", "npm:5.0.3"],\
+          ["entities", "npm:4.5.0"]\
+        ],\
+        "linkType": "HARD"\
       }]\
     ]],\
     ["domelementtype", [\
@@ -31749,6 +31827,13 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "../.yarn/berry/cache/domelementtype-npm-2.2.0-c37b3b15bf-10.zip/node_modules/domelementtype/",\
         "packageDependencies": [\
           ["domelementtype", "npm:2.2.0"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
+      ["npm:2.3.0", {\
+        "packageLocation": "../.yarn/berry/cache/domelementtype-npm-2.3.0-02de7cbfba-10.zip/node_modules/domelementtype/",\
+        "packageDependencies": [\
+          ["domelementtype", "npm:2.3.0"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -31787,6 +31872,14 @@ const RAW_RUNTIME_STATE =
           ["domhandler", "npm:4.3.0"]\
         ],\
         "linkType": "HARD"\
+      }],\
+      ["npm:5.0.3", {\
+        "packageLocation": "../.yarn/berry/cache/domhandler-npm-5.0.3-3ede73dc10-10.zip/node_modules/domhandler/",\
+        "packageDependencies": [\
+          ["domelementtype", "npm:2.3.0"],\
+          ["domhandler", "npm:5.0.3"]\
+        ],\
+        "linkType": "HARD"\
       }]\
     ]],\
     ["domutils", [\
@@ -31815,6 +31908,16 @@ const RAW_RUNTIME_STATE =
           ["domelementtype", "npm:2.2.0"],\
           ["domhandler", "npm:4.3.0"],\
           ["domutils", "npm:2.8.0"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
+      ["npm:3.2.2", {\
+        "packageLocation": "../.yarn/berry/cache/domutils-npm-3.2.2-290180a284-10.zip/node_modules/domutils/",\
+        "packageDependencies": [\
+          ["dom-serializer", "npm:2.0.0"],\
+          ["domelementtype", "npm:2.3.0"],\
+          ["domhandler", "npm:5.0.3"],\
+          ["domutils", "npm:3.2.2"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -37766,6 +37869,22 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["mdn-data", [\
+      ["npm:2.0.28", {\
+        "packageLocation": "../.yarn/berry/cache/mdn-data-npm-2.0.28-9e644d5992-10.zip/node_modules/mdn-data/",\
+        "packageDependencies": [\
+          ["mdn-data", "npm:2.0.28"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
+      ["npm:2.0.30", {\
+        "packageLocation": "../.yarn/berry/cache/mdn-data-npm-2.0.30-bf7b39c09a-10.zip/node_modules/mdn-data/",\
+        "packageDependencies": [\
+          ["mdn-data", "npm:2.0.30"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["media-typer", [\
       ["npm:0.3.0", {\
         "packageLocation": "../.yarn/berry/cache/media-typer-npm-0.3.0-8674f8f0f5-10.zip/node_modules/media-typer/",\
@@ -39687,6 +39806,14 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["boolbase", "npm:1.0.0"],\
           ["nth-check", "npm:1.0.2"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
+      ["npm:2.1.1", {\
+        "packageLocation": "../.yarn/berry/cache/nth-check-npm-2.1.1-f97afc8169-10.zip/node_modules/nth-check/",\
+        "packageDependencies": [\
+          ["boolbase", "npm:1.0.0"],\
+          ["nth-check", "npm:2.1.1"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -43926,6 +44053,13 @@ const RAW_RUNTIME_STATE =
           ["source-map-js", "npm:1.2.1"]\
         ],\
         "linkType": "HARD"\
+      }],\
+      ["npm:1.3.0", {\
+        "packageLocation": "../.yarn/berry/cache/source-map-js-npm-1.3.0-4d9ef193cc-10.zip/node_modules/source-map-js/",\
+        "packageDependencies": [\
+          ["source-map-js", "npm:1.3.0"]\
+        ],\
+        "linkType": "HARD"\
       }]\
     ]],\
     ["source-map-support", [\
@@ -44692,6 +44826,22 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "../.yarn/berry/cache/svg-parser-npm-2.1.0-30c582a20c-10.zip/node_modules/svg-parser/",\
         "packageDependencies": [\
           ["svg-parser", "npm:2.1.0"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["svgo", [\
+      ["npm:3.3.2", {\
+        "packageLocation": "../.yarn/berry/cache/svgo-npm-3.3.2-69e1d32944-10.zip/node_modules/svgo/",\
+        "packageDependencies": [\
+          ["@trysound/sax", "npm:0.2.0"],\
+          ["commander", "npm:7.2.0"],\
+          ["css-select", "npm:5.2.2"],\
+          ["css-tree", "npm:2.3.1"],\
+          ["css-what", "npm:6.2.2"],\
+          ["csso", "npm:5.0.5"],\
+          ["picocolors", "npm:1.0.0"],\
+          ["svgo", "npm:3.3.2"]\
         ],\
         "linkType": "HARD"\
       }]\
