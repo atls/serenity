@@ -2119,7 +2119,7 @@ const RAW_RUNTIME_STATE =
           ["@atls/next-app-with-provider", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:0.2.65"],\
           ["@types/next", null],\
           ["@types/react", "npm:19.2.17"],\
-          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:16.5.1"],\
+          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"]\
         ],\
         "packagePeers": [\
@@ -2169,7 +2169,7 @@ const RAW_RUNTIME_STATE =
           ["@types/next", null],\
           ["@types/react", "npm:19.2.17"],\
           ["emotion-server", "npm:11.0.0"],\
-          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:16.5.1"],\
+          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"]\
         ],\
         "packagePeers": [\
@@ -2197,7 +2197,7 @@ const RAW_RUNTIME_STATE =
           ["@types/next", null],\
           ["@types/react", "npm:19.2.17"],\
           ["@types/react-helmet", null],\
-          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:16.5.1"],\
+          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-helmet", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:5.2.1"]\
         ],\
@@ -2229,7 +2229,7 @@ const RAW_RUNTIME_STATE =
           ["@types/next", null],\
           ["@types/react", "npm:19.2.17"],\
           ["events", "npm:3.3.0"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["tldjs", "npm:2.3.2"]\
         ],\
@@ -2273,7 +2273,7 @@ const RAW_RUNTIME_STATE =
           ["@types/next", null],\
           ["@types/react", "npm:19.2.17"],\
           ["events", "npm:3.3.0"],\
-          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:16.5.1"],\
+          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["tldjs", "npm:2.3.2"]\
         ],\
@@ -5035,7 +5035,7 @@ const RAW_RUNTIME_STATE =
           ["graphql", "npm:16.14.2"],\
           ["jsdom", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:31.0.1"],\
           ["mjml", "npm:4.18.0"],\
-          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:16.5.1"],\
+          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["next-compose-plugins", "npm:2.2.0"],\
           ["next-fonts", "npm:0.19.0"],\
           ["next-images", "npm:1.2.0"],\
@@ -7114,7 +7114,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/icons", "virtual:1652f6e8fb143679c465946c79e99677e8e717871eaf13bb232694ce0ae9e7cc600d1dd39191738f2e4f5aaf4d9045dbf7dc3e26532ccc0739107e82d58045fa#workspace:ui/icons"],\
           ["@ui/layout", "virtual:39635db7f633ede0c594ecb4a8e0eeedd96f7507959c6212361bdcf4b446741bc24bd8a26bf771aafcb501d74f224a490b4cf32b04e80a9764aae63aa42f2b77#workspace:ui/layout"],\
           ["@ui/page-metadata", "workspace:ui/page-metadata"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:7.1.14"]\
         ],\
@@ -7142,7 +7142,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/icons", "virtual:1652f6e8fb143679c465946c79e99677e8e717871eaf13bb232694ce0ae9e7cc600d1dd39191738f2e4f5aaf4d9045dbf7dc3e26532ccc0739107e82d58045fa#workspace:ui/icons"],\
           ["@ui/layout", "virtual:39635db7f633ede0c594ecb4a8e0eeedd96f7507959c6212361bdcf4b446741bc24bd8a26bf771aafcb501d74f224a490b4cf32b04e80a9764aae63aa42f2b77#workspace:ui/layout"],\
           ["@ui/page-metadata", "workspace:ui/page-metadata"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:7.1.14"]\
         ],\
@@ -7197,7 +7197,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/layout", "virtual:39635db7f633ede0c594ecb4a8e0eeedd96f7507959c6212361bdcf4b446741bc24bd8a26bf771aafcb501d74f224a490b4cf32b04e80a9764aae63aa42f2b77#workspace:ui/layout"],\
           ["@ui/text", "virtual:1652f6e8fb143679c465946c79e99677e8e717871eaf13bb232694ce0ae9e7cc600d1dd39191738f2e4f5aaf4d9045dbf7dc3e26532ccc0739107e82d58045fa#workspace:ui/text"],\
           ["@ui/theme", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#workspace:ui/theme"],\
-          ["next", "virtual:99bc50bdad4892c0403a755141c35ab341c99249371209b901692b8327fe51d299a623d1173c2880dfd1b907564231a59a64ebacf97c33c537873b6594922170#npm:16.5.1"],\
+          ["next", "virtual:99bc50bdad4892c0403a755141c35ab341c99249371209b901692b8327fe51d299a623d1173c2880dfd1b907564231a59a64ebacf97c33c537873b6594922170#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-dom", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:19.2.7"],\
           ["styled-system", "npm:5.1.5"],\
@@ -7222,7 +7222,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/layout", "virtual:39635db7f633ede0c594ecb4a8e0eeedd96f7507959c6212361bdcf4b446741bc24bd8a26bf771aafcb501d74f224a490b4cf32b04e80a9764aae63aa42f2b77#workspace:ui/layout"],\
           ["@ui/text", "virtual:1652f6e8fb143679c465946c79e99677e8e717871eaf13bb232694ce0ae9e7cc600d1dd39191738f2e4f5aaf4d9045dbf7dc3e26532ccc0739107e82d58045fa#workspace:ui/text"],\
           ["@ui/theme", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#workspace:ui/theme"],\
-          ["next", "virtual:99bc50bdad4892c0403a755141c35ab341c99249371209b901692b8327fe51d299a623d1173c2880dfd1b907564231a59a64ebacf97c33c537873b6594922170#npm:16.5.1"],\
+          ["next", "virtual:99bc50bdad4892c0403a755141c35ab341c99249371209b901692b8327fe51d299a623d1173c2880dfd1b907564231a59a64ebacf97c33c537873b6594922170#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-dom", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:19.2.7"],\
           ["styled-system", "npm:5.1.5"],\
@@ -7250,7 +7250,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/link", "virtual:c4bb52b1732cf469abecf2b2d17860ac32d8dd0820d4c19f2c443e2e189835d897757f8d724dcf9044872cd21556cc82569ab7d6b3ea5dcef7f479c96938b880#workspace:ui/link"],\
           ["@ui/page-metadata", "workspace:ui/page-metadata"],\
           ["@ui/text", "virtual:1652f6e8fb143679c465946c79e99677e8e717871eaf13bb232694ce0ae9e7cc600d1dd39191738f2e4f5aaf4d9045dbf7dc3e26532ccc0739107e82d58045fa#workspace:ui/text"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:7.1.14"]\
         ],\
@@ -7279,7 +7279,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/link", "virtual:c4bb52b1732cf469abecf2b2d17860ac32d8dd0820d4c19f2c443e2e189835d897757f8d724dcf9044872cd21556cc82569ab7d6b3ea5dcef7f479c96938b880#workspace:ui/link"],\
           ["@ui/page-metadata", "workspace:ui/page-metadata"],\
           ["@ui/text", "virtual:1652f6e8fb143679c465946c79e99677e8e717871eaf13bb232694ce0ae9e7cc600d1dd39191738f2e4f5aaf4d9045dbf7dc3e26532ccc0739107e82d58045fa#workspace:ui/text"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:7.1.14"]\
         ],\
@@ -7385,7 +7385,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/layout", "virtual:39635db7f633ede0c594ecb4a8e0eeedd96f7507959c6212361bdcf4b446741bc24bd8a26bf771aafcb501d74f224a490b4cf32b04e80a9764aae63aa42f2b77#workspace:ui/layout"],\
           ["@ui/link", "virtual:c4bb52b1732cf469abecf2b2d17860ac32d8dd0820d4c19f2c443e2e189835d897757f8d724dcf9044872cd21556cc82569ab7d6b3ea5dcef7f479c96938b880#workspace:ui/link"],\
           ["@ui/page-metadata", "workspace:ui/page-metadata"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:7.1.14"]\
         ],\
@@ -7414,7 +7414,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/layout", "virtual:39635db7f633ede0c594ecb4a8e0eeedd96f7507959c6212361bdcf4b446741bc24bd8a26bf771aafcb501d74f224a490b4cf32b04e80a9764aae63aa42f2b77#workspace:ui/layout"],\
           ["@ui/link", "virtual:c4bb52b1732cf469abecf2b2d17860ac32d8dd0820d4c19f2c443e2e189835d897757f8d724dcf9044872cd21556cc82569ab7d6b3ea5dcef7f479c96938b880#workspace:ui/link"],\
           ["@ui/page-metadata", "workspace:ui/page-metadata"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:7.1.14"]\
         ],\
@@ -7440,7 +7440,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/link", "virtual:c4bb52b1732cf469abecf2b2d17860ac32d8dd0820d4c19f2c443e2e189835d897757f8d724dcf9044872cd21556cc82569ab7d6b3ea5dcef7f479c96938b880#workspace:ui/link"],\
           ["@ui/page-metadata", "workspace:ui/page-metadata"],\
           ["@ui/text", "virtual:1652f6e8fb143679c465946c79e99677e8e717871eaf13bb232694ce0ae9e7cc600d1dd39191738f2e4f5aaf4d9045dbf7dc3e26532ccc0739107e82d58045fa#workspace:ui/text"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:7.1.14"]\
         ],\
@@ -7469,7 +7469,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/link", "virtual:c4bb52b1732cf469abecf2b2d17860ac32d8dd0820d4c19f2c443e2e189835d897757f8d724dcf9044872cd21556cc82569ab7d6b3ea5dcef7f479c96938b880#workspace:ui/link"],\
           ["@ui/page-metadata", "workspace:ui/page-metadata"],\
           ["@ui/text", "virtual:1652f6e8fb143679c465946c79e99677e8e717871eaf13bb232694ce0ae9e7cc600d1dd39191738f2e4f5aaf4d9045dbf7dc3e26532ccc0739107e82d58045fa#workspace:ui/text"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:7.1.14"]\
         ],\
@@ -7581,7 +7581,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/layout", "virtual:39635db7f633ede0c594ecb4a8e0eeedd96f7507959c6212361bdcf4b446741bc24bd8a26bf771aafcb501d74f224a490b4cf32b04e80a9764aae63aa42f2b77#workspace:ui/layout"],\
           ["@ui/link", "virtual:c4bb52b1732cf469abecf2b2d17860ac32d8dd0820d4c19f2c443e2e189835d897757f8d724dcf9044872cd21556cc82569ab7d6b3ea5dcef7f479c96938b880#workspace:ui/link"],\
           ["@ui/page-metadata", "workspace:ui/page-metadata"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:7.1.14"]\
         ],\
@@ -7610,7 +7610,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/layout", "virtual:39635db7f633ede0c594ecb4a8e0eeedd96f7507959c6212361bdcf4b446741bc24bd8a26bf771aafcb501d74f224a490b4cf32b04e80a9764aae63aa42f2b77#workspace:ui/layout"],\
           ["@ui/link", "virtual:c4bb52b1732cf469abecf2b2d17860ac32d8dd0820d4c19f2c443e2e189835d897757f8d724dcf9044872cd21556cc82569ab7d6b3ea5dcef7f479c96938b880#workspace:ui/link"],\
           ["@ui/page-metadata", "workspace:ui/page-metadata"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:7.1.14"]\
         ],\
@@ -7636,7 +7636,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/link", "virtual:c4bb52b1732cf469abecf2b2d17860ac32d8dd0820d4c19f2c443e2e189835d897757f8d724dcf9044872cd21556cc82569ab7d6b3ea5dcef7f479c96938b880#workspace:ui/link"],\
           ["@ui/page-metadata", "workspace:ui/page-metadata"],\
           ["@ui/text", "virtual:1652f6e8fb143679c465946c79e99677e8e717871eaf13bb232694ce0ae9e7cc600d1dd39191738f2e4f5aaf4d9045dbf7dc3e26532ccc0739107e82d58045fa#workspace:ui/text"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:7.1.14"]\
         ],\
@@ -7665,7 +7665,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/link", "virtual:c4bb52b1732cf469abecf2b2d17860ac32d8dd0820d4c19f2c443e2e189835d897757f8d724dcf9044872cd21556cc82569ab7d6b3ea5dcef7f479c96938b880#workspace:ui/link"],\
           ["@ui/page-metadata", "workspace:ui/page-metadata"],\
           ["@ui/text", "virtual:1652f6e8fb143679c465946c79e99677e8e717871eaf13bb232694ce0ae9e7cc600d1dd39191738f2e4f5aaf4d9045dbf7dc3e26532ccc0739107e82d58045fa#workspace:ui/text"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:7.1.14"]\
         ],\
@@ -7722,7 +7722,7 @@ const RAW_RUNTIME_STATE =
           ["express", "npm:4.17.2"],\
           ["express-session", "npm:1.17.0"],\
           ["graphql", "npm:16.14.2"],\
-          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:16.5.1"],\
+          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["next-compose-plugins", "npm:2.2.1"],\
           ["next-fonts", "npm:0.19.0"],\
           ["next-images", "virtual:baf2beebd9150d0f5a8d531ee537d8496da8e4c81081a3e49588af74231ee8b90189240401fe95877b29ce15c5b148af99f78dd8e36dee0a42fa43da9651dacf#npm:1.8.4"],\
@@ -7865,7 +7865,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/layout", "virtual:39635db7f633ede0c594ecb4a8e0eeedd96f7507959c6212361bdcf4b446741bc24bd8a26bf771aafcb501d74f224a490b4cf32b04e80a9764aae63aa42f2b77#workspace:ui/layout"],\
           ["@ui/link", "virtual:c4bb52b1732cf469abecf2b2d17860ac32d8dd0820d4c19f2c443e2e189835d897757f8d724dcf9044872cd21556cc82569ab7d6b3ea5dcef7f479c96938b880#workspace:ui/link"],\
           ["@ui/page-metadata", "workspace:ui/page-metadata"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:7.1.14"]\
         ],\
@@ -7895,7 +7895,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/layout", "virtual:39635db7f633ede0c594ecb4a8e0eeedd96f7507959c6212361bdcf4b446741bc24bd8a26bf771aafcb501d74f224a490b4cf32b04e80a9764aae63aa42f2b77#workspace:ui/layout"],\
           ["@ui/link", "virtual:c4bb52b1732cf469abecf2b2d17860ac32d8dd0820d4c19f2c443e2e189835d897757f8d724dcf9044872cd21556cc82569ab7d6b3ea5dcef7f479c96938b880#workspace:ui/link"],\
           ["@ui/page-metadata", "workspace:ui/page-metadata"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:7.1.14"]\
         ],\
@@ -16230,10 +16230,10 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:d2d8c953012e8a5ecd55d9792b5892f1e654c84d64be868bbb7ac0fa7b679725769585489b51d9bf7459e717a46e2577a9427c3d7448c09983c776230e552a0f#npm:0.0.5", {\
-        "packageLocation": "./.yarn/__virtual__/@next-safe-image-optimization-virtual-3459a09d4a/2/.yarn/berry/cache/@next-safe-image-optimization-npm-0.0.5-bcb85d5d4d-10.zip/node_modules/@next/safe-image-optimization/",\
+      ["virtual:2eaa90f755e98026f6658d5190a66d5226bb2509d6012a9cd4834cedd8b4c422f97b6d3dec1adec5b2be12c68238501c1ca3483348eac0483bae28e06300ec00#npm:0.0.5", {\
+        "packageLocation": "./.yarn/__virtual__/@next-safe-image-optimization-virtual-1c7d566817/2/.yarn/berry/cache/@next-safe-image-optimization-npm-0.0.5-bcb85d5d4d-10.zip/node_modules/@next/safe-image-optimization/",\
         "packageDependencies": [\
-          ["@next/safe-image-optimization", "virtual:d2d8c953012e8a5ecd55d9792b5892f1e654c84d64be868bbb7ac0fa7b679725769585489b51d9bf7459e717a46e2577a9427c3d7448c09983c776230e552a0f#npm:0.0.5"],\
+          ["@next/safe-image-optimization", "virtual:2eaa90f755e98026f6658d5190a66d5226bb2509d6012a9cd4834cedd8b4c422f97b6d3dec1adec5b2be12c68238501c1ca3483348eac0483bae28e06300ec00#npm:0.0.5"],\
           ["@next/safe-image-optimization-darwin-arm64", "npm:0.0.5"],\
           ["@next/safe-image-optimization-darwin-x64", "npm:0.0.5"],\
           ["@next/safe-image-optimization-freebsd-wasm", "npm:0.0.5"],\
@@ -16552,7 +16552,7 @@ const RAW_RUNTIME_STATE =
           ["@types/tldjs", "npm:2.3.4"],\
           ["cookie", "npm:1.0.2"],\
           ["istextorbinary", "npm:9.5.0"],\
-          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:16.5.1"],\
+          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["set-cookie-parser", "npm:2.7.3"],\
           ["tldjs", "npm:2.3.2"]\
         ],\
@@ -16595,7 +16595,7 @@ const RAW_RUNTIME_STATE =
           ["@types/tldjs", "npm:2.3.4"],\
           ["cookie", "npm:1.0.2"],\
           ["istextorbinary", "npm:9.5.0"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["set-cookie-parser", "npm:2.7.3"],\
           ["tldjs", "npm:2.3.2"]\
         ],\
@@ -20785,7 +20785,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/theme", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#workspace:ui/theme"],\
           ["graphql", "npm:16.14.2"],\
           ["graphql-tag", "virtual:e960f6a4039725cd748e5ad47f38a8cc75a5c40199197c5a2c75cd4f15e0ed719fa69e70015028b27a0904be1077eb53c04d40ac18d86c27da8285ed5b19a9be#npm:2.12.6"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-dom", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:19.2.7"],\
           ["react-intl", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:7.1.14"]\
@@ -20828,7 +20828,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/theme", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#workspace:ui/theme"],\
           ["graphql", "npm:16.14.2"],\
           ["graphql-tag", "virtual:e960f6a4039725cd748e5ad47f38a8cc75a5c40199197c5a2c75cd4f15e0ed719fa69e70015028b27a0904be1077eb53c04d40ac18d86c27da8285ed5b19a9be#npm:2.12.6"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-dom", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:19.2.7"],\
           ["react-intl", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:7.1.14"]\
@@ -20866,7 +20866,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/theme", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#workspace:ui/theme"],\
           ["graphql", "npm:16.14.2"],\
           ["graphql-tag", "virtual:e960f6a4039725cd748e5ad47f38a8cc75a5c40199197c5a2c75cd4f15e0ed719fa69e70015028b27a0904be1077eb53c04d40ac18d86c27da8285ed5b19a9be#npm:2.12.6"],\
-          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:16.5.1"],\
+          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-dom", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:19.2.7"],\
           ["react-intl", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:7.1.14"]\
@@ -21024,7 +21024,7 @@ const RAW_RUNTIME_STATE =
           ["@types/react", "npm:19.2.17"],\
           ["@types/react-intl", null],\
           ["@ui/page-metadata", "workspace:ui/page-metadata"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:7.1.14"]\
         ],\
@@ -21053,7 +21053,7 @@ const RAW_RUNTIME_STATE =
           ["@testing-library/react", "virtual:94c4a01bebf2460edae5df77bb16641d97b7b3af8ec40e5360a30ce4055c239d9dbc60f3cde477f348a762efa46ea0e988399f968284b0d797c593bfa9c89e09#npm:9.3.2"],\
           ["@types/react", "npm:19.2.17"],\
           ["@ui/page-metadata", "workspace:ui/page-metadata"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:7.1.14"]\
         ],\
@@ -21086,7 +21086,7 @@ const RAW_RUNTIME_STATE =
           ["graphql", "npm:16.14.2"],\
           ["graphql-tag", "virtual:e960f6a4039725cd748e5ad47f38a8cc75a5c40199197c5a2c75cd4f15e0ed719fa69e70015028b27a0904be1077eb53c04d40ac18d86c27da8285ed5b19a9be#npm:2.12.6"],\
           ["jsdom", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:31.0.1"],\
-          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:16.5.1"],\
+          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-dom", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:19.2.7"],\
           ["react-intl", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:7.1.14"]\
@@ -21128,7 +21128,7 @@ const RAW_RUNTIME_STATE =
           ["graphql", "npm:16.14.2"],\
           ["graphql-tag", "virtual:e960f6a4039725cd748e5ad47f38a8cc75a5c40199197c5a2c75cd4f15e0ed719fa69e70015028b27a0904be1077eb53c04d40ac18d86c27da8285ed5b19a9be#npm:2.12.6"],\
           ["jsdom", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:31.0.1"],\
-          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:16.5.1"],\
+          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-dom", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:19.2.7"],\
           ["react-intl", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:7.1.14"]\
@@ -21166,7 +21166,7 @@ const RAW_RUNTIME_STATE =
           ["graphql", "npm:16.14.2"],\
           ["graphql-tag", "virtual:e960f6a4039725cd748e5ad47f38a8cc75a5c40199197c5a2c75cd4f15e0ed719fa69e70015028b27a0904be1077eb53c04d40ac18d86c27da8285ed5b19a9be#npm:2.12.6"],\
           ["jsdom", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:31.0.1"],\
-          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:16.5.1"],\
+          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-dom", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:19.2.7"],\
           ["react-intl", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:7.1.14"]\
@@ -21584,7 +21584,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/theme", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#workspace:ui/theme"],\
           ["graphql", "npm:16.14.2"],\
           ["graphql-tag", "virtual:e960f6a4039725cd748e5ad47f38a8cc75a5c40199197c5a2c75cd4f15e0ed719fa69e70015028b27a0904be1077eb53c04d40ac18d86c27da8285ed5b19a9be#npm:2.12.6"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:7.1.14"]\
         ],\
@@ -21630,7 +21630,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/theme", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#workspace:ui/theme"],\
           ["graphql", "npm:16.14.2"],\
           ["graphql-tag", "virtual:e960f6a4039725cd748e5ad47f38a8cc75a5c40199197c5a2c75cd4f15e0ed719fa69e70015028b27a0904be1077eb53c04d40ac18d86c27da8285ed5b19a9be#npm:2.12.6"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:7.1.14"]\
         ],\
@@ -21672,7 +21672,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/theme", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#workspace:ui/theme"],\
           ["graphql", "npm:16.14.2"],\
           ["graphql-tag", "virtual:e960f6a4039725cd748e5ad47f38a8cc75a5c40199197c5a2c75cd4f15e0ed719fa69e70015028b27a0904be1077eb53c04d40ac18d86c27da8285ed5b19a9be#npm:2.12.6"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:7.1.14"]\
         ],\
@@ -21704,7 +21704,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/page-metadata", "workspace:ui/page-metadata"],\
           ["graphql", "npm:16.14.2"],\
           ["graphql-tag", "virtual:e960f6a4039725cd748e5ad47f38a8cc75a5c40199197c5a2c75cd4f15e0ed719fa69e70015028b27a0904be1077eb53c04d40ac18d86c27da8285ed5b19a9be#npm:2.12.6"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:7.1.14"]\
         ],\
@@ -21740,7 +21740,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/page-metadata", "workspace:ui/page-metadata"],\
           ["graphql", "npm:16.14.2"],\
           ["graphql-tag", "virtual:e960f6a4039725cd748e5ad47f38a8cc75a5c40199197c5a2c75cd4f15e0ed719fa69e70015028b27a0904be1077eb53c04d40ac18d86c27da8285ed5b19a9be#npm:2.12.6"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:7.1.14"]\
         ],\
@@ -21864,7 +21864,7 @@ const RAW_RUNTIME_STATE =
           ["@types/react-intl", null],\
           ["@ui/layout", "virtual:39635db7f633ede0c594ecb4a8e0eeedd96f7507959c6212361bdcf4b446741bc24bd8a26bf771aafcb501d74f224a490b4cf32b04e80a9764aae63aa42f2b77#workspace:ui/layout"],\
           ["@ui/page-metadata", "workspace:ui/page-metadata"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:7.1.14"]\
         ],\
@@ -21896,7 +21896,7 @@ const RAW_RUNTIME_STATE =
           ["@types/react", "npm:19.2.17"],\
           ["@ui/layout", "virtual:39635db7f633ede0c594ecb4a8e0eeedd96f7507959c6212361bdcf4b446741bc24bd8a26bf771aafcb501d74f224a490b4cf32b04e80a9764aae63aa42f2b77#workspace:ui/layout"],\
           ["@ui/page-metadata", "workspace:ui/page-metadata"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:7.1.14"]\
         ],\
@@ -21943,7 +21943,7 @@ const RAW_RUNTIME_STATE =
           ["events", "npm:3.3.0"],\
           ["express", "npm:4.17.2"],\
           ["graphql", "npm:16.14.2"],\
-          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:16.5.1"],\
+          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["next-compose-plugins", "npm:2.2.1"],\
           ["next-fonts", "npm:0.19.0"],\
           ["next-images", "npm:1.2.0"],\
@@ -21986,7 +21986,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/read-more", "virtual:f528180dc1342a83498e93d445a9dbdbcf6f71555ab5228471ad0a17a0a53ef97fd6fd8467d91ace9d20a78b6ebae9ce68dd3f187e3f5b739ff2ae41009db87f#workspace:ui/read-more"],\
           ["@ui/text", "virtual:1652f6e8fb143679c465946c79e99677e8e717871eaf13bb232694ce0ae9e7cc600d1dd39191738f2e4f5aaf4d9045dbf7dc3e26532ccc0739107e82d58045fa#workspace:ui/text"],\
           ["@ui/theme", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#workspace:ui/theme"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:7.1.14"]\
         ],\
@@ -22029,7 +22029,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/read-more", "virtual:f528180dc1342a83498e93d445a9dbdbcf6f71555ab5228471ad0a17a0a53ef97fd6fd8467d91ace9d20a78b6ebae9ce68dd3f187e3f5b739ff2ae41009db87f#workspace:ui/read-more"],\
           ["@ui/text", "virtual:1652f6e8fb143679c465946c79e99677e8e717871eaf13bb232694ce0ae9e7cc600d1dd39191738f2e4f5aaf4d9045dbf7dc3e26532ccc0739107e82d58045fa#workspace:ui/text"],\
           ["@ui/theme", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#workspace:ui/theme"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:7.1.14"]\
         ],\
@@ -22068,7 +22068,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/read-more", "virtual:f528180dc1342a83498e93d445a9dbdbcf6f71555ab5228471ad0a17a0a53ef97fd6fd8467d91ace9d20a78b6ebae9ce68dd3f187e3f5b739ff2ae41009db87f#workspace:ui/read-more"],\
           ["@ui/text", "virtual:1652f6e8fb143679c465946c79e99677e8e717871eaf13bb232694ce0ae9e7cc600d1dd39191738f2e4f5aaf4d9045dbf7dc3e26532ccc0739107e82d58045fa#workspace:ui/text"],\
           ["@ui/theme", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#workspace:ui/theme"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:7.1.14"]\
         ],\
@@ -22097,7 +22097,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/page-metadata", "workspace:ui/page-metadata"],\
           ["graphql", "npm:16.14.2"],\
           ["graphql-tag", "virtual:e960f6a4039725cd748e5ad47f38a8cc75a5c40199197c5a2c75cd4f15e0ed719fa69e70015028b27a0904be1077eb53c04d40ac18d86c27da8285ed5b19a9be#npm:2.12.6"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:7.1.14"]\
         ],\
@@ -22130,7 +22130,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/page-metadata", "workspace:ui/page-metadata"],\
           ["graphql", "npm:16.14.2"],\
           ["graphql-tag", "virtual:e960f6a4039725cd748e5ad47f38a8cc75a5c40199197c5a2c75cd4f15e0ed719fa69e70015028b27a0904be1077eb53c04d40ac18d86c27da8285ed5b19a9be#npm:2.12.6"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:7.1.14"]\
         ],\
@@ -22165,7 +22165,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/theme", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#workspace:ui/theme"],\
           ["graphql", "npm:16.14.2"],\
           ["graphql-tag", "virtual:e960f6a4039725cd748e5ad47f38a8cc75a5c40199197c5a2c75cd4f15e0ed719fa69e70015028b27a0904be1077eb53c04d40ac18d86c27da8285ed5b19a9be#npm:2.12.6"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:7.1.14"]\
         ],\
@@ -22208,7 +22208,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/theme", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#workspace:ui/theme"],\
           ["graphql", "npm:16.14.2"],\
           ["graphql-tag", "virtual:e960f6a4039725cd748e5ad47f38a8cc75a5c40199197c5a2c75cd4f15e0ed719fa69e70015028b27a0904be1077eb53c04d40ac18d86c27da8285ed5b19a9be#npm:2.12.6"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:7.1.14"]\
         ],\
@@ -22247,7 +22247,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/theme", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#workspace:ui/theme"],\
           ["graphql", "npm:16.14.2"],\
           ["graphql-tag", "virtual:e960f6a4039725cd748e5ad47f38a8cc75a5c40199197c5a2c75cd4f15e0ed719fa69e70015028b27a0904be1077eb53c04d40ac18d86c27da8285ed5b19a9be#npm:2.12.6"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:7.1.14"]\
         ],\
@@ -22275,7 +22275,7 @@ const RAW_RUNTIME_STATE =
           ["@types/react-intl", null],\
           ["@ui/layout", "virtual:39635db7f633ede0c594ecb4a8e0eeedd96f7507959c6212361bdcf4b446741bc24bd8a26bf771aafcb501d74f224a490b4cf32b04e80a9764aae63aa42f2b77#workspace:ui/layout"],\
           ["@ui/page-metadata", "workspace:ui/page-metadata"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:7.1.14"]\
         ],\
@@ -22307,7 +22307,7 @@ const RAW_RUNTIME_STATE =
           ["@types/react", "npm:19.2.17"],\
           ["@ui/layout", "virtual:39635db7f633ede0c594ecb4a8e0eeedd96f7507959c6212361bdcf4b446741bc24bd8a26bf771aafcb501d74f224a490b4cf32b04e80a9764aae63aa42f2b77#workspace:ui/layout"],\
           ["@ui/page-metadata", "workspace:ui/page-metadata"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:7.1.14"]\
         ],\
@@ -23058,7 +23058,7 @@ const RAW_RUNTIME_STATE =
           ["@types/react-dom", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:19.2.3"],\
           ["global-jsdom", "virtual:ff873d94c6127de3bc0bb1e54a16526bca7498a379be7de5bf06ec362031ecee6447311fc7028b5b14703bbdb5a2125890f1572de3a4a537ea504d54c6281ede#npm:31.0.0"],\
           ["jsdom", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:31.0.1"],\
-          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:16.5.1"],\
+          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["next-router-mock", "virtual:ff873d94c6127de3bc0bb1e54a16526bca7498a379be7de5bf06ec362031ecee6447311fc7028b5b14703bbdb5a2125890f1572de3a4a537ea504d54c6281ede#npm:1.0.5"],\
           ["pretty-format", "npm:26.6.2"],\
           ["react", "npm:19.2.7"],\
@@ -24970,7 +24970,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/icons", "virtual:1652f6e8fb143679c465946c79e99677e8e717871eaf13bb232694ce0ae9e7cc600d1dd39191738f2e4f5aaf4d9045dbf7dc3e26532ccc0739107e82d58045fa#workspace:ui/icons"],\
           ["@ui/link", "virtual:c4bb52b1732cf469abecf2b2d17860ac32d8dd0820d4c19f2c443e2e189835d897757f8d724dcf9044872cd21556cc82569ab7d6b3ea5dcef7f479c96938b880#workspace:ui/link"],\
           ["framer-motion", "virtual:c4bb52b1732cf469abecf2b2d17860ac32d8dd0820d4c19f2c443e2e189835d897757f8d724dcf9044872cd21556cc82569ab7d6b3ea5dcef7f479c96938b880#npm:12.43.0"],\
-          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:16.5.1"],\
+          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-dom", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:19.2.7"],\
           ["react-motion", "virtual:c4bb52b1732cf469abecf2b2d17860ac32d8dd0820d4c19f2c443e2e189835d897757f8d724dcf9044872cd21556cc82569ab7d6b3ea5dcef7f479c96938b880#npm:0.5.2"],\
@@ -24999,7 +24999,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/icons", "virtual:1652f6e8fb143679c465946c79e99677e8e717871eaf13bb232694ce0ae9e7cc600d1dd39191738f2e4f5aaf4d9045dbf7dc3e26532ccc0739107e82d58045fa#workspace:ui/icons"],\
           ["@ui/link", "virtual:c4bb52b1732cf469abecf2b2d17860ac32d8dd0820d4c19f2c443e2e189835d897757f8d724dcf9044872cd21556cc82569ab7d6b3ea5dcef7f479c96938b880#workspace:ui/link"],\
           ["framer-motion", "virtual:c4bb52b1732cf469abecf2b2d17860ac32d8dd0820d4c19f2c443e2e189835d897757f8d724dcf9044872cd21556cc82569ab7d6b3ea5dcef7f479c96938b880#npm:12.43.0"],\
-          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:16.5.1"],\
+          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-dom", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:19.2.7"],\
           ["react-motion", "virtual:c4bb52b1732cf469abecf2b2d17860ac32d8dd0820d4c19f2c443e2e189835d897757f8d724dcf9044872cd21556cc82569ab7d6b3ea5dcef7f479c96938b880#npm:0.5.2"],\
@@ -25028,7 +25028,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/icons", "virtual:1652f6e8fb143679c465946c79e99677e8e717871eaf13bb232694ce0ae9e7cc600d1dd39191738f2e4f5aaf4d9045dbf7dc3e26532ccc0739107e82d58045fa#workspace:ui/icons"],\
           ["@ui/link", "virtual:c4bb52b1732cf469abecf2b2d17860ac32d8dd0820d4c19f2c443e2e189835d897757f8d724dcf9044872cd21556cc82569ab7d6b3ea5dcef7f479c96938b880#workspace:ui/link"],\
           ["framer-motion", "virtual:c4bb52b1732cf469abecf2b2d17860ac32d8dd0820d4c19f2c443e2e189835d897757f8d724dcf9044872cd21556cc82569ab7d6b3ea5dcef7f479c96938b880#npm:12.43.0"],\
-          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:16.5.1"],\
+          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-dom", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:19.2.7"],\
           ["react-motion", "virtual:c4bb52b1732cf469abecf2b2d17860ac32d8dd0820d4c19f2c443e2e189835d897757f8d724dcf9044872cd21556cc82569ab7d6b3ea5dcef7f479c96938b880#npm:0.5.2"],\
@@ -25462,7 +25462,7 @@ const RAW_RUNTIME_STATE =
           ["@types/styled-system", "npm:5.1.4"],\
           ["@ui/link", "virtual:c4bb52b1732cf469abecf2b2d17860ac32d8dd0820d4c19f2c443e2e189835d897757f8d724dcf9044872cd21556cc82569ab7d6b3ea5dcef7f479c96938b880#workspace:ui/link"],\
           ["@ui/text", "virtual:1652f6e8fb143679c465946c79e99677e8e717871eaf13bb232694ce0ae9e7cc600d1dd39191738f2e4f5aaf4d9045dbf7dc3e26532ccc0739107e82d58045fa#workspace:ui/text"],\
-          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:16.5.1"],\
+          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-dom", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:19.2.7"],\
           ["styled-tools", "npm:1.7.2"]\
@@ -25487,7 +25487,7 @@ const RAW_RUNTIME_STATE =
           ["@types/styled-system", "npm:5.1.4"],\
           ["@ui/link", "virtual:ce10d013b3c77ad8f3fd80ab69b59c07b3c95f166e9fab1571e1d59d549b31b4ac396450bd99e3648bcb2575dee52bae1db5c06f23f44f7cfc5463e01bb46c94#workspace:ui/link"],\
           ["@ui/text", "virtual:1652f6e8fb143679c465946c79e99677e8e717871eaf13bb232694ce0ae9e7cc600d1dd39191738f2e4f5aaf4d9045dbf7dc3e26532ccc0739107e82d58045fa#workspace:ui/text"],\
-          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:16.5.1"],\
+          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-dom", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:19.2.7"],\
           ["styled-tools", "npm:1.7.2"]\
@@ -25508,7 +25508,7 @@ const RAW_RUNTIME_STATE =
           ["@types/styled-system", "npm:5.1.4"],\
           ["@ui/link", "workspace:ui/link"],\
           ["@ui/text", "virtual:1652f6e8fb143679c465946c79e99677e8e717871eaf13bb232694ce0ae9e7cc600d1dd39191738f2e4f5aaf4d9045dbf7dc3e26532ccc0739107e82d58045fa#workspace:ui/text"],\
-          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:16.5.1"],\
+          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-dom", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:19.2.7"],\
           ["styled-tools", "npm:1.7.2"]\
@@ -25683,7 +25683,7 @@ const RAW_RUNTIME_STATE =
           ["@types/react", "npm:19.2.17"],\
           ["@types/react-dom", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:19.2.3"],\
           ["@ui/page-metadata", "workspace:ui/page-metadata"],\
-          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:16.5.1"],\
+          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["react", "npm:19.2.7"],\
           ["react-dom", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:19.2.7"]\
         ],\
@@ -38652,18 +38652,18 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
-      ["npm:16.5.1", {\
-        "packageLocation": "../.yarn/berry/cache/next-npm-16.5.1-3d68770ea9-10.zip/node_modules/next/",\
+      ["patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172", {\
+        "packageLocation": "../.yarn/berry/cache/next-patch-6ee2d840e1-10.zip/node_modules/next/",\
         "packageDependencies": [\
-          ["next", "npm:16.5.1"]\
+          ["next", "patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"]\
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1", {\
-        "packageLocation": "./.yarn/__virtual__/next-virtual-5ec700cac0/2/.yarn/berry/cache/next-npm-16.5.1-3d68770ea9-10.zip/node_modules/next/",\
+      ["virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172", {\
+        "packageLocation": "./.yarn/__virtual__/next-virtual-77506eadbf/2/.yarn/berry/cache/next-patch-6ee2d840e1-10.zip/node_modules/next/",\
         "packageDependencies": [\
           ["@next/env", "npm:16.5.1"],\
-          ["@next/safe-image-optimization", "virtual:d2d8c953012e8a5ecd55d9792b5892f1e654c84d64be868bbb7ac0fa7b679725769585489b51d9bf7459e717a46e2577a9427c3d7448c09983c776230e552a0f#npm:0.0.5"],\
+          ["@next/safe-image-optimization", "virtual:2eaa90f755e98026f6658d5190a66d5226bb2509d6012a9cd4834cedd8b4c422f97b6d3dec1adec5b2be12c68238501c1ca3483348eac0483bae28e06300ec00#npm:0.0.5"],\
           ["@next/swc-darwin-arm64", "npm:16.5.1"],\
           ["@next/swc-darwin-x64", "npm:16.5.1"],\
           ["@next/swc-linux-arm64-gnu", "npm:16.5.1"],\
@@ -38685,13 +38685,13 @@ const RAW_RUNTIME_STATE =
           ["babel-plugin-react-compiler", null],\
           ["baseline-browser-mapping", "npm:2.10.37"],\
           ["caniuse-lite", "npm:1.0.30001799"],\
-          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#npm:16.5.1"],\
+          ["next", "virtual:2a7bca408c13362550384535f789b3cb1e518dc8285bb0882902fc5a7fea02ed8e50d710c0e9b56da7545071dad6364b515a59ed2ca3f30d536e6384eaa23deb#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["postcss", "npm:8.5.23"],\
           ["react", "npm:19.2.7"],\
           ["react-dom", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:19.2.7"],\
           ["sass", null],\
-          ["sharp", "virtual:d2d8c953012e8a5ecd55d9792b5892f1e654c84d64be868bbb7ac0fa7b679725769585489b51d9bf7459e717a46e2577a9427c3d7448c09983c776230e552a0f#npm:0.35.6"],\
-          ["styled-jsx", "virtual:d2d8c953012e8a5ecd55d9792b5892f1e654c84d64be868bbb7ac0fa7b679725769585489b51d9bf7459e717a46e2577a9427c3d7448c09983c776230e552a0f#npm:5.1.6"]\
+          ["sharp", "virtual:2eaa90f755e98026f6658d5190a66d5226bb2509d6012a9cd4834cedd8b4c422f97b6d3dec1adec5b2be12c68238501c1ca3483348eac0483bae28e06300ec00#npm:0.35.6"],\
+          ["styled-jsx", "virtual:2eaa90f755e98026f6658d5190a66d5226bb2509d6012a9cd4834cedd8b4c422f97b6d3dec1adec5b2be12c68238501c1ca3483348eac0483bae28e06300ec00#npm:5.1.6"]\
         ],\
         "packagePeers": [\
           "@opentelemetry/api",\
@@ -38756,11 +38756,11 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "HARD"\
       }],\
-      ["virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:16.5.1", {\
-        "packageLocation": "./.yarn/__virtual__/next-virtual-d2d8c95301/2/.yarn/berry/cache/next-npm-16.5.1-3d68770ea9-10.zip/node_modules/next/",\
+      ["virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172", {\
+        "packageLocation": "./.yarn/__virtual__/next-virtual-2eaa90f755/2/.yarn/berry/cache/next-patch-6ee2d840e1-10.zip/node_modules/next/",\
         "packageDependencies": [\
           ["@next/env", "npm:16.5.1"],\
-          ["@next/safe-image-optimization", "virtual:d2d8c953012e8a5ecd55d9792b5892f1e654c84d64be868bbb7ac0fa7b679725769585489b51d9bf7459e717a46e2577a9427c3d7448c09983c776230e552a0f#npm:0.0.5"],\
+          ["@next/safe-image-optimization", "virtual:2eaa90f755e98026f6658d5190a66d5226bb2509d6012a9cd4834cedd8b4c422f97b6d3dec1adec5b2be12c68238501c1ca3483348eac0483bae28e06300ec00#npm:0.0.5"],\
           ["@next/swc-darwin-arm64", "npm:16.5.1"],\
           ["@next/swc-darwin-x64", "npm:16.5.1"],\
           ["@next/swc-linux-arm64-gnu", "npm:16.5.1"],\
@@ -38782,13 +38782,13 @@ const RAW_RUNTIME_STATE =
           ["babel-plugin-react-compiler", null],\
           ["baseline-browser-mapping", "npm:2.10.37"],\
           ["caniuse-lite", "npm:1.0.30001799"],\
-          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:16.5.1"],\
+          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["postcss", "npm:8.5.23"],\
           ["react", "npm:19.2.7"],\
           ["react-dom", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:19.2.7"],\
           ["sass", null],\
-          ["sharp", "virtual:d2d8c953012e8a5ecd55d9792b5892f1e654c84d64be868bbb7ac0fa7b679725769585489b51d9bf7459e717a46e2577a9427c3d7448c09983c776230e552a0f#npm:0.35.6"],\
-          ["styled-jsx", "virtual:d2d8c953012e8a5ecd55d9792b5892f1e654c84d64be868bbb7ac0fa7b679725769585489b51d9bf7459e717a46e2577a9427c3d7448c09983c776230e552a0f#npm:5.1.6"]\
+          ["sharp", "virtual:2eaa90f755e98026f6658d5190a66d5226bb2509d6012a9cd4834cedd8b4c422f97b6d3dec1adec5b2be12c68238501c1ca3483348eac0483bae28e06300ec00#npm:0.35.6"],\
+          ["styled-jsx", "virtual:2eaa90f755e98026f6658d5190a66d5226bb2509d6012a9cd4834cedd8b4c422f97b6d3dec1adec5b2be12c68238501c1ca3483348eac0483bae28e06300ec00#npm:5.1.6"]\
         ],\
         "packagePeers": [\
           "@opentelemetry/api",\
@@ -38806,11 +38806,11 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "HARD"\
       }],\
-      ["virtual:99bc50bdad4892c0403a755141c35ab341c99249371209b901692b8327fe51d299a623d1173c2880dfd1b907564231a59a64ebacf97c33c537873b6594922170#npm:16.5.1", {\
-        "packageLocation": "./.yarn/__virtual__/next-virtual-1709b1cfac/2/.yarn/berry/cache/next-npm-16.5.1-3d68770ea9-10.zip/node_modules/next/",\
+      ["virtual:99bc50bdad4892c0403a755141c35ab341c99249371209b901692b8327fe51d299a623d1173c2880dfd1b907564231a59a64ebacf97c33c537873b6594922170#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172", {\
+        "packageLocation": "./.yarn/__virtual__/next-virtual-767bbc3bbd/2/.yarn/berry/cache/next-patch-6ee2d840e1-10.zip/node_modules/next/",\
         "packageDependencies": [\
           ["@next/env", "npm:16.5.1"],\
-          ["@next/safe-image-optimization", "virtual:d2d8c953012e8a5ecd55d9792b5892f1e654c84d64be868bbb7ac0fa7b679725769585489b51d9bf7459e717a46e2577a9427c3d7448c09983c776230e552a0f#npm:0.0.5"],\
+          ["@next/safe-image-optimization", "virtual:2eaa90f755e98026f6658d5190a66d5226bb2509d6012a9cd4834cedd8b4c422f97b6d3dec1adec5b2be12c68238501c1ca3483348eac0483bae28e06300ec00#npm:0.0.5"],\
           ["@next/swc-darwin-arm64", "npm:16.5.1"],\
           ["@next/swc-darwin-x64", "npm:16.5.1"],\
           ["@next/swc-linux-arm64-gnu", "npm:16.5.1"],\
@@ -38832,13 +38832,13 @@ const RAW_RUNTIME_STATE =
           ["babel-plugin-react-compiler", null],\
           ["baseline-browser-mapping", "npm:2.10.37"],\
           ["caniuse-lite", "npm:1.0.30001799"],\
-          ["next", "virtual:99bc50bdad4892c0403a755141c35ab341c99249371209b901692b8327fe51d299a623d1173c2880dfd1b907564231a59a64ebacf97c33c537873b6594922170#npm:16.5.1"],\
+          ["next", "virtual:99bc50bdad4892c0403a755141c35ab341c99249371209b901692b8327fe51d299a623d1173c2880dfd1b907564231a59a64ebacf97c33c537873b6594922170#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["postcss", "npm:8.5.23"],\
           ["react", "npm:19.2.7"],\
           ["react-dom", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:19.2.7"],\
           ["sass", null],\
-          ["sharp", "virtual:d2d8c953012e8a5ecd55d9792b5892f1e654c84d64be868bbb7ac0fa7b679725769585489b51d9bf7459e717a46e2577a9427c3d7448c09983c776230e552a0f#npm:0.35.6"],\
-          ["styled-jsx", "virtual:d2d8c953012e8a5ecd55d9792b5892f1e654c84d64be868bbb7ac0fa7b679725769585489b51d9bf7459e717a46e2577a9427c3d7448c09983c776230e552a0f#npm:5.1.6"]\
+          ["sharp", "virtual:2eaa90f755e98026f6658d5190a66d5226bb2509d6012a9cd4834cedd8b4c422f97b6d3dec1adec5b2be12c68238501c1ca3483348eac0483bae28e06300ec00#npm:0.35.6"],\
+          ["styled-jsx", "virtual:2eaa90f755e98026f6658d5190a66d5226bb2509d6012a9cd4834cedd8b4c422f97b6d3dec1adec5b2be12c68238501c1ca3483348eac0483bae28e06300ec00#npm:5.1.6"]\
         ],\
         "packagePeers": [\
           "@opentelemetry/api",\
@@ -38931,7 +38931,7 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["@types/next", null],\
           ["@types/react", "npm:19.2.17"],\
-          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:16.5.1"],\
+          ["next", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=492172"],\
           ["next-router-mock", "virtual:ff873d94c6127de3bc0bb1e54a16526bca7498a379be7de5bf06ec362031ecee6447311fc7028b5b14703bbdb5a2125890f1572de3a4a537ea504d54c6281ede#npm:1.0.5"],\
           ["react", "npm:19.2.7"]\
         ],\
@@ -42817,14 +42817,14 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:0.35.6", {\
-        "packageLocation": "./.yarn/unplugged/sharp-virtual-4f3fea7abd/node_modules/sharp/",\
+        "packageLocation": "./.yarn/unplugged/sharp-virtual-af699f784c/node_modules/sharp/",\
         "packageDependencies": [\
           ["sharp", "npm:0.35.6"]\
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:d2d8c953012e8a5ecd55d9792b5892f1e654c84d64be868bbb7ac0fa7b679725769585489b51d9bf7459e717a46e2577a9427c3d7448c09983c776230e552a0f#npm:0.35.6", {\
-        "packageLocation": "./.yarn/unplugged/sharp-virtual-4f3fea7abd/node_modules/sharp/",\
+      ["virtual:2eaa90f755e98026f6658d5190a66d5226bb2509d6012a9cd4834cedd8b4c422f97b6d3dec1adec5b2be12c68238501c1ca3483348eac0483bae28e06300ec00#npm:0.35.6", {\
+        "packageLocation": "./.yarn/unplugged/sharp-virtual-af699f784c/node_modules/sharp/",\
         "packageDependencies": [\
           ["@img/colour", "npm:1.1.0"],\
           ["@img/sharp-darwin-arm64", "npm:0.35.6"],\
@@ -42855,7 +42855,7 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:24.19.4"],\
           ["detect-libc", "npm:2.1.2"],\
           ["semver", "npm:7.8.6"],\
-          ["sharp", "virtual:d2d8c953012e8a5ecd55d9792b5892f1e654c84d64be868bbb7ac0fa7b679725769585489b51d9bf7459e717a46e2577a9427c3d7448c09983c776230e552a0f#npm:0.35.6"]\
+          ["sharp", "virtual:2eaa90f755e98026f6658d5190a66d5226bb2509d6012a9cd4834cedd8b4c422f97b6d3dec1adec5b2be12c68238501c1ca3483348eac0483bae28e06300ec00#npm:0.35.6"]\
         ],\
         "packagePeers": [\
           "@types/node"\
@@ -43682,17 +43682,17 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:5d098612f608e6c3877aa5dee8dff67b259c3c9d764a873defd02040c2a5054a1345758c887bb9d887da3275854302e4393a0ee588d4c1993e618652fc650844#npm:5.1.6", {\
-        "packageLocation": "./.yarn/__virtual__/styled-jsx-virtual-db22e81079/2/.yarn/berry/cache/styled-jsx-npm-5.1.6-623e2e7d45-10.zip/node_modules/styled-jsx/",\
+      ["virtual:2eaa90f755e98026f6658d5190a66d5226bb2509d6012a9cd4834cedd8b4c422f97b6d3dec1adec5b2be12c68238501c1ca3483348eac0483bae28e06300ec00#npm:5.1.6", {\
+        "packageLocation": "./.yarn/__virtual__/styled-jsx-virtual-7e260e2fe0/2/.yarn/berry/cache/styled-jsx-npm-5.1.6-623e2e7d45-10.zip/node_modules/styled-jsx/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@types/babel-plugin-macros", null],\
           ["@types/babel__core", null],\
-          ["@types/react", null],\
+          ["@types/react", "npm:19.2.17"],\
           ["babel-plugin-macros", null],\
           ["client-only", "npm:0.0.1"],\
-          ["react", null],\
-          ["styled-jsx", "virtual:5d098612f608e6c3877aa5dee8dff67b259c3c9d764a873defd02040c2a5054a1345758c887bb9d887da3275854302e4393a0ee588d4c1993e618652fc650844#npm:5.1.6"]\
+          ["react", "npm:19.2.7"],\
+          ["styled-jsx", "virtual:2eaa90f755e98026f6658d5190a66d5226bb2509d6012a9cd4834cedd8b4c422f97b6d3dec1adec5b2be12c68238501c1ca3483348eac0483bae28e06300ec00#npm:5.1.6"]\
         ],\
         "packagePeers": [\
           "@babel/core",\
@@ -43704,17 +43704,17 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "HARD"\
       }],\
-      ["virtual:d2d8c953012e8a5ecd55d9792b5892f1e654c84d64be868bbb7ac0fa7b679725769585489b51d9bf7459e717a46e2577a9427c3d7448c09983c776230e552a0f#npm:5.1.6", {\
-        "packageLocation": "./.yarn/__virtual__/styled-jsx-virtual-2e9483a0f2/2/.yarn/berry/cache/styled-jsx-npm-5.1.6-623e2e7d45-10.zip/node_modules/styled-jsx/",\
+      ["virtual:5d098612f608e6c3877aa5dee8dff67b259c3c9d764a873defd02040c2a5054a1345758c887bb9d887da3275854302e4393a0ee588d4c1993e618652fc650844#npm:5.1.6", {\
+        "packageLocation": "./.yarn/__virtual__/styled-jsx-virtual-db22e81079/2/.yarn/berry/cache/styled-jsx-npm-5.1.6-623e2e7d45-10.zip/node_modules/styled-jsx/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@types/babel-plugin-macros", null],\
           ["@types/babel__core", null],\
-          ["@types/react", "npm:19.2.17"],\
+          ["@types/react", null],\
           ["babel-plugin-macros", null],\
           ["client-only", "npm:0.0.1"],\
-          ["react", "npm:19.2.7"],\
-          ["styled-jsx", "virtual:d2d8c953012e8a5ecd55d9792b5892f1e654c84d64be868bbb7ac0fa7b679725769585489b51d9bf7459e717a46e2577a9427c3d7448c09983c776230e552a0f#npm:5.1.6"]\
+          ["react", null],\
+          ["styled-jsx", "virtual:5d098612f608e6c3877aa5dee8dff67b259c3c9d764a873defd02040c2a5054a1345758c887bb9d887da3275854302e4393a0ee588d4c1993e618652fc650844#npm:5.1.6"]\
         ],\
         "packagePeers": [\
           "@babel/core",\

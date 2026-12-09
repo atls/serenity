@@ -1,5 +1,3 @@
-/// <reference types="@atls/raijin/types" />
-
 declare module 'uuid' {
   function uuid(): string
 

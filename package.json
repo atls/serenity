@@ -28,6 +28,7 @@
     "seed:local": "bash ./devops/seed/apply.local.seed.sh"
   },
   "resolutions": {
+    "next@npm:16.5.1": "patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch",
     "@nestjs/terminus": "11.1.1",
     "@types/jest": "^26.0.23",
     "@types/node": "24.19.4",
