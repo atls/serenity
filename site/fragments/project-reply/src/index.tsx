@@ -1,10 +1,10 @@
-import { useCallback }  from 'react'
-import { useState }     from 'react'
-import { useIntl }      from 'react-intl'
-import React            from 'react'
+import { useCallback }             from 'react'
+import { useState }                from 'react'
+import { useIntl }                 from 'react-intl'
+import React                       from 'react'
 
-import { ProjectReply } from './ProjectReply.js'
-import { useCreate }    from './useCreate.js'
+import { ProjectReply }            from './ProjectReply.js'
+import { useCreate }               from './useCreate.js'
 
 const TRAEFIK_LOCAL_PORTS = ['18880', '18443']
 
@@ -38,11 +38,19 @@ const resolveLocalAuthBaseUrl = () => {
 
 import type { ReplyFragmentProps } from './reply.interfaces.js'
 
-const ProjectReplyFragment = ({ id, replies, profile, status = '', ownerName = {} }: ReplyFragmentProps) => {
+const ProjectReplyFragment = ({
+  id,
+  replies,
+  profile,
+  status = '',
+  ownerName = {},
+}: ReplyFragmentProps) => {
   const intl = useIntl()
   const [activeFilter, setActiveFilter] = useState('')
   const { replies: dataReplies, ...data } = useCreate(id, replies)
-  const filteredReplies = activeFilter ? dataReplies.filter((reply) => reply.status === activeFilter) : dataReplies
+  const filteredReplies = activeFilter
+    ? dataReplies.filter((reply) => reply.status === activeFilter)
+    : dataReplies
 
   let endpoint: string | null = null
 
@@ -71,20 +79,22 @@ const ProjectReplyFragment = ({ id, replies, profile, status = '', ownerName = {
     [endpoint]
   )
 
-  const onFilterReplies = (filterName: string) => setActiveFilter(filterName)
+  const onFilterReplies = (filterName: string) => {
+    setActiveFilter(filterName)
+  }
 
   return (
     <ProjectReply
       intl={intl}
-      onRegistration={onRegistration}
-      onLogin={onLogin}
-      onOpenSpecialist={onOpenSpecialist}
-      onFilterReplies={onFilterReplies}
       activeFilter={activeFilter}
       profile={profile}
       status={status}
       replies={filteredReplies}
       ownerName={ownerName}
+      onRegistration={onRegistration}
+      onLogin={onLogin}
+      onOpenSpecialist={onOpenSpecialist}
+      onFilterReplies={onFilterReplies}
       {...data}
     />
   )

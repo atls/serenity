@@ -755,6 +755,48 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
+      ["virtual:39d58880720389dd2b7427c1766f425570dbc6204a5e7785e1ccfbd7ea7fb3d4e6dc446f836471ee99e35bc9fc2812308219f7c8992a493550a3a3f17e6ef3fb#npm:3.14.1", {\
+        "packageLocation": "./.yarn/__virtual__/@apollo-client-virtual-8aaaa455fe/2/.yarn/berry/cache/@apollo-client-npm-3.14.1-20332afb12-10.zip/node_modules/@apollo/client/",\
+        "packageDependencies": [\
+          ["@apollo/client", "virtual:39d58880720389dd2b7427c1766f425570dbc6204a5e7785e1ccfbd7ea7fb3d4e6dc446f836471ee99e35bc9fc2812308219f7c8992a493550a3a3f17e6ef3fb#npm:3.14.1"],\
+          ["@graphql-typed-document-node/core", "virtual:0f68ef8b8381bedaf0b1181037c353337411a8c8d9b86d4d54d35d03f124b7f913ea6984daded522cd71411a8df8cad37dc8808366f25210ca2fd3ea2d74a009#npm:3.2.0"],\
+          ["@types/graphql", null],\
+          ["@types/graphql-ws", null],\
+          ["@types/react", "npm:19.2.17"],\
+          ["@types/react-dom", null],\
+          ["@types/subscriptions-transport-ws", null],\
+          ["@wry/caches", "npm:1.0.1"],\
+          ["@wry/equality", "npm:0.5.7"],\
+          ["@wry/trie", "npm:0.5.0"],\
+          ["graphql", "npm:16.14.2"],\
+          ["graphql-tag", "virtual:0f68ef8b8381bedaf0b1181037c353337411a8c8d9b86d4d54d35d03f124b7f913ea6984daded522cd71411a8df8cad37dc8808366f25210ca2fd3ea2d74a009#npm:2.12.7"],\
+          ["graphql-ws", null],\
+          ["hoist-non-react-statics", "npm:3.3.2"],\
+          ["optimism", "npm:0.18.1"],\
+          ["prop-types", "npm:15.7.2"],\
+          ["react", "npm:19.2.7"],\
+          ["react-dom", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:19.2.7"],\
+          ["rehackt", "virtual:0f68ef8b8381bedaf0b1181037c353337411a8c8d9b86d4d54d35d03f124b7f913ea6984daded522cd71411a8df8cad37dc8808366f25210ca2fd3ea2d74a009#npm:0.1.0"],\
+          ["subscriptions-transport-ws", null],\
+          ["symbol-observable", "npm:4.0.0"],\
+          ["ts-invariant", "npm:0.10.3"],\
+          ["tslib", "npm:2.3.1"],\
+          ["zen-observable-ts", "npm:1.2.5"]\
+        ],\
+        "packagePeers": [\
+          "@types/graphql-ws",\
+          "@types/graphql",\
+          "@types/react-dom",\
+          "@types/react",\
+          "@types/subscriptions-transport-ws",\
+          "graphql-ws",\
+          "graphql",\
+          "react-dom",\
+          "react",\
+          "subscriptions-transport-ws"\
+        ],\
+        "linkType": "HARD"\
+      }],\
       ["virtual:3ef5ad477eb41056cdd202b3dd13b57b2157f56b2b6b09b29a735cedfd79cab3b91ee58d5670e41c775a7441a13c433ae533904714af2d60c1f75a02d3f742ee#npm:3.14.1", {\
         "packageLocation": "./.yarn/__virtual__/@apollo-client-virtual-a32c270459/2/.yarn/berry/cache/@apollo-client-npm-3.14.1-20332afb12-10.zip/node_modules/@apollo/client/",\
         "packageDependencies": [\
@@ -21432,6 +21474,8 @@ const RAW_RUNTIME_STATE =
           ["@emotion/styled", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:11.14.1"],\
           ["@fragments/choose-specialist-modal", "workspace:fragments/choose-specialist-modal"],\
           ["@site/project-reply-fragment", "virtual:0cb7184f8a460f2ac18220b1792b15f8eb11b7972750f319077685b54c649c0ae7bfb82f1d833610b91f879c886f92c88e9b23f038c81046c66f9e65270f3abf#workspace:site/fragments/project-reply"],\
+          ["@testing-library/dom", "npm:10.4.1"],\
+          ["@testing-library/react", "virtual:5204c4f9232dc7821ddfd02f4ebc49146832184aee724efb3d4f274a13f17c8fa258368c9284b2aa0177166c75eebf08be49933389ea1cc367eaa672ce4088e0#npm:16.3.3"],\
           ["@testing/fragment-dom", "workspace:testing/dom"],\
           ["@types/apollo__client", null],\
           ["@types/emotion__react", null],\
@@ -21451,6 +21495,7 @@ const RAW_RUNTIME_STATE =
           ["graphql", "npm:16.14.2"],\
           ["graphql-tag", "virtual:e960f6a4039725cd748e5ad47f38a8cc75a5c40199197c5a2c75cd4f15e0ed719fa69e70015028b27a0904be1077eb53c04d40ac18d86c27da8285ed5b19a9be#npm:2.12.6"],\
           ["react", "npm:19.2.7"],\
+          ["react-dom", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:19.2.7"],\
           ["react-intl", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:7.1.14"]\
         ],\
         "packagePeers": [\
@@ -21475,6 +21520,8 @@ const RAW_RUNTIME_STATE =
           ["@emotion/styled", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:11.14.1"],\
           ["@fragments/choose-specialist-modal", "workspace:fragments/choose-specialist-modal"],\
           ["@site/project-reply-fragment", "virtual:c65031b4c3842d73978d29910763056136c5a4c39bf1324133a8301156524b279b1def7d009b4abe511d2d1d7ff05e6d68d40086ab422cafd7b6ba86c0774a4b#workspace:site/fragments/project-reply"],\
+          ["@testing-library/dom", "npm:10.4.1"],\
+          ["@testing-library/react", "virtual:5204c4f9232dc7821ddfd02f4ebc49146832184aee724efb3d4f274a13f17c8fa258368c9284b2aa0177166c75eebf08be49933389ea1cc367eaa672ce4088e0#npm:16.3.3"],\
           ["@testing/fragment-dom", "workspace:testing/dom"],\
           ["@types/apollo__client", null],\
           ["@types/emotion__react", null],\
@@ -21494,6 +21541,7 @@ const RAW_RUNTIME_STATE =
           ["graphql", "npm:16.14.2"],\
           ["graphql-tag", "virtual:e960f6a4039725cd748e5ad47f38a8cc75a5c40199197c5a2c75cd4f15e0ed719fa69e70015028b27a0904be1077eb53c04d40ac18d86c27da8285ed5b19a9be#npm:2.12.6"],\
           ["react", "npm:19.2.7"],\
+          ["react-dom", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:19.2.7"],\
           ["react-intl", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:7.1.14"]\
         ],\
         "packagePeers": [\
@@ -21511,13 +21559,15 @@ const RAW_RUNTIME_STATE =
       ["workspace:site/fragments/project-reply", {\
         "packageLocation": "./site/fragments/project-reply/",\
         "packageDependencies": [\
-          ["@apollo/client", "virtual:e960f6a4039725cd748e5ad47f38a8cc75a5c40199197c5a2c75cd4f15e0ed719fa69e70015028b27a0904be1077eb53c04d40ac18d86c27da8285ed5b19a9be#npm:3.14.1"],\
+          ["@apollo/client", "virtual:39d58880720389dd2b7427c1766f425570dbc6204a5e7785e1ccfbd7ea7fb3d4e6dc446f836471ee99e35bc9fc2812308219f7c8992a493550a3a3f17e6ef3fb#npm:3.14.1"],\
           ["@apollo/react-testing", "virtual:e960f6a4039725cd748e5ad47f38a8cc75a5c40199197c5a2c75cd4f15e0ed719fa69e70015028b27a0904be1077eb53c04d40ac18d86c27da8285ed5b19a9be#npm:4.0.0"],\
           ["@atls/react-user", "virtual:e960f6a4039725cd748e5ad47f38a8cc75a5c40199197c5a2c75cd4f15e0ed719fa69e70015028b27a0904be1077eb53c04d40ac18d86c27da8285ed5b19a9be#npm:0.1.43"],\
           ["@emotion/react", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:11.14.0"],\
           ["@emotion/styled", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:11.14.1"],\
           ["@fragments/choose-specialist-modal", "workspace:fragments/choose-specialist-modal"],\
           ["@site/project-reply-fragment", "workspace:site/fragments/project-reply"],\
+          ["@testing-library/dom", "npm:10.4.1"],\
+          ["@testing-library/react", "virtual:5204c4f9232dc7821ddfd02f4ebc49146832184aee724efb3d4f274a13f17c8fa258368c9284b2aa0177166c75eebf08be49933389ea1cc367eaa672ce4088e0#npm:16.3.3"],\
           ["@testing/fragment-dom", "workspace:testing/dom"],\
           ["@types/react", "npm:19.2.17"],\
           ["@ui/avatar", "virtual:39635db7f633ede0c594ecb4a8e0eeedd96f7507959c6212361bdcf4b446741bc24bd8a26bf771aafcb501d74f224a490b4cf32b04e80a9764aae63aa42f2b77#workspace:ui/avatar"],\
@@ -21533,6 +21583,7 @@ const RAW_RUNTIME_STATE =
           ["graphql", "npm:16.14.2"],\
           ["graphql-tag", "virtual:e960f6a4039725cd748e5ad47f38a8cc75a5c40199197c5a2c75cd4f15e0ed719fa69e70015028b27a0904be1077eb53c04d40ac18d86c27da8285ed5b19a9be#npm:2.12.6"],\
           ["react", "npm:19.2.7"],\
+          ["react-dom", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:19.2.7"],\
           ["react-intl", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:7.1.14"]\
         ],\
         "linkType": "SOFT"\

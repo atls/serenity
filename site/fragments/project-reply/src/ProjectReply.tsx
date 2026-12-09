@@ -2,7 +2,6 @@ import type { ComponentType }             from 'react'
 import type { PropsWithChildren }         from 'react'
 import type { IntlShape }                 from 'react-intl'
 
-import type { Reply }                     from './reply.interfaces.js'
 import type { ReplyFragmentProps }        from './reply.interfaces.js'
 import type { useCreate }                 from './useCreate.js'
 
@@ -34,7 +33,7 @@ const WithUser = BaseWithUser as ComponentType<PropsWithChildren>
 const WithoutUser = BaseWithoutUser as ComponentType<PropsWithChildren>
 
 type ViewProps = Partial<ReturnType<typeof useCreate>> &
-  Pick<ReplyFragmentProps, 'profile' | 'ownerName' | 'status'> & {
+  Pick<ReplyFragmentProps, 'ownerName' | 'profile' | 'status'> & {
     intl: IntlShape
     activeFilter?: string
     onFilterReplies?: (key: string) => void
@@ -72,7 +71,7 @@ export const ProjectReply = ({
 }: ViewProps) => (
   <>
     <WithUser>
-      {profile && (profile.type === 'specialist' || profile.type === 'owner') && (
+      {(profile.type === 'specialist' || profile.type === 'owner') && (
         <Box bg='alabaster' alignItems='center' flexDirection='column'>
           <Divider />
           <Layout flexBasis={25} />
@@ -100,7 +99,7 @@ export const ProjectReply = ({
                     </>
                   )}
                 </Layout>
-                {profile.type === 'specialist' && replies[0] && replies[0].status === 'chosen' && (
+                {profile.type === 'specialist' && replies.at(0)?.status === 'chosen' && (
                   <Box
                     mt={24}
                     py={24}
@@ -132,7 +131,9 @@ export const ProjectReply = ({
                             <Button
                               borderRadius='large'
                               onClick={() => {
-                                void onRejectProject?.()
+                                onRejectProject?.().catch((error: unknown) => {
+                                  window.reportError(error)
+                                })
                               }}
                             >
                               {intl.formatMessage(messages.projectReject)}
@@ -142,7 +143,9 @@ export const ProjectReply = ({
                               color='chicago'
                               borderRadius='large'
                               onClick={() => {
-                                void onAcceptProject?.()
+                                onAcceptProject?.().catch((error: unknown) => {
+                                  window.reportError(error)
+                                })
                               }}
                             >
                               {intl.formatMessage(messages.projectAccept)}
@@ -174,8 +177,8 @@ export const ProjectReply = ({
                               boxShadow='black'
                               rows={6}
                               value={message}
-                              onChange={onChangeMessage}
                               placeholder={intl.formatMessage(messages.messagePlaceholder)}
+                              onChange={onChangeMessage}
                             />
                           </Layout>
                           <Layout flexBasis={22} />
@@ -184,7 +187,9 @@ export const ProjectReply = ({
                               disabled={loading}
                               color='chicago'
                               onClick={() => {
-                                void onSaveMessage?.()
+                                onSaveMessage?.().catch((error: unknown) => {
+                                  window.reportError(error)
+                                })
                               }}
                             >
                               {intl.formatMessage(messages.respondButton)}
@@ -232,8 +237,7 @@ export const ProjectReply = ({
                                     <Layout alignItems='center' justifyContent='center'>
                                       <Layout>
                                         <Text lineHeight='medium'>
-                                          {(replyMessage.member && replyMessage.member.rating) ||
-                                            0.0}
+                                          {replyMessage.member?.rating || 0.0}
                                         </Text>
                                       </Layout>
                                       <Layout pl='4px'>
@@ -264,16 +268,14 @@ export const ProjectReply = ({
                                                 }
                                               }}
                                             >
-                                              {replyMessage.member &&
-                                              replyMessage.member.interaction.formOfWork ===
-                                                'company'
+                                              {replyMessage.member?.interaction.formOfWork ===
+                                              'company'
                                                 ? replyMessage.member.interaction.name
                                                 : `${replyMessage.author.personalInformation.firstName} ${replyMessage.author.personalInformation.lastName}`}
                                             </Text>
                                           </Layout>
                                           {index === 0 &&
-                                            replyMessage.member &&
-                                            replyMessage.member.specialisation?.main && (
+                                            replyMessage.member?.specialisation?.main && (
                                               <Layout alignItems='center'>
                                                 <Layout>
                                                   <Text
@@ -281,29 +283,28 @@ export const ProjectReply = ({
                                                     lineHeight='medium'
                                                     wordBreak='break-word'
                                                   >
-                                                    {replyMessage.member.specialisation?.main
+                                                    {replyMessage.member.specialisation.main
                                                       .map((item) => item.name)
                                                       .join(', ')}
                                                   </Text>
                                                 </Layout>
                                                 <Layout>
-                                                  {replyMessage.member.specialisation?.additional &&
-                                                    replyMessage.member.specialisation
-                                                      .additional[0] && (
-                                                      <Box
-                                                        bg='alto'
-                                                        ml='12px'
-                                                        px='4px'
-                                                        height={20}
-                                                        alignItems='center'
-                                                        display='inline-block'
-                                                      >
-                                                        <Text
-                                                          color='silver'
-                                                          fontWeight='medium'
-                                                        >{`+${replyMessage.member.specialisation?.additional.length}`}</Text>
-                                                      </Box>
-                                                    )}
+                                                  {replyMessage.member.specialisation
+                                                    .additional?.[0] && (
+                                                    <Box
+                                                      bg='alto'
+                                                      ml='12px'
+                                                      px='4px'
+                                                      height={20}
+                                                      alignItems='center'
+                                                      display='inline-block'
+                                                    >
+                                                      <Text
+                                                        color='silver'
+                                                        fontWeight='medium'
+                                                      >{`+${replyMessage.member.specialisation.additional.length}`}</Text>
+                                                    </Box>
+                                                  )}
                                                 </Layout>
                                               </Layout>
                                             )}
@@ -314,13 +315,13 @@ export const ProjectReply = ({
                                         <Layout flexBasis={144}>
                                           <Select
                                             rounded
+                                            value={reply.status}
+                                            optionLabelProp='label'
                                             disabled={
                                               status === 'selected' ||
                                               status === 'performed' ||
                                               status === 'completed'
                                             }
-                                            value={reply.status}
-                                            optionLabelProp='label'
                                             onChange={(value) => {
                                               if (typeof value !== 'string') return
                                               onChangeStatus?.(value, status, {
@@ -332,16 +333,16 @@ export const ProjectReply = ({
                                             }}
                                           >
                                             <Option
-                                              className='hidden'
                                               key='new'
+                                              className='hidden'
                                               value='new'
                                               label={intl.formatMessage(messages.newRequest)}
                                             >
                                               {intl.formatMessage(messages.newRequest)}
                                             </Option>
                                             <Option
-                                              className='hidden'
                                               key='rejected'
+                                              className='hidden'
                                               value='rejected'
                                               label={intl.formatMessage(messages.denied)}
                                             >
@@ -395,13 +396,17 @@ export const ProjectReply = ({
                       <Layout px={24}>
                         <Input
                           size='medium'
+                          value={comments[reply.id]}
+                          placeholder={intl.formatMessage(messages.commentPlaceholder)}
                           prefix={
                             <Avatar width={32} height={32} color='alto' src={profile.photo?.url} />
                           }
-                          value={comments[reply.id]}
-                          placeholder={intl.formatMessage(messages.commentPlaceholder)}
                           onChange={(value: string) => onChangeComment?.(value, reply.id)}
-                          onEnter={() => onSaveComment?.(reply.id)}
+                          onEnter={() => {
+                            onSaveComment?.(reply.id).catch((error: unknown) => {
+                              window.reportError(error)
+                            })
+                          }}
                         />
                       </Layout>
                       <Layout flexBasis={24} />
@@ -487,13 +492,13 @@ export const ProjectReply = ({
                 <Layout>
                   <Box width='100%' flexDirection={['column', 'row']}>
                     <Layout>
-                      <Button onClick={onRegistration} borderRadius='large' color='chicago' fill>
+                      <Button borderRadius='large' color='chicago' fill onClick={onRegistration}>
                         {intl.formatMessage(messages.registrationButton)}
                       </Button>
                     </Layout>
                     <Layout flexBasis={16} />
                     <Layout>
-                      <Button onClick={onLogin} borderRadius='large' fill>
+                      <Button borderRadius='large' fill onClick={onLogin}>
                         <Layout px={14}>{intl.formatMessage(messages.loginButton)}</Layout>
                       </Button>
                     </Layout>
