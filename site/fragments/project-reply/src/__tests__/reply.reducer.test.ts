@@ -1,6 +1,8 @@
-import assert from 'node:assert/strict'
-import { it } from 'node:test'
-import { initialState, reducer } from '../reply.reducer.js'
+import assert           from 'node:assert/strict'
+import { it }           from 'node:test'
+
+import { initialState } from '../reply.reducer.js'
+import { reducer }      from '../reply.reducer.js'
 
 it('applies each saved comment to its reply without clearing newer drafts or mutating query data', () => {
   const author = { personalInformation: { firstName: 'A', lastName: 'B' } }
@@ -10,10 +12,18 @@ it('applies each saved comment to its reply without clearing newer drafts or mut
   state = reducer(state, { type: 'COMMENT', id: 'one', value: 'next draft' })
   state = reducer(state, { type: 'COMMENT', id: 'two', value: 'second' })
   const saved = { id: 'message', content: 'first', author }
-  state = reducer(state, { type: 'COMMENT_SAVED', id: 'two', sent: 'second', result: { ...saved, id: 'other' } })
+  state = reducer(state, {
+    type: 'COMMENT_SAVED',
+    id: 'two',
+    sent: 'second',
+    result: { ...saved, id: 'other' },
+  })
   state = reducer(state, { type: 'COMMENT_SAVED', id: 'one', sent: 'first', result: saved })
   state = reducer(state, { type: 'COMMENT_SAVED', id: 'one', sent: 'first', result: saved })
   assert.deepEqual(state.comments, { one: 'next draft', two: '' })
-  assert.deepEqual(state.replies.map(r => r.discussion.messages.map(m => m.id)), [['message'], ['other']])
+  assert.deepEqual(
+    state.replies.map((r) => r.discussion.messages.map((m) => m.id)),
+    [['message'], ['other']]
+  )
   assert.deepEqual(reply.discussion.messages, [])
 })
