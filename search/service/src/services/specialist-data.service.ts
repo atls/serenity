@@ -1,14 +1,15 @@
-import { Injectable }                                  from '@nestjs/common'
-import { OnModuleInit }                                from '@nestjs/common'
-import { ElasticsearchService }                        from '@nestjs/elasticsearch'
-import { firstValueFrom }                              from 'rxjs'
+import type { OnModuleInit }                           from '@nestjs/common'
+import type { ClientGrpc }                             from '@nestjs/microservices'
+import type { catalog }                                from '@protos/interfaces'
+import type { collaboration }                          from '@protos/interfaces'
 
+import { Inject }                                      from '@nestjs/common'
+import { Injectable }                                  from '@nestjs/common'
+import { ElasticsearchService }                        from '@nestjs/elasticsearch'
 import { Client }                                      from '@nestjs/microservices'
-import { ClientGrpc }                                  from '@nestjs/microservices'
+
 import { clientOptions as catalogClientOptions }       from '@protos/catalog'
 import { clientOptions as collaborationClientOptions } from '@protos/collaboration'
-import { catalog }                                     from '@protos/interfaces'
-import { collaboration }                               from '@protos/interfaces'
 
 @Injectable()
 export class SpecialistDataService implements OnModuleInit {
@@ -22,7 +23,9 @@ export class SpecialistDataService implements OnModuleInit {
 
   private collaborationService: collaboration.CollaborationService
 
-  constructor(private readonly elasticsearchService: ElasticsearchService) {}
+  constructor(
+    @Inject(ElasticsearchService) private readonly elasticsearchService: ElasticsearchService
+  ) {}
 
   onModuleInit() {
     this.catalogService = this.catalogClient.getService<catalog.CatalogService>('CatalogService')
@@ -34,34 +37,27 @@ export class SpecialistDataService implements OnModuleInit {
   }
 
   async handle(specialistId: string): Promise<void> {
-    const {
-      // @ts-ignore
-      rows: [specialist],
-    } = await this.collaborationService
+    const specialists = await this.collaborationService
       .getSpecialists({ filters: { id: [specialistId] } })
       .toPromise()
-
-    const { rows: categories } = await firstValueFrom(
-      this.catalogService.getCategories({
-        filters: {
-          id: [
-            ...(specialist as any).specialisation.main,
-            ...(specialist as any).specialisation.additional,
-          ],
-        },
-      })
-    )
-
+    const specialist = specialists?.rows?.[0]
+    if (!specialist?.id) throw new Error('Specialist was not found')
+    const ids = [
+      ...(specialist.specialisation?.main ?? []),
+      ...(specialist.specialisation?.additional ?? []),
+    ]
+    const categories = ids.length
+      ? ((await this.catalogService.getCategories({ filters: { id: ids } }).toPromise())?.rows ??
+        [])
+      : []
     const body = {
-      description: (categories as any).description,
-      specialisation: (categories as any).map((category) => category.name),
-      specialisationId: (categories as any).map((category) => category.id),
+      description: specialist.description,
+      specialisation: categories.map((category) => category.name),
+      specialisationId: categories.map((category) => category.id),
     }
-
-    // @ts-ignore
     await this.elasticsearchService.index({
       index: 'specialists',
-      type: 'ciphertrick',
+
       id: specialist.id,
       body,
     })
