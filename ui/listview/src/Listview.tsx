@@ -1,6 +1,5 @@
 import styled             from '@emotion/styled'
 import { useState }       from 'react'
-import { ifProp }         from 'styled-tools'
 import React              from 'react'
 
 import { Item }           from '@ui/drawer'
@@ -16,9 +15,6 @@ interface ActiveProps {
   active: boolean
 }
 
-const activeInnerMenu = ifProp('active', { left: 0 })
-
-// @ts-expect-error
 const InnerMenu = styled.div<ActiveProps>(
   {
     display: 'flex',
@@ -34,12 +30,9 @@ const InnerMenu = styled.div<ActiveProps>(
     height: '100%',
     overflow: 'auto',
   },
-  activeInnerMenu
+  ({ active }) => (active ? { left: 0 } : undefined)
 )
 
-const activeBackward = ifProp('active', { cursor: 'pointer', opacity: 1 })
-
-// @ts-expect-error
 const Backward = styled.div<ActiveProps>(
   {
     display: 'flex',
@@ -48,7 +41,7 @@ const Backward = styled.div<ActiveProps>(
     justifyContent: 'center',
     opacity: 0,
   },
-  activeBackward
+  ({ active }) => (active ? { cursor: 'pointer', opacity: 1 } : undefined)
 )
 
 interface MenuEntry {

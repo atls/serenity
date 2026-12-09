@@ -1,21 +1,22 @@
-import type { SwipeEventData } from 'react-swipeable'
+import type { SwipeEventData }         from 'react-swipeable'
+import type { theme as serenityTheme } from '@ui/theme'
 
-import styled                  from '@emotion/styled'
-import { useEffect }           from 'react'
-import { useRef }              from 'react'
-import { useState }            from 'react'
-import { useSwipeable }        from 'react-swipeable'
-import React                   from 'react'
+import styled                          from '@emotion/styled'
+import { useEffect }                   from 'react'
+import { useRef }                      from 'react'
+import { useState }                    from 'react'
+import { useSwipeable }                from 'react-swipeable'
+import React                           from 'react'
 
-import { ArrowBackwardIcon }   from '@ui/icons'
-import { ArrowForwardIcon }    from '@ui/icons'
-import { CloseIcon }           from '@ui/icons'
-import { Modal }               from '@ui/modal'
-import { contentWidth }        from '@ui/utils'
-import { useWindowSize }       from '@ui/utils'
+import { ArrowBackwardIcon }           from '@ui/icons'
+import { ArrowForwardIcon }            from '@ui/icons'
+import { CloseIcon }                   from '@ui/icons'
+import { Modal }                       from '@ui/modal'
+import { contentWidth }                from '@ui/utils'
+import { useWindowSize }               from '@ui/utils'
 
-import { CloseButton }         from './Buttons.js'
-import { SlideButton }         from './Buttons.js'
+import { CloseButton }                 from './Buttons.js'
+import { SlideButton }                 from './Buttons.js'
 
 interface GalleryProps {
   transition: boolean
@@ -54,7 +55,6 @@ const Screen = styled.div({
   maxHeight: '100%',
 })
 
-// @ts-expect-error
 const StyledGallery = styled.div<GalleryProps>(
   {
     position: 'relative',
@@ -62,7 +62,7 @@ const StyledGallery = styled.div<GalleryProps>(
     flexDirection: 'row',
     height: 'auto',
   },
-  ({ transition }) => transition && { transition: '0.3s' }
+  ({ transition }) => (transition ? { transition: '0.3s' } : undefined)
 )
 
 const Image = styled.img({
@@ -88,12 +88,12 @@ const ImageContainer = styled.div({
   },
 })
 
-const Name = styled.span(({ theme }: any) => ({
-  fontFamily: theme.fonts.primary,
-  fontSize: theme.fontSizes.regular,
-  fontWeight: theme.fontWeights.medium,
-  lineHeight: theme.lineHeights.extra,
-  color: theme.colors.white,
+const Name = styled.span(({ theme }) => ({
+  fontFamily: (theme as typeof serenityTheme).fonts.primary,
+  fontSize: (theme as typeof serenityTheme).fontSizes.regular,
+  fontWeight: (theme as typeof serenityTheme).fontWeights.medium,
+  lineHeight: (theme as typeof serenityTheme).lineHeights.extra,
+  color: (theme as typeof serenityTheme).colors.white,
   marginBottom: 20,
   paddingRight: 20,
   paddingLeft: 20,
@@ -201,7 +201,9 @@ export const BaseGallery = ({ images, name = '', onClose }: GalleryContentProps)
 
   const handlers = useSwipeable({
     onSwiping: (data) => {
-      ;(widthWindow ?? 0) < 640 ? swiping(data) : undefined
+      if ((widthWindow ?? 0) < 640) {
+        swiping(data)
+      }
     },
     preventDefaultTouchmoveEvent: true,
     trackMouse: true,

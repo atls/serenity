@@ -8538,6 +8538,7 @@ __metadata:
     "@ui/button": "npm:0.3.1"
     "@ui/icons": "npm:0.1.1"
     "@ui/link": "npm:0.0.5"
+    "@ui/theme": "workspace:^"
     framer-motion: "npm:12.43.0"
     next: "npm:16.2.9"
     react: "npm:19.2.7"
@@ -8578,6 +8579,7 @@ __metadata:
     "@ui/button": "npm:0.3.1"
     "@ui/icons": "npm:0.1.1"
     "@ui/modal": "npm:0.0.1"
+    "@ui/theme": "workspace:^"
     "@ui/utils": "npm:0.0.1"
     react: "npm:19.2.7"
     react-swipeable: "npm:6.1.2"
@@ -8802,6 +8804,7 @@ __metadata:
     "@emotion/styled": "npm:11.14.1"
     "@types/react": "npm:19.2.17"
     "@ui/layout": "npm:0.0.5"
+    "@ui/theme": "workspace:^"
     react: "npm:19.2.7"
   peerDependencies:
     "@emotion/react": "*"

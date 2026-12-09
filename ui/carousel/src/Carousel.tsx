@@ -1,4 +1,5 @@
 import type { ReactNode }    from 'react'
+import type { EventData }    from 'react-swipeable'
 
 import styled                from '@emotion/styled'
 import { Children }          from 'react'
@@ -92,12 +93,11 @@ export const Carousel = ({ children, disableButton = false }: CarouselProps) => 
     return undefined
   }, [disableButton, setWidth])
 
-  const swiping = (data: any) => {
-    if (innerWidth >= fullWidth) {
+  const swiping = ({ event }: EventData) => {
+    if (innerWidth >= fullWidth || !('movementX' in event)) {
       return
     }
-    let newLeft = 0
-    newLeft = data.event.movementX * 2 + left
+    const newLeft = event.movementX * 2 + left
 
     if (!disableButton) {
       if (newLeft >= -10) {
@@ -115,7 +115,7 @@ export const Carousel = ({ children, disableButton = false }: CarouselProps) => 
 
     if (newLeft >= 2 || fullWidth <= innerWidth - newLeft - 2) return
 
-    setLeft(data.event.movementX * 2 + left)
+    setLeft(newLeft)
     setEnableTransition(false)
   }
 
