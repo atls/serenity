@@ -2311,7 +2311,6 @@ __metadata:
     class-validator: "npm:0.15.1"
     rxjs: "npm:^7.0.1"
     typeorm: "npm:1.0.0"
-    uuid: "npm:3.4.0"
   peerDependencies:
     "@nestjs/common": "*"
     "@nestjs/core": "*"
@@ -2323,7 +2322,6 @@ __metadata:
   resolution: "@catalog/domain@workspace:catalog/domain"
   dependencies:
     "@nestjs/common": "npm:11.1.27"
-    uuid: "npm:3.4.0"
   languageName: unknown
   linkType: soft
 
@@ -2341,7 +2339,7 @@ __metadata:
     reflect-metadata: "npm:^0.1.13"
     rxjs: "npm:^7.0.1"
     typeorm: "npm:1.0.0"
-    typescript: "npm:5.5.4"
+    typescript: "npm:5.9.3"
   peerDependencies:
     "@nestjs/common": "*"
     "@nestjs/core": "*"
@@ -2366,7 +2364,7 @@ __metadata:
     "@types/node": "npm:12.12.14"
     reflect-metadata: "npm:0.1.13"
     rxjs: "npm:6.5.3"
-    typescript: "npm:5.5.4"
+    typescript: "npm:5.9.3"
   languageName: unknown
   linkType: soft
 
@@ -2385,7 +2383,6 @@ __metadata:
     class-validator: "npm:0.15.1"
     rxjs: "npm:^7.0.1"
     typeorm: "npm:1.0.0"
-    uuid: "npm:3.4.0"
   peerDependencies:
     "@nestjs/common": "*"
     "@nestjs/core": "*"
@@ -2397,7 +2394,6 @@ __metadata:
   resolution: "@collaboration/domain@workspace:collaboration/domain"
   dependencies:
     "@nestjs/common": "npm:11.1.27"
-    uuid: "npm:3.4.0"
   peerDependencies:
     "@nestjs/common": "*"
   languageName: unknown
@@ -2416,7 +2412,6 @@ __metadata:
     "@protos/interfaces": "npm:0.1.1"
     reflect-metadata: "npm:0.1.13"
     rxjs: "npm:^7.5.5"
-    uuid: "npm:3.4.0"
   languageName: unknown
   linkType: soft
 
@@ -2433,7 +2428,7 @@ __metadata:
     pg: "npm:8.5.1"
     rxjs: "npm:^7.0.1"
     typeorm: "npm:1.0.0"
-    typescript: "npm:5.5.4"
+    typescript: "npm:5.9.3"
   peerDependencies:
     "@nestjs/core": "*"
   languageName: unknown
@@ -2455,7 +2450,7 @@ __metadata:
     "@types/node": "npm:12.12.14"
     reflect-metadata: "npm:0.1.13"
     rxjs: "npm:6.5.3"
-    typescript: "npm:5.5.4"
+    typescript: "npm:5.9.3"
   languageName: unknown
   linkType: soft
 
@@ -2525,7 +2520,7 @@ __metadata:
     react-helmet: "npm:5.2.1"
     react-intl: "npm:5.3.2"
     recompose: "npm:0.30.0"
-    typescript: "npm:5.5.4"
+    typescript: "npm:5.9.3"
     universal-cookie: "npm:4.0.4"
   languageName: unknown
   linkType: soft
@@ -3075,7 +3070,6 @@ __metadata:
     class-validator: "npm:0.15.1"
     rxjs: "npm:^7.0.1"
     typeorm: "npm:1.0.0"
-    uuid: "npm:3.4.0"
   peerDependencies:
     "@nestjs/core": "*"
   languageName: unknown
@@ -3086,7 +3080,6 @@ __metadata:
   resolution: "@files/domain@workspace:files/domain"
   dependencies:
     "@nestjs/common": "npm:11.1.27"
-    uuid: "npm:3.4.0"
   languageName: unknown
   linkType: soft
 
@@ -3101,7 +3094,7 @@ __metadata:
     pg: "npm:8.5.1"
     rxjs: "npm:^7.0.1"
     typeorm: "npm:1.0.0"
-    typescript: "npm:5.5.4"
+    typescript: "npm:5.9.3"
   peerDependencies:
     "@nestjs/core": "*"
   languageName: unknown
@@ -3121,7 +3114,7 @@ __metadata:
     "@types/node": "npm:12.12.14"
     reflect-metadata: "npm:0.1.13"
     rxjs: "npm:6.5.3"
-    typescript: "npm:5.5.4"
+    typescript: "npm:5.9.3"
   languageName: unknown
   linkType: soft
 
@@ -3706,7 +3699,7 @@ __metadata:
     express-session: "npm:1.17.0"
     reflect-metadata: "npm:0.1.13"
     rxjs: "npm:7.8.2"
-    typescript: "npm:5.5.4"
+    typescript: "npm:5.9.3"
   peerDependencies:
     graphql: "*"
   languageName: unknown
@@ -3737,7 +3730,7 @@ __metadata:
     pg: "npm:8.5.1"
     rxjs: "npm:7.8.2"
     typeorm: "npm:1.0.0"
-    typescript: "npm:5.5.4"
+    typescript: "npm:5.9.3"
   peerDependencies:
     "@nestjs/core": "*"
   languageName: unknown
@@ -3772,7 +3765,7 @@ __metadata:
     "@types/node": "npm:12.12.14"
     reflect-metadata: "npm:0.1.13"
     rxjs: "npm:7.8.2"
-    typescript: "npm:5.5.4"
+    typescript: "npm:5.9.3"
   languageName: unknown
   linkType: soft
 
@@ -3851,7 +3844,6 @@ __metadata:
     class-validator: "npm:0.15.1"
     rxjs: "npm:6.5.3"
     typeorm: "npm:1.0.0"
-    uuid: "npm:3.3.3"
   languageName: unknown
   linkType: soft
 
@@ -3862,7 +3854,6 @@ __metadata:
     "@nestjs/common": "npm:11.1.27"
     argon2: "npm:0.25.0"
     eventstore: "npm:1.15.2"
-    uuid: "npm:3.3.3"
   languageName: unknown
   linkType: soft
 
@@ -3880,7 +3871,6 @@ __metadata:
     class-transformer: "npm:0.5.1"
     class-validator: "npm:0.15.1"
     rxjs: "npm:6.5.3"
-    uuid: "npm:3.3.3"
   languageName: unknown
   linkType: soft
 
@@ -4184,7 +4174,7 @@ __metadata:
     react-intl: "npm:5.3.2"
     recompose: "npm:0.30.0"
     redis: "npm:^3.1.2"
-    typescript: "npm:5.5.4"
+    typescript: "npm:5.9.3"
     universal-cookie: "npm:4.0.4"
   languageName: unknown
   linkType: soft
@@ -4207,7 +4197,7 @@ __metadata:
     class-validator: "npm:0.15.1"
     reflect-metadata: "npm:0.1.13"
     rxjs: "npm:6.5.3"
-    typescript: "npm:5.5.4"
+    typescript: "npm:5.9.3"
   languageName: unknown
   linkType: soft
 
@@ -4872,7 +4862,7 @@ __metadata:
     "@types/node": "npm:12.12.14"
     reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
-    typescript: "npm:5.5.4"
+    typescript: "npm:5.9.3"
   languageName: unknown
   linkType: soft
 
@@ -4913,7 +4903,7 @@ __metadata:
     class-validator: "npm:0.15.1"
     reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
-    typescript: "npm:5.5.4"
+    typescript: "npm:5.9.3"
   languageName: unknown
   linkType: soft
 
@@ -5547,7 +5537,6 @@ __metadata:
     class-validator: "npm:0.15.1"
     rxjs: "npm:^7.0.1"
     typeorm: "npm:1.0.0"
-    uuid: "npm:3.4.0"
   peerDependencies:
     "@nestjs/core": "*"
   languageName: unknown
@@ -5559,7 +5548,6 @@ __metadata:
   dependencies:
     "@nestjs/common": "npm:11.1.27"
     rxjs: "npm:7.8.2"
-    uuid: "npm:3.4.0"
   languageName: unknown
   linkType: soft
 
@@ -5574,7 +5562,7 @@ __metadata:
     pg: "npm:8.5.1"
     rxjs: "npm:7.8.2"
     typeorm: "npm:1.0.0"
-    typescript: "npm:5.5.4"
+    typescript: "npm:5.9.3"
   peerDependencies:
     "@nestjs/core": "*"
   languageName: unknown
@@ -5596,7 +5584,7 @@ __metadata:
     "@types/node": "npm:12.12.14"
     reflect-metadata: "npm:0.1.13"
     rxjs: "npm:7.8.2"
-    typescript: "npm:5.5.4"
+    typescript: "npm:5.9.3"
   languageName: unknown
   linkType: soft
 
@@ -5622,7 +5610,7 @@ __metadata:
     graphql: "npm:16.14.2"
     reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
-    typescript: "npm:5.5.4"
+    typescript: "npm:5.9.3"
   languageName: unknown
   linkType: soft
 
@@ -5643,7 +5631,7 @@ __metadata:
     class-validator: "npm:0.15.1"
     graphql: "npm:16.14.2"
     rxjs: "npm:7.8.2"
-    typescript: "npm:5.5.4"
+    typescript: "npm:5.9.3"
   peerDependencies:
     "@nestjs/core": "*"
     "@nestjs/graphql": "*"
@@ -5939,7 +5927,7 @@ __metadata:
     graphql: "npm:16.14.2"
     reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
-    typescript: "npm:5.5.4"
+    typescript: "npm:5.9.3"
   languageName: unknown
   linkType: soft
 
@@ -5958,7 +5946,7 @@ __metadata:
     "@types/node": "npm:22.13.10"
     graphql: "npm:16.14.2"
     rxjs: "npm:7.8.2"
-    typescript: "npm:5.5.4"
+    typescript: "npm:5.9.3"
   peerDependencies:
     "@nestjs/core": "*"
     "@nestjs/graphql": "*"
@@ -5995,7 +5983,7 @@ __metadata:
     graphql: "npm:16.14.2"
     reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
-    typescript: "npm:5.5.4"
+    typescript: "npm:5.9.3"
   peerDependencies:
     "@nestjs/core": "*"
     "@nestjs/graphql": "*"
@@ -6018,7 +6006,7 @@ __metadata:
     "@types/node": "npm:22.13.10"
     graphql: "npm:16.14.2"
     rxjs: "npm:7.8.2"
-    typescript: "npm:5.5.4"
+    typescript: "npm:5.9.3"
   peerDependencies:
     "@nestjs/core": "*"
     "@nestjs/graphql": "*"
@@ -6046,7 +6034,7 @@ __metadata:
     "@types/node": "npm:22.13.10"
     graphql: "npm:16.14.2"
     rxjs: "npm:7.8.2"
-    typescript: "npm:5.5.4"
+    typescript: "npm:5.9.3"
   peerDependencies:
     "@nestjs/core": "*"
     "@nestjs/graphql": "*"
@@ -6074,7 +6062,7 @@ __metadata:
     graphql: "npm:16.14.2"
     reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
-    typescript: "npm:5.5.4"
+    typescript: "npm:5.9.3"
   peerDependencies:
     "@nestjs/core": "*"
     "@nestjs/graphql": "*"
@@ -6099,7 +6087,7 @@ __metadata:
     "@types/node": "npm:22.13.10"
     graphql: "npm:16.14.2"
     rxjs: "npm:7.8.2"
-    typescript: "npm:5.5.4"
+    typescript: "npm:5.9.3"
   peerDependencies:
     "@nestjs/core": "*"
     "@nestjs/graphql": "*"
@@ -6167,7 +6155,7 @@ __metadata:
     amqplib: "npm:^0.9.1"
     reflect-metadata: "npm:0.1.13"
     rxjs: "npm:6.5.3"
-    typescript: "npm:5.5.4"
+    typescript: "npm:5.9.3"
   languageName: unknown
   linkType: soft
 
@@ -6620,7 +6608,7 @@ __metadata:
     recompose: "npm:0.30.0"
     reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
-    typescript: "npm:5.5.4"
+    typescript: "npm:5.9.3"
     universal-cookie: "npm:^4.0.4"
   languageName: unknown
   linkType: soft
@@ -23326,7 +23314,7 @@ __metadata:
     "@types/react": "npm:19.2.17"
     eslint: "npm:8.4.1"
     husky: "npm:5.2.0"
-    typescript: "npm:5.5.4"
+    typescript: "npm:5.9.3"
   dependenciesMeta:
     apollo-server-core@3.6.2:
       unplugged: true
@@ -25784,23 +25772,23 @@ __metadata:
   languageName: node
   linkType: hard
 
-"typescript@npm:5.5.4":
-  version: 5.5.4
-  resolution: "typescript@npm:5.5.4"
+"typescript@npm:5.9.3":
+  version: 5.9.3
+  resolution: "typescript@npm:5.9.3"
   bin:
     tsc: bin/tsc
     tsserver: bin/tsserver
-  checksum: 10/1689ccafef894825481fc3d856b4834ba3cc185a9c2878f3c76a9a1ef81af04194849840f3c69e7961e2312771471bb3b460ca92561e1d87599b26c37d0ffb6f
+  checksum: 10/c089d9d3da2729fd4ac517f9b0e0485914c4b3c26f80dc0cffcb5de1719a17951e92425d55db59515c1a7ddab65808466debb864d0d56dcf43f27007d0709594
   languageName: node
   linkType: hard
 
-"typescript@patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>":
-  version: 5.5.4
-  resolution: "typescript@patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"
+"typescript@patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>":
+  version: 5.9.3
+  resolution: "typescript@patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"
   bin:
     tsc: bin/tsc
     tsserver: bin/tsserver
-  checksum: 10/746fdd0865c5ce4f15e494c57ede03a9e12ede59cfdb40da3a281807853fe63b00ef1c912d7222143499aa82f18b8b472baa1830df8804746d09b55f6cf5b1cc
+  checksum: 10/696e1b017bc2635f4e0c94eb4435357701008e2f272f553d06e35b494b8ddc60aa221145e286c28ace0c89ee32827a28c2040e3a69bdc108b1a5dc8fb40b72e3
   languageName: node
   linkType: hard
 
@@ -26113,21 +26101,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"uuid@npm:3.4.0, uuid@npm:^3.3.2":
-  version: 3.4.0
-  resolution: "uuid@npm:3.4.0"
-  bin:
-    uuid: ./bin/uuid
-  checksum: 10/4f2b86432b04cc7c73a0dd1bcf11f1fc18349d65d2e4e32dd0fc658909329a1e0cc9244aa93f34c0cccfdd5ae1af60a149251a5f420ec3ac4223a3dab198fb2e
-  languageName: node
-  linkType: hard
-
 "uuid@npm:8.3.2, uuid@npm:^8.0.0, uuid@npm:^8.3.2":
   version: 8.3.2
   resolution: "uuid@npm:8.3.2"
   bin:
     uuid: dist/bin/uuid
   checksum: 10/9a5f7aa1d6f56dd1e8d5f2478f855f25c645e64e26e347a98e98d95781d5ed20062d6cca2eecb58ba7c84bc3910be95c0451ef4161906abaab44f9cb68ffbdd1
+  languageName: node
+  linkType: hard
+
+"uuid@npm:^3.3.2":
+  version: 3.4.0
+  resolution: "uuid@npm:3.4.0"
+  bin:
+    uuid: ./bin/uuid
+  checksum: 10/4f2b86432b04cc7c73a0dd1bcf11f1fc18349d65d2e4e32dd0fc658909329a1e0cc9244aa93f34c0cccfdd5ae1af60a149251a5f420ec3ac4223a3dab198fb2e
   languageName: node
   linkType: hard
 

@@ -9,8 +9,7 @@
     "@catalog/persistence": "0.1.1",
     "@nestjs/typeorm": "11.0.2",
     "class-validator": "0.15.1",
-    "typeorm": "1.0.0",
-    "uuid": "3.4.0"
+    "typeorm": "1.0.0"
   },
   "devDependencies": {
     "@atls/nestjs-map-errors-interceptor": "^0.1.36",
