@@ -1,5 +1,6 @@
-import argon2 from 'argon2'
-import uuid   from 'uuid'
+import { randomUUID } from 'node:crypto'
+
+import argon2         from 'argon2'
 
 export class Credentials {
   password: string
@@ -23,7 +24,7 @@ export class Credentials {
   }
 
   generateResetToken() {
-    this.resetToken = uuid()
+    this.resetToken = randomUUID()
   }
 
   clearResetToken() {

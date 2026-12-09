@@ -662,7 +662,7 @@ const RAW_RUNTIME_STATE =
           ["eslint", "npm:8.4.1"],\
           ["husky", "npm:5.2.0"],\
           ["root-workspace-0b6124", "workspace:."],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -2464,7 +2464,7 @@ const RAW_RUNTIME_STATE =
           ["sort-package-json", "npm:4.0.0"],\
           ["strip-json-comments", "npm:3.1.1"],\
           ["ts-loader", "virtual:055df420075758a72ea667313f6be6887274de8b7d637885ed6e50725ced4a139aaae0a4db432bcea74e4f241209cefb6226553a39f2ab8630bc3536a79e28e7#npm:9.5.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"],\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"],\
           ["webpack", "virtual:055df420075758a72ea667313f6be6887274de8b7d637885ed6e50725ced4a139aaae0a4db432bcea74e4f241209cefb6226553a39f2ab8630bc3536a79e28e7#npm:5.111.1"]\
         ],\
         "linkType": "HARD"\
@@ -2696,6 +2696,23 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["@aws-sdk/client-ses", [\
+      ["npm:3.1186.0", {\
+        "packageLocation": "../.yarn/berry/cache/@aws-sdk-client-ses-npm-3.1186.0-93dd644edf-10.zip/node_modules/@aws-sdk/client-ses/",\
+        "packageDependencies": [\
+          ["@aws-sdk/client-ses", "npm:3.1186.0"],\
+          ["@aws-sdk/core", "npm:3.981.3"],\
+          ["@aws-sdk/credential-provider-node", "npm:3.972.101"],\
+          ["@aws-sdk/types", "npm:3.975.2"],\
+          ["@smithy/core", "npm:3.42.0"],\
+          ["@smithy/fetch-http-handler", "npm:5.8.1"],\
+          ["@smithy/node-http-handler", "npm:4.14.2"],\
+          ["@smithy/types", "npm:4.21.0"],\
+          ["tslib", "npm:2.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["@aws-sdk/core", [\
       ["npm:3.974.23", {\
         "packageLocation": "../.yarn/berry/cache/@aws-sdk-core-npm-3.974.23-1285f4fdcb-10.zip/node_modules/@aws-sdk/core/",\
@@ -2707,6 +2724,21 @@ const RAW_RUNTIME_STATE =
           ["@smithy/core", "npm:3.27.0"],\
           ["@smithy/signature-v4", "npm:5.5.3"],\
           ["@smithy/types", "npm:4.15.0"],\
+          ["bowser", "npm:2.14.1"],\
+          ["tslib", "npm:2.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
+      ["npm:3.981.3", {\
+        "packageLocation": "../.yarn/berry/cache/@aws-sdk-core-npm-3.981.3-6d3c40997c-10.zip/node_modules/@aws-sdk/core/",\
+        "packageDependencies": [\
+          ["@aws-sdk/core", "npm:3.981.3"],\
+          ["@aws-sdk/types", "npm:3.975.2"],\
+          ["@aws-sdk/xml-builder", "npm:3.972.44"],\
+          ["@aws/lambda-invoke-store", "npm:0.3.0"],\
+          ["@smithy/core", "npm:3.42.0"],\
+          ["@smithy/signature-v4", "npm:5.7.6"],\
+          ["@smithy/types", "npm:4.21.0"],\
           ["bowser", "npm:2.14.1"],\
           ["tslib", "npm:2.8.1"]\
         ],\
@@ -2739,6 +2771,18 @@ const RAW_RUNTIME_STATE =
           ["tslib", "npm:2.8.1"]\
         ],\
         "linkType": "HARD"\
+      }],\
+      ["npm:3.972.87", {\
+        "packageLocation": "../.yarn/berry/cache/@aws-sdk-credential-provider-env-npm-3.972.87-803b930d79-10.zip/node_modules/@aws-sdk/credential-provider-env/",\
+        "packageDependencies": [\
+          ["@aws-sdk/core", "npm:3.981.3"],\
+          ["@aws-sdk/credential-provider-env", "npm:3.972.87"],\
+          ["@aws-sdk/types", "npm:3.975.2"],\
+          ["@smithy/core", "npm:3.42.0"],\
+          ["@smithy/types", "npm:4.21.0"],\
+          ["tslib", "npm:2.8.1"]\
+        ],\
+        "linkType": "HARD"\
       }]\
     ]],\
     ["@aws-sdk/credential-provider-http", [\
@@ -2752,6 +2796,20 @@ const RAW_RUNTIME_STATE =
           ["@smithy/fetch-http-handler", "npm:5.6.0"],\
           ["@smithy/node-http-handler", "npm:4.9.0"],\
           ["@smithy/types", "npm:4.15.0"],\
+          ["tslib", "npm:2.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
+      ["npm:3.972.90", {\
+        "packageLocation": "../.yarn/berry/cache/@aws-sdk-credential-provider-http-npm-3.972.90-5c2f15a7f5-10.zip/node_modules/@aws-sdk/credential-provider-http/",\
+        "packageDependencies": [\
+          ["@aws-sdk/core", "npm:3.981.3"],\
+          ["@aws-sdk/credential-provider-http", "npm:3.972.90"],\
+          ["@aws-sdk/types", "npm:3.975.2"],\
+          ["@smithy/core", "npm:3.42.0"],\
+          ["@smithy/fetch-http-handler", "npm:5.8.1"],\
+          ["@smithy/node-http-handler", "npm:4.14.2"],\
+          ["@smithy/types", "npm:4.21.0"],\
           ["tslib", "npm:2.8.1"]\
         ],\
         "linkType": "HARD"\
@@ -2777,6 +2835,26 @@ const RAW_RUNTIME_STATE =
           ["tslib", "npm:2.8.1"]\
         ],\
         "linkType": "HARD"\
+      }],\
+      ["npm:3.973.34", {\
+        "packageLocation": "../.yarn/berry/cache/@aws-sdk-credential-provider-ini-npm-3.973.34-377c721901-10.zip/node_modules/@aws-sdk/credential-provider-ini/",\
+        "packageDependencies": [\
+          ["@aws-sdk/core", "npm:3.981.3"],\
+          ["@aws-sdk/credential-provider-env", "npm:3.972.87"],\
+          ["@aws-sdk/credential-provider-http", "npm:3.972.90"],\
+          ["@aws-sdk/credential-provider-ini", "npm:3.973.34"],\
+          ["@aws-sdk/credential-provider-login", "npm:3.972.95"],\
+          ["@aws-sdk/credential-provider-process", "npm:3.972.87"],\
+          ["@aws-sdk/credential-provider-sso", "npm:3.973.31"],\
+          ["@aws-sdk/credential-provider-web-identity", "npm:3.972.93"],\
+          ["@aws-sdk/nested-clients", "npm:3.998.6"],\
+          ["@aws-sdk/types", "npm:3.975.2"],\
+          ["@smithy/core", "npm:3.42.0"],\
+          ["@smithy/credential-provider-imds", "npm:4.6.0"],\
+          ["@smithy/types", "npm:4.21.0"],\
+          ["tslib", "npm:2.8.1"]\
+        ],\
+        "linkType": "HARD"\
       }]\
     ]],\
     ["@aws-sdk/credential-provider-login", [\
@@ -2792,9 +2870,40 @@ const RAW_RUNTIME_STATE =
           ["tslib", "npm:2.8.1"]\
         ],\
         "linkType": "HARD"\
+      }],\
+      ["npm:3.972.95", {\
+        "packageLocation": "../.yarn/berry/cache/@aws-sdk-credential-provider-login-npm-3.972.95-d3ae5ef2c0-10.zip/node_modules/@aws-sdk/credential-provider-login/",\
+        "packageDependencies": [\
+          ["@aws-sdk/core", "npm:3.981.3"],\
+          ["@aws-sdk/credential-provider-login", "npm:3.972.95"],\
+          ["@aws-sdk/nested-clients", "npm:3.998.6"],\
+          ["@aws-sdk/types", "npm:3.975.2"],\
+          ["@smithy/core", "npm:3.42.0"],\
+          ["@smithy/types", "npm:4.21.0"],\
+          ["tslib", "npm:2.8.1"]\
+        ],\
+        "linkType": "HARD"\
       }]\
     ]],\
     ["@aws-sdk/credential-provider-node", [\
+      ["npm:3.972.101", {\
+        "packageLocation": "../.yarn/berry/cache/@aws-sdk-credential-provider-node-npm-3.972.101-a400869c0f-10.zip/node_modules/@aws-sdk/credential-provider-node/",\
+        "packageDependencies": [\
+          ["@aws-sdk/credential-provider-env", "npm:3.972.87"],\
+          ["@aws-sdk/credential-provider-http", "npm:3.972.90"],\
+          ["@aws-sdk/credential-provider-ini", "npm:3.973.34"],\
+          ["@aws-sdk/credential-provider-node", "npm:3.972.101"],\
+          ["@aws-sdk/credential-provider-process", "npm:3.972.87"],\
+          ["@aws-sdk/credential-provider-sso", "npm:3.973.31"],\
+          ["@aws-sdk/credential-provider-web-identity", "npm:3.972.93"],\
+          ["@aws-sdk/types", "npm:3.975.2"],\
+          ["@smithy/core", "npm:3.42.0"],\
+          ["@smithy/credential-provider-imds", "npm:4.6.0"],\
+          ["@smithy/types", "npm:4.21.0"],\
+          ["tslib", "npm:2.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
       ["npm:3.972.58", {\
         "packageLocation": "../.yarn/berry/cache/@aws-sdk-credential-provider-node-npm-3.972.58-d21bc56b37-10.zip/node_modules/@aws-sdk/credential-provider-node/",\
         "packageDependencies": [\
@@ -2826,6 +2935,18 @@ const RAW_RUNTIME_STATE =
           ["tslib", "npm:2.8.1"]\
         ],\
         "linkType": "HARD"\
+      }],\
+      ["npm:3.972.87", {\
+        "packageLocation": "../.yarn/berry/cache/@aws-sdk-credential-provider-process-npm-3.972.87-81f432d7b2-10.zip/node_modules/@aws-sdk/credential-provider-process/",\
+        "packageDependencies": [\
+          ["@aws-sdk/core", "npm:3.981.3"],\
+          ["@aws-sdk/credential-provider-process", "npm:3.972.87"],\
+          ["@aws-sdk/types", "npm:3.975.2"],\
+          ["@smithy/core", "npm:3.42.0"],\
+          ["@smithy/types", "npm:4.21.0"],\
+          ["tslib", "npm:2.8.1"]\
+        ],\
+        "linkType": "HARD"\
       }]\
     ]],\
     ["@aws-sdk/credential-provider-sso", [\
@@ -2842,6 +2963,20 @@ const RAW_RUNTIME_STATE =
           ["tslib", "npm:2.8.1"]\
         ],\
         "linkType": "HARD"\
+      }],\
+      ["npm:3.973.31", {\
+        "packageLocation": "../.yarn/berry/cache/@aws-sdk-credential-provider-sso-npm-3.973.31-1d5b06bce5-10.zip/node_modules/@aws-sdk/credential-provider-sso/",\
+        "packageDependencies": [\
+          ["@aws-sdk/core", "npm:3.981.3"],\
+          ["@aws-sdk/credential-provider-sso", "npm:3.973.31"],\
+          ["@aws-sdk/nested-clients", "npm:3.998.6"],\
+          ["@aws-sdk/token-providers", "npm:3.1185.0"],\
+          ["@aws-sdk/types", "npm:3.975.2"],\
+          ["@smithy/core", "npm:3.42.0"],\
+          ["@smithy/types", "npm:4.21.0"],\
+          ["tslib", "npm:2.8.1"]\
+        ],\
+        "linkType": "HARD"\
       }]\
     ]],\
     ["@aws-sdk/credential-provider-web-identity", [\
@@ -2854,6 +2989,19 @@ const RAW_RUNTIME_STATE =
           ["@aws-sdk/types", "npm:3.973.13"],\
           ["@smithy/core", "npm:3.27.0"],\
           ["@smithy/types", "npm:4.15.0"],\
+          ["tslib", "npm:2.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
+      ["npm:3.972.93", {\
+        "packageLocation": "../.yarn/berry/cache/@aws-sdk-credential-provider-web-identity-npm-3.972.93-c814a43225-10.zip/node_modules/@aws-sdk/credential-provider-web-identity/",\
+        "packageDependencies": [\
+          ["@aws-sdk/core", "npm:3.981.3"],\
+          ["@aws-sdk/credential-provider-web-identity", "npm:3.972.93"],\
+          ["@aws-sdk/nested-clients", "npm:3.998.6"],\
+          ["@aws-sdk/types", "npm:3.975.2"],\
+          ["@smithy/core", "npm:3.42.0"],\
+          ["@smithy/types", "npm:4.21.0"],\
           ["tslib", "npm:2.8.1"]\
         ],\
         "linkType": "HARD"\
@@ -2928,6 +3076,21 @@ const RAW_RUNTIME_STATE =
           ["tslib", "npm:2.8.1"]\
         ],\
         "linkType": "HARD"\
+      }],\
+      ["npm:3.998.6", {\
+        "packageLocation": "../.yarn/berry/cache/@aws-sdk-nested-clients-npm-3.998.6-4ff76b6e54-10.zip/node_modules/@aws-sdk/nested-clients/",\
+        "packageDependencies": [\
+          ["@aws-sdk/core", "npm:3.981.3"],\
+          ["@aws-sdk/nested-clients", "npm:3.998.6"],\
+          ["@aws-sdk/signature-v4-multi-region", "npm:3.996.53"],\
+          ["@aws-sdk/types", "npm:3.975.2"],\
+          ["@smithy/core", "npm:3.42.0"],\
+          ["@smithy/fetch-http-handler", "npm:5.8.1"],\
+          ["@smithy/node-http-handler", "npm:4.14.2"],\
+          ["@smithy/types", "npm:4.21.0"],\
+          ["tslib", "npm:2.8.1"]\
+        ],\
+        "linkType": "HARD"\
       }]\
     ]],\
     ["@aws-sdk/s3-request-presigner", [\
@@ -2956,6 +3119,17 @@ const RAW_RUNTIME_STATE =
           ["tslib", "npm:2.8.1"]\
         ],\
         "linkType": "HARD"\
+      }],\
+      ["npm:3.996.53", {\
+        "packageLocation": "../.yarn/berry/cache/@aws-sdk-signature-v4-multi-region-npm-3.996.53-f55b00567a-10.zip/node_modules/@aws-sdk/signature-v4-multi-region/",\
+        "packageDependencies": [\
+          ["@aws-sdk/signature-v4-multi-region", "npm:3.996.53"],\
+          ["@aws-sdk/types", "npm:3.975.2"],\
+          ["@smithy/signature-v4", "npm:5.7.6"],\
+          ["@smithy/types", "npm:4.21.0"],\
+          ["tslib", "npm:2.8.1"]\
+        ],\
+        "linkType": "HARD"\
       }]\
     ]],\
     ["@aws-sdk/token-providers", [\
@@ -2971,6 +3145,19 @@ const RAW_RUNTIME_STATE =
           ["tslib", "npm:2.8.1"]\
         ],\
         "linkType": "HARD"\
+      }],\
+      ["npm:3.1185.0", {\
+        "packageLocation": "../.yarn/berry/cache/@aws-sdk-token-providers-npm-3.1185.0-e52b14995a-10.zip/node_modules/@aws-sdk/token-providers/",\
+        "packageDependencies": [\
+          ["@aws-sdk/core", "npm:3.981.3"],\
+          ["@aws-sdk/nested-clients", "npm:3.998.6"],\
+          ["@aws-sdk/token-providers", "npm:3.1185.0"],\
+          ["@aws-sdk/types", "npm:3.975.2"],\
+          ["@smithy/core", "npm:3.42.0"],\
+          ["@smithy/types", "npm:4.21.0"],\
+          ["tslib", "npm:2.8.1"]\
+        ],\
+        "linkType": "HARD"\
       }]\
     ]],\
     ["@aws-sdk/types", [\
@@ -2979,6 +3166,15 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["@aws-sdk/types", "npm:3.973.13"],\
           ["@smithy/types", "npm:4.15.0"],\
+          ["tslib", "npm:2.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
+      ["npm:3.975.2", {\
+        "packageLocation": "../.yarn/berry/cache/@aws-sdk-types-npm-3.975.2-edc60c5845-10.zip/node_modules/@aws-sdk/types/",\
+        "packageDependencies": [\
+          ["@aws-sdk/types", "npm:3.975.2"],\
+          ["@smithy/types", "npm:4.21.0"],\
           ["tslib", "npm:2.8.1"]\
         ],\
         "linkType": "HARD"\
@@ -3003,6 +3199,15 @@ const RAW_RUNTIME_STATE =
           ["tslib", "npm:2.8.1"]\
         ],\
         "linkType": "HARD"\
+      }],\
+      ["npm:3.972.44", {\
+        "packageLocation": "../.yarn/berry/cache/@aws-sdk-xml-builder-npm-3.972.44-5f78c48aab-10.zip/node_modules/@aws-sdk/xml-builder/",\
+        "packageDependencies": [\
+          ["@aws-sdk/xml-builder", "npm:3.972.44"],\
+          ["@smithy/types", "npm:4.21.0"],\
+          ["tslib", "npm:2.8.1"]\
+        ],\
+        "linkType": "HARD"\
       }]\
     ]],\
     ["@aws/lambda-invoke-store", [\
@@ -3010,6 +3215,13 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "../.yarn/berry/cache/@aws-lambda-invoke-store-npm-0.2.4-505056f392-10.zip/node_modules/@aws/lambda-invoke-store/",\
         "packageDependencies": [\
           ["@aws/lambda-invoke-store", "npm:0.2.4"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
+      ["npm:0.3.0", {\
+        "packageLocation": "../.yarn/berry/cache/@aws-lambda-invoke-store-npm-0.3.0-bb9c49e5d2-10.zip/node_modules/@aws/lambda-invoke-store/",\
+        "packageDependencies": [\
+          ["@aws/lambda-invoke-store", "npm:0.3.0"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -4541,8 +4753,7 @@ const RAW_RUNTIME_STATE =
           ["@nestjs/testing", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:11.1.27"],\
           ["class-validator", "npm:0.15.1"],\
           ["reflect-metadata", "npm:0.2.2"],\
-          ["rxjs", "npm:7.8.2"],\
-          ["uuid", "npm:3.4.0"]\
+          ["rxjs", "npm:7.8.2"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -4552,8 +4763,7 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "./catalog/domain/",\
         "packageDependencies": [\
           ["@catalog/domain", "workspace:catalog/domain"],\
-          ["@nestjs/common", "virtual:5555dfeafebad57024fa761523d5586005035b492a086da1575bbc01ba47f616de96fe523cc848756887ea8ed55b2b0959223c22333301bb023c916864aeaa39#npm:11.1.27"],\
-          ["uuid", "npm:3.4.0"]\
+          ["@nestjs/common", "virtual:5555dfeafebad57024fa761523d5586005035b492a086da1575bbc01ba47f616de96fe523cc848756887ea8ed55b2b0959223c22333301bb023c916864aeaa39#npm:11.1.27"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -4577,7 +4787,7 @@ const RAW_RUNTIME_STATE =
           ["class-validator", "npm:0.15.1"],\
           ["reflect-metadata", "npm:0.2.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@types/class-validator",\
@@ -4601,7 +4811,7 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:22.13.10"],\
           ["reflect-metadata", "npm:0.2.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -4630,7 +4840,7 @@ const RAW_RUNTIME_STATE =
           ["class-validator", "npm:0.15.1"],\
           ["reflect-metadata", "npm:0.2.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -4652,8 +4862,7 @@ const RAW_RUNTIME_STATE =
           ["@types/nestjs__core", null],\
           ["class-validator", "npm:0.15.1"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typeorm", "virtual:4acdfe88c9f407a8381c0b1419c968df7a8ca7ea91941afee449976d46370c62e6116f8053fc5ca0a7ef0aaa230224ca463f2213d0e9d1a344491096d932a729#npm:1.0.0"],\
-          ["uuid", "npm:3.4.0"]\
+          ["typeorm", "virtual:4acdfe88c9f407a8381c0b1419c968df7a8ca7ea91941afee449976d46370c62e6116f8053fc5ca0a7ef0aaa230224ca463f2213d0e9d1a344491096d932a729#npm:1.0.0"]\
         ],\
         "packagePeers": [\
           "@nestjs/common",\
@@ -4677,8 +4886,7 @@ const RAW_RUNTIME_STATE =
           ["@nestjs/typeorm", "virtual:38e0748160cacd0d747758d9750598c79d4ac1e03602d24ed851973cdfa722702c9fe14791c1d6ef4ca53f875c19229da4df10c6aaa5b48c40d0b01515a48893#npm:11.0.2"],\
           ["class-validator", "npm:0.15.1"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typeorm", "virtual:4acdfe88c9f407a8381c0b1419c968df7a8ca7ea91941afee449976d46370c62e6116f8053fc5ca0a7ef0aaa230224ca463f2213d0e9d1a344491096d932a729#npm:1.0.0"],\
-          ["uuid", "npm:3.4.0"]\
+          ["typeorm", "virtual:4acdfe88c9f407a8381c0b1419c968df7a8ca7ea91941afee449976d46370c62e6116f8053fc5ca0a7ef0aaa230224ca463f2213d0e9d1a344491096d932a729#npm:1.0.0"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -4689,8 +4897,7 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["@collaboration/domain", "virtual:0643f1f56d3caf61a7c371a126e2f5af1cce49e0630df0d8051dc72672c88f7465b17570acece60905df363908cf33e738e44796d48f4a98932a7b25a72392cb#workspace:collaboration/domain"],\
           ["@nestjs/common", "virtual:0643f1f56d3caf61a7c371a126e2f5af1cce49e0630df0d8051dc72672c88f7465b17570acece60905df363908cf33e738e44796d48f4a98932a7b25a72392cb#npm:11.1.27"],\
-          ["@types/nestjs__common", null],\
-          ["uuid", "npm:3.4.0"]\
+          ["@types/nestjs__common", null]\
         ],\
         "packagePeers": [\
           "@nestjs/common",\
@@ -4703,8 +4910,7 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["@collaboration/domain", "virtual:38e0748160cacd0d747758d9750598c79d4ac1e03602d24ed851973cdfa722702c9fe14791c1d6ef4ca53f875c19229da4df10c6aaa5b48c40d0b01515a48893#workspace:collaboration/domain"],\
           ["@nestjs/common", "virtual:38e0748160cacd0d747758d9750598c79d4ac1e03602d24ed851973cdfa722702c9fe14791c1d6ef4ca53f875c19229da4df10c6aaa5b48c40d0b01515a48893#npm:11.1.27"],\
-          ["@types/nestjs__common", null],\
-          ["uuid", "npm:3.4.0"]\
+          ["@types/nestjs__common", null]\
         ],\
         "packagePeers": [\
           "@nestjs/common",\
@@ -4717,8 +4923,7 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["@collaboration/domain", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#workspace:collaboration/domain"],\
           ["@nestjs/common", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:11.1.27"],\
-          ["@types/nestjs__common", null],\
-          ["uuid", "npm:3.4.0"]\
+          ["@types/nestjs__common", null]\
         ],\
         "packagePeers": [\
           "@nestjs/common",\
@@ -4730,8 +4935,7 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "./collaboration/domain/",\
         "packageDependencies": [\
           ["@collaboration/domain", "workspace:collaboration/domain"],\
-          ["@nestjs/common", "virtual:5555dfeafebad57024fa761523d5586005035b492a086da1575bbc01ba47f616de96fe523cc848756887ea8ed55b2b0959223c22333301bb023c916864aeaa39#npm:11.1.27"],\
-          ["uuid", "npm:3.4.0"]\
+          ["@nestjs/common", "virtual:5555dfeafebad57024fa761523d5586005035b492a086da1575bbc01ba47f616de96fe523cc848756887ea8ed55b2b0959223c22333301bb023c916864aeaa39#npm:11.1.27"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -4749,8 +4953,7 @@ const RAW_RUNTIME_STATE =
           ["@protos/collaboration", "virtual:49782227f8ed48881cc2e28a6595bae0f46b86641c0160d6c3e4b2c78fa916d7d79ce981fbfa07912ca5c6cbf4fc3d09139f0c15f2d029502d78aab6731ad629#workspace:protos/collaboration"],\
           ["@protos/interfaces", "virtual:49782227f8ed48881cc2e28a6595bae0f46b86641c0160d6c3e4b2c78fa916d7d79ce981fbfa07912ca5c6cbf4fc3d09139f0c15f2d029502d78aab6731ad629#workspace:protos/interfaces"],\
           ["reflect-metadata", "npm:0.1.13"],\
-          ["rxjs", "npm:7.8.2"],\
-          ["uuid", "npm:3.4.0"]\
+          ["rxjs", "npm:7.8.2"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -4771,7 +4974,7 @@ const RAW_RUNTIME_STATE =
           ["pg", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:8.5.1"],\
           ["rxjs", "npm:7.8.2"],\
           ["typeorm", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:1.0.0"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@nestjs/core",\
@@ -4794,7 +4997,7 @@ const RAW_RUNTIME_STATE =
           ["pg", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:8.5.1"],\
           ["rxjs", "npm:7.8.2"],\
           ["typeorm", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:1.0.0"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@nestjs/core",\
@@ -4817,7 +5020,7 @@ const RAW_RUNTIME_STATE =
           ["pg", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:8.5.1"],\
           ["rxjs", "npm:7.8.2"],\
           ["typeorm", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:1.0.0"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@nestjs/core",\
@@ -4838,7 +5041,7 @@ const RAW_RUNTIME_STATE =
           ["pg", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:8.5.1"],\
           ["rxjs", "npm:7.8.2"],\
           ["typeorm", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:1.0.0"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -4860,7 +5063,7 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:22.13.10"],\
           ["reflect-metadata", "npm:0.1.13"],\
           ["rxjs", "npm:6.5.3"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -4950,7 +5153,7 @@ const RAW_RUNTIME_STATE =
           ["react-helmet", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:5.2.1"],\
           ["react-intl", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:5.18.3"],\
           ["recompose", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:0.30.0"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"],\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"],\
           ["universal-cookie", "npm:4.0.4"]\
         ],\
         "linkType": "SOFT"\
@@ -5827,8 +6030,7 @@ const RAW_RUNTIME_STATE =
           ["@nestjs/testing", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:11.1.27"],\
           ["class-validator", "npm:0.15.1"],\
           ["reflect-metadata", "npm:0.2.2"],\
-          ["rxjs", "npm:7.8.2"],\
-          ["uuid", "npm:3.4.0"]\
+          ["rxjs", "npm:7.8.2"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -5838,8 +6040,7 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "./files/domain/",\
         "packageDependencies": [\
           ["@files/domain", "workspace:files/domain"],\
-          ["@nestjs/common", "virtual:5555dfeafebad57024fa761523d5586005035b492a086da1575bbc01ba47f616de96fe523cc848756887ea8ed55b2b0959223c22333301bb023c916864aeaa39#npm:11.1.27"],\
-          ["uuid", "npm:3.4.0"]\
+          ["@nestjs/common", "virtual:5555dfeafebad57024fa761523d5586005035b492a086da1575bbc01ba47f616de96fe523cc848756887ea8ed55b2b0959223c22333301bb023c916864aeaa39#npm:11.1.27"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -5863,7 +6064,7 @@ const RAW_RUNTIME_STATE =
           ["class-validator", "npm:0.15.1"],\
           ["reflect-metadata", "npm:0.2.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@types/class-validator",\
@@ -5887,7 +6088,7 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:22.13.10"],\
           ["reflect-metadata", "npm:0.2.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -5912,7 +6113,7 @@ const RAW_RUNTIME_STATE =
           ["class-validator", "npm:0.15.1"],\
           ["reflect-metadata", "npm:0.2.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -6015,7 +6216,7 @@ const RAW_RUNTIME_STATE =
           ["@types/typescript", null],\
           ["intl-messageformat", "npm:9.6.17"],\
           ["tslib", "npm:2.1.0"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@types/typescript",\
@@ -6092,7 +6293,7 @@ const RAW_RUNTIME_STATE =
           ["intl-messageformat-parser", "npm:6.1.2"],\
           ["ts-jest", null],\
           ["tslib", "npm:2.3.1"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@types/ts-jest",\
@@ -6715,7 +6916,7 @@ const RAW_RUNTIME_STATE =
           ["express-session", "npm:1.17.0"],\
           ["reflect-metadata", "npm:0.1.13"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -6750,7 +6951,7 @@ const RAW_RUNTIME_STATE =
           ["pg", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:8.5.1"],\
           ["rxjs", "npm:7.8.2"],\
           ["typeorm", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:1.0.0"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@nestjs/core",\
@@ -6771,7 +6972,7 @@ const RAW_RUNTIME_STATE =
           ["pg", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:8.5.1"],\
           ["rxjs", "npm:7.8.2"],\
           ["typeorm", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:1.0.0"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@nestjs/core",\
@@ -6792,7 +6993,7 @@ const RAW_RUNTIME_STATE =
           ["pg", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:8.5.1"],\
           ["rxjs", "npm:7.8.2"],\
           ["typeorm", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:1.0.0"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@nestjs/core",\
@@ -6811,7 +7012,7 @@ const RAW_RUNTIME_STATE =
           ["pg", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:8.5.1"],\
           ["rxjs", "npm:7.8.2"],\
           ["typeorm", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:1.0.0"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -6848,7 +7049,7 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:22.13.10"],\
           ["reflect-metadata", "npm:0.1.13"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -6939,8 +7140,7 @@ const RAW_RUNTIME_STATE =
           ["class-transformer", "npm:0.5.1"],\
           ["class-validator", "npm:0.15.1"],\
           ["rxjs", "npm:6.5.3"],\
-          ["typeorm", "virtual:4acdfe88c9f407a8381c0b1419c968df7a8ca7ea91941afee449976d46370c62e6116f8053fc5ca0a7ef0aaa230224ca463f2213d0e9d1a344491096d932a729#npm:1.0.0"],\
-          ["uuid", "npm:3.3.3"]\
+          ["typeorm", "virtual:4acdfe88c9f407a8381c0b1419c968df7a8ca7ea91941afee449976d46370c62e6116f8053fc5ca0a7ef0aaa230224ca463f2213d0e9d1a344491096d932a729#npm:1.0.0"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -6952,8 +7152,7 @@ const RAW_RUNTIME_STATE =
           ["@identity/domain", "workspace:identity/domain"],\
           ["@nestjs/common", "virtual:5555dfeafebad57024fa761523d5586005035b492a086da1575bbc01ba47f616de96fe523cc848756887ea8ed55b2b0959223c22333301bb023c916864aeaa39#npm:11.1.27"],\
           ["argon2", "npm:0.25.0"],\
-          ["eventstore", "npm:1.15.2"],\
-          ["uuid", "npm:3.3.3"]\
+          ["eventstore", "npm:1.15.2"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -6972,8 +7171,7 @@ const RAW_RUNTIME_STATE =
           ["@ory/kratos-client", "npm:0.8.2-alpha.1"],\
           ["class-transformer", "npm:0.5.1"],\
           ["class-validator", "npm:0.15.1"],\
-          ["rxjs", "npm:6.5.3"],\
-          ["uuid", "npm:3.3.3"]\
+          ["rxjs", "npm:6.5.3"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -7668,7 +7866,7 @@ const RAW_RUNTIME_STATE =
           ["react-intl", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:5.18.3"],\
           ["recompose", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:0.30.0"],\
           ["redis", "npm:3.1.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"],\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"],\
           ["universal-cookie", "npm:4.0.4"]\
         ],\
         "linkType": "SOFT"\
@@ -7693,7 +7891,7 @@ const RAW_RUNTIME_STATE =
           ["class-validator", "npm:0.15.1"],\
           ["reflect-metadata", "npm:0.1.13"],\
           ["rxjs", "npm:6.5.3"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -8505,7 +8703,7 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:22.13.10"],\
           ["reflect-metadata", "npm:0.2.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -8515,10 +8713,12 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "./mailer/renderer/",\
         "packageDependencies": [\
           ["@mailer/renderer", "workspace:mailer/renderer"],\
-          ["@nestjs/common", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:11.1.27"],\
-          ["html-to-text", "npm:5.1.1"],\
-          ["isomorphic-fetch", "npm:2.2.1"],\
-          ["qs", "npm:6.9.1"],\
+          ["@nestjs/common", "virtual:dca7c14921d93eb80522464133521a1a8a99162f06fb3083c224a6e954ad112135d3ee25e090970f1e405f1924998797e22214b897ece4742675d61bd54e6eec#npm:11.1.27"],\
+          ["@types/html-to-text", "npm:9.0.4"],\
+          ["@types/qs", "npm:6.15.1"],\
+          ["html-to-text", "npm:10.0.1"],\
+          ["qs", "npm:6.17.1"],\
+          ["reflect-metadata", "npm:0.2.2"],\
           ["rxjs", "npm:7.8.2"]\
         ],\
         "linkType": "SOFT"\
@@ -8544,11 +8744,11 @@ const RAW_RUNTIME_STATE =
           ["@protos/mailer", "virtual:812c3aa6a344cefb7be605bc798e1111b9bd95469b5e09156111a3b6c1184e5865eddb81b51cc92cd4a72ba252461e6d5f200e052fbf1a0aa5974f72c2177133#workspace:protos/mailer"],\
           ["@types/node", "npm:22.13.10"],\
           ["amqp-connection-manager", "virtual:812c3aa6a344cefb7be605bc798e1111b9bd95469b5e09156111a3b6c1184e5865eddb81b51cc92cd4a72ba252461e6d5f200e052fbf1a0aa5974f72c2177133#npm:5.0.1"],\
-          ["amqplib", "npm:0.9.1"],\
+          ["amqplib", "npm:2.4.3"],\
           ["class-validator", "npm:0.15.1"],\
           ["reflect-metadata", "npm:0.2.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -8557,10 +8757,11 @@ const RAW_RUNTIME_STATE =
       ["workspace:mailer/transport", {\
         "packageLocation": "./mailer/transport/",\
         "packageDependencies": [\
+          ["@aws-sdk/client-ses", "npm:3.1186.0"],\
           ["@mailer/transport", "workspace:mailer/transport"],\
-          ["@nestjs/common", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:11.1.27"],\
-          ["aws-sdk", "npm:2.583.0"],\
-          ["nodemailer", "npm:6.3.1"],\
+          ["@nestjs/common", "virtual:dca7c14921d93eb80522464133521a1a8a99162f06fb3083c224a6e954ad112135d3ee25e090970f1e405f1924998797e22214b897ece4742675d61bd54e6eec#npm:11.1.27"],\
+          ["nodemailer", "npm:10.6.4"],\
+          ["reflect-metadata", "npm:0.2.2"],\
           ["rxjs", "npm:7.8.2"]\
         ],\
         "linkType": "SOFT"\
@@ -12814,7 +13015,7 @@ const RAW_RUNTIME_STATE =
           ["@types/reflect-metadata", null],\
           ["@types/rxjs", null],\
           ["amqp-connection-manager", "virtual:812c3aa6a344cefb7be605bc798e1111b9bd95469b5e09156111a3b6c1184e5865eddb81b51cc92cd4a72ba252461e6d5f200e052fbf1a0aa5974f72c2177133#npm:5.0.1"],\
-          ["amqplib", "npm:0.9.1"],\
+          ["amqplib", "npm:2.4.3"],\
           ["cache-manager", null],\
           ["ioredis", null],\
           ["iterare", "npm:1.2.1"],\
@@ -15810,8 +16011,7 @@ const RAW_RUNTIME_STATE =
           ["@types/nestjs__core", null],\
           ["class-validator", "npm:0.15.1"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typeorm", "virtual:4acdfe88c9f407a8381c0b1419c968df7a8ca7ea91941afee449976d46370c62e6116f8053fc5ca0a7ef0aaa230224ca463f2213d0e9d1a344491096d932a729#npm:1.0.0"],\
-          ["uuid", "npm:3.4.0"]\
+          ["typeorm", "virtual:4acdfe88c9f407a8381c0b1419c968df7a8ca7ea91941afee449976d46370c62e6116f8053fc5ca0a7ef0aaa230224ca463f2213d0e9d1a344491096d932a729#npm:1.0.0"]\
         ],\
         "packagePeers": [\
           "@nestjs/core",\
@@ -15833,8 +16033,7 @@ const RAW_RUNTIME_STATE =
           ["@portfolio/persistence", "virtual:efa9898c2f5fdde5667f4c0220041ee0d00c2ea7f0491c7eab50dc53eba8a982f559441e7a33d423954cabec78a2c2a36c350f9222a0c3e78913605ebe661b48#workspace:portfolio/persistence"],\
           ["class-validator", "npm:0.15.1"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typeorm", "virtual:4acdfe88c9f407a8381c0b1419c968df7a8ca7ea91941afee449976d46370c62e6116f8053fc5ca0a7ef0aaa230224ca463f2213d0e9d1a344491096d932a729#npm:1.0.0"],\
-          ["uuid", "npm:3.4.0"]\
+          ["typeorm", "virtual:4acdfe88c9f407a8381c0b1419c968df7a8ca7ea91941afee449976d46370c62e6116f8053fc5ca0a7ef0aaa230224ca463f2213d0e9d1a344491096d932a729#npm:1.0.0"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -15845,8 +16044,7 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["@nestjs/common", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:11.1.27"],\
           ["@portfolio/domain", "workspace:portfolio/domain"],\
-          ["rxjs", "npm:7.8.2"],\
-          ["uuid", "npm:3.4.0"]\
+          ["rxjs", "npm:7.8.2"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -15865,7 +16063,7 @@ const RAW_RUNTIME_STATE =
           ["pg", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:8.5.1"],\
           ["rxjs", "npm:7.8.2"],\
           ["typeorm", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:1.0.0"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@nestjs/core",\
@@ -15886,7 +16084,7 @@ const RAW_RUNTIME_STATE =
           ["pg", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:8.5.1"],\
           ["rxjs", "npm:7.8.2"],\
           ["typeorm", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:1.0.0"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@nestjs/core",\
@@ -15905,7 +16103,7 @@ const RAW_RUNTIME_STATE =
           ["pg", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:8.5.1"],\
           ["rxjs", "npm:7.8.2"],\
           ["typeorm", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:1.0.0"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -15927,7 +16125,7 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:22.13.10"],\
           ["reflect-metadata", "npm:0.1.13"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -15955,7 +16153,7 @@ const RAW_RUNTIME_STATE =
           ["graphql", "npm:16.14.2"],\
           ["reflect-metadata", "npm:0.2.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -15981,7 +16179,7 @@ const RAW_RUNTIME_STATE =
           ["class-validator", "npm:0.15.1"],\
           ["graphql", "npm:16.14.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@nestjs/core",\
@@ -16010,7 +16208,7 @@ const RAW_RUNTIME_STATE =
           ["class-validator", "npm:0.15.1"],\
           ["graphql", "npm:16.14.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -18312,7 +18510,7 @@ const RAW_RUNTIME_STATE =
           ["graphql", "npm:16.14.2"],\
           ["reflect-metadata", "npm:0.2.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -18336,7 +18534,7 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:22.13.10"],\
           ["graphql", "npm:16.14.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@nestjs/core",\
@@ -18366,7 +18564,7 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:22.13.10"],\
           ["graphql", "npm:16.14.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@nestjs/core",\
@@ -18396,7 +18594,7 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:22.13.10"],\
           ["graphql", "npm:16.14.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@nestjs/core",\
@@ -18426,7 +18624,7 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:22.13.10"],\
           ["graphql", "npm:16.14.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@nestjs/core",\
@@ -18453,7 +18651,7 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:22.13.10"],\
           ["graphql", "npm:16.14.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -18491,7 +18689,7 @@ const RAW_RUNTIME_STATE =
           ["graphql", "npm:16.14.2"],\
           ["reflect-metadata", "npm:0.2.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@nestjs/core",\
@@ -18535,7 +18733,7 @@ const RAW_RUNTIME_STATE =
           ["graphql", "npm:16.14.2"],\
           ["reflect-metadata", "npm:0.2.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@nestjs/core",\
@@ -18579,7 +18777,7 @@ const RAW_RUNTIME_STATE =
           ["graphql", "npm:16.14.2"],\
           ["reflect-metadata", "npm:0.2.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@nestjs/core",\
@@ -18623,7 +18821,7 @@ const RAW_RUNTIME_STATE =
           ["graphql", "npm:16.14.2"],\
           ["reflect-metadata", "npm:0.2.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@nestjs/core",\
@@ -18664,7 +18862,7 @@ const RAW_RUNTIME_STATE =
           ["graphql", "npm:16.14.2"],\
           ["reflect-metadata", "npm:0.2.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -18688,7 +18886,7 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:22.13.10"],\
           ["graphql", "npm:16.14.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@nestjs/core",\
@@ -18718,7 +18916,7 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:22.13.10"],\
           ["graphql", "npm:16.14.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@nestjs/core",\
@@ -18748,7 +18946,7 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:22.13.10"],\
           ["graphql", "npm:16.14.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@nestjs/core",\
@@ -18778,7 +18976,7 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:22.13.10"],\
           ["graphql", "npm:16.14.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@nestjs/core",\
@@ -18808,7 +19006,7 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:22.13.10"],\
           ["graphql", "npm:16.14.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@nestjs/core",\
@@ -18835,7 +19033,7 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:22.13.10"],\
           ["graphql", "npm:16.14.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -18864,7 +19062,7 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:22.13.10"],\
           ["graphql", "npm:16.14.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@nestjs/core",\
@@ -18899,7 +19097,7 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:22.13.10"],\
           ["graphql", "npm:16.14.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@nestjs/core",\
@@ -18934,7 +19132,7 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:22.13.10"],\
           ["graphql", "npm:16.14.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@nestjs/core",\
@@ -18969,7 +19167,7 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:22.13.10"],\
           ["graphql", "npm:16.14.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@nestjs/core",\
@@ -19001,7 +19199,7 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:22.13.10"],\
           ["graphql", "npm:16.14.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -19030,7 +19228,7 @@ const RAW_RUNTIME_STATE =
           ["graphql", "npm:16.14.2"],\
           ["reflect-metadata", "npm:0.2.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@nestjs/core",\
@@ -19065,7 +19263,7 @@ const RAW_RUNTIME_STATE =
           ["graphql", "npm:16.14.2"],\
           ["reflect-metadata", "npm:0.2.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@nestjs/core",\
@@ -19100,7 +19298,7 @@ const RAW_RUNTIME_STATE =
           ["graphql", "npm:16.14.2"],\
           ["reflect-metadata", "npm:0.2.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@nestjs/core",\
@@ -19135,7 +19333,7 @@ const RAW_RUNTIME_STATE =
           ["graphql", "npm:16.14.2"],\
           ["reflect-metadata", "npm:0.2.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@nestjs/core",\
@@ -19167,7 +19365,7 @@ const RAW_RUNTIME_STATE =
           ["graphql", "npm:16.14.2"],\
           ["reflect-metadata", "npm:0.2.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -19193,7 +19391,7 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:22.13.10"],\
           ["graphql", "npm:16.14.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@nestjs/core",\
@@ -19222,7 +19420,7 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:22.13.10"],\
           ["graphql", "npm:16.14.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -19484,7 +19682,7 @@ const RAW_RUNTIME_STATE =
           ["amqplib", "npm:0.9.1"],\
           ["reflect-metadata", "npm:0.1.13"],\
           ["rxjs", "npm:6.5.3"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -19494,6 +19692,30 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "../.yarn/berry/cache/@sec-ant-readable-stream-npm-0.4.1-12d52145e0-10.zip/node_modules/@sec-ant/readable-stream/",\
         "packageDependencies": [\
           ["@sec-ant/readable-stream", "npm:0.4.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@selderee/plugin-htmlparser2", [\
+      ["npm:0.12.0", {\
+        "packageLocation": "../.yarn/berry/cache/@selderee-plugin-htmlparser2-npm-0.12.0-4984180867-10.zip/node_modules/@selderee/plugin-htmlparser2/",\
+        "packageDependencies": [\
+          ["@selderee/plugin-htmlparser2", "npm:0.12.0"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
+      ["virtual:151c2ab3a3c4c8fb349cc8638196e664725ca77b7b393c3d94dfa539137489f1eaff84427b29688aa8410cd59cb2fb09bf3d94df665f9b6a2b747aeb4c02cd6b#npm:0.12.0", {\
+        "packageLocation": "./.yarn/__virtual__/@selderee-plugin-htmlparser2-virtual-bdb540bf41/2/.yarn/berry/cache/@selderee-plugin-htmlparser2-npm-0.12.0-4984180867-10.zip/node_modules/@selderee/plugin-htmlparser2/",\
+        "packageDependencies": [\
+          ["@selderee/plugin-htmlparser2", "virtual:151c2ab3a3c4c8fb349cc8638196e664725ca77b7b393c3d94dfa539137489f1eaff84427b29688aa8410cd59cb2fb09bf3d94df665f9b6a2b747aeb4c02cd6b#npm:0.12.0"],\
+          ["@types/selderee", null],\
+          ["domelementtype", "npm:2.3.0"],\
+          ["domhandler", "npm:5.0.3"],\
+          ["selderee", "npm:0.12.0"]\
+        ],\
+        "packagePeers": [\
+          "@types/selderee",\
+          "selderee"\
         ],\
         "linkType": "HARD"\
       }]\
@@ -20809,7 +21031,7 @@ const RAW_RUNTIME_STATE =
           ["recompose", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:0.30.0"],\
           ["reflect-metadata", "npm:0.2.2"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"],\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"],\
           ["universal-cookie", "npm:4.0.4"]\
         ],\
         "linkType": "SOFT"\
@@ -21171,6 +21393,15 @@ const RAW_RUNTIME_STATE =
           ["tslib", "npm:2.8.1"]\
         ],\
         "linkType": "HARD"\
+      }],\
+      ["npm:3.42.0", {\
+        "packageLocation": "../.yarn/berry/cache/@smithy-core-npm-3.42.0-85817895a4-10.zip/node_modules/@smithy/core/",\
+        "packageDependencies": [\
+          ["@smithy/core", "npm:3.42.0"],\
+          ["@smithy/types", "npm:4.21.0"],\
+          ["tslib", "npm:2.8.1"]\
+        ],\
+        "linkType": "HARD"\
       }]\
     ]],\
     ["@smithy/credential-provider-imds", [\
@@ -21183,6 +21414,16 @@ const RAW_RUNTIME_STATE =
           ["tslib", "npm:2.8.1"]\
         ],\
         "linkType": "HARD"\
+      }],\
+      ["npm:4.6.0", {\
+        "packageLocation": "../.yarn/berry/cache/@smithy-credential-provider-imds-npm-4.6.0-f758538f64-10.zip/node_modules/@smithy/credential-provider-imds/",\
+        "packageDependencies": [\
+          ["@smithy/core", "npm:3.42.0"],\
+          ["@smithy/credential-provider-imds", "npm:4.6.0"],\
+          ["@smithy/types", "npm:4.21.0"],\
+          ["tslib", "npm:2.8.1"]\
+        ],\
+        "linkType": "HARD"\
       }]\
     ]],\
     ["@smithy/fetch-http-handler", [\
@@ -21192,6 +21433,16 @@ const RAW_RUNTIME_STATE =
           ["@smithy/core", "npm:3.27.0"],\
           ["@smithy/fetch-http-handler", "npm:5.6.0"],\
           ["@smithy/types", "npm:4.15.0"],\
+          ["tslib", "npm:2.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
+      ["npm:5.8.1", {\
+        "packageLocation": "../.yarn/berry/cache/@smithy-fetch-http-handler-npm-5.8.1-e0e73597ac-10.zip/node_modules/@smithy/fetch-http-handler/",\
+        "packageDependencies": [\
+          ["@smithy/core", "npm:3.42.0"],\
+          ["@smithy/fetch-http-handler", "npm:5.8.1"],\
+          ["@smithy/types", "npm:4.21.0"],\
           ["tslib", "npm:2.8.1"]\
         ],\
         "linkType": "HARD"\
@@ -21208,6 +21459,16 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["@smithy/node-http-handler", [\
+      ["npm:4.14.2", {\
+        "packageLocation": "../.yarn/berry/cache/@smithy-node-http-handler-npm-4.14.2-807f60b234-10.zip/node_modules/@smithy/node-http-handler/",\
+        "packageDependencies": [\
+          ["@smithy/core", "npm:3.42.0"],\
+          ["@smithy/node-http-handler", "npm:4.14.2"],\
+          ["@smithy/types", "npm:4.21.0"],\
+          ["tslib", "npm:2.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
       ["npm:4.9.0", {\
         "packageLocation": "../.yarn/berry/cache/@smithy-node-http-handler-npm-4.9.0-092d52f6db-10.zip/node_modules/@smithy/node-http-handler/",\
         "packageDependencies": [\
@@ -21229,6 +21490,16 @@ const RAW_RUNTIME_STATE =
           ["tslib", "npm:2.8.1"]\
         ],\
         "linkType": "HARD"\
+      }],\
+      ["npm:5.7.6", {\
+        "packageLocation": "../.yarn/berry/cache/@smithy-signature-v4-npm-5.7.6-8a4b58cc0b-10.zip/node_modules/@smithy/signature-v4/",\
+        "packageDependencies": [\
+          ["@smithy/core", "npm:3.42.0"],\
+          ["@smithy/signature-v4", "npm:5.7.6"],\
+          ["@smithy/types", "npm:4.21.0"],\
+          ["tslib", "npm:2.8.1"]\
+        ],\
+        "linkType": "HARD"\
       }]\
     ]],\
     ["@smithy/types", [\
@@ -21236,6 +21507,14 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "../.yarn/berry/cache/@smithy-types-npm-4.15.0-466cad627e-10.zip/node_modules/@smithy/types/",\
         "packageDependencies": [\
           ["@smithy/types", "npm:4.15.0"],\
+          ["tslib", "npm:2.8.1"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
+      ["npm:4.21.0", {\
+        "packageLocation": "../.yarn/berry/cache/@smithy-types-npm-4.21.0-80d6151dab-10.zip/node_modules/@smithy/types/",\
+        "packageDependencies": [\
+          ["@smithy/types", "npm:4.21.0"],\
           ["tslib", "npm:2.8.1"]\
         ],\
         "linkType": "HARD"\
@@ -22153,6 +22432,15 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["@types/html-to-text", [\
+      ["npm:9.0.4", {\
+        "packageLocation": "../.yarn/berry/cache/@types-html-to-text-npm-9.0.4-e3b3acf51e-10.zip/node_modules/@types/html-to-text/",\
+        "packageDependencies": [\
+          ["@types/html-to-text", "npm:9.0.4"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["@types/http-cache-semantics", [\
       ["npm:4.2.0", {\
         "packageLocation": "../.yarn/berry/cache/@types-http-cache-semantics-npm-4.2.0-e5da51ac6d-10.zip/node_modules/@types/http-cache-semantics/",\
@@ -22372,6 +22660,13 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["@types/qs", [\
+      ["npm:6.15.1", {\
+        "packageLocation": "../.yarn/berry/cache/@types-qs-npm-6.15.1-c9a47e894d-10.zip/node_modules/@types/qs/",\
+        "packageDependencies": [\
+          ["@types/qs", "npm:6.15.1"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
       ["npm:6.9.7", {\
         "packageLocation": "../.yarn/berry/cache/@types-qs-npm-6.9.7-4a3e6ca0d0-10.zip/node_modules/@types/qs/",\
         "packageDependencies": [\
@@ -22768,7 +23063,7 @@ const RAW_RUNTIME_STATE =
           ["ignore", "npm:7.0.17"],\
           ["natural-compare", "npm:1.4.0"],\
           ["ts-api-utils", "virtual:cd60892b799f950fc6d17053190d2f5496cf63aa538983c97d9d5c6f41946a5a10baedd2e5689782d60d1dc8d616802f9d54e9c894951c60d78081c36f0106a2#npm:2.5.0"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@types/eslint",\
@@ -22801,7 +23096,7 @@ const RAW_RUNTIME_STATE =
           ["@typescript-eslint/visitor-keys", "npm:8.70.1"],\
           ["debug", "virtual:e13cd1f68d07dbe83fd739f02a501ae65463a695f78843a808fc0b8d21e8b0820e466ac3c3efb4311511dc070d55beb43084aba05d630b67f36b3ba3149e7488#npm:4.4.3"],\
           ["eslint", "virtual:055df420075758a72ea667313f6be6887274de8b7d637885ed6e50725ced4a139aaae0a4db432bcea74e4f241209cefb6226553a39f2ab8630bc3536a79e28e7#npm:9.39.5"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@types/eslint",\
@@ -22835,7 +23130,7 @@ const RAW_RUNTIME_STATE =
           ["@typescript-eslint/tsconfig-utils", "virtual:6e7a25eea6925a36974496a6644e04f649257f1ca20268e4c4ff12108582db7fb4b7a3a7cf1d41c570c40ba4ebeb1eaf8b3cc3bbe448c97363bea12a209815cc#npm:8.74.0"],\
           ["@typescript-eslint/types", "npm:8.74.0"],\
           ["debug", "virtual:e13cd1f68d07dbe83fd739f02a501ae65463a695f78843a808fc0b8d21e8b0820e466ac3c3efb4311511dc070d55beb43084aba05d630b67f36b3ba3149e7488#npm:4.4.3"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@types/typescript",\
@@ -22900,7 +23195,7 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["@types/typescript", null],\
           ["@typescript-eslint/tsconfig-utils", "virtual:32215400e4cd57598769fad88e97ae9baa11998a3c730db3eb126c893025e174f3d1629f7321b022e53364a6565b74aa0d9b2264554203458a3c76e340922c58#npm:8.70.1"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@types/typescript",\
@@ -22913,7 +23208,7 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["@types/typescript", null],\
           ["@typescript-eslint/tsconfig-utils", "virtual:6e7a25eea6925a36974496a6644e04f649257f1ca20268e4c4ff12108582db7fb4b7a3a7cf1d41c570c40ba4ebeb1eaf8b3cc3bbe448c97363bea12a209815cc#npm:8.74.0"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@types/typescript",\
@@ -22955,7 +23250,7 @@ const RAW_RUNTIME_STATE =
           ["debug", "virtual:e13cd1f68d07dbe83fd739f02a501ae65463a695f78843a808fc0b8d21e8b0820e466ac3c3efb4311511dc070d55beb43084aba05d630b67f36b3ba3149e7488#npm:4.4.3"],\
           ["eslint", "virtual:055df420075758a72ea667313f6be6887274de8b7d637885ed6e50725ced4a139aaae0a4db432bcea74e4f241209cefb6226553a39f2ab8630bc3536a79e28e7#npm:9.39.5"],\
           ["ts-api-utils", "virtual:cd60892b799f950fc6d17053190d2f5496cf63aa538983c97d9d5c6f41946a5a10baedd2e5689782d60d1dc8d616802f9d54e9c894951c60d78081c36f0106a2#npm:2.5.0"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@types/eslint",\
@@ -23037,7 +23332,7 @@ const RAW_RUNTIME_STATE =
           ["semver", "npm:7.8.4"],\
           ["tinyglobby", "npm:0.2.16"],\
           ["ts-api-utils", "virtual:cd60892b799f950fc6d17053190d2f5496cf63aa538983c97d9d5c6f41946a5a10baedd2e5689782d60d1dc8d616802f9d54e9c894951c60d78081c36f0106a2#npm:2.5.0"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@types/typescript",\
@@ -23093,7 +23388,7 @@ const RAW_RUNTIME_STATE =
           ["@typescript-eslint/typescript-estree", "virtual:e13cd1f68d07dbe83fd739f02a501ae65463a695f78843a808fc0b8d21e8b0820e466ac3c3efb4311511dc070d55beb43084aba05d630b67f36b3ba3149e7488#npm:8.70.1"],\
           ["@typescript-eslint/utils", "virtual:cd60892b799f950fc6d17053190d2f5496cf63aa538983c97d9d5c6f41946a5a10baedd2e5689782d60d1dc8d616802f9d54e9c894951c60d78081c36f0106a2#npm:8.70.1"],\
           ["eslint", "virtual:055df420075758a72ea667313f6be6887274de8b7d637885ed6e50725ced4a139aaae0a4db432bcea74e4f241209cefb6226553a39f2ab8630bc3536a79e28e7#npm:9.39.5"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@types/eslint",\
@@ -26793,7 +27088,7 @@ const RAW_RUNTIME_STATE =
           ["@types/amqplib", null],\
           ["@types/chai-as-promised", "npm:8.0.2"],\
           ["amqp-connection-manager", "virtual:812c3aa6a344cefb7be605bc798e1111b9bd95469b5e09156111a3b6c1184e5865eddb81b51cc92cd4a72ba252461e6d5f200e052fbf1a0aa5974f72c2177133#npm:5.0.1"],\
-          ["amqplib", "npm:0.9.1"],\
+          ["amqplib", "npm:2.4.3"],\
           ["promise-breaker", "npm:7.0.0"],\
           ["typed-emitter", "npm:2.1.0"]\
         ],\
@@ -26827,6 +27122,13 @@ const RAW_RUNTIME_STATE =
           ["buffer-more-ints", "npm:1.0.0"],\
           ["readable-stream", "npm:1.1.14"],\
           ["url-parse", "npm:1.5.10"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
+      ["npm:2.4.3", {\
+        "packageLocation": "../.yarn/berry/cache/amqplib-npm-2.4.3-1c332965ba-10.zip/node_modules/amqplib/",\
+        "packageDependencies": [\
+          ["amqplib", "npm:2.4.3"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -27804,24 +28106,6 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["available-typed-arrays", "npm:1.0.7"],\
           ["possible-typed-array-names", "npm:1.1.0"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
-    ["aws-sdk", [\
-      ["npm:2.583.0", {\
-        "packageLocation": "../.yarn/berry/cache/aws-sdk-npm-2.583.0-340774936f-10.zip/node_modules/aws-sdk/",\
-        "packageDependencies": [\
-          ["aws-sdk", "npm:2.583.0"],\
-          ["buffer", "npm:4.9.1"],\
-          ["events", "npm:1.1.1"],\
-          ["ieee754", "npm:1.1.13"],\
-          ["jmespath", "npm:0.15.0"],\
-          ["querystring", "npm:0.2.0"],\
-          ["sax", "npm:1.2.1"],\
-          ["url", "npm:0.10.3"],\
-          ["uuid", "npm:3.3.2"],\
-          ["xml2js", "npm:0.4.19"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -29542,16 +29826,6 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["buffer", [\
-      ["npm:4.9.1", {\
-        "packageLocation": "../.yarn/berry/cache/buffer-npm-4.9.1-60cf99e8c5-10.zip/node_modules/buffer/",\
-        "packageDependencies": [\
-          ["base64-js", "npm:1.5.1"],\
-          ["buffer", "npm:4.9.1"],\
-          ["ieee754", "npm:1.2.1"],\
-          ["isarray", "npm:1.0.0"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
       ["npm:5.7.1", {\
         "packageLocation": "../.yarn/berry/cache/buffer-npm-5.7.1-513ef8259e-10.zip/node_modules/buffer/",\
         "packageDependencies": [\
@@ -31169,6 +31443,15 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["deepmerge-ts", [\
+      ["npm:8.0.2", {\
+        "packageLocation": "../.yarn/berry/cache/deepmerge-ts-npm-8.0.2-81c70e8a92-10.zip/node_modules/deepmerge-ts/",\
+        "packageDependencies": [\
+          ["deepmerge-ts", "npm:8.0.2"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["defer-to-connect", [\
       ["npm:2.0.1", {\
         "packageLocation": "../.yarn/berry/cache/defer-to-connect-npm-2.0.1-9005cc8c60-10.zip/node_modules/defer-to-connect/",\
@@ -31519,6 +31802,16 @@ const RAW_RUNTIME_STATE =
           ["entities", "npm:2.2.0"]\
         ],\
         "linkType": "HARD"\
+      }],\
+      ["npm:2.0.0", {\
+        "packageLocation": "../.yarn/berry/cache/dom-serializer-npm-2.0.0-378ebc7200-10.zip/node_modules/dom-serializer/",\
+        "packageDependencies": [\
+          ["dom-serializer", "npm:2.0.0"],\
+          ["domelementtype", "npm:2.3.0"],\
+          ["domhandler", "npm:5.0.3"],\
+          ["entities", "npm:4.5.0"]\
+        ],\
+        "linkType": "HARD"\
       }]\
     ]],\
     ["dom-walk", [\
@@ -31542,6 +31835,13 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "../.yarn/berry/cache/domelementtype-npm-2.2.0-c37b3b15bf-10.zip/node_modules/domelementtype/",\
         "packageDependencies": [\
           ["domelementtype", "npm:2.2.0"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
+      ["npm:2.3.0", {\
+        "packageLocation": "../.yarn/berry/cache/domelementtype-npm-2.3.0-02de7cbfba-10.zip/node_modules/domelementtype/",\
+        "packageDependencies": [\
+          ["domelementtype", "npm:2.3.0"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -31580,6 +31880,14 @@ const RAW_RUNTIME_STATE =
           ["domhandler", "npm:4.3.0"]\
         ],\
         "linkType": "HARD"\
+      }],\
+      ["npm:5.0.3", {\
+        "packageLocation": "../.yarn/berry/cache/domhandler-npm-5.0.3-3ede73dc10-10.zip/node_modules/domhandler/",\
+        "packageDependencies": [\
+          ["domelementtype", "npm:2.3.0"],\
+          ["domhandler", "npm:5.0.3"]\
+        ],\
+        "linkType": "HARD"\
       }]\
     ]],\
     ["domutils", [\
@@ -31608,6 +31916,16 @@ const RAW_RUNTIME_STATE =
           ["domelementtype", "npm:2.2.0"],\
           ["domhandler", "npm:4.3.0"],\
           ["domutils", "npm:2.8.0"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
+      ["npm:3.2.2", {\
+        "packageLocation": "../.yarn/berry/cache/domutils-npm-3.2.2-290180a284-10.zip/node_modules/domutils/",\
+        "packageDependencies": [\
+          ["dom-serializer", "npm:2.0.0"],\
+          ["domelementtype", "npm:2.3.0"],\
+          ["domhandler", "npm:5.0.3"],\
+          ["domutils", "npm:3.2.2"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -31920,6 +32238,20 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "../.yarn/berry/cache/entities-npm-2.2.0-0fc8d5b2f7-10.zip/node_modules/entities/",\
         "packageDependencies": [\
           ["entities", "npm:2.2.0"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
+      ["npm:4.5.0", {\
+        "packageLocation": "../.yarn/berry/cache/entities-npm-4.5.0-7cdb83b832-10.zip/node_modules/entities/",\
+        "packageDependencies": [\
+          ["entities", "npm:4.5.0"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
+      ["npm:7.0.1", {\
+        "packageLocation": "../.yarn/berry/cache/entities-npm-7.0.1-61f8ba3430-10.zip/node_modules/entities/",\
+        "packageDependencies": [\
+          ["entities", "npm:7.0.1"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -32410,7 +32742,7 @@ const RAW_RUNTIME_STATE =
           ["ignore", "npm:5.3.2"],\
           ["semver", "npm:7.7.4"],\
           ["ts-declaration-location", null],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@types/eslint",\
@@ -32793,13 +33125,6 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["events", [\
-      ["npm:1.1.1", {\
-        "packageLocation": "../.yarn/berry/cache/events-npm-1.1.1-ca9e5d580e-10.zip/node_modules/events/",\
-        "packageDependencies": [\
-          ["events", "npm:1.1.1"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
       ["npm:3.3.0", {\
         "packageLocation": "../.yarn/berry/cache/events-npm-3.3.0-c280bc7e48-10.zip/node_modules/events/",\
         "packageDependencies": [\
@@ -34837,14 +35162,15 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["html-to-text", [\
-      ["npm:5.1.1", {\
-        "packageLocation": "../.yarn/berry/cache/html-to-text-npm-5.1.1-7634491fba-10.zip/node_modules/html-to-text/",\
+      ["npm:10.0.1", {\
+        "packageLocation": "../.yarn/berry/cache/html-to-text-npm-10.0.1-151c2ab3a3-10.zip/node_modules/html-to-text/",\
         "packageDependencies": [\
-          ["he", "npm:1.2.0"],\
-          ["html-to-text", "npm:5.1.1"],\
-          ["htmlparser2", "npm:3.10.1"],\
-          ["lodash", "npm:4.17.21"],\
-          ["minimist", "npm:1.2.5"]\
+          ["@selderee/plugin-htmlparser2", "virtual:151c2ab3a3c4c8fb349cc8638196e664725ca77b7b393c3d94dfa539137489f1eaff84427b29688aa8410cd59cb2fb09bf3d94df665f9b6a2b747aeb4c02cd6b#npm:0.12.0"],\
+          ["deepmerge-ts", "npm:8.0.2"],\
+          ["dom-serializer", "npm:2.0.0"],\
+          ["html-to-text", "npm:10.0.1"],\
+          ["htmlparser2", "npm:10.1.0"],\
+          ["selderee", "npm:0.12.0"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -34864,6 +35190,17 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["htmlparser2", [\
+      ["npm:10.1.0", {\
+        "packageLocation": "../.yarn/berry/cache/htmlparser2-npm-10.1.0-3c9ddb01b4-10.zip/node_modules/htmlparser2/",\
+        "packageDependencies": [\
+          ["domelementtype", "npm:2.3.0"],\
+          ["domhandler", "npm:5.0.3"],\
+          ["domutils", "npm:3.2.2"],\
+          ["entities", "npm:7.0.1"],\
+          ["htmlparser2", "npm:10.1.0"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
       ["npm:3.10.1", {\
         "packageLocation": "../.yarn/berry/cache/htmlparser2-npm-3.10.1-1bc462e640-10.zip/node_modules/htmlparser2/",\
         "packageDependencies": [\
@@ -35077,13 +35414,6 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["ieee754", [\
-      ["npm:1.1.13", {\
-        "packageLocation": "../.yarn/berry/cache/ieee754-npm-1.1.13-a57522ba12-10.zip/node_modules/ieee754/",\
-        "packageDependencies": [\
-          ["ieee754", "npm:1.1.13"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
       ["npm:1.2.1", {\
         "packageLocation": "../.yarn/berry/cache/ieee754-npm-1.2.1-fb63b3caeb-10.zip/node_modules/ieee754/",\
         "packageDependencies": [\
@@ -35197,7 +35527,7 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "../.yarn/berry/cache/import-sort-parser-typescript-npm-6.0.0-97a472ec0a-10.zip/node_modules/import-sort-parser-typescript/",\
         "packageDependencies": [\
           ["import-sort-parser-typescript", "npm:6.0.0"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -36627,15 +36957,6 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
-    ["jmespath", [\
-      ["npm:0.15.0", {\
-        "packageLocation": "../.yarn/berry/cache/jmespath-npm-0.15.0-df80ed6dd1-10.zip/node_modules/jmespath/",\
-        "packageDependencies": [\
-          ["jmespath", "npm:0.15.0"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
     ["joycon", [\
       ["npm:3.1.1", {\
         "packageLocation": "../.yarn/berry/cache/joycon-npm-3.1.1-3033e0e5f4-10.zip/node_modules/joycon/",\
@@ -37121,6 +37442,15 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["invert-kv", "npm:1.0.0"],\
           ["lcid", "npm:1.0.0"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["leac", [\
+      ["npm:0.7.0", {\
+        "packageLocation": "../.yarn/berry/cache/leac-npm-0.7.0-7251c7238a-10.zip/node_modules/leac/",\
+        "packageDependencies": [\
+          ["leac", "npm:0.7.0"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -39411,10 +39741,10 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["nodemailer", [\
-      ["npm:6.3.1", {\
-        "packageLocation": "../.yarn/berry/cache/nodemailer-npm-6.3.1-d61239f30a-10.zip/node_modules/nodemailer/",\
+      ["npm:10.6.4", {\
+        "packageLocation": "../.yarn/berry/cache/nodemailer-npm-10.6.4-22a932eb04-10.zip/node_modules/nodemailer/",\
         "packageDependencies": [\
-          ["nodemailer", "npm:6.3.1"]\
+          ["nodemailer", "npm:10.6.4"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -40081,6 +40411,17 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["parseley", [\
+      ["npm:0.13.1", {\
+        "packageLocation": "../.yarn/berry/cache/parseley-npm-0.13.1-47f65f2e5e-10.zip/node_modules/parseley/",\
+        "packageDependencies": [\
+          ["leac", "npm:0.7.0"],\
+          ["parseley", "npm:0.13.1"],\
+          ["peberminta", "npm:0.10.0"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["parseurl", [\
       ["npm:1.3.3", {\
         "packageLocation": "../.yarn/berry/cache/parseurl-npm-1.3.3-1542397e00-10.zip/node_modules/parseurl/",\
@@ -40241,6 +40582,15 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "../.yarn/berry/cache/pause-npm-0.0.1-0c421a299d-10.zip/node_modules/pause/",\
         "packageDependencies": [\
           ["pause", "npm:0.0.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["peberminta", [\
+      ["npm:0.10.0", {\
+        "packageLocation": "../.yarn/berry/cache/peberminta-npm-0.10.0-7e2911c454-10.zip/node_modules/peberminta/",\
+        "packageDependencies": [\
+          ["peberminta", "npm:0.10.0"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -41116,13 +41466,6 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["punycode", [\
-      ["npm:1.3.2", {\
-        "packageLocation": "../.yarn/berry/cache/punycode-npm-1.3.2-3727a84cea-10.zip/node_modules/punycode/",\
-        "packageDependencies": [\
-          ["punycode", "npm:1.3.2"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
       ["npm:1.4.1", {\
         "packageLocation": "../.yarn/berry/cache/punycode-npm-1.4.1-be4c23e6d2-10.zip/node_modules/punycode/",\
         "packageDependencies": [\
@@ -41156,6 +41499,15 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "HARD"\
       }],\
+      ["npm:6.17.1", {\
+        "packageLocation": "../.yarn/berry/cache/qs-npm-6.17.1-118653a5b1-10.zip/node_modules/qs/",\
+        "packageDependencies": [\
+          ["es-define-property", "npm:1.0.1"],\
+          ["qs", "npm:6.17.1"],\
+          ["side-channel", "npm:1.1.1"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
       ["npm:6.5.3", {\
         "packageLocation": "../.yarn/berry/cache/qs-npm-6.5.3-90b2635484-10.zip/node_modules/qs/",\
         "packageDependencies": [\
@@ -41170,26 +41522,10 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "HARD"\
       }],\
-      ["npm:6.9.1", {\
-        "packageLocation": "../.yarn/berry/cache/qs-npm-6.9.1-8d42e91c8c-10.zip/node_modules/qs/",\
-        "packageDependencies": [\
-          ["qs", "npm:6.9.1"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
       ["npm:6.9.6", {\
         "packageLocation": "../.yarn/berry/cache/qs-npm-6.9.6-fee5de1427-10.zip/node_modules/qs/",\
         "packageDependencies": [\
           ["qs", "npm:6.9.6"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
-    ["querystring", [\
-      ["npm:0.2.0", {\
-        "packageLocation": "../.yarn/berry/cache/querystring-npm-0.2.0-421b870c92-10.zip/node_modules/querystring/",\
-        "packageDependencies": [\
-          ["querystring", "npm:0.2.0"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -41777,7 +42113,7 @@ const RAW_RUNTIME_STATE =
           ["react", "npm:19.2.7"],\
           ["react-intl", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:5.18.3"],\
           ["tslib", "npm:2.1.0"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@types/react",\
@@ -42836,7 +43172,7 @@ const RAW_RUNTIME_STATE =
           ["eslint", "npm:8.4.1"],\
           ["husky", "npm:5.2.0"],\
           ["root-workspace-0b6124", "workspace:."],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -43006,13 +43342,6 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["sax", [\
-      ["npm:1.2.1", {\
-        "packageLocation": "../.yarn/berry/cache/sax-npm-1.2.1-fd2ad7b223-10.zip/node_modules/sax/",\
-        "packageDependencies": [\
-          ["sax", "npm:1.2.1"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
       ["npm:1.2.4", {\
         "packageLocation": "../.yarn/berry/cache/sax-npm-1.2.4-178f05f12f-10.zip/node_modules/sax/",\
         "packageDependencies": [\
@@ -43131,6 +43460,16 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "../.yarn/berry/cache/secure-json-parse-npm-4.1.1-dd2e7a859c-10.zip/node_modules/secure-json-parse/",\
         "packageDependencies": [\
           ["secure-json-parse", "npm:4.1.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["selderee", [\
+      ["npm:0.12.0", {\
+        "packageLocation": "../.yarn/berry/cache/selderee-npm-0.12.0-71f9444efb-10.zip/node_modules/selderee/",\
+        "packageDependencies": [\
+          ["parseley", "npm:0.13.1"],\
+          ["selderee", "npm:0.12.0"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -43611,6 +43950,18 @@ const RAW_RUNTIME_STATE =
           ["es-errors", "npm:1.3.0"],\
           ["object-inspect", "npm:1.13.4"],\
           ["side-channel", "npm:1.1.0"],\
+          ["side-channel-list", "npm:1.0.1"],\
+          ["side-channel-map", "npm:1.0.1"],\
+          ["side-channel-weakmap", "npm:1.0.2"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
+      ["npm:1.1.1", {\
+        "packageLocation": "../.yarn/berry/cache/side-channel-npm-1.1.1-3d97a5a6fb-10.zip/node_modules/side-channel/",\
+        "packageDependencies": [\
+          ["es-errors", "npm:1.3.0"],\
+          ["object-inspect", "npm:1.13.4"],\
+          ["side-channel", "npm:1.1.1"],\
           ["side-channel-list", "npm:1.0.1"],\
           ["side-channel-map", "npm:1.0.1"],\
           ["side-channel-weakmap", "npm:1.0.2"]\
@@ -45223,7 +45574,7 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["@types/typescript", null],\
           ["ts-api-utils", "virtual:cd60892b799f950fc6d17053190d2f5496cf63aa538983c97d9d5c6f41946a5a10baedd2e5689782d60d1dc8d616802f9d54e9c894951c60d78081c36f0106a2#npm:2.5.0"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "packagePeers": [\
           "@types/typescript",\
@@ -45290,7 +45641,7 @@ const RAW_RUNTIME_STATE =
           ["semver", "npm:7.3.5"],\
           ["source-map", "npm:0.7.6"],\
           ["ts-loader", "virtual:055df420075758a72ea667313f6be6887274de8b7d637885ed6e50725ced4a139aaae0a4db432bcea74e4f241209cefb6226553a39f2ab8630bc3536a79e28e7#npm:9.5.2"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"],\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"],\
           ["webpack", "virtual:055df420075758a72ea667313f6be6887274de8b7d637885ed6e50725ced4a139aaae0a4db432bcea74e4f241209cefb6226553a39f2ab8630bc3536a79e28e7#npm:5.111.1"]\
         ],\
         "packagePeers": [\
@@ -45675,11 +46026,11 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["typescript", [\
-      ["patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07", {\
-        "packageLocation": "../.yarn/berry/cache/typescript-patch-fe43cd9db9-10.zip/node_modules/typescript/",\
+      ["patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5", {\
+        "packageLocation": "../.yarn/berry/cache/typescript-patch-6fda4d02cf-10.zip/node_modules/typescript/",\
         "packageDependencies": [\
           ["source-map-support", "npm:0.5.21"],\
-          ["typescript", "patch:typescript@npm%3A5.5.4#optional!builtin<compat/typescript>::version=5.5.4&hash=379a07"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -45919,17 +46270,6 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
-    ["url", [\
-      ["npm:0.10.3", {\
-        "packageLocation": "../.yarn/berry/cache/url-npm-0.10.3-37c0b27c3c-10.zip/node_modules/url/",\
-        "packageDependencies": [\
-          ["punycode", "npm:1.3.2"],\
-          ["querystring", "npm:0.2.0"],\
-          ["url", "npm:0.10.3"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
     ["url-loader", [\
       ["npm:1.1.2", {\
         "packageLocation": "../.yarn/berry/cache/url-loader-npm-1.1.2-860d56b20e-10.zip/node_modules/url-loader/",\
@@ -46057,13 +46397,6 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["uuid", [\
-      ["npm:3.3.2", {\
-        "packageLocation": "../.yarn/berry/cache/uuid-npm-3.3.2-62715051ac-10.zip/node_modules/uuid/",\
-        "packageDependencies": [\
-          ["uuid", "npm:3.3.2"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
       ["npm:3.3.3", {\
         "packageLocation": "../.yarn/berry/cache/uuid-npm-3.3.3-db057f4601-10.zip/node_modules/uuid/",\
         "packageDependencies": [\
@@ -46750,26 +47083,6 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "../.yarn/berry/cache/xml-name-validator-npm-3.0.0-10e74a38ea-10.zip/node_modules/xml-name-validator/",\
         "packageDependencies": [\
           ["xml-name-validator", "npm:3.0.0"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
-    ["xml2js", [\
-      ["npm:0.4.19", {\
-        "packageLocation": "../.yarn/berry/cache/xml2js-npm-0.4.19-104b7b16eb-10.zip/node_modules/xml2js/",\
-        "packageDependencies": [\
-          ["sax", "npm:1.2.4"],\
-          ["xml2js", "npm:0.4.19"],\
-          ["xmlbuilder", "npm:9.0.7"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
-    ["xmlbuilder", [\
-      ["npm:9.0.7", {\
-        "packageLocation": "../.yarn/berry/cache/xmlbuilder-npm-9.0.7-44519dbccb-10.zip/node_modules/xmlbuilder/",\
-        "packageDependencies": [\
-          ["xmlbuilder", "npm:9.0.7"]\
         ],\
         "linkType": "HARD"\
       }]\

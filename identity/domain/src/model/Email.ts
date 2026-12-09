@@ -1,4 +1,4 @@
-import uuid from 'uuid'
+import { randomUUID } from 'node:crypto'
 
 export class Email {
   address: string
@@ -12,7 +12,7 @@ export class Email {
   }
 
   generateVerificationToken() {
-    this.verificationToken = uuid()
+    this.verificationToken = randomUUID()
   }
 
   verify() {
