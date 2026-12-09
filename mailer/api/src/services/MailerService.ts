@@ -7,7 +7,7 @@ import { SendingRepository } from '@mailer/db'
 export class MailerService {
   constructor(private readonly sendingRepository: SendingRepository) {}
 
-  findSending(id: string): Promise<Sending> {
+  async findSending(id: string): Promise<Sending> {
     return this.sendingRepository.findOne(id)
   }
 }
