@@ -2,10 +2,15 @@ import { EntitySchema } from '@mikro-orm/core'
 
 export class Sending {
   id!: string
+
   email!: string
+
   template!: string
+
   payload!: Record<string, unknown>
+
   createdAt = new Date()
+
   updatedAt = new Date()
 }
 

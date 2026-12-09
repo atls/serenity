@@ -6,7 +6,7 @@ import { it }           from 'node:test'
 import { Renderer }     from '../../src/Renderer.js'
 
 it('renders a transactional email without changing the existing query format', async (t) => {
-  const requests: string[] = []
+  const requests: Array<string> = []
   const html =
     '<html><head><title>Verify account</title></head><body><p>Confirm your email</p></body></html>'
   const server = createServer((request, response) => {
@@ -16,9 +16,15 @@ it('renders a transactional email without changing the existing query format', a
   server.listen(0, '127.0.0.1')
   await once(server, 'listening')
   t.after(
-    () =>
+    async () =>
       new Promise<void>((resolve, reject) => {
-        server.close((error) => (error ? reject(error) : resolve()))
+        server.close((error) => {
+          if (error) {
+            reject(error)
+          } else {
+            resolve()
+          }
+        })
       })
   )
   const address = server.address()
