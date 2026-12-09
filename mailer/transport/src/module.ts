@@ -1,8 +1,10 @@
-import { Module }    from '@nestjs/common'
+import type * as AwsSdk from 'aws-sdk'
 
-import { Transport } from './Transport.js'
+import { Module }       from '@nestjs/common'
 
-type AwsSdkModule = typeof import('aws-sdk')
+import { Transport }    from './Transport.js'
+
+type AwsSdkModule = Pick<typeof AwsSdk, 'SES'>
 
 type AwsSdkImport = AwsSdkModule & {
   default?: AwsSdkModule
@@ -15,8 +17,8 @@ const getAwsSdk = async (): Promise<AwsSdkModule> => {
 }
 
 const getMailhogOptions = () => ({
-  host: 'mailhog',
-  port: 1025,
+  host: process.env.MAILER_SMTP_HOST || 'mailhog',
+  port: Number(process.env.MAILER_SMTP_PORT || 1025),
   secure: false,
   auth: {
     user: 'user',
@@ -37,13 +39,20 @@ const getSesOptions = async () => {
   }
 }
 
+const getTransportOptions = async () => {
+  const mode =
+    process.env.MAILER_TRANSPORT || (process.env.NODE_ENV === 'production' ? 'ses' : 'smtp')
+
+  if (mode === 'smtp') return getMailhogOptions()
+  if (mode === 'ses') return getSesOptions()
+
+  throw new Error('MAILER_TRANSPORT must be smtp or ses')
+}
+
 const transport = {
   provide: Transport,
   useFactory: async () =>
-    new Transport(
-      process.env.SENDER || 'no-reply@example.com',
-      process.env.NODE_ENV === 'production' ? await getSesOptions() : getMailhogOptions()
-    ),
+    new Transport(process.env.SENDER || 'no-reply@example.com', await getTransportOptions()),
 }
 
 @Module({
