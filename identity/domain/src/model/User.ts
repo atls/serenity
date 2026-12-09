@@ -58,14 +58,14 @@ export class User extends AggregateRoot implements UserProperties {
     this.when(new ResetPasswordRequested(this.id, this.email, this.credentials.resetToken))
   }
 
-  async completeResetPassword(password) {
+  async completeResetPassword(password: string) {
     await this.credentials.changePassword(password)
     this.credentials.clearResetToken()
 
     this.when(new ResetPasswordComplete(this.id, this.email))
   }
 
-  public verifyPassword(password) {
+  public verifyPassword(password: string) {
     return this.credentials.verifyPassword(password)
   }
 

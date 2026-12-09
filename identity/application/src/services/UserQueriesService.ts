@@ -2,6 +2,8 @@ import { Injectable }    from '@nestjs/common'
 
 import { KratosService } from '@identity/kratos-adapter'
 
+type IdentityRecord = Awaited<ReturnType<KratosService['getProfiles']>>[number]
+
 const defaultPager = { offset: 0, take: 24 }
 
 const toCapitalized = (value: string) =>
@@ -56,7 +58,7 @@ const mapProfile = (identity: any) => {
   return mappedProfile
 }
 
-const mapEmail = (identity: any) => {
+const mapEmail = (identity: IdentityRecord) => {
   const address = identity?.traits?.email || ''
   const verified =
     identity?.verifiable_addresses?.some(
@@ -66,7 +68,7 @@ const mapEmail = (identity: any) => {
   return { address, verified }
 }
 
-const mapIdentity = (identity: any) => ({
+const mapIdentity = (identity: IdentityRecord) => ({
   id: identity.id,
   email: mapEmail(identity),
   profile: mapProfile(identity),
@@ -76,17 +78,18 @@ const mapIdentity = (identity: any) => ({
 export class UserQueriesService {
   constructor(private readonly kratosService: KratosService) {}
 
-  async getUsers(pager, order, filters) {
+  async getUsers(
+    pager?: { offset?: number; take?: number },
+    _order?: { by?: string; direction?: string },
+    filters?: { id?: string[] }
+  ) {
     const { offset = defaultPager.offset, take = defaultPager.take } = pager || defaultPager
 
     const allIdentities = await this.kratosService.getProfiles()
-    let identities = allIdentities
-
-    if (filters) {
-      if (filters.id && filters.id.length > 0) {
-        identities = identities.filter((identity) => filters.id.includes(identity.id))
-      }
-    }
+    const ids = filters?.id
+    const identities = ids?.length
+      ? allIdentities.filter((identity) => ids.includes(identity.id))
+      : allIdentities
 
     const total = identities.length
     const rows = identities.slice(offset, offset + take).map(mapIdentity)

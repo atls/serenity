@@ -9,7 +9,7 @@ export class IsFieldEqualConstraint implements ValidatorConstraintInterface {
   async validate(value: string, args: ValidationArguments) {
     const [target] = args.constraints
 
-    return value === args.object[target]
+    return typeof target === 'string' && value === Reflect.get(args.object, target)
   }
 }
 
