@@ -1,11 +1,10 @@
 /* eslint-disable no-else-return */
 import { useCallback } from 'react'
-import { useEffect }   from 'react'
-import { useReducer }  from 'react'
-import gql             from 'graphql-tag'
-
 import { useMutation } from '@apollo/client/react/index.js'
 import { useQuery }    from '@apollo/client/react/index.js'
+import { gql }         from 'graphql-tag'
+import { useEffect }   from 'react'
+import { useReducer }  from 'react'
 
 export const query = gql`
   query Me {
