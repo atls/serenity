@@ -1,13 +1,15 @@
 import 'global-jsdom/register'
 
-import assert from 'node:assert/strict'
-import { it } from 'node:test'
-import { render } from '@testing-library/react'
-import { ThemeProvider } from '@ui/theme'
-import React from 'react'
-import { IntlProvider } from 'react-intl'
+import assert            from 'node:assert/strict'
+import { it }            from 'node:test'
 
-import Footer from '../index.js'
+import { render }        from '@testing-library/react'
+import { IntlProvider }  from 'react-intl'
+import React             from 'react'
+
+import { ThemeProvider } from '@ui/theme'
+
+import Footer            from '../index.js'
 
 it('renders an empty div inside the locale and theme providers', (t) => {
   const view = render(

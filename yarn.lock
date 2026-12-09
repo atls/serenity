@@ -3432,6 +3432,7 @@ __metadata:
   resolution: "@fragments/choose-specialist-modal@workspace:fragments/choose-specialist-modal"
   dependencies:
     "@testing/fragment-dom": "workspace:*"
+    "@types/react": "npm:19.2.17"
     "@ui/avatar": "npm:0.0.1"
     "@ui/button": "npm:0.3.1"
     "@ui/layout": "npm:0.0.5"
@@ -3448,6 +3449,7 @@ __metadata:
   resolution: "@fragments/floors-worksheet@workspace:fragments/floors-worksheet"
   dependencies:
     "@testing/fragment-dom": "workspace:*"
+    "@types/react": "npm:19.2.17"
     "@ui/button": "workspace:ui/button"
     "@ui/divider": "workspace:ui/divider"
     "@ui/input": "workspace:ui/input"
@@ -3481,6 +3483,7 @@ __metadata:
   resolution: "@fragments/project-short@workspace:fragments/project-short"
   dependencies:
     "@testing/fragment-dom": "workspace:*"
+    "@types/react": "npm:19.2.17"
     "@ui/icons": "workspace:ui/icons"
     "@ui/label": "workspace:ui/label"
     "@ui/layout": "workspace:ui/layout"
@@ -3498,6 +3501,7 @@ __metadata:
   resolution: "@fragments/reviews@workspace:fragments/reviews"
   dependencies:
     "@testing/fragment-dom": "workspace:*"
+    "@types/react": "npm:19.2.17"
     "@ui/avatar": "workspace:ui/avatar"
     "@ui/layout": "workspace:ui/layout"
     "@ui/rating": "workspace:ui/rating"
@@ -3512,6 +3516,7 @@ __metadata:
   resolution: "@fragments/wallpapering-worksheet@workspace:fragments/wallpapering-worksheet"
   dependencies:
     "@testing/fragment-dom": "workspace:*"
+    "@types/react": "npm:19.2.17"
     "@ui/button": "workspace:ui/button"
     "@ui/divider": "workspace:ui/divider"
     "@ui/input": "workspace:ui/input"
@@ -3528,6 +3533,7 @@ __metadata:
   resolution: "@fragments/welding-worksheet@workspace:fragments/welding-worksheet"
   dependencies:
     "@testing/fragment-dom": "workspace:*"
+    "@types/react": "npm:19.2.17"
     "@ui/button": "workspace:ui/button"
     "@ui/divider": "workspace:ui/divider"
     "@ui/layout": "workspace:ui/layout"
@@ -6236,6 +6242,7 @@ __metadata:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@testing/fragment-dom": "workspace:*"
+    "@types/react": "npm:19.2.17"
     "@ui/button": "npm:0.3.1"
     "@ui/drawer": "npm:0.3.1"
     "@ui/hamburger": "npm:0.0.1"
@@ -6299,6 +6306,7 @@ __metadata:
     "@emotion/styled": "npm:11.14.1"
     "@testing-library/dom": "npm:10.4.1"
     "@testing-library/react": "npm:16.3.3"
+    "@types/react": "npm:19.2.17"
     "@types/react-dom": "npm:19.2.3"
     "@ui/layout": "npm:0.0.5"
     "@ui/link": "npm:0.0.5"
@@ -6381,6 +6389,7 @@ __metadata:
     "@emotion/styled": "npm:11.14.1"
     "@fragments/chat": "npm:0.0.1"
     "@testing/fragment-dom": "workspace:*"
+    "@types/react": "npm:19.2.17"
     "@ui/avatar": "npm:0.0.1"
     "@ui/button": "npm:0.3.1"
     "@ui/drawer": "npm:0.3.1"
@@ -6481,6 +6490,7 @@ __metadata:
     "@fragments/wallpapering-worksheet": "npm:0.0.1"
     "@fragments/welding-worksheet": "npm:0.0.1"
     "@testing/fragment-dom": "workspace:*"
+    "@types/react": "npm:19.2.17"
     "@ui/avatar": "npm:0.0.1"
     "@ui/carousel": "npm:0.0.1"
     "@ui/divider": "npm:0.0.1"
@@ -6649,6 +6659,7 @@ __metadata:
     "@emotion/styled": "npm:11.14.1"
     "@fragments/reviews": "npm:0.0.1"
     "@testing/fragment-dom": "workspace:*"
+    "@types/react": "npm:19.2.17"
     "@ui/avatar": "npm:0.0.1"
     "@ui/button": "npm:0.3.1"
     "@ui/carousel": "npm:0.0.1"
@@ -7277,13 +7288,14 @@ __metadata:
     "@emotion/jest": "npm:11.14.2"
     "@testing-library/dom": "npm:10.4.1"
     "@testing-library/react": "npm:16.3.3"
+    "@types/node": "npm:22.13.10"
     "@types/react": "npm:19.2.17"
     "@types/react-dom": "npm:19.2.3"
     global-jsdom: "npm:31.0.0"
     jsdom: "npm:31.0.1"
     next: "npm:16.2.9"
     next-router-mock: "npm:1.0.5"
-    pretty-format: "npm:27.5.1"
+    pretty-format: "npm:26.6.2"
     react: "npm:19.2.7"
     react-dom: "npm:19.2.7"
   languageName: unknown
@@ -21477,14 +21489,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"pretty-format@npm:27.5.1, pretty-format@npm:^27.0.2":
-  version: 27.5.1
-  resolution: "pretty-format@npm:27.5.1"
+"pretty-format@npm:26.6.2, pretty-format@npm:^26.0.0, pretty-format@npm:^26.6.2":
+  version: 26.6.2
+  resolution: "pretty-format@npm:26.6.2"
   dependencies:
-    ansi-regex: "npm:^5.0.1"
-    ansi-styles: "npm:^5.0.0"
+    "@jest/types": "npm:^26.6.2"
+    ansi-regex: "npm:^5.0.0"
+    ansi-styles: "npm:^4.0.0"
     react-is: "npm:^17.0.1"
-  checksum: 10/248990cbef9e96fb36a3e1ae6b903c551ca4ddd733f8d0912b9cc5141d3d0b3f9f8dfb4d799fb1c6723382c9c2083ffbfa4ad43ff9a0e7535d32d41fd5f01da6
+  checksum: 10/94a4c661bf77ed7c448d064c5af35796acbd972a33cff8a38030547ac396087bcd47f2f6e530824486cf4c8e9d9342cc8dd55fd068f135b19325b51e0cd06f87
   languageName: node
   linkType: hard
 
@@ -21512,15 +21525,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"pretty-format@npm:^26.0.0, pretty-format@npm:^26.6.2":
-  version: 26.6.2
-  resolution: "pretty-format@npm:26.6.2"
+"pretty-format@npm:^27.0.2":
+  version: 27.5.1
+  resolution: "pretty-format@npm:27.5.1"
   dependencies:
-    "@jest/types": "npm:^26.6.2"
-    ansi-regex: "npm:^5.0.0"
-    ansi-styles: "npm:^4.0.0"
+    ansi-regex: "npm:^5.0.1"
+    ansi-styles: "npm:^5.0.0"
     react-is: "npm:^17.0.1"
-  checksum: 10/94a4c661bf77ed7c448d064c5af35796acbd972a33cff8a38030547ac396087bcd47f2f6e530824486cf4c8e9d9342cc8dd55fd068f135b19325b51e0cd06f87
+  checksum: 10/248990cbef9e96fb36a3e1ae6b903c551ca4ddd733f8d0912b9cc5141d3d0b3f9f8dfb4d799fb1c6723382c9c2083ffbfa4ad43ff9a0e7535d32d41fd5f01da6
   languageName: node
   linkType: hard
 

@@ -1,17 +1,22 @@
-import { it } from 'node:test'
-import { assertFragmentSnapshot, renderFragment } from '@testing/fragment-dom'
-import React             from 'react'
+import '@testing/fragment-dom'
 
-import { ThemeProvider } from '@ui/theme'
+import { it }                     from 'node:test'
 
-import { Reviews }       from '../Reviews.js'
+import React                      from 'react'
 
-it('renders the Reviews', (t) => {
-  const fragment = renderFragment(t,
-        <ThemeProvider>
-          <Reviews />
-        </ThemeProvider>
-      )
+import { ThemeProvider }          from '@ui/theme'
+import { assertFragmentSnapshot } from '@testing/fragment-dom'
+import { renderFragment }         from '@testing/fragment-dom'
 
-  assertFragmentSnapshot(fragment, new URL('./Reviews.snapshot.txt', import.meta.url))
+import { Reviews }                from '../Reviews.js'
+
+it('renders the Reviews', async (t) => {
+  const fragment = renderFragment(
+    t,
+    <ThemeProvider>
+      <Reviews />
+    </ThemeProvider>
+  )
+
+  await assertFragmentSnapshot(fragment, new URL('./Reviews.snapshot.txt', import.meta.url))
 })
