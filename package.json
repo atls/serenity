@@ -27,7 +27,6 @@
     "seed:local": "bash ./devops/seed/apply.local.seed.sh"
   },
   "resolutions": {
-    "@nestjs/terminus": "11.1.1",
     "@types/jest": "^26.0.23",
     "@types/node": "22.13.10",
     "@types/react": "19.2.17",
@@ -41,7 +40,6 @@
     "react": "19.2.7",
     "react-dom": "19.2.7",
     "react-intl": "5.18.3",
-    "typeorm": "1.0.0",
     "typescript": "5.5.4"
   },
   "devDependencies": {

@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@apollo/link-error": "^2.0.0-beta.3",
+    "@apollo/react-ssr": "4.0.0",
     "@atls/nestjs-oathkeeper": "0.1.1",
     "@atls/next-app-with-apollo": "^0.2.67",
     "@atls/next-config-with-extract-intl-messages": "^0.0.1",
