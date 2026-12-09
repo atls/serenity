@@ -2617,7 +2617,6 @@ __metadata:
     mjml: "npm:4.5.1"
     next: "npm:16.2.9"
     next-compose-plugins: "npm:2.2.0"
-    next-fonts: "npm:0.19.0"
     next-images: "npm:1.2.0"
     react: "npm:19.2.7"
     react-dom: "npm:19.2.7"
@@ -4282,7 +4281,6 @@ __metadata:
     graphql: "npm:^16.3.0"
     next: "npm:16.2.9"
     next-compose-plugins: "npm:^2.2.0"
-    next-fonts: "npm:0.19.0"
     next-images: "npm:^1.4.0"
     original-url: "npm:1.2.3"
     passport: "npm:0.4.0"
@@ -6637,7 +6635,6 @@ __metadata:
     graphql: "npm:^16.3.0"
     next: "npm:16.2.9"
     next-compose-plugins: "npm:^2.2.0"
-    next-fonts: "npm:0.19.0"
     next-images: "npm:1.2.0"
     react: "npm:19.2.7"
     react-dom: "npm:19.2.7"
@@ -9577,15 +9574,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ajv-errors@npm:^1.0.0":
-  version: 1.0.1
-  resolution: "ajv-errors@npm:1.0.1"
-  peerDependencies:
-    ajv: ">=5.0.0"
-  checksum: 10/7d8907f7ff3df7cb5b224ddd95c43ebd3d8bac3fd74fe942d644adc68ed3f67d5bb971b897ab8d21607a1ecf6071a987024b96439e040c9fd45625a9b87da1bb
-  languageName: node
-  linkType: hard
-
 "ajv-formats@npm:3.0.1, ajv-formats@npm:^3.0.1":
   version: 3.0.1
   resolution: "ajv-formats@npm:3.0.1"
@@ -9614,7 +9602,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ajv-keywords@npm:^3.1.0, ajv-keywords@npm:^3.5.2":
+"ajv-keywords@npm:^3.5.2":
   version: 3.5.2
   resolution: "ajv-keywords@npm:3.5.2"
   peerDependencies:
@@ -9646,7 +9634,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ajv@npm:^6.1.0, ajv@npm:^6.10.0, ajv@npm:^6.12.3, ajv@npm:^6.12.4, ajv@npm:^6.12.5":
+"ajv@npm:^6.10.0, ajv@npm:^6.12.3, ajv@npm:^6.12.4, ajv@npm:^6.12.5":
   version: 6.12.6
   resolution: "ajv@npm:6.12.6"
   dependencies:
@@ -15336,18 +15324,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"file-loader@npm:^2.0.0":
-  version: 2.0.0
-  resolution: "file-loader@npm:2.0.0"
-  dependencies:
-    loader-utils: "npm:^1.0.2"
-    schema-utils: "npm:^1.0.0"
-  peerDependencies:
-    webpack: ^2.0.0 || ^3.0.0 || ^4.0.0
-  checksum: 10/fb7d14f6abd87d81297596002a2ca6172ee77bc0e9419e6d0cb0213f2b13d299b9505260671e80f0141cf5a9935220e0fccf9c3a43b6ceac7de5cf7df451c7da
-  languageName: node
-  linkType: hard
-
 "file-loader@npm:^4.0.0":
   version: 4.3.0
   resolution: "file-loader@npm:4.3.0"
@@ -18742,7 +18718,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"loader-utils@npm:^1.0.2, loader-utils@npm:^1.1.0, loader-utils@npm:^1.2.3":
+"loader-utils@npm:^1.2.3":
   version: 1.4.0
   resolution: "loader-utils@npm:1.4.0"
   dependencies:
@@ -19350,7 +19326,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"mime@npm:^2.0.3, mime@npm:^2.4.4":
+"mime@npm:^2.4.4":
   version: 2.6.0
   resolution: "mime@npm:2.6.0"
   bin:
@@ -20279,16 +20255,6 @@ __metadata:
   version: 2.2.1
   resolution: "next-compose-plugins@npm:2.2.1"
   checksum: 10/e3c8b26617534d5eee06338c5d17779af1775830174e3640a56dc63ffcedfd6260c9dc0638b6d83ea24349c06cffe19b09b0831227ec0009f3f580332d0129a8
-  languageName: node
-  linkType: hard
-
-"next-fonts@npm:0.19.0":
-  version: 0.19.0
-  resolution: "next-fonts@npm:0.19.0"
-  dependencies:
-    file-loader: "npm:^2.0.0"
-    url-loader: "npm:^1.1.1"
-  checksum: 10/3391ffabd31e50119fc0d164ecb9c9335083d4192c1f358b676c4854e7c7d7b9874466d683f406ad15f75e792e172fe637e59b08953000b32280d1fa6b8d44ca
   languageName: node
   linkType: hard
 
@@ -23429,17 +23395,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"schema-utils@npm:^1.0.0":
-  version: 1.0.0
-  resolution: "schema-utils@npm:1.0.0"
-  dependencies:
-    ajv: "npm:^6.1.0"
-    ajv-errors: "npm:^1.0.0"
-    ajv-keywords: "npm:^3.1.0"
-  checksum: 10/e8273b4f6eff9ddf4a4f4c11daf7b96b900237bf8859c86fa1e9b4fab416b72d7ea92468f8db89c18a3499a1070206e1c8a750c83b42d5325fc659cbb55eee88
-  languageName: node
-  linkType: hard
-
 "schema-utils@npm:^2.5.0, schema-utils@npm:^2.6.6":
   version: 2.7.1
   resolution: "schema-utils@npm:2.7.1"
@@ -25887,19 +25842,6 @@ __metadata:
   dependencies:
     punycode: "npm:^2.1.0"
   checksum: 10/b271ca7e3d46b7160222e3afa3e531505161c9a4e097febae9664e4b59912f4cbe94861361a4175edac3a03fee99d91e44b6a58c17a634bc5a664b19fc76fbcb
-  languageName: node
-  linkType: hard
-
-"url-loader@npm:^1.1.1":
-  version: 1.1.2
-  resolution: "url-loader@npm:1.1.2"
-  dependencies:
-    loader-utils: "npm:^1.1.0"
-    mime: "npm:^2.0.3"
-    schema-utils: "npm:^1.0.0"
-  peerDependencies:
-    webpack: ^3.0.0 || ^4.0.0
-  checksum: 10/00ab1f4552e2c8c704ef1e5f07a9ca5074a5eeb3c6862a873dab15554f03fa13aeaa339b45c9d01f346bf8b8b6edb09298a00ab650f3b418e5c51035dd1ad124
   languageName: node
   linkType: hard
 

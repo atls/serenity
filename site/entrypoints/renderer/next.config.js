@@ -4,7 +4,6 @@ const { join } = require('node:path')
 const { withExtractIntlMessages } = require('@atls/next-config-with-extract-intl-messages')
 const withPlugins = require('next-compose-plugins')
 const withImages = require('next-images')
-const withFonts = require('next-fonts')
 
 const withWorkspaces = (() => {
   try {
@@ -42,6 +41,6 @@ const nextConfig = {
 }
 
 module.exports = withPlugins(
-  [withWorkspaces, withExtractIntlMessages, withImages, withFonts],
+  [withWorkspaces, withExtractIntlMessages, withImages],
   nextConfig
 )
