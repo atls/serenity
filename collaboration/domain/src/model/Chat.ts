@@ -1,4 +1,4 @@
-import uuid              from 'uuid'
+import { randomUUID }    from 'node:crypto'
 
 import { ChatCreated }   from '../events/index.js'
 import { AggregateRoot } from './AggregateRoot.js'
@@ -11,7 +11,7 @@ export class Chat extends AggregateRoot {
   discussionId: string
 
   static create(customerId: string, specialistId: string, discussionId: string) {
-    const chat = new Chat(uuid())
+    const chat = new Chat(randomUUID())
 
     chat.when(new ChatCreated(chat.id, customerId, specialistId, discussionId))
 
