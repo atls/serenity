@@ -1,23 +1,21 @@
-import { useRouter } from 'next/router.js'
-import React         from 'react'
+import { useRouter }          from 'next/router.js'
+import React                  from 'react'
 
-import { Accordion } from '@ui/accordion'
-import { Condition } from '@ui/condition'
-import { CheckIcon } from '@ui/icons'
-import { Box }       from '@ui/layout'
-import { Column }    from '@ui/layout'
-import { Layout }    from '@ui/layout'
-import { Row }       from '@ui/layout'
-import { Text }      from '@ui/text'
-
-import type { CategoryGroup } from './useData.js'
+import { Accordion }          from '@ui/accordion'
+import { Condition }          from '@ui/condition'
+import { CheckIcon }          from '@ui/icons'
+import { Box }                from '@ui/layout'
+import { Column }             from '@ui/layout'
+import { Layout }             from '@ui/layout'
+import { Row }                from '@ui/layout'
+import { Text }               from '@ui/text'
 
 export interface FiltersProps {
-  data?: CategoryGroup[]
-  title?: string
-  activeCategory?: string
-  selectCategory?: (id: string) => void
-  check?: boolean
+  data?: Array<CategoryGroup>
+  check: boolean
+  title: string
+  activeCategory: string
+  selectCategory: (id: string) => void
 }
 
 export const Filters = ({
@@ -65,8 +63,10 @@ export const Filters = ({
                           fontSize='normal'
                           color='stormdust'
                           lineHeight='default'
-                          onClick={() => selectCategory?.(category.id)}
                           cursor='pointer'
+                          onClick={() => {
+                            selectCategory(category.id)
+                          }}
                         >
                           {category.name}
                         </Text>
@@ -83,3 +83,4 @@ export const Filters = ({
     </Column>
   )
 }
+import type { CategoryGroup } from './useData.js'

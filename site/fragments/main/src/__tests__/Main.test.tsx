@@ -14,6 +14,13 @@ import React              from 'react'
 import { ThemeProvider }  from '@ui/theme'
 
 import { Main }           from '../Main.js'
+import { query }          from '../useData.js'
+import { useData }        from '../useData.js'
+
+const categoryResponse = {
+  request: { query },
+  result: { data: { categories: { rows: [{ id: 'repairs', name: 'Repair' }] } } },
+}
 
 it('searches after typing, submits free text and selects a suggested category', async (t) => {
   const search = t.mock.fn()
@@ -22,14 +29,14 @@ it('searches after typing, submits free text and selects a suggested category', 
   const TestComponent = () => (
     <Main
       intl={useIntl()}
-      data={[{ id: 'repairs', name: 'Repair' }]}
+      data={useData()}
       onChangeSearch={search}
       onSelectValue={submit}
       onSelectOption={select}
     />
   )
   const view = render(
-    <MockedProvider mocks={[]} addTypename={false}>
+    <MockedProvider mocks={[categoryResponse]} addTypename={false}>
       <IntlProvider locale='ru' defaultLocale='ru' messages={{}}>
         <ThemeProvider>
           <TestComponent />

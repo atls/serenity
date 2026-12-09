@@ -1,25 +1,27 @@
-import React         from 'react'
-
 import type { FiltersProps } from './Filters.js'
-import { Filters }   from './Filters.js'
-import { useData }   from './useData.js'
 
-const doNothing = () => {}
+import React                 from 'react'
+
+import { Filters }           from './Filters.js'
+import { useData }           from './useData.js'
+
+const doNothing = (): void => undefined
 
 const FiltersFragment = ({
   title = '',
   activeCategory = '',
   selectCategory = doNothing,
   check = false,
-}: Omit<FiltersProps, 'data'>) => {
+}: Partial<Omit<FiltersProps, 'data'>>) => {
   const data = useData()
+
   return (
     <Filters
       data={data}
       title={title}
       activeCategory={activeCategory}
-      selectCategory={selectCategory}
       check={check}
+      selectCategory={selectCategory}
     />
   )
 }
