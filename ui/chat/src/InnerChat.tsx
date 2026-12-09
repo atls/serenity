@@ -1,21 +1,24 @@
-import type { ActiveChat } from './discussion.interfaces.js'
-import type { Discussion } from './discussion.interfaces.js'
+import type { Theme }                  from '@emotion/react'
+import type { theme as serenityTheme } from '@ui/theme'
 
-import styled              from '@emotion/styled'
-import { useEffect }       from 'react'
-import { useRef }          from 'react'
-import { ifProp }          from 'styled-tools'
-import { switchProp }      from 'styled-tools'
-import React               from 'react'
+import type { ActiveChat }             from './discussion.interfaces.js'
+import type { Discussion }             from './discussion.interfaces.js'
 
-import { Divider }         from '@ui/divider'
-import { SendIcon }        from '@ui/icons'
-import { ThumbUpIcon }     from '@ui/icons'
-import { Input }           from '@ui/input'
-import { Box }             from '@ui/layout'
-import { Layout }          from '@ui/layout'
-import { RelativeTime }    from '@ui/relative-time'
-import { Text }            from '@ui/text'
+import styled                          from '@emotion/styled'
+import { useEffect }                   from 'react'
+import { useRef }                      from 'react'
+import { ifProp }                      from 'styled-tools'
+import { switchProp }                  from 'styled-tools'
+import React                           from 'react'
+
+import { Divider }                     from '@ui/divider'
+import { SendIcon }                    from '@ui/icons'
+import { ThumbUpIcon }                 from '@ui/icons'
+import { Input }                       from '@ui/input'
+import { Box }                         from '@ui/layout'
+import { Layout }                      from '@ui/layout'
+import { RelativeTime }                from '@ui/relative-time'
+import { Text }                        from '@ui/text'
 
 interface ActiveProps {
   active: boolean
@@ -47,40 +50,26 @@ const StyledInnerChat = styled.div<ActiveProps>(
   activeInnerChat
 )
 
-const alignment = switchProp('align', ({ theme }: any) => ({
+const alignment = switchProp('align', ({ theme }: { theme: Theme }) => ({
   left: {
     borderRadius: '8px 8px 8px 0',
-    backgroundColor: theme.colors.gallery,
+    backgroundColor: (theme as typeof serenityTheme).colors.gallery,
     alignSelf: 'flex-start',
   },
   right: {
     borderRadius: '8px 8px 0 8px',
-    backgroundColor: theme.colors.whitesmoke,
+    backgroundColor: (theme as typeof serenityTheme).colors.whitesmoke,
     alignSelf: 'flex-end',
   },
 }))
 
 const ChatMessage = styled.div<ChatMessageProps>(
-  ({ theme, align, unread }: any) => ({
+  {
     display: 'flex',
     padding: '8px 12px',
     margin: '8px 12px',
-    position: 'relative' as const,
-    /*
-    '&::after': {
-      display: unread ? 'block' : 'none',
-      content: '""',
-      position: 'absolute',
-      top: '-3px',
-      left: align === 'right' ? '-3px' : 'auto',
-      right: align === 'left' ? '-3px' : 'auto',
-      width: '10px',
-      height: '10px',
-      borderRadius: '100%',
-      backgroundColor: theme.colors.chicago,
-    },
-    */
-  }),
+    position: 'relative',
+  },
   alignment
 )
 

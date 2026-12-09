@@ -1,20 +1,23 @@
-import type { ActiveChat }      from './discussion.interfaces.js'
-import type { Discussion }      from './discussion.interfaces.js'
+import type { Theme }                  from '@emotion/react'
+import type { theme as serenityTheme } from '@ui/theme'
 
-import styled                   from '@emotion/styled'
-import { ifProp }               from 'styled-tools'
-import React                    from 'react'
+import type { ActiveChat }             from './discussion.interfaces.js'
+import type { Discussion }             from './discussion.interfaces.js'
 
-import { Avatar }               from '@ui/avatar'
-import { CloseIcon }            from '@ui/icons'
-import { ForwardArrowLeftIcon } from '@ui/icons'
-import { Box }                  from '@ui/layout'
-import { Column }               from '@ui/layout'
-import { Layout }               from '@ui/layout'
-import { Row }                  from '@ui/layout'
-import { Text }                 from '@ui/text'
+import styled                          from '@emotion/styled'
+import { ifProp }                      from 'styled-tools'
+import React                           from 'react'
 
-import { InnerChat }            from './InnerChat.js'
+import { Avatar }                      from '@ui/avatar'
+import { CloseIcon }                   from '@ui/icons'
+import { ForwardArrowLeftIcon }        from '@ui/icons'
+import { Box }                         from '@ui/layout'
+import { Column }                      from '@ui/layout'
+import { Layout }                      from '@ui/layout'
+import { Row }                         from '@ui/layout'
+import { Text }                        from '@ui/text'
+
+import { InnerChat }                   from './InnerChat.js'
 
 interface ActiveProps {
   active: boolean
@@ -24,14 +27,14 @@ interface ItemProps {
   unread: boolean
 }
 
-const Container = styled.div(({ theme }: any) => ({
+const Container = styled.div(({ theme }) => ({
   display: 'flex',
   flexDirection: 'column' as const,
   width: '100%',
   height: '100%',
   boxSizing: 'border-box' as const,
-  border: theme.borders.codgray,
-  boxShadow: theme.shadows.woodsmoke,
+  border: (theme as typeof serenityTheme).borders.codgray,
+  boxShadow: (theme as typeof serenityTheme).shadows.woodsmoke,
   borderRadius: '4px',
   '@media (min-width: 40em)': {
     width: 320,
@@ -59,21 +62,21 @@ const Icons = styled.div<ActiveProps>(
   activeIcon
 )
 
-const unread = ifProp('unread', ({ theme }: any) => ({
-  backgroundColor: theme.colors.alabaster,
+const unread = ifProp('unread', ({ theme }: { theme: Theme }) => ({
+  backgroundColor: (theme as typeof serenityTheme).colors.alabaster,
 }))
 
 const ChatItem = styled.div<ItemProps>(
-  ({ theme }: any) => ({
+  ({ theme }) => ({
     display: 'flex',
     width: '100%',
-    boxShadow: theme.shadows['inner-black'],
+    boxShadow: (theme as typeof serenityTheme).shadows['inner-black'],
     padding: '12px 16px',
     boxSizing: 'border-box' as const,
     cursor: 'pointer',
     flexShrink: 0,
     '&:hover': {
-      backgroundColor: theme.colors.alabaster,
+      backgroundColor: (theme as typeof serenityTheme).colors.alabaster,
     },
     '&:last-of-type': {
       boxShadow: 'none',
@@ -151,8 +154,7 @@ export const Chat = ({
               onOpenChat({
                 id: item.recipient.id,
                 name:
-                  item.recipient.member &&
-                  item.recipient.member.interaction.formOfWork === 'company'
+                  item.recipient.member?.interaction.formOfWork === 'company'
                     ? item.recipient.member.interaction.name
                     : `${item.recipient.profile.personalInformation.firstName} ${item.recipient.profile.personalInformation.lastName}`,
                 photo: item.recipient.profile.photo?.url || null,
@@ -169,8 +171,7 @@ export const Chat = ({
                   <Row justifyContent='space-between' alignItems='baseline'>
                     <Layout>
                       <Text fontWeight='medium' lineHeight='medium' wordBreak='break-word'>
-                        {item.recipient.member &&
-                        item.recipient.member.interaction.formOfWork === 'company'
+                        {item.recipient.member?.interaction.formOfWork === 'company'
                           ? item.recipient.member.interaction.name
                           : `${item.recipient.profile.personalInformation.firstName} ${item.recipient.profile.personalInformation.lastName}`}
                       </Text>

@@ -1,19 +1,13 @@
-import type { ChatStore } from './ChatStore.js'
+import { useCallback } from 'react'
+import { useContext }  from 'react'
+import { useEffect }   from 'react'
+import { useMemo }     from 'react'
+import { useState }    from 'react'
 
-import { useCallback }    from 'react'
-import { useContext }     from 'react'
-import { useEffect }      from 'react'
-import { useMemo }        from 'react'
-import { useState }       from 'react'
-
-import { ChatContext }    from './ChatContext.js'
+import { ChatContext } from './ChatContext.js'
 
 export const useChat = (id: string) => {
-  const store: ChatStore = useContext(ChatContext)
-
-  if (!store) {
-    throw new Error('Missing <ChatProvider>')
-  }
+  const store = useContext(ChatContext)
 
   const [visible, setVisible] = useState(false)
   const [activeChat, setActiveChat] = useState('')

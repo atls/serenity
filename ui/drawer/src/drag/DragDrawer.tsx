@@ -76,13 +76,13 @@ export default class DragDrawer extends Component<DragDrawerProps> {
     listenersAttached: false,
   }
 
-  private drawer: HTMLDivElement | null = null
-
   MAX_NEGATIVE_SCROLL = 20
 
   SCROLL_TO_CLOSE = 75
 
   ALLOW_DRAWER_TRANSFORM = true
+
+  private drawer: HTMLDivElement | null = null
 
   private NEW_POSITION = 0
 
@@ -234,7 +234,7 @@ export default class DragDrawer extends Component<DragDrawerProps> {
     const { direction } = this.props
 
     if (this.shouldWeCloseDrawer()) {
-      this.hideDrawer()
+      this.onDismiss()
     } else {
       let newPosition = 0
 
@@ -260,7 +260,7 @@ export default class DragDrawer extends Component<DragDrawerProps> {
     }
   }
 
-  hideDrawer = () => {
+  onDismiss = (): void => {
     const { allowClose, onRequestClose, direction } = this.props
 
     let defaultPosition = 0
@@ -285,7 +285,6 @@ export default class DragDrawer extends Component<DragDrawerProps> {
     // cleanup
     this.removeListeners()
     onRequestClose?.()
-    return undefined
   }
 
   shouldWeCloseDrawer = () => {
@@ -351,7 +350,7 @@ export default class DragDrawer extends Component<DragDrawerProps> {
     return undefined
   }
 
-  stopPropagation = (event: React.SyntheticEvent) => {
+  onInnerInteraction = (event: React.SyntheticEvent) => {
     event.stopPropagation()
   }
 
@@ -413,15 +412,15 @@ export default class DragDrawer extends Component<DragDrawerProps> {
               id={id}
               style={containerStyle}
               className={containerElementClass || ''}
-              onClick={this.hideDrawer}
-              onKeyDown={this.hideDrawer}
+              onClick={this.onDismiss}
+              onKeyDown={this.onDismiss}
             >
               <div
                 ref={disableDrag ? undefined : this.attachListeners}
                 style={this.getDrawerTransform(translate)}
                 className={modalElementClass || ''}
-                onClick={this.stopPropagation}
-                onKeyDown={this.stopPropagation}
+                onClick={this.onInnerInteraction}
+                onKeyDown={this.onInnerInteraction}
               >
                 {children}
               </div>
