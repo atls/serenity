@@ -17,7 +17,7 @@
     "@types/node": "12.12.14",
     "reflect-metadata": "^0.1.13",
     "rxjs": "^7.0.1",
-    "typescript": "5.5.4"
+    "typescript": "5.9.3"
   },
   "peerDependencies": {
     "@nestjs/common": "*",

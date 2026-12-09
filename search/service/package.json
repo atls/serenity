@@ -32,6 +32,6 @@
     "@types/amqplib": "^0",
     "@types/elasticsearch": "5.0.36",
     "@types/node": "12.12.14",
-    "typescript": "5.5.4"
+    "typescript": "5.9.3"
   }
 }
