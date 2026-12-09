@@ -40,7 +40,4 @@ const nextConfig = {
   },
 }
 
-module.exports = withPlugins(
-  [withWorkspaces, withExtractIntlMessages, withImages],
-  nextConfig
-)
+module.exports = withPlugins([withWorkspaces, withExtractIntlMessages, withImages], nextConfig)

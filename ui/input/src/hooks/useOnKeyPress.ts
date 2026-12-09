@@ -1,5 +1,8 @@
 import type { InputHookProps } from './input-hook-props.js'
-export const useOnKeyPress = ({ onEnter, onKeyPress }: Pick<InputHookProps, 'onEnter' | 'onKeyPress'>) => {
+export const useOnKeyPress = ({
+  onEnter,
+  onKeyPress,
+}: Pick<InputHookProps, 'onEnter' | 'onKeyPress'>) => {
   if (!(onEnter || onKeyPress)) {
     return {}
   }
