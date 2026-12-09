@@ -13,7 +13,6 @@
     "@atls/nestjs-map-errors-interceptor": "^0.1.36",
     "@catalog/application": "0.1.1",
     "@catalog/persistence": "0.1.1",
-    "@godaddy/terminus": "^4.10.2",
     "@grpc/grpc-js": "1.14.7",
     "@grpc/proto-loader": "0.8.1",
     "@nestjs/common": "11.1.27",

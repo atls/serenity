@@ -6,6 +6,7 @@ import { Inject }                        from '@nestjs/common'
 import { Module }                        from '@nestjs/common'
 import { type OnModuleInit }             from '@nestjs/common'
 
+import { DatabaseStatus }                from './database-status.js'
 import { DomainEventPublisher }          from './events/index.js'
 import { CategoryEntityRepository }      from './repositories/index.js'
 import { CategoryGroupEntityRepository } from './repositories/index.js'
@@ -30,8 +31,13 @@ import { categoryGroupSchema }           from './entities/index.js'
       },
     }),
   ],
-  providers: [CategoryEntityRepository, CategoryGroupEntityRepository, DomainEventPublisher],
-  exports: [CategoryEntityRepository, CategoryGroupEntityRepository],
+  providers: [
+    DatabaseStatus,
+    CategoryEntityRepository,
+    CategoryGroupEntityRepository,
+    DomainEventPublisher,
+  ],
+  exports: [DatabaseStatus, CategoryEntityRepository, CategoryGroupEntityRepository],
 })
 export class PersistenceModule implements OnModuleInit {
   constructor(@Inject(MikroORM) private readonly orm: MikroORM) {}
