@@ -8,14 +8,16 @@ import { Sending }    from './entities/Sending.js'
 export class SendingRepository {
   constructor(@Inject(MikroORM) private readonly orm: MikroORM) {}
 
-  async save(data: Pick<Sending, 'email' | 'template' | 'payload'>): Promise<Sending> {
+  async save(
+    data: Pick<Sending, 'email' | 'template'> & { payload: Record<string, unknown> }
+  ): Promise<Sending> {
     const em = this.orm.em.fork()
     const sending = Object.assign(new Sending(), data)
     await em.persist(sending).flush()
     return sending
   }
 
-  findOne(id: string): Promise<Sending> {
+  async findOne(id: string): Promise<Sending> {
     return this.orm.em.fork().findOneOrFail(Sending, { id })
   }
 }

@@ -1,9 +1,6 @@
 {
   "private": true,
   "type": "module",
-  "engines": {
-    "node": ">=24.15.0 <25"
-  },
   "workspaces": [
     "catalog/**/*",
     "collaboration/**/*",
@@ -42,10 +39,10 @@
     "react-dom": "19.2.7",
     "react-intl": "5.18.3",
     "typeorm": "1.0.0",
-    "typescript": "5.5.4"
+    "typescript": "5.9.3"
   },
   "devDependencies": {
-    "@atls/raijin": "2.1.2",
+    "@atls/raijin": "2.1.3",
     "@jest/core": "^27.4.7",
     "@types/eslint": "^8",
     "@types/jest": "^26.0.23",
@@ -53,7 +50,7 @@
     "@types/react": "19.2.17",
     "eslint": "8.4.1",
     "husky": "5.2.0",
-    "typescript": "5.5.4"
+    "typescript": "5.9.3"
   },
   "dependenciesMeta": {
     "apollo-server-core@3.6.2": {
@@ -64,7 +61,7 @@
     }
   },
   "packageManager": "yarn@4.18.0",
-  "linterIgnorePatterns": [
-    "project.types.d.ts"
-  ]
+  "engines": {
+    "node": ">=24.15.0 <25"
+  }
 }

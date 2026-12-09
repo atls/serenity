@@ -6,9 +6,13 @@
   "main": "src/index.ts",
   "dependencies": {
     "@nestjs/common": "11.1.27",
-    "html-to-text": "5.1.1",
-    "isomorphic-fetch": "2.2.1",
-    "qs": "6.9.1",
+    "html-to-text": "10.0.1",
+    "qs": "6.17.1",
+    "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2"
+  },
+  "devDependencies": {
+    "@types/html-to-text": "9.0.4",
+    "@types/qs": "6.15.1"
   }
 }
