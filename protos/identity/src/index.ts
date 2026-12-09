@@ -1,4 +1,5 @@
-import { ClientOptions }              from '@nestjs/microservices'
+import type { GrpcOptions }           from '@nestjs/microservices'
+
 import { Transport }                  from '@nestjs/microservices'
 import { loadSync }                   from '@grpc/proto-loader'
 import grpc                           from '@grpc/grpc-js'
@@ -8,7 +9,7 @@ import { resolveProtoPath }           from '@protos/common'
 
 export const PROTO_PATH = resolveProtoPath('@protos/identity', 'identity.proto')
 
-export const clientOptions: ClientOptions = {
+export const clientOptions = {
   transport: Transport.GRPC,
   options: {
     package: 'identity',
@@ -19,9 +20,9 @@ export const clientOptions: ClientOptions = {
       includeDirs: [COMMON_PROTO],
     },
   },
-}
+} satisfies GrpcOptions
 
-export const serverOptions: ClientOptions = {
+export const serverOptions = {
   transport: Transport.GRPC,
   options: {
     package: 'identity',
@@ -32,7 +33,7 @@ export const serverOptions: ClientOptions = {
       includeDirs: [COMMON_PROTO],
     },
   },
-}
+} satisfies GrpcOptions
 
 export const createIdentityService = () => {
   const packageDefinition = loadSync(clientOptions.options.protoPath, clientOptions.options.loader)
