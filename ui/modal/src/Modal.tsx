@@ -53,7 +53,7 @@ export const Modal = ({ children, visible = false, onClose, opacity = 'large' }:
       return createPortal(
         <RemoveScroll forwardProps>
           <StyledContainer
-            animate={visible ? 'visible' : 'hidden'}
+            animate='visible'
             variants={variants}
             backdrop={opacity}
             onClick={handleClick}
