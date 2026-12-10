@@ -3,7 +3,6 @@ import { Injectable }    from '@nestjs/common'
 import { ResolveField }  from '@nestjs/graphql'
 import { Resolver }      from '@nestjs/graphql'
 import { Root }          from '@nestjs/graphql'
-import DataLoader        from 'dataloader'
 
 import { collaboration } from '@protos/interfaces'
 
@@ -17,8 +16,8 @@ export class ReplyResolver {
   async project(
     @Root() { projectId }: collaboration.Reply,
     @Loader(ProjectLoader.name)
-    projectLoader: DataLoader<any, any>
+    projectLoader: ReturnType<ProjectLoader['generateDataLoader']>
   ) {
-    return projectLoader.load(projectId)
+    return projectId ? projectLoader.load(projectId) : null
   }
 }

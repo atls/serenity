@@ -4,7 +4,6 @@ import { Context }      from '@nestjs/graphql'
 import { ResolveField } from '@nestjs/graphql'
 import { Resolver }     from '@nestjs/graphql'
 import { Root }         from '@nestjs/graphql'
-import DataLoader       from 'dataloader'
 
 import { UserLoader }   from '../dataloaders/index.js'
 import { Discussion }   from '../types/index.js'
@@ -14,9 +13,9 @@ import { Discussion }   from '../types/index.js'
 export class DiscussionResolver {
   @ResolveField()
   async recipient(
-    @Root() { customerId, specialistId }: any,
+    @Root() { customerId, specialistId }: { customerId: string; specialistId: string },
     @Loader(UserLoader.name)
-    userLoader: DataLoader<any, any>,
+    userLoader: ReturnType<UserLoader['generateDataLoader']>,
     @Context('user') userId: string
   ) {
     if (userId === customerId) {

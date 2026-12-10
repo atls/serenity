@@ -3,10 +3,7 @@ import { Injectable }     from '@nestjs/common'
 import { ResolveField }   from '@nestjs/graphql'
 import { Resolver }       from '@nestjs/graphql'
 import { Root }           from '@nestjs/graphql'
-import DataLoader         from 'dataloader'
 
-import { Category }       from '@public-gateway/catalog'
-import { File }           from '@public-gateway/files'
 import { collaboration }  from '@protos/interfaces'
 
 import { CategoryLoader } from '../dataloaders/index.js'
@@ -22,7 +19,7 @@ export class ProjectResolver {
   async category(
     @Root() { categoryId }: collaboration.Project,
     @Loader(CategoryLoader.name)
-    categoryLoader: DataLoader<any, Category>
+    categoryLoader: ReturnType<CategoryLoader['generateDataLoader']>
   ) {
     if (!categoryId) {
       return null
@@ -40,7 +37,7 @@ export class ProjectResolver {
   async photos(
     @Root() { photos }: collaboration.Project,
     @Loader(FilesLoader.name)
-    filesLoader: DataLoader<any, File>
+    filesLoader: ReturnType<FilesLoader['generateDataLoader']>
   ) {
     if (!(photos && photos.length > 0)) {
       return []
@@ -51,21 +48,21 @@ export class ProjectResolver {
 
   @ResolveField()
   async replies(
-    @Root() { id }: collaboration.Reply,
+    @Root() { id }: collaboration.Project,
     @Loader(ReplyLoader.name)
-    replyLoader: DataLoader<any, File>
+    replyLoader: ReturnType<ReplyLoader['generateDataLoader']>
   ) {
-    return replyLoader.load(id)
+    return id ? replyLoader.load(id) : []
   }
 
   @ResolveField()
   async views(
-    @Root() { id }: any,
+    @Root() { id }: { id: string },
     @Loader(CounterLoader.name)
-    counterLoader: DataLoader<any, any>
+    counterLoader: ReturnType<CounterLoader['generateDataLoader']>
   ) {
     const counter = await counterLoader.load(id)
 
-    return counter ? counter.value : 0
+    return typeof counter === 'number' ? counter : (counter?.value ?? 0)
   }
 }

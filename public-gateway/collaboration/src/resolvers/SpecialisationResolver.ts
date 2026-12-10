@@ -3,9 +3,7 @@ import { Injectable }       from '@nestjs/common'
 import { ResolveField }     from '@nestjs/graphql'
 import { Resolver }         from '@nestjs/graphql'
 import { Root }             from '@nestjs/graphql'
-import DataLoader           from 'dataloader'
 
-import { Category }         from '@public-gateway/catalog'
 import { collaboration }    from '@protos/interfaces'
 
 import { CategoriesLoader } from '../dataloaders/index.js'
@@ -18,7 +16,7 @@ export class SpecialisationResolver {
   async main(
     @Root() { main }: collaboration.Specialisation,
     @Loader(CategoriesLoader.name)
-    categoriesLoader: DataLoader<any, Category>
+    categoriesLoader: ReturnType<CategoriesLoader['generateDataLoader']>
   ) {
     if (!(main && main.length > 0)) {
       return []
@@ -31,7 +29,7 @@ export class SpecialisationResolver {
   async additional(
     @Root() { additional }: collaboration.Specialisation,
     @Loader(CategoriesLoader.name)
-    categoriesLoader: DataLoader<any, Category>
+    categoriesLoader: ReturnType<CategoriesLoader['generateDataLoader']>
   ) {
     if (!(additional && additional.length > 0)) {
       return []
