@@ -62,5 +62,10 @@
   "packageManager": "yarn@4.18.0",
   "engines": {
     "node": ">=24.15.0 <25"
-  }
+  },
+  "formatterIgnorePatterns": [
+    "email/entrypoints/renderer/next-env.d.ts",
+    "identity/entrypoints/renderer/next-env.d.ts",
+    "site/entrypoints/renderer/next-env.d.ts"
+  ]
 }
