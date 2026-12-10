@@ -1,66 +1,62 @@
-import type { AppContext } from 'next/app'
+import type { AppContext }      from 'next/app'
+import type { IncomingMessage } from 'node:http'
 
-import { UserProvider }    from '@atls/react-user'
-import { Component }       from 'react'
+import { UserProvider }         from '@atls/react-user'
+import { Component }            from 'react'
 /* eslint-disable no-underscore-dangle */
-import React               from 'react'
+import React                    from 'react'
 
 type Props = {
   user?: string
 }
 
-const getHeader = (req: any, name: string): string | null => {
-  if (!req) {
-    return null
-  }
-
-  if (typeof req.get === 'function') {
-    const value = req.get(name)
-
-    if (value) {
-      return value
-    }
-  }
-
-  const value = req.headers?.[name.toLowerCase()]
-
-  if (Array.isArray(value)) {
-    return value[0] || null
-  }
-
-  return value || null
+const getHeader = (req: IncomingMessage, name: string): string | null => {
+  const value = req.headers[name]
+  return (Array.isArray(value) ? value[0] : value) || null
 }
 
-const resolveUserFromKratos = async (cookie: string): Promise<string | null> => {
-  const urls = [
-    new URL('/sessions/whoami', process.env.KRATOS_PUBLIC_URL || 'http://kratos:4433').toString(),
-    'http://localhost:4433/sessions/whoami',
-  ]
+const requestUser = async (url: string, cookie: string): Promise<string | null> => {
+  try {
+    const response = await fetch(url, {
+      headers: {
+        accept: 'application/json',
+        cookie,
+      },
+    })
 
-  for (const url of urls) {
-    try {
-      const response = await fetch(url, {
-        headers: {
-          accept: 'application/json',
-          cookie,
-        },
-      })
+    if (!response.ok) {
+      return null
+    }
 
-      if (!response.ok) {
-        continue
+    const payload: unknown = await response.json()
+    if (payload && typeof payload === 'object' && 'identity' in payload) {
+      const { identity } = payload
+      if (
+        identity &&
+        typeof identity === 'object' &&
+        'id' in identity &&
+        typeof identity.id === 'string' &&
+        identity.id
+      ) {
+        return identity.id
       }
-
-      const payload: any = await response.json()
-      const user = payload?.identity?.id
-
-      if (user) {
-        return user
-      }
-    } catch (error) {}
+    }
+  } catch {
+    return null
   }
 
   return null
 }
+
+const resolveUserFromKratos = async (cookie: string): Promise<string | null> => {
+  const primary = new URL('/sessions/whoami', process.env.KRATOS_PUBLIC_URL || 'http://kratos:4433')
+  return (
+    (await requestUser(primary.href, cookie)) ??
+    requestUser('http://localhost:4433/sessions/whoami', cookie)
+  )
+}
+
+const SessionUserProvider = UserProvider as React.Provider<string | null | undefined>
 
 export const withUser = () =>
   <P extends object>(
@@ -107,9 +103,9 @@ export const withUser = () =>
         const { user } = this.props
 
         return (
-          <UserProvider value={user as any}>
+          <SessionUserProvider value={user}>
             <WrapperComponent {...this.props} user={user} />
-          </UserProvider>
+          </SessionUserProvider>
         )
       }
     }
