@@ -6,11 +6,14 @@
   "type": "module",
   "main": "src/index.ts",
   "dependencies": {
-    "@emotion/react": "^11.4.0",
-    "react": "19.2.7"
+    "@emotion/css": "11.13.5",
+    "@emotion/react": "11.14.0",
+    "@rc-component/select": "patch:@rc-component/select@npm%3A1.13.0#~/.yarn/patches/@rc-component-select-npm-1.13.0-2a65a2dd52.patch",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@ui/icons": "0.1.1",
-    "rc-select": "9.2.2"
+    "@types/react": "19.3.3",
+    "@ui/icons": "0.1.1"
   }
 }

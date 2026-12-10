@@ -1,8 +1,10 @@
+import type { WeldingWorksheetValue } from '@fragments/welding-worksheet'
+import type { IntlShape } from 'react-intl'
 import React         from 'react'
 
 import { Column }    from '@ui/layout'
 import { Layout }    from '@ui/layout'
-import messages      from '@fragments/welding-worksheet/src/messages'
+import messages      from '@fragments/welding-worksheet/messages'
 
 import { CheckItem } from './CheckItem.js'
 
@@ -13,7 +15,7 @@ export const Welding = ({
   task = {},
   projectStage = {},
   requireAdditionally = {},
-}) => (
+}: WeldingWorksheetValue & { intl: IntlShape }) => (
   <Column>
     <Layout>
       <CheckItem

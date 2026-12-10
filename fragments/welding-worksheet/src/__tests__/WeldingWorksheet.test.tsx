@@ -1,15 +1,16 @@
-/**
- * @jest-environment jsdom
- */
+import '@testing/fragment-dom'
 
-import { IntlProvider }     from 'react-intl'
-import { useIntl }          from 'react-intl'
-import React                from 'react'
+import { it }                     from 'node:test'
 
-import { ThemeProvider }    from '@ui/theme'
-import { render }           from '@testing-library/react'
+import { IntlProvider }           from 'react-intl'
+import { useIntl }                from 'react-intl'
+import React                      from 'react'
 
-import { WeldingWorksheet } from '../WeldingWorksheet.js'
+import { ThemeProvider }          from '@ui/theme'
+import { assertFragmentSnapshot } from '@testing/fragment-dom'
+import { renderFragment }         from '@testing/fragment-dom'
+
+import { WeldingWorksheet }       from '../WeldingWorksheet.js'
 
 const TestComponent = () => {
   const intl = useIntl()
@@ -17,18 +18,18 @@ const TestComponent = () => {
   return <WeldingWorksheet intl={intl} />
 }
 
-describe('Welding worksheet', () => {
-  describe('snapshots', () => {
-    it('should match latest render snapshot', () => {
-      const { asFragment } = render(
-        <IntlProvider locale='ru' defaultLocale='ru' messages={{}}>
-          <ThemeProvider>
-            <TestComponent />
-          </ThemeProvider>
-        </IntlProvider>
-      )
+it('renders the Welding worksheet', async (t) => {
+  const fragment = renderFragment(
+    t,
+    <IntlProvider locale='ru' defaultLocale='ru' messages={{}}>
+      <ThemeProvider>
+        <TestComponent />
+      </ThemeProvider>
+    </IntlProvider>
+  )
 
-      expect(asFragment()).toMatchSnapshot()
-    })
-  })
+  await assertFragmentSnapshot(
+    fragment,
+    new URL('./WeldingWorksheet.snapshot.txt', import.meta.url)
+  )
 })

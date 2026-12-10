@@ -1,11 +1,12 @@
-import { useTheme }  from '@emotion/react'
+import type { IconProps } from '../icons.interfaces.js'
 
-/* eslint-disable */
-import React         from 'react'
-
-import { IconProps } from '../icons.interfaces.js'
+import { useTheme }       from '@emotion/react'
+import React              from 'react'
 export const ArrowDownIcon = (props: IconProps) => {
-  const theme: any = useTheme()
+  const { color } = props
+  const theme: {
+    colors?: Readonly<Record<string, string>>
+  } = useTheme()
   return (
     <svg
       width='1em'
@@ -19,7 +20,7 @@ export const ArrowDownIcon = (props: IconProps) => {
         <g
           id='order-(executor)'
           transform='translate(-270.000000, -25.000000)'
-          fill={theme?.colors?.[props.color] || props.color || '#FFFFFF'}
+          fill={(color && theme.colors?.[color]) || color || '#FFFFFF'}
           fillRule='nonzero'
         >
           <g id='nav-bar'>

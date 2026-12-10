@@ -1,6 +1,7 @@
-import gql          from 'graphql-tag'
+import type { ProjectRow } from './Projects.js'
+import { gql } from 'graphql-tag'
 
-import { useQuery } from '@apollo/client'
+import { useQuery } from '@apollo/client/react/index.js'
 
 export const query = gql`
   query SearchProjects($filters: SearchProjectsFilter, $query: String!) {
@@ -25,8 +26,8 @@ export const query = gql`
   }
 `
 
-export const useData = (searchQuery, searchCategory) => {
-  const { data = {} }: any = useQuery(query, {
+export const useData = (searchQuery: string, searchCategory: string) => {
+  const { data } = useQuery<{ search?: { projects?: { rows: ProjectRow[] } } }>(query, {
     variables: {
       query: searchQuery,
       filters: searchCategory

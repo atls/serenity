@@ -1,34 +1,20 @@
 import { extractCritical } from '@emotion/server'
-import Document            from 'next/document'
-import React               from 'react'
-import compose             from 'recompose/compose'
+import Document, { Head, Html, Main, NextScript } from 'next/document'
+import type { DocumentContext } from 'next/document'
+import React from 'react'
 
-import { withHelmet }      from '@atls/next-document-with-helmet'
-
-export const withEmotion = () => (TargetComponent) =>
-  class WithEmotion extends TargetComponent {
-    static async getInitialProps(context) {
-      const props = await super.getInitialProps(context)
-
-      const { css, ids } = extractCritical(props.html)
-
-      props.styles.push(
-        <style
-          key='emotion'
-          data-emotion-css={ids.join(' ')}
-          dangerouslySetInnerHTML={{ __html: css }}
-        />
-      )
-
-      return props
-    }
-
-    static renderDocument(...args) {
-      // @ts-ignore
-      return Document.renderDocument(...args)
+export default class SerenityDocument extends Document {
+  static async getInitialProps(context: DocumentContext) {
+    const props = await Document.getInitialProps(context)
+    const { css, ids } = extractCritical(props.html)
+    return {
+      ...props,
+      styles: [...React.Children.toArray(props.styles),
+        <style key='emotion' data-emotion-css={ids.join(' ')} dangerouslySetInnerHTML={{ __html: css }} />],
     }
   }
 
-const withProviders = compose(withEmotion(), withHelmet())
-
-export default withProviders(Document)
+  render() {
+    return <Html lang={this.props.locale ?? 'ru'}><Head /><body><Main /><NextScript /></body></Html>
+  }
+}
