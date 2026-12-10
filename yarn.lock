@@ -2406,6 +2406,15 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@cfcs/core@npm:^0.0.24":
+  version: 0.0.24
+  resolution: "@cfcs/core@npm:0.0.24"
+  dependencies:
+    "@egjs/component": "npm:^3.0.4"
+  checksum: 10/38c29405153c0e921f147dea59293c41b24937dccb27dacb02dc5b759b7ab2c89ddb70410bcd7c0802f8476b315b5943d3222a65d54dc4126bb502f629a924a8
+  languageName: node
+  linkType: hard
+
 "@collaboration/application@workspace:0.0.1, @collaboration/application@workspace:collaboration/application":
   version: 0.0.0-use.local
   resolution: "@collaboration/application@workspace:collaboration/application"
@@ -2491,6 +2500,50 @@ __metadata:
     typescript: "npm:5.9.3"
   languageName: unknown
   linkType: soft
+
+"@egjs/children-differ@npm:^1.0.1":
+  version: 1.0.1
+  resolution: "@egjs/children-differ@npm:1.0.1"
+  dependencies:
+    "@egjs/list-differ": "npm:^1.0.0"
+  checksum: 10/42377610027d55f680c345fac74ca2ba05277d5c766d9b8694ad8c806ed9966718c1fb1d3e50fc4cda30285aef3b99a05c7edb2227f9397b7064a6419e76e98e
+  languageName: node
+  linkType: hard
+
+"@egjs/component@npm:^3.0.0, @egjs/component@npm:^3.0.1, @egjs/component@npm:^3.0.4":
+  version: 3.0.5
+  resolution: "@egjs/component@npm:3.0.5"
+  checksum: 10/659fb0ccf9beada46f4ecc4be9f7bdd790860c33a5e0f554122fc00eecc9a2c10f5bb2657e1c3eabfd0f0d9556e0b75b3ce6245e68ff137c1ba86c6f3e3a5f0c
+  languageName: node
+  linkType: hard
+
+"@egjs/grid@npm:1.18.1":
+  version: 1.18.1
+  resolution: "@egjs/grid@npm:1.18.1"
+  dependencies:
+    "@egjs/children-differ": "npm:^1.0.1"
+    "@egjs/component": "npm:^3.0.0"
+    "@egjs/imready": "npm:^1.4.2"
+  checksum: 10/7e65340fad9d7ade53bcd34956a46d2473cdc88e0947c6ca48a7e149b6d72fe26e3033f3e7156c7b1d6f9ddf2848bd816f4a9693003e1af645c20dd1dc9306a1
+  languageName: node
+  linkType: hard
+
+"@egjs/imready@npm:^1.4.2":
+  version: 1.4.2
+  resolution: "@egjs/imready@npm:1.4.2"
+  dependencies:
+    "@cfcs/core": "npm:^0.0.24"
+    "@egjs/component": "npm:^3.0.1"
+  checksum: 10/f5a2fc8c5d46c5833ab1dc5306af619d56b27dd44c579642a11f86326d3af91cfbe104bd7a0cd9e0bd60fe8261b4bfdf7bded1119806791150477529655b5c8f
+  languageName: node
+  linkType: hard
+
+"@egjs/list-differ@npm:^1.0.0":
+  version: 1.0.1
+  resolution: "@egjs/list-differ@npm:1.0.1"
+  checksum: 10/e6b7a3aa6206351c2586b06f2fb2aceb10df16f73209319c4323fd2c0414716ec6e5e7396260e7f0f80cbdc6303921655302f508c57b899e995426548b97a419
+  languageName: node
+  linkType: hard
 
 "@elastic/elasticsearch@npm:7.5.0":
   version: 7.5.0
@@ -6727,6 +6780,7 @@ __metadata:
   dependencies:
     "@apollo/client": "npm:3.14.1"
     "@apollo/react-testing": "npm:4.0.0"
+    "@egjs/grid": "npm:1.18.1"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@testing/fragment-dom": "workspace:*"
@@ -6744,7 +6798,6 @@ __metadata:
     graphql-tag: "npm:^2.10.0"
     react: "npm:19.3.1"
     react-intl: "npm:12.2.3"
-    react-masonry-component: "npm:6.2.1"
   peerDependencies:
     "@apollo/client": "*"
     "@emotion/react": "*"
@@ -12141,13 +12194,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"batch-processor@npm:1.0.0":
-  version: 1.0.0
-  resolution: "batch-processor@npm:1.0.0"
-  checksum: 10/59452655203eeb94101770a4c31a3aa81a60f6403ef4e66870f2970f0873ebc795c442610aa420be34535f1e51d644a12f0c5a37fb3bde08bf5c00109ee67d97
-  languageName: node
-  linkType: hard
-
 "bcp-47-match@npm:^2.0.3":
   version: 2.0.3
   resolution: "bcp-47-match@npm:2.0.3"
@@ -13472,16 +13518,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"create-react-class@npm:^15.6.2":
-  version: 15.7.0
-  resolution: "create-react-class@npm:15.7.0"
-  dependencies:
-    loose-envify: "npm:^1.3.1"
-    object-assign: "npm:^4.1.1"
-  checksum: 10/e845cb275c6b59c1fc4c4037e3d5caf4f42a258ef21f5cd9c86cd7ef476f933998f5c363a9e4b36970f682c30b122637d41474742abc85d8b931aef8041da8a3
-  languageName: node
-  linkType: hard
-
 "cross-inspect@npm:1.0.1":
   version: 1.0.1
   resolution: "cross-inspect@npm:1.0.1"
@@ -13956,13 +13992,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"desandro-matches-selector@npm:^2.0.0":
-  version: 2.0.2
-  resolution: "desandro-matches-selector@npm:2.0.2"
-  checksum: 10/d7d211ab037587d5aebfce39d1b3e794029a83197dabe7f3ef01b0445446b08bcc97ac2c59dd361f2e857ccce52d493114ee1573e8dc604762c9322708f1b54d
-  languageName: node
-  linkType: hard
-
 "destroy@npm:1.2.0, destroy@npm:~1.2.0":
   version: 1.2.0
   resolution: "destroy@npm:1.2.0"
@@ -14400,15 +14429,6 @@ __metadata:
   version: 1.5.501
   resolution: "electron-to-chromium@npm:1.5.501"
   checksum: 10/578bf664138ce35bcb5ce2e978a188b780db52c040d26d49482c0a5a57f22a7e062046493868f4fcfcf87af38586f89473987ae30fc5b47dc75a9ca680ecbc65
-  languageName: node
-  linkType: hard
-
-"element-resize-detector@npm:^1.1.9":
-  version: 1.2.4
-  resolution: "element-resize-detector@npm:1.2.4"
-  dependencies:
-    batch-processor: "npm:1.0.0"
-  checksum: 10/05870970ce5dedec85f9401c2b9c3c4fe0483da72158eb8eea9e6f130b8eb954e1832be3b05216f617f7947c13a61bff9568824e753f70269c8fa1ca44b6613b
   languageName: node
   linkType: hard
 
@@ -15285,13 +15305,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ev-emitter@npm:^1.0.0":
-  version: 1.1.1
-  resolution: "ev-emitter@npm:1.1.1"
-  checksum: 10/a6c9767f8a70512a4e211b6d78406bcbae7950d778ce8dd90bb64e9d7fb16878dd598a042e9a2b53dc769175db7d9da0b8e4b8d570482d67936975dcc5419ca0
-  languageName: node
-  linkType: hard
-
 "event-target-shim@npm:^5.0.0":
   version: 5.0.1
   resolution: "event-target-shim@npm:5.0.1"
@@ -15843,15 +15856,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"fizzy-ui-utils@npm:^2.0.0":
-  version: 2.0.7
-  resolution: "fizzy-ui-utils@npm:2.0.7"
-  dependencies:
-    desandro-matches-selector: "npm:^2.0.0"
-  checksum: 10/00262e74a429450e7e958330bb65f0403335d50ff104e881628ba6d4bad13f92888559df3cd4e479b0b5b0da3218e762fdc0a40dbce1adb32991d765e25d2936
-  languageName: node
-  linkType: hard
-
 "flat-cache@npm:^3.0.4":
   version: 3.0.4
   resolution: "flat-cache@npm:3.0.4"
@@ -16287,13 +16291,6 @@ __metadata:
     dunder-proto: "npm:^1.0.1"
     es-object-atoms: "npm:^1.0.0"
   checksum: 10/4fc96afdb58ced9a67558698b91433e6b037aaa6f1493af77498d7c85b141382cf223c0e5946f334fb328ee85dfe6edd06d218eaf09556f4bc4ec6005d7f5f7b
-  languageName: node
-  linkType: hard
-
-"get-size@npm:^2.0.2":
-  version: 2.0.3
-  resolution: "get-size@npm:2.0.3"
-  checksum: 10/268530ea41a2217c5aa7bc750259a5db8c8cbf50036cc6e33bb3bca82f9333f2facc8788d1bd943f1ca69f51109226919209592a0b8c9206eebe89ca12d69285
   languageName: node
   linkType: hard
 
@@ -17225,15 +17222,6 @@ __metadata:
   version: 7.0.17
   resolution: "ignore@npm:7.0.17"
   checksum: 10/51f2101fc8fe56f9a12ceb2868b213b34864cc02fc2af17bd3b84486c0410382794fab06281fffc3e7c043d60c9dd1ef290e6489c553e3ae1b08289ca519ac58
-  languageName: node
-  linkType: hard
-
-"imagesloaded@npm:^4.0.0":
-  version: 4.1.4
-  resolution: "imagesloaded@npm:4.1.4"
-  dependencies:
-    ev-emitter: "npm:^1.0.0"
-  checksum: 10/37cd05442e5f66c3cc0a5e011beccd2028f5ddb2d1c65406b2be9d1c4d0eeb2e6fe253474982ddedbdda06dee25a92f70c2d43d2a441c4554605417b01637bec
   languageName: node
   linkType: hard
 
@@ -19187,7 +19175,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"loose-envify@npm:^1.0.0, loose-envify@npm:^1.3.1, loose-envify@npm:^1.4.0":
+"loose-envify@npm:^1.0.0, loose-envify@npm:^1.4.0":
   version: 1.4.0
   resolution: "loose-envify@npm:1.4.0"
   dependencies:
@@ -19335,16 +19323,6 @@ __metadata:
   dependencies:
     tmpl: "npm:1.0.5"
   checksum: 10/4c66ddfc654537333da952c084f507fa4c30c707b1635344eb35be894d797ba44c901a9cebe914aa29a7f61357543ba09b09dddbd7f65b4aee756b450f169f40
-  languageName: node
-  linkType: hard
-
-"masonry-layout@npm:^4.2.0":
-  version: 4.2.2
-  resolution: "masonry-layout@npm:4.2.2"
-  dependencies:
-    get-size: "npm:^2.0.2"
-    outlayer: "npm:^2.1.0"
-  checksum: 10/7ab8817fe2d647537aba4407a95c2d37ff70d720d1ac4ece11101b4d8b64513da2a23aa5f5d779df12936457c6571f6721ce08a4a322522ff86b4b1df1cb6fe1
   languageName: node
   linkType: hard
 
@@ -21310,17 +21288,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"outlayer@npm:^2.1.0":
-  version: 2.1.1
-  resolution: "outlayer@npm:2.1.1"
-  dependencies:
-    ev-emitter: "npm:^1.0.0"
-    fizzy-ui-utils: "npm:^2.0.0"
-    get-size: "npm:^2.0.2"
-  checksum: 10/15a819257f042a1cd01a3a33f7e1d6489183eb1a5467e8688b27b5641393fa755fe77e36b47159ad9d4c1e165c04b94222e3c65f635113efbdafda432a4de41c
-  languageName: node
-  linkType: hard
-
 "output-file-sync@npm:^1.1.0":
   version: 1.1.2
   resolution: "output-file-sync@npm:1.1.2"
@@ -22050,7 +22017,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"prop-types@npm:^15.5.6, prop-types@npm:^15.5.8, prop-types@npm:^15.6.2, prop-types@npm:^15.7.2":
+"prop-types@npm:^15.5.6, prop-types@npm:^15.6.2, prop-types@npm:^15.7.2":
   version: 15.7.2
   resolution: "prop-types@npm:15.7.2"
   dependencies:
@@ -22484,22 +22451,6 @@ __metadata:
   version: 19.3.1
   resolution: "react-is@npm:19.3.1"
   checksum: 10/d763db896daf611bc15456abc356b1d4c5c2fa0a68a60c2c53c0199d39c951e0b6891437c649ee41b1b3614f59932e93075834a42a3a52dfcb0cac22289ab191
-  languageName: node
-  linkType: hard
-
-"react-masonry-component@npm:6.2.1":
-  version: 6.2.1
-  resolution: "react-masonry-component@npm:6.2.1"
-  dependencies:
-    create-react-class: "npm:^15.6.2"
-    element-resize-detector: "npm:^1.1.9"
-    imagesloaded: "npm:^4.0.0"
-    lodash: "npm:^4.17.4"
-    masonry-layout: "npm:^4.2.0"
-    prop-types: "npm:^15.5.8"
-  peerDependencies:
-    react: ^0.14.0 || ^15.0.0-0 || ^16.0.0-0
-  checksum: 10/2130ba004989d7eb8528b2bdbec211fd22b4be6001c4f8ad635ebdc05ebb7741532b62685d7b5803584fcc17d93e02ad39d0cbd793bc6378dcd8bfabb3fee6c7
   languageName: node
   linkType: hard
 
