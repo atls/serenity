@@ -9,5 +9,5 @@ export interface InputHookProps {
   addonAfter?: ReactNode
   onChange?: (value: string) => void
   onEnter?: () => void
-  onKeyPress?: KeyboardEventHandler<HTMLInputElement>
+  onKeyDown?: KeyboardEventHandler<HTMLInputElement>
 }

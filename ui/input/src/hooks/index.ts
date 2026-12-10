@@ -2,10 +2,10 @@ import type { InputHookProps } from './input-hook-props.js'
 
 import { useAttach }           from './useAttach.js'
 import { useOnChange }         from './useOnChange.js'
-import { useOnKeyPress }       from './useOnKeyPress.js'
+import { useOnKeyDown }        from './useOnKeyDown.js'
 
 export const useHooks = (props: InputHookProps) => ({
-  ...useOnKeyPress(props),
+  ...useOnKeyDown(props),
   ...useOnChange(props),
   ...useAttach(props),
 })
