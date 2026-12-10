@@ -4,13 +4,13 @@ import type { Observable } from 'rxjs'
 /** Namespace common. */
 export namespace common {
   /** Contains all the RPC service clients. */
-  export interface ClientFactory {}
+  export type ClientFactory = Record<string, never>
 
   /** Builder for an RPC service server. */
-  export interface ServerBuilder {}
+  export type ServerBuilder = Record<string, never>
 
   /** Properties of an Empty. */
-  export interface Empty {}
+  export type Empty = Record<string, never>
 
   /** Properties of a Pager. */
   export interface Pager {
@@ -44,7 +44,7 @@ export namespace catalog {
     /**
      * Returns the CatalogService service client.
      */
-    getCatalogService(): CatalogService
+    getCatalogService: () => CatalogService
   }
 
   /** Builder for an RPC service server. */
@@ -53,7 +53,7 @@ export namespace catalog {
      * Adds a CatalogService service implementation.
      * @param impl CatalogService service implementation
      */
-    addCatalogService(impl: CatalogService): ServerBuilder
+    addCatalogService: (impl: CatalogService) => ServerBuilder
   }
 
   /** Constructs a new CatalogService service. */
@@ -64,10 +64,10 @@ export namespace catalog {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    getCategoryGroups(
+    getCategoryGroups: (
       request: GetCategoryGroupsRequest,
       metadata?: grpc.Metadata
-    ): Observable<GetCategoryGroupsResponse>
+    ) => Observable<GetCategoryGroupsResponse>
 
     /**
      * Calls getCategories.
@@ -75,10 +75,10 @@ export namespace catalog {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    getCategories(
+    getCategories: (
       request: GetCategoriesRequest,
       metadata?: grpc.Metadata
-    ): Observable<GetCategoriesResponse>
+    ) => Observable<GetCategoriesResponse>
 
     /**
      * Calls createCategoryGroup.
@@ -86,10 +86,10 @@ export namespace catalog {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    createCategoryGroup(
+    createCategoryGroup: (
       request: CreateCategoryGroupRequest,
       metadata?: grpc.Metadata
-    ): Observable<CreateCategoryGroupResponse>
+    ) => Observable<CreateCategoryGroupResponse>
 
     /**
      * Calls updateCategoryGroup.
@@ -97,10 +97,10 @@ export namespace catalog {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    updateCategoryGroup(
+    updateCategoryGroup: (
       request: UpdateCategoryGroupRequest,
       metadata?: grpc.Metadata
-    ): Observable<UpdateCategoryGroupResponse>
+    ) => Observable<UpdateCategoryGroupResponse>
 
     /**
      * Calls deleteCategoryGroup.
@@ -108,10 +108,10 @@ export namespace catalog {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    deleteCategoryGroup(
+    deleteCategoryGroup: (
       request: DeleteCategoryGroupRequest,
       metadata?: grpc.Metadata
-    ): Observable<DeleteCategoryGroupResponse>
+    ) => Observable<DeleteCategoryGroupResponse>
 
     /**
      * Calls createCategory.
@@ -119,10 +119,10 @@ export namespace catalog {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    createCategory(
+    createCategory: (
       request: CreateCategoryRequest,
       metadata?: grpc.Metadata
-    ): Observable<CreateCategoryResponse>
+    ) => Observable<CreateCategoryResponse>
 
     /**
      * Calls updateCategory.
@@ -130,10 +130,10 @@ export namespace catalog {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    updateCategory(
+    updateCategory: (
       request: UpdateCategoryRequest,
       metadata?: grpc.Metadata
-    ): Observable<UpdateCategoryResponse>
+    ) => Observable<UpdateCategoryResponse>
 
     /**
      * Calls deleteCategory.
@@ -141,10 +141,10 @@ export namespace catalog {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    deleteCategory(
+    deleteCategory: (
       request: DeleteCategoryRequest,
       metadata?: grpc.Metadata
-    ): Observable<DeleteCategoryResponse>
+    ) => Observable<DeleteCategoryResponse>
   }
 
   /** Properties of a Category. */
@@ -374,7 +374,7 @@ export namespace mailer {
     /**
      * Returns the MailerService service client.
      */
-    getMailerService(): MailerService
+    getMailerService: () => MailerService
   }
 
   /** Builder for an RPC service server. */
@@ -383,7 +383,7 @@ export namespace mailer {
      * Adds a MailerService service implementation.
      * @param impl MailerService service implementation
      */
-    addMailerService(impl: MailerService): ServerBuilder
+    addMailerService: (impl: MailerService) => ServerBuilder
   }
 
   /** Constructs a new MailerService service. */
@@ -394,7 +394,7 @@ export namespace mailer {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    getSending(request: getSendingRequest, metadata?: grpc.Metadata): Observable<Sending>
+    getSending: (request: getSendingRequest, metadata?: grpc.Metadata) => Observable<Sending>
   }
 
   /** Properties of a Sending. */
@@ -424,7 +424,7 @@ export namespace identity {
     /**
      * Returns the IdentityService service client.
      */
-    getIdentityService(): IdentityService
+    getIdentityService: () => IdentityService
   }
 
   /** Builder for an RPC service server. */
@@ -433,7 +433,7 @@ export namespace identity {
      * Adds a IdentityService service implementation.
      * @param impl IdentityService service implementation
      */
-    addIdentityService(impl: IdentityService): ServerBuilder
+    addIdentityService: (impl: IdentityService) => ServerBuilder
   }
 
   /** Constructs a new IdentityService service. */
@@ -444,7 +444,7 @@ export namespace identity {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    register(request: RegisterRequest, metadata?: grpc.Metadata): Observable<RegisterResponse>
+    register: (request: RegisterRequest, metadata?: grpc.Metadata) => Observable<RegisterResponse>
 
     /**
      * Calls authenticate.
@@ -452,10 +452,10 @@ export namespace identity {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    authenticate(
+    authenticate: (
       request: AuthenticateRequest,
       metadata?: grpc.Metadata
-    ): Observable<AuthenticateResponse>
+    ) => Observable<AuthenticateResponse>
 
     /**
      * Calls verifyEmail.
@@ -463,10 +463,10 @@ export namespace identity {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    verifyEmail(
+    verifyEmail: (
       request: VerifyEmailRequest,
       metadata?: grpc.Metadata
-    ): Observable<VerifyEmailResponse>
+    ) => Observable<VerifyEmailResponse>
 
     /**
      * Calls resetPassword.
@@ -474,10 +474,10 @@ export namespace identity {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    resetPassword(
+    resetPassword: (
       request: ResetPasswordRequest,
       metadata?: grpc.Metadata
-    ): Observable<ResetPasswordResponse>
+    ) => Observable<ResetPasswordResponse>
 
     /**
      * Calls changePassword.
@@ -485,10 +485,10 @@ export namespace identity {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    changePassword(
+    changePassword: (
       request: ChangePasswordRequest,
       metadata?: grpc.Metadata
-    ): Observable<ChangePasswordResponse>
+    ) => Observable<ChangePasswordResponse>
 
     /**
      * Calls createProfile.
@@ -496,10 +496,10 @@ export namespace identity {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    createProfile(
+    createProfile: (
       request: CreateProfileRequest,
       metadata?: grpc.Metadata
-    ): Observable<CreateProfileResponse>
+    ) => Observable<CreateProfileResponse>
 
     /**
      * Calls getUsers.
@@ -507,7 +507,7 @@ export namespace identity {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    getUsers(request: GetUsersRequest, metadata?: grpc.Metadata): Observable<GetUsersResponse>
+    getUsers: (request: GetUsersRequest, metadata?: grpc.Metadata) => Observable<GetUsersResponse>
 
     /**
      * Calls updateProfile.
@@ -515,10 +515,10 @@ export namespace identity {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    updateProfile(
+    updateProfile: (
       request: UpdateProfileRequest,
       metadata?: grpc.Metadata
-    ): Observable<UpdateProfileResponse>
+    ) => Observable<UpdateProfileResponse>
   }
 
   /** Properties of an Email. */
@@ -859,7 +859,7 @@ export namespace files {
     /**
      * Returns the FilesService service client.
      */
-    getFilesService(): FilesService
+    getFilesService: () => FilesService
   }
 
   /** Builder for an RPC service server. */
@@ -868,7 +868,7 @@ export namespace files {
      * Adds a FilesService service implementation.
      * @param impl FilesService service implementation
      */
-    addFilesService(impl: FilesService): ServerBuilder
+    addFilesService: (impl: FilesService) => ServerBuilder
   }
 
   /** Constructs a new FilesService service. */
@@ -879,7 +879,7 @@ export namespace files {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    getFiles(request: GetFilesRequest, metadata?: grpc.Metadata): Observable<GetFilesResponse>
+    getFiles: (request: GetFilesRequest, metadata?: grpc.Metadata) => Observable<GetFilesResponse>
 
     /**
      * Calls createUpload.
@@ -887,10 +887,10 @@ export namespace files {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    createUpload(
+    createUpload: (
       request: CreateUploadRequest,
       metadata?: grpc.Metadata
-    ): Observable<CreateUploadResponse>
+    ) => Observable<CreateUploadResponse>
 
     /**
      * Calls confirmUpload.
@@ -898,10 +898,10 @@ export namespace files {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    confirmUpload(
+    confirmUpload: (
       request: ConfirmUploadRequest,
       metadata?: grpc.Metadata
-    ): Observable<ConfirmUploadResponse>
+    ) => Observable<ConfirmUploadResponse>
   }
 
   /** Properties of a FilesFilter. */
@@ -996,7 +996,7 @@ export namespace portfolio {
     /**
      * Returns the PortfolioService service client.
      */
-    getPortfolioService(): PortfolioService
+    getPortfolioService: () => PortfolioService
   }
 
   /** Builder for an RPC service server. */
@@ -1005,7 +1005,7 @@ export namespace portfolio {
      * Adds a PortfolioService service implementation.
      * @param impl PortfolioService service implementation
      */
-    addPortfolioService(impl: PortfolioService): ServerBuilder
+    addPortfolioService: (impl: PortfolioService) => ServerBuilder
   }
 
   /** Constructs a new PortfolioService service. */
@@ -1016,10 +1016,10 @@ export namespace portfolio {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    getPortfolio(
+    getPortfolio: (
       request: GetPortfolioRequest,
       metadata?: grpc.Metadata
-    ): Observable<GetPortfolioResponse>
+    ) => Observable<GetPortfolioResponse>
 
     /**
      * Calls createPortfolio.
@@ -1027,10 +1027,10 @@ export namespace portfolio {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    createPortfolio(
+    createPortfolio: (
       request: CreatePortfolioRequest,
       metadata?: grpc.Metadata
-    ): Observable<CreatePortfolioResponse>
+    ) => Observable<CreatePortfolioResponse>
 
     /**
      * Calls updatePortfolio.
@@ -1038,10 +1038,10 @@ export namespace portfolio {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    updatePortfolio(
+    updatePortfolio: (
       request: UpdatePortfolioRequest,
       metadata?: grpc.Metadata
-    ): Observable<UpdatePortfolioResponse>
+    ) => Observable<UpdatePortfolioResponse>
   }
 
   /** Properties of a PortfolioFilter. */
@@ -1160,7 +1160,7 @@ export namespace collaboration {
     /**
      * Returns the CollaborationService service client.
      */
-    getCollaborationService(): CollaborationService
+    getCollaborationService: () => CollaborationService
   }
 
   /** Builder for an RPC service server. */
@@ -1169,7 +1169,7 @@ export namespace collaboration {
      * Adds a CollaborationService service implementation.
      * @param impl CollaborationService service implementation
      */
-    addCollaborationService(impl: CollaborationService): ServerBuilder
+    addCollaborationService: (impl: CollaborationService) => ServerBuilder
   }
 
   /** Constructs a new CollaborationService service. */
@@ -1180,10 +1180,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    getCustomers(
+    getCustomers: (
       request: GetCustomersRequest,
       metadata?: grpc.Metadata
-    ): Observable<GetCustomersResponse>
+    ) => Observable<GetCustomersResponse>
 
     /**
      * Calls getSpecialists.
@@ -1191,10 +1191,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    getSpecialists(
+    getSpecialists: (
       request: GetSpecialistsRequest,
       metadata?: grpc.Metadata
-    ): Observable<GetSpecialistsResponse>
+    ) => Observable<GetSpecialistsResponse>
 
     /**
      * Calls getDiscussions.
@@ -1202,10 +1202,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    getDiscussions(
+    getDiscussions: (
       request: GetDiscussionsRequest,
       metadata?: grpc.Metadata
-    ): Observable<GetDiscussionsResponse>
+    ) => Observable<GetDiscussionsResponse>
 
     /**
      * Calls getChatDiscussions.
@@ -1213,10 +1213,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    getChatDiscussions(
+    getChatDiscussions: (
       request: GetDiscussionsRequest,
       metadata?: grpc.Metadata
-    ): Observable<GetDiscussionsResponse>
+    ) => Observable<GetDiscussionsResponse>
 
     /**
      * Calls updateSpecialist.
@@ -1224,10 +1224,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    updateSpecialist(
+    updateSpecialist: (
       request: UpdateSpecialistRequest,
       metadata?: grpc.Metadata
-    ): Observable<UpdateSpecialistResponse>
+    ) => Observable<UpdateSpecialistResponse>
 
     /**
      * Calls changeAccountType.
@@ -1235,10 +1235,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    changeAccountType(
+    changeAccountType: (
       request: ChangeAccountTypeRequest,
       metadata?: grpc.Metadata
-    ): Observable<ChangeAccountTypeResponse>
+    ) => Observable<ChangeAccountTypeResponse>
 
     /**
      * Calls createProject.
@@ -1246,10 +1246,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    createProject(
+    createProject: (
       request: CreateProjectRequest,
       metadata?: grpc.Metadata
-    ): Observable<CreateProjectResponse>
+    ) => Observable<CreateProjectResponse>
 
     /**
      * Calls updateProject.
@@ -1257,10 +1257,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    updateProject(
+    updateProject: (
       request: UpdateProjectRequest,
       metadata?: grpc.Metadata
-    ): Observable<UpdateProjectResponse>
+    ) => Observable<UpdateProjectResponse>
 
     /**
      * Calls getProjects.
@@ -1268,10 +1268,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    getProjects(
+    getProjects: (
       request: GetProjectsRequest,
       metadata?: grpc.Metadata
-    ): Observable<GetProjectsResponse>
+    ) => Observable<GetProjectsResponse>
 
     /**
      * Calls addProjectReply.
@@ -1279,10 +1279,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    addProjectReply(
+    addProjectReply: (
       request: AddProjectReplyRequest,
       metadata?: grpc.Metadata
-    ): Observable<AddProjectReplyResponse>
+    ) => Observable<AddProjectReplyResponse>
 
     /**
      * Calls rejectProjectReply.
@@ -1290,10 +1290,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    rejectProjectReply(
+    rejectProjectReply: (
       request: RejectProjectReplyRequest,
       metadata?: grpc.Metadata
-    ): Observable<RejectProjectReplyResponse>
+    ) => Observable<RejectProjectReplyResponse>
 
     /**
      * Calls confirmProjectReply.
@@ -1301,10 +1301,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    confirmProjectReply(
+    confirmProjectReply: (
       request: ConfirmProjectReplyRequest,
       metadata?: grpc.Metadata
-    ): Observable<ConfirmProjectReplyResponse>
+    ) => Observable<ConfirmProjectReplyResponse>
 
     /**
      * Calls getReplies.
@@ -1312,7 +1312,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    getReplies(request: GetRepliesRequest, metadata?: grpc.Metadata): Observable<GetRepliesResponse>
+    getReplies: (
+      request: GetRepliesRequest,
+      metadata?: grpc.Metadata
+    ) => Observable<GetRepliesResponse>
 
     /**
      * Calls addReplyMessage.
@@ -1320,10 +1323,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    addReplyMessage(
+    addReplyMessage: (
       request: AddReplyMessageRequest,
       metadata?: grpc.Metadata
-    ): Observable<AddReplyMessageResponse>
+    ) => Observable<AddReplyMessageResponse>
 
     /**
      * Calls changeReplyStatus.
@@ -1331,10 +1334,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    changeReplyStatus(
+    changeReplyStatus: (
       request: ChangeReplyStatusRequest,
       metadata?: grpc.Metadata
-    ): Observable<ChangeReplyStatusResponse>
+    ) => Observable<ChangeReplyStatusResponse>
 
     /**
      * Calls chooseSpecialist.
@@ -1342,10 +1345,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    chooseSpecialist(
+    chooseSpecialist: (
       request: ChooseSpecialistRequest,
       metadata?: grpc.Metadata
-    ): Observable<ChooseSpecialistResponse>
+    ) => Observable<ChooseSpecialistResponse>
 
     /**
      * Calls completeProject.
@@ -1353,10 +1356,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    completeProject(
+    completeProject: (
       request: CompleteProjectRequest,
       metadata?: grpc.Metadata
-    ): Observable<CompleteProjectResponse>
+    ) => Observable<CompleteProjectResponse>
 
     /**
      * Calls publishProject.
@@ -1364,10 +1367,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    publishProject(
+    publishProject: (
       request: PublishProjectRequest,
       metadata?: grpc.Metadata
-    ): Observable<PublishProjectResponse>
+    ) => Observable<PublishProjectResponse>
 
     /**
      * Calls getReviews.
@@ -1375,7 +1378,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    getReviews(request: GetReviewsRequest, metadata?: grpc.Metadata): Observable<GetReviewsResponse>
+    getReviews: (
+      request: GetReviewsRequest,
+      metadata?: grpc.Metadata
+    ) => Observable<GetReviewsResponse>
 
     /**
      * Calls addDiscussionMessage.
@@ -1383,10 +1389,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    addDiscussionMessage(
+    addDiscussionMessage: (
       request: AddDiscussionMessageRequest,
       metadata?: grpc.Metadata
-    ): Observable<AddDiscussionMessageResponse>
+    ) => Observable<AddDiscussionMessageResponse>
   }
 
   /** Properties of a ProjectsFilter. */
@@ -2282,7 +2288,7 @@ export namespace hits {
     /**
      * Returns the HitsService service client.
      */
-    getHitsService(): HitsService
+    getHitsService: () => HitsService
   }
 
   /** Builder for an RPC service server. */
@@ -2291,7 +2297,7 @@ export namespace hits {
      * Adds a HitsService service implementation.
      * @param impl HitsService service implementation
      */
-    addHitsService(impl: HitsService): ServerBuilder
+    addHitsService: (impl: HitsService) => ServerBuilder
   }
 
   /** Constructs a new HitsService service. */
@@ -2302,10 +2308,10 @@ export namespace hits {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    getCounters(
+    getCounters: (
       request: GetCountersRequest,
       metadata?: grpc.Metadata
-    ): Observable<GetCountersResponse>
+    ) => Observable<GetCountersResponse>
 
     /**
      * Calls getActivities.
@@ -2313,10 +2319,10 @@ export namespace hits {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    getActivities(
+    getActivities: (
       request: GetActivitiesRequest,
       metadata?: grpc.Metadata
-    ): Observable<GetActivitiesResponse>
+    ) => Observable<GetActivitiesResponse>
 
     /**
      * Calls trackActivity.
@@ -2324,10 +2330,10 @@ export namespace hits {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    trackActivity(
+    trackActivity: (
       request: TrackActivityRequest,
       metadata?: grpc.Metadata
-    ): Observable<TrackActivityResponse>
+    ) => Observable<TrackActivityResponse>
   }
 
   /** Properties of a CountersFilter. */
@@ -2431,7 +2437,7 @@ export namespace search {
     /**
      * Returns the SearchService service client.
      */
-    getSearchService(): SearchService
+    getSearchService: () => SearchService
   }
 
   /** Builder for an RPC service server. */
@@ -2440,7 +2446,7 @@ export namespace search {
      * Adds a SearchService service implementation.
      * @param impl SearchService service implementation
      */
-    addSearchService(impl: SearchService): ServerBuilder
+    addSearchService: (impl: SearchService) => ServerBuilder
   }
 
   /** Constructs a new SearchService service. */
@@ -2451,10 +2457,10 @@ export namespace search {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    searchProjects(
+    searchProjects: (
       request: SearchProjectsRequest,
       metadata?: grpc.Metadata
-    ): Observable<SearchProjectsResponse>
+    ) => Observable<SearchProjectsResponse>
 
     /**
      * Calls searchSpecialists.
@@ -2462,10 +2468,10 @@ export namespace search {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    searchSpecialists(
+    searchSpecialists: (
       request: SearchSpecialistsRequest,
       metadata?: grpc.Metadata
-    ): Observable<SearchSpecialistsResponse>
+    ) => Observable<SearchSpecialistsResponse>
   }
 
   /** Properties of a Search. */
