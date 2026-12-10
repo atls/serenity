@@ -1,3 +1,6 @@
+import type { AppContext }      from 'next/app'
+import type { AppInitialProps } from 'next/app'
+
 import { KratosClient }         from '@atls/next-identity-integration'
 import { KratosClientProvider } from '@atls/next-identity-integration'
 import App                      from 'next/app'
@@ -15,30 +18,30 @@ const clientContext = {
 }
 
 class AccountsApp extends App {
-  static async getInitialProps({ Component, ctx }: any): Promise<any> {
-    let props: any = {}
+  static async getInitialProps({
+    Component,
+    ctx,
+  }: AppContext): Promise<
+    AppInitialProps<Record<string, unknown>> & { accountUrl?: string; siteUrl?: string }
+  > {
+    const pageProps: Record<string, unknown> = (await Component.getInitialProps?.(ctx)) ?? {}
+    if (!ctx.req) return { ...pageProps, pageProps }
 
-    if (Component.getInitialProps) {
-      props = await Component.getInitialProps(ctx)
+    const { headers } = ctx.req
+    const forwardedHost = headers['x-forwarded-host'] || headers.host
+    const host =
+      (Array.isArray(forwardedHost) ? forwardedHost[0] : forwardedHost) || 'localhost:3002'
+    const forwardedProtocol = headers['x-forwarded-proto']
+    const protocol =
+      (Array.isArray(forwardedProtocol) ? forwardedProtocol[0] : forwardedProtocol) ||
+      (host.includes('localhost') || host.startsWith('127.0.0.1') ? 'http' : 'https')
+
+    return {
+      ...pageProps,
+      pageProps,
+      accountUrl: `${protocol}://${host.replace('accounts.', 'cabinet.')}`,
+      siteUrl: `${protocol}://${host.replace('accounts.', '')}`,
     }
-
-    if (!(process as any).browser) {
-      const forwardedHost = ctx.req.headers['x-forwarded-host'] || ctx.req.headers.host
-      const host = Array.isArray(forwardedHost)
-        ? forwardedHost[0]
-        : forwardedHost || 'localhost:3002'
-
-      const forwardedProtocol = ctx.req.headers['x-forwarded-proto']
-      const protocol = Array.isArray(forwardedProtocol)
-        ? forwardedProtocol[0]
-        : forwardedProtocol ||
-          (host.includes('localhost') || host.startsWith('127.0.0.1') ? 'http' : 'https')
-
-      props.accountUrl = `${protocol}://${host.replace('accounts.', 'cabinet.')}`
-      props.siteUrl = `${protocol}://${host.replace('accounts.', '')}`
-    }
-
-    return props
   }
 
   render() {
