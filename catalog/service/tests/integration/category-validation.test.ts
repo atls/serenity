@@ -12,7 +12,7 @@ import { join }                       from 'node:path'
 import { it }                         from 'node:test'
 import { fileURLToPath }              from 'node:url'
 
-import { ClientProxyFactory }         from '@nestjs/microservices'
+import { ClientGrpcProxy }            from '@nestjs/microservices'
 import { Transport }                  from '@nestjs/microservices'
 import { Test }                       from '@nestjs/testing'
 import { status }                     from '@grpc/grpc-js'
@@ -52,8 +52,8 @@ it('returns protobuf field errors without invoking the command and preserves oth
     controllers: [CategoryController],
     providers: [{ provide: CategoryService, useValue: { create } }],
   }).compile()
-  const app = module.createNestMicroservice(options, { logger: false })
-  const proxy = ClientProxyFactory.create(options)
+  const app = module.createNestMicroservice({ ...options, logger: false })
+  const proxy = new ClientGrpcProxy(options.options)
   t.after(async () => {
     proxy.close()
     await app.close()
