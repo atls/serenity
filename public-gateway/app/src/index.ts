@@ -82,6 +82,8 @@ const useOptionalOathkeeperAuth = (middleware: OathkeeperIdentityMiddleware) =>
 const bootstrap = async () => {
   const app = await NestFactory.create(ApplicationModule)
 
+  app.enableCors()
+
   if (process.env.NODE_ENV !== 'production') {
     app.use(useOptionalOathkeeperAuth(app.get(OathkeeperIdentityMiddleware)))
   }
