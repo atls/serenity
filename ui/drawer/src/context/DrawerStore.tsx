@@ -1,4 +1,4 @@
-import { EventEmitter } from 'node:events'
+import { EventEmitter } from 'eventemitter3'
 
 export class DrawerStore extends EventEmitter {
   private drawers: Map<string, boolean> = new Map()
