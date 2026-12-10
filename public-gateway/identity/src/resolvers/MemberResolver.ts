@@ -1,15 +1,16 @@
-import { Injectable }    from '@nestjs/common'
-import { map }           from 'rxjs'
+import type { ClientGrpc } from '@nestjs/microservices'
 
-import { ResolveField }  from '@nestjs/graphql'
-import { Resolver }      from '@nestjs/graphql'
-import { Root }          from '@nestjs/graphql'
-import { Client }        from '@nestjs/microservices'
-import { ClientGrpc }    from '@nestjs/microservices'
-import { clientOptions } from '@protos/collaboration'
-import { collaboration } from '@protos/interfaces'
+import { Injectable }      from '@nestjs/common'
+import { ResolveField }    from '@nestjs/graphql'
+import { Resolver }        from '@nestjs/graphql'
+import { Root }            from '@nestjs/graphql'
+import { Client }          from '@nestjs/microservices'
+import { map }             from 'rxjs'
 
-import { User }          from '../types/index.js'
+import { clientOptions }   from '@protos/collaboration'
+import { collaboration }   from '@protos/interfaces'
+
+import { User }            from '../types/index.js'
 
 @Injectable()
 @Resolver((of) => User)

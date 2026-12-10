@@ -1,11 +1,12 @@
-import { Injectable }     from '@nestjs/common'
-import { NestMiddleware } from '@nestjs/common'
-import { OnModuleInit }   from '@nestjs/common'
+import type { ClientGrpc } from '@nestjs/microservices'
 
-import { Client }         from '@nestjs/microservices'
-import { ClientGrpc }     from '@nestjs/microservices'
-import { clientOptions }  from '@protos/hits'
-import { hits }           from '@protos/interfaces'
+import { Injectable }      from '@nestjs/common'
+import { NestMiddleware }  from '@nestjs/common'
+import { OnModuleInit }    from '@nestjs/common'
+import { Client }          from '@nestjs/microservices'
+
+import { clientOptions }   from '@protos/hits'
+import { hits }            from '@protos/interfaces'
 
 const lastActivity: Map<string, number> = new Map()
 

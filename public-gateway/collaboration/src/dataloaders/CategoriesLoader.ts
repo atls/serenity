@@ -1,11 +1,12 @@
+import type { ClientGrpc }  from '@nestjs/microservices'
+
+import { NestDataLoader }   from '@atls/nestjs-dataloader'
 import { Injectable }       from '@nestjs/common'
 import { OnModuleInit }     from '@nestjs/common'
+import { Client }           from '@nestjs/microservices'
 import { map }              from 'rxjs'
 import DataLoader           from 'dataloader'
 
-import { NestDataLoader }   from '@atls/nestjs-dataloader'
-import { Client }           from '@nestjs/microservices'
-import { ClientGrpc }       from '@nestjs/microservices'
 import { clientOptions }    from '@protos/catalog'
 import { catalog }          from '@protos/interfaces'
 

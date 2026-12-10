@@ -1,5 +1,6 @@
 import { Field }            from '@nestjs/graphql'
 import { ObjectType }       from '@nestjs/graphql'
+
 import { Discussion }       from '@public-gateway/collaboration'
 import { Project }          from '@public-gateway/collaboration'
 import { Reply }            from '@public-gateway/collaboration'
@@ -24,7 +25,7 @@ export class User {
   portfolio: Portfolio[]
 
   @Field((type) => SpecialistMember, { nullable: true })
-  member: SpecialistMember
+  member?: SpecialistMember | null
 
   @Field((type) => [Project])
   projects: Project[]

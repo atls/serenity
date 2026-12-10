@@ -1,15 +1,16 @@
-import { Injectable }    from '@nestjs/common'
-import { OnModuleInit }  from '@nestjs/common'
-import { map }           from 'rxjs'
+import type { ClientGrpc } from '@nestjs/microservices'
 
-import { Context }       from '@nestjs/graphql'
-import { Query }         from '@nestjs/graphql'
-import { Client }        from '@nestjs/microservices'
-import { ClientGrpc }    from '@nestjs/microservices'
-import { clientOptions } from '@protos/identity'
-import { identity }      from '@protos/interfaces'
+import { Injectable }      from '@nestjs/common'
+import { OnModuleInit }    from '@nestjs/common'
+import { Context }         from '@nestjs/graphql'
+import { Query }           from '@nestjs/graphql'
+import { Client }          from '@nestjs/microservices'
+import { map }             from 'rxjs'
 
-import { User }          from '../types/index.js'
+import { clientOptions }   from '@protos/identity'
+import { identity }        from '@protos/interfaces'
+
+import { User }            from '../types/index.js'
 
 @Injectable()
 export class IdentityQueries implements OnModuleInit {

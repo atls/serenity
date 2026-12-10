@@ -1,13 +1,14 @@
-import { Injectable }     from '@nestjs/common'
-import { OnModuleInit }   from '@nestjs/common'
-import { map }            from 'rxjs'
-import DataLoader         from 'dataloader'
+import type { ClientGrpc } from '@nestjs/microservices'
 
-import { NestDataLoader } from '@atls/nestjs-dataloader'
-import { Client }         from '@nestjs/microservices'
-import { ClientGrpc }     from '@nestjs/microservices'
-import { portfolio }      from '@protos/interfaces'
-import { clientOptions }  from '@protos/portfolio'
+import { NestDataLoader }  from '@atls/nestjs-dataloader'
+import { Injectable }      from '@nestjs/common'
+import { OnModuleInit }    from '@nestjs/common'
+import { Client }          from '@nestjs/microservices'
+import { map }             from 'rxjs'
+import DataLoader          from 'dataloader'
+
+import { portfolio }       from '@protos/interfaces'
+import { clientOptions }   from '@protos/portfolio'
 
 @Injectable()
 export class PortfolioLoader implements NestDataLoader, OnModuleInit {

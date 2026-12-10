@@ -1,13 +1,14 @@
-import { Injectable }     from '@nestjs/common'
-import { OnModuleInit }   from '@nestjs/common'
-import { map }            from 'rxjs'
-import DataLoader         from 'dataloader'
+import type { ClientGrpc } from '@nestjs/microservices'
 
-import { NestDataLoader } from '@atls/nestjs-dataloader'
-import { Client }         from '@nestjs/microservices'
-import { ClientGrpc }     from '@nestjs/microservices'
-import { clientOptions }  from '@protos/collaboration'
-import { collaboration }  from '@protos/interfaces'
+import { NestDataLoader }  from '@atls/nestjs-dataloader'
+import { Injectable }      from '@nestjs/common'
+import { OnModuleInit }    from '@nestjs/common'
+import { Client }          from '@nestjs/microservices'
+import { map }             from 'rxjs'
+import DataLoader          from 'dataloader'
+
+import { clientOptions }   from '@protos/collaboration'
+import { collaboration }   from '@protos/interfaces'
 
 @Injectable()
 export class ReplyLoader implements NestDataLoader, OnModuleInit {
