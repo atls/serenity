@@ -26,7 +26,7 @@ export class User extends AggregateRoot implements UserProperties {
 
   credentials: Credentials
 
-  profile: Profile
+  profile?: Profile
 
   static async register(id: string, email: Email, credentials: Credentials): Promise<User> {
     const user = new User(id)
@@ -70,29 +70,29 @@ export class User extends AggregateRoot implements UserProperties {
   }
 
   public createProfile(profile: Profile) {
-    if (!(this.profile && this.profile.type)) {
+    if (!this.profile) {
       this.when(new ProfileCreated(this.id, profile))
     }
   }
 
   public changeProfilePhoto(photo: Photo) {
-    this.profile.changePhoto(photo)
+    this.requireProfile().changePhoto(photo)
   }
 
   public changeProfilePersonalInformation(personalInformation: PersonalInformation) {
-    this.profile.changePersonalInformation(personalInformation)
+    this.requireProfile().changePersonalInformation(personalInformation)
   }
 
   public changeProfileContactInformation(contactInformation: ContactInformation) {
-    this.profile.changeContactInformation(contactInformation)
+    this.requireProfile().changeContactInformation(contactInformation)
   }
 
   public changeAddress(address: Address) {
-    this.profile.changeAddress(address)
+    this.requireProfile().changeAddress(address)
   }
 
   public changeWebsite(website: string) {
-    this.profile.changeWebsite(website)
+    this.requireProfile().changeWebsite(website)
   }
 
   protected whenUserRegistered(event: UserRegistered): void {
@@ -110,5 +110,10 @@ export class User extends AggregateRoot implements UserProperties {
 
   protected whenProfileCreated(event: ProfileCreated): void {
     this.profile = event.profile
+  }
+
+  private requireProfile(): Profile {
+    if (!this.profile) throw new Error('User profile has not been created')
+    return this.profile
   }
 }

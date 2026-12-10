@@ -24,7 +24,7 @@ export class KratosService {
   async whoami(session: string): Promise<Identity> {
     const response = await this.client.toSession(undefined, `ory_kratos_session=${session}`)
 
-    return response.data?.identity
+    return response.data.identity
   }
 
   async getProfile(id: string): Promise<Identity> {

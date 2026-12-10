@@ -22,7 +22,7 @@ export const Login = ({ intl }: { intl: IntlShape }) => (
         as='form'
         width={400}
         mx={[32, 0]}
-        onSubmit={(event: React.FormEvent<HTMLFormElement>) => {
+        onSubmit={(event: React.SubmitEvent<HTMLFormElement>) => {
           event.preventDefault()
           onSubmit({ method: 'password' })
         }}

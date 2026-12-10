@@ -58,7 +58,7 @@ const resolveDestination = (
     if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
       return parsed.toString()
     }
-  } catch (error) {
+  } catch {
     if (destination.startsWith('/')) {
       return destination
     }
@@ -82,7 +82,7 @@ const hasSession = async (cookie: string) => {
     })
 
     return response.ok
-  } catch (error) {
+  } catch {
     return false
   }
 }

@@ -17,7 +17,9 @@ function RegistrationFallback() {
   const { isValid, flow } = useFlow()
   const router = useRouter()
   useEffect(() => {
-    if (isValid && !flow?.return_to) void router.push('/profile/settings')
+    if (isValid && !flow?.return_to) {
+      router.push('/profile/settings').catch(() => undefined)
+    }
   }, [isValid, flow, router])
   return null
 }

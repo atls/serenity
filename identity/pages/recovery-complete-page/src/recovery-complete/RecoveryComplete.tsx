@@ -11,7 +11,7 @@ import { Text }           from '@ui/text'
 
 import messages           from './messages.js'
 
-export const RecoveryComplete = ({ intl, siteUrl }: { intl: IntlShape; siteUrl: string }) => (
+export const RecoveryComplete = ({ intl, siteUrl }: { intl: IntlShape; siteUrl?: string }) => (
   <Box width={400} mx={[32, 0]}>
     <Column>
       <Layout>

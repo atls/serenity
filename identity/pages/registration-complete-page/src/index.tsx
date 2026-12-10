@@ -3,7 +3,9 @@ import React                        from 'react'
 import { RegistrationCompletePage } from './RegistrationCompletePage.js'
 import { Seo }                      from './Seo.js'
 
-export default class Page extends React.Component {
+export default class Page extends React.Component<
+  React.ComponentProps<typeof RegistrationCompletePage>
+> {
   static async getInitialProps(context: {
     req?: { headers: Record<string, Array<string> | string | undefined> }
   }) {
@@ -25,7 +27,7 @@ export default class Page extends React.Component {
     return (
       <>
         <Seo />
-        <RegistrationCompletePage {...(this as any).props} />
+        <RegistrationCompletePage {...this.props} />
       </>
     )
   }

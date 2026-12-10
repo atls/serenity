@@ -17,8 +17,8 @@ export const RegistrationComplete = ({
   siteUrl,
 }: {
   intl: IntlShape
-  accountUrl: string
-  siteUrl: string
+  accountUrl?: string
+  siteUrl?: string
 }) => (
   <Box width={400} mx={[32, 0]}>
     <Column>
