@@ -11,12 +11,24 @@ export class DiscussionQueriesController {
   ) {}
 
   @GrpcMethod('CollaborationService', 'getDiscussions')
-  getDiscussions({ filters, pager }) {
+  getDiscussions({
+    filters,
+    pager,
+  }: {
+    filters?: Parameters<DiscussionQueriesService['findAll']>[1]
+    pager?: Parameters<DiscussionQueriesService['findAll']>[0]
+  }) {
     return this.discussionService.findAll(pager, filters)
   }
 
   @GrpcMethod('CollaborationService', 'getChatDiscussions')
-  getChatDiscussions({ filters, pager }) {
+  getChatDiscussions({
+    filters,
+    pager,
+  }: {
+    filters?: Parameters<DiscussionQueriesService['findAll']>[1]
+    pager?: Parameters<DiscussionQueriesService['findAll']>[0]
+  }) {
     return this.discussionService.findChatAll(pager, filters)
   }
 }

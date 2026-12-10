@@ -9,7 +9,13 @@ export class ReplyQueriesController {
   constructor(@Inject(ReplyQueriesService) private readonly replyService: ReplyQueriesService) {}
 
   @GrpcMethod('CollaborationService', 'getReplies')
-  getReplies({ filters, pager }) {
+  getReplies({
+    filters,
+    pager,
+  }: {
+    filters?: Parameters<ReplyQueriesService['findAll']>[1]
+    pager?: Parameters<ReplyQueriesService['findAll']>[0]
+  }) {
     return this.replyService.findAll(pager, filters)
   }
 }
