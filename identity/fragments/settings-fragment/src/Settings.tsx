@@ -1,17 +1,19 @@
-import { FlowNode }   from '@atls/next-identity-integration'
-import { FlowSubmit } from '@atls/next-identity-integration'
-import React          from 'react'
+import type { IntlShape } from 'react-intl'
 
-import { Button }     from '@ui/button'
-import { Input }      from '@ui/input'
-import { Box }        from '@ui/layout'
-import { Column }     from '@ui/layout'
-import { Layout }     from '@ui/layout'
-import { Text }       from '@ui/text'
+import { FlowNode }       from '@atls/next-identity-integration'
+import { FlowSubmit }     from '@atls/next-identity-integration'
+import React              from 'react'
 
-import messages       from './messages.js'
+import { Button }         from '@ui/button'
+import { Input }          from '@ui/input'
+import { Box }            from '@ui/layout'
+import { Column }         from '@ui/layout'
+import { Layout }         from '@ui/layout'
+import { Text }           from '@ui/text'
 
-export const Settings = ({ intl }: any) => (
+import messages           from './messages.js'
+
+export const Settings = ({ intl }: { intl: IntlShape }) => (
   <Box width={400} mx={[32, 0]}>
     <Column>
       <Layout>

@@ -1,3 +1,5 @@
+import type { IntlShape }   from 'react-intl'
+
 import { FlowNode }         from '@atls/next-identity-integration'
 import { FlowSubmit }       from '@atls/next-identity-integration'
 import { FlowNodeMessages } from '@atls/next-identity-integration'
@@ -21,7 +23,7 @@ interface Message {
   text: string
 }
 
-export const Registration = ({ intl }: any) => {
+export const Registration = ({ intl }: { intl: IntlShape }) => {
   const [password, setPassword] = useState<string>('')
   const [confirmPassword, setConfirmPassword] = useState<string>('')
   const [message, setMessage] = useState<Message | null>(null)

@@ -1,14 +1,18 @@
-import React            from 'react'
+import type { IntlShape }        from 'react-intl'
 
-import { Button }       from '@ui/button'
-import { SwitchButton } from '@ui/button'
-import { Input }        from '@ui/input'
-import { Box }          from '@ui/layout'
-import { Column }       from '@ui/layout'
-import { Layout }       from '@ui/layout'
-import { Text }         from '@ui/text'
+import type { useSignUpProfile } from './useSignUpProfile.js'
 
-import messages         from './messages.js'
+import React                     from 'react'
+
+import { Button }                from '@ui/button'
+import { SwitchButton }          from '@ui/button'
+import { Input }                 from '@ui/input'
+import { Box }                   from '@ui/layout'
+import { Column }                from '@ui/layout'
+import { Layout }                from '@ui/layout'
+import { Text }                  from '@ui/text'
+
+import messages                  from './messages.js'
 
 export const SignUpProfile = ({
   intl,
@@ -20,7 +24,7 @@ export const SignUpProfile = ({
   onChangeFirstName,
   onChangeLastName,
   onCreate,
-}: any) => (
+}: ReturnType<typeof useSignUpProfile> & { intl: IntlShape }) => (
   <Box width={400} mx={[32, 0]}>
     <Column>
       <Layout>
@@ -44,7 +48,7 @@ export const SignUpProfile = ({
         <Input
           placeholder={intl.formatMessage(messages.firstName)}
           value={firstName}
-          invalid={errors.firstName}
+          invalid={Boolean(errors.firstName)}
           onChange={onChangeFirstName}
           onEnter={onCreate}
         />
@@ -65,7 +69,7 @@ export const SignUpProfile = ({
         <Input
           placeholder={intl.formatMessage(messages.lastName)}
           value={lastName}
-          invalid={errors.lastName}
+          invalid={Boolean(errors.lastName)}
           onChange={onChangeLastName}
           onEnter={onCreate}
         />
