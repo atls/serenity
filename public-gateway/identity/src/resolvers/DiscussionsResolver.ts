@@ -1,4 +1,5 @@
 import type { ClientGrpc } from '@nestjs/microservices'
+import type { identity }   from '@protos/interfaces'
 
 import { Injectable }      from '@nestjs/common'
 import { OnModuleInit }    from '@nestjs/common'
@@ -24,11 +25,11 @@ export class DiscussionsResolver implements OnModuleInit {
   @ResolveField()
   discussions(
     @Root()
-    user: any
+    user: identity.User & { id: string }
   ) {
-    const filters: any = {}
+    const filters: collaboration.DiscussionsFilter = {}
 
-    if (user.profile.type === 'specialist') {
+    if (user.profile?.type === 'specialist') {
       filters.specialistId = [user.id]
     } else {
       filters.customerId = [user.id]
@@ -36,7 +37,7 @@ export class DiscussionsResolver implements OnModuleInit {
 
     return this.collaborationService
       .getChatDiscussions({ filters })
-      .pipe(map((data: any) => data.rows))
+      .pipe(map((data) => data.rows ?? []))
   }
 
   onModuleInit() {

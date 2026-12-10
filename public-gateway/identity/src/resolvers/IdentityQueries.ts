@@ -23,7 +23,7 @@ export class IdentityQueries implements OnModuleInit {
   me(@Context('user') user: string) {
     return this.identityService
       .getUsers({ filters: { id: [user] } })
-      .pipe(map((data) => (data as any).rows[0]))
+      .pipe(map((data) => data.rows?.[0] ?? null))
   }
 
   onModuleInit() {

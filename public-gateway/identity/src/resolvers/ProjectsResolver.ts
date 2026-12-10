@@ -26,13 +26,13 @@ export class ProjectsResolver implements OnModuleInit {
   @ResolveField()
   projects(
     @Root()
-    user: any,
+    user: User,
     @Args({ name: 'id', nullable: true, type: () => ID })
     id: string
   ) {
     return this.collaborationService
       .getProjects({ filters: { customerId: [user.id], id: id ? [id] : null } })
-      .pipe(map((data: any) => data.rows))
+      .pipe(map((data) => data.rows ?? []))
   }
 
   onModuleInit() {

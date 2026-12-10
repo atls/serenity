@@ -26,7 +26,7 @@ export class RepliesResolver implements OnModuleInit {
   @ResolveField()
   replies(
     @Root()
-    user: any,
+    user: User,
     @Args({ name: 'id', nullable: true, type: () => ID })
     id: string,
     @Args({ name: 'projectId', nullable: true, type: () => ID })
@@ -40,7 +40,7 @@ export class RepliesResolver implements OnModuleInit {
           projectId: projectId ? [projectId] : null,
         },
       })
-      .pipe(map((data: any) => data.rows))
+      .pipe(map((data) => data.rows ?? []))
   }
 
   onModuleInit() {

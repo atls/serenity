@@ -1,8 +1,10 @@
 import type { ClientGrpc } from '@nestjs/microservices'
+import type { identity }   from '@protos/interfaces'
 
 import { Injectable }      from '@nestjs/common'
 import { OnModuleInit }    from '@nestjs/common'
 import { ResolveField }    from '@nestjs/graphql'
+import { Root }            from '@nestjs/graphql'
 import { Resolver }        from '@nestjs/graphql'
 import { Client }          from '@nestjs/microservices'
 import { map }             from 'rxjs'
@@ -21,14 +23,14 @@ export class ProfilePhotoResolver implements OnModuleInit {
   private filesService: files.FilesService
 
   @ResolveField()
-  photo(profile: any) {
+  photo(@Root() profile: identity.Profile) {
     if (!profile.photo?.id) {
       return null
     }
 
     return this.filesService
       .getFiles({ filters: { id: [profile.photo.id] } })
-      .pipe(map((data) => (data as any).rows[0]))
+      .pipe(map((data) => data.rows?.[0] ?? null))
   }
 
   onModuleInit() {

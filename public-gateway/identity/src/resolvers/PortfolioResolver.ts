@@ -26,13 +26,13 @@ export class PortfolioResolver implements OnModuleInit {
   @ResolveField()
   portfolio(
     @Root()
-    user: any,
+    user: User,
     @Args({ name: 'id', nullable: true, type: () => ID })
     id: string
   ) {
     return this.portfolioService
       .getPortfolio({ filters: { userId: [user.id], id: id ? [id] : null } })
-      .pipe(map((data: any) => data.rows))
+      .pipe(map((data) => data.rows ?? []))
   }
 
   onModuleInit() {

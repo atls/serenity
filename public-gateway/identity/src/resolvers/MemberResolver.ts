@@ -23,11 +23,11 @@ export class MemberResolver {
   @ResolveField()
   member(
     @Root()
-    user: any
+    user: User
   ) {
     return this.collaborationService
       .getSpecialists({ filters: { id: [user.id] } })
-      .pipe(map((data: any) => data.rows[0]))
+      .pipe(map((data) => data.rows?.[0] ?? null))
   }
 
   onModuleInit() {
