@@ -1,23 +1,23 @@
 import { defineMessages } from 'react-intl'
 
-import { name }           from '../package.json'
+import metadata from '../package.json' with { type: 'json' }
 
 export default defineMessages({
   selection: {
-    id: `${name}.selection`,
+    id: `${metadata.name}.selection`,
     defaultMessage: 'Выбор исполнителя',
   },
   selectionDescription: {
-    id: `${name}.selection_description`,
+    id: `${metadata.name}.selection_description`,
     defaultMessage:
       'Нажимая кнопку «Назначить исполнителем» вы подтверждаете свое согласие на сотрудничество с Викторией. По итогу работы можно будет оставить свой отзыв.',
   },
   cancel: {
-    id: `${name}.cancel`,
+    id: `${metadata.name}.cancel`,
     defaultMessage: 'Отмена',
   },
   assign: {
-    id: `${name}.assign`,
+    id: `${metadata.name}.assign`,
     defaultMessage: 'Назначить исполнителем',
   },
 })

@@ -1,3 +1,4 @@
+import type { IntlShape } from 'react-intl'
 import React      from 'react'
 
 import { Layout } from '@ui/layout'
@@ -10,7 +11,7 @@ import Projects   from '@site/projects-fragment'
 
 import messages   from './messages.js'
 
-export const ProjectsPage = ({ intl, activeCategory, selectCategory }) => (
+export const ProjectsPage = ({ intl, activeCategory, selectCategory }: { intl: IntlShape; activeCategory: string; selectCategory: (id: string) => void }) => (
   <>
     <Navigation />
     <Catalog />

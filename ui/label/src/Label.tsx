@@ -1,3 +1,5 @@
+import { createElement, forwardRef } from 'react'
+import type { ComponentProps, ComponentRef } from 'react'
 import { typography } from 'styled-system'
 import { switchProp } from 'styled-tools'
 
@@ -32,27 +34,22 @@ const size = switchProp('size', () => ({
   },
 }))
 
-const Label = Object.assign(
-  styled.div<LabelProps>(
+const BaseLabel = styled.div<LabelProps>(
     () => ({
       display: 'flex',
       alignItems: 'center',
-      textTransform: 'uppercase',
+      textTransform: 'uppercase' as const,
       lineHeight: 1,
-      whiteSpace: 'nowrap',
+      whiteSpace: 'nowrap' as const,
     }),
     typography,
     color,
     size
-  ),
-  {
-    defaultProps: {
-      color: 'black',
-      size: 'normal',
-      fontFamily: 'primary',
-      fontWeight: 'bold',
-    },
-  }
+  )
+
+const Label = forwardRef<ComponentRef<typeof BaseLabel>, ComponentProps<typeof BaseLabel>>(
+  ({ color = 'black', size = 'normal', fontFamily = 'primary', fontWeight = 'bold', ...props }, ref) =>
+    createElement(BaseLabel, { ...props, color, size, fontFamily, fontWeight, ref })
 )
 
 export { Label }
