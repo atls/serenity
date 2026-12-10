@@ -26,7 +26,9 @@ export const SignUpProfile = ({
   onCreate,
 }: ReturnType<typeof useSignUpProfile> & { intl: IntlShape }) => {
   const submit = () => {
-    onCreate().catch(() => undefined)
+    onCreate().catch((error: unknown) => {
+      window.reportError(error)
+    })
   }
   return (
     <Box width={400} mx={[32, 0]}>
