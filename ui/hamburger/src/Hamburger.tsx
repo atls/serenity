@@ -18,7 +18,7 @@ const Container = styled.div(() => ({
   top: 0,
   zIndex: 15,
   padding: '28px',
-  boxSizing: 'border-box',
+  boxSizing: 'border-box' as const,
   width: '56px',
   height: '56px',
   '&:hover': {
@@ -37,7 +37,7 @@ const Burger = styled.div<BurgerProps>(
     transition:
       'transform 1s cubic-bezier(0.23, 1, 0.32, 1), color 1s cubic-bezier(0.23, 1, 0.32, 1)',
     transform: 'translateZ(0)',
-    boxSizing: 'border-box',
+    boxSizing: 'border-box' as const,
   }),
   switchProp('color', () => ({
     alto: {
@@ -54,7 +54,7 @@ const Line = styled.div<LineProps>(
     width: '100%',
     height: '2px',
     top: '50%',
-    position: 'absolute',
+    position: 'absolute' as const,
     marginTop: '-0.75px',
     transform: 'translateY(-3.75px) translateZ(0)',
     transition:
