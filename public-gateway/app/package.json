@@ -43,6 +43,6 @@
     "@public-gateway/portfolio": "0.0.0",
     "@public-gateway/search": "0.0.0",
     "@types/node": "22.13.10",
-    "typescript": "5.5.4"
+    "typescript": "5.9.3"
   }
 }

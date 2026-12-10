@@ -30,6 +30,6 @@
     "@catalog/domain": "0.1.1",
     "@protos/common": "workspace:^",
     "@types/node": "12.12.14",
-    "typescript": "5.5.4"
+    "typescript": "5.9.3"
   }
 }

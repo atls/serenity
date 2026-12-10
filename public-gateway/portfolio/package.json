@@ -23,7 +23,7 @@
     "@nestjs/graphql": "13.4.2",
     "@types/node": "22.13.10",
     "graphql": "16.14.2",
-    "typescript": "5.5.4"
+    "typescript": "5.9.3"
   },
   "peerDependencies": {
     "@nestjs/core": "*",

@@ -5,8 +5,7 @@
   "type": "module",
   "main": "src/index.ts",
   "dependencies": {
-    "@nestjs/common": "11.1.27",
-    "uuid": "3.4.0"
+    "@nestjs/common": "11.1.27"
   },
   "peerDependencies": {
     "@nestjs/common": "*"
