@@ -435,9 +435,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@atls/nestjs-gcs-client@npm:0.1.2":
-  version: 0.1.2
-  resolution: "@atls/nestjs-gcs-client@npm:0.1.2"
+"@atls/nestjs-gcs-client@npm:0.1.4":
+  version: 0.1.4
+  resolution: "@atls/nestjs-gcs-client@npm:0.1.4"
   dependencies:
     "@google-cloud/storage": "npm:7.14.0"
   peerDependencies:
@@ -445,7 +445,7 @@ __metadata:
     "@nestjs/core": 11
     reflect-metadata: ^0.2
     rxjs: ^7
-  checksum: 10/128333970d3054b02e945a12bf3cbde488b17f91c1dcdff991d61e9e08dea506ed20263041d7df750713e70b71d6463edd282b434707eda1573d212dda8e9931
+  checksum: 10/b3c4f8e92d246b350065046e118b2ba13bfd23782828a1a92bb979eeec75f1c78c19cb157198a2b014e7d25e1cb1dff7ee4ca09c3f60ce45994c3d67a1eae755
   languageName: node
   linkType: hard
 
@@ -468,9 +468,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@atls/nestjs-oathkeeper@npm:0.1.1":
-  version: 0.1.1
-  resolution: "@atls/nestjs-oathkeeper@npm:0.1.1"
+"@atls/nestjs-oathkeeper@npm:0.1.4":
+  version: 0.1.4
+  resolution: "@atls/nestjs-oathkeeper@npm:0.1.4"
   dependencies:
     "@ory/oathkeeper-client-fetch": "npm:26.2.0"
   peerDependencies:
@@ -478,13 +478,13 @@ __metadata:
     "@nestjs/core": 11
     reflect-metadata: 0.2
     rxjs: 7
-  checksum: 10/2084f927472e9fe10f59c9a181ba5be0d2d33cfbf4a0fcaa50b5a6407ef3a33417b45042c3c4216393fa4a3fdd5cf78e53e49acfecfe0a9c3758e9818e5154ec
+  checksum: 10/1b1d9a890bf1af407837846dfe6fb3529079c3b9699930e7f220f56e22047b8190039eab40104c55b1c3e1d7a1bd3c67a867dab70c669d52f1a02675a521bb48
   languageName: node
   linkType: hard
 
-"@atls/nestjs-s3-client@npm:0.0.5":
-  version: 0.0.5
-  resolution: "@atls/nestjs-s3-client@npm:0.0.5"
+"@atls/nestjs-s3-client@npm:0.0.7":
+  version: 0.0.7
+  resolution: "@atls/nestjs-s3-client@npm:0.0.7"
   dependencies:
     "@aws-sdk/client-s3": "npm:^3.363.0"
     "@aws-sdk/credential-providers": "npm:^3.363.0"
@@ -495,21 +495,21 @@ __metadata:
     "@nestjs/core": 11
     reflect-metadata: ^0.2
     rxjs: ^7
-  checksum: 10/63c0521bf76515fa6ada5fa3fcf37f6dccaa9cf95529764b05b5952d299100c92af70e9f48247615baca3081927871686844d93c9827d3a2c1f1a3eacc73f9c7
+  checksum: 10/38cda92fc8a2252a4bb14d5284dde30074d120b9615e69c12c2b24c74152a4e23fb93b30cabd09fef89b79d32736e302a142030efba9bd37764c227ebf7d073d
   languageName: node
   linkType: hard
 
-"@atls/nestjs-signed-url@npm:0.6.4":
-  version: 0.6.4
-  resolution: "@atls/nestjs-signed-url@npm:0.6.4"
+"@atls/nestjs-signed-url@npm:0.6.7":
+  version: 0.6.7
+  resolution: "@atls/nestjs-signed-url@npm:0.6.7"
   dependencies:
-    "@atls/nestjs-s3-client": "npm:0.0.5"
+    "@atls/nestjs-s3-client": "npm:0.0.7"
   peerDependencies:
     "@nestjs/common": 11
     "@nestjs/core": 11
     reflect-metadata: 0.2
     rxjs: 7
-  checksum: 10/f2a2b725ccc5abca113048cec1b2d73ba385c0b2506cda2cbaa8ef61d8beea1e65a3edf97e279c5ddbb5ce9225ea22764d977dfc2ead13eb740887cbc4807084
+  checksum: 10/fb57b89bd981adce5bcb272872d1fc4a9b8afda3408bc5f27f8f097e8470a8b66b75a8a4bdcead20a8d898af7b33020deb73e33d1611abe347f24f9fe88904ee
   languageName: node
   linkType: hard
 
@@ -3468,8 +3468,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@files/application@workspace:files/application"
   dependencies:
-    "@atls/nestjs-gcs-client": "npm:0.1.2"
-    "@atls/nestjs-signed-url": "npm:0.6.4"
+    "@atls/nestjs-gcs-client": "npm:0.1.4"
+    "@atls/nestjs-signed-url": "npm:0.6.7"
     "@files/domain": "workspace:0.0.2"
     "@files/persistence": "workspace:0.0.2"
     "@mikro-orm/core": "npm:7.2.13"
@@ -6605,7 +6605,7 @@ __metadata:
     "@apollo/server": "npm:5.5.4"
     "@as-integrations/express5": "npm:1.1.2"
     "@atls/nestjs-dataloader": "npm:0.0.14"
-    "@atls/nestjs-oathkeeper": "npm:0.1.1"
+    "@atls/nestjs-oathkeeper": "npm:0.1.4"
     "@grpc/grpc-js": "npm:^1.5.3"
     "@grpc/proto-loader": "npm:0.5.5"
     "@nestjs/apollo": "npm:13.4.5"
@@ -7467,7 +7467,7 @@ __metadata:
     "@apollo/client": "npm:3.14.1"
     "@apollo/link-error": "npm:^2.0.0-beta.3"
     "@apollo/react-ssr": "npm:4.0.0"
-    "@atls/nestjs-oathkeeper": "npm:0.1.1"
+    "@atls/nestjs-oathkeeper": "npm:0.1.4"
     "@atls/next-config-with-extract-intl-messages": "npm:^0.0.1"
     "@atls/next-config-with-pnp-workspaces": "npm:^0.0.1"
     "@atls/react-auth": "npm:^0.1.41"

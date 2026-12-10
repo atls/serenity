@@ -5,8 +5,8 @@
   "type": "module",
   "main": "src/index.ts",
   "dependencies": {
-    "@atls/nestjs-gcs-client": "0.1.2",
-    "@atls/nestjs-signed-url": "0.6.4",
+    "@atls/nestjs-gcs-client": "0.1.4",
+    "@atls/nestjs-signed-url": "0.6.7",
     "@files/domain": "workspace:0.0.2",
     "@files/persistence": "workspace:0.0.2",
     "@mikro-orm/core": "7.2.13",

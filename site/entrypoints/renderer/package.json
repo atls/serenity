@@ -13,7 +13,7 @@
     "@apollo/client": "3.14.1",
     "@apollo/link-error": "^2.0.0-beta.3",
     "@apollo/react-ssr": "4.0.0",
-    "@atls/nestjs-oathkeeper": "0.1.1",
+    "@atls/nestjs-oathkeeper": "0.1.4",
     "@atls/next-config-with-extract-intl-messages": "^0.0.1",
     "@atls/next-config-with-pnp-workspaces": "^0.0.1",
     "@emotion/cache": "11.14.0",
