@@ -17,13 +17,13 @@ export class Message {
 
   discussion!: Discussion | null
 
-  get discussionId() {
-    return this.discussion?.id
-  }
-
   sendDate!: Date | null
 
   read = false
+
+  get discussionId() {
+    return this.discussion?.id
+  }
 }
 
 export const messageSchema = new EntitySchema<Message>({

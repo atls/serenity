@@ -7,7 +7,7 @@ export class Message extends AggregateRoot {
 
   content: string
 
-  sendDate: number
+  sendDate: number | null
 
   read: boolean = false
 

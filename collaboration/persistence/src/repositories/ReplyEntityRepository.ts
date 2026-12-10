@@ -36,7 +36,7 @@ export class ReplyEntityRepository {
         projectId: root.projectId,
         specialistId: root.specialistId,
         status: root.status,
-        discussion: root.discussionId ? em.getReference(Discussion, root.discussionId) : null,
+        discussion: em.getReference(Discussion, root.discussionId),
       })
       await em.persist(row).flush()
     }
@@ -52,7 +52,7 @@ export class ReplyEntityRepository {
       projectId: row.projectId,
       specialistId: row.specialistId,
       status: row.status,
-      discussionId: row.discussion?.id,
+      discussionId: row.discussion.id,
     })
   }
 }

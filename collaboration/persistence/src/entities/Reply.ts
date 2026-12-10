@@ -19,11 +19,11 @@ export class Reply {
 
   discussion!: Discussion
 
-  get discussionId() {
-    return this.discussion?.id
-  }
-
   status: ReplyStatus = ReplyStatus.new
+
+  get discussionId() {
+    return this.discussion.id
+  }
 }
 
 export const replySchema = new EntitySchema<Reply>({

@@ -43,6 +43,22 @@ export class Specialist extends AggregateRoot implements SpecialistProperties {
 
   account: Account
 
+  set _interaction(interaction: {
+    formOfWork: FormOfWork
+    name?: string
+    numberOfEmployees?: string
+  }) {
+    if (
+      interaction.formOfWork === FormOfWork.company &&
+      typeof interaction.name === 'string' &&
+      typeof interaction.numberOfEmployees === 'string'
+    ) {
+      this.interaction = new Company(interaction.name, interaction.numberOfEmployees)
+    } else {
+      this.interaction = new PrivatePerson()
+    }
+  }
+
   update(
     interaction: Company | PrivatePerson,
     specialisation: Specialisation,
@@ -75,13 +91,5 @@ export class Specialist extends AggregateRoot implements SpecialistProperties {
 
   protected whenSpecialistRatingUpdated(event: SpecialistRatingUpdated): void {
     this.rating = event.rating
-  }
-
-  set _interaction(interaction: any) {
-    if (interaction.formOfWork === FormOfWork.company) {
-      this.interaction = new Company(interaction.name, interaction.numberOfEmployees)
-    } else {
-      this.interaction = new PrivatePerson()
-    }
   }
 }

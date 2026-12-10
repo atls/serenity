@@ -12,8 +12,6 @@ export class CreateProjectCommand {
   @IsNotEmpty()
   name: string
 
-  categoryId: string
-
   @IsNotEmpty()
   address: string
 
@@ -22,6 +20,8 @@ export class CreateProjectCommand {
 
   @Min(0)
   budget: number
+
+  categoryId: string
 
   description: string
 

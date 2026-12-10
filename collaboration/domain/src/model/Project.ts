@@ -42,7 +42,7 @@ export interface ProjectProperties extends AggregateRootProperties {
 
   replyCount: number
 
-  publicationDate: number
+  publicationDate?: number | null
 }
 
 export class Project extends AggregateRoot implements ProjectProperties {
@@ -72,7 +72,7 @@ export class Project extends AggregateRoot implements ProjectProperties {
 
   replyCount: number
 
-  publicationDate: number
+  publicationDate?: number | null
 
   static create(
     id: string,
