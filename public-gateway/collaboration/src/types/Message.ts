@@ -22,12 +22,12 @@ export class Message {
   @Field()
   read: boolean
 
+  sendAt?: Date
+
   @Field(() => Date, { nullable: true })
   get sendDate(): Date | undefined {
     return this.sendAt
   }
-
-  sendAt?: Date
 
   set sendDate(value) {
     if (value) {
