@@ -21,7 +21,7 @@ const StyledAvatar = styled.div<AvatarProps>(
 )
 
 const Avatar = ({ color = 'alto', height = 40, src, width = 40, ...props }: AvatarProps) => (
-  <StyledAvatar {...props} color={color} height={height} src={src} width={width} />
+  <StyledAvatar {...props} color={color} width={width} height={height} src={src} />
 )
 
 export { Avatar }

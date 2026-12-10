@@ -1,83 +1,17 @@
-import { withHelmet }         from '@atls/next-app-with-helmet'
-import App                    from 'next/app'
-import React                  from 'react'
-import compose                from 'recompose/compose'
+import { KratosClient }         from '@atls/next-identity-integration'
+import { KratosClientProvider } from '@atls/next-identity-integration'
+import App                      from 'next/app'
+import React                    from 'react'
 
-import { ThemeProvider }      from '@ui/theme'
-import { injectGlobalStyles } from '@ui/theme'
+import { ThemeProvider }        from '@ui/theme'
+import { injectGlobalStyles }   from '@ui/theme'
 
-import { withEmotion }        from '../providers/index.js'
-import { withIntl }           from '../providers/index.js'
+import { withEmotion }          from '../providers/index.js'
+import { withIntl }             from '../providers/index.js'
 
-if (typeof window !== 'undefined') {
-  const { kratos }: any = require('@atls/next-identity-integration/dist/sdk')
-  const { default: axios }: any = require('axios')
-
-  const applyKratosBasePath = (client: any) => {
-    client.basePath = '/kratos'
-
-    if (client.configuration) {
-      client.configuration.basePath = '/kratos'
-    }
-  }
-
-  applyKratosBasePath(kratos)
-
-  const browser = window as any
-
-  if (!browser.__serenityKratosAxiosInterceptorInstalled) {
-    const normalizeKratosUrl = (rawUrl: string) => {
-      const isKratosAbsoluteUrl =
-        rawUrl.startsWith('http://localhost:4433') ||
-        rawUrl.startsWith('http://127.0.0.1:4433') ||
-        rawUrl.startsWith('http://identity.localhost') ||
-        rawUrl.startsWith('https://identity.localhost')
-
-      if (!isKratosAbsoluteUrl) {
-        return rawUrl
-      }
-
-      const parsed = new URL(rawUrl)
-
-      return `${parsed.pathname}${parsed.search}`
-    }
-
-    axios.interceptors.request.use((config: any) => {
-      const baseURL = String(config.baseURL || '')
-      const rawUrl = String(config.url || '')
-      const url = normalizeKratosUrl(rawUrl)
-      const withLeadingSlash = url.startsWith('/') ? url : `/${url}`
-      const proxyUrl = withLeadingSlash.startsWith('/kratos')
-        ? withLeadingSlash
-        : `/kratos${withLeadingSlash}`
-
-      const isKratosRequest =
-        baseURL.startsWith('/kratos') ||
-        baseURL.includes('localhost:4433') ||
-        baseURL.includes('127.0.0.1:4433') ||
-        rawUrl.includes('localhost:4433') ||
-        rawUrl.includes('127.0.0.1:4433') ||
-        baseURL.includes('identity.localhost') ||
-        rawUrl.includes('identity.localhost') ||
-        withLeadingSlash.startsWith('/kratos/') ||
-        url.startsWith('/self-service/') ||
-        url.startsWith('/sessions/') ||
-        url.startsWith('/version') ||
-        url.startsWith('/health/')
-
-      if (isKratosRequest) {
-        return {
-          ...config,
-          url: proxyUrl,
-          baseURL: '',
-        }
-      }
-
-      return config
-    })
-
-    browser.__serenityKratosAxiosInterceptorInstalled = true
-  }
+const clientContext = {
+  kratosClient: new KratosClient({ basePath: '/kratos' }),
+  returnToSettingsUrl: '/profile/settings',
 }
 
 class AccountsApp extends App {
@@ -110,19 +44,14 @@ class AccountsApp extends App {
   render() {
     const { Component, ...props } = this.props
 
-    return <Component {...props} />
+    return (
+      <KratosClientProvider value={clientContext}>
+        <Component {...props} />
+      </KratosClientProvider>
+    )
   }
 }
 
-export const withProviders = compose(
-  withIntl({
-    default: 'ru',
-  }),
-  withEmotion({
-    Provider: ThemeProvider,
-    injectGlobalStyles,
-  }),
-  withHelmet()
+export default withIntl({ default: 'ru' })(
+  withEmotion({ Provider: ThemeProvider, injectGlobalStyles })(AccountsApp)
 )
-
-export default withProviders(AccountsApp)
