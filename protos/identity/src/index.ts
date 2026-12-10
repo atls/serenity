@@ -1,11 +1,12 @@
-import type { GrpcOptions }           from '@nestjs/microservices'
+import type { ServiceClientConstructor } from '@grpc/grpc-js'
+import type { GrpcOptions }              from '@nestjs/microservices'
 
-import { Transport }                  from '@nestjs/microservices'
-import { loadSync }                   from '@grpc/proto-loader'
-import grpc                           from '@grpc/grpc-js'
+import { Transport }                     from '@nestjs/microservices'
+import { loadSync }                      from '@grpc/proto-loader'
+import grpc                              from '@grpc/grpc-js'
 
-import { PROTO_PATH as COMMON_PROTO } from '@protos/common'
-import { resolveProtoPath }           from '@protos/common'
+import { PROTO_PATH as COMMON_PROTO }    from '@protos/common'
+import { resolveProtoPath }              from '@protos/common'
 
 export const PROTO_PATH = resolveProtoPath('@protos/identity', 'identity.proto')
 
@@ -36,8 +37,15 @@ export const serverOptions = {
 } satisfies GrpcOptions
 
 export const createIdentityService = () => {
+  // eslint-disable-next-line n/no-sync -- The exported factory returns a client synchronously.
   const packageDefinition = loadSync(clientOptions.options.protoPath, clientOptions.options.loader)
-  const { identity }: any = grpc.loadPackageDefinition(packageDefinition)
-
-  return new identity.IdentityService(clientOptions.options.url, grpc.credentials.createInsecure())
+  const { identity } = grpc.loadPackageDefinition(packageDefinition)
+  const client =
+    typeof identity === 'object' && 'IdentityService' in identity
+      ? identity.IdentityService
+      : undefined
+  if (typeof client !== 'function')
+    throw new TypeError('IdentityService missing from identity.proto')
+  const IdentityService: ServiceClientConstructor = client
+  return new IdentityService(clientOptions.options.url, grpc.credentials.createInsecure())
 }
