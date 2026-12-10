@@ -1,3 +1,4 @@
+import type { ReactNode }   from 'react'
 import type { styleFn }     from 'styled-system'
 
 import type { PrefixProps } from './types.js'
@@ -30,7 +31,13 @@ const size = switchProp('size', () => ({
   },
 }))
 
-const offset: styleFn = switchProp('size', ({ prefix, suffix }: any) => ({
+const offset: styleFn = switchProp('size', ({
+  prefix,
+  suffix,
+}: {
+  prefix?: ReactNode
+  suffix?: ReactNode
+}) => ({
   normal: {
     paddingLeft: prefix ? 56 : null,
     paddingRight: suffix ? 56 : null,

@@ -4,13 +4,18 @@ import { KratosService } from '@identity/kratos-adapter'
 
 type IdentityRecord = Awaited<ReturnType<KratosService['getProfiles']>>[number]
 
+const readField = (value: unknown, key: string): unknown =>
+  value !== null && typeof value === 'object' && key in value ? Reflect.get(value, key) : undefined
+
+const readString = (value: unknown): string => (typeof value === 'string' ? value : '')
+
 const defaultPager = { offset: 0, take: 24 }
 
 const toCapitalized = (value: string) =>
   value ? `${value.slice(0, 1).toUpperCase()}${value.slice(1).toLowerCase()}` : ''
 
 const resolveTypeFromEmail = (email: string) => {
-  const normalizedEmail = (email || '').toLowerCase()
+  const normalizedEmail = email.toLowerCase()
 
   if (normalizedEmail.includes('specialist')) {
     return 'specialist'
@@ -19,50 +24,41 @@ const resolveTypeFromEmail = (email: string) => {
   return 'customer'
 }
 
-const resolvePersonalInformation = (profile: any, email: string) => {
-  const [localPart = 'user'] = (email || '').split('@')
+const resolvePersonalInformation = (profile: unknown, email: string) => {
+  const [localPart = 'user'] = email.split('@')
   const [firstNameByEmail = 'User', lastNameByEmail = ''] = localPart
     .split(/[._+-]+/)
     .filter(Boolean)
     .map(toCapitalized)
-  const firstName = profile?.personalInformation?.firstName || firstNameByEmail
-  const lastName = profile?.personalInformation?.lastName || lastNameByEmail
+  const information = readField(profile, 'personalInformation')
+  const firstName = readString(readField(information, 'firstName')) || firstNameByEmail
+  const lastName = readString(readField(information, 'lastName')) || lastNameByEmail
 
   return { firstName, lastName }
 }
 
-const mapProfile = (identity: any) => {
-  const profile = identity?.metadata_public?.profile || {}
-  const email = identity?.traits?.email || ''
-  const mappedProfile: any = {
-    type: profile?.type || resolveTypeFromEmail(email),
+const mapProfile = (identity: IdentityRecord) => {
+  const profile = readField(readField(identity, 'metadata_public'), 'profile')
+  const email = readString(readField(identity.traits, 'email'))
+  const photoId = readString(readField(readField(profile, 'photo'), 'id'))
+  const contactInformation = readField(profile, 'contactInformation')
+  const address = readField(profile, 'address')
+  const website = readString(readField(profile, 'website'))
+  return {
+    type: readString(readField(profile, 'type')) || resolveTypeFromEmail(email),
     personalInformation: resolvePersonalInformation(profile, email),
+    ...(photoId ? { photo: { id: photoId } } : {}),
+    ...(contactInformation ? { contactInformation } : {}),
+    ...(address ? { address } : {}),
+    ...(website ? { website } : {}),
   }
-
-  if (profile?.photo?.id) {
-    mappedProfile.photo = { id: profile.photo.id }
-  }
-
-  if (profile?.contactInformation) {
-    mappedProfile.contactInformation = profile.contactInformation
-  }
-
-  if (profile?.address) {
-    mappedProfile.address = profile.address
-  }
-
-  if (profile?.website) {
-    mappedProfile.website = profile.website
-  }
-
-  return mappedProfile
 }
 
 const mapEmail = (identity: IdentityRecord) => {
-  const address = identity?.traits?.email || ''
+  const address = readString(readField(identity.traits, 'email'))
   const verified =
-    identity?.verifiable_addresses?.some(
-      (item) => item?.value === address && Boolean(item?.verified)
+    identity.verifiable_addresses?.some(
+      (item) => item.value === address && Boolean(item.verified)
     ) || false
 
   return { address, verified }

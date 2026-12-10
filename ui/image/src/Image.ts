@@ -9,16 +9,19 @@ import { layout }                 from 'styled-system'
 import { space }                  from 'styled-system'
 import { system }                 from 'styled-system'
 
+type NativeImageProps = ImgHTMLAttributes<HTMLImageElement>
+
 interface ImageProps
-  extends SpaceProps, Omit<ImgHTMLAttributes<any>, 'height' | 'width'>, LayoutProps {
+  extends SpaceProps, Omit<ImgHTMLAttributes<HTMLImageElement>, 'height' | 'width'>, LayoutProps {
   pointerEvents?: string
   cursor?: string
-  height?: any
   key?: Key
-  width?: any
 }
 
-const StyledImage = styled.img<any>(
+const ImageElement = (props: Omit<NativeImageProps, 'height' | 'width'>) =>
+  createElement('img', props)
+
+const StyledImage = styled(ImageElement)<ImageProps>(
   system({
     pointerEvents: true,
     cursor: true,
