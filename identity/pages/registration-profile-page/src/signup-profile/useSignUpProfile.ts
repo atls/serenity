@@ -33,11 +33,9 @@ const reducer = (state: ProfileForm, action: Action) => {
       ...state,
       errors: action.errors,
     }
-  } else if (action.type === 'RESET') {
-    return initialState
   }
 
-  return state
+  return initialState
 }
 
 export const useSignUpProfile = () => {

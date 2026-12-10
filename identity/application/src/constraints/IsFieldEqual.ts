@@ -14,7 +14,7 @@ export class IsFieldEqualConstraint implements ValidatorConstraintInterface {
 }
 
 export const IsFieldEqual = (target: string, validationOptions?: ValidationOptions) =>
-  (object: any, propertyName: string) => {
+  (object: object, propertyName: string) => {
     registerDecorator({
       target: object.constructor,
       options: validationOptions,

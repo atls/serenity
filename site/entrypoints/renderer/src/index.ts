@@ -1,9 +1,8 @@
 import type { OathkeeperHeaders }       from '@atls/nestjs-oathkeeper'
 import type { OathkeeperModuleOptions } from '@atls/nestjs-oathkeeper'
-import type { Request }                 from 'express'
-import type { Response }                from 'express'
+import type { RequestHandler }          from 'express'
 
-import path                             from 'node:path'
+import { fileURLToPath }                from 'node:url'
 
 import { OathkeeperDecisionService }    from '@atls/nestjs-oathkeeper'
 import express                          from 'express'
@@ -46,35 +45,39 @@ const createOathkeeperAuth = (forwardedHost: string) => {
     options
   )
 
-  return async (req: Request, _res: Response, next: () => void) => {
-    try {
-      const decision = await decisions.decide({
+  const enrich: RequestHandler = (req, _res, done) => {
+    decisions
+      .decide({
         headers: req.headers,
         host: forwardedHost,
         method: req.method || 'GET',
         proto: req.protocol,
         uri: req.url || '/',
       })
+      .then((decision) => {
+        if (decision.allowed) {
+          if (decision.authorization) {
+            req.headers.authorization = decision.authorization
+          }
 
-      if (decision.allowed) {
-        if (decision.authorization) {
-          req.headers.authorization = decision.authorization
+          if (decision.user) {
+            req.headers['x-user'] = decision.user
+          }
         }
-
-        if (decision.user) {
-          req.headers['x-user'] = decision.user
-        }
-      }
-    } catch (error) {}
-
-    next()
+      })
+      .then(
+        () => done(),
+        () => done()
+      )
   }
+
+  return enrich
 }
 
 const bootstrap = async () => {
   const app = next({
     dev: process.env.NODE_ENV !== 'production',
-    dir: path.resolve(import.meta.dirname, '..'),
+    dir: fileURLToPath(new URL('../', import.meta.url)),
   })
 
   const handle = app.getRequestHandler()
@@ -87,7 +90,9 @@ const bootstrap = async () => {
     server.use(createOathkeeperAuth('serenity.atls.tech'))
   }
 
-  server.get('*', async (req, res) => handle(req, res))
+  server.get('*', (req, res, done) => {
+    handle(req, res).catch(done)
+  })
 
   server.listen(process.env.PORT || 3000)
 }
