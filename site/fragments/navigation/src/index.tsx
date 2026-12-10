@@ -39,12 +39,10 @@ const resolveLocalAuthBaseUrl = () => {
 }
 
 const NavigationContent = ({ profile }: { profile: ReturnType<typeof useProfile> }) => {
-
   const { visible: visibleMenu, open: openMenu, close: closeMenu } = useDrawer('menu')
   const { visible: visibleCatalog, open: openCatalog, close: closeCatalog } = useDrawer('catalog')
 
   const intl = useIntl()
-
 
   let endpoint: string | null = null
 
@@ -121,6 +119,7 @@ const NavigationContent = ({ profile }: { profile: ReturnType<typeof useProfile>
 
 const MemberNavigation = () => <NavigationContent profile={useProfile()} />
 
-const NavigationFragment = () => useUser() ? <MemberNavigation /> : <NavigationContent profile={{}} />
+const NavigationFragment = () =>
+  useUser() ? <MemberNavigation /> : <NavigationContent profile={{}} />
 
 export default NavigationFragment

@@ -17,7 +17,11 @@ interface WallpaperingWorksheetProps {
   onChange?: (value: WallpaperingWorksheetValue) => void
 }
 
-const WallpaperingWorksheetFragment = ({ id = '', value, onChange }: WallpaperingWorksheetProps) => {
+const WallpaperingWorksheetFragment = ({
+  id = '',
+  value,
+  onChange,
+}: WallpaperingWorksheetProps) => {
   const intl = useIntl()
   if (id !== '1fd73ea9-c417-4b10-8b1c-cf3664eaa9ba') return null
   const data: WallpaperingWorksheetValue = {

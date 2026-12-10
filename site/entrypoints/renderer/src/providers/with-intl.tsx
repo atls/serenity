@@ -1,15 +1,15 @@
 import type { AppContext } from 'next/app'
-import { LocaleProvider } from '@atls/react-locale'
-import { LocaleStore }    from '@atls/react-locale'
-import { Component }      from 'react'
-import { IntlProvider }   from 'react-intl'
+
+import { LocaleProvider }  from '@atls/react-locale'
+import { LocaleStore }     from '@atls/react-locale'
+import { Component }       from 'react'
+import { IntlProvider }    from 'react-intl'
 /* eslint-disable no-underscore-dangle */
 /* eslint-disable react/sort-comp */
-import React              from 'react'
-import Cookies            from 'universal-cookie'
+import React               from 'react'
+import Cookies             from 'universal-cookie'
 
 const DEFAULT_LOCALE = 'ru'
-
 
 type State = { locale: string; messages: Record<string, string> }
 type Props = State
@@ -25,7 +25,11 @@ export const withIntl = ({
     supported: supportedLocales = [],
     load = (locale: string) => ({}),
   }: Options) =>
-  <P extends object>(WrapperComponent: React.ComponentType<P & Props> & { getInitialProps?: (context: AppContext) => Promise<object> }) =>
+  <P extends object>(
+    WrapperComponent: React.ComponentType<P & Props> & {
+      getInitialProps?: (context: AppContext) => Promise<object>
+    }
+  ) =>
     class WithIntl extends Component<P & Props, State> {
       store: LocaleStore
 
@@ -63,7 +67,12 @@ export const withIntl = ({
             if (supportedLocales.includes(cookies.get('locale'))) {
               locale = cookies.get('locale')
             }
-          } else if (res && !res.headersSent && 'cookie' in res && typeof res.cookie === 'function') {
+          } else if (
+            res &&
+            !res.headersSent &&
+            'cookie' in res &&
+            typeof res.cookie === 'function'
+          ) {
             res.cookie('locale', locale)
           }
 

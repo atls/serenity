@@ -1,9 +1,11 @@
-import { createElement, forwardRef } from 'react'
-import type { ComponentProps, ComponentRef } from 'react'
-import { typography } from 'styled-system'
-import { switchProp } from 'styled-tools'
+import type { ComponentProps } from 'react'
+import type { ComponentRef }   from 'react'
 
-import styled         from '@emotion/styled'
+import styled                  from '@emotion/styled'
+import { createElement }       from 'react'
+import { forwardRef }          from 'react'
+import { typography }          from 'styled-system'
+import { switchProp }          from 'styled-tools'
 
 interface LabelProps {
   fontFamily?: string
@@ -35,21 +37,21 @@ const size = switchProp('size', () => ({
 }))
 
 const BaseLabel = styled.div<LabelProps>(
-    () => ({
-      display: 'flex',
-      alignItems: 'center',
-      textTransform: 'uppercase' as const,
-      lineHeight: 1,
-      whiteSpace: 'nowrap' as const,
-    }),
-    typography,
-    color,
-    size
-  )
-
-const Label = forwardRef<ComponentRef<typeof BaseLabel>, ComponentProps<typeof BaseLabel>>(
-  ({ color = 'black', size = 'normal', fontFamily = 'primary', fontWeight = 'bold', ...props }, ref) =>
-    createElement(BaseLabel, { ...props, color, size, fontFamily, fontWeight, ref })
+  () => ({
+    display: 'flex',
+    alignItems: 'center',
+    textTransform: 'uppercase' as const,
+    lineHeight: 1,
+    whiteSpace: 'nowrap' as const,
+  }),
+  typography,
+  color,
+  size
 )
+
+const Label = forwardRef<ComponentRef<typeof BaseLabel>, ComponentProps<typeof BaseLabel>>((
+  { color = 'black', size = 'normal', fontFamily = 'primary', fontWeight = 'bold', ...props },
+  ref
+) => createElement(BaseLabel, { ...props, color, size, fontFamily, fontWeight, ref }))
 
 export { Label }

@@ -29,12 +29,15 @@ const resolveDestination = (query: Record<string, string | string[]>) => {
 }
 
 const resolveLogoutUrl = async (kratosBaseUrl: string, cookie: string) => {
-  const flowResponse = await fetch(new URL('/self-service/logout/browser', kratosBaseUrl).toString(), {
-    headers: {
-      accept: 'application/json',
-      cookie,
-    },
-  })
+  const flowResponse = await fetch(
+    new URL('/self-service/logout/browser', kratosBaseUrl).toString(),
+    {
+      headers: {
+        accept: 'application/json',
+        cookie,
+      },
+    }
+  )
 
   if (!flowResponse.ok) {
     return null

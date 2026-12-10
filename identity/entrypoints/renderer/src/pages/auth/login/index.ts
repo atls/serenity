@@ -1,6 +1,7 @@
-import LoginPage                 from '@identity/login-page'
-import { GetServerSideProps }    from 'next'
-import { IncomingHttpHeaders }   from 'http'
+import { IncomingHttpHeaders } from 'http'
+import { GetServerSideProps }  from 'next'
+
+import LoginPage               from '@identity/login-page'
 
 const getQueryValue = (value?: string | string[]) => {
   if (Array.isArray(value)) {
@@ -21,7 +22,10 @@ const getHeaderValue = (headers: IncomingHttpHeaders, name: string) => {
 }
 
 const resolveDefaultReturnTo = (headers: IncomingHttpHeaders) => {
-  const host = getHeaderValue(headers, 'x-forwarded-host') || getHeaderValue(headers, 'host') || 'localhost:3002'
+  const host =
+    getHeaderValue(headers, 'x-forwarded-host') ||
+    getHeaderValue(headers, 'host') ||
+    'localhost:3002'
   const protocol = getHeaderValue(headers, 'x-forwarded-proto') || 'http'
   const hostname = host.split(':')[0]
 

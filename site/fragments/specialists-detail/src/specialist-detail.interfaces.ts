@@ -1,8 +1,14 @@
 import type { ComponentProps } from 'react'
-import type Reviews from '@fragments/reviews'
+import type Reviews            from '@fragments/reviews'
 
-export interface PortfolioImage { id: string; url: string }
-interface Category { id: string; name: string }
+export interface PortfolioImage {
+  id: string
+  url: string
+}
+interface Category {
+  id: string
+  name: string
+}
 
 export interface SpecialistDetail {
   id?: string

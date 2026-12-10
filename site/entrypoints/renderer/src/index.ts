@@ -73,8 +73,7 @@ const createOathkeeperAuth = (forwardedHost: string) => {
 const bootstrap = async () => {
   const app = next({
     dev: process.env.NODE_ENV !== 'production',
-    dir:
-      path.resolve(import.meta.dirname, '..'),
+    dir: path.resolve(import.meta.dirname, '..'),
   })
 
   const handle = app.getRequestHandler()

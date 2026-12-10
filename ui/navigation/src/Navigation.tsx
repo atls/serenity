@@ -1,10 +1,10 @@
-import { styleFn }    from 'styled-system'
-import { ifProp }     from 'styled-tools'
-import { switchProp } from 'styled-tools'
 import type { ReactNode } from 'react'
-import React          from 'react'
 
-import styled         from '@emotion/styled'
+import styled             from '@emotion/styled'
+import { styleFn }        from 'styled-system'
+import { ifProp }         from 'styled-tools'
+import { switchProp }     from 'styled-tools'
+import React              from 'react'
 
 const base: styleFn = ({ theme }) => ({
   width: '100%',

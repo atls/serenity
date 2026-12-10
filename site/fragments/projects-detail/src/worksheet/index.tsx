@@ -1,11 +1,12 @@
 import type { IntlShape } from 'react-intl'
-import React            from 'react'
 
-import { Ceilings }     from './Ceilings.js'
-import { Floors }       from './Floors.js'
-import { HomeBuilding } from './HomeBuilding.js'
-import { Wallpapering } from './Wallpapering.js'
-import { Welding }      from './Welding.js'
+import React              from 'react'
+
+import { Ceilings }       from './Ceilings.js'
+import { Floors }         from './Floors.js'
+import { HomeBuilding }   from './HomeBuilding.js'
+import { Wallpapering }   from './Wallpapering.js'
+import { Welding }        from './Welding.js'
 
 const Worksheet = ({ intl, value }: { intl: IntlShape; value?: string }) => {
   const data = value && JSON.parse(value)

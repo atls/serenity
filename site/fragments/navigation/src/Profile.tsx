@@ -1,4 +1,5 @@
-import type { ProfileProps } from './navigation.interfaces.js'
+import type { ProfileProps }      from './navigation.interfaces.js'
+
 import React                      from 'react'
 
 import { Avatar }                 from '@ui/avatar'

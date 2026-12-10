@@ -1,6 +1,5 @@
-import { layout } from 'styled-system'
-
 import styled     from '@emotion/styled'
+import { layout } from 'styled-system'
 
 interface AvatarProps {
   color?: string

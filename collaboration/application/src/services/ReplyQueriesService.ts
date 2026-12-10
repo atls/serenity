@@ -13,20 +13,18 @@ export class ReplyQueriesService {
     pager?: { offset?: number; take?: number } | null,
     filters?: { id?: string[]; projectId?: string[]; specialistId?: string[] }
   ) {
-    const records = await this.orm.em
-      .fork()
-      .find(
-        Reply,
-        {
-          ...(filters?.id?.length ? { id: { $in: filters.id } } : {}),
-          ...(filters?.projectId?.length ? { projectId: { $in: filters.projectId } } : {}),
-          ...(filters?.specialistId?.length ? { specialistId: { $in: filters.specialistId } } : {}),
-        },
-        {
-          ...(pager ? { offset: pager.offset || 0, limit: (pager.take || 25) + 1 } : {}),
-          populate: ['discussion.messages'],
-        }
-      )
+    const records = await this.orm.em.fork().find(
+      Reply,
+      {
+        ...(filters?.id?.length ? { id: { $in: filters.id } } : {}),
+        ...(filters?.projectId?.length ? { projectId: { $in: filters.projectId } } : {}),
+        ...(filters?.specialistId?.length ? { specialistId: { $in: filters.specialistId } } : {}),
+      },
+      {
+        ...(pager ? { offset: pager.offset || 0, limit: (pager.take || 25) + 1 } : {}),
+        populate: ['discussion.messages'],
+      }
+    )
     const rows = records.map((row) => ({
       ...row,
       discussionId: row.discussionId,

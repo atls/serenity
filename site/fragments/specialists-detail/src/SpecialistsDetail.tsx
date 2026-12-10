@@ -1,29 +1,32 @@
-import type { IntlShape } from 'react-intl'
-import type { ActiveChat } from '@ui/chat'
-import type { PortfolioImage, SpecialistDetail } from './specialist-detail.interfaces.js'
-import React            from 'react'
+import type { ActiveChat }       from '@ui/chat'
+import type { IntlShape }        from 'react-intl'
 
-import { Avatar }       from '@ui/avatar'
-import { Button }       from '@ui/button'
-import { Carousel }     from '@ui/carousel'
-import { Divider }      from '@ui/divider'
-import { Gallery }      from '@ui/gallery'
-import { ChatIcon }     from '@ui/icons'
-import { CheckIcon }    from '@ui/icons'
-import { MapIcon }      from '@ui/icons'
-import { PlusIcon }     from '@ui/icons'
-import { TurnedInIcon } from '@ui/icons'
-import { Image }        from '@ui/image'
-import { Box }          from '@ui/layout'
-import { Column }       from '@ui/layout'
-import { Layout }       from '@ui/layout'
-import { Row }          from '@ui/layout'
-import { Rating }       from '@ui/rating'
-import { ReadMore }     from '@ui/read-more'
-import { Text }         from '@ui/text'
-import Reviews          from '@fragments/reviews'
+import type { PortfolioImage }   from './specialist-detail.interfaces.js'
+import type { SpecialistDetail } from './specialist-detail.interfaces.js'
 
-import messages         from './messages.js'
+import React                     from 'react'
+
+import { Avatar }                from '@ui/avatar'
+import { Button }                from '@ui/button'
+import { Carousel }              from '@ui/carousel'
+import { Divider }               from '@ui/divider'
+import { Gallery }               from '@ui/gallery'
+import { ChatIcon }              from '@ui/icons'
+import { CheckIcon }             from '@ui/icons'
+import { MapIcon }               from '@ui/icons'
+import { PlusIcon }              from '@ui/icons'
+import { TurnedInIcon }          from '@ui/icons'
+import { Image }                 from '@ui/image'
+import { Box }                   from '@ui/layout'
+import { Column }                from '@ui/layout'
+import { Layout }                from '@ui/layout'
+import { Row }                   from '@ui/layout'
+import { Rating }                from '@ui/rating'
+import { ReadMore }              from '@ui/read-more'
+import { Text }                  from '@ui/text'
+import Reviews                   from '@fragments/reviews'
+
+import messages                  from './messages.js'
 
 export const SpecialistsDetail = ({
   intl,
@@ -45,7 +48,15 @@ export const SpecialistsDetail = ({
   openGallery,
   closeGallery = () => {},
   onContact,
-}: SpecialistDetail & { intl: IntlShape; visible?: boolean; name?: string; images?: PortfolioImage[]; openGallery?: (images: PortfolioImage[], name: string) => void; closeGallery?: () => void; onContact?: (recipient: ActiveChat) => void }) => (
+}: SpecialistDetail & {
+  intl: IntlShape
+  visible?: boolean
+  name?: string
+  images?: PortfolioImage[]
+  openGallery?: (images: PortfolioImage[], name: string) => void
+  closeGallery?: () => void
+  onContact?: (recipient: ActiveChat) => void
+}) => (
   <Column overflow='hidden'>
     <Layout flexBasis={46} />
     <Layout justifyContent='center'>
@@ -101,10 +112,7 @@ export const SpecialistsDetail = ({
                 </Text>
                 {specialisation.main &&
                   specialisation.main.map((item, number, entries) => {
-                    if (
-                      entries.length <= 1 ||
-                      entries.length === number + 1
-                    ) {
+                    if (entries.length <= 1 || entries.length === number + 1) {
                       return (
                         <Text
                           key={item.id}

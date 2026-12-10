@@ -1,8 +1,7 @@
+import styled         from '@emotion/styled'
 import { ifProp }     from 'styled-tools'
 import { switchProp } from 'styled-tools'
 import React          from 'react'
-
-import styled         from '@emotion/styled'
 
 interface LineProps {
   active: boolean

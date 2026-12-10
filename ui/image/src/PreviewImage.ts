@@ -1,10 +1,10 @@
-import { createElement } from 'react'
 import type { ComponentProps } from 'react'
-import { background } from 'styled-system'
-import { layout }     from 'styled-system'
-import { space }      from 'styled-system'
 
-import styled         from '@emotion/styled'
+import styled                  from '@emotion/styled'
+import { createElement }       from 'react'
+import { background }          from 'styled-system'
+import { layout }              from 'styled-system'
+import { space }               from 'styled-system'
 
 const StyledPreviewImage = styled.div(
   ({ theme }) => ({

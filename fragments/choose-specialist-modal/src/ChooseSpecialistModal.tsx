@@ -1,26 +1,36 @@
 import type { IntlShape } from 'react-intl'
-import React      from 'react'
 
-import { Avatar } from '@ui/avatar'
-import { Button } from '@ui/button'
-import { Box }    from '@ui/layout'
-import { Column } from '@ui/layout'
-import { Layout } from '@ui/layout'
-import { Row }    from '@ui/layout'
-import { Modal }  from '@ui/modal'
-import { Text }   from '@ui/text'
+import React              from 'react'
 
-import messages   from './messages.js'
+import { Avatar }         from '@ui/avatar'
+import { Button }         from '@ui/button'
+import { Box }            from '@ui/layout'
+import { Column }         from '@ui/layout'
+import { Layout }         from '@ui/layout'
+import { Row }            from '@ui/layout'
+import { Modal }          from '@ui/modal'
+import { Text }           from '@ui/text'
+
+import messages           from './messages.js'
 
 interface ChooseSpecialistProps {
   intl: IntlShape
   visible?: boolean
   onClose?: () => void
   onSave?: () => void
-  data?: { photo?: { url: string } | null; personalInformation?: { firstName: string; lastName: string } }
+  data?: {
+    photo?: { url: string } | null
+    personalInformation?: { firstName: string; lastName: string }
+  }
 }
 
-export const ChooseSpecialistModal = ({ intl, visible, onClose, onSave, data = {} }: ChooseSpecialistProps) => (
+export const ChooseSpecialistModal = ({
+  intl,
+  visible,
+  onClose,
+  onSave,
+  data = {},
+}: ChooseSpecialistProps) => (
   <Modal visible={visible} onClose={onClose} opacity='small'>
     <Box
       maxWidth={['none', 512]}

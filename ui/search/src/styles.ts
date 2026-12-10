@@ -1,5 +1,5 @@
 import { css as className } from '@emotion/css'
-import { css }          from '@emotion/react'
+import { css }              from '@emotion/react'
 
 export const selectStyles = css`
   font-family: 'Inter';
@@ -129,7 +129,7 @@ export const selectStyles = css`
 
 export const selectSizeNormal = css`
   min-height: 58px;
-  box-shadow: 0 2px 4px 0 rgba(0,0,0,0.03);
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.03);
 
   .rc-select-content {
     padding-left: 50px;

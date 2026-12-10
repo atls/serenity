@@ -1,8 +1,9 @@
-import { useIntl } from 'react-intl'
-import React       from 'react'
+import { useIntl }      from 'react-intl'
+import React            from 'react'
+
 import { PageMetadata } from '@ui/page-metadata'
 
-import messages    from './messages.js'
+import messages         from './messages.js'
 
 export const Seo = () => {
   const intl = useIntl()

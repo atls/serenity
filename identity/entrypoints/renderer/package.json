@@ -2,6 +2,7 @@
   "name": "@identity/renderer-entrypoint",
   "version": "0.3.1",
   "license": "BSD-3-Clause",
+  "type": "module",
   "main": "src/index.ts",
   "scripts": {
     "build": "yarn renderer build",
@@ -66,6 +67,5 @@
     "redis": "^3.1.2",
     "typescript": "5.9.3",
     "universal-cookie": "4.0.4"
-  },
-  "type": "module"
+  }
 }

@@ -1,17 +1,26 @@
 import type { IntlShape } from 'react-intl'
-import React       from 'react'
 
-import { Layout }  from '@ui/layout'
-import { Row }     from '@ui/layout'
-import Catalog     from '@site/catalog-fragment'
-import Filters     from '@site/filters-fragment'
-import Footer      from '@site/footer-fragment'
-import Navigation  from '@site/navigation-fragment'
-import Specialists from '@site/specialists-fragment'
+import React              from 'react'
 
-import messages    from './messages.js'
+import { Layout }         from '@ui/layout'
+import { Row }            from '@ui/layout'
+import Catalog            from '@site/catalog-fragment'
+import Filters            from '@site/filters-fragment'
+import Footer             from '@site/footer-fragment'
+import Navigation         from '@site/navigation-fragment'
+import Specialists        from '@site/specialists-fragment'
 
-export const SpecialistsPage = ({ intl, activeCategory, selectCategory }: { intl: IntlShape; activeCategory: string; selectCategory: (id: string) => void }) => (
+import messages           from './messages.js'
+
+export const SpecialistsPage = ({
+  intl,
+  activeCategory,
+  selectCategory,
+}: {
+  intl: IntlShape
+  activeCategory: string
+  selectCategory: (id: string) => void
+}) => (
   <>
     <Navigation />
     <Catalog />

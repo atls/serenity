@@ -1,13 +1,14 @@
 import type { FloorsWorksheetValue } from '@fragments/floors-worksheet'
-import type { IntlShape } from 'react-intl'
-import React         from 'react'
+import type { IntlShape }            from 'react-intl'
 
-import { Column }    from '@ui/layout'
-import { Layout }    from '@ui/layout'
-import { Text }      from '@ui/text'
-import messages      from '@fragments/floors-worksheet/messages'
+import React                         from 'react'
 
-import { CheckItem } from './CheckItem.js'
+import { Column }                    from '@ui/layout'
+import { Layout }                    from '@ui/layout'
+import { Text }                      from '@ui/text'
+import messages                      from '@fragments/floors-worksheet/messages'
+
+import { CheckItem }                 from './CheckItem.js'
 
 export const Floors = ({
   intl,

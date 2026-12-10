@@ -1,5 +1,6 @@
 import type { ActiveChat } from '../discussion.interfaces.js'
-import EventEmitter from 'events'
+
+import EventEmitter        from 'events'
 
 export class ChatStore extends EventEmitter {
   private chats: Map<string, boolean> = new Map()

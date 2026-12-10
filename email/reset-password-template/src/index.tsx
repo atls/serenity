@@ -3,7 +3,11 @@ import React        from 'react'
 
 import { Template } from './Template.js'
 
-const ResetPasswordTemplate = ({ url }: { url: { query?: { resetToken?: string; webVersionUrl?: string } } }) => {
+const ResetPasswordTemplate = ({
+  url,
+}: {
+  url: { query?: { resetToken?: string; webVersionUrl?: string } }
+}) => {
   const data = url.query || {}
   const intl = useIntl()
 

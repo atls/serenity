@@ -1,7 +1,7 @@
-import { useFlow } from '@atls/next-identity-integration'
-import { useRouter } from 'next/router.js'
-import { useEffect } from 'react'
 import { RegistrationFlow }     from '@atls/next-identity-integration/page-router'
+import { useFlow }              from '@atls/next-identity-integration'
+import { useRouter }            from 'next/router.js'
+import { useEffect }            from 'react'
 import React                    from 'react'
 
 import { ForwardArrowLeftIcon } from '@ui/icons'

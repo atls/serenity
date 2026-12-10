@@ -9,7 +9,11 @@ interface ProfileForm {
   lastName: string
   errors: Partial<Record<'type' | 'firstName' | 'lastName', string>>
 }
-type Action = { type: 'CHANGE'; field: 'type' | 'firstName' | 'lastName'; value: string } | { type: 'SET_ERRORS'; errors: ProfileForm['errors'] } | { type: 'RESET' }
+type Action =
+
+    | { type: 'CHANGE'; field: 'type' | 'firstName' | 'lastName'; value: string }
+    | { type: 'SET_ERRORS'; errors: ProfileForm['errors'] }
+    | { type: 'RESET' }
 
 const initialState: ProfileForm = {
   type: 'specialist',

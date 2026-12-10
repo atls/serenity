@@ -1,18 +1,33 @@
 import type { IntlShape } from 'react-intl'
-import React            from 'react'
 
-import { Avatar }       from '@ui/avatar'
-import { Divider }      from '@ui/divider'
-import { Box }          from '@ui/layout'
-import { Column }       from '@ui/layout'
-import { Layout }       from '@ui/layout'
-import { Row }          from '@ui/layout'
-import { RelativeTime } from '@ui/relative-time'
-import { Text }         from '@ui/text'
+import React              from 'react'
 
-import messages         from './messages.js'
+import { Avatar }         from '@ui/avatar'
+import { Divider }        from '@ui/divider'
+import { Box }            from '@ui/layout'
+import { Column }         from '@ui/layout'
+import { Layout }         from '@ui/layout'
+import { Row }            from '@ui/layout'
+import { RelativeTime }   from '@ui/relative-time'
+import { Text }           from '@ui/text'
 
-export const ProjectCustomer = ({ intl, profile, member, activity }: { intl: IntlShape; profile?: { photo?: { url: string }; personalInformation?: { firstName: string; lastName: string }; address?: { formatted: string } }; member?: { completedProjects: number; openProjects: number }; activity?: { last: string } }) => (
+import messages           from './messages.js'
+
+export const ProjectCustomer = ({
+  intl,
+  profile,
+  member,
+  activity,
+}: {
+  intl: IntlShape
+  profile?: {
+    photo?: { url: string }
+    personalInformation?: { firstName: string; lastName: string }
+    address?: { formatted: string }
+  }
+  member?: { completedProjects: number; openProjects: number }
+  activity?: { last: string }
+}) => (
   <Box
     width='100%'
     border='black'

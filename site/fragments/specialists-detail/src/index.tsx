@@ -1,11 +1,13 @@
-import type { PortfolioImage, SpecialistDetail } from './specialist-detail.interfaces.js'
-import { useState }          from 'react'
-import { useIntl }           from 'react-intl'
-import React                 from 'react'
+import type { PortfolioImage }   from './specialist-detail.interfaces.js'
+import type { SpecialistDetail } from './specialist-detail.interfaces.js'
 
-import { useChat }           from '@ui/chat'
+import { useState }              from 'react'
+import { useIntl }               from 'react-intl'
+import React                     from 'react'
 
-import { SpecialistsDetail } from './SpecialistsDetail.js'
+import { useChat }               from '@ui/chat'
+
+import { SpecialistsDetail }     from './SpecialistsDetail.js'
 
 const SpecialistsDetailFragment = (data: SpecialistDetail) => {
   const intl = useIntl()

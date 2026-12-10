@@ -1,8 +1,9 @@
 import type { AppContext } from 'next/app'
-import { UserProvider } from '@atls/react-user'
-import { Component }    from 'react'
+
+import { UserProvider }    from '@atls/react-user'
+import { Component }       from 'react'
 /* eslint-disable no-underscore-dangle */
-import React            from 'react'
+import React               from 'react'
 
 declare global {
   interface Window {
@@ -68,48 +69,53 @@ const resolveUserFromKratos = async (cookie: string): Promise<string | null> => 
   return null
 }
 
-export const withUser = () => <P extends object>(WrapperComponent: React.ComponentType<P & Props> & { getInitialProps?: (context: AppContext) => Promise<object> }) =>
-  class WithUser extends Component<P & Props> {
-    static async getInitialProps(context: AppContext) {
-      let props = {}
+export const withUser = () =>
+  <P extends object>(
+    WrapperComponent: React.ComponentType<P & Props> & {
+      getInitialProps?: (context: AppContext) => Promise<object>
+    }
+  ) =>
+    class WithUser extends Component<P & Props> {
+      static async getInitialProps(context: AppContext) {
+        let props = {}
 
-      const {
-        ctx: { req },
-      } = context
+        const {
+          ctx: { req },
+        } = context
 
-      if (WrapperComponent.getInitialProps) {
-        props = await WrapperComponent.getInitialProps(context)
-      }
-
-      let user = null
-
-      if (req) {
-        user = getHeader(req, 'x-user')
-
-        if (!user) {
-          const cookie = getHeader(req, 'cookie')
-
-          if (cookie) {
-            user = await resolveUserFromKratos(cookie)
-          }
+        if (WrapperComponent.getInitialProps) {
+          props = await WrapperComponent.getInitialProps(context)
         }
-      } else if ((process as any).browser) {
-        user = window.__NEXT_DATA__.props.user
+
+        let user = null
+
+        if (req) {
+          user = getHeader(req, 'x-user')
+
+          if (!user) {
+            const cookie = getHeader(req, 'cookie')
+
+            if (cookie) {
+              user = await resolveUserFromKratos(cookie)
+            }
+          }
+        } else if ((process as any).browser) {
+          user = window.__NEXT_DATA__.props.user
+        }
+
+        return {
+          ...props,
+          user,
+        }
       }
 
-      return {
-        ...props,
-        user,
+      render() {
+        const { user } = this.props
+
+        return (
+          <UserProvider value={user as any}>
+            <WrapperComponent {...this.props} user={user} />
+          </UserProvider>
+        )
       }
     }
-
-    render() {
-      const { user } = this.props
-
-      return (
-        <UserProvider value={user as any}>
-          <WrapperComponent {...this.props} user={user} />
-        </UserProvider>
-      )
-    }
-  }

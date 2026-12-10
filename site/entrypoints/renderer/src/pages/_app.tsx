@@ -1,14 +1,23 @@
-import { ApolloClient, HttpLink, InMemoryCache } from '@apollo/client/core/index.js'
 import type { NormalizedCacheObject } from '@apollo/client/core/index.js'
-import { ApolloProvider } from '@apollo/client/react/index.js'
-import { getDataFromTree } from '@apollo/client/react/ssr/index.js'
-import App from 'next/app'
-import type { AppContext, AppProps } from 'next/app'
-import React from 'react'
+import type { AppContext }            from 'next/app'
+import type { AppProps }              from 'next/app'
 
-import { ChatProvider } from '@ui/chat'
-import { ThemeProvider, injectGlobalStyles } from '@ui/theme'
-import { withAuth, withEmotion, withIntl, withUser } from '../providers/index.js'
+import { ApolloClient }               from '@apollo/client/core/index.js'
+import { HttpLink }                   from '@apollo/client/core/index.js'
+import { InMemoryCache }              from '@apollo/client/core/index.js'
+import { ApolloProvider }             from '@apollo/client/react/index.js'
+import { getDataFromTree }            from '@apollo/client/react/ssr/index.js'
+import App                            from 'next/app'
+import React                          from 'react'
+
+import { ChatProvider }               from '@ui/chat'
+import { ThemeProvider }              from '@ui/theme'
+import { injectGlobalStyles }         from '@ui/theme'
+
+import { withAuth }                   from '../providers/index.js'
+import { withEmotion }                from '../providers/index.js'
+import { withIntl }                   from '../providers/index.js'
+import { withUser }                   from '../providers/index.js'
 
 interface ApolloProps {
   apolloUrl: string
@@ -32,7 +41,11 @@ function createClient({ apolloUrl, apolloState, token }: ApolloProps) {
 }
 
 function SiteApp({ Component, pageProps }: AppProps) {
-  return <ChatProvider><Component {...pageProps} /></ChatProvider>
+  return (
+    <ChatProvider>
+      <Component {...pageProps} />
+    </ChatProvider>
+  )
 }
 
 const StyledPage = withEmotion({ Provider: ThemeProvider, injectGlobalStyles })(SiteApp)
@@ -53,15 +66,20 @@ function SerenityApp(props: React.ComponentProps<typeof Page> & ApolloProps) {
     }
     client = browserClient
   }
-  return <ApolloProvider client={client ?? createClient(props)}><Page {...props} /></ApolloProvider>
+  return (
+    <ApolloProvider client={client ?? createClient(props)}>
+      <Page {...props} />
+    </ApolloProvider>
+  )
 }
 
 SerenityApp.getInitialProps = async (context: AppContext) => {
   const props = await App.getInitialProps(context)
   const providers = await Page.getInitialProps(context)
-  const apolloUrl = typeof window === 'undefined'
-    ? process.env.PUBLIC_GATEWAY_URL ?? 'https://public-gateway.local.serenity.atls.tech'
-    : window.__NEXT_DATA__.props.apolloUrl
+  const apolloUrl =
+    typeof window === 'undefined'
+      ? (process.env.PUBLIC_GATEWAY_URL ?? 'https://public-gateway.local.serenity.atls.tech')
+      : window.__NEXT_DATA__.props.apolloUrl
   const initial = { ...props, ...providers, apolloUrl }
   if (typeof window !== 'undefined' || context.ctx.res?.writableEnded) return initial
 

@@ -1,8 +1,9 @@
-import { createContext } from 'react'
 import type { PropsWithChildren } from 'react'
-import React             from 'react'
 
-import { DrawerStore }   from './DrawerStore.js'
+import { createContext }          from 'react'
+import React                      from 'react'
+
+import { DrawerStore }            from './DrawerStore.js'
 
 export const DrawerContext = createContext(new DrawerStore())
 

@@ -4,6 +4,10 @@
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "src/index.tsx",
+  "dependencies": {
+    "@ui/page-metadata": "workspace:*",
+    "next": "16.5.1"
+  },
   "devDependencies": {
     "@atls/next-identity-integration": "1.0.6",
     "@emotion/react": "11.14.0",
@@ -22,9 +26,5 @@
     "@emotion/styled": "*",
     "react": "19.2.7",
     "react-intl": "*"
-  },
-  "dependencies": {
-    "@ui/page-metadata": "workspace:*",
-    "next": "16.5.1"
   }
 }
