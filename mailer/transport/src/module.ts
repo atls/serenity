@@ -1,22 +1,12 @@
-import { Module }    from '@nestjs/common'
+import { Module }          from '@nestjs/common'
+import { createTransport } from 'nodemailer'
 
-import { Transport } from './Transport.js'
-
-type AwsSdkModule = typeof import('aws-sdk')
-
-type AwsSdkImport = AwsSdkModule & {
-  default?: AwsSdkModule
-}
-
-const getAwsSdk = async (): Promise<AwsSdkModule> => {
-  const awsSdk = (await import('aws-sdk')) as AwsSdkImport
-
-  return awsSdk.default || awsSdk
-}
+import { Transport }       from './Transport.js'
+import { createSesSender } from './ses.sender.js'
 
 const getMailhogOptions = () => ({
-  host: 'mailhog',
-  port: 1025,
+  host: process.env.MAILER_SMTP_HOST || 'mailhog',
+  port: Number(process.env.MAILER_SMTP_PORT || 1025),
   secure: false,
   auth: {
     user: 'user',
@@ -24,26 +14,34 @@ const getMailhogOptions = () => ({
   },
 })
 
-const getSesOptions = async () => {
-  const { SES } = await getAwsSdk()
+const createConfiguredTransport = async (): Promise<Transport> => {
+  const mode =
+    process.env.MAILER_TRANSPORT || (process.env.NODE_ENV === 'production' ? 'ses' : 'smtp')
+  const sender = process.env.SENDER || 'no-reply@example.com'
 
-  return {
-    SES: new SES({
-      apiVersion: '2010-12-01',
-      region: process.env.SES_REGION,
-      accessKeyId: process.env.SES_KEY,
-      secretAccessKey: process.env.SES_SECRET,
-    }),
+  if (mode === 'smtp') {
+    const smtp = createTransport(getMailhogOptions())
+    return new Transport(sender, async (message) => {
+      await smtp.sendMail(message)
+    })
   }
+
+  if (mode === 'ses') {
+    const { SESClient } = await import('@aws-sdk/client-ses')
+    const accessKeyId = process.env.SES_KEY
+    const secretAccessKey = process.env.SES_SECRET
+    const credentials =
+      accessKeyId && secretAccessKey ? { accessKeyId, secretAccessKey } : undefined
+    const ses = new SESClient({ region: process.env.SES_REGION, credentials })
+    return new Transport(sender, createSesSender(ses))
+  }
+
+  throw new Error('MAILER_TRANSPORT must be smtp or ses')
 }
 
 const transport = {
   provide: Transport,
-  useFactory: async () =>
-    new Transport(
-      process.env.SENDER || 'no-reply@example.com',
-      process.env.NODE_ENV === 'production' ? await getSesOptions() : getMailhogOptions()
-    ),
+  useFactory: createConfiguredTransport,
 }
 
 @Module({

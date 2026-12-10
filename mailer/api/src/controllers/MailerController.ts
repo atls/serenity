@@ -1,5 +1,4 @@
 import { Controller }    from '@nestjs/common'
-
 import { GrpcMethod }    from '@nestjs/microservices'
 
 import { MailerService } from '../services/index.js'
@@ -9,7 +8,7 @@ export class MailerController {
   constructor(private readonly mailerService: MailerService) {}
 
   @GrpcMethod('MailerService', 'getSending')
-  async getSending({ id }) {
+  async getSending({ id }: { id: string }) {
     const sending = await this.mailerService.findSending(id)
 
     return {
