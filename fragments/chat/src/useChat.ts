@@ -104,6 +104,8 @@ const reducer = (state: ChatState, action: ChatAction): ChatState => {
       )
       return { discussions, messages }
     }
+    default:
+      return state
   }
 }
 

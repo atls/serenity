@@ -1,6 +1,5 @@
 import { useUser }              from '@atls/react-user'
 import { useEffect }            from 'react'
-import { useState }             from 'react'
 import { useIntl }              from 'react-intl'
 import React                    from 'react'
 
@@ -12,8 +11,8 @@ import { useChat }              from './useChat.js'
 const ChatFragment = () => {
   const intl = useIntl()
   const { onAddChat, discussions, ...data } = useChat()
-  const [unread, setUnread] = useState(false)
-  const owner = useUser()
+  const user: unknown = useUser()
+  const owner = typeof user === 'string' ? user : undefined
 
   const { visible, activeChat, open, close, openChat } = useUiChat('chat')
 
@@ -23,13 +22,8 @@ const ChatFragment = () => {
     }
   }, [activeChat, onAddChat])
 
-  useEffect(() => {
-    if (discussions && discussions[0]) {
-      setUnread(
-        discussions.some((discussion) => discussion.messages.some((message) => !message.read))
-      )
-    }
-  }, [discussions])
+  const unread = discussions.some((discussion) =>
+    discussion.messages.some((message) => !message.read))
 
   return (
     <Chat

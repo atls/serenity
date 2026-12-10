@@ -1,10 +1,13 @@
-import React              from 'react'
+import type { ComponentProps } from 'react'
+import type { IntlShape }      from 'react-intl'
 
-import { ChatButton }     from '@ui/chat'
-import { Chat as UIChat } from '@ui/chat'
-import { SlideDrawer }    from '@ui/drawer'
+import React                   from 'react'
 
-import defaultMessages    from './messages.js'
+import { ChatButton }          from '@ui/chat'
+import { Chat as UIChat }      from '@ui/chat'
+import { SlideDrawer }         from '@ui/drawer'
+
+import defaultMessages         from './messages.js'
 
 export const Chat = ({
   intl,
@@ -20,7 +23,18 @@ export const Chat = ({
   onOpen,
   onClose,
   onOpenChat,
-}: any) => (
+}: Pick<
+  ComponentProps<typeof UIChat>,
+  'activeChat' | 'discussions' | 'messages' | 'onClose' | 'onOpenChat' | 'owner'
+> & {
+  intl: IntlShape
+  visible: boolean
+  loading: boolean
+  unread: boolean
+  onSave: (recipient: string) => void
+  onChangeMessage: (value: string, recipient: string) => void
+  onOpen: () => void
+}) => (
   <>
     <SlideDrawer
       visible={!visible}
