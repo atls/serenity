@@ -1,9 +1,10 @@
+import type { Request } from 'express'
+
 import { Controller }   from '@nestjs/common'
 import { Inject }       from '@nestjs/common'
 import { Get }          from '@nestjs/common'
 import { Header }       from '@nestjs/common'
 import { Req }          from '@nestjs/common'
-import { Request }      from 'express'
 
 import { TrackService } from '@hits/commands'
 
@@ -17,19 +18,16 @@ export class TrackController {
   @Header('Pragma', 'none')
   @Header('Expires', '0')
   async trackJs(@Req() request: Request) {
-    if (request.query.resource) {
-      // @ts-ignore
-      await this.trackService.view(request.cookies['connect.sid'], request.query.resource)
-    }
-
-    return `'${Date.now()}'`
+    return this.track(request)
   }
 
   @Get('/track')
   async track(@Req() request: Request) {
-    if (request.query.resource) {
-      // @ts-ignore
-      await this.trackService.view(request.cookies['connect.sid'], request.query.resource)
+    const resource = request.query.resource
+    const subject: unknown = request.cookies['connect.sid']
+
+    if (typeof subject === 'string' && typeof resource === 'string' && resource) {
+      await this.trackService.view(subject, resource)
     }
 
     return `'${Date.now()}'`
