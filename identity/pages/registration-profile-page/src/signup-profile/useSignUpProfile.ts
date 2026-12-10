@@ -7,9 +7,13 @@ interface ProfileForm {
   type: string
   firstName: string
   lastName: string
-  errors: Partial<Record<'type' | 'firstName' | 'lastName', string>>
+  errors: Partial<Record<'firstName' | 'lastName' | 'type', string>>
 }
-type Action = { type: 'CHANGE'; field: 'type' | 'firstName' | 'lastName'; value: string } | { type: 'SET_ERRORS'; errors: ProfileForm['errors'] } | { type: 'RESET' }
+type Action =
+
+    | { type: 'CHANGE'; field: 'firstName' | 'lastName' | 'type'; value: string }
+    | { type: 'RESET' }
+    | { type: 'SET_ERRORS'; errors: ProfileForm['errors'] }
 
 const initialState: ProfileForm = {
   type: 'specialist',
@@ -29,30 +33,25 @@ const reducer = (state: ProfileForm, action: Action) => {
       ...state,
       errors: action.errors,
     }
-  } else if (action.type === 'RESET') {
-    return initialState
   }
 
-  return state
+  return initialState
 }
 
 export const useSignUpProfile = () => {
   const [state, dispatch] = useReducer(reducer, initialState)
 
-  const onChangeType = useCallback(
-    (value: string) => dispatch({ type: 'CHANGE', field: 'type', value }),
-    []
-  )
+  const onChangeType = useCallback((value: string) => {
+    dispatch({ type: 'CHANGE', field: 'type', value })
+  }, [])
 
-  const onChangeFirstName = useCallback(
-    (value: string) => dispatch({ type: 'CHANGE', field: 'firstName', value }),
-    []
-  )
+  const onChangeFirstName = useCallback((value: string) => {
+    dispatch({ type: 'CHANGE', field: 'firstName', value })
+  }, [])
 
-  const onChangeLastName = useCallback(
-    (value: string) => dispatch({ type: 'CHANGE', field: 'lastName', value }),
-    []
-  )
+  const onChangeLastName = useCallback((value: string) => {
+    dispatch({ type: 'CHANGE', field: 'lastName', value })
+  }, [])
 
   const onCreate = useCallback(async () => {
     const url = window.location.href.replace(window.location.origin, '')

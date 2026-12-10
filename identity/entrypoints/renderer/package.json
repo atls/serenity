@@ -2,11 +2,12 @@
   "name": "@identity/renderer-entrypoint",
   "version": "0.3.1",
   "license": "BSD-3-Clause",
+  "type": "module",
   "main": "src/index.ts",
   "scripts": {
     "build": "yarn renderer build",
     "dev": "yarn renderer dev",
-    "start": "yarn node dist/index.js"
+    "start": "yarn renderer start"
   },
   "dependencies": {
     "@atls/next-config-with-pnp-workspaces": "^0.0.1",
@@ -66,6 +67,5 @@
     "redis": "^3.1.2",
     "typescript": "5.9.3",
     "universal-cookie": "4.0.4"
-  },
-  "type": "module"
+  }
 }

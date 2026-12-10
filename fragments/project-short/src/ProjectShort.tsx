@@ -31,7 +31,7 @@ interface ProjectShortProps {
   views?: number
   type?: string
   short?: boolean
-  publicationDate?: string | Date
+  publicationDate?: Date | string
 }
 
 function isMessageKey(status: string): status is keyof typeof labels {

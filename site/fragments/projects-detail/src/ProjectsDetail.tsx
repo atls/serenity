@@ -15,7 +15,7 @@ type ProjectsDetailProps = React.ComponentProps<typeof ProjectsShort> & {
   beginningOfWork?: string
   address?: { formatted?: string }
   worksheet?: string
-  photos?: { id: string; url: string }[]
+  photos?: Array<{ id: string; url: string }>
 }
 
 export const ProjectsDetail = ({
@@ -89,10 +89,10 @@ export const ProjectsDetail = ({
     <Layout flexBasis='6px' />
     <Layout>
       <Text fontSize='regular' lineHeight='medium'>
-        {address && address.formatted}
+        {address?.formatted}
       </Text>
     </Layout>
-    {photos && photos[0] && (
+    {photos?.[0] && (
       <>
         <Layout flexBasis={20} />
         <Divider />

@@ -1,19 +1,29 @@
-import { ApolloClient, HttpLink, InMemoryCache } from '@apollo/client/core/index.js'
-import type { NormalizedCacheObject } from '@apollo/client/core/index.js'
-import { ApolloProvider } from '@apollo/client/react/index.js'
-import { getDataFromTree } from '@apollo/client/react/ssr/index.js'
-import App from 'next/app'
-import type { AppContext, AppProps } from 'next/app'
-import React from 'react'
+import type { NormalizedCacheObject } from '@apollo/client'
+import type { AppContext }            from 'next/app'
+import type { AppProps }              from 'next/app'
 
-import { ChatProvider } from '@ui/chat'
-import { ThemeProvider, injectGlobalStyles } from '@ui/theme'
-import { withAuth, withEmotion, withIntl, withUser } from '../providers/index.js'
+import { ApolloClient }               from '@apollo/client'
+import { HttpLink }                   from '@apollo/client'
+import { InMemoryCache }              from '@apollo/client'
+import { ApolloProvider }             from '@apollo/client/react'
+import { prerenderStatic }            from '@apollo/client/react/ssr'
+import { renderToString }             from 'react-dom/server'
+import App                            from 'next/app'
+import React                          from 'react'
+
+import { ChatProvider }               from '@ui/chat'
+import { ThemeProvider }              from '@ui/theme'
+import { injectGlobalStyles }         from '@ui/theme'
+
+import { withAuth }                   from '../providers/index.js'
+import { withEmotion }                from '../providers/index.js'
+import { withIntl }                   from '../providers/index.js'
+import { withUser }                   from '../providers/index.js'
 
 interface ApolloProps {
   apolloUrl: string
   apolloState?: NormalizedCacheObject
-  apolloClient?: ApolloClient<NormalizedCacheObject>
+  apolloClient?: ApolloClient
   token?: string | null
 }
 
@@ -32,7 +42,11 @@ function createClient({ apolloUrl, apolloState, token }: ApolloProps) {
 }
 
 function SiteApp({ Component, pageProps }: AppProps) {
-  return <ChatProvider><Component {...pageProps} /></ChatProvider>
+  return (
+    <ChatProvider>
+      <Component {...pageProps} />
+    </ChatProvider>
+  )
 }
 
 const StyledPage = withEmotion({ Provider: ThemeProvider, injectGlobalStyles })(SiteApp)
@@ -43,30 +57,57 @@ const Page = withAuth()<React.ComponentProps<typeof UserPage>>(UserPage)
 let browserClient: ReturnType<typeof createClient> | undefined
 let browserToken: ApolloProps['token']
 
-function SerenityApp(props: React.ComponentProps<typeof Page> & ApolloProps) {
-  let client = props.apolloClient
+function SerenityApp({
+  apolloClient,
+  apolloUrl,
+  apolloState,
+  token,
+  ...props
+}: ApolloProps & React.ComponentProps<typeof Page>) {
+  const apolloProps = { apolloUrl, apolloState, token }
+  let client = apolloClient
   if (!client && typeof window !== 'undefined') {
     // Do not share cached account data across login or logout.
-    if (!browserClient || browserToken !== props.token) {
-      browserClient = createClient(props)
-      browserToken = props.token
+    if (!browserClient || browserToken !== token) {
+      browserClient = createClient(apolloProps)
+      browserToken = token
     }
     client = browserClient
   }
-  return <ApolloProvider client={client ?? createClient(props)}><Page {...props} /></ApolloProvider>
+  return (
+    <ApolloProvider client={client ?? createClient(apolloProps)}>
+      <Page {...props} token={token ?? undefined} />
+    </ApolloProvider>
+  )
 }
 
 SerenityApp.getInitialProps = async (context: AppContext) => {
   const props = await App.getInitialProps(context)
   const providers = await Page.getInitialProps(context)
-  const apolloUrl = typeof window === 'undefined'
-    ? process.env.PUBLIC_GATEWAY_URL ?? 'https://public-gateway.local.serenity.atls.tech'
-    : window.__NEXT_DATA__.props.apolloUrl
+  const nextData: unknown =
+    typeof window === 'undefined' ? undefined : Reflect.get(window, '__NEXT_DATA__')
+  const browserUrl =
+    nextData &&
+    typeof nextData === 'object' &&
+    'props' in nextData &&
+    nextData.props &&
+    typeof nextData.props === 'object' &&
+    'apolloUrl' in nextData.props
+      ? nextData.props.apolloUrl
+      : undefined
+  const apolloUrl =
+    typeof browserUrl === 'string'
+      ? browserUrl
+      : (process.env.PUBLIC_GATEWAY_URL ?? 'https://public-gateway.local.serenity.atls.tech')
   const initial = { ...props, ...providers, apolloUrl }
   if (typeof window !== 'undefined' || context.ctx.res?.writableEnded) return initial
 
   const client = createClient(initial)
-  await getDataFromTree(<context.AppTree {...initial} apolloClient={client} />)
+  await prerenderStatic({
+    tree: <context.AppTree {...initial} apolloClient={client} />,
+    context: { client },
+    renderFunction: renderToString,
+  })
   return { ...initial, apolloState: client.extract() }
 }
 

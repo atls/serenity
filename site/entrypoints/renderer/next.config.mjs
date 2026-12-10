@@ -1,4 +1,5 @@
 import { existsSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 import { createRequire } from 'node:module'
 
@@ -18,8 +19,7 @@ const withWorkspaces = (() => {
 })()
 
 const nextConfig = {
-  output: 'standalone',
-  outputFileTracingRoot: join(import.meta.dirname, '../../..'),
+  outputFileTracingRoot: fileURLToPath(new URL('../../../', import.meta.url)),
   experimental: {
     externalDir: true,
     workerThreads: true,

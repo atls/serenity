@@ -1,15 +1,17 @@
 import type { CeilingsWorksheetValue } from '@fragments/ceilings-worksheet'
-import type { IntlShape } from 'react-intl'
-import React         from 'react'
+import type { IntlShape }              from 'react-intl'
 
-import { Column }    from '@ui/layout'
-import { Layout }    from '@ui/layout'
-import { Text }      from '@ui/text'
-import messages      from '@fragments/ceilings-worksheet/messages'
+import React                           from 'react'
 
-import { CheckItem } from './CheckItem.js'
+import { Column }                      from '@ui/layout'
+import { Layout }                      from '@ui/layout'
+import { Text }                        from '@ui/text'
+import messages                        from '@fragments/ceilings-worksheet/messages'
 
-const hasLabel = (key?: string): key is keyof typeof messages => Boolean(key && Object.hasOwn(messages, key))
+import { CheckItem }                   from './CheckItem.js'
+
+const hasLabel = (key?: string): key is keyof typeof messages =>
+  Boolean(key && Object.hasOwn(messages, key))
 
 export const Ceilings = ({
   intl,

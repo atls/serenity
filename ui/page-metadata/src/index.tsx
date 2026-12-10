@@ -1,8 +1,13 @@
-import type { ComponentType, ReactNode } from 'react'
-import React from 'react'
-import headModule from 'next/head.js'
+import type { ComponentType } from 'react'
+import type { ReactNode }     from 'react'
 
-function resolveHead(entry: ComponentType<{ children: ReactNode }> | { default: ComponentType<{ children: ReactNode }> }) {
+import React                  from 'react'
+import headModule             from 'next/head.js'
+
+function resolveHead(
+  entry:
+    ComponentType<{ children: ReactNode }> | { default: ComponentType<{ children: ReactNode }> }
+) {
   return 'default' in entry ? entry.default : entry
 }
 const Head = resolveHead(headModule)

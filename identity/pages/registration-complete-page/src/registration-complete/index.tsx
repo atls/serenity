@@ -3,7 +3,7 @@ import React                    from 'react'
 
 import { RegistrationComplete } from './RegistrationComplete.js'
 
-const Page = (props: any) => {
+const Page = (props: Omit<React.ComponentProps<typeof RegistrationComplete>, 'intl'>) => {
   const intl = useIntl()
 
   return <RegistrationComplete intl={intl} {...props} />

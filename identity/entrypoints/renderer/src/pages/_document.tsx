@@ -1,7 +1,12 @@
-import { extractCritical } from '@emotion/server'
-import Document, { Head, Html, Main, NextScript } from 'next/document'
 import type { DocumentContext } from 'next/document'
-import React from 'react'
+
+import { extractCritical }      from '@emotion/server'
+import { Head }                 from 'next/document'
+import { Html }                 from 'next/document'
+import { Main }                 from 'next/document'
+import { NextScript }           from 'next/document'
+import Document                 from 'next/document'
+import React                    from 'react'
 
 export default class SerenityDocument extends Document {
   static async getInitialProps(context: DocumentContext) {
@@ -9,12 +14,26 @@ export default class SerenityDocument extends Document {
     const { css, ids } = extractCritical(props.html)
     return {
       ...props,
-      styles: [...React.Children.toArray(props.styles),
-        <style key='emotion' data-emotion-css={ids.join(' ')} dangerouslySetInnerHTML={{ __html: css }} />],
+      styles: [
+        ...React.Children.toArray(props.styles),
+        <style
+          key='emotion'
+          data-emotion-css={ids.join(' ')}
+          dangerouslySetInnerHTML={{ __html: css }}
+        />,
+      ],
     }
   }
 
   render() {
-    return <Html lang={this.props.locale ?? 'ru'}><Head /><body><Main /><NextScript /></body></Html>
+    return (
+      <Html lang={this.props.locale ?? 'ru'}>
+        <Head />
+        <body>
+          <Main />
+          <NextScript />
+        </body>
+      </Html>
+    )
   }
 }

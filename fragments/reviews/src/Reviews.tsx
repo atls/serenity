@@ -10,12 +10,15 @@ import { Text }   from '@ui/text'
 
 interface Review {
   id: string
-  customer: { photo?: { url: string } | null; personalInformation: { firstName: string; lastName: string } }
+  customer: {
+    photo?: { url: string } | null
+    personalInformation: { firstName: string; lastName: string }
+  }
   rating: number
   comment: string
 }
 
-export const Reviews = ({ reviews = [] }: { reviews?: Review[] }) => (
+export const Reviews = ({ reviews = [] }: { reviews?: Array<Review> }) => (
   <Column>
     {reviews.map((review) => (
       <Box
@@ -28,12 +31,7 @@ export const Reviews = ({ reviews = [] }: { reviews?: Review[] }) => (
         borderRadius='extra'
       >
         <Layout>
-          <Avatar
-            width={56}
-            height={56}
-            color='alto'
-            src={review.customer.photo?.url}
-          />
+          <Avatar width={56} height={56} color='alto' src={review.customer.photo?.url} />
         </Layout>
         <Layout flexBasis={16} flexShrink={0} />
         <Layout flexGrow={1}>

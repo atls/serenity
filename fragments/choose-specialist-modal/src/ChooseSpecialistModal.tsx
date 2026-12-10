@@ -1,27 +1,37 @@
 import type { IntlShape } from 'react-intl'
-import React      from 'react'
 
-import { Avatar } from '@ui/avatar'
-import { Button } from '@ui/button'
-import { Box }    from '@ui/layout'
-import { Column } from '@ui/layout'
-import { Layout } from '@ui/layout'
-import { Row }    from '@ui/layout'
-import { Modal }  from '@ui/modal'
-import { Text }   from '@ui/text'
+import React              from 'react'
 
-import messages   from './messages.js'
+import { Avatar }         from '@ui/avatar'
+import { Button }         from '@ui/button'
+import { Box }            from '@ui/layout'
+import { Column }         from '@ui/layout'
+import { Layout }         from '@ui/layout'
+import { Row }            from '@ui/layout'
+import { Modal }          from '@ui/modal'
+import { Text }           from '@ui/text'
+
+import messages           from './messages.js'
 
 interface ChooseSpecialistProps {
   intl: IntlShape
   visible?: boolean
   onClose?: () => void
   onSave?: () => void
-  data?: { photo?: { url: string } | null; personalInformation?: { firstName: string; lastName: string } }
+  data?: {
+    photo?: { url: string } | null
+    personalInformation?: { firstName: string; lastName: string }
+  }
 }
 
-export const ChooseSpecialistModal = ({ intl, visible, onClose, onSave, data = {} }: ChooseSpecialistProps) => (
-  <Modal visible={visible} onClose={onClose} opacity='small'>
+export const ChooseSpecialistModal = ({
+  intl,
+  visible,
+  onClose,
+  onSave,
+  data = {},
+}: ChooseSpecialistProps) => (
+  <Modal visible={visible} opacity='small' onClose={onClose}>
     <Box
       maxWidth={['none', 512]}
       width='100%'
@@ -60,8 +70,7 @@ export const ChooseSpecialistModal = ({ intl, visible, onClose, onSave, data = {
           <Column>
             <Layout>
               <Text fontWeight='medium' fontSize='regular' lineHeight='medium' color='black'>
-                {data.personalInformation && data.personalInformation.firstName}{' '}
-                {data.personalInformation && data.personalInformation.lastName}
+                {data.personalInformation?.firstName} {data.personalInformation?.lastName}
               </Text>
             </Layout>
           </Column>
@@ -71,13 +80,13 @@ export const ChooseSpecialistModal = ({ intl, visible, onClose, onSave, data = {
       <Layout>
         <Row>
           <Layout flexGrow={1}>
-            <Button onClick={onClose} size='large' fill>
+            <Button size='large' fill onClick={onClose}>
               {intl.formatMessage(messages.cancel)}
             </Button>
           </Layout>
           <Layout flexBasis={16} />
           <Layout flexGrow={3}>
-            <Button onClick={onSave} size='large' color='chicago' fill>
+            <Button size='large' color='chicago' fill onClick={onSave}>
               {intl.formatMessage(messages.assign)}
             </Button>
           </Layout>

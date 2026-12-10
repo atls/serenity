@@ -15,7 +15,7 @@ const resolveBackUrl = () => {
       if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
         return parsed.toString()
       }
-    } catch (error) {
+    } catch {
       if (returnTo.startsWith('/')) {
         return returnTo
       }

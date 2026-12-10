@@ -12,7 +12,8 @@
   "devDependencies": {
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
-    "@types/react": "19.3.3"
+    "@types/react": "19.3.3",
+    "@ui/theme": "workspace:^"
   },
   "peerDependencies": {
     "@emotion/react": "*",

@@ -1,6 +1,8 @@
-import assert from 'node:assert/strict'
-import { it } from 'node:test'
-import { JSDOM } from 'jsdom'
+import assert         from 'node:assert/strict'
+import { it }         from 'node:test'
+
+import { JSDOM }      from 'jsdom'
+
 import { renderMail } from '../render-mail.js'
 
 it('compiles both transactional emails with their subjects and action links', (t) => {
@@ -12,8 +14,18 @@ it('compiles both transactional emails with their subjects and action links', (t
   })
   const webVersionUrl = 'https://mail.example.test/s/sample'
   const cases = [
-    { subject: 'Подтверждение Email адреса', path: '/verify/sample', template: 'email-verification', payload: { email: { verificationToken: 'sample' } } },
-    { subject: 'Сброс пароля', path: '/change-password/sample', template: 'reset-password', payload: { resetToken: 'sample' } },
+    {
+      subject: 'Подтверждение Email адреса',
+      path: '/verify/sample',
+      template: 'email-verification',
+      payload: { email: { verificationToken: 'sample' } },
+    },
+    {
+      subject: 'Сброс пароля',
+      path: '/change-password/sample',
+      template: 'reset-password',
+      payload: { resetToken: 'sample' },
+    },
   ]
   for (const { subject, path, template, payload } of cases) {
     const html = renderMail(template, payload, webVersionUrl)

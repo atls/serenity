@@ -12,10 +12,20 @@ import { renderFragment }         from '@testing/fragment-dom'
 
 import { WallpaperingWorksheet }  from '../WallpaperingWorksheet.js'
 
+const ignoreChange = () => undefined
+
 const TestComponent = () => {
   const intl = useIntl()
 
-  return <WallpaperingWorksheet intl={intl} />
+  return (
+    <WallpaperingWorksheet
+      intl={intl}
+      onChangeSurfaceArea={ignoreChange}
+      onChangeWallpaperType={ignoreChange}
+      onChangePreparingWalls={ignoreChange}
+      onChangeAdditionalWork={ignoreChange}
+    />
+  )
 }
 
 it('renders the Wallpapering worksheet', async (t) => {

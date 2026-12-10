@@ -1,4 +1,5 @@
-import type { ProfileProps } from './navigation.interfaces.js'
+import type { ProfileProps }      from './navigation.interfaces.js'
+
 import React                      from 'react'
 
 import { Avatar }                 from '@ui/avatar'
@@ -54,7 +55,9 @@ export const Profile = ({
             size='small'
             fontWeight='bold'
             borderRadius={20}
-            onClick={() => onOpenNewMyProjects()}
+            onClick={() => {
+              onOpenNewMyProjects()
+            }}
           >
             {intl.formatMessage(messages.newMyProjects)}
           </Button>

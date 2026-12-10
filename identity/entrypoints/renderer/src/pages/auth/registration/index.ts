@@ -1,7 +1,8 @@
-import RegistrationPage       from '@identity/registration-page'
-import { GetServerSideProps } from 'next'
+import type { GetServerSideProps } from 'next'
 
-const buildSearch = (query: Record<string, string | string[]>) => {
+import RegistrationPage            from '@identity/registration-page'
+
+const buildSearch = (query: Record<string, Array<string> | string>) => {
   const search = new URLSearchParams()
   const hasReturnTo = typeof query.return_to !== 'undefined'
 
@@ -9,7 +10,9 @@ const buildSearch = (query: Record<string, string | string[]>) => {
     const value = query.continue
 
     if (Array.isArray(value)) {
-      value.forEach((item) => search.append('return_to', item))
+      value.forEach((item) => {
+        search.append('return_to', item)
+      })
     } else {
       search.append('return_to', value)
     }
@@ -21,7 +24,9 @@ const buildSearch = (query: Record<string, string | string[]>) => {
     }
 
     if (Array.isArray(value)) {
-      value.forEach((item) => search.append(key, item))
+      value.forEach((item) => {
+        search.append(key, item)
+      })
       return
     }
 
@@ -41,7 +46,7 @@ export const getServerSideProps: GetServerSideProps = async ({ query }) => {
   return {
     redirect: {
       destination: `/kratos/self-service/registration/browser${buildSearch(
-        query as Record<string, string | string[]>
+        query as Record<string, Array<string> | string>
       )}`,
       permanent: false,
     },

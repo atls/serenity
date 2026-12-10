@@ -1,3 +1,5 @@
+import type { IntlShape }   from 'react-intl'
+
 import { FlowNode }         from '@atls/next-identity-integration'
 import { FlowSubmit }       from '@atls/next-identity-integration'
 import { FlowNodeMessages } from '@atls/next-identity-integration'
@@ -21,7 +23,7 @@ interface Message {
   text: string
 }
 
-export const Registration = ({ intl }: any) => {
+export const Registration = ({ intl }: { intl: IntlShape }) => {
   const [password, setPassword] = useState<string>('')
   const [confirmPassword, setConfirmPassword] = useState<string>('')
   const [message, setMessage] = useState<Message | null>(null)
@@ -71,8 +73,8 @@ export const Registration = ({ intl }: any) => {
           <Input
             placeholder={intl.formatMessage(messages.confirmPassword)}
             value={confirmPassword}
-            onChange={setConfirmPassword}
             type='password'
+            onChange={setConfirmPassword}
           />
         </Layout>
         <Condition match={Boolean(message)}>
@@ -89,7 +91,7 @@ export const Registration = ({ intl }: any) => {
                 color='chicago'
                 fontWeight='medium'
                 onClick={() => {
-                  if (password !== confirmPassword) {
+                  if (!Object.is(password, confirmPassword)) {
                     setMessage({
                       id: 'confirm',
                       type: 'error',

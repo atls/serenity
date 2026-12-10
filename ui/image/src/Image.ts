@@ -1,26 +1,27 @@
-import { ImgHTMLAttributes } from 'react'
-import type { Key }          from 'react'
-import { LayoutProps }       from 'styled-system'
-import { SpaceProps }        from 'styled-system'
-import { createElement }     from 'react'
-import { layout }            from 'styled-system'
-import { space }             from 'styled-system'
-import { system }            from 'styled-system'
+import type { Key }               from 'react'
+import type { ImgHTMLAttributes } from 'react'
+import type { LayoutProps }       from 'styled-system'
+import type { SpaceProps }        from 'styled-system'
 
-import styled                from '@emotion/styled'
+import styled                     from '@emotion/styled'
+import { createElement }          from 'react'
+import { layout }                 from 'styled-system'
+import { space }                  from 'styled-system'
+import { system }                 from 'styled-system'
+
+type NativeImageProps = ImgHTMLAttributes<HTMLImageElement>
 
 interface ImageProps
-  extends SpaceProps,
-    Omit<ImgHTMLAttributes<any>, 'width' | 'height'>,
-    LayoutProps {
+  extends SpaceProps, Omit<ImgHTMLAttributes<HTMLImageElement>, 'height' | 'width'>, LayoutProps {
   pointerEvents?: string
   cursor?: string
-  height?: any
   key?: Key
-  width?: any
 }
 
-const StyledImage = styled.img<any>(
+const ImageElement = (props: Omit<NativeImageProps, 'height' | 'width'>) =>
+  createElement('img', props)
+
+const StyledImage = styled(ImageElement)<ImageProps>(
   system({
     pointerEvents: true,
     cursor: true,

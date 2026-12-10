@@ -1,29 +1,32 @@
-import type { IntlShape } from 'react-intl'
-import type { ActiveChat } from '@ui/chat'
-import type { PortfolioImage, SpecialistDetail } from './specialist-detail.interfaces.js'
-import React            from 'react'
+import type { ActiveChat }       from '@ui/chat'
+import type { IntlShape }        from 'react-intl'
 
-import { Avatar }       from '@ui/avatar'
-import { Button }       from '@ui/button'
-import { Carousel }     from '@ui/carousel'
-import { Divider }      from '@ui/divider'
-import { Gallery }      from '@ui/gallery'
-import { ChatIcon }     from '@ui/icons'
-import { CheckIcon }    from '@ui/icons'
-import { MapIcon }      from '@ui/icons'
-import { PlusIcon }     from '@ui/icons'
-import { TurnedInIcon } from '@ui/icons'
-import { Image }        from '@ui/image'
-import { Box }          from '@ui/layout'
-import { Column }       from '@ui/layout'
-import { Layout }       from '@ui/layout'
-import { Row }          from '@ui/layout'
-import { Rating }       from '@ui/rating'
-import { ReadMore }     from '@ui/read-more'
-import { Text }         from '@ui/text'
-import Reviews          from '@fragments/reviews'
+import type { PortfolioImage }   from './specialist-detail.interfaces.js'
+import type { SpecialistDetail } from './specialist-detail.interfaces.js'
 
-import messages         from './messages.js'
+import React                     from 'react'
+
+import { Avatar }                from '@ui/avatar'
+import { Button }                from '@ui/button'
+import { Carousel }              from '@ui/carousel'
+import { Divider }               from '@ui/divider'
+import { Gallery }               from '@ui/gallery'
+import { ChatIcon }              from '@ui/icons'
+import { CheckIcon }             from '@ui/icons'
+import { MapIcon }               from '@ui/icons'
+import { PlusIcon }              from '@ui/icons'
+import { TurnedInIcon }          from '@ui/icons'
+import { Image }                 from '@ui/image'
+import { Box }                   from '@ui/layout'
+import { Column }                from '@ui/layout'
+import { Layout }                from '@ui/layout'
+import { Row }                   from '@ui/layout'
+import { Rating }                from '@ui/rating'
+import { ReadMore }              from '@ui/read-more'
+import { Text }                  from '@ui/text'
+import Reviews                   from '@fragments/reviews'
+
+import messages                  from './messages.js'
 
 export const SpecialistsDetail = ({
   intl,
@@ -43,9 +46,17 @@ export const SpecialistsDetail = ({
   name,
   images = [],
   openGallery,
-  closeGallery = () => {},
+  closeGallery,
   onContact,
-}: SpecialistDetail & { intl: IntlShape; visible?: boolean; name?: string; images?: PortfolioImage[]; openGallery?: (images: PortfolioImage[], name: string) => void; closeGallery?: () => void; onContact?: (recipient: ActiveChat) => void }) => (
+}: SpecialistDetail & {
+  intl: IntlShape
+  visible?: boolean
+  name?: string
+  images?: Array<PortfolioImage>
+  openGallery?: (images: Array<PortfolioImage>, name: string) => void
+  closeGallery?: () => void
+  onContact?: (recipient: ActiveChat) => void
+}) => (
   <Column overflow='hidden'>
     <Layout flexBasis={46} />
     <Layout justifyContent='center'>
@@ -74,7 +85,7 @@ export const SpecialistsDetail = ({
                     )}
                     {confirmed && (
                       <Box
-                        ml={pro && confirmed ? 16 : 0}
+                        ml={pro ? 16 : 0}
                         height={32}
                         width={32}
                         borderRadius='50%'
@@ -99,47 +110,8 @@ export const SpecialistsDetail = ({
                 >
                   {intl.formatMessage(messages.specializes)}
                 </Text>
-                {specialisation.main &&
-                  specialisation.main.map((item, number, entries) => {
-                    if (
-                      entries.length <= 1 ||
-                      entries.length === number + 1
-                    ) {
-                      return (
-                        <Text
-                          key={item.id}
-                          fontSize={['extra', 'large', 'giant']}
-                          lineHeight='medium'
-                          color='black'
-                          textTransform='lowercase'
-                          wordBreak='break-word'
-                        >
-                          {item.name}
-                        </Text>
-                      )
-                    }
-                    if (entries.length === number + 2) {
-                      return (
-                        <Text
-                          key={item.id}
-                          fontSize={['extra', 'large', 'giant']}
-                          lineHeight='medium'
-                          color='black'
-                          textTransform='lowercase'
-                          wordBreak='break-word'
-                        >
-                          {item.name}
-                          <Text
-                            fontSize={['extra', 'large', 'giant']}
-                            lineHeight='medium'
-                            color='stormdust'
-                            wordBreak='break-word'
-                          >
-                            {` ${intl.formatMessage(messages.and)} `}
-                          </Text>
-                        </Text>
-                      )
-                    }
+                {specialisation.main?.map((item, number, entries) => {
+                  if (entries.length <= 1 || entries.length === number + 1) {
                     return (
                       <Text
                         key={item.id}
@@ -149,10 +121,45 @@ export const SpecialistsDetail = ({
                         textTransform='lowercase'
                         wordBreak='break-word'
                       >
-                        {`${item.name}, `}
+                        {item.name}
                       </Text>
                     )
-                  })}
+                  }
+                  if (entries.length === number + 2) {
+                    return (
+                      <Text
+                        key={item.id}
+                        fontSize={['extra', 'large', 'giant']}
+                        lineHeight='medium'
+                        color='black'
+                        textTransform='lowercase'
+                        wordBreak='break-word'
+                      >
+                        {item.name}
+                        <Text
+                          fontSize={['extra', 'large', 'giant']}
+                          lineHeight='medium'
+                          color='stormdust'
+                          wordBreak='break-word'
+                        >
+                          {` ${intl.formatMessage(messages.and)} `}
+                        </Text>
+                      </Text>
+                    )
+                  }
+                  return (
+                    <Text
+                      key={item.id}
+                      fontSize={['extra', 'large', 'giant']}
+                      lineHeight='medium'
+                      color='black'
+                      textTransform='lowercase'
+                      wordBreak='break-word'
+                    >
+                      {`${item.name}, `}
+                    </Text>
+                  )
+                })}
               </Layout>
             </Column>
           </Layout>
@@ -284,11 +291,9 @@ export const SpecialistsDetail = ({
                       onClick={() =>
                         onContact?.({
                           id,
-                          photo: (profile.photo && profile.photo.url) || null,
-                          firstName:
-                            profile.personalInformation && profile.personalInformation.firstName,
-                          lastName:
-                            profile.personalInformation && profile.personalInformation.lastName,
+                          photo: profile.photo?.url || null,
+                          firstName: profile.personalInformation?.firstName,
+                          lastName: profile.personalInformation?.lastName,
                         })
                       }
                     >
@@ -335,7 +340,7 @@ export const SpecialistsDetail = ({
                 <Layout flexBasis={34} />
               </>
             )}
-            {specialisation.additional && specialisation.additional[0] && (
+            {specialisation.additional?.[0] && (
               <>
                 <Layout>
                   <Text fontSize='giant' lineHeight='medium'>
@@ -393,9 +398,7 @@ export const SpecialistsDetail = ({
                 </Layout>
                 <Layout px={25}>
                   <Text fontSize='regular' lineHeight='medium' fontWeight='medium'>
-                    {profile.contactInformation &&
-                      profile.contactInformation.phone &&
-                      profile.contactInformation.phone.number}
+                    {profile.contactInformation?.phone?.number}
                   </Text>
                 </Layout>
                 {profile.website && (
@@ -413,7 +416,7 @@ export const SpecialistsDetail = ({
                     </Layout>
                   </>
                 )}
-                {profile.address && profile.address.formatted && (
+                {profile.address?.formatted && (
                   <>
                     <Layout flexBasis={16} />
                     <Layout px={25}>
@@ -454,7 +457,7 @@ export const SpecialistsDetail = ({
         </Layout>
       </Box>
     </Layout>
-    {portfolio && portfolio[0] && (
+    {portfolio?.[0] && (
       <Layout justifyContent='center'>
         <Column maxWidth={1200} px={[20, 20, 40]} boxSizing='border-box'>
           <Layout flexBasis={34} />
@@ -525,7 +528,7 @@ export const SpecialistsDetail = ({
         </Column>
       </Layout>
     )}
-    {reviews && reviews[0] && (
+    {reviews?.[0] && (
       <Layout justifyContent='center'>
         <Box maxWidth={1200} px={[20, 20, 40]} width='100%'>
           <Layout flexGrow={1}>
@@ -550,6 +553,6 @@ export const SpecialistsDetail = ({
         </Box>
       </Layout>
     )}
-    <Gallery visible={visible} name={name} images={images} onClose={closeGallery} />
+    <Gallery visible={visible} name={name} images={images} onClose={() => closeGallery?.()} />
   </Column>
 )

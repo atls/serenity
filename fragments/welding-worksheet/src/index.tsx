@@ -57,12 +57,12 @@ const WeldingWorksheetFragment = ({ id = '', value, onChange }: WeldingWorksheet
 
   return (
     <WeldingWorksheet
+      intl={intl}
       onChangeNeedToWeld={onChangeNeedToWeld}
       onChangeWhereToWeld={onChangeWhereToWeld}
       onChangeTask={onChangeTask}
       onChangeProjectStage={onChangeProjectStage}
       onChangeRequireAdditionally={onChangeRequireAdditionally}
-      intl={intl}
       {...data}
     />
   )

@@ -1,14 +1,26 @@
-import React           from 'react'
+import type { IntlShape }                  from 'react-intl'
 
-import { CheckButton } from '@ui/button'
-import { Divider }     from '@ui/divider'
-import { Input }       from '@ui/input'
-import { Box }         from '@ui/layout'
-import { Column }      from '@ui/layout'
-import { Layout }      from '@ui/layout'
-import { Text }        from '@ui/text'
+import type { WallpaperingWorksheetValue } from './index.js'
 
-import messages        from './messages.js'
+import React                               from 'react'
+
+import { CheckButton }                     from '@ui/button'
+import { Divider }                         from '@ui/divider'
+import { Input }                           from '@ui/input'
+import { Box }                             from '@ui/layout'
+import { Column }                          from '@ui/layout'
+import { Layout }                          from '@ui/layout'
+import { Text }                            from '@ui/text'
+
+import messages                            from './messages.js'
+
+interface WallpaperingWorksheetProps extends Partial<WallpaperingWorksheetValue> {
+  intl: IntlShape
+  onChangeSurfaceArea: (value: string) => void
+  onChangeWallpaperType: (value: string) => void
+  onChangePreparingWalls: (value: string) => void
+  onChangeAdditionalWork: (value: string) => void
+}
 
 export const WallpaperingWorksheet = ({
   intl,
@@ -20,7 +32,7 @@ export const WallpaperingWorksheet = ({
   onChangeWallpaperType,
   onChangePreparingWalls,
   onChangeAdditionalWork,
-}: any) => (
+}: WallpaperingWorksheetProps) => (
   <Column>
     <Column px={30} boxSizing='border-box'>
       <Layout flexBasis={20} />
@@ -35,9 +47,9 @@ export const WallpaperingWorksheet = ({
           type='number'
           min={0}
           value={surfaceArea}
-          onChange={onChangeSurfaceArea}
           placeholder={intl.formatMessage(messages.enterArea)}
           addonAfter={intl.formatMessage(messages.squareMeter)}
+          onChange={onChangeSurfaceArea}
         />
       </Layout>
     </Column>

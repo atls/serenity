@@ -1,7 +1,7 @@
-import { useFlow } from '@atls/next-identity-integration'
-import { useRouter } from 'next/router.js'
-import { useEffect } from 'react'
 import { RegistrationFlow }     from '@atls/next-identity-integration/page-router'
+import { useFlow }              from '@atls/next-identity-integration'
+import { useRouter }            from 'next/router.js'
+import { useEffect }            from 'react'
 import React                    from 'react'
 
 import { ForwardArrowLeftIcon } from '@ui/icons'
@@ -17,7 +17,11 @@ function RegistrationFallback() {
   const { isValid, flow } = useFlow()
   const router = useRouter()
   useEffect(() => {
-    if (isValid && !flow?.return_to) void router.push('/profile/settings')
+    if (isValid && !flow?.return_to) {
+      router.push('/profile/settings').catch((error: unknown) => {
+        window.reportError(error)
+      })
+    }
   }, [isValid, flow, router])
   return null
 }

@@ -1,8 +1,13 @@
-import { gql } from 'graphql-tag'
+import type { TypedDocumentNode } from '@apollo/client'
+import type { ComponentProps }    from 'react'
+import type ProjectCustomer       from '@site/project-customer-fragment'
+import type ProjectReply          from '@site/project-reply-fragment'
+import type ProjectsDetail        from '@site/projects-detail-fragment'
 
-import { useQuery } from '@apollo/client'
+import { useQuery }               from '@apollo/client/react'
+import { gql }                    from 'graphql-tag'
 
-export const queryProjects = gql`
+export const queryProjects: TypedDocumentNode<{ projects?: { rows: Array<Project> } }> = gql`
   query Projects($filters: ProjectsFilter) {
     projects(filters: $filters) {
       rows {
@@ -52,7 +57,7 @@ export const queryProjects = gql`
   }
 `
 
-export const queryReplies = gql`
+export const queryReplies: TypedDocumentNode<{ me?: ReplyDetails | null }> = gql`
   query Me($projectId: ID) {
     me {
       profile {
@@ -101,6 +106,12 @@ export const queryReplies = gql`
   }
 `
 
+type Project = ComponentProps<typeof ProjectsDetail> & {
+  owner?: ComponentProps<typeof ProjectCustomer>
+}
+
+type ReplyDetails = Pick<ComponentProps<typeof ProjectReply>, 'profile' | 'replies'>
+
 export const useDataProjects = (id: string | null) => {
   const { data } = useQuery(queryProjects, {
     variables: {
@@ -110,15 +121,16 @@ export const useDataProjects = (id: string | null) => {
     },
   })
 
-  return (data && data.projects && data.projects.rows[0]) || {}
+  return data?.projects?.rows[0] || {}
 }
 
-export const useDataReplies = (id: string | null) => {
+export const useDataReplies = (id: string | null, enabled: boolean) => {
   const { data } = useQuery(queryReplies, {
+    skip: !enabled,
     variables: {
       projectId: id,
     },
   })
 
-  return (data && data.me && { profile: data.me.profile, replies: data.me.replies }) || {}
+  return enabled ? (data?.me ?? {}) : {}
 }

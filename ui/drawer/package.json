@@ -5,6 +5,7 @@
   "type": "module",
   "main": "src/index.ts",
   "dependencies": {
+    "eventemitter3": "5.0.4",
     "framer-motion": "15.0.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",

@@ -5,7 +5,7 @@ import type { ComponentProps }    from 'react'
 import assert                     from 'node:assert/strict'
 import { it }                     from 'node:test'
 
-import { MockedProvider }         from '@apollo/client/testing/index.js'
+import { MockedProvider }         from '@apollo/client/testing/react'
 import { UserContext }            from '@atls/react-user'
 import { fireEvent }              from '@testing-library/react'
 import { render }                 from '@testing-library/react'
@@ -28,7 +28,7 @@ const TestComponent = () => {
 it('renders the Project reply', async (t) => {
   const fragment = renderFragment(
     t,
-    <MockedProvider mocks={[]} addTypename={false}>
+    <MockedProvider mocks={[]}>
       <IntlProvider locale='ru' defaultLocale='ru' messages={{}}>
         <ThemeProvider>
           <TestComponent />
@@ -41,9 +41,9 @@ it('renders the Project reply', async (t) => {
 })
 
 it('invokes reply actions without passing the DOM click event to the mutation', (t) => {
-  const accept = t.mock.fn(async () => ({}))
-  const reject = t.mock.fn(async () => ({}))
-  const save = t.mock.fn(async () => ({}))
+  const accept = t.mock.fn(async () => ({ data: undefined }))
+  const reject = t.mock.fn(async () => ({ data: undefined }))
+  const save = t.mock.fn(async () => ({ data: undefined }))
   const showReply = (replies: ComponentProps<typeof ProjectReply>['replies']) => {
     const Reply = () => (
       <ProjectReply

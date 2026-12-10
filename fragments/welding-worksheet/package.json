@@ -3,6 +3,10 @@
   "version": "0.0.1",
   "license": "BSD-3-Clause",
   "type": "module",
+  "exports": {
+    ".": "./src/index.tsx",
+    "./messages": "./src/messages.ts"
+  },
   "main": "src/index.tsx",
   "dependencies": {
     "@ui/button": "workspace:ui/button",
@@ -16,9 +20,5 @@
   "devDependencies": {
     "@testing/fragment-dom": "workspace:*",
     "@types/react": "19.3.3"
-  },
-  "exports": {
-    ".": "./src/index.tsx",
-    "./messages": "./src/messages.ts"
   }
 }

@@ -2,17 +2,16 @@
   "name": "@site/renderer-entrypoint",
   "version": "0.0.1",
   "license": "BSD-3-Clause",
+  "type": "module",
   "main": "src/index.ts",
   "scripts": {
     "build": "yarn renderer build",
     "dev": "yarn renderer dev",
-    "start": "yarn node dist/index.js"
+    "start": "yarn renderer start"
   },
   "dependencies": {
-    "@apollo/client": "3.14.1",
-    "@apollo/link-error": "^2.0.0-beta.3",
-    "@apollo/react-ssr": "4.0.0",
-    "@atls/nestjs-oathkeeper": "0.1.1",
+    "@apollo/client": "4.3.9",
+    "@atls/nestjs-oathkeeper": "0.1.4",
     "@atls/next-config-with-extract-intl-messages": "^0.0.1",
     "@atls/next-config-with-pnp-workspaces": "^0.0.1",
     "@emotion/cache": "11.14.0",
@@ -54,6 +53,5 @@
     "react-intl": "12.2.3",
     "typescript": "5.5.4",
     "universal-cookie": "^4.0.4"
-  },
-  "type": "module"
+  }
 }

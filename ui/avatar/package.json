@@ -13,7 +13,8 @@
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
     "@types/react": "19.3.3",
-    "@types/styled-system": "5.1.4"
+    "@types/styled-system": "5.1.4",
+    "@ui/theme": "workspace:^"
   },
   "peerDependencies": {
     "@emotion/react": "*",

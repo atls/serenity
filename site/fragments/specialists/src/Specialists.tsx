@@ -1,5 +1,7 @@
-import type { IntlShape } from 'react-intl'
-import type { Specialist } from './specialist.interfaces.js'
+import type { IntlShape }   from 'react-intl'
+
+import type { Specialist }  from './specialist.interfaces.js'
+
 import React                from 'react'
 
 import { Avatar }           from '@ui/avatar'
@@ -26,7 +28,14 @@ export const Specialists = ({
   searchDefaultValue = '',
   onSearch,
   onContact,
-}: { intl: IntlShape; specialists?: Specialist[]; searchData?: { id: string; name: string }[]; searchDefaultValue?: string; onSearch?: (value: string) => void; onContact?: (recipient: { id: string; name: string; photo: string | null }) => void }) => (
+}: {
+  intl: IntlShape
+  specialists?: Array<Specialist>
+  searchData?: Array<{ id: string; name: string }>
+  searchDefaultValue?: string
+  onSearch?: (value: string) => void
+  onContact?: (recipient: { id: string; name: string; photo: string | null }) => void
+}) => (
   <Column>
     <Layout flexBasis={48} alignItems='baseline'>
       <Text fontSize='massive' fontWeight='semiBold'>
@@ -121,22 +130,21 @@ export const Specialists = ({
                                 </Text>
                               </Layout>
                               <Layout>
-                                {specialist.specialisation.additional &&
-                                  specialist.specialisation.additional[0] && (
-                                    <Box
-                                      bg='alto'
-                                      ml='12px'
-                                      px='4px'
-                                      height={20}
-                                      alignItems='center'
-                                      display='inline-block'
-                                    >
-                                      <Text
-                                        color='silver'
-                                        fontWeight='medium'
-                                      >{`+${specialist.specialisation.additional.length}`}</Text>
-                                    </Box>
-                                  )}
+                                {specialist.specialisation.additional[0] && (
+                                  <Box
+                                    bg='alto'
+                                    ml='12px'
+                                    px='4px'
+                                    height={20}
+                                    alignItems='center'
+                                    display='inline-block'
+                                  >
+                                    <Text
+                                      color='silver'
+                                      fontWeight='medium'
+                                    >{`+${specialist.specialisation.additional.length}`}</Text>
+                                  </Box>
+                                )}
                               </Layout>
                             </Layout>
                           </Column>
@@ -148,9 +156,7 @@ export const Specialists = ({
                             onClick={() =>
                               onContact?.({
                                 id: specialist.id,
-                                photo:
-                                  (specialist.profile.photo && specialist.profile.photo.url) ||
-                                  null,
+                                photo: specialist.profile.photo?.url || null,
                                 name:
                                   specialist.interaction.formOfWork === 'company'
                                     ? specialist.interaction.name

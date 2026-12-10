@@ -2,7 +2,7 @@ import '@testing/fragment-dom'
 
 import { it }                     from 'node:test'
 
-import { MockedProvider }         from '@apollo/client/testing/index.js'
+import { MockedProvider }         from '@apollo/client/testing/react'
 import { IntlProvider }           from 'react-intl'
 import { useIntl }                from 'react-intl'
 import React                      from 'react'
@@ -22,7 +22,7 @@ const TestComponent = () => {
 it('renders the Project detail', async (t) => {
   const fragment = renderFragment(
     t,
-    <MockedProvider mocks={[]} addTypename={false}>
+    <MockedProvider mocks={[]}>
       <IntlProvider locale='ru' defaultLocale='ru' messages={{}}>
         <ThemeProvider>
           <TestComponent />
