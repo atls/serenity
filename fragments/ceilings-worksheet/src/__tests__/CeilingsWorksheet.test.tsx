@@ -29,7 +29,8 @@ it('enables ceiling materials after selecting a group and reports the selected m
   )
   const view = render(worksheet({}))
   t.after(view.unmount)
-  const [group, material] = view.getAllByRole<HTMLInputElement>('combobox')
+  const [group, material] = view.getAllByRole('combobox')
+  assert.ok(material instanceof HTMLInputElement)
   assert.equal(material.disabled, true)
   fireEvent.mouseDown(group)
   fireEvent.click(

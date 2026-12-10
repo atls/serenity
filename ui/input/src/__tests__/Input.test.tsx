@@ -44,8 +44,9 @@ it('formats a price in rubles and emits its numeric value when edited or cleared
     </ThemeProvider>
   )
   t.after(view.unmount)
-  const input = view.getByRole<HTMLInputElement>('textbox', { name: 'Price' })
+  const input = view.getByRole('textbox', { name: 'Price' })
 
+  assert.ok(input instanceof HTMLInputElement)
   assert.equal(input.value, '12 500 ₽')
   assert.equal(onChange.mock.callCount(), 0)
   fireEvent.change(input, { target: { value: '12 750 ₽' } })
