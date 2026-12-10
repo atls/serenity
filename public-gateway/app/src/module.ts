@@ -1,4 +1,5 @@
 import type { ApolloDriverConfig } from '@nestjs/apollo'
+import type { IncomingMessage }    from 'node:http'
 
 import { DataLoaderInterceptor }   from '@atls/nestjs-dataloader'
 import { OathkeeperModule }        from '@atls/nestjs-oathkeeper'
@@ -41,9 +42,11 @@ const oathkeeperApiUrl =
       graphiql: true,
       autoSchemaFile: join(__dirname, './schema.gql'),
       path: '//',
-      context: ({ req }) => ({
-        user: req.get('x-user'),
-      }),
+      context: ({ req }: { req: IncomingMessage }) => {
+        const user = req.headers['x-user']
+
+        return { user: Array.isArray(user) ? user.join(', ') : user }
+      },
     }),
     CollaborationModule,
     PortfolioModule,

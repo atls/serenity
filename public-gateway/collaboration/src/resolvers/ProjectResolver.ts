@@ -1,10 +1,10 @@
-import { Injectable }     from '@nestjs/common'
-import DataLoader         from 'dataloader'
-
 import { Loader }         from '@atls/nestjs-dataloader'
+import { Injectable }     from '@nestjs/common'
 import { ResolveField }   from '@nestjs/graphql'
 import { Resolver }       from '@nestjs/graphql'
 import { Root }           from '@nestjs/graphql'
+import DataLoader         from 'dataloader'
+
 import { Category }       from '@public-gateway/catalog'
 import { File }           from '@public-gateway/files'
 import { collaboration }  from '@protos/interfaces'
@@ -16,7 +16,7 @@ import { ReplyLoader }    from '../dataloaders/index.js'
 import { Project }        from '../types/index.js'
 
 @Injectable()
-@Resolver((of) => Project)
+@Resolver(() => Project)
 export class ProjectResolver {
   @ResolveField()
   category(

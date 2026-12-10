@@ -26,9 +26,7 @@ export class ProfileLoader implements NestDataLoader, OnModuleInit {
   getProfiles(id: string[]) {
     return this.identityService
       .getUsers({ filters: { id } })
-      .pipe(
-        map((data) => orderResultByKey(id, (data as any).rows).map((row) => row && row.profile))
-      )
+      .pipe(map((data) => orderResultByKey(id, data.rows).map((row) => row && row.profile)))
       .toPromise()
   }
 

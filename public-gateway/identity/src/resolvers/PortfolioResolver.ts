@@ -16,7 +16,7 @@ import { clientOptions }   from '@protos/portfolio'
 import { User }            from '../types/index.js'
 
 @Injectable()
-@Resolver((of) => User)
+@Resolver(() => User)
 export class PortfolioResolver implements OnModuleInit {
   @Client(clientOptions)
   private readonly client: ClientGrpc

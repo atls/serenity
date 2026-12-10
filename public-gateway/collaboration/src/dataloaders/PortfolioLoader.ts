@@ -24,7 +24,9 @@ export class PortfolioLoader implements NestDataLoader, OnModuleInit {
   getPortfolio = async (userIds: string[]) =>
     this.portfolioService
       .getPortfolio({ filters: { userId: userIds } })
-      .pipe(map((data: any) => userIds.map((id) => data.rows.filter((item) => item.userId === id))))
+      .pipe(
+        map((data) => userIds.map((id) => (data.rows ?? []).filter((item) => item.userId === id)))
+      )
       .toPromise()
 
   generateDataLoader(): DataLoader<any, any> {

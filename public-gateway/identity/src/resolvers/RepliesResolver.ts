@@ -16,7 +16,7 @@ import { collaboration }   from '@protos/interfaces'
 import { User }            from '../types/index.js'
 
 @Injectable()
-@Resolver((of) => User)
+@Resolver(() => User)
 export class RepliesResolver implements OnModuleInit {
   @Client(clientOptions)
   private readonly client: ClientGrpc

@@ -26,8 +26,8 @@ export class ReviewLoader implements NestDataLoader, OnModuleInit {
     this.collaborationService
       .getReviews({ filters: { specialistId } })
       .pipe(
-        map((data: any) =>
-          specialistId.map((id) => data.rows.filter((item) => item.specialistId === id)))
+        map((data) =>
+          specialistId.map((id) => (data.rows ?? []).filter((item) => item.specialistId === id)))
       )
       .toPromise()
 

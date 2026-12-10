@@ -13,7 +13,7 @@ import { files }           from '@protos/interfaces'
 import { Profile }         from '../types/index.js'
 
 @Injectable()
-@Resolver((of) => Profile)
+@Resolver(() => Profile)
 export class ProfilePhotoResolver implements OnModuleInit {
   @Client(clientOptions)
   private readonly client: ClientGrpc

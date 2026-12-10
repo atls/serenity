@@ -1,17 +1,16 @@
-import { Injectable }   from '@nestjs/common'
-import DataLoader       from 'dataloader'
-
 import { Loader }       from '@atls/nestjs-dataloader'
+import { Injectable }   from '@nestjs/common'
 import { ResolveField } from '@nestjs/graphql'
 import { Resolver }     from '@nestjs/graphql'
 import { Root }         from '@nestjs/graphql'
+import DataLoader       from 'dataloader'
 
 import { MemberLoader } from '../dataloaders/index.js'
 import { UserLoader }   from '../dataloaders/index.js'
 import { Message }      from '../types/index.js'
 
 @Injectable()
-@Resolver((of) => Message)
+@Resolver(() => Message)
 export class MessageResolver {
   @ResolveField()
   async author(

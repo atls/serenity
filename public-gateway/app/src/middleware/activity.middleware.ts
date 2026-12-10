@@ -10,12 +10,9 @@ import { hits }            from '@protos/interfaces'
 
 const lastActivity: Map<string, number> = new Map()
 
-const needTrackActivity = (id) => {
-  if (!lastActivity.has(id)) {
-    return true
-  }
-
-  return Date.now() - (lastActivity as any).get(id) > 60 * 1000
+const needTrackActivity = (id: string) => {
+  const previous = lastActivity.get(id)
+  return previous === undefined || Date.now() - previous > 60 * 1000
 }
 
 @Injectable()
