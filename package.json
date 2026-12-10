@@ -32,9 +32,6 @@
     "@types/jest": "^26.0.23",
     "@types/node": "24.19.4",
     "@types/react": "19.3.3",
-    "apollo-server-core": "3.6.2",
-    "apollo-server-express": "3.6.2",
-    "apollo-server-fastify": "3.6.2",
     "class-validator": "0.15.1",
     "eslint-plugin-import": "2.22.0",
     "grpc@npm:^1.18.0": "npm:@grpc/grpc-js@1.5.3",
@@ -58,9 +55,6 @@
     "typescript": "5.9.3"
   },
   "dependenciesMeta": {
-    "apollo-server-core@3.6.2": {
-      "unplugged": true
-    },
     "graphql@15.8.0": {
       "unplugged": true
     }

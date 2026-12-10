@@ -152,30 +152,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@apollo/protobufjs@npm:1.2.2":
-  version: 1.2.2
-  resolution: "@apollo/protobufjs@npm:1.2.2"
-  dependencies:
-    "@protobufjs/aspromise": "npm:^1.1.2"
-    "@protobufjs/base64": "npm:^1.1.2"
-    "@protobufjs/codegen": "npm:^2.0.4"
-    "@protobufjs/eventemitter": "npm:^1.1.0"
-    "@protobufjs/fetch": "npm:^1.1.0"
-    "@protobufjs/float": "npm:^1.0.2"
-    "@protobufjs/inquire": "npm:^1.1.0"
-    "@protobufjs/path": "npm:^1.1.2"
-    "@protobufjs/pool": "npm:^1.1.0"
-    "@protobufjs/utf8": "npm:^1.1.0"
-    "@types/long": "npm:^4.0.0"
-    "@types/node": "npm:^10.1.0"
-    long: "npm:^4.0.0"
-  bin:
-    apollo-pbjs: bin/pbjs
-    apollo-pbts: bin/pbts
-  checksum: 10/11685a49126031fcea8cc0d9ecd818407c87b8d495ac31211e3e83c0ad79f3b96ce0820ba39f07a6aab9cb881036d63556cbf7c8c4fe32b28819ccfb03c6039e
-  languageName: node
-  linkType: hard
-
 "@apollo/protobufjs@npm:1.2.8":
   version: 1.2.8
   resolution: "@apollo/protobufjs@npm:1.2.8"
@@ -382,13 +358,6 @@ __metadata:
   version: 3.0.0
   resolution: "@apollo/utils.withrequired@npm:3.0.0"
   checksum: 10/63fb7e93a64d24b0f02ef8a14f53ed16288a9481bfde401b679614d00b18ecc894bac8e36e9bff53d6955a031d2a080d4056914530bf32592a131eb63a4c7ed0
-  languageName: node
-  linkType: hard
-
-"@apollographql/apollo-tools@npm:^0.5.1":
-  version: 0.5.2
-  resolution: "@apollographql/apollo-tools@npm:0.5.2"
-  checksum: 10/f2c30c276cecd0fb8aec746da4a605b18ab05e346ca53d5a8caa981019b2b1ae2e0aabe4eaa7bb4a01aa1b3ac28c671fca4d30f2f5f7497a9336e8d5bd291fe8
   languageName: node
   linkType: hard
 
@@ -3892,18 +3861,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@graphql-tools/merge@npm:^8.2.1":
-  version: 8.2.1
-  resolution: "@graphql-tools/merge@npm:8.2.1"
-  dependencies:
-    "@graphql-tools/utils": "npm:^8.5.1"
-    tslib: "npm:~2.3.0"
-  peerDependencies:
-    graphql: ^14.0.0 || ^15.0.0 || ^16.0.0
-  checksum: 10/731a4656464881d3e00ea3f19ee3852787f6483dbb1a7f769d045352a7cdc1d293019ddb86369b814fc1da73695bb89342a7ee728a71a164f4af6c5379ce3d54
-  languageName: node
-  linkType: hard
-
 "@graphql-tools/merge@npm:^9.1.1 <9.2.5":
   version: 9.2.4
   resolution: "@graphql-tools/merge@npm:9.2.4"
@@ -3925,20 +3882,6 @@ __metadata:
   peerDependencies:
     graphql: ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
   checksum: 10/f5f45f7c432b7e019c4d4fdf042da790f8833afbae7be17ea25d57de270d257453558b352e25d31916bff5bfd0e4d33f9608af8ad55433edf3c0e8039b3c5f5f
-  languageName: node
-  linkType: hard
-
-"@graphql-tools/mock@npm:^8.1.2":
-  version: 8.5.1
-  resolution: "@graphql-tools/mock@npm:8.5.1"
-  dependencies:
-    "@graphql-tools/schema": "npm:^8.3.1"
-    "@graphql-tools/utils": "npm:^8.6.0"
-    fast-json-stable-stringify: "npm:^2.1.0"
-    tslib: "npm:~2.3.0"
-  peerDependencies:
-    graphql: ^14.0.0 || ^15.0.0 || ^16.0.0
-  checksum: 10/182d566d74b47267f0dfac7e84a3f5dc5570170d45bf7f75531abc8d28154cec6aaecb8ba7d1564cc79ccceadfdbf544710bcda745530ca3f03fd6dfec4da3fc
   languageName: node
   linkType: hard
 
@@ -3965,20 +3908,6 @@ __metadata:
   peerDependencies:
     graphql: ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
   checksum: 10/a837fa92bed1e0d6335b0e2068451ef15dce91a73b1c48b45b396b254fddb95f03930dc088f45942942d05adb7946d744deab5649a09b1d964d2abf8bc9929fd
-  languageName: node
-  linkType: hard
-
-"@graphql-tools/schema@npm:^8.0.0, @graphql-tools/schema@npm:^8.3.1":
-  version: 8.3.1
-  resolution: "@graphql-tools/schema@npm:8.3.1"
-  dependencies:
-    "@graphql-tools/merge": "npm:^8.2.1"
-    "@graphql-tools/utils": "npm:^8.5.1"
-    tslib: "npm:~2.3.0"
-    value-or-promise: "npm:1.0.11"
-  peerDependencies:
-    graphql: ^14.0.0 || ^15.0.0 || ^16.0.0
-  checksum: 10/7e5ea62b097f4ca4706bc285287935a6ca5fe1d76bc1ddf7da11a5f9fce307f479236435f6e74ff207735de8c120b5d51de818f9e0dbcd21ab9ee6d2c59933bc
   languageName: node
   linkType: hard
 
@@ -4021,17 +3950,6 @@ __metadata:
   peerDependencies:
     graphql: ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
   checksum: 10/337225844f139312e364cef441372503ba0b6240d1a266873852daed83b11d721a809f0ac3b221e645ae67e22e9a8fdbec43a4b02aa8c141608770ba65913c82
-  languageName: node
-  linkType: hard
-
-"@graphql-tools/utils@npm:^8.5.1, @graphql-tools/utils@npm:^8.6.0":
-  version: 8.6.1
-  resolution: "@graphql-tools/utils@npm:8.6.1"
-  dependencies:
-    tslib: "npm:~2.3.0"
-  peerDependencies:
-    graphql: ^14.0.0 || ^15.0.0 || ^16.0.0
-  checksum: 10/6c6649e08d5bdaab83575e334484d8de68eddc6fb7a752f15a18ad0c81a31deabc8c588c310315d4509232d35d8f4034563db51f2c3b469524733e80427cfc40
   languageName: node
   linkType: hard
 
@@ -4132,7 +4050,6 @@ __metadata:
     "@nestjs/core": "npm:11.1.27"
     "@nestjs/platform-express": "npm:11.1.27"
     "@types/node": "npm:12.12.14"
-    apollo-server-express: "npm:2.9.12"
     connect-redis: "npm:3.4.2"
     cookie-parser: "npm:1.4.4"
     express: "npm:^4.17.1"
@@ -4140,8 +4057,6 @@ __metadata:
     reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
     typescript: "npm:5.9.3"
-  peerDependencies:
-    graphql: "*"
   languageName: unknown
   linkType: soft
 
@@ -5418,13 +5333,6 @@ __metadata:
     "@types/yargs": "npm:^16.0.0"
     chalk: "npm:^4.0.0"
   checksum: 10/5eb55218473af7786e45a426054dbfa35b59adb6b698266291b847928ee285cdb130d45a34b4100b7572941cb4e75ada5098558c9e5533f997bc0eb970aa334e
-  languageName: node
-  linkType: hard
-
-"@josephg/resolvable@npm:^1.0.0":
-  version: 1.0.1
-  resolution: "@josephg/resolvable@npm:1.0.1"
-  checksum: 10/64eb763b5138bdae4fb59c0c0e89ed261b690917ae6bd777b533257668f151b8868698fb73dfd7665746ad07c7c917fe89ccfdf2404048d39f373f57f1a14e34
   languageName: node
   linkType: hard
 
@@ -8204,15 +8112,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/accepts@npm:^1.3.5":
-  version: 1.3.5
-  resolution: "@types/accepts@npm:1.3.5"
-  dependencies:
-    "@types/node": "npm:*"
-  checksum: 10/3984edd631d9e308ef10286454a05e2388812a740d404abf93522a3bc3d10032ae6a60816e8cc4ae1bc96367db39e543d3ef862944cea53d1eea48be1f624fc2
-  languageName: node
-  linkType: hard
-
 "@types/amqplib@npm:^0":
   version: 0.8.2
   resolution: "@types/amqplib@npm:0.8.2"
@@ -8300,7 +8199,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/body-parser@npm:*, @types/body-parser@npm:1.19.2":
+"@types/body-parser@npm:*":
   version: 1.19.2
   resolution: "@types/body-parser@npm:1.19.2"
   dependencies:
@@ -8383,13 +8282,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/cors@npm:2.8.12":
-  version: 2.8.12
-  resolution: "@types/cors@npm:2.8.12"
-  checksum: 10/8c45f112c7d1d2d831b4b266f2e6ed33a1887a35dcbfe2a18b28370751fababb7cd045e745ef84a523c33a25932678097bf79afaa367c6cb3fa0daa7a6438257
-  languageName: node
-  linkType: hard
-
 "@types/deep-eql@npm:*":
   version: 4.0.2
   resolution: "@types/deep-eql@npm:4.0.2"
@@ -8442,7 +8334,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/express-serve-static-core@npm:4.17.28, @types/express-serve-static-core@npm:^4.17.18":
+"@types/express-serve-static-core@npm:^4.17.18":
   version: 4.17.28
   resolution: "@types/express-serve-static-core@npm:4.17.28"
   dependencies:
@@ -10052,16 +9944,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"accepts@npm:^1.3.5, accepts@npm:~1.3.7":
-  version: 1.3.7
-  resolution: "accepts@npm:1.3.7"
-  dependencies:
-    mime-types: "npm:~2.1.24"
-    negotiator: "npm:0.6.2"
-  checksum: 10/599aa3cc775a2b4fb393f666be41ba7f3da4f46ba8bb422908a68042d3d59ef71f1631f1657b22842fe53f4cd562fc02f8bb42cfde6af0cec3a9b1f9508843cc
-  languageName: node
-  linkType: hard
-
 "accepts@npm:^2.0.0":
   version: 2.0.0
   resolution: "accepts@npm:2.0.0"
@@ -10069,6 +9951,16 @@ __metadata:
     mime-types: "npm:^3.0.0"
     negotiator: "npm:^1.0.0"
   checksum: 10/ea1343992b40b2bfb3a3113fa9c3c2f918ba0f9197ae565c48d3f84d44b174f6b1d5cd9989decd7655963eb03a272abc36968cc439c2907f999bd5ef8653d5a7
+  languageName: node
+  linkType: hard
+
+"accepts@npm:~1.3.7":
+  version: 1.3.7
+  resolution: "accepts@npm:1.3.7"
+  dependencies:
+    mime-types: "npm:~2.1.24"
+    negotiator: "npm:0.6.2"
+  checksum: 10/599aa3cc775a2b4fb393f666be41ba7f3da4f46ba8bb422908a68042d3d59ef71f1631f1657b22842fe53f4cd562fc02f8bb42cfde6af0cec3a9b1f9508843cc
   languageName: node
   linkType: hard
 
@@ -10461,128 +10353,6 @@ __metadata:
     normalize-path: "npm:^3.0.0"
     picomatch: "npm:^2.0.4"
   checksum: 10/985163db2292fac9e5a1e072bf99f1b5baccf196e4de25a0b0b81865ebddeb3b3eb4480734ef0a2ac8c002845396b91aa89121f5b84f93981a4658164a9ec6e9
-  languageName: node
-  linkType: hard
-
-"apollo-datasource@npm:^3.3.1":
-  version: 3.3.1
-  resolution: "apollo-datasource@npm:3.3.1"
-  dependencies:
-    apollo-server-caching: "npm:^3.3.0"
-    apollo-server-env: "npm:^4.2.1"
-  checksum: 10/5085c731afc45ea19198bad1fb59bfce779f5288802037e7681210b408bd3bc531dbe832236a91c72e084bc3ee5a8742440656a90e46b3f3939295159a2f62e2
-  languageName: node
-  linkType: hard
-
-"apollo-reporting-protobuf@npm:^3.3.0":
-  version: 3.3.0
-  resolution: "apollo-reporting-protobuf@npm:3.3.0"
-  dependencies:
-    "@apollo/protobufjs": "npm:1.2.2"
-  checksum: 10/a815bc47809e5558283d14cb9ae94619640e393865f7d96e47fc8f0e0828af5d83d05b48cb0d8f6ab9ed6f7037c8b2e2a7bd7d0b5f442c50e94715f8c7c1664a
-  languageName: node
-  linkType: hard
-
-"apollo-server-caching@npm:^3.3.0":
-  version: 3.3.0
-  resolution: "apollo-server-caching@npm:3.3.0"
-  dependencies:
-    lru-cache: "npm:^6.0.0"
-  checksum: 10/a5b43025ffb00cb3899fa0584512538747e8afe595ff8a0235caf8469435a03c1edc23fa56893fc77910f032563106872faa7e86a58acf1aed16bf77e9723327
-  languageName: node
-  linkType: hard
-
-"apollo-server-core@npm:3.6.2":
-  version: 3.6.2
-  resolution: "apollo-server-core@npm:3.6.2"
-  dependencies:
-    "@apollographql/apollo-tools": "npm:^0.5.1"
-    "@apollographql/graphql-playground-html": "npm:1.6.29"
-    "@graphql-tools/mock": "npm:^8.1.2"
-    "@graphql-tools/schema": "npm:^8.0.0"
-    "@josephg/resolvable": "npm:^1.0.0"
-    apollo-datasource: "npm:^3.3.1"
-    apollo-reporting-protobuf: "npm:^3.3.0"
-    apollo-server-caching: "npm:^3.3.0"
-    apollo-server-env: "npm:^4.2.1"
-    apollo-server-errors: "npm:^3.3.1"
-    apollo-server-plugin-base: "npm:^3.5.1"
-    apollo-server-types: "npm:^3.5.1"
-    async-retry: "npm:^1.2.1"
-    fast-json-stable-stringify: "npm:^2.1.0"
-    graphql-tag: "npm:^2.11.0"
-    lodash.sortby: "npm:^4.7.0"
-    loglevel: "npm:^1.6.8"
-    lru-cache: "npm:^6.0.0"
-    sha.js: "npm:^2.4.11"
-    uuid: "npm:^8.0.0"
-  peerDependencies:
-    graphql: ^15.3.0 || ^16.0.0
-  checksum: 10/3e92c02c6951bd030a223a861e80555a461209626bdc0faea9b67a1803466bd35e23f1c29492f2bbf37b688c7d3843c479bb8842627be0bccbee480faceb7a26
-  languageName: node
-  linkType: hard
-
-"apollo-server-env@npm:^4.2.1":
-  version: 4.2.1
-  resolution: "apollo-server-env@npm:4.2.1"
-  dependencies:
-    node-fetch: "npm:^2.6.7"
-  checksum: 10/9172288c89c2ebb2a02d58542f807896de1ca0ba80c430f09242f2fa9ece40d7ecb8f9527357ba5e1d9997c64c364e7a9716e4f5485c5fb4938f69627bf1cea4
-  languageName: node
-  linkType: hard
-
-"apollo-server-errors@npm:^3.3.1":
-  version: 3.3.1
-  resolution: "apollo-server-errors@npm:3.3.1"
-  peerDependencies:
-    graphql: ^15.3.0 || ^16.0.0
-  checksum: 10/5090af0280e40ce9b3b042fca6bd195d84c8507d8fe0b16b7fd52501b8f88cb2b5cca99882a9c5253f04c78b94ff2d350eb148867e20b0ddd6211071bb17f553
-  languageName: node
-  linkType: hard
-
-"apollo-server-express@npm:3.6.2":
-  version: 3.6.2
-  resolution: "apollo-server-express@npm:3.6.2"
-  dependencies:
-    "@types/accepts": "npm:^1.3.5"
-    "@types/body-parser": "npm:1.19.2"
-    "@types/cors": "npm:2.8.12"
-    "@types/express": "npm:4.17.13"
-    "@types/express-serve-static-core": "npm:4.17.28"
-    accepts: "npm:^1.3.5"
-    apollo-server-core: "npm:^3.6.2"
-    apollo-server-types: "npm:^3.5.1"
-    body-parser: "npm:^1.19.0"
-    cors: "npm:^2.8.5"
-    parseurl: "npm:^1.3.3"
-  peerDependencies:
-    express: ^4.17.1
-    graphql: ^15.3.0 || ^16.0.0
-  checksum: 10/02408f2002b3b196f4b4110342b7b0543068e7118b65f0d8c228dd2bd29da2125a0a769dbfeceb6124fa7a17df60c4849d7e5bc9c045a443897146dc519dad3c
-  languageName: node
-  linkType: hard
-
-"apollo-server-plugin-base@npm:^3.5.1":
-  version: 3.5.1
-  resolution: "apollo-server-plugin-base@npm:3.5.1"
-  dependencies:
-    apollo-server-types: "npm:^3.5.1"
-  peerDependencies:
-    graphql: ^15.3.0 || ^16.0.0
-  checksum: 10/42d1a25f7afd2be14f61596f916e34720d8e67f2f7e5fa7bf8d6d9c3454cb8d2d00b7d4c80836cc8f1e1f36226019c991d1769057b16cb7cb1cac1498e80b7b9
-  languageName: node
-  linkType: hard
-
-"apollo-server-types@npm:^3.5.1":
-  version: 3.5.1
-  resolution: "apollo-server-types@npm:3.5.1"
-  dependencies:
-    apollo-reporting-protobuf: "npm:^3.3.0"
-    apollo-server-caching: "npm:^3.3.0"
-    apollo-server-env: "npm:^4.2.1"
-  peerDependencies:
-    graphql: ^15.3.0 || ^16.0.0
-  checksum: 10/7b08f547cacdf665d14eb90bd117818b4e6b2839cb345ab6ff93366d5c9700ec9707912bd3ecef336ca95482097b7f9df8911cc50bb2cf89f150317680aefa0e
   languageName: node
   linkType: hard
 
@@ -12186,7 +11956,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"body-parser@npm:1.19.1, body-parser@npm:^1.19.0":
+"body-parser@npm:1.19.1":
   version: 1.19.1
   resolution: "body-parser@npm:1.19.1"
   dependencies:
@@ -15242,7 +15012,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"fast-json-stable-stringify@npm:^2.0.0, fast-json-stable-stringify@npm:^2.1.0":
+"fast-json-stable-stringify@npm:^2.0.0":
   version: 2.1.0
   resolution: "fast-json-stable-stringify@npm:2.1.0"
   checksum: 10/2c20055c1fa43c922428f16ca8bb29f2807de63e5c851f665f7ac9790176c01c3b40335257736b299764a8d383388dabc73c8083b8e1bc3d99f0a941444ec60e
@@ -16205,7 +15975,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"graphql-tag@npm:2.12.6, graphql-tag@npm:^2.10.0, graphql-tag@npm:^2.11.0, graphql-tag@npm:^2.12.3":
+"graphql-tag@npm:2.12.6, graphql-tag@npm:^2.10.0, graphql-tag@npm:^2.12.3":
   version: 2.12.6
   resolution: "graphql-tag@npm:2.12.6"
   dependencies:
@@ -20165,20 +19935,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"node-fetch@npm:^2.6.7":
-  version: 2.6.7
-  resolution: "node-fetch@npm:2.6.7"
-  dependencies:
-    whatwg-url: "npm:^5.0.0"
-  peerDependencies:
-    encoding: ^0.1.0
-  peerDependenciesMeta:
-    encoding:
-      optional: true
-  checksum: 10/4bc9245383db92c35601a798c9a992fdf38d99920ceac11e0e6512ef3014d188b3807ccb060bc6c4bdb57a145030c73f5b5fd6730f665979f9264bc43ca3afea
-  languageName: node
-  linkType: hard
-
 "node-gyp@npm:latest":
   version: 8.0.0
   resolution: "node-gyp@npm:8.0.0"
@@ -22617,8 +22373,6 @@ __metadata:
     husky: "npm:5.2.0"
     typescript: "npm:5.9.3"
   dependenciesMeta:
-    apollo-server-core@3.6.2:
-      unplugged: true
     graphql@15.8.0:
       unplugged: true
   languageName: unknown
@@ -24601,7 +24355,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tslib@npm:^2.0.1, tslib@npm:^2.3.0, tslib@npm:~2.3.0":
+"tslib@npm:^2.0.1, tslib@npm:^2.3.0":
   version: 2.3.1
   resolution: "tslib@npm:2.3.1"
   checksum: 10/5e7de59ed9f2b705b399bda28326b7c3e7526deb48bbe1716e2e17fbd4cecbb610253d09c7b8fd0a6e76cfed9304e2e608cdb81bb1ee812d69e5089d1a94c71a
@@ -25128,13 +24882,6 @@ __metadata:
   version: 13.15.35
   resolution: "validator@npm:13.15.35"
   checksum: 10/62f25728064d5dedaabb10a53647cbb4f9aa762a2a53e16642469d4839ad235e467e9f18d0992c492ec1d35e1d5034956fdc680953fc7d8f764cc6d4c83cf2ae
-  languageName: node
-  linkType: hard
-
-"value-or-promise@npm:1.0.11":
-  version: 1.0.11
-  resolution: "value-or-promise@npm:1.0.11"
-  checksum: 10/9bd1cf82be5b59ec4a7ee9fa17ca7b3f16165c3ea33ebabe514f7a20e4f88dd11f912900f0279760618eb7fbd5e3bb2a4cf4b351b5fd8e8da69aa2719725e54a
   languageName: node
   linkType: hard
 
