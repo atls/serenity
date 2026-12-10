@@ -19,7 +19,6 @@ const withWorkspaces = (() => {
 })()
 
 const nextConfig = {
-  output: 'standalone',
   outputFileTracingRoot: fileURLToPath(new URL('../../../', import.meta.url)),
   experimental: {
     externalDir: true,

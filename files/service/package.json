@@ -7,7 +7,7 @@
   "scripts": {
     "build": "yarn service build",
     "dev": "yarn service dev",
-    "start": "yarn node dist/index.js"
+    "start": "yarn service start"
   },
   "dependencies": {
     "@files/application": "workspace:0.0.2",

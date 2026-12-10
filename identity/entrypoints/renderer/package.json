@@ -7,7 +7,7 @@
   "scripts": {
     "build": "yarn renderer build",
     "dev": "yarn renderer dev",
-    "start": "yarn node dist/index.js"
+    "start": "yarn renderer start"
   },
   "dependencies": {
     "@atls/next-config-with-pnp-workspaces": "^0.0.1",
