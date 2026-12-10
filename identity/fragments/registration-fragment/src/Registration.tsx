@@ -91,7 +91,7 @@ export const Registration = ({ intl }: { intl: IntlShape }) => {
                 color='chicago'
                 fontWeight='medium'
                 onClick={() => {
-                  if (password !== confirmPassword) {
+                  if (!Object.is(password, confirmPassword)) {
                     setMessage({
                       id: 'confirm',
                       type: 'error',
