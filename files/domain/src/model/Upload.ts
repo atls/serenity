@@ -1,8 +1,5 @@
 import type { AggregateRootProperties } from './AggregateRoot.js'
 
-import { format }                       from 'node:url'
-import { parse }                        from 'node:url'
-
 import { UploadCreated }                from '../events/index.js'
 import { AggregateRoot }                from './AggregateRoot.js'
 import { File }                         from './File.js'
@@ -46,12 +43,9 @@ export class Upload extends AggregateRoot implements UploadProperties {
   }
 
   confirm() {
-    const url = format({
-      ...parse(this.url),
-      search: null,
-    })
-
-    const file = File.create(this.id, this.type, this.name, url)
+    const url = new URL(this.url)
+    url.search = ''
+    const file = File.create(this.id, this.type, this.name, url.href)
 
     return file
   }

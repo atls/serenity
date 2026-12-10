@@ -20,7 +20,7 @@ const bootstrap = async () => {
   })
   await redis.connect()
   app.enableShutdownHooks()
-  app.getHttpServer().once('close', () => {
+  app.getHttpServer<Server>().once('close', () => {
     if (redis.isOpen) redis.destroy()
   })
 
@@ -49,3 +49,4 @@ const bootstrap = async () => {
 }
 
 await bootstrap()
+import type { Server }       from 'node:http'
