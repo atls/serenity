@@ -1,4 +1,5 @@
-import type { IntlShape } from 'react-intl'
+import type { IntlShape }   from 'react-intl'
+
 import React                from 'react'
 
 import { PersonIcon }       from '@ui/icons'
@@ -13,6 +14,7 @@ import { NextLink as Link } from '@ui/link'
 import { RelativeTime }     from '@ui/relative-time'
 import { Text }             from '@ui/text'
 
+import { labels }           from './messages.js'
 import messages             from './messages.js'
 
 interface ProjectShortProps {
@@ -32,8 +34,8 @@ interface ProjectShortProps {
   publicationDate?: string | Date
 }
 
-function isMessageKey(status: string): status is keyof typeof messages {
-  return Object.hasOwn(messages, status)
+function isMessageKey(status: string): status is keyof typeof labels {
+  return Object.hasOwn(labels, status)
 }
 
 export const ProjectShort = ({
@@ -114,7 +116,9 @@ export const ProjectShort = ({
           </Layout>
           <Layout flexBasis={16} />
           <Layout alignItems='center'>
-            {isMessageKey(status) && <Label size='small'>{intl.formatMessage(messages[status])}</Label>}
+            {isMessageKey(status) && (
+              <Label size='small'>{intl.formatMessage(labels[status])}</Label>
+            )}
           </Layout>
           <Layout flexGrow={1} />
           {replyStatus && (

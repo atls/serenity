@@ -1,12 +1,9 @@
+import { defineMessage }  from 'react-intl'
 import { defineMessages } from 'react-intl'
 
 import metadata from '../package.json' with { type: 'json' }
 
-export default defineMessages({
-  welcome: {
-    id: `${metadata.name}.welcome`,
-    defaultMessage: 'Добро пожаловать на {site}!',
-  },
+const messages = defineMessages({
   subject: {
     id: `${metadata.name}.subject`,
     defaultMessage: 'Подтверждение Email адреса',
@@ -29,3 +26,11 @@ export default defineMessages({
     defaultMessage: 'Web-версия',
   },
 })
+
+export default {
+  ...messages,
+  welcome: defineMessage<{ site: string }>({
+    id: `${metadata.name}.welcome`,
+    defaultMessage: 'Добро пожаловать на {site}!',
+  }),
+}

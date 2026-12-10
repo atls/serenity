@@ -1,8 +1,9 @@
+import { defineMessage }  from 'react-intl'
 import { defineMessages } from 'react-intl'
 
 import metadata from '../package.json' with { type: 'json' }
 
-export default defineMessages({
+const labels = defineMessages({
   selected: {
     id: `${metadata.name}.selected`,
     defaultMessage: 'Исполнитель выбран',
@@ -14,24 +15,6 @@ export default defineMessages({
   notYouSelected: {
     id: `${metadata.name}.not_you_selected`,
     defaultMessage: 'Заказчик выбрал другого исполнителя',
-  },
-  replyCount: {
-    id: `${metadata.name}.reply_count`,
-    defaultMessage: `{сount, plural,
-      one { отклик}
-      few { отклика}
-      many { откликов}
-      other { откликов}
-    }`,
-  },
-  views: {
-    id: `${metadata.name}.views`,
-    defaultMessage: `{сount, plural,
-      one { просмотр}
-      few { просмотра}
-      many { просмотров}
-      other { просмотров}
-    }`,
   },
   draft: {
     id: `${metadata.name}.draft`,
@@ -50,3 +33,27 @@ export default defineMessages({
     defaultMessage: 'Завершенный',
   },
 })
+
+export default {
+  ...labels,
+  replyCount: defineMessage<{ сount: number }>({
+    id: `${metadata.name}.reply_count`,
+    defaultMessage: `{сount, plural,
+      one { отклик}
+      few { отклика}
+      many { откликов}
+      other { откликов}
+    }`,
+  }),
+  views: defineMessage<{ сount: number }>({
+    id: `${metadata.name}.views`,
+    defaultMessage: `{сount, plural,
+      one { просмотр}
+      few { просмотра}
+      many { просмотров}
+      other { просмотров}
+    }`,
+  }),
+}
+
+export { labels }

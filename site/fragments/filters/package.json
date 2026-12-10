@@ -7,8 +7,8 @@
   "dependencies": {
     "graphql": "^16.3.0",
     "graphql-tag": "^2.10.0",
-    "react": "19.2.7",
-    "react-dom": "19.2.7"
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@apollo/client": "3.14.1",
@@ -16,8 +16,8 @@
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
     "@testing/fragment-dom": "workspace:*",
-    "@types/react": "19.2.17",
-    "@types/react-dom": "19.2.3",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "@ui/accordion": "0.0.0",
     "@ui/condition": "workspace:0.0.0",
     "@ui/icons": "0.1.1",
@@ -25,7 +25,7 @@
     "@ui/text": "0.3.1",
     "@ui/theme": "0.0.5",
     "next": "16.5.1",
-    "react-intl": "^5.24.4"
+    "react-intl": "12.2.3"
   },
   "peerDependencies": {
     "@apollo/client": "*",

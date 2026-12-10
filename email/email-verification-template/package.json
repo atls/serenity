@@ -7,12 +7,12 @@
   "dependencies": {
     "@faire/mjml-react": "3.5.4",
     "mjml": "4.18.0",
-    "react": "19.2.7",
-    "react-dom": "19.2.7"
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@types/react": "19.2.17",
-    "react-intl": "^5.24.4"
+    "@types/react": "19.3.3",
+    "react-intl": "12.2.3"
   },
   "peerDependencies": {
     "react-intl": "*"

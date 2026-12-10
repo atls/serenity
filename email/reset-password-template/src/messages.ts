@@ -1,19 +1,12 @@
+import { defineMessage }  from 'react-intl'
 import { defineMessages } from 'react-intl'
 
 import metadata from '../package.json' with { type: 'json' }
 
-export default defineMessages({
+const messages = defineMessages({
   subject: {
     id: `${metadata.name}.subject`,
     defaultMessage: 'Сброс пароля',
-  },
-  resetPassword: {
-    id: `${metadata.name}.reset_password`,
-    defaultMessage: 'Сброс пароля на {site}',
-  },
-  description: {
-    id: `${metadata.name}.description`,
-    defaultMessage: 'Мы получили запрос на восстановление пароля к Вашему аккаунту на {site}',
   },
   press: {
     id: `${metadata.name}.press`,
@@ -32,3 +25,15 @@ export default defineMessages({
     defaultMessage: 'Web-версия',
   },
 })
+
+export default {
+  ...messages,
+  resetPassword: defineMessage<{ site: string }>({
+    id: `${metadata.name}.reset_password`,
+    defaultMessage: 'Сброс пароля на {site}',
+  }),
+  description: defineMessage<{ site: string }>({
+    id: `${metadata.name}.description`,
+    defaultMessage: 'Мы получили запрос на восстановление пароля к Вашему аккаунту на {site}',
+  }),
+}

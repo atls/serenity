@@ -2511,11 +2511,11 @@ __metadata:
   resolution: "@email/email-verification-template@workspace:email/email-verification-template"
   dependencies:
     "@faire/mjml-react": "npm:3.5.4"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     mjml: "npm:4.18.0"
-    react: "npm:19.2.7"
-    react-dom: "npm:19.2.7"
-    react-intl: "npm:^5.24.4"
+    react: "npm:19.3.1"
+    react-dom: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   peerDependencies:
     react-intl: "*"
   languageName: unknown
@@ -2547,8 +2547,8 @@ __metadata:
     "@types/jsdom": "npm:30.0.0"
     "@types/mjml": "npm:4.18.2"
     "@types/node": "npm:^15.6.1"
-    "@types/react": "npm:19.2.17"
-    "@types/react-dom": "npm:19.2.3"
+    "@types/react": "npm:19.3.3"
+    "@types/react-dom": "npm:19.3.0"
     "@typescript/lib-dom": "npm:@types/web@0.0.369"
     "@ui/theme": "npm:0.0.5"
     events: "npm:^3.3.0"
@@ -2559,10 +2559,10 @@ __metadata:
     next: "npm:16.5.1"
     next-compose-plugins: "npm:2.2.0"
     next-images: "npm:1.2.0"
-    react: "npm:19.2.7"
-    react-dom: "npm:19.2.7"
+    react: "npm:19.3.1"
+    react-dom: "npm:19.3.1"
     react-helmet: "npm:5.2.1"
-    react-intl: "npm:5.3.2"
+    react-intl: "npm:12.2.3"
     typescript: "npm:5.5.4"
     universal-cookie: "npm:4.0.4"
   languageName: unknown
@@ -2573,11 +2573,11 @@ __metadata:
   resolution: "@email/reset-password-template@workspace:email/reset-password-template"
   dependencies:
     "@faire/mjml-react": "npm:3.5.4"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     mjml: "npm:4.18.0"
-    react: "npm:19.2.7"
-    react-dom: "npm:19.2.7"
-    react-intl: "npm:^5.24.4"
+    react: "npm:19.3.1"
+    react-dom: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   peerDependencies:
     react-intl: "*"
   languageName: unknown
@@ -3236,54 +3236,26 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@formatjs/ecma402-abstract@npm:2.3.6":
-  version: 2.3.6
-  resolution: "@formatjs/ecma402-abstract@npm:2.3.6"
-  dependencies:
-    "@formatjs/fast-memoize": "npm:2.2.7"
-    "@formatjs/intl-localematcher": "npm:0.6.2"
-    decimal.js: "npm:^10.4.3"
-    tslib: "npm:^2.8.0"
-  checksum: 10/30b1b5cd6b62ba46245f934429936592df5500bc1b089dc92dd49c826757b873dd92c305dcfe370701e4df6b057bf007782113abb9b65db550d73be4961718bc
+"@formatjs/fast-memoize@npm:3.1.8":
+  version: 3.1.8
+  resolution: "@formatjs/fast-memoize@npm:3.1.8"
+  checksum: 10/d23b5e813c4d11733f593753db349779dd735196bb0528eb2139e3135a45aee4dfcdc1564c37aae3e9c830d167356da2af6b545c46762825a68260c3cd8b771d
   languageName: node
   linkType: hard
 
-"@formatjs/fast-memoize@npm:2.2.7":
-  version: 2.2.7
-  resolution: "@formatjs/fast-memoize@npm:2.2.7"
+"@formatjs/icu-messageformat-parser@npm:3.5.23":
+  version: 3.5.23
+  resolution: "@formatjs/icu-messageformat-parser@npm:3.5.23"
   dependencies:
-    tslib: "npm:^2.8.0"
-  checksum: 10/e7e6efc677d63a13d99a854305db471b69f64cbfebdcb6dbe507dab9aa7eaae482ca5de86f343c856ca0a2c8f251672bd1f37c572ce14af602c0287378097d43
+    "@formatjs/icu-skeleton-parser": "npm:2.1.13"
+  checksum: 10/d93d7ce3fe42478d00561d6ffd9e7dcb4eaa828fd31c8cf5f54a6f0aab6a19c7e216a2171fc9b687a349a325672463e2fb1a21cd7f2bb795dc3087cdcac299c8
   languageName: node
   linkType: hard
 
-"@formatjs/icu-messageformat-parser@npm:2.11.4":
-  version: 2.11.4
-  resolution: "@formatjs/icu-messageformat-parser@npm:2.11.4"
-  dependencies:
-    "@formatjs/ecma402-abstract": "npm:2.3.6"
-    "@formatjs/icu-skeleton-parser": "npm:1.8.16"
-    tslib: "npm:^2.8.0"
-  checksum: 10/2acb100c06c2ade666d72787fb9f9795b1ace41e8e73bfadc2b1a7b8562e81f655e484f0f33d8c39473aa17bf0ad96fb2228871806a9b3dc4f5f876754a0de3a
-  languageName: node
-  linkType: hard
-
-"@formatjs/icu-skeleton-parser@npm:1.8.16":
-  version: 1.8.16
-  resolution: "@formatjs/icu-skeleton-parser@npm:1.8.16"
-  dependencies:
-    "@formatjs/ecma402-abstract": "npm:2.3.6"
-    tslib: "npm:^2.8.0"
-  checksum: 10/428001e5bed81889b276a2356a1393157af91dc59220b765a1a132f6407ac5832b7ac6ae9737674ac38e44035295c0c1c310b2630f383f2b5779ea90bf2849e6
-  languageName: node
-  linkType: hard
-
-"@formatjs/intl-localematcher@npm:0.6.2":
-  version: 0.6.2
-  resolution: "@formatjs/intl-localematcher@npm:0.6.2"
-  dependencies:
-    tslib: "npm:^2.8.0"
-  checksum: 10/eb12a7f5367bbecdfafc20d7f005559ce840f420e970f425c5213d35e94e86dfe75bde03464971a26494bf8427d4961269db22ecad2834f2a19d888b5d9cc064
+"@formatjs/icu-skeleton-parser@npm:2.1.13":
+  version: 2.1.13
+  resolution: "@formatjs/icu-skeleton-parser@npm:2.1.13"
+  checksum: 10/62db59142d9104bfedbeda309b8617089af3c9a43452514afdf3f087f1ac4bdf16c7b44ecc5689ba682cf306904d7f16f025097385971a61a87fa15475bd6449
   languageName: node
   linkType: hard
 
@@ -3313,21 +3285,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@formatjs/intl@npm:3.1.8":
-  version: 3.1.8
-  resolution: "@formatjs/intl@npm:3.1.8"
+"@formatjs/intl@npm:6.2.1":
+  version: 6.2.1
+  resolution: "@formatjs/intl@npm:6.2.1"
   dependencies:
-    "@formatjs/ecma402-abstract": "npm:2.3.6"
-    "@formatjs/fast-memoize": "npm:2.2.7"
-    "@formatjs/icu-messageformat-parser": "npm:2.11.4"
-    intl-messageformat: "npm:10.7.18"
-    tslib: "npm:^2.8.0"
-  peerDependencies:
-    typescript: ^5.6.0
-  peerDependenciesMeta:
-    typescript:
-      optional: true
-  checksum: 10/2e8b992606b8377dc4496fcc06ea0370b4f2b3fb27f4f086172cf618c9d981176831baff6a2b5bffb4a06e7aa580e28a8bda2d71ad2cb51d19f3d4bc4609e90e
+    "@formatjs/fast-memoize": "npm:3.1.8"
+    "@formatjs/icu-messageformat-parser": "npm:3.5.23"
+    intl-messageformat: "npm:12.2.1"
+  checksum: 10/3f8a63c82fb4ff05fa7f4878cc8a60b55f214acfda8dc90ea0304f9741da336713b5171acf4e0ac6eeb5d5396258785f9c9a591dc22e179255284337756ba401
   languageName: node
   linkType: hard
 
@@ -3354,7 +3319,7 @@ __metadata:
     "@testing-library/dom": "npm:10.4.1"
     "@testing-library/react": "npm:16.3.3"
     "@testing/fragment-dom": "workspace:*"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/button": "workspace:ui/button"
     "@ui/divider": "workspace:ui/divider"
     "@ui/input": "workspace:ui/input"
@@ -3362,9 +3327,9 @@ __metadata:
     "@ui/select": "workspace:ui/select"
     "@ui/text": "workspace:ui/text"
     "@ui/theme": "workspace:ui/theme"
-    react: "npm:19.2.7"
-    react-dom: "npm:19.2.7"
-    react-intl: "npm:5.3.2"
+    react: "npm:19.3.1"
+    react-dom: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   languageName: unknown
   linkType: soft
 
@@ -3376,14 +3341,14 @@ __metadata:
     "@apollo/react-testing": "npm:4.0.0"
     "@atls/react-user": "npm:^0.1.40"
     "@testing-library/react": "npm:9.5.0"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/chat": "npm:0.0.1"
     "@ui/drawer": "npm:0.3.1"
     "@ui/theme": "npm:0.0.5"
     graphql: "npm:^16.3.0"
     graphql-tag: "npm:^2.10.0"
-    react: "npm:19.2.7"
-    react-intl: "npm:5.3.2"
+    react: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   languageName: unknown
   linkType: soft
 
@@ -3392,15 +3357,15 @@ __metadata:
   resolution: "@fragments/choose-specialist-modal@workspace:fragments/choose-specialist-modal"
   dependencies:
     "@testing/fragment-dom": "workspace:*"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/avatar": "npm:0.0.1"
     "@ui/button": "npm:0.3.1"
     "@ui/layout": "npm:0.0.5"
     "@ui/modal": "npm:0.0.1"
     "@ui/text": "npm:0.3.1"
     "@ui/theme": "npm:0.0.5"
-    react: "npm:19.2.7"
-    react-intl: "npm:5.3.2"
+    react: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   languageName: unknown
   linkType: soft
 
@@ -3409,15 +3374,15 @@ __metadata:
   resolution: "@fragments/floors-worksheet@workspace:fragments/floors-worksheet"
   dependencies:
     "@testing/fragment-dom": "workspace:*"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/button": "workspace:ui/button"
     "@ui/divider": "workspace:ui/divider"
     "@ui/input": "workspace:ui/input"
     "@ui/layout": "workspace:ui/layout"
     "@ui/text": "workspace:ui/text"
     "@ui/theme": "workspace:ui/theme"
-    react: "npm:19.2.7"
-    react-intl: "npm:5.3.2"
+    react: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   languageName: unknown
   linkType: soft
 
@@ -3428,7 +3393,7 @@ __metadata:
     "@testing-library/dom": "npm:10.4.1"
     "@testing-library/react": "npm:16.3.3"
     "@testing/fragment-dom": "workspace:*"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/button": "workspace:ui/button"
     "@ui/divider": "workspace:ui/divider"
     "@ui/input": "workspace:ui/input"
@@ -3436,9 +3401,9 @@ __metadata:
     "@ui/select": "workspace:ui/select"
     "@ui/text": "workspace:ui/text"
     "@ui/theme": "workspace:ui/theme"
-    react: "npm:19.2.7"
-    react-dom: "npm:19.2.7"
-    react-intl: "npm:5.3.2"
+    react: "npm:19.3.1"
+    react-dom: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   languageName: unknown
   linkType: soft
 
@@ -3447,7 +3412,7 @@ __metadata:
   resolution: "@fragments/project-short@workspace:fragments/project-short"
   dependencies:
     "@testing/fragment-dom": "workspace:*"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/icons": "workspace:ui/icons"
     "@ui/label": "workspace:ui/label"
     "@ui/layout": "workspace:ui/layout"
@@ -3455,8 +3420,8 @@ __metadata:
     "@ui/relative-time": "workspace:ui/relative-time"
     "@ui/text": "workspace:ui/text"
     "@ui/theme": "workspace:ui/theme"
-    react: "npm:19.2.7"
-    react-intl: "npm:5.3.2"
+    react: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   languageName: unknown
   linkType: soft
 
@@ -3465,13 +3430,13 @@ __metadata:
   resolution: "@fragments/reviews@workspace:fragments/reviews"
   dependencies:
     "@testing/fragment-dom": "workspace:*"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/avatar": "workspace:ui/avatar"
     "@ui/layout": "workspace:ui/layout"
     "@ui/rating": "workspace:ui/rating"
     "@ui/text": "workspace:ui/text"
     "@ui/theme": "workspace:ui/theme"
-    react: "npm:19.2.7"
+    react: "npm:19.3.1"
   languageName: unknown
   linkType: soft
 
@@ -3480,15 +3445,15 @@ __metadata:
   resolution: "@fragments/wallpapering-worksheet@workspace:fragments/wallpapering-worksheet"
   dependencies:
     "@testing/fragment-dom": "workspace:*"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/button": "workspace:ui/button"
     "@ui/divider": "workspace:ui/divider"
     "@ui/input": "workspace:ui/input"
     "@ui/layout": "workspace:ui/layout"
     "@ui/text": "workspace:ui/text"
     "@ui/theme": "workspace:ui/theme"
-    react: "npm:19.2.7"
-    react-intl: "npm:5.3.2"
+    react: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   languageName: unknown
   linkType: soft
 
@@ -3497,14 +3462,14 @@ __metadata:
   resolution: "@fragments/welding-worksheet@workspace:fragments/welding-worksheet"
   dependencies:
     "@testing/fragment-dom": "workspace:*"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/button": "workspace:ui/button"
     "@ui/divider": "workspace:ui/divider"
     "@ui/layout": "workspace:ui/layout"
     "@ui/text": "workspace:ui/text"
     "@ui/theme": "workspace:ui/theme"
-    react: "npm:19.2.7"
-    react-intl: "npm:5.3.2"
+    react: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   languageName: unknown
   linkType: soft
 
@@ -3964,14 +3929,14 @@ __metadata:
     "@atls/next-identity-integration": "npm:1.0.6"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/button": "workspace:ui/button"
     "@ui/input": "workspace:ui/input"
     "@ui/layout": "workspace:ui/layout"
     "@ui/link": "workspace:ui/link"
     "@ui/text": "workspace:ui/text"
-    react: "npm:19.2.7"
-    react-intl: "npm:^5.24.4"
+    react: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   peerDependencies:
     "@atls/next-identity-integration": "*"
     "@emotion/react": "*"
@@ -3988,13 +3953,13 @@ __metadata:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@identity/login-fragment": "npm:0.0.0"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/icons": "workspace:ui/icons"
     "@ui/layout": "workspace:ui/layout"
     "@ui/page-metadata": "workspace:*"
     next: "npm:16.5.1"
-    react: "npm:19.2.7"
-    react-intl: "npm:^5.24.4"
+    react: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   peerDependencies:
     "@atls/next-identity-integration": "*"
     "@emotion/react": "*"
@@ -4008,9 +3973,9 @@ __metadata:
   resolution: "@identity/logout-page@workspace:identity/pages/logout-page"
   dependencies:
     "@atls/next-identity-integration": "npm:1.0.6"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     react-helmet: "npm:^6.1.0"
-    react-intl: "npm:^5.24.4"
+    react-intl: "npm:12.2.3"
   peerDependencies:
     react: 19.2.7
     react-helmet: ^6.1.0
@@ -4025,14 +3990,14 @@ __metadata:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@testing-library/react": "npm:^12.1.2"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@types/styled-system": "npm:^5.1.15"
     "@ui/layout": "workspace:0.0.5"
     "@ui/text": "workspace:0.3.1"
     "@ui/theme": "workspace:0.0.5"
     next: "npm:16.5.1"
-    react: "npm:19.2.7"
-    react-dom: "npm:19.2.7"
+    react: "npm:19.3.1"
+    react-dom: "npm:19.3.1"
     styled-system: "npm:^5.1.5"
     styled-tools: "npm:^1.7.2"
   peerDependencies:
@@ -4049,7 +4014,7 @@ __metadata:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@testing-library/react": "npm:9.5.0"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/button": "workspace:ui/button"
     "@ui/icons": "workspace:ui/icons"
     "@ui/input": "workspace:ui/input"
@@ -4058,8 +4023,8 @@ __metadata:
     "@ui/page-metadata": "workspace:*"
     "@ui/text": "workspace:ui/text"
     next: "npm:16.5.1"
-    react: "npm:19.2.7"
-    react-intl: "npm:^5.24.4"
+    react: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   peerDependencies:
     "@emotion/react": "*"
     "@emotion/styled": "*"
@@ -4074,13 +4039,13 @@ __metadata:
     "@atls/next-identity-integration": "npm:1.0.6"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/button": "workspace:ui/button"
     "@ui/input": "workspace:ui/input"
     "@ui/layout": "workspace:ui/layout"
     "@ui/text": "workspace:ui/text"
-    react: "npm:19.2.7"
-    react-intl: "npm:^5.24.4"
+    react: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   peerDependencies:
     "@atls/next-identity-integration": "*"
     "@emotion/react": "*"
@@ -4097,14 +4062,14 @@ __metadata:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@identity/recovery-fragment": "workspace:identity/fragments/recovery-fragment"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/icons": "workspace:ui/icons"
     "@ui/layout": "workspace:ui/layout"
     "@ui/link": "workspace:ui/link"
     "@ui/page-metadata": "workspace:*"
     next: "npm:16.5.1"
-    react: "npm:19.2.7"
-    react-intl: "npm:^5.24.4"
+    react: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   peerDependencies:
     "@atls/next-identity-integration": "*"
     "@emotion/react": "*"
@@ -4120,7 +4085,7 @@ __metadata:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@testing-library/react": "npm:9.5.0"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/button": "workspace:ui/button"
     "@ui/icons": "workspace:ui/icons"
     "@ui/input": "workspace:ui/input"
@@ -4129,8 +4094,8 @@ __metadata:
     "@ui/page-metadata": "workspace:*"
     "@ui/text": "workspace:ui/text"
     next: "npm:16.5.1"
-    react: "npm:19.2.7"
-    react-intl: "npm:^5.24.4"
+    react: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   peerDependencies:
     "@emotion/react": "*"
     "@emotion/styled": "*"
@@ -4146,14 +4111,14 @@ __metadata:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@identity/messages-fragment": "workspace:0.0.0"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/button": "workspace:0.3.1"
     "@ui/condition": "workspace:0.0.0"
     "@ui/input": "workspace:0.0.1"
     "@ui/layout": "workspace:0.0.5"
     "@ui/text": "workspace:0.3.1"
-    react: "npm:19.2.7"
-    react-intl: "npm:^5.24.4"
+    react: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   peerDependencies:
     "@atls/next-identity-integration": "*"
     "@emotion/react": "*"
@@ -4170,14 +4135,14 @@ __metadata:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@identity/registration-fragment": "workspace:identity/fragments/registration-fragment"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/icons": "workspace:ui/icons"
     "@ui/layout": "workspace:ui/layout"
     "@ui/link": "workspace:ui/link"
     "@ui/page-metadata": "workspace:*"
     next: "npm:16.5.1"
-    react: "npm:19.2.7"
-    react-intl: "npm:^5.24.4"
+    react: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   peerDependencies:
     "@atls/next-identity-integration": "*"
     "@emotion/react": "*"
@@ -4193,7 +4158,7 @@ __metadata:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@testing-library/react": "npm:9.5.0"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/button": "workspace:ui/button"
     "@ui/icons": "workspace:ui/icons"
     "@ui/input": "workspace:ui/input"
@@ -4202,8 +4167,8 @@ __metadata:
     "@ui/page-metadata": "workspace:*"
     "@ui/text": "workspace:ui/text"
     next: "npm:16.5.1"
-    react: "npm:19.2.7"
-    react-intl: "npm:^5.24.4"
+    react: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   peerDependencies:
     "@emotion/react": "*"
     "@emotion/styled": "*"
@@ -4244,8 +4209,8 @@ __metadata:
     "@types/express-session": "npm:1.19.0"
     "@types/node": "npm:^15.12.0"
     "@types/passport": "npm:1.0.4"
-    "@types/react": "npm:19.2.17"
-    "@types/react-dom": "npm:19.2.3"
+    "@types/react": "npm:19.3.3"
+    "@types/react-dom": "npm:19.3.0"
     "@typescript/lib-dom": "npm:@types/web@0.0.369"
     "@ui/theme": "npm:0.0.5"
     axios: "npm:0.21.4"
@@ -4264,9 +4229,9 @@ __metadata:
     passport: "npm:0.4.0"
     passport-oauth2: "npm:1.5.0"
     passport-oauth2-refresh: "npm:1.1.0"
-    react: "npm:19.2.7"
-    react-dom: "npm:19.2.7"
-    react-intl: "npm:5.3.2"
+    react: "npm:19.3.1"
+    react-dom: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
     redis: "npm:^3.1.2"
     typescript: "npm:5.9.3"
     universal-cookie: "npm:4.0.4"
@@ -4302,13 +4267,13 @@ __metadata:
     "@atls/next-identity-integration": "npm:1.0.6"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/button": "workspace:ui/button"
     "@ui/input": "workspace:ui/input"
     "@ui/layout": "workspace:ui/layout"
     "@ui/text": "workspace:ui/text"
-    react: "npm:19.2.7"
-    react-intl: "npm:^5.24.4"
+    react: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   peerDependencies:
     "@atls/next-identity-integration": "*"
     "@emotion/react": "*"
@@ -4326,14 +4291,14 @@ __metadata:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@identity/settings-fragment": "workspace:identity/fragments/settings-fragment"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/icons": "workspace:ui/icons"
     "@ui/layout": "workspace:ui/layout"
     "@ui/link": "workspace:ui/link"
     "@ui/page-metadata": "workspace:*"
     next: "npm:16.5.1"
-    react: "npm:19.2.7"
-    react-intl: "npm:^5.24.4"
+    react: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   peerDependencies:
     "@atls/next-identity-integration": "*"
     "@emotion/react": "*"
@@ -6765,7 +6730,7 @@ __metadata:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@testing/fragment-dom": "workspace:*"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/button": "npm:0.3.1"
     "@ui/drawer": "npm:0.3.1"
     "@ui/hamburger": "npm:0.0.1"
@@ -6777,8 +6742,8 @@ __metadata:
     "@ui/utils": "npm:0.0.1"
     graphql: "npm:^16.3.0"
     graphql-tag: "npm:^2.10.0"
-    react: "npm:19.2.7"
-    react-intl: "npm:^5.24.4"
+    react: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
     react-masonry-component: "npm:6.2.1"
   peerDependencies:
     "@apollo/client": "*"
@@ -6797,8 +6762,8 @@ __metadata:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@testing/fragment-dom": "workspace:*"
-    "@types/react": "npm:19.2.17"
-    "@types/react-dom": "npm:19.2.3"
+    "@types/react": "npm:19.3.3"
+    "@types/react-dom": "npm:19.3.0"
     "@ui/accordion": "npm:0.0.0"
     "@ui/condition": "workspace:0.0.0"
     "@ui/icons": "npm:0.1.1"
@@ -6808,9 +6773,9 @@ __metadata:
     graphql: "npm:^16.3.0"
     graphql-tag: "npm:^2.10.0"
     next: "npm:16.5.1"
-    react: "npm:19.2.7"
-    react-dom: "npm:19.2.7"
-    react-intl: "npm:^5.24.4"
+    react: "npm:19.3.1"
+    react-dom: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   peerDependencies:
     "@apollo/client": "*"
     "@emotion/react": "*"
@@ -6829,16 +6794,16 @@ __metadata:
     "@emotion/styled": "npm:11.14.1"
     "@testing-library/dom": "npm:10.4.1"
     "@testing-library/react": "npm:16.3.3"
-    "@types/react": "npm:19.2.17"
-    "@types/react-dom": "npm:19.2.3"
+    "@types/react": "npm:19.3.3"
+    "@types/react-dom": "npm:19.3.0"
     "@ui/layout": "npm:0.0.5"
     "@ui/link": "npm:0.0.5"
     "@ui/theme": "npm:0.0.5"
     global-jsdom: "npm:31.0.0"
     jsdom: "npm:31.0.1"
-    react: "npm:19.2.7"
-    react-dom: "npm:19.2.7"
-    react-intl: "npm:^5.24.4"
+    react: "npm:19.3.1"
+    react-dom: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   peerDependencies:
     "@apollo/client": "*"
     "@emotion/react": "*"
@@ -6858,11 +6823,11 @@ __metadata:
     "@site/main-fragment": "npm:0.0.1"
     "@site/navigation-fragment": "npm:0.0.1"
     "@testing-library/react": "npm:9.3.2"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/page-metadata": "workspace:*"
     next: "npm:16.5.1"
-    react: "npm:19.2.7"
-    react-intl: "npm:^5.24.4"
+    react: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   peerDependencies:
     "@apollo/client": "*"
     "@emotion/react": "*"
@@ -6882,8 +6847,8 @@ __metadata:
     "@testing-library/dom": "npm:10.4.1"
     "@testing-library/react": "npm:16.3.3"
     "@testing/fragment-dom": "workspace:*"
-    "@types/react": "npm:19.2.17"
-    "@types/react-dom": "npm:19.2.3"
+    "@types/react": "npm:19.3.3"
+    "@types/react-dom": "npm:19.3.0"
     "@ui/layout": "npm:0.0.5"
     "@ui/search": "npm:0.0.1"
     "@ui/text": "npm:0.3.1"
@@ -6893,9 +6858,9 @@ __metadata:
     graphql-tag: "npm:^2.10.0"
     jsdom: "npm:31.0.1"
     next: "npm:16.5.1"
-    react: "npm:19.2.7"
-    react-dom: "npm:19.2.7"
-    react-intl: "npm:^5.24.4"
+    react: "npm:19.3.1"
+    react-dom: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   peerDependencies:
     "@apollo/client": "*"
     "@emotion/react": "*"
@@ -6914,7 +6879,7 @@ __metadata:
     "@emotion/styled": "npm:11.14.1"
     "@fragments/chat": "npm:0.0.1"
     "@testing/fragment-dom": "workspace:*"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/avatar": "npm:0.0.1"
     "@ui/button": "npm:0.3.1"
     "@ui/drawer": "npm:0.3.1"
@@ -6928,8 +6893,8 @@ __metadata:
     "@ui/theme": "npm:0.0.5"
     graphql: "npm:^16.3.0"
     graphql-tag: "npm:^2.10.0"
-    react: "npm:19.2.7"
-    react-intl: "npm:^5.24.4"
+    react: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   peerDependencies:
     "@apollo/client": "*"
     "@emotion/react": "*"
@@ -6947,7 +6912,7 @@ __metadata:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@testing-library/react": "npm:9.3.2"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/avatar": "npm:0.0.1"
     "@ui/divider": "npm:0.0.1"
     "@ui/icons": "npm:0.1.1"
@@ -6957,8 +6922,8 @@ __metadata:
     "@ui/text": "npm:0.3.1"
     "@ui/theme": "npm:0.0.5"
     graphql-tag: "npm:^2.10.0"
-    react: "npm:19.2.7"
-    react-intl: "npm:^5.24.4"
+    react: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   peerDependencies:
     "@apollo/client": "*"
     "@emotion/react": "*"
@@ -6980,7 +6945,7 @@ __metadata:
     "@testing-library/dom": "npm:10.4.1"
     "@testing-library/react": "npm:16.3.3"
     "@testing/fragment-dom": "workspace:*"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/avatar": "npm:0.0.1"
     "@ui/button": "npm:0.3.1"
     "@ui/divider": "npm:0.0.1"
@@ -6993,9 +6958,9 @@ __metadata:
     "@ui/theme": "npm:0.0.5"
     graphql: "npm:^16.3.0"
     graphql-tag: "npm:^2.10.0"
-    react: "npm:19.2.7"
-    react-dom: "npm:19.2.7"
-    react-intl: "npm:^5.24.4"
+    react: "npm:19.3.1"
+    react-dom: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   peerDependencies:
     "@apollo/client": "*"
     "@emotion/react": "*"
@@ -7019,7 +6984,7 @@ __metadata:
     "@fragments/wallpapering-worksheet": "npm:0.0.1"
     "@fragments/welding-worksheet": "npm:0.0.1"
     "@testing/fragment-dom": "workspace:*"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/avatar": "npm:0.0.1"
     "@ui/carousel": "npm:0.0.1"
     "@ui/divider": "npm:0.0.1"
@@ -7031,8 +6996,8 @@ __metadata:
     graphql: "npm:^16.3.0"
     graphql-tag: "npm:^2.10.0"
     next: "npm:16.5.1"
-    react: "npm:19.2.7"
-    react-intl: "npm:^5.24.4"
+    react: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   peerDependencies:
     "@apollo/client": "*"
     "@emotion/react": "*"
@@ -7056,14 +7021,14 @@ __metadata:
     "@site/project-reply-fragment": "npm:0.0.1"
     "@site/projects-detail-fragment": "npm:0.0.1"
     "@testing-library/react": "npm:9.3.2"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/layout": "npm:0.0.5"
     "@ui/page-metadata": "workspace:*"
     graphql: "npm:^16.3.0"
     graphql-tag: "npm:^2.10.0"
     next: "npm:16.5.1"
-    react: "npm:19.2.7"
-    react-intl: "npm:^5.24.4"
+    react: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   peerDependencies:
     "@apollo/client": "*"
     "@emotion/react": "*"
@@ -7082,15 +7047,15 @@ __metadata:
     "@emotion/styled": "npm:11.14.1"
     "@fragments/project-short": "npm:0.0.1"
     "@testing/fragment-dom": "workspace:*"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/layout": "npm:0.0.5"
     "@ui/search": "npm:0.0.1"
     "@ui/text": "npm:0.3.1"
     "@ui/theme": "npm:0.0.5"
     graphql: "npm:^16.3.0"
     graphql-tag: "npm:^2.10.0"
-    react: "npm:19.2.7"
-    react-intl: "npm:^5.24.4"
+    react: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   peerDependencies:
     "@apollo/client": "*"
     "@emotion/react": "*"
@@ -7112,12 +7077,12 @@ __metadata:
     "@site/navigation-fragment": "npm:0.0.1"
     "@site/projects-fragment": "npm:0.0.1"
     "@testing-library/react": "npm:9.3.2"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/layout": "npm:0.0.5"
     "@ui/page-metadata": "workspace:*"
     next: "npm:16.5.1"
-    react: "npm:19.2.7"
-    react-intl: "npm:^5.24.4"
+    react: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   peerDependencies:
     "@apollo/client": "*"
     "@emotion/react": "*"
@@ -7154,8 +7119,8 @@ __metadata:
     "@types/events": "npm:^3"
     "@types/express": "npm:^4"
     "@types/node": "npm:^15.6.0"
-    "@types/react": "npm:19.2.17"
-    "@types/react-dom": "npm:19.2.3"
+    "@types/react": "npm:19.3.3"
+    "@types/react-dom": "npm:19.3.0"
     "@typescript/lib-dom": "npm:@types/web@0.0.369"
     "@ui/chat": "workspace:ui/chat"
     "@ui/theme": "workspace:ui/theme"
@@ -7165,9 +7130,9 @@ __metadata:
     next: "npm:16.5.1"
     next-compose-plugins: "npm:^2.2.0"
     next-images: "npm:1.2.0"
-    react: "npm:19.2.7"
-    react-dom: "npm:19.2.7"
-    react-intl: "npm:5.3.2"
+    react: "npm:19.3.1"
+    react-dom: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
     reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
     typescript: "npm:5.5.4"
@@ -7184,7 +7149,7 @@ __metadata:
     "@emotion/styled": "npm:11.14.1"
     "@fragments/reviews": "npm:0.0.1"
     "@testing/fragment-dom": "workspace:*"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/avatar": "npm:0.0.1"
     "@ui/button": "npm:0.3.1"
     "@ui/carousel": "npm:0.0.1"
@@ -7199,8 +7164,8 @@ __metadata:
     "@ui/text": "npm:0.3.1"
     "@ui/theme": "npm:0.0.5"
     next: "npm:16.5.1"
-    react: "npm:19.2.7"
-    react-intl: "npm:^5.24.4"
+    react: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   peerDependencies:
     "@apollo/client": "*"
     "@emotion/react": "*"
@@ -7221,14 +7186,14 @@ __metadata:
     "@site/navigation-fragment": "npm:0.0.1"
     "@site/specialists-detail-fragment": "npm:0.0.1"
     "@testing-library/react": "npm:9.3.2"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/layout": "npm:0.0.5"
     "@ui/page-metadata": "workspace:*"
     graphql: "npm:^16.3.0"
     graphql-tag: "npm:^2.10.0"
     next: "npm:16.5.1"
-    react: "npm:19.2.7"
-    react-intl: "npm:^5.24.4"
+    react: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   peerDependencies:
     "@apollo/client": "*"
     "@emotion/react": "*"
@@ -7246,7 +7211,7 @@ __metadata:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@testing/fragment-dom": "workspace:*"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/avatar": "npm:0.0.1"
     "@ui/button": "npm:0.3.1"
     "@ui/carousel": "npm:0.0.1"
@@ -7261,8 +7226,8 @@ __metadata:
     graphql: "npm:^16.3.0"
     graphql-tag: "npm:^2.10.0"
     next: "npm:16.5.1"
-    react: "npm:19.2.7"
-    react-intl: "npm:^5.24.4"
+    react: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   peerDependencies:
     "@apollo/client": "*"
     "@emotion/react": "*"
@@ -7284,12 +7249,12 @@ __metadata:
     "@site/navigation-fragment": "npm:0.0.1"
     "@site/specialists-fragment": "npm:0.0.1"
     "@testing-library/react": "npm:9.3.2"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/layout": "npm:0.0.5"
     "@ui/page-metadata": "workspace:*"
     next: "npm:16.5.1"
-    react: "npm:19.2.7"
-    react-intl: "npm:^5.24.4"
+    react: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   peerDependencies:
     "@apollo/client": "*"
     "@emotion/react": "*"
@@ -7794,15 +7759,15 @@ __metadata:
     "@testing-library/dom": "npm:10.4.1"
     "@testing-library/react": "npm:16.3.3"
     "@types/node": "npm:22.13.10"
-    "@types/react": "npm:19.2.17"
-    "@types/react-dom": "npm:19.2.3"
+    "@types/react": "npm:19.3.3"
+    "@types/react-dom": "npm:19.3.0"
     global-jsdom: "npm:31.0.0"
     jsdom: "npm:31.0.1"
     next: "npm:16.5.1"
     next-router-mock: "npm:1.0.5"
     pretty-format: "npm:26.6.2"
-    react: "npm:19.2.7"
-    react-dom: "npm:19.2.7"
+    react: "npm:19.3.1"
+    react-dom: "npm:19.3.1"
   languageName: unknown
   linkType: soft
 
@@ -8180,16 +8145,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/hoist-non-react-statics@npm:^3.3.1":
-  version: 3.3.1
-  resolution: "@types/hoist-non-react-statics@npm:3.3.1"
-  dependencies:
-    "@types/react": "npm:*"
-    hoist-non-react-statics: "npm:^3.3.0"
-  checksum: 10/071e6d75a0ed9aa0e9ca2cc529a8c15bf7ac3e4a37aac279772ea6036fd0bf969b67fb627b65cfce65adeab31fec1e9e95b4dcdefeab075b580c0c7174206f63
-  languageName: node
-  linkType: hard
-
 "@types/http-cache-semantics@npm:*":
   version: 4.2.0
   resolution: "@types/http-cache-semantics@npm:4.2.0"
@@ -8416,6 +8371,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/react-dom@npm:19.3.0":
+  version: 19.3.0
+  resolution: "@types/react-dom@npm:19.3.0"
+  peerDependencies:
+    "@types/react": ^19.3.0
+  checksum: 10/e24ee9948dc3a6c81e8aa4acf120a1194d3a3b68e97205b1e5e24e087b9f0c0c2e40b128fd258663ccb5889c852aeee558c0daa3255c3d82e0fc1c5d64c4b69a
+  languageName: node
+  linkType: hard
+
 "@types/react-dom@npm:<18.0.0":
   version: 17.0.26
   resolution: "@types/react-dom@npm:17.0.26"
@@ -8443,12 +8407,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/react@npm:19.2.17":
-  version: 19.2.17
-  resolution: "@types/react@npm:19.2.17"
+"@types/react@npm:19.3.3":
+  version: 19.3.3
+  resolution: "@types/react@npm:19.3.3"
   dependencies:
     csstype: "npm:^3.2.2"
-  checksum: 10/8debb092bd0bb9c99176a31824c7587c27c775a6526b60060e7b9e8dc2af53aee2ffadc7a1e3845953792437db5699d34a9054e198c9d4e54a74728ff47c6725
+  checksum: 10/d892d32fa78dcc07f937640e32815e8f792d664b661f2cf960d4f84f4799a0b774fbd45ee0ed6490040635038f3cee3a6bea641743be39c6965e8f4575accbcb
   languageName: node
   linkType: hard
 
@@ -8957,7 +8921,7 @@ __metadata:
     "@testing-library/dom": "npm:10.4.1"
     "@testing-library/react": "npm:16.3.3"
     "@testing/fragment-dom": "workspace:*"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@types/styled-system": "npm:^5"
     "@ui/button": "workspace:0.3.1"
     "@ui/condition": "workspace:0.0.0"
@@ -8968,8 +8932,8 @@ __metadata:
     "@ui/text": "workspace:0.3.1"
     "@ui/theme": "workspace:^"
     framer-motion: "npm:12.43.0"
-    react: "npm:19.2.7"
-    react-dom: "npm:19.2.7"
+    react: "npm:19.3.1"
+    react-dom: "npm:19.3.1"
     styled-system: "npm:^5.1.5"
   peerDependencies:
     "@apollo/client": "*"
@@ -8988,9 +8952,9 @@ __metadata:
   dependencies:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@types/styled-system": "npm:5.1.4"
-    react: "npm:19.2.7"
+    react: "npm:19.3.1"
     styled-system: "npm:^5.1.0"
     styled-tools: "npm:^1.7.0"
   peerDependencies:
@@ -9006,13 +8970,13 @@ __metadata:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@styled-system/should-forward-prop": "npm:5.1.5"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@types/styled-system": "npm:5.1.4"
     "@types/styled-system__should-forward-prop": "npm:5.1.4"
     "@ui/icons": "npm:0.1.1"
     "@ui/text": "npm:0.3.1"
     "@ui/theme": "workspace:^"
-    react: "npm:19.2.7"
+    react: "npm:19.3.1"
     styled-system: "npm:^5.1.0"
     styled-tools: "npm:1.7.1"
   peerDependencies:
@@ -9027,12 +8991,12 @@ __metadata:
   dependencies:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@types/styled-system": "npm:5.1.4"
     "@ui/icons": "npm:0.1.1"
     "@ui/theme": "workspace:^"
     "@ui/utils": "npm:0.0.1"
-    react: "npm:19.2.7"
+    react: "npm:19.3.1"
     react-swipeable: "npm:5.5.0"
     styled-system: "npm:^5.1.0"
     styled-tools: "npm:^1.7.0"
@@ -9049,7 +9013,7 @@ __metadata:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@types/events": "npm:^3"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/avatar": "npm:0.0.1"
     "@ui/button": "npm:0.3.1"
     "@ui/divider": "npm:0.0.1"
@@ -9060,7 +9024,7 @@ __metadata:
     "@ui/text": "npm:0.3.1"
     "@ui/theme": "workspace:^"
     events: "npm:^3.3.0"
-    react: "npm:19.2.7"
+    react: "npm:19.3.1"
     styled-tools: "npm:1.7.0"
   peerDependencies:
     "@emotion/react": "*"
@@ -9072,9 +9036,9 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@ui/condition@workspace:ui/condition"
   dependencies:
-    "@types/react": "npm:19.2.17"
-    react: "npm:19.2.7"
-    react-dom: "npm:19.2.7"
+    "@types/react": "npm:19.3.3"
+    react: "npm:19.3.1"
+    react-dom: "npm:19.3.1"
   peerDependencies:
     react: "*"
     react-dom: "*"
@@ -9087,8 +9051,8 @@ __metadata:
   dependencies:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
-    "@types/react": "npm:19.2.17"
-    react: "npm:19.2.7"
+    "@types/react": "npm:19.3.3"
+    react: "npm:19.3.1"
     styled-tools: "npm:^1.7.0"
   peerDependencies:
     "@emotion/react": "*"
@@ -9105,8 +9069,8 @@ __metadata:
     "@testing-library/dom": "npm:10.4.1"
     "@testing-library/react": "npm:16.3.3"
     "@testing/fragment-dom": "workspace:*"
-    "@types/react": "npm:19.2.17"
-    "@types/react-dom": "npm:19.2.3"
+    "@types/react": "npm:19.3.3"
+    "@types/react-dom": "npm:19.3.0"
     "@types/react-motion": "npm:0.0.40"
     "@types/styled-system": "npm:5.1.4"
     "@ui/button": "npm:0.3.1"
@@ -9115,8 +9079,8 @@ __metadata:
     "@ui/theme": "workspace:^"
     framer-motion: "npm:12.43.0"
     next: "npm:16.5.1"
-    react: "npm:19.2.7"
-    react-dom: "npm:19.2.7"
+    react: "npm:19.3.1"
+    react-dom: "npm:19.3.1"
     react-motion: "npm:^0.5.2"
     react-remove-scroll: "npm:2.7.2"
     styled-system: "npm:^5.1.0"
@@ -9132,9 +9096,9 @@ __metadata:
   dependencies:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     rc-trigger: "npm:5.2.8"
-    react: "npm:19.2.7"
+    react: "npm:19.3.1"
     styled-tools: "npm:^1.7.0"
   peerDependencies:
     "@emotion/react": "*"
@@ -9148,14 +9112,14 @@ __metadata:
   dependencies:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@types/styled-system": "npm:5.1.4"
     "@ui/button": "npm:0.3.1"
     "@ui/icons": "npm:0.1.1"
     "@ui/modal": "npm:0.0.1"
     "@ui/theme": "workspace:^"
     "@ui/utils": "npm:0.0.1"
-    react: "npm:19.2.7"
+    react: "npm:19.3.1"
     react-swipeable: "npm:6.1.2"
     styled-system: "npm:^5.1.0"
     styled-tools: "npm:^1.7.0"
@@ -9171,8 +9135,8 @@ __metadata:
   dependencies:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
-    "@types/react": "npm:19.2.17"
-    react: "npm:19.2.7"
+    "@types/react": "npm:19.3.3"
+    react: "npm:19.3.1"
     styled-tools: "npm:^1.7.0"
   peerDependencies:
     "@emotion/react": "*"
@@ -9189,9 +9153,9 @@ __metadata:
     "@svgr/core": "npm:8.1.0"
     "@svgr/plugin-jsx": "npm:8.1.0"
     "@types/node": "npm:22.13.10"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     camelcase: "npm:6.0.0"
-    react: "npm:19.2.7"
+    react: "npm:19.3.1"
     remove: "npm:^0.1.5"
   peerDependencies:
     "@emotion/react": "*"
@@ -9206,9 +9170,9 @@ __metadata:
   dependencies:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@types/styled-system": "npm:^5.1.0"
-    react: "npm:19.2.7"
+    react: "npm:19.3.1"
     styled-system: "npm:^5.1.0"
   peerDependencies:
     "@emotion/react": "*"
@@ -9226,15 +9190,15 @@ __metadata:
     "@testing-library/dom": "npm:10.4.1"
     "@testing-library/react": "npm:16.3.3"
     "@testing/fragment-dom": "workspace:*"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@types/react-text-mask": "npm:^5"
     "@types/styled-system": "npm:^5.1.11"
     "@types/styled-system__should-forward-prop": "npm:5.1.4"
     "@types/text-mask-addons": "npm:3.8.4"
     "@ui/icons": "npm:0.1.1"
     "@ui/theme": "workspace:^"
-    react: "npm:19.2.7"
-    react-dom: "npm:19.2.7"
+    react: "npm:19.3.1"
+    react-dom: "npm:19.3.1"
     react-text-mask: "npm:^5.4.3"
     styled-system: "npm:^5.1.0"
     styled-tools: "npm:^1.7.0"
@@ -9251,9 +9215,9 @@ __metadata:
   dependencies:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@types/styled-system": "npm:^5.1.11"
-    react: "npm:19.2.7"
+    react: "npm:19.3.1"
     styled-system: "npm:^5.1.0"
     styled-tools: "npm:^1.7.0"
   peerDependencies:
@@ -9268,9 +9232,9 @@ __metadata:
   dependencies:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@types/styled-system": "npm:^5.1.0"
-    react: "npm:19.2.7"
+    react: "npm:19.3.1"
     styled-system: "npm:^5.1.0"
   peerDependencies:
     "@emotion/react": "*"
@@ -9284,14 +9248,14 @@ __metadata:
   dependencies:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
-    "@types/react": "npm:19.2.17"
-    "@types/react-dom": "npm:19.2.3"
+    "@types/react": "npm:19.3.3"
+    "@types/react-dom": "npm:19.3.0"
     "@types/styled-system": "npm:5.1.4"
     "@ui/text": "npm:0.3.1"
     "@ui/theme": "workspace:^"
     next: "npm:16.5.1"
-    react: "npm:19.2.7"
-    react-dom: "npm:19.2.7"
+    react: "npm:19.3.1"
+    react-dom: "npm:19.3.1"
     styled-tools: "npm:^1.7.0"
   peerDependencies:
     "@emotion/react": "*"
@@ -9305,14 +9269,14 @@ __metadata:
   dependencies:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/button": "npm:0.3.1"
     "@ui/drawer": "npm:0.3.1"
     "@ui/hamburger": "npm:0.0.1"
     "@ui/icons": "npm:0.1.1"
     "@ui/layout": "npm:0.0.5"
     "@ui/text": "npm:0.3.1"
-    react: "npm:19.2.7"
+    react: "npm:19.3.1"
     styled-tools: "npm:^1.7.0"
   peerDependencies:
     "@emotion/react": "*"
@@ -9328,13 +9292,13 @@ __metadata:
     "@emotion/styled": "npm:11.14.1"
     "@testing-library/dom": "npm:10.4.1"
     "@testing-library/react": "npm:16.3.3"
-    "@types/react": "npm:19.2.17"
-    "@types/react-dom": "npm:19.2.3"
+    "@types/react": "npm:19.3.3"
+    "@types/react-dom": "npm:19.3.0"
     framer-motion: "npm:12.43.0"
     global-jsdom: "npm:31.0.0"
     jsdom: "npm:31.0.1"
-    react: "npm:19.2.7"
-    react-dom: "npm:19.2.7"
+    react: "npm:19.3.1"
+    react-dom: "npm:19.3.1"
     react-remove-scroll: "npm:2.7.2"
     styled-tools: "npm:^1.7.0"
   peerDependencies:
@@ -9349,9 +9313,9 @@ __metadata:
   dependencies:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@types/styled-system": "npm:^5.1.11"
-    react: "npm:19.2.7"
+    react: "npm:19.3.1"
     styled-system: "npm:^5.1.0"
     styled-tools: "npm:^1.7.0"
   peerDependencies:
@@ -9364,11 +9328,11 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@ui/page-metadata@workspace:ui/page-metadata"
   dependencies:
-    "@types/react": "npm:19.2.17"
-    "@types/react-dom": "npm:19.2.3"
+    "@types/react": "npm:19.3.3"
+    "@types/react-dom": "npm:19.3.0"
     next: "npm:16.5.1"
-    react: "npm:19.2.7"
-    react-dom: "npm:19.2.7"
+    react: "npm:19.3.1"
+    react-dom: "npm:19.3.1"
   languageName: unknown
   linkType: soft
 
@@ -9378,9 +9342,9 @@ __metadata:
   dependencies:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/icons": "npm:0.1.1"
-    react: "npm:19.2.7"
+    react: "npm:19.3.1"
     styled-tools: "npm:^1.7.0"
   peerDependencies:
     "@emotion/react": "*"
@@ -9394,10 +9358,10 @@ __metadata:
   dependencies:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/layout": "npm:0.0.5"
     "@ui/theme": "workspace:^"
-    react: "npm:19.2.7"
+    react: "npm:19.3.1"
   peerDependencies:
     "@emotion/react": "*"
     "@emotion/styled": "*"
@@ -9410,9 +9374,9 @@ __metadata:
   dependencies:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
-    "@types/react": "npm:19.2.17"
-    react: "npm:19.2.7"
-    react-intl: "npm:5.3.2"
+    "@types/react": "npm:19.3.3"
+    react: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   peerDependencies:
     "@emotion/react": "*"
     "@emotion/styled": "*"
@@ -9427,10 +9391,10 @@ __metadata:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@rc-component/select": "patch:@rc-component/select@npm%3A1.13.0#~/.yarn/patches/@rc-component-select-npm-1.13.0-2a65a2dd52.patch"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/icons": "npm:0.1.1"
-    react: "npm:19.2.7"
-    react-dom: "npm:19.2.7"
+    react: "npm:19.3.1"
+    react-dom: "npm:19.3.1"
     styled-tools: "npm:^1.7.0"
   peerDependencies:
     "@emotion/css": "*"
@@ -9446,10 +9410,10 @@ __metadata:
     "@emotion/css": "npm:11.13.5"
     "@emotion/react": "npm:11.14.0"
     "@rc-component/select": "patch:@rc-component/select@npm%3A1.13.0#~/.yarn/patches/@rc-component-select-npm-1.13.0-2a65a2dd52.patch"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@ui/icons": "npm:0.1.1"
-    react: "npm:19.2.7"
-    react-dom: "npm:19.2.7"
+    react: "npm:19.3.1"
+    react-dom: "npm:19.3.1"
   languageName: unknown
   linkType: soft
 
@@ -9459,9 +9423,9 @@ __metadata:
   dependencies:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@types/styled-system": "npm:5.1.4"
-    react: "npm:19.2.7"
+    react: "npm:19.3.1"
     styled-system: "npm:^5.1.0"
   peerDependencies:
     "@emotion/react": "*"
@@ -9476,9 +9440,9 @@ __metadata:
     "@emotion/css": "npm:^11.1.3"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@types/styled-system": "npm:5.1.4"
-    react: "npm:19.2.7"
+    react: "npm:19.3.1"
     styled-system: "npm:^5.1.0"
   peerDependencies:
     "@emotion/react": "*"
@@ -9492,8 +9456,8 @@ __metadata:
   dependencies:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
-    "@types/react": "npm:19.2.17"
-    react: "npm:19.2.7"
+    "@types/react": "npm:19.3.3"
+    react: "npm:19.3.1"
   peerDependencies:
     "@emotion/react": "*"
     "@emotion/styled": "*"
@@ -13824,7 +13788,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"decimal.js@npm:^10.4.3, decimal.js@npm:^10.6.0":
+"decimal.js@npm:^10.6.0":
   version: 10.6.0
   resolution: "decimal.js@npm:10.6.0"
   checksum: 10/c0d45842d47c311d11b38ce7ccc911121953d4df3ebb1465d92b31970eb4f6738a065426a06094af59bee4b0d64e42e7c8984abd57b6767c64ea90cf90bb4a69
@@ -16871,7 +16835,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"hoist-non-react-statics@npm:^3.3.0, hoist-non-react-statics@npm:^3.3.1, hoist-non-react-statics@npm:^3.3.2":
+"hoist-non-react-statics@npm:^3.3.1, hoist-non-react-statics@npm:^3.3.2":
   version: 3.3.2
   resolution: "hoist-non-react-statics@npm:3.3.2"
   dependencies:
@@ -17394,15 +17358,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"intl-messageformat@npm:10.7.18":
-  version: 10.7.18
-  resolution: "intl-messageformat@npm:10.7.18"
+"intl-messageformat@npm:12.2.1":
+  version: 12.2.1
+  resolution: "intl-messageformat@npm:12.2.1"
   dependencies:
-    "@formatjs/ecma402-abstract": "npm:2.3.6"
-    "@formatjs/fast-memoize": "npm:2.2.7"
-    "@formatjs/icu-messageformat-parser": "npm:2.11.4"
-    tslib: "npm:^2.8.0"
-  checksum: 10/96650d673912763d21bbfa14b50749b992d45f1901092a020e3155961e3c70f4644dd1731c3ecb1207a1eb94d84bedf4c34b1ac8127c29ad6b015b6a2a4045cb
+    "@formatjs/fast-memoize": "npm:3.1.8"
+    "@formatjs/icu-messageformat-parser": "npm:3.5.23"
+  checksum: 10/81fd33f64a8d71075cd6039833318cf2b78ccf8eddb0bd03fafb4a6face98bfb0b3a5faaae9f466511de08582d72ff973490da7ba199dc0c9f638f77b8cfa29b
   languageName: node
   linkType: hard
 
@@ -22472,14 +22434,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-dom@npm:19.2.7":
-  version: 19.2.7
-  resolution: "react-dom@npm:19.2.7"
+"react-dom@npm:19.3.1":
+  version: 19.3.1
+  resolution: "react-dom@npm:19.3.1"
   dependencies:
-    scheduler: "npm:^0.27.0"
+    scheduler: "npm:^0.28.0"
   peerDependencies:
-    react: ^19.2.7
-  checksum: 10/9564f4b83843ca5518ed5f807c93cb1663706559cde52f3ef814b41e60b63b16e684d849926458f0ba436745d7eabf822cba1c528be370e7b2f35a4c91e35941
+    react: ^19.3.1
+  checksum: 10/0b44dcb3352d85b9e27d32018b92a511b8982bf1133d83a8644eae54b26f0d86361ae3cc5f3802c80f21233c15bbd13ff26584ba0b95317f03e0371a96134e2e
   languageName: node
   linkType: hard
 
@@ -22525,25 +22487,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-intl@npm:7.1.14":
-  version: 7.1.14
-  resolution: "react-intl@npm:7.1.14"
+"react-intl@npm:12.2.3":
+  version: 12.2.3
+  resolution: "react-intl@npm:12.2.3"
   dependencies:
-    "@formatjs/ecma402-abstract": "npm:2.3.6"
-    "@formatjs/icu-messageformat-parser": "npm:2.11.4"
-    "@formatjs/intl": "npm:3.1.8"
-    "@types/hoist-non-react-statics": "npm:^3.3.1"
-    "@types/react": "npm:16 || 17 || 18 || 19"
-    hoist-non-react-statics: "npm:^3.3.2"
-    intl-messageformat: "npm:10.7.18"
-    tslib: "npm:^2.8.0"
+    "@formatjs/icu-messageformat-parser": "npm:3.5.23"
+    "@formatjs/intl": "npm:6.2.1"
+    intl-messageformat: "npm:12.2.1"
   peerDependencies:
-    react: 16 || 17 || 18 || 19
-    typescript: ^5.6.0
-  peerDependenciesMeta:
-    typescript:
-      optional: true
-  checksum: 10/74b1d9a2f6e6fa964503a08a56e0d27d52344ad5495dca875e08a146d16418d29bd12769273a479f3adf9ab445fc28a322421a8afaed4a4d040a0e9e3bedb79c
+    "@types/react": ">=18.0.0"
+    react: ">=18.0.0"
+  checksum: 10/8fe4bcc02fa38be5d6d349350a3e786d5537e0437e7bb4595af7cf050f7091cce85bc4a6ee0145777abe874eb1b7824607f415f54e5e1af79706ec44c10bdbde
   languageName: node
   linkType: hard
 
@@ -22699,10 +22653,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react@npm:19.2.7":
-  version: 19.2.7
-  resolution: "react@npm:19.2.7"
-  checksum: 10/2939997e87d7f0ee0d9d2bb556866b616b999dfb7916283647034eda867a045a39c4f7a736c8ea6beffffcd78397fc30f63a7a3aaf8425b683c3060670859560
+"react@npm:19.3.1":
+  version: 19.3.1
+  resolution: "react@npm:19.3.1"
+  checksum: 10/8305f553520125f1b202998d403bf5b69de732d3e9d6ac3d42c53eeabc1c612a4f2ee68f5f9d17277258fc880252b0d5073750317a5c8801c83d9a4382e4b322
   languageName: node
   linkType: hard
 
@@ -23385,7 +23339,7 @@ __metadata:
     "@types/eslint": "npm:^8"
     "@types/jest": "npm:^26.0.23"
     "@types/node": "npm:24.19.4"
-    "@types/react": "npm:19.2.17"
+    "@types/react": "npm:19.3.3"
     "@typescript/lib-dom": "npm:@types/web@0.0.369"
     eslint: "npm:8.4.1"
     husky: "npm:5.2.0"
@@ -23570,10 +23524,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"scheduler@npm:^0.27.0":
-  version: 0.27.0
-  resolution: "scheduler@npm:0.27.0"
-  checksum: 10/eab3c3a8373195173e59c147224fc30dabe6dd453f248f5e610e8458512a5a2ee3a06465dc400ebfe6d35c9f5b7f3bb6b2e41c88c86fd177c25a73e7286a1e06
+"scheduler@npm:^0.28.0":
+  version: 0.28.0
+  resolution: "scheduler@npm:0.28.0"
+  checksum: 10/2a936a3729df438bd42e6af7a16a62b83543796209c9d2e637f3d7b198bd5c25c5909478a9da4f66923d290e01997816338cf740587c440448863783bd33d31d
   languageName: node
   linkType: hard
 

@@ -7,14 +7,14 @@
   "main": "src/index.ts",
   "dependencies": {
     "events": "^3.3.0",
-    "react": "19.2.7",
+    "react": "19.3.1",
     "styled-tools": "1.7.0"
   },
   "devDependencies": {
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
     "@types/events": "^3",
-    "@types/react": "19.2.17",
+    "@types/react": "19.3.3",
     "@ui/avatar": "0.0.1",
     "@ui/button": "0.3.1",
     "@ui/divider": "0.0.1",

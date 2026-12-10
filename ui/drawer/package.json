@@ -6,8 +6,8 @@
   "main": "src/index.ts",
   "dependencies": {
     "framer-motion": "12.43.0",
-    "react": "19.2.7",
-    "react-dom": "19.2.7",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "react-motion": "^0.5.2",
     "react-remove-scroll": "2.7.2",
     "styled-system": "^5.1.0"
@@ -18,8 +18,8 @@
     "@testing-library/dom": "10.4.1",
     "@testing-library/react": "16.3.3",
     "@testing/fragment-dom": "workspace:*",
-    "@types/react": "19.2.17",
-    "@types/react-dom": "19.2.3",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "@types/react-motion": "0.0.40",
     "@types/styled-system": "5.1.4",
     "@ui/button": "0.3.1",
