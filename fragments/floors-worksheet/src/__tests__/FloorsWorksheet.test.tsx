@@ -12,10 +12,20 @@ import { renderFragment }         from '@testing/fragment-dom'
 
 import { FloorsWorksheet }        from '../FloorsWorksheet.js'
 
+const ignoreChange = () => undefined
+
 const TestComponent = () => {
   const intl = useIntl()
 
-  return <FloorsWorksheet intl={intl} />
+  return (
+    <FloorsWorksheet
+      intl={intl}
+      onChangeFloorArea={ignoreChange}
+      onChangeTypeOfFlooring={ignoreChange}
+      onChangeFoundationPreparation={ignoreChange}
+      onChangeAdditionalWork={ignoreChange}
+    />
+  )
 }
 
 it('renders the Floors worksheet', async (t) => {

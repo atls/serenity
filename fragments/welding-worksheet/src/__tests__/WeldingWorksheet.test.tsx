@@ -12,10 +12,21 @@ import { renderFragment }         from '@testing/fragment-dom'
 
 import { WeldingWorksheet }       from '../WeldingWorksheet.js'
 
+const ignoreChange = () => undefined
+
 const TestComponent = () => {
   const intl = useIntl()
 
-  return <WeldingWorksheet intl={intl} />
+  return (
+    <WeldingWorksheet
+      intl={intl}
+      onChangeNeedToWeld={ignoreChange}
+      onChangeWhereToWeld={ignoreChange}
+      onChangeTask={ignoreChange}
+      onChangeProjectStage={ignoreChange}
+      onChangeRequireAdditionally={ignoreChange}
+    />
+  )
 }
 
 it('renders the Welding worksheet', async (t) => {

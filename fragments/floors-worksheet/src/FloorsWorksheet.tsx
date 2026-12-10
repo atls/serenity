@@ -1,14 +1,26 @@
-import React           from 'react'
+import type { IntlShape }            from 'react-intl'
 
-import { CheckButton } from '@ui/button'
-import { Divider }     from '@ui/divider'
-import { Input }       from '@ui/input'
-import { Box }         from '@ui/layout'
-import { Column }      from '@ui/layout'
-import { Layout }      from '@ui/layout'
-import { Text }        from '@ui/text'
+import type { FloorsWorksheetValue } from './index.js'
 
-import messages        from './messages.js'
+import React                         from 'react'
+
+import { CheckButton }               from '@ui/button'
+import { Divider }                   from '@ui/divider'
+import { Input }                     from '@ui/input'
+import { Box }                       from '@ui/layout'
+import { Column }                    from '@ui/layout'
+import { Layout }                    from '@ui/layout'
+import { Text }                      from '@ui/text'
+
+import messages                      from './messages.js'
+
+interface FloorsWorksheetProps extends Partial<FloorsWorksheetValue> {
+  intl: IntlShape
+  onChangeFloorArea: (value: string) => void
+  onChangeTypeOfFlooring: (value: string) => void
+  onChangeFoundationPreparation: (value: string) => void
+  onChangeAdditionalWork: (value: string) => void
+}
 
 export const FloorsWorksheet = ({
   intl,
@@ -20,7 +32,7 @@ export const FloorsWorksheet = ({
   onChangeTypeOfFlooring,
   onChangeFoundationPreparation,
   onChangeAdditionalWork,
-}: any) => (
+}: FloorsWorksheetProps) => (
   <Column>
     <Column px={30} boxSizing='border-box'>
       <Layout flexBasis={20} />
