@@ -1,34 +1,18 @@
+import type { IncomingMessage }         from 'node:http'
+
 import { OathkeeperIdentityMiddleware } from '@atls/nestjs-oathkeeper'
 import { NestFactory }                  from '@nestjs/core'
 
 import { ActivityMiddleware }           from './middleware/index.js'
 import { ApplicationModule }            from './module.js'
 
-declare const module: any
+const getHeader = (req: IncomingMessage, name: string): string | undefined => {
+  const value = req.headers[name]
 
-const getHeader = (req: any, name: string): string | null => {
-  if (!req) {
-    return null
-  }
-
-  if (typeof req.get === 'function') {
-    const value = req.get(name)
-
-    if (value) {
-      return value
-    }
-  }
-
-  const value = req.headers?.[name.toLowerCase()]
-
-  if (Array.isArray(value)) {
-    return value[0] || null
-  }
-
-  return value || null
+  return Array.isArray(value) ? value[0] : value
 }
 
-const resolveUserFromKratos = async (req: any, _res: any, next: () => void) => {
+const resolveUserFromKratos = async (req: IncomingMessage, _res: unknown, next: () => void) => {
   if (getHeader(req, 'x-user')) {
     next()
     return
@@ -55,26 +39,33 @@ const resolveUserFromKratos = async (req: any, _res: any, next: () => void) => {
     })
 
     if (!response.ok) {
-      next()
       return
     }
 
-    const payload: any = await response.json()
-    const user = payload?.identity?.id
-
-    if (user) {
-      req.headers['x-user'] = user
+    const payload: unknown = await response.json()
+    if (payload && typeof payload === 'object' && 'identity' in payload) {
+      const { identity } = payload
+      if (
+        identity &&
+        typeof identity === 'object' &&
+        'id' in identity &&
+        typeof identity.id === 'string'
+      ) {
+        req.headers['x-user'] = identity.id
+      }
     }
-  } catch (error) {}
-
-  next()
+  } catch {
+    return
+  } finally {
+    next()
+  }
 }
 
-const useOptionalOathkeeperAuth = (middleware: OathkeeperIdentityMiddleware) =>
-  async (req: any, res: any, next: () => void) => {
+const optionalOathkeeperAuth = (middleware: OathkeeperIdentityMiddleware) =>
+  async (req: IncomingMessage, res: unknown, next: () => void) => {
     try {
       await middleware.use(req, res, next)
-    } catch (error) {
+    } catch {
       next()
     }
   }
@@ -85,18 +76,18 @@ const bootstrap = async () => {
   app.enableCors()
 
   if (process.env.NODE_ENV !== 'production') {
-    app.use(useOptionalOathkeeperAuth(app.get(OathkeeperIdentityMiddleware)))
+    app.use(optionalOathkeeperAuth(app.get(OathkeeperIdentityMiddleware)))
   }
 
   app.use(resolveUserFromKratos)
 
   app.use(app.get(ActivityMiddleware).use)
 
-  await app.listen(process.env.PORT || 3000)
+  await app.listen(Number(process.env.PORT || 3000))
 
-  if (module.hot) {
-    module.hot.accept()
-    module.hot.dispose(async () => app.close())
+  if (import.meta.webpackHot) {
+    import.meta.webpackHot.accept()
+    import.meta.webpackHot.dispose(async () => app.close())
   }
 }
 
