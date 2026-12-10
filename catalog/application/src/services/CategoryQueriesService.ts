@@ -1,41 +1,16 @@
-import { Injectable }       from '@nestjs/common'
-import { Repository }       from 'typeorm'
+import { MikroORM }   from '@mikro-orm/core'
+import { Inject }     from '@nestjs/common'
+import { Injectable } from '@nestjs/common'
 
-import { Category }         from '@catalog/persistence'
-import { InjectRepository } from '@nestjs/typeorm'
-
-interface PageInfo {
-  hasNext: boolean
-}
-
-interface FindAllResponse<T> {
-  rows: T[]
-  pageInfo: PageInfo
-}
+import { Category }   from '@catalog/persistence'
 
 @Injectable()
 export class CategoryQueriesService {
-  constructor(
-    @InjectRepository(Category)
-    private readonly categoryRepository: Repository<Category>
-  ) {}
+  constructor(@Inject(MikroORM) private readonly orm: MikroORM) {}
 
-  async findAll(filters: any = {}): Promise<FindAllResponse<Category>> {
-    const qb = await this.categoryRepository.createQueryBuilder('category')
-
-    if (filters) {
-      if (filters.id && filters.id.length > 0) {
-        qb.andWhere('category.id IN (:...id)', { id: filters.id })
-      }
-    }
-
-    const rows = await qb.getMany()
-
-    return {
-      rows,
-      pageInfo: {
-        hasNext: false,
-      },
-    }
+  async findAll(filters?: { id?: string[] }) {
+    const ids = filters?.id
+    const rows = await this.orm.em.fork().find(Category, ids?.length ? { id: { $in: ids } } : {})
+    return { rows, pageInfo: { hasNext: false } }
   }
 }

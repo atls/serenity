@@ -1,29 +1,37 @@
-import { Column }           from 'typeorm'
-import { CreateDateColumn } from 'typeorm'
-import { Entity }           from 'typeorm'
-import { OneToMany }        from 'typeorm'
-import { PrimaryColumn }    from 'typeorm'
-import { UpdateDateColumn } from 'typeorm'
+import { Collection }   from '@mikro-orm/core'
+import { EntitySchema } from '@mikro-orm/core'
 
-import { Category }         from './Category.js'
+import { Category }     from './Category.js'
 
-@Entity()
 export class CategoryGroup {
-  @PrimaryColumn('uuid')
-  id: string
-
-  @Column({ default: 0 })
-  version: number = 0
-
-  @Column()
-  name: string
-
-  @OneToMany((type) => Category, (category) => category.group)
-  children: Category[]
-
-  @CreateDateColumn()
-  createdAt: Date
-
-  @UpdateDateColumn()
-  updatedAt: Date
+  id!: string
+  name!: string
+  version = 0
+  children = new Collection<Category>(this)
+  createdAt = new Date()
+  updatedAt = new Date()
 }
+
+export const categoryGroupSchema = new EntitySchema<CategoryGroup>({
+  class: CategoryGroup,
+  tableName: 'category_group',
+  properties: {
+    id: { type: 'uuid', primary: true },
+    name: { type: 'string', columnType: 'character varying' },
+    children: { kind: '1:m', entity: () => Category, mappedBy: 'group' },
+    version: { type: 'integer', default: 0 },
+    createdAt: {
+      type: 'datetime',
+      columnType: 'timestamp',
+      fieldName: 'createdAt',
+      defaultRaw: 'now()',
+    },
+    updatedAt: {
+      type: 'datetime',
+      columnType: 'timestamp',
+      fieldName: 'updatedAt',
+      defaultRaw: 'now()',
+      onUpdate: () => new Date(),
+    },
+  },
+})
