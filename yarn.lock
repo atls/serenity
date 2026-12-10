@@ -6341,19 +6341,15 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@portfolio/application@workspace:portfolio/application"
   dependencies:
-    "@atls/nestjs-map-errors-interceptor": "npm:^0.1.36"
+    "@mikro-orm/core": "npm:7.2.13"
     "@nestjs/common": "npm:11.1.27"
     "@nestjs/core": "npm:11.1.27"
-    "@nestjs/microservices": "npm:11.1.27"
     "@nestjs/testing": "npm:11.1.27"
-    "@nestjs/typeorm": "npm:11.0.2"
     "@portfolio/domain": "workspace:0.0.0"
     "@portfolio/persistence": "workspace:0.0.0"
     class-validator: "npm:0.15.1"
-    rxjs: "npm:^7.0.1"
-    typeorm: "npm:1.0.0"
-  peerDependencies:
-    "@nestjs/core": "*"
+    reflect-metadata: "npm:0.2.2"
+    rxjs: "npm:7.8.2"
   languageName: unknown
   linkType: soft
 
@@ -6370,16 +6366,24 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@portfolio/persistence@workspace:portfolio/persistence"
   dependencies:
+    "@atls/nestjs-mikro-orm-config": "npm:1.0.0"
+    "@mikro-orm/core": "npm:7.2.13"
+    "@mikro-orm/decorators": "npm:7.2.13"
+    "@mikro-orm/migrations": "npm:7.2.13"
+    "@mikro-orm/nestjs": "npm:7.1.0"
+    "@mikro-orm/postgresql": "npm:7.2.13"
     "@nestjs/common": "npm:11.1.27"
-    "@nestjs/typeorm": "npm:11.0.2"
+    "@nestjs/core": "npm:11.1.27"
     "@portfolio/domain": "workspace:0.0.0"
     "@types/node": "npm:12.12.14"
-    pg: "npm:8.5.1"
+    reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
-    typeorm: "npm:1.0.0"
     typescript: "npm:5.9.3"
   peerDependencies:
-    "@nestjs/core": "*"
+    class-validator: 0.15.1
+  peerDependenciesMeta:
+    class-validator:
+      optional: true
   languageName: unknown
   linkType: soft
 
@@ -6388,6 +6392,8 @@ __metadata:
   resolution: "@portfolio/service@workspace:portfolio/service"
   dependencies:
     "@atls/nestjs-map-errors-interceptor": "npm:^0.1.36"
+    "@grpc/grpc-js": "npm:1.14.7"
+    "@grpc/proto-loader": "npm:0.8.1"
     "@nestjs/common": "npm:11.1.27"
     "@nestjs/core": "npm:11.1.27"
     "@nestjs/microservices": "npm:11.1.27"
@@ -6397,7 +6403,9 @@ __metadata:
     "@protos/common": "workspace:^"
     "@protos/portfolio": "workspace:0.0.0"
     "@types/node": "npm:12.12.14"
-    reflect-metadata: "npm:0.1.13"
+    class-transformer: "npm:0.5.1"
+    class-validator: "npm:0.15.1"
+    reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
     typescript: "npm:5.9.3"
   languageName: unknown

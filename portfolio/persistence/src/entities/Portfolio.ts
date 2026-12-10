@@ -1,31 +1,38 @@
-import { Column }           from 'typeorm'
-import { CreateDateColumn } from 'typeorm'
-import { Entity }           from 'typeorm'
-import { PrimaryColumn }    from 'typeorm'
-import { UpdateDateColumn } from 'typeorm'
+import { EntitySchema }        from '@mikro-orm/core'
 
-@Entity()
+import { PortfolioImagesType } from './portfolio-images.type.js'
+
 export class Portfolio {
-  @PrimaryColumn('uuid')
-  id: string
-
-  @Column({ default: 0 })
-  version: number = 0
-
-  @Column()
-  userId: string
-
-  @Column()
-  name: string
-
-  @Column('simple-array', {
-    nullable: true,
-  })
-  images: string[]
-
-  @CreateDateColumn()
-  createdAt: Date
-
-  @UpdateDateColumn()
-  updatedAt: Date
+  id!: string
+  name!: string
+  version = 0
+  userId!: string
+  images!: string[] | null
+  createdAt = new Date()
+  updatedAt = new Date()
 }
+
+export const portfolioSchema = new EntitySchema<Portfolio>({
+  class: Portfolio,
+  tableName: 'portfolio',
+  properties: {
+    id: { type: 'uuid', primary: true },
+    name: { type: 'string', columnType: 'character varying' },
+    userId: { type: 'string', columnType: 'character varying', fieldName: 'userId' },
+    images: { type: PortfolioImagesType, nullable: true },
+    version: { type: 'integer', default: 0 },
+    createdAt: {
+      type: 'datetime',
+      columnType: 'timestamp',
+      fieldName: 'createdAt',
+      defaultRaw: 'now()',
+    },
+    updatedAt: {
+      type: 'datetime',
+      columnType: 'timestamp',
+      fieldName: 'updatedAt',
+      defaultRaw: 'now()',
+      onUpdate: () => new Date(),
+    },
+  },
+})
