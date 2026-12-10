@@ -17,14 +17,14 @@ import messages             from './messages.js'
 
 interface Message {
   id: string
-  type: string
+  type: 'error'
   text: string
 }
 
 export const Registration = ({ intl }: any) => {
   const [password, setPassword] = useState<string>('')
   const [confirmPassword, setConfirmPassword] = useState<string>('')
-  const [message, setMessage] = useState<Message>({ id: '', type: '', text: '' })
+  const [message, setMessage] = useState<Message | null>(null)
 
   return (
     <Box width={400} mx={[32, 0]}>
@@ -55,7 +55,7 @@ export const Registration = ({ intl }: any) => {
                 {...attributes}
                 placeholder={intl.formatMessage(messages.enterPassword)}
                 value={value}
-                onChange={(newValue) => {
+                onChange={(newValue: string) => {
                   setPassword(newValue)
                   onChange(newValue)
                 }}
@@ -75,11 +75,11 @@ export const Registration = ({ intl }: any) => {
             type='password'
           />
         </Layout>
-        <Condition match={!!message.id}>
+        <Condition match={Boolean(message)}>
           <Layout flexBasis={12} />
-          <FieldMessages messages={[message]} />
+          <FieldMessages messages={message ? [message] : []} />
         </Condition>
-        <Layout flexBasis={!message.id ? 30 : 12} />
+        <Layout flexBasis={!message ? 30 : 12} />
         <Layout>
           <FlowSubmit>
             {({ onSubmit }) => (
@@ -96,7 +96,7 @@ export const Registration = ({ intl }: any) => {
                       text: intl.formatMessage(messages.passwordsDoNotMatch),
                     })
                   } else {
-                    setMessage({ id: '', type: '', text: '' })
+                    setMessage(null)
                     onSubmit({ method: 'password' })
                   }
                 }}

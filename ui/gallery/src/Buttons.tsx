@@ -1,27 +1,6 @@
-import { ifProp }     from 'styled-tools'
-import { switchProp } from 'styled-tools'
+import styled from '@emotion/styled'
 
-import styled         from '@emotion/styled'
-
-const disabled = ifProp('disabled', { display: 'none' })
-
-const directions = switchProp('direction', () => ({
-  left: {
-    left: 0,
-    '@media screen and (min-width: 40em)': {
-      left: '20px',
-    },
-  },
-  right: {
-    right: 0,
-    '@media screen and (min-width: 40em)': {
-      right: '20px',
-    },
-  },
-}))
-
-// @ts-ignore
-export const SlideButton = styled.div<any>(
+export const SlideButton = styled.div<{ disabled: boolean; direction: 'left' | 'right' }>(
   {
     position: 'absolute',
     top: 'calc(50% - 20px)',
@@ -36,8 +15,11 @@ export const SlideButton = styled.div<any>(
       opacity: 0.8,
     },
   },
-  disabled,
-  directions
+  ({ disabled, direction }) => ({
+    ...(disabled && { display: 'none' }),
+    [direction]: 0,
+    '@media screen and (min-width: 40em)': { [direction]: '20px' },
+  })
 )
 
 export const CloseButton = styled.div({

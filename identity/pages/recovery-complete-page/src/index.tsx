@@ -4,9 +4,11 @@ import { RecoveryCompletePage } from './RecoveryCompletePage.js'
 import { Seo }                  from './Seo.js'
 
 export default class Page extends React.Component {
-  static async getInitialProps(context) {
-    if (!(process as any).browser) {
-      const host = context.req.headers['x-forwarded-host']
+  static async getInitialProps(context: { req?: { headers: Record<string, string | string[] | undefined> } }) {
+    if (context.req) {
+      const rawHost = context.req.headers['x-forwarded-host'] ?? context.req.headers.host
+      const host = Array.isArray(rawHost) ? rawHost[0] : rawHost
+      if (!host) return {}
 
       return {
         accountUrl: `https://${host.replace('accounts.', 'cabinet.')}`,
