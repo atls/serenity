@@ -19,7 +19,14 @@ import { useData }        from '../useData.js'
 
 const categoryResponse = {
   request: { query },
-  result: { data: { categories: { rows: [{ id: 'repairs', name: 'Repair' }] } } },
+  result: {
+    data: {
+      categories: {
+        __typename: 'CategoriesList',
+        rows: [{ __typename: 'Category', id: 'repairs', name: 'Repair' }],
+      },
+    },
+  },
 }
 
 it('searches after typing, submits free text and selects a suggested category', async (t) => {
@@ -36,7 +43,7 @@ it('searches after typing, submits free text and selects a suggested category', 
     />
   )
   const view = render(
-    <MockedProvider mocks={[categoryResponse]} addTypename={false}>
+    <MockedProvider mocks={[categoryResponse]}>
       <IntlProvider locale='ru' defaultLocale='ru' messages={{}}>
         <ThemeProvider>
           <TestComponent />

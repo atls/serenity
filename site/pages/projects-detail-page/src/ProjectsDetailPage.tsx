@@ -1,16 +1,27 @@
-import React           from 'react'
+import type { useDataProjects } from './useData.js'
+import type { useDataReplies }  from './useData.js'
 
-import { Box }         from '@ui/layout'
-import { Column }      from '@ui/layout'
-import { Layout }      from '@ui/layout'
-import Catalog         from '@site/catalog-fragment'
-import Footer          from '@site/footer-fragment'
-import Navigation      from '@site/navigation-fragment'
-import ProjectCustomer from '@site/project-customer-fragment'
-import ProjectReply    from '@site/project-reply-fragment'
-import ProjectsDetail  from '@site/projects-detail-fragment'
+import React                    from 'react'
 
-export const ProjectsDetailPage = ({ intl, project = {}, id, replies }: any) => (
+import { Box }                  from '@ui/layout'
+import { Column }               from '@ui/layout'
+import { Layout }               from '@ui/layout'
+import Catalog                  from '@site/catalog-fragment'
+import Footer                   from '@site/footer-fragment'
+import Navigation               from '@site/navigation-fragment'
+import ProjectCustomer          from '@site/project-customer-fragment'
+import ProjectReply             from '@site/project-reply-fragment'
+import ProjectsDetail           from '@site/projects-detail-fragment'
+
+export const ProjectsDetailPage = ({
+  project,
+  id,
+  replies,
+}: {
+  project: ReturnType<typeof useDataProjects>
+  id: string | null
+  replies: ReturnType<typeof useDataReplies>
+}) => (
   <>
     <Navigation />
     <Catalog />
@@ -33,7 +44,13 @@ export const ProjectsDetailPage = ({ intl, project = {}, id, replies }: any) => 
     </Layout>
     <Column>
       <Layout flexBasis={[0, 50]} />
-      <ProjectReply id={id} {...replies} ownerName={project.owner?.profile.personalInformation} />
+      {id && (
+        <ProjectReply
+          id={id}
+          {...replies}
+          ownerName={project.owner?.profile?.personalInformation}
+        />
+      )}
     </Column>
     <Footer />
   </>

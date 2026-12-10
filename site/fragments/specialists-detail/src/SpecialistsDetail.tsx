@@ -46,7 +46,7 @@ export const SpecialistsDetail = ({
   name,
   images = [],
   openGallery,
-  closeGallery = () => {},
+  closeGallery,
   onContact,
 }: SpecialistDetail & {
   intl: IntlShape
@@ -85,7 +85,7 @@ export const SpecialistsDetail = ({
                     )}
                     {confirmed && (
                       <Box
-                        ml={pro && confirmed ? 16 : 0}
+                        ml={pro ? 16 : 0}
                         height={32}
                         width={32}
                         borderRadius='50%'
@@ -553,6 +553,6 @@ export const SpecialistsDetail = ({
         </Box>
       </Layout>
     )}
-    <Gallery visible={visible} name={name} images={images} onClose={closeGallery} />
+    <Gallery visible={visible} name={name} images={images} onClose={() => closeGallery?.()} />
   </Column>
 )

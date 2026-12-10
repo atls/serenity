@@ -11,19 +11,19 @@ import { Welding }        from './Welding.js'
 const Worksheet = ({ intl, value }: { intl: IntlShape; value?: string }) => {
   const data = value && JSON.parse(value)
 
-  if (data && data.type === 'welding') {
+  if (data?.type === 'welding') {
     return <Welding intl={intl} {...data} />
   }
-  if (data && data.type === 'floors') {
+  if (data?.type === 'floors') {
     return <Floors intl={intl} {...data} />
   }
-  if (data && data.type === 'wallpapering') {
+  if (data?.type === 'wallpapering') {
     return <Wallpapering intl={intl} {...data} />
   }
-  if (data && data.type === 'ceilings') {
+  if (data?.type === 'ceilings') {
     return <Ceilings intl={intl} {...data} />
   }
-  if (data && data.type === 'home-building') {
+  if (data?.type === 'home-building') {
     return <HomeBuilding intl={intl} {...data} />
   }
   return null

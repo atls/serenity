@@ -119,7 +119,13 @@ const NavigationContent = ({ profile }: { profile: ReturnType<typeof useProfile>
 
 const MemberNavigation = () => <NavigationContent profile={useProfile()} />
 
-const NavigationFragment = () =>
-  useUser() ? <MemberNavigation /> : <NavigationContent profile={{}} />
+const NavigationFragment = () => {
+  const user: unknown = useUser()
+  return typeof user === 'string' && user.length > 0 ? (
+    <MemberNavigation />
+  ) : (
+    <NavigationContent profile={{}} />
+  )
+}
 
 export default NavigationFragment

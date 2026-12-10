@@ -28,7 +28,7 @@ const TestComponent = () => {
 it('renders the Project reply', async (t) => {
   const fragment = renderFragment(
     t,
-    <MockedProvider mocks={[]} addTypename={false}>
+    <MockedProvider mocks={[]}>
       <IntlProvider locale='ru' defaultLocale='ru' messages={{}}>
         <ThemeProvider>
           <TestComponent />

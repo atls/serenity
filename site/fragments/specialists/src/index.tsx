@@ -12,7 +12,7 @@ const SpecialistsFragment = ({ activeCategory = '' }) => {
   const router = useRouter()
   const rawQuery = router.query.q
   const searchDefaultValue = (Array.isArray(rawQuery) ? rawQuery[0] : rawQuery) ?? ''
-  const [query, onSearch] = useState(searchDefaultValue)
+  const [query, setQuery] = useState(searchDefaultValue)
   const intl = useIntl()
   const data = useData(query, activeCategory)
   const { openChat } = useChat('chat')
@@ -22,7 +22,7 @@ const SpecialistsFragment = ({ activeCategory = '' }) => {
       intl={intl}
       specialists={data}
       searchDefaultValue={searchDefaultValue}
-      onSearch={onSearch}
+      onSearch={setQuery}
       onContact={openChat}
     />
   )

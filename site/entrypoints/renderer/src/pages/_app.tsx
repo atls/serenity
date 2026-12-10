@@ -56,19 +56,26 @@ const Page = withAuth()<React.ComponentProps<typeof UserPage>>(UserPage)
 let browserClient: ReturnType<typeof createClient> | undefined
 let browserToken: ApolloProps['token']
 
-function SerenityApp(props: ApolloProps & React.ComponentProps<typeof Page>) {
-  let client = props.apolloClient
+function SerenityApp({
+  apolloClient,
+  apolloUrl,
+  apolloState,
+  token,
+  ...props
+}: ApolloProps & React.ComponentProps<typeof Page>) {
+  const apolloProps = { apolloUrl, apolloState, token }
+  let client = apolloClient
   if (!client && typeof window !== 'undefined') {
     // Do not share cached account data across login or logout.
-    if (!browserClient || browserToken !== props.token) {
-      browserClient = createClient(props)
-      browserToken = props.token
+    if (!browserClient || browserToken !== token) {
+      browserClient = createClient(apolloProps)
+      browserToken = token
     }
     client = browserClient
   }
   return (
-    <ApolloProvider client={client ?? createClient(props)}>
-      <Page {...props} />
+    <ApolloProvider client={client ?? createClient(apolloProps)}>
+      <Page {...props} token={token ?? undefined} />
     </ApolloProvider>
   )
 }
@@ -76,10 +83,21 @@ function SerenityApp(props: ApolloProps & React.ComponentProps<typeof Page>) {
 SerenityApp.getInitialProps = async (context: AppContext) => {
   const props = await App.getInitialProps(context)
   const providers = await Page.getInitialProps(context)
+  const nextData: unknown =
+    typeof window === 'undefined' ? undefined : Reflect.get(window, '__NEXT_DATA__')
+  const browserUrl =
+    nextData &&
+    typeof nextData === 'object' &&
+    'props' in nextData &&
+    nextData.props &&
+    typeof nextData.props === 'object' &&
+    'apolloUrl' in nextData.props
+      ? nextData.props.apolloUrl
+      : undefined
   const apolloUrl =
-    typeof window === 'undefined'
-      ? (process.env.PUBLIC_GATEWAY_URL ?? 'https://public-gateway.local.serenity.atls.tech')
-      : window.__NEXT_DATA__.props.apolloUrl
+    typeof browserUrl === 'string'
+      ? browserUrl
+      : (process.env.PUBLIC_GATEWAY_URL ?? 'https://public-gateway.local.serenity.atls.tech')
   const initial = { ...props, ...providers, apolloUrl }
   if (typeof window !== 'undefined' || context.ctx.res?.writableEnded) return initial
 

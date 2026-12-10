@@ -18,13 +18,16 @@ const mocks = [
     result: {
       data: {
         categoryGroups: {
+          __typename: 'CategoryGroupsList',
           rows: [
             {
-              id: 1,
+              __typename: 'CategoryGroup',
+              id: '1',
               name: 'name',
               children: [
                 {
-                  id: 1,
+                  __typename: 'Category',
+                  id: '1',
                   name: 'name',
                 },
               ],
@@ -39,7 +42,7 @@ const mocks = [
 it('renders the Filters fragment', async (t) => {
   const fragment = renderFragment(
     t,
-    <MockedProvider mocks={mocks} addTypename={false}>
+    <MockedProvider mocks={mocks}>
       <ThemeProvider>
         <Filters />
       </ThemeProvider>

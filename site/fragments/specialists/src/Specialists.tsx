@@ -130,22 +130,21 @@ export const Specialists = ({
                                 </Text>
                               </Layout>
                               <Layout>
-                                {specialist.specialisation.additional &&
-                                  specialist.specialisation.additional[0] && (
-                                    <Box
-                                      bg='alto'
-                                      ml='12px'
-                                      px='4px'
-                                      height={20}
-                                      alignItems='center'
-                                      display='inline-block'
-                                    >
-                                      <Text
-                                        color='silver'
-                                        fontWeight='medium'
-                                      >{`+${specialist.specialisation.additional.length}`}</Text>
-                                    </Box>
-                                  )}
+                                {specialist.specialisation.additional[0] && (
+                                  <Box
+                                    bg='alto'
+                                    ml='12px'
+                                    px='4px'
+                                    height={20}
+                                    alignItems='center'
+                                    display='inline-block'
+                                  >
+                                    <Text
+                                      color='silver'
+                                      fontWeight='medium'
+                                    >{`+${specialist.specialisation.additional.length}`}</Text>
+                                  </Box>
+                                )}
                               </Layout>
                             </Layout>
                           </Column>

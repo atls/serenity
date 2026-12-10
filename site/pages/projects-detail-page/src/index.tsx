@@ -10,12 +10,11 @@ import { useDataReplies }                       from './useData.js'
 
 const ProjectsDetailPage = () => {
   const router = useRouter()
-  const user = useUser()
+  const user: unknown = useUser()
   const param = router.query.id
   const id = (Array.isArray(param) ? param[0] : param) ?? null
   const project = useDataProjects(id)
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  const replies = user ? useDataReplies(id) : {}
+  const replies = useDataReplies(id, typeof user === 'string' && user.length > 0)
 
   return (
     <>

@@ -62,7 +62,8 @@ export const Navigation = ({
               fontWeight='bold'
               borderRadius={20}
               onClick={() => {
-                visibleCatalog ? closeCatalog() : openCatalog()
+                if (visibleCatalog) closeCatalog()
+                else openCatalog()
               }}
             >
               {intl.formatMessage(messages.catalog)}
@@ -81,19 +82,17 @@ export const Navigation = ({
       </Layout>
       <Layout display={['none', 'flex']} flexGrow={[0, 1]}>
         <WithUser>
-          {profile && (
-            <Profile
-              {...profile}
-              intl={intl}
-              onLogout={onLogout}
-              onOpenSettings={onOpenSettings}
-              onOpenPortfolio={onOpenPortfolio}
-              onOpenSubscription={onOpenSubscription}
-              onOpenMyProjects={onOpenMyProjects}
-              onOpenNewMyProjects={onOpenNewMyProjects}
-              onOpenMyReplies={onOpenMyReplies}
-            />
-          )}
+          <Profile
+            {...profile}
+            intl={intl}
+            onLogout={onLogout}
+            onOpenSettings={onOpenSettings}
+            onOpenPortfolio={onOpenPortfolio}
+            onOpenSubscription={onOpenSubscription}
+            onOpenMyProjects={onOpenMyProjects}
+            onOpenNewMyProjects={onOpenNewMyProjects}
+            onOpenMyReplies={onOpenMyReplies}
+          />
         </WithUser>
       </Layout>
       <Layout>
@@ -121,8 +120,6 @@ export const Navigation = ({
       onOpenNewMyProjects={onOpenNewMyProjects}
       onOpenMyReplies={onOpenMyReplies}
     />
-    {(profile.type === 'customer' || (profile.account && profile.account.type === 'pro')) && (
-      <Chat />
-    )}
+    {(profile.type === 'customer' || profile.account?.type === 'pro') && <Chat />}
   </DrawerProvider>
 )

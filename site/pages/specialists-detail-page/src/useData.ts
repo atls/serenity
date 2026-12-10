@@ -1,5 +1,8 @@
-import { useQuery } from '@apollo/client'
-import { gql }      from 'graphql-tag'
+import type { ComponentProps } from 'react'
+import type SpecialistsDetail  from '@site/specialists-detail-fragment'
+
+import { useQuery }            from '@apollo/client'
+import { gql }                 from 'graphql-tag'
 
 export const query = gql`
   query Specialists($filters: SpecialistsFilter) {
@@ -70,7 +73,9 @@ export const query = gql`
 `
 
 export const useData = (id: string | null) => {
-  const { data } = useQuery(query, {
+  const { data } = useQuery<{
+    specialists?: { rows: Array<ComponentProps<typeof SpecialistsDetail>> }
+  }>(query, {
     variables: {
       filters: {
         id,

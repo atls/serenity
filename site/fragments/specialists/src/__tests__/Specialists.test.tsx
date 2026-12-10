@@ -22,7 +22,7 @@ const TestComponent = () => {
 it('renders the Specialists fragment', (t) => {
   const fragment = renderFragment(
     t,
-    <MockedProvider mocks={[]} addTypename={false}>
+    <MockedProvider mocks={[]}>
       <IntlProvider locale='ru' defaultLocale='ru' messages={{}}>
         <ThemeProvider>
           <TestComponent />

@@ -82,6 +82,7 @@ export const Search = ({
   children,
   size = 'normal',
   showArrow = true,
+  showSearch = true,
   defaultValue = '',
   onSearch = doNothing,
   onSelect = doNothing,
@@ -130,8 +131,13 @@ export const Search = ({
         notFoundContent=''
         defaultActiveFirstOption={false}
         value={value}
-        showSearch={{ onSearch: fetchData }}
         mode='combobox'
+        showSearch={
+          showSearch && {
+            ...(typeof showSearch === 'object' ? showSearch : {}),
+            onSearch: fetchData,
+          }
+        }
         suffix={
           showArrow ? <ArrowForwardIcon width={24} height={24} onClick={submitValue} /> : null
         }
