@@ -3465,7 +3465,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@files/domain@npm:0.0.2, @files/domain@workspace:0.0.2, @files/domain@workspace:files/domain":
+"@files/domain@workspace:0.0.2, @files/domain@workspace:files/domain":
   version: 0.0.0-use.local
   resolution: "@files/domain@workspace:files/domain"
   dependencies:
@@ -4070,7 +4070,7 @@ __metadata:
     cookie-parser: "npm:1.4.4"
     express: "npm:^4.17.1"
     express-session: "npm:1.17.0"
-    reflect-metadata: "npm:0.1.13"
+    reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
     typescript: "npm:5.9.3"
   peerDependencies:
@@ -4083,12 +4083,13 @@ __metadata:
   resolution: "@hits/commands@workspace:hits/commands"
   dependencies:
     "@hits/persistence": "npm:0.0.1"
+    "@mikro-orm/core": "npm:7.2.13"
+    "@mikro-orm/postgresql": "npm:7.2.13"
     "@nestjs/common": "npm:11.1.27"
     "@nestjs/core": "npm:11.1.27"
     "@nestjs/testing": "npm:11.1.27"
-    "@nestjs/typeorm": "npm:11.0.2"
+    reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
-    typeorm: "npm:1.0.0"
   languageName: unknown
   linkType: soft
 
@@ -4096,16 +4097,18 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@hits/persistence@workspace:hits/persistence"
   dependencies:
-    "@files/domain": "npm:0.0.2"
+    "@atls/nestjs-mikro-orm-config": "npm:1.0.0"
+    "@mikro-orm/core": "npm:7.2.13"
+    "@mikro-orm/decorators": "npm:7.2.13"
+    "@mikro-orm/migrations": "npm:7.2.13"
+    "@mikro-orm/nestjs": "npm:7.1.0"
+    "@mikro-orm/postgresql": "npm:7.2.13"
     "@nestjs/common": "npm:11.1.27"
-    "@nestjs/typeorm": "npm:11.0.2"
+    "@nestjs/core": "npm:11.1.27"
     "@types/node": "npm:12.12.14"
-    pg: "npm:8.5.1"
+    reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
-    typeorm: "npm:1.0.0"
     typescript: "npm:5.9.3"
-  peerDependencies:
-    "@nestjs/core": "*"
   languageName: unknown
   linkType: soft
 
@@ -4114,11 +4117,11 @@ __metadata:
   resolution: "@hits/queries@workspace:hits/queries"
   dependencies:
     "@hits/persistence": "npm:0.0.1"
+    "@mikro-orm/core": "npm:7.2.13"
     "@nestjs/common": "npm:11.1.27"
     "@nestjs/core": "npm:11.1.27"
-    "@nestjs/typeorm": "npm:11.0.2"
+    reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
-    typeorm: "npm:1.0.0"
   languageName: unknown
   linkType: soft
 
@@ -4127,6 +4130,8 @@ __metadata:
   resolution: "@hits/service@workspace:hits/service"
   dependencies:
     "@atls/nestjs-map-errors-interceptor": "npm:^0.1.36"
+    "@grpc/grpc-js": "npm:1.14.7"
+    "@grpc/proto-loader": "npm:0.8.1"
     "@hits/commands": "npm:0.0.1"
     "@hits/persistence": "npm:0.0.1"
     "@hits/queries": "npm:0.0.1"
@@ -4136,7 +4141,9 @@ __metadata:
     "@protos/common": "workspace:^"
     "@protos/hits": "npm:0.0.1"
     "@types/node": "npm:12.12.14"
-    reflect-metadata: "npm:0.1.13"
+    class-transformer: "npm:0.5.1"
+    class-validator: "npm:0.15.1"
+    reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
     typescript: "npm:5.9.3"
   languageName: unknown

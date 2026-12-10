@@ -1,41 +1,19 @@
-import { Injectable }       from '@nestjs/common'
-import { Repository }       from 'typeorm'
+import { MikroORM }   from '@mikro-orm/core'
+import { Inject }     from '@nestjs/common'
+import { Injectable } from '@nestjs/common'
 
-import { Activity }         from '@hits/persistence'
-import { InjectRepository } from '@nestjs/typeorm'
-
-interface PageInfo {
-  hasNext: boolean
-}
-
-interface FindAllResponse<T> {
-  rows: T[]
-  pageInfo: PageInfo
-}
+import { Activity }   from '@hits/persistence'
 
 @Injectable()
 export class ActivityService {
-  constructor(
-    @InjectRepository(Activity)
-    private readonly activityRepository: Repository<Activity>
-  ) {}
+  constructor(@Inject(MikroORM) private readonly orm: MikroORM) {}
 
-  async findAll(filters: any): Promise<FindAllResponse<Activity>> {
-    const qb = await this.activityRepository.createQueryBuilder('activity')
-
-    if (filters) {
-      if (filters.id && filters.id.length > 0) {
-        qb.andWhere('activity.id IN (:...id)', { id: filters.id })
-      }
-    }
-
-    const rows = await qb.getMany()
-
+  async findAll(filters?: { id?: string[] }) {
+    const ids = filters?.id
+    const rows = await this.orm.em.fork().find(Activity, ids?.length ? { id: { $in: ids } } : {})
     return {
-      rows,
-      pageInfo: {
-        hasNext: false,
-      },
+      rows: rows.map(({ id, last }) => ({ id, last: last.getTime() })),
+      pageInfo: { hasNext: false },
     }
   }
 }

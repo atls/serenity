@@ -1,42 +1,29 @@
-import { Injectable }       from '@nestjs/common'
-import { Repository }       from 'typeorm'
+import type { PostgreSqlDriver } from '@mikro-orm/postgresql'
 
-import { Counter }          from '@hits/persistence'
-import { View }             from '@hits/persistence'
-import { InjectRepository } from '@nestjs/typeorm'
+import { MikroORM }              from '@mikro-orm/core'
+import { Inject }                from '@nestjs/common'
+import { Injectable }            from '@nestjs/common'
+import { Logger }                from '@nestjs/common'
 
 @Injectable()
 export class TrackService {
-  constructor(
-    @InjectRepository(Counter)
-    private readonly counterRepository: Repository<Counter>,
-    @InjectRepository(View)
-    private readonly viewRepository: Repository<View>
-  ) {}
+  private readonly logger = new Logger(TrackService.name)
 
-  async view(subject: string, resource: string): Promise<any> {
+  constructor(@Inject(MikroORM) private readonly orm: MikroORM<PostgreSqlDriver>) {}
+
+  async view(subject: string, resource: string): Promise<void> {
     try {
-      await this.viewRepository.save(
-        this.viewRepository.create({
-          subject,
-          resource,
-        })
-      )
-
-      const counter = await this.counterRepository.findOne(resource)
-
-      if (!counter) {
-        await this.counterRepository.save(
-          this.counterRepository.create({
-            id: resource,
-            value: 1,
-          })
+      await this.orm.em.fork().execute(
+        `with recorded as (
+          insert into "view" (subject, resource) values (?, ?)
+          on conflict (subject, resource) do nothing returning resource
         )
-      } else {
-        await this.counterRepository.manager.increment(Counter, { id: resource }, 'value', 1)
-      }
-    } catch (error) {
-      console.log(error) // eslint-disable-line
+        insert into counter (id, value) select resource, 1 from recorded
+        on conflict (id) do update set value = counter.value + 1, "updatedAt" = now()`,
+        [subject, resource]
+      )
+    } catch {
+      this.logger.error('Could not record a resource view')
     }
   }
 }
