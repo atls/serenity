@@ -1,11 +1,12 @@
-import { useTheme }  from '@emotion/react'
+import type { IconProps } from '../icons.interfaces.js'
 
-/* eslint-disable */
-import React         from 'react'
-
-import { IconProps } from '../icons.interfaces.js'
+import { useTheme }       from '@emotion/react'
+import React              from 'react'
 export const ArrowForwardIcon = (props: IconProps) => {
-  const theme: any = useTheme()
+  const { color } = props
+  const theme: {
+    colors?: Readonly<Record<string, string>>
+  } = useTheme()
   return (
     <svg
       width='1em'
@@ -17,12 +18,14 @@ export const ArrowForwardIcon = (props: IconProps) => {
     >
       <mask
         id='ArrowForwardIcon'
-        mask-type='alpha'
         maskUnits='userSpaceOnUse'
         x={4}
         y={4}
         width={16}
         height={16}
+        style={{
+          maskType: 'alpha',
+        }}
       >
         <path
           fillRule='evenodd'
@@ -37,7 +40,7 @@ export const ArrowForwardIcon = (props: IconProps) => {
           y={-28}
           width={80}
           height={80}
-          fill={theme?.colors?.[props.color] || props.color || '#999999'}
+          fill={(color && theme.colors?.[color]) || color || '#999999'}
         />
       </g>
     </svg>

@@ -1,19 +1,19 @@
-import { motion }       from 'framer-motion'
 import type { ReactNode } from 'react'
-import { useRef }       from 'react'
-import { createPortal } from 'react-dom'
-import React            from 'react'
-import ScrollLock       from 'react-scrolllock'
-import document         from 'global/document.js'
 
-import styled           from '@emotion/styled'
+import styled             from '@emotion/styled'
+import { RemoveScroll }   from 'react-remove-scroll'
+import { motion }         from 'framer-motion'
+import { createPortal }   from 'react-dom'
+import React              from 'react'
 
 const variants = {
   visible: { opacity: 1 },
   hidden: { opacity: 0 },
 }
 
-const StyledContainer = styled(motion.nav, { shouldForwardProp: (key) => key !== 'backdrop' })<{ backdrop: string }>(
+const StyledContainer = styled(motion.nav, { shouldForwardProp: (key) => key !== 'backdrop' })<{
+  backdrop: string
+}>(
   {
     width: '100%',
     height: '100%',
@@ -29,7 +29,9 @@ const StyledContainer = styled(motion.nav, { shouldForwardProp: (key) => key !==
     justifyContent: 'center',
     alignItems: 'center',
   },
-  ({ backdrop }) => ({ background: backdrop === 'small' ? 'rgba(0, 0, 0, 0.2)' : 'rgba(0, 0, 0, 0.8)' })
+  ({ backdrop }) => ({
+    background: backdrop === 'small' ? 'rgba(0, 0, 0, 0.2)' : 'rgba(0, 0, 0, 0.8)',
+  })
 )
 
 interface ModalProps {
@@ -40,27 +42,25 @@ interface ModalProps {
 }
 
 export const Modal = ({ children, visible = false, onClose, opacity = 'large' }: ModalProps) => {
-  const node = useRef(null)
   if (typeof window !== 'undefined') {
-    const handleClick = (event) => {
-      if (!(node.current && node.current.children[0].contains(event.target))) {
+    const handleClick = (event: React.MouseEvent<HTMLElement>) => {
+      if (event.target === event.currentTarget) {
         onClose?.()
       }
     }
 
     if (visible) {
       return createPortal(
-        <ScrollLock>
+        <RemoveScroll forwardProps>
           <StyledContainer
-            onClick={handleClick}
-            animate={visible ? 'visible' : 'hidden'}
+            animate='visible'
             variants={variants}
             backdrop={opacity}
-            ref={node}
+            onClick={handleClick}
           >
             {children}
           </StyledContainer>
-        </ScrollLock>,
+        </RemoveScroll>,
         document.body
       )
     }

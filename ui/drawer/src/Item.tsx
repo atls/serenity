@@ -1,30 +1,36 @@
-import { withRouter } from 'next/router.js'
-import type { ReactNode } from 'react'
-import React          from 'react'
+import type { NextRouter }             from 'next/router.js'
+import type { ReactNode }              from 'react'
+import type { theme as serenityTheme } from '@ui/theme'
 
-import { Link }       from '@ui/link'
-import styled         from '@emotion/styled'
+import styled                          from '@emotion/styled'
+import { withRouter }                  from 'next/router.js'
+import React                           from 'react'
+
+import { Link }                        from '@ui/link'
 
 interface ItemProps {
   href?: string
   children?: ReactNode
-  router: any
-  icon?: any
+  router: NextRouter
+  icon?: ReactNode
   onClick?: () => void
 }
 
-const StyledItem = styled(Link)(({ theme }: any) => ({
-  width: '100%',
-  position: 'relative',
-  boxSizing: 'border-box',
-  padding: '20px',
-  borderBottom: theme.borders.mercury,
-  fontSize: theme.fontSizes.extra,
-  color: theme.colors.stormdust,
-  '&::first-letter': {
-    textTransform: 'uppercase',
-  },
-} as const))
+const StyledItem = styled(Link)(
+  ({ theme }) =>
+    ({
+      width: '100%',
+      position: 'relative',
+      boxSizing: 'border-box',
+      padding: '20px',
+      borderBottom: (theme as typeof serenityTheme).borders.mercury,
+      fontSize: (theme as typeof serenityTheme).fontSizes.extra,
+      color: (theme as typeof serenityTheme).colors.stormdust,
+      '&::first-letter': {
+        textTransform: 'uppercase',
+      },
+    }) as const
+)
 
 const StyledIcon = styled.div({
   display: 'flex',
@@ -42,11 +48,11 @@ export const Item = withRouter(({ router, href, children, icon, onClick, ...prop
     aria-current={router.pathname === href ? 'page' : undefined}
     onClick={
       onClick ||
-      ((event) => {
+      ((event: React.MouseEvent<HTMLAnchorElement>) => {
         event.preventDefault()
 
-        if (router) {
-          router.push(href)
+        if (href !== undefined) {
+          router.push(href).catch(reportError)
         }
       })
     }

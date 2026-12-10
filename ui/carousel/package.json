@@ -16,6 +16,7 @@
     "@types/react": "19.2.17",
     "@types/styled-system": "5.1.4",
     "@ui/icons": "0.1.1",
+    "@ui/theme": "workspace:^",
     "@ui/utils": "0.0.1",
     "react-swipeable": "5.5.0"
   },

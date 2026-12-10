@@ -1,16 +1,29 @@
-import { useIntl }               from 'react-intl'
-import React                     from 'react'
+import type { HomeBuildingWorksheetValue } from './HomeBuildingWorksheet.js'
 
-import { HomeBuildingWorksheet } from './HomeBuildingWorksheet.js'
+import { useIntl }                         from 'react-intl'
+import React                               from 'react'
 
-const doNothing = (a) => {
-  // do nothing
+import { HomeBuildingWorksheet }           from './HomeBuildingWorksheet.js'
+
+type WorksheetData = Required<Omit<HomeBuildingWorksheetValue, 'floorsNumber'>> & {
+  floorsNumber?: number
+  type: 'home-building'
 }
 
-const HomeBuildingWorksheetFragment = ({ id = '', value, onChange = doNothing }) => {
+interface HomeBuildingWorksheetFragmentProps {
+  id?: string
+  value: HomeBuildingWorksheetValue
+  onChange?: (data: WorksheetData) => void
+}
+
+const HomeBuildingWorksheetFragment = ({
+  id = '',
+  value,
+  onChange,
+}: HomeBuildingWorksheetFragmentProps) => {
   const intl = useIntl()
   if (id !== '354c5f69-5308-4847-bb62-7c6a022d2c16') return null
-  const data = {
+  const data: WorksheetData = {
     houseType: value.houseType || {},
     foundationType: value.foundationType || {},
     roofingType: value.roofingType || {},
@@ -21,46 +34,48 @@ const HomeBuildingWorksheetFragment = ({ id = '', value, onChange = doNothing })
     type: 'home-building',
   }
 
-  const onChangeHouseType = (fieldId, fieldValue) => {
+  const onChangeHouseType = (fieldId: string, fieldValue: string | undefined) => {
     data.houseType.id = fieldId
     data.houseType.name = fieldValue
-    onChange(data)
+    onChange?.(data)
   }
 
-  const onChangeFoundationType = (fieldId, fieldValue) => {
-    data.foundationType.id = id
+  const onChangeFoundationType = (fieldId: string, fieldValue: string | undefined) => {
+    data.foundationType.id = fieldId
     data.foundationType.name = fieldValue
-    onChange(data)
+    onChange?.(data)
   }
 
-  const onChangeRoofingType = (fieldId, fieldValue) => {
+  const onChangeRoofingType = (fieldId: string, fieldValue: string | undefined) => {
     data.roofingType.id = fieldId
     data.roofingType.name = fieldValue
-    onChange(data)
+    onChange?.(data)
   }
 
-  const onChangeHouseArea = (fieldValue) => {
+  const onChangeHouseArea = (fieldValue: string) => {
     data.houseArea = fieldValue
-    onChange(data)
+    onChange?.(data)
   }
 
-  const onChangeFloorsNumber = (fieldValue) => {
+  const onChangeFloorsNumber = (fieldValue: number) => {
     data.floorsNumber = fieldValue
-    onChange(data)
+    onChange?.(data)
   }
 
-  const onChangeProjectStage = (name) => {
+  const onChangeProjectStage = (name: string) => {
     data.projectStage[name] = !data.projectStage[name]
-    onChange(data)
+    onChange?.(data)
   }
 
-  const onChangeRequireAdditionally = (name) => {
+  const onChangeRequireAdditionally = (name: string) => {
     data.requireAdditionally[name] = !data.requireAdditionally[name]
-    onChange(data)
+    onChange?.(data)
   }
 
   return (
     <HomeBuildingWorksheet
+      intl={intl}
+      {...data}
       onChangeHouseType={onChangeHouseType}
       onChangeFoundationType={onChangeFoundationType}
       onChangeRoofingType={onChangeRoofingType}
@@ -68,8 +83,6 @@ const HomeBuildingWorksheetFragment = ({ id = '', value, onChange = doNothing })
       onChangeFloorsNumber={onChangeFloorsNumber}
       onChangeProjectStage={onChangeProjectStage}
       onChangeRequireAdditionally={onChangeRequireAdditionally}
-      intl={intl}
-      {...data}
     />
   )
 }

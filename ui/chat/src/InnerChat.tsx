@@ -1,18 +1,24 @@
-import { useEffect }    from 'react'
-import { useRef }       from 'react'
-import { ifProp }       from 'styled-tools'
-import { switchProp }   from 'styled-tools'
-import React            from 'react'
+import type { Theme }                  from '@emotion/react'
+import type { theme as serenityTheme } from '@ui/theme'
 
-import { Divider }      from '@ui/divider'
-import { SendIcon }     from '@ui/icons'
-import { ThumbUpIcon }  from '@ui/icons'
-import { Input }        from '@ui/input'
-import { Box }          from '@ui/layout'
-import { Layout }       from '@ui/layout'
-import { RelativeTime } from '@ui/relative-time'
-import { Text }         from '@ui/text'
-import styled           from '@emotion/styled'
+import type { ActiveChat }             from './discussion.interfaces.js'
+import type { Discussion }             from './discussion.interfaces.js'
+
+import styled                          from '@emotion/styled'
+import { useEffect }                   from 'react'
+import { useRef }                      from 'react'
+import { ifProp }                      from 'styled-tools'
+import { switchProp }                  from 'styled-tools'
+import React                           from 'react'
+
+import { Divider }                     from '@ui/divider'
+import { SendIcon }                    from '@ui/icons'
+import { ThumbUpIcon }                 from '@ui/icons'
+import { Input }                       from '@ui/input'
+import { Box }                         from '@ui/layout'
+import { Layout }                      from '@ui/layout'
+import { RelativeTime }                from '@ui/relative-time'
+import { Text }                        from '@ui/text'
 
 interface ActiveProps {
   active: boolean
@@ -44,40 +50,26 @@ const StyledInnerChat = styled.div<ActiveProps>(
   activeInnerChat
 )
 
-const alignment = switchProp('align', ({ theme }: any) => ({
+const alignment = switchProp('align', ({ theme }: { theme: Theme }) => ({
   left: {
     borderRadius: '8px 8px 8px 0',
-    backgroundColor: theme.colors.gallery,
+    backgroundColor: (theme as typeof serenityTheme).colors.gallery,
     alignSelf: 'flex-start',
   },
   right: {
     borderRadius: '8px 8px 0 8px',
-    backgroundColor: theme.colors.whitesmoke,
+    backgroundColor: (theme as typeof serenityTheme).colors.whitesmoke,
     alignSelf: 'flex-end',
   },
 }))
 
 const ChatMessage = styled.div<ChatMessageProps>(
-  ({ theme, align, unread }: any) => ({
+  {
     display: 'flex',
     padding: '8px 12px',
     margin: '8px 12px',
-    position: 'relative' as const,
-    /*
-    '&::after': {
-      display: unread ? 'block' : 'none',
-      content: '""',
-      position: 'absolute',
-      top: '-3px',
-      left: align === 'right' ? '-3px' : 'auto',
-      right: align === 'left' ? '-3px' : 'auto',
-      width: '10px',
-      height: '10px',
-      borderRadius: '100%',
-      backgroundColor: theme.colors.chicago,
-    },
-    */
-  }),
+    position: 'relative',
+  },
   alignment
 )
 
@@ -94,22 +86,30 @@ export const InnerChat = ({
   owner,
   onSend,
   onChange,
+}: {
+  item: Discussion
+  disable: boolean
+  activeChat: ActiveChat
+  inputValue?: string
+  placeholder: string
+  owner: string
+  onSend: () => void
+  onChange: (value: string) => void
 }) => {
-  const node = useRef(null)
+  const node = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    // @ts-ignore
-    node.current.scrollTop = node.current.scrollHeight
+    if (node.current) node.current.scrollTop = node.current.scrollHeight
   }, [item])
 
   return (
     <StyledInnerChat active={activeChat.id === item.recipient.id}>
-      <Box flexDirection='column' width='100%' overflowY='scroll' ref={node}>
+      <Box ref={node} flexDirection='column' width='100%' overflowY='scroll'>
         {item.messages.map((message) => (
           <ChatMessage
+            key={message.id}
             align={!message.member || owner === message.member.id ? 'right' : 'left'}
             unread={!message.read}
-            key={message.id}
           >
             <Box display='inline'>
               <Text color='stormdust' lineHeight='extra' wordBreak='break-word'>
@@ -133,17 +133,17 @@ export const InnerChat = ({
           value={inputValue}
           placeholder={placeholder}
           border='none'
-          onEnter={!disable ? onSend : doNothing}
-          onChange={onChange}
           prefix={<ThumbUpIcon width={20} height={20} style={{ cursor: 'pointer ' }} />}
           suffix={
             <SendIcon
               width={20}
               height={20}
-              onClick={!disable ? onSend : doNothing}
               style={{ cursor: 'pointer ' }}
+              onClick={!disable ? onSend : doNothing}
             />
           }
+          onEnter={!disable ? onSend : doNothing}
+          onChange={onChange}
         />
       </Layout>
     </StyledInnerChat>
