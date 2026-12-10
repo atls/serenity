@@ -36,7 +36,7 @@ describe('project reply', () => {
 
     app = module.createNestMicroservice(serverOptions)
 
-    await app.listenAsync()
+    await app.listen()
 
     collaborationService = app.get('client').getService('CollaborationService')
   })
