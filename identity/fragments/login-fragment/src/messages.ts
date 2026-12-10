@@ -1,26 +1,26 @@
 import { defineMessages } from 'react-intl'
 
-import { name }           from '../package.json'
+import metadata from '../package.json' with { type: 'json' }
 
 export default defineMessages({
   signin: {
-    id: `${name}.signin`,
+    id: `${metadata.name}.signin`,
     defaultMessage: 'Войти',
   },
   signup: {
-    id: `${name}.signup`,
+    id: `${metadata.name}.signup`,
     defaultMessage: 'Зарегистрироваться',
   },
   login: {
-    id: `${name}.login`,
+    id: `${metadata.name}.login`,
     defaultMessage: 'Логин',
   },
   password: {
-    id: `${name}.password`,
+    id: `${metadata.name}.password`,
     defaultMessage: 'Пароль',
   },
   restore: {
-    id: `${name}.restore`,
+    id: `${metadata.name}.restore`,
     defaultMessage: 'Восстановить',
   },
 })

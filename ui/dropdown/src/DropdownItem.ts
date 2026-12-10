@@ -15,4 +15,4 @@ export const DropdownItem = styled.div(({ theme }: any) => ({
       color: theme.colors.stardust,
     },
   },
-}))
+} as const))

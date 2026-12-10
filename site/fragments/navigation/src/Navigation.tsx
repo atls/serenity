@@ -1,3 +1,4 @@
+import type { NavigationProps } from './navigation.interfaces.js'
 import { WithUser as BaseWithUser }            from '@atls/react-user'
 import { WithoutUser as BaseWithoutUser }      from '@atls/react-user'
 import type { ComponentType }                  from 'react'
@@ -41,7 +42,7 @@ export const Navigation = ({
   onOpenMyProjects,
   onOpenNewMyProjects,
   onOpenMyReplies,
-}) => (
+}: NavigationProps) => (
   <DrawerProvider>
     <UINavigation>
       <Layout flexBasis={32} />

@@ -7,10 +7,12 @@ import { position }  from 'styled-system'
 import { space }     from 'styled-system'
 import { system }    from 'styled-system'
 
+import { createElement, forwardRef } from 'react'
+import type { ComponentProps } from 'react'
+
 import styled        from '@emotion/styled'
 
-export const Box = Object.assign(
-  styled.div(
+const Base = styled.div(
     system({
       boxSizing: true,
       overflowX: true,
@@ -23,11 +25,9 @@ export const Box = Object.assign(
     boxShadow,
     position,
     border
-  ),
-  {
-    defaultProps: {
-      display: 'flex',
-      boxSizing: 'border-box',
-    },
-  }
+)
+
+export const Box = forwardRef<HTMLDivElement, ComponentProps<typeof Base>>(
+  ({ display = 'flex', boxSizing = 'border-box', ...props }, ref) =>
+    createElement(Base, { ...props, display, boxSizing, ref })
 )

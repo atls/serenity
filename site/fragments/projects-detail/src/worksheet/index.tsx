@@ -1,3 +1,4 @@
+import type { IntlShape } from 'react-intl'
 import React            from 'react'
 
 import { Ceilings }     from './Ceilings.js'
@@ -6,7 +7,7 @@ import { HomeBuilding } from './HomeBuilding.js'
 import { Wallpapering } from './Wallpapering.js'
 import { Welding }      from './Welding.js'
 
-const Worksheet = ({ intl, value }) => {
+const Worksheet = ({ intl, value }: { intl: IntlShape; value?: string }) => {
   const data = value && JSON.parse(value)
 
   if (data && data.type === 'welding') {

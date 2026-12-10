@@ -1,3 +1,4 @@
+import type { IntlShape } from 'react-intl'
 import React            from 'react'
 
 import { Avatar }       from '@ui/avatar'
@@ -11,7 +12,7 @@ import { Text }         from '@ui/text'
 
 import messages         from './messages.js'
 
-export const ProjectCustomer = ({ intl, profile, member, activity }: any) => (
+export const ProjectCustomer = ({ intl, profile, member, activity }: { intl: IntlShape; profile?: { photo?: { url: string }; personalInformation?: { firstName: string; lastName: string }; address?: { formatted: string } }; member?: { completedProjects: number; openProjects: number }; activity?: { last: string } }) => (
   <Box
     width='100%'
     border='black'
