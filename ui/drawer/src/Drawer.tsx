@@ -1,21 +1,17 @@
 import type { ReactNode } from 'react'
 
-import { css }            from '@emotion/react'
 import styled             from '@emotion/styled'
 import React              from 'react'
 
-import ReactDragDrawer    from './drag/index.js'
+import DragDrawer         from './drag/index.js'
 
-const DragDrawer: any = ReactDragDrawer
-
-const Container = (fill: boolean) =>
-  css({
-    minHeight: '100%',
-    width: fill ? '100%' : 'calc(100% - 80px)',
-    alignSelf: 'flex-start',
-    position: 'absolute',
-    left: 0,
-  })
+const getPanelStyle = (fill: boolean): React.CSSProperties => ({
+  minHeight: '100%',
+  width: fill ? '100%' : 'calc(100% - 80px)',
+  alignSelf: 'flex-start',
+  position: 'absolute',
+  left: 0,
+})
 
 const StyledDrawer = styled.div({
   width: '100%',
@@ -51,7 +47,7 @@ export const Drawer = ({
   <DragDrawer
     open={visible}
     direction={direction}
-    modalElementClass={Container(fill)}
+    modalStyle={getPanelStyle(fill)}
     disable={disable}
     onRequestClose={() => {
       onClose()

@@ -45,6 +45,7 @@ interface DragDrawerProps {
   notifyWillClose?: (willClose: boolean) => void
   direction?: string
   modalElementClass?: string
+  modalStyle?: React.CSSProperties
   containerElementClass?: string
   getContainerRef?: React.RefCallback<HTMLDivElement>
   getModalRef?: (drawer: HTMLDivElement) => void
@@ -387,6 +388,7 @@ export default class DragDrawer extends Component<DragDrawerProps, DragDrawerSta
       parentElement,
       children,
       modalElementClass,
+      modalStyle,
       open,
     } = this.props
 
@@ -431,6 +433,7 @@ export default class DragDrawer extends Component<DragDrawerProps, DragDrawerSta
           <motion.div
             ref={this.setModalElement}
             className={modalElementClass || ''}
+            style={modalStyle}
             initial={this.getDrawerOffset(hiddenPosition)}
             animate={this.getDrawerOffset(open ? position : hiddenPosition)}
             transition={DRAWER_SPRING}
