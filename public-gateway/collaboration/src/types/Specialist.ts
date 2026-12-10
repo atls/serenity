@@ -35,8 +35,8 @@ export class Specialist {
   profile: Profile
 
   @Field((type) => [Portfolio])
-  portfolio: Portfolio[]
+  portfolio: Array<Portfolio>
 
   @Field((type) => [Review])
-  reviews: Review[]
+  reviews: Array<Review>
 }

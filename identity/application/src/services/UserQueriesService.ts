@@ -81,7 +81,7 @@ export class UserQueriesService {
   async getUsers(
     pager?: { offset?: number; take?: number },
     _order?: { by?: string; direction?: string },
-    filters?: { id?: string[] }
+    filters?: { id?: Array<string> }
   ) {
     const { offset = defaultPager.offset, take = defaultPager.take } = pager || defaultPager
 

@@ -3,8 +3,8 @@ import { layout } from 'styled-system'
 
 interface AvatarProps {
   color?: string
-  width?: number | string | number[] | string[]
-  height?: number | string | number[] | string[]
+  width?: Array<number> | Array<string> | number | string
+  height?: Array<number> | Array<string> | number | string
   src?: string
 }
 

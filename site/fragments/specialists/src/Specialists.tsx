@@ -30,8 +30,8 @@ export const Specialists = ({
   onContact,
 }: {
   intl: IntlShape
-  specialists?: Specialist[]
-  searchData?: { id: string; name: string }[]
+  specialists?: Array<Specialist>
+  searchData?: Array<{ id: string; name: string }>
   searchDefaultValue?: string
   onSearch?: (value: string) => void
   onContact?: (recipient: { id: string; name: string; photo: string | null }) => void
@@ -157,9 +157,7 @@ export const Specialists = ({
                             onClick={() =>
                               onContact?.({
                                 id: specialist.id,
-                                photo:
-                                  (specialist.profile.photo && specialist.profile.photo.url) ||
-                                  null,
+                                photo: specialist.profile.photo?.url || null,
                                 name:
                                   specialist.interaction.formOfWork === 'company'
                                     ? specialist.interaction.name

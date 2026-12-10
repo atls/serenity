@@ -36,7 +36,7 @@ it('creates typeless mappings, reads Elasticsearch scores and separates readines
       )
       return
     }
-    const chunks: Buffer[] = []
+    const chunks: Array<Buffer> = []
     for await (const chunk of req) chunks.push(chunk)
     const raw = Buffer.concat(chunks).toString()
     if (req.method === 'HEAD') {
@@ -65,9 +65,11 @@ it('creates typeless mappings, reads Elasticsearch scores and separates readines
   elastic.listen(0, '127.0.0.1')
   await once(elastic, 'listening')
   t.after(
-    () =>
+    async () =>
       new Promise<void>((resolve, reject) =>
-        elastic.close((error) => (error ? reject(error) : resolve())))
+        elastic.close((error) => {
+          error ? reject(error) : resolve()
+        }))
   )
   const address = elastic.address()
   assert.ok(address && typeof address !== 'string')
@@ -89,7 +91,7 @@ it('creates typeless mappings, reads Elasticsearch scores and separates readines
     const base = await app.getUrl()
     assert.deepEqual([...existing].sort(), ['/projects', '/specialists'])
     assert.deepEqual([...mappings.keys()].sort(), ['/projects/_mapping', '/specialists/_mapping'])
-    assert.equal((await fetch(base + '/health/ready')).status, 200)
+    assert.equal((await fetch(`${base}/health/ready`)).status, 200)
     const hits = { rows: [{ id: 'fixture', score: 2.5 }] }
     assert.deepEqual(
       await app.get(ProjectSearchController).searchProjects({
@@ -113,10 +115,10 @@ it('creates typeless mappings, reads Elasticsearch scores and separates readines
       },
     })
     reachable = false
-    const down = await fetch(base + '/health/ready')
+    const down = await fetch(`${base}/health/ready`)
     assert.equal(down.status, 503)
     assert.equal((await down.json()).error.elasticsearch.status, 'down')
-    assert.equal((await fetch(base + '/health/alive')).status, 200)
+    assert.equal((await fetch(`${base}/health/alive`)).status, 200)
   } finally {
     await app.close()
   }

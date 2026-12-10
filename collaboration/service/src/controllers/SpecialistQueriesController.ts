@@ -11,7 +11,7 @@ export class SpecialistQueriesController {
   ) {}
 
   @GrpcMethod('CollaborationService', 'getSpecialists')
-  getSpecialists({
+  async getSpecialists({
     filters,
     pager,
   }: {

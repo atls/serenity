@@ -20,13 +20,13 @@ export class HealthController {
 
   @Get('alive')
   @HealthCheck()
-  alive() {
+  async alive() {
     return this.health.check([])
   }
 
   @Get('ready')
   @HealthCheck()
-  ready() {
+  async ready() {
     return this.health.check([
       async () => {
         const probe = this.indicators.check('database')

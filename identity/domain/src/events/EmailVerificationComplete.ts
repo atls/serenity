@@ -1,4 +1,4 @@
-import { Email } from '../model/index.js'
+import type { Email } from '../model/index.js'
 
 export class EmailVerificationComplete {
   static readonly NAME = 'identity/email-verification-complete'

@@ -50,11 +50,11 @@ const FloorsWorksheetFragment = ({ id = '', value, onChange }: FloorsWorksheetPr
 
   return (
     <FloorsWorksheet
+      intl={intl}
       onChangeFloorArea={onChangeFloorArea}
       onChangeTypeOfFlooring={onChangeTypeOfFlooring}
       onChangeFoundationPreparation={onChangeFoundationPreparation}
       onChangeAdditionalWork={onChangeAdditionalWork}
-      intl={intl}
       {...data}
     />
   )

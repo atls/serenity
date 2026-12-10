@@ -13,10 +13,10 @@ const SpecialistsDetailFragment = (data: SpecialistDetail) => {
   const intl = useIntl()
   const [visible, setVisible] = useState(false)
   const [name, setName] = useState('')
-  const [images, setImages] = useState<PortfolioImage[]>([])
+  const [images, setImages] = useState<Array<PortfolioImage>>([])
   const { openChat } = useChat('chat')
 
-  const openGallery = (activeImages: PortfolioImage[], activeName: string) => {
+  const openGallery = (activeImages: Array<PortfolioImage>, activeName: string) => {
     setImages(activeImages)
     setName(activeName)
     setVisible(true)
@@ -30,7 +30,9 @@ const SpecialistsDetailFragment = (data: SpecialistDetail) => {
       name={name}
       images={images}
       openGallery={openGallery}
-      closeGallery={() => setVisible(false)}
+      closeGallery={() => {
+        setVisible(false)
+      }}
       onContact={openChat}
     />
   )

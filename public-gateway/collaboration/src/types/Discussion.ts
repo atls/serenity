@@ -11,7 +11,7 @@ export class Discussion {
   id: string
 
   @Field((type) => [Message])
-  messages: Message[]
+  messages: Array<Message>
 
   @Field((type) => User)
   recipient: User

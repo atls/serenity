@@ -8,7 +8,7 @@ import { Specialist } from './Specialist.js'
 @ObjectType()
 export class SpecialistsList {
   @Field((type) => [Specialist])
-  rows: Specialist[]
+  rows: Array<Specialist>
 
   @Field((type) => PageInfo)
   pageInfo: PageInfo

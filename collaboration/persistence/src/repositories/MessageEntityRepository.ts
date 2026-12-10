@@ -15,12 +15,14 @@ export class MessageEntityRepository {
     @Inject(MikroORM) private readonly orm: MikroORM,
     @Inject(DomainEventPublisher) private readonly publisher: DomainEventPublisher
   ) {}
+
   async getById(id: string): Promise<Aggregate> {
     const em = this.orm.em.fork()
     const row = await em.findOne(Message, { id })
     if (!row) throw new MessageEntityNotFoundError(id)
     return this.toAggregate(row)
   }
+
   private toAggregate(row: Message): Aggregate {
     return Object.assign(
       new Aggregate(row.id, row.discussion?.id ?? '', row.authorId, row.content),
@@ -34,6 +36,7 @@ export class MessageEntityRepository {
       }
     )
   }
+
   async save(root: Aggregate): Promise<void> {
     const em = this.orm.em.fork()
     if (root.isDeleted()) {

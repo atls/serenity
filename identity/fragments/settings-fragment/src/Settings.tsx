@@ -42,7 +42,9 @@ export const Settings = ({ intl }: any) => (
               color='chicago'
               fontWeight='medium'
               type='submit'
-              onClick={() => onSubmit({ method: 'profile' })}
+              onClick={() => {
+                onSubmit({ method: 'profile' })
+              }}
             >
               {intl.formatMessage(messages.save)}
             </Button>

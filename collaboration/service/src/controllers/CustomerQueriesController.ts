@@ -11,7 +11,7 @@ export class CustomerQueriesController {
   ) {}
 
   @GrpcMethod('CollaborationService', 'getCustomers')
-  getCustomers({ filters }: { filters?: Parameters<CustomerQueriesService['findAll']>[0] }) {
+  async getCustomers({ filters }: { filters?: Parameters<CustomerQueriesService['findAll']>[0] }) {
     return this.customerService.findAll(filters)
   }
 }

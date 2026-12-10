@@ -1,17 +1,18 @@
 import 'reflect-metadata'
 
-import { randomUUID }           from 'node:crypto'
+import type { NestMicroservice } from '@nestjs/microservices'
+import type { collaboration }    from '@protos/interfaces'
 
-import { ClientsModule }        from '@nestjs/microservices'
-import { NestMicroservice }     from '@nestjs/microservices'
-import { Test }                 from '@nestjs/testing'
-import { firstValueFrom }       from 'rxjs'
+import { randomUUID }            from 'node:crypto'
 
-import { DomainEventPublisher } from '@collaboration/persistence'
-import { ServiceModule }        from '@collaboration/service/src/module'
-import { clientOptions }        from '@protos/collaboration'
-import { serverOptions }        from '@protos/collaboration'
-import { collaboration }        from '@protos/interfaces'
+import { ClientsModule }         from '@nestjs/microservices'
+import { Test }                  from '@nestjs/testing'
+import { firstValueFrom }        from 'rxjs'
+
+import { DomainEventPublisher }  from '@collaboration/persistence'
+import { ServiceModule }         from '@collaboration/service/src/module'
+import { clientOptions }         from '@protos/collaboration'
+import { serverOptions }         from '@protos/collaboration'
 
 describe('project reply', () => {
   let app: NestMicroservice

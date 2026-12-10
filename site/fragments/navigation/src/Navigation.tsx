@@ -61,7 +61,9 @@ export const Navigation = ({
               color={visibleCatalog ? 'whiteBlack' : 'chicago'}
               fontWeight='bold'
               borderRadius={20}
-              onClick={() => (visibleCatalog ? closeCatalog() : openCatalog())}
+              onClick={() => {
+                visibleCatalog ? closeCatalog() : openCatalog()
+              }}
             >
               {intl.formatMessage(messages.catalog)}
               <ArrowDownIcon color={visibleCatalog ? '#000000' : '#FFFFFF'} />

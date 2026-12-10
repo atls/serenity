@@ -78,5 +78,5 @@ export const useData = (id: string | null) => {
     },
   })
 
-  return (data && data.specialists && data.specialists.rows[0]) || {}
+  return data?.specialists?.rows[0] || {}
 }

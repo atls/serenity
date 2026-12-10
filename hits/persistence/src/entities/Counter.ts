@@ -2,9 +2,13 @@ import { EntitySchema } from '@mikro-orm/core'
 
 export class Counter {
   id!: string
+
   version!: number
+
   value!: number
+
   createdAt!: Date
+
   updatedAt!: Date
 }
 

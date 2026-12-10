@@ -1,9 +1,10 @@
-import styled          from '@emotion/styled'
-import { styleFn }     from 'styled-system'
-import { switchProp }  from 'styled-tools'
+import type { styleFn }     from 'styled-system'
 
-import { PrefixProps } from './types.js'
-import { SuffixProps } from './types.js'
+import type { PrefixProps } from './types.js'
+import type { SuffixProps } from './types.js'
+
+import styled               from '@emotion/styled'
+import { switchProp }       from 'styled-tools'
 
 const base: styleFn = () => ({
   position: 'absolute',

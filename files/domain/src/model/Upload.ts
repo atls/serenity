@@ -1,10 +1,11 @@
-import { format }                  from 'url'
-import { parse }                   from 'url'
+import type { AggregateRootProperties } from './AggregateRoot.js'
 
-import { UploadCreated }           from '../events/index.js'
-import { AggregateRoot }           from './AggregateRoot.js'
-import { AggregateRootProperties } from './AggregateRoot.js'
-import { File }                    from './File.js'
+import { format }                       from 'node:url'
+import { parse }                        from 'node:url'
+
+import { UploadCreated }                from '../events/index.js'
+import { AggregateRoot }                from './AggregateRoot.js'
+import { File }                         from './File.js'
 
 export interface UploadField {
   key: string
@@ -18,7 +19,7 @@ export interface UploadProperties extends AggregateRootProperties {
 
   url: string
 
-  fields: UploadField[]
+  fields: Array<UploadField>
 }
 
 export class Upload extends AggregateRoot implements UploadProperties {
@@ -28,14 +29,14 @@ export class Upload extends AggregateRoot implements UploadProperties {
 
   url: string
 
-  fields: UploadField[]
+  fields: Array<UploadField>
 
   static create(
     id: string,
     type: string,
     name: string,
     url: string,
-    fields: UploadField[]
+    fields: Array<UploadField>
   ): Upload {
     const upload = new Upload(id)
 

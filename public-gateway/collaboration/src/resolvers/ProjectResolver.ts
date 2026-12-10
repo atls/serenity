@@ -19,7 +19,7 @@ import { Project }        from '../types/index.js'
 @Resolver(() => Project)
 export class ProjectResolver {
   @ResolveField()
-  category(
+  async category(
     @Root() { categoryId }: collaboration.Project,
     @Loader(CategoryLoader.name)
     categoryLoader: DataLoader<any, Category>
@@ -37,7 +37,7 @@ export class ProjectResolver {
   }
 
   @ResolveField()
-  photos(
+  async photos(
     @Root() { photos }: collaboration.Project,
     @Loader(FilesLoader.name)
     filesLoader: DataLoader<any, File>
@@ -50,7 +50,7 @@ export class ProjectResolver {
   }
 
   @ResolveField()
-  replies(
+  async replies(
     @Root() { id }: collaboration.Reply,
     @Loader(ReplyLoader.name)
     replyLoader: DataLoader<any, File>

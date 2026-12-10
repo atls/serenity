@@ -15,7 +15,7 @@ import { Specialisation }   from '../types/index.js'
 @Resolver(() => Specialisation)
 export class SpecialisationResolver {
   @ResolveField()
-  main(
+  async main(
     @Root() { main }: collaboration.Specialisation,
     @Loader(CategoriesLoader.name)
     categoriesLoader: DataLoader<any, Category>
@@ -28,7 +28,7 @@ export class SpecialisationResolver {
   }
 
   @ResolveField()
-  additional(
+  async additional(
     @Root() { additional }: collaboration.Specialisation,
     @Loader(CategoriesLoader.name)
     categoriesLoader: DataLoader<any, Category>

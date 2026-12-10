@@ -96,7 +96,7 @@ const bootstrap = async () => {
 
   if (module.hot) {
     module.hot.accept()
-    module.hot.dispose(() => app.close())
+    module.hot.dispose(async () => app.close())
   }
 }
 

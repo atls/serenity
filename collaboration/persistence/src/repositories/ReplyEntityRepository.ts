@@ -15,12 +15,15 @@ export class ReplyEntityRepository {
     @Inject(MikroORM) private readonly orm: MikroORM,
     @Inject(DomainEventPublisher) private readonly publisher: DomainEventPublisher
   ) {}
-  async getById(id: string): Promise<Aggregate> {
+
+  async getById(id: string | null | undefined): Promise<Aggregate> {
+    if (!id) throw new ReplyEntityNotFoundError(id ?? '')
     const em = this.orm.em.fork()
     const row = await em.findOne(Reply, { id })
     if (!row) throw new ReplyEntityNotFoundError(id)
     return this.toAggregate(row)
   }
+
   private toAggregate(row: Reply): Aggregate {
     return Object.assign(new Aggregate(row.id), {
       version: row.version,
@@ -30,6 +33,7 @@ export class ReplyEntityRepository {
       discussionId: row.discussion?.id,
     })
   }
+
   async save(root: Aggregate): Promise<void> {
     const em = this.orm.em.fork()
     if (root.isDeleted()) {

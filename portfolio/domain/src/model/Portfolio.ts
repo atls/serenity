@@ -1,12 +1,13 @@
-import { PortfolioCreated }        from '../events/index.js'
-import { PortfolioUpdated }        from '../events/index.js'
-import { AggregateRoot }           from './AggregateRoot.js'
-import { AggregateRootProperties } from './AggregateRoot.js'
+import type { AggregateRootProperties } from './AggregateRoot.js'
+
+import { PortfolioCreated }             from '../events/index.js'
+import { PortfolioUpdated }             from '../events/index.js'
+import { AggregateRoot }                from './AggregateRoot.js'
 
 export interface PortfolioProperties extends AggregateRootProperties {
   userId: string
   name: string
-  images: string[]
+  images: Array<string>
 }
 
 export class Portfolio extends AggregateRoot implements PortfolioProperties {
@@ -14,13 +15,13 @@ export class Portfolio extends AggregateRoot implements PortfolioProperties {
 
   name: string
 
-  images: string[]
+  images: Array<string>
 
   static async create(
     id: string,
     userId: string,
     name: string,
-    images: string[]
+    images: Array<string>
   ): Promise<Portfolio> {
     const portfolio = new Portfolio(id)
 
@@ -29,7 +30,7 @@ export class Portfolio extends AggregateRoot implements PortfolioProperties {
     return portfolio
   }
 
-  update(name: string, images: string[]) {
+  update(name: string, images: Array<string>) {
     this.when(new PortfolioUpdated(this.id, this.userId, name, images))
   }
 

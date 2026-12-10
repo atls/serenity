@@ -3,10 +3,11 @@ import type { OathkeeperModuleOptions } from '@atls/nestjs-oathkeeper'
 import type { Request }                 from 'express'
 import type { Response }                from 'express'
 
+import path                             from 'node:path'
+
 import { OathkeeperDecisionService }    from '@atls/nestjs-oathkeeper'
 import express                          from 'express'
 import next                             from 'next'
-import path                             from 'path'
 
 const oathkeeperApiUrl =
   process.env.OATHKEEPER_API_URL ||
@@ -86,7 +87,7 @@ const bootstrap = async () => {
     server.use(createOathkeeperAuth('serenity.atls.tech'))
   }
 
-  server.get('*', (req, res) => handle(req, res))
+  server.get('*', async (req, res) => handle(req, res))
 
   server.listen(process.env.PORT || 3000)
 }

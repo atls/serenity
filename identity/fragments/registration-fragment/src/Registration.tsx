@@ -71,8 +71,8 @@ export const Registration = ({ intl }: any) => {
           <Input
             placeholder={intl.formatMessage(messages.confirmPassword)}
             value={confirmPassword}
-            onChange={setConfirmPassword}
             type='password'
+            onChange={setConfirmPassword}
           />
         </Layout>
         <Condition match={Boolean(message)}>

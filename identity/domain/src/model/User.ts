@@ -1,19 +1,20 @@
-import { EmailVerificationComplete }  from '../events/index.js'
-import { EmailVerificationRequested } from '../events/index.js'
-import { ProfileCreated }             from '../events/index.js'
-import { ResetPasswordComplete }      from '../events/index.js'
-import { ResetPasswordRequested }     from '../events/index.js'
-import { UserRegistered }             from '../events/index.js'
-import { Address }                    from './Address.js'
-import { AggregateRoot }              from './AggregateRoot.js'
+import type { Address }                 from './Address.js'
+
+import { EmailVerificationComplete }    from '../events/index.js'
+import { EmailVerificationRequested }   from '../events/index.js'
+import { ProfileCreated }               from '../events/index.js'
+import { ResetPasswordComplete }        from '../events/index.js'
+import { ResetPasswordRequested }       from '../events/index.js'
+import { UserRegistered }               from '../events/index.js'
+import { AggregateRoot }                from './AggregateRoot.js'
 /* eslint-disable @typescript-eslint/no-empty-function */
-import { AggregateRootProperties }    from './AggregateRoot.js'
-import { ContactInformation }         from './ContactInformation.js'
-import { Credentials }                from './Credentials.js'
-import { Email }                      from './Email.js'
-import { PersonalInformation }        from './PersonalInformation.js'
-import { Photo }                      from './Photo.js'
-import { Profile }                    from './Profile.js'
+import type { AggregateRootProperties } from './AggregateRoot.js'
+import type { ContactInformation }      from './ContactInformation.js'
+import type { Credentials }             from './Credentials.js'
+import type { Email }                   from './Email.js'
+import type { PersonalInformation }     from './PersonalInformation.js'
+import type { Photo }                   from './Photo.js'
+import type { Profile }                 from './Profile.js'
 
 export interface UserProperties extends AggregateRootProperties {
   email: Email
@@ -52,10 +53,9 @@ export class User extends AggregateRoot implements UserProperties {
   }
 
   requestResetPassword() {
-    this.credentials.generateResetToken()
+    const token = this.credentials.generateResetToken()
 
-    // @ts-ignore
-    this.when(new ResetPasswordRequested(this.id, this.email, this.credentials.resetToken))
+    this.when(new ResetPasswordRequested(this.id, this.email, token))
   }
 
   async completeResetPassword(password: string) {
@@ -65,7 +65,7 @@ export class User extends AggregateRoot implements UserProperties {
     this.when(new ResetPasswordComplete(this.id, this.email))
   }
 
-  public verifyPassword(password: string) {
+  public async verifyPassword(password: string) {
     return this.credentials.verifyPassword(password)
   }
 

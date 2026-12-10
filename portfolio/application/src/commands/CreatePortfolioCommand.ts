@@ -12,5 +12,5 @@ export class CreatePortfolioCommand {
   @MinLength(1)
   name: string
 
-  images: string[]
+  images: Array<string>
 }

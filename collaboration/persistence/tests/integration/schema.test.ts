@@ -1,11 +1,12 @@
 import assert                      from 'node:assert/strict'
-import { execFileSync }            from 'node:child_process'
+import { execFile }                from 'node:child_process'
 import { mkdtemp }                 from 'node:fs/promises'
 import { mkdir }                   from 'node:fs/promises'
 import { rm }                      from 'node:fs/promises'
 import { tmpdir }                  from 'node:os'
 import { join }                    from 'node:path'
 import { it }                      from 'node:test'
+import { promisify }               from 'node:util'
 
 import { Migrator }                from '@mikro-orm/migrations'
 import { MikroORM }                from '@mikro-orm/postgresql'
@@ -34,17 +35,19 @@ import { reviewSchema }            from '../../src/entities/Review.js'
 import { specialisationSchema }    from '../../src/entities/Specialisation.js'
 import { specialistSchema }        from '../../src/entities/Specialist.js'
 
+const run = promisify(execFile)
+
 it('creates collaboration storage, adopts existing rows and refuses a partial schema', async (t) => {
-  const bindir = execFileSync('pg_config', ['--bindir'], { encoding: 'utf8' }).trim()
+  const bindir = (await run('pg_config', ['--bindir'], { encoding: 'utf8' })).stdout.trim()
   const root = await mkdtemp(join(tmpdir(), 'collab-'))
-  t.after(() => rm(root, { force: true, recursive: true }))
+  t.after(async () => rm(root, { force: true, recursive: true }))
   const data = join(root, 'pg')
   const socket = join(root, 'socket')
   await mkdir(socket)
   const user = 'collab_test'
   const database = 'collab_test'
-  execFileSync(join(bindir, 'initdb'), ['-D', data, '-U', user, '-A', 'trust', '--no-locale'])
-  execFileSync(join(bindir, 'pg_ctl'), [
+  await run(join(bindir, 'initdb'), ['-D', data, '-U', user, '-A', 'trust', '--no-locale'])
+  await run(join(bindir, 'pg_ctl'), [
     '-D',
     data,
     '-l',
@@ -56,13 +59,15 @@ it('creates collaboration storage, adopts existing rows and refuses a partial sc
   ])
   try {
     const connection = ['-h', socket, '-U', user]
-    const sql = (db: string, query: string) =>
-      execFileSync(
-        join(bindir, 'psql'),
-        ['-XAt', '-v', 'ON_ERROR_STOP=1', ...connection, '-d', db, '-c', query],
-        { encoding: 'utf8' }
-      ).trim()
-    const open = (dbName: string) =>
+    const sql = async (db: string, query: string) =>
+      (
+        await run(
+          join(bindir, 'psql'),
+          ['-XAt', '-v', 'ON_ERROR_STOP=1', ...connection, '-d', db, '-c', query],
+          { encoding: 'utf8' }
+        )
+      ).stdout.trim()
+    const open = async (dbName: string) =>
       MikroORM.init({
         host: socket,
         user,
@@ -90,22 +95,25 @@ it('creates collaboration storage, adopts existing rows and refuses a partial sc
           migrationsList: [Migration20261209000005],
         },
       })
-    execFileSync(join(bindir, 'createdb'), [...connection, database])
+    await run(join(bindir, 'createdb'), [...connection, database])
     const orm = await open(database)
     try {
       await orm.migrator.up()
-      sql(
+      await sql(
         database,
         `insert into project_id default values;
         insert into customer (id,"openProjects") values ('11111111-1111-4111-8111-111111111111',5)`
       )
       await orm.migrator.up()
-      assert.equal(sql(database, 'select count(*) from collaboration_mikro_orm_migrations'), '1')
+      assert.equal(
+        await sql(database, 'select count(*) from collaboration_mikro_orm_migrations'),
+        '1'
+      )
     } finally {
       await orm.close(true)
     }
-    execFileSync(join(bindir, 'createdb'), [...connection, '-T', database, 'populated'])
-    sql('populated', 'drop table collaboration_mikro_orm_migrations')
+    await run(join(bindir, 'createdb'), [...connection, '-T', database, 'populated'])
+    await sql('populated', 'drop table collaboration_mikro_orm_migrations')
     const adopted = await open('populated')
     try {
       await adopted.migrator.up()
@@ -133,9 +141,11 @@ it('creates collaboration storage, adopts existing rows and refuses a partial sc
         (await adopted.em.fork().findOneOrFail(Chat, chat.id)).discussionId,
         'discussion'
       )
-      assert.equal(sql('populated', 'select "openProjects" from customer'), '5')
+      assert.equal(await sql('populated', 'select "openProjects" from customer'), '5')
       assert.equal(
-        sql('populated', 'insert into project_id default values returning id').split('\n')[0],
+        (await sql('populated', 'insert into project_id default values returning id')).split(
+          '\n'
+        )[0],
         '2'
       )
       const discussion = Object.assign(new Discussion(), {
@@ -194,19 +204,19 @@ it('creates collaboration storage, adopts existing rows and refuses a partial sc
     } finally {
       await adopted.close(true)
     }
-    execFileSync(join(bindir, 'createdb'), [...connection, 'partial'])
-    sql(
+    await run(join(bindir, 'createdb'), [...connection, 'partial'])
+    await sql(
       'partial',
       'create table customer (id integer primary key); insert into customer values (5)'
     )
     const partial = await open('partial')
     try {
       await assert.rejects(partial.migrator.up(), /incomplete collaboration storage/i)
-      assert.equal(sql('partial', 'select id from customer'), '5')
+      assert.equal(await sql('partial', 'select id from customer'), '5')
     } finally {
       await partial.close(true)
     }
   } finally {
-    execFileSync(join(bindir, 'pg_ctl'), ['-D', data, '-m', 'fast', '-w', 'stop'])
+    await run(join(bindir, 'pg_ctl'), ['-D', data, '-m', 'fast', '-w', 'stop'])
   }
 })

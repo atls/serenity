@@ -13,7 +13,7 @@ import { Discussion }   from '../types/index.js'
 @Resolver(() => Discussion)
 export class DiscussionResolver {
   @ResolveField()
-  recipient(
+  async recipient(
     @Root() { customerId, specialistId }: any,
     @Loader(UserLoader.name)
     userLoader: DataLoader<any, any>,

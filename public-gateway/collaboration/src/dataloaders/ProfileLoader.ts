@@ -4,6 +4,7 @@ import { NestDataLoader }   from '@atls/nestjs-dataloader'
 import { Injectable }       from '@nestjs/common'
 import { OnModuleInit }     from '@nestjs/common'
 import { Client }           from '@nestjs/microservices'
+import { firstValueFrom }   from 'rxjs'
 import { map }              from 'rxjs'
 import DataLoader           from 'dataloader'
 
@@ -23,15 +24,15 @@ export class ProfileLoader implements NestDataLoader, OnModuleInit {
     this.identityService = this.client.getService<identity.IdentityService>('IdentityService')
   }
 
-  getProfiles(id: string[]) {
-    return this.identityService
-      .getUsers({ filters: { id } })
-      .pipe(map((data) => orderResultByKey(id, data.rows).map((row) => row && row.profile)))
-      .toPromise()
+  async getProfiles(id: Array<string>) {
+    return firstValueFrom(
+      this.identityService
+        .getUsers({ filters: { id } })
+        .pipe(map((data) => orderResultByKey(id, data.rows).map((row) => row?.profile)))
+    )
   }
 
-  generateDataLoader(): DataLoader<any, any> {
-    // @ts-ignore
-    return new DataLoader<string, identity.Profile>(this.getProfiles.bind(this))
+  generateDataLoader() {
+    return new DataLoader(async (ids: ReadonlyArray<string>) => this.getProfiles([...ids]))
   }
 }

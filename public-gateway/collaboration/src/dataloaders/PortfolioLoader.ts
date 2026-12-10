@@ -4,6 +4,7 @@ import { NestDataLoader }  from '@atls/nestjs-dataloader'
 import { Injectable }      from '@nestjs/common'
 import { OnModuleInit }    from '@nestjs/common'
 import { Client }          from '@nestjs/microservices'
+import { firstValueFrom }  from 'rxjs'
 import { map }             from 'rxjs'
 import DataLoader          from 'dataloader'
 
@@ -21,16 +22,16 @@ export class PortfolioLoader implements NestDataLoader, OnModuleInit {
     this.portfolioService = this.client.getService<portfolio.PortfolioService>('PortfolioService')
   }
 
-  getPortfolio = async (userIds: string[]) =>
-    this.portfolioService
-      .getPortfolio({ filters: { userId: userIds } })
-      .pipe(
-        map((data) => userIds.map((id) => (data.rows ?? []).filter((item) => item.userId === id)))
-      )
-      .toPromise()
+  getPortfolio = async (userIds: Array<string>) =>
+    firstValueFrom(
+      this.portfolioService
+        .getPortfolio({ filters: { userId: userIds } })
+        .pipe(
+          map((data) => userIds.map((id) => (data.rows ?? []).filter((item) => item.userId === id)))
+        )
+    )
 
-  generateDataLoader(): DataLoader<any, any> {
-    // @ts-ignore
-    return new DataLoader<string, portfolio.Portfolio>(this.getPortfolio)
+  generateDataLoader() {
+    return new DataLoader(async (ids: ReadonlyArray<string>) => this.getPortfolio([...ids]))
   }
 }

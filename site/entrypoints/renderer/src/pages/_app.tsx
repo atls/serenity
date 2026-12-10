@@ -56,7 +56,7 @@ const Page = withAuth()<React.ComponentProps<typeof UserPage>>(UserPage)
 let browserClient: ReturnType<typeof createClient> | undefined
 let browserToken: ApolloProps['token']
 
-function SerenityApp(props: React.ComponentProps<typeof Page> & ApolloProps) {
+function SerenityApp(props: ApolloProps & React.ComponentProps<typeof Page>) {
   let client = props.apolloClient
   if (!client && typeof window !== 'undefined') {
     // Do not share cached account data across login or logout.

@@ -1,11 +1,11 @@
 export interface Category {
   id: string
   name: string
-  children?: Category[]
+  children?: Array<Category>
 }
 
 export interface CatalogViewProps {
-  data: Category[]
+  data: Array<Category>
   visible: boolean
   linksPath: string
 }

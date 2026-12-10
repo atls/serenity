@@ -23,7 +23,7 @@ export class TrackController {
 
   @Get('/track')
   async track(@Req() request: Request) {
-    const resource = request.query.resource
+    const { resource } = request.query
     const subject: unknown = request.cookies['connect.sid']
 
     if (typeof subject === 'string' && typeof resource === 'string' && resource) {

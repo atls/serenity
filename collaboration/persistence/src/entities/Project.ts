@@ -8,22 +8,39 @@ import { StringListType }  from './string-list.type.js'
 
 export class Project {
   id!: string
+
   version = 0
+
   customerId!: string
+
   name!: string
+
   categoryId!: string
+
   budget!: number
+
   legalEntitiesOnly!: boolean
+
   beginningOfWork!: BeginningOfWork | null
+
   description!: string | null
-  photos!: string[]
+
+  photos!: Array<string>
+
   createdAt = new Date()
+
   updatedAt = new Date()
+
   worksheet = '{}'
+
   status: ProjectStatus = ProjectStatus.draft
+
   selectedReplyId!: string | null
+
   replyCount = 0
+
   publicationDate!: Date | null
+
   address = new Address()
 }
 

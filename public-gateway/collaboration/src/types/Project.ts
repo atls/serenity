@@ -23,7 +23,7 @@ export class Project {
   description: string
 
   @Field((type) => [File])
-  photos: File[]
+  photos: Array<File>
 
   @Field((type) => ProjectAddress)
   address: ProjectAddress
@@ -44,7 +44,7 @@ export class Project {
   worksheet: string
 
   @Field((type) => [Reply])
-  replies: Reply[]
+  replies: Array<Reply>
 
   @Field()
   status: string

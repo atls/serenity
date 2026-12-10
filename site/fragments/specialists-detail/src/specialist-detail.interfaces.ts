@@ -12,7 +12,7 @@ interface Category {
 
 export interface SpecialistDetail {
   id?: string
-  specialisation?: { main?: Category[]; additional?: Category[] }
+  specialisation?: { main?: Array<Category>; additional?: Array<Category> }
   description?: string
   interaction?: { name?: string; formOfWork?: string; numberOfEmployees?: number }
   profile?: {
@@ -27,6 +27,6 @@ export interface SpecialistDetail {
   reviews?: ComponentProps<typeof Reviews>['reviews']
   confirmed?: boolean
   pro?: boolean
-  portfolio?: { name: string; images: PortfolioImage[] }[]
+  portfolio?: Array<{ name: string; images: Array<PortfolioImage> }>
   rating?: number
 }

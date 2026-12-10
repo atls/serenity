@@ -8,6 +8,7 @@ import { Activity }   from '@hits/persistence'
 @Injectable()
 export class TrackActivityService {
   private readonly logger = new Logger(TrackActivityService.name)
+
   constructor(@Inject(MikroORM) private readonly orm: MikroORM) {}
 
   async track(id: string) {

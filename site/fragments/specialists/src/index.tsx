@@ -21,8 +21,8 @@ const SpecialistsFragment = ({ activeCategory = '' }) => {
     <Specialists
       intl={intl}
       specialists={data}
-      onSearch={onSearch}
       searchDefaultValue={searchDefaultValue}
+      onSearch={onSearch}
       onContact={openChat}
     />
   )

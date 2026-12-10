@@ -24,7 +24,7 @@ export class MessageResolver {
   }
 
   @ResolveField()
-  member(
+  async member(
     @Root() { authorId }: any,
     @Loader(MemberLoader.name)
     memberLoader: DataLoader<any, any>

@@ -1,11 +1,12 @@
-import type { ActiveChat, Discussion } from '@ui/chat'
-/* eslint-disable no-else-return */
-import { useCallback }                 from 'react'
-import { useMutation }                 from '@apollo/client/react/index.js'
-import { useQuery }                    from '@apollo/client/react/index.js'
-import { gql }                         from 'graphql-tag'
-import { useEffect }                   from 'react'
-import { useReducer }                  from 'react'
+import type { ActiveChat } from '@ui/chat'
+import type { Discussion } from '@ui/chat'
+
+import { useMutation }     from '@apollo/client/react/index.js'
+import { useQuery }        from '@apollo/client/react/index.js'
+import { gql }             from 'graphql-tag'
+import { useCallback }     from 'react'
+import { useEffect }       from 'react'
+import { useReducer }      from 'react'
 
 export const query = gql`
   query Me {
@@ -56,13 +57,13 @@ const mutation = gql`
 
 interface ChatState {
   messages: Record<string, string>
-  discussions: Discussion[]
+  discussions: Array<Discussion>
 }
 type ChatAction =
 
     | { type: 'ADD'; chat: ActiveChat & { id: string } }
     | { type: 'CHANGE_MESSAGES'; id: string; value: string }
-    | { type: 'LOAD'; discussions: Discussion[] }
+    | { type: 'LOAD'; discussions: Array<Discussion> }
 
 const initialState: ChatState = { messages: {}, discussions: [] }
 
@@ -109,7 +110,7 @@ const reducer = (state: ChatState, action: ChatAction): ChatState => {
 const REFETCH_TIMEOUT = 10 * 1000
 
 export const useChat = () => {
-  const { data } = useQuery<{ me?: { discussions: Discussion[] } }>(query, {
+  const { data } = useQuery<{ me?: { discussions: Array<Discussion> } }>(query, {
     pollInterval: REFETCH_TIMEOUT,
   })
 
@@ -121,16 +122,15 @@ export const useChat = () => {
     }
   }, [data?.me])
 
-  const onChangeMessage = useCallback(
-    (value: string, id: string) => dispatch({ type: 'CHANGE_MESSAGES', id, value }),
-    []
-  )
+  const onChangeMessage = useCallback((value: string, id: string) => {
+    dispatch({ type: 'CHANGE_MESSAGES', id, value })
+  }, [])
 
   const onAddChat = useCallback((chat: ActiveChat) => {
     if (chat.id) dispatch({ type: 'ADD', chat: { ...chat, id: chat.id } })
   }, [])
 
-  const [saveMessage, { data: messageData, loading }] = useMutation<any>(mutation)
+  const [saveMessage, { data: messageData, loading }] = useMutation(mutation)
 
   const onSave = (recipientId: string) => {
     saveMessage({
@@ -144,9 +144,9 @@ export const useChat = () => {
     })
   }
 
-  const responseMessage = messageData && messageData.addDiscussionMessage
+  const responseMessage = messageData?.addDiscussionMessage
 
-  const errors = (responseMessage && responseMessage.errors) || {}
+  const errors = responseMessage?.errors || {}
 
   return {
     ...state,

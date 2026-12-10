@@ -4,6 +4,7 @@ import { NestDataLoader }   from '@atls/nestjs-dataloader'
 import { Injectable }       from '@nestjs/common'
 import { OnModuleInit }     from '@nestjs/common'
 import { Client }           from '@nestjs/microservices'
+import { firstValueFrom }   from 'rxjs'
 import { map }              from 'rxjs'
 import DataLoader           from 'dataloader'
 
@@ -24,15 +25,15 @@ export class MemberLoader implements NestDataLoader, OnModuleInit {
       this.client.getService<collaboration.CollaborationService>('CollaborationService')
   }
 
-  getMembers(ids: string[]) {
-    return this.collaborationService
-      .getSpecialists({ filters: { id: ids } })
-      .pipe(map((data) => orderResultByKey(ids, data.rows)))
-      .toPromise()
+  async getMembers(ids: Array<string>) {
+    return firstValueFrom(
+      this.collaborationService
+        .getSpecialists({ filters: { id: ids } })
+        .pipe(map((data) => orderResultByKey(ids, data.rows)))
+    )
   }
 
-  generateDataLoader(): DataLoader<any, any> {
-    // @ts-ignore
-    return new DataLoader<string, collaboration.Specialist>(this.getMembers.bind(this))
+  generateDataLoader() {
+    return new DataLoader(async (ids: ReadonlyArray<string>) => this.getMembers([...ids]))
   }
 }

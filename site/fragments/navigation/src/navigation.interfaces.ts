@@ -18,7 +18,7 @@ interface AccountActions {
   onOpenMyReplies: () => void
 }
 
-export type ProfileProps = NavigationProfile & AccountActions
+export type ProfileProps = AccountActions & NavigationProfile
 
 export interface NavigationProps extends AccountActions {
   profile: NavigationProfile

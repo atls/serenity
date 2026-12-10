@@ -23,7 +23,7 @@ import { CategoryService }            from '@catalog/application'
 import { CategoryController }         from '../../src/controllers/CategoryController.js'
 
 interface CategoryClient {
-  createCategory(input: { groupId: string; name: string }): Observable<{
+  createCategory: (input: { groupId: string; name: string }) => Observable<{
     errors?: { groupId?: string; name?: string }
     result?: { id: string; name: string }
   }>

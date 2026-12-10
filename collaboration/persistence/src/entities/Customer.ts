@@ -2,10 +2,15 @@ import { EntitySchema } from '@mikro-orm/core'
 
 export class Customer {
   id!: string
+
   version = 0
+
   createdAt = new Date()
+
   updatedAt = new Date()
+
   openProjects = 0
+
   completedProjects = 0
 }
 

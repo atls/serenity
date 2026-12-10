@@ -1,21 +1,23 @@
-import { SpecialistRatingUpdated } from '../events/index.js'
-import { SpecialistUpdated }       from '../events/index.js'
-import { Account }                 from './Account.js'
-import { AccountType }             from './AccountType.js'
-import { AggregateRoot }           from './AggregateRoot.js'
+import type { Account }                 from './Account.js'
+import type { AccountType }             from './AccountType.js'
+
+import { SpecialistRatingUpdated }      from '../events/index.js'
+import { SpecialistUpdated }            from '../events/index.js'
+import { AggregateRoot }                from './AggregateRoot.js'
 /* eslint-disable no-underscore-dangle */
-import { AggregateRootProperties } from './AggregateRoot.js'
-import { Company }                 from './Company.js'
-import { FormOfWork }              from './FormOfWork.js'
-import { PrivatePerson }           from './PrivatePerson.js'
-import { Specialisation }          from './Specialisation.js'
+import type { AggregateRootProperties } from './AggregateRoot.js'
+import type { Specialisation }          from './Specialisation.js'
+
+import { Company }                      from './Company.js'
+import { FormOfWork }                   from './FormOfWork.js'
+import { PrivatePerson }                from './PrivatePerson.js'
 
 export interface SpecialistProperties extends AggregateRootProperties {
-  interaction: PrivatePerson | Company
+  interaction: Company | PrivatePerson
 
   specialisation: Specialisation
 
-  description: string
+  description?: string
 
   rating: number
 
@@ -27,11 +29,11 @@ export interface SpecialistProperties extends AggregateRootProperties {
 }
 
 export class Specialist extends AggregateRoot implements SpecialistProperties {
-  interaction: PrivatePerson | Company
+  interaction: Company | PrivatePerson
 
   specialisation: Specialisation
 
-  description: string
+  description?: string
 
   rating: number = 0
 
@@ -42,11 +44,10 @@ export class Specialist extends AggregateRoot implements SpecialistProperties {
   account: Account
 
   update(
-    interaction: PrivatePerson | Company,
+    interaction: Company | PrivatePerson,
     specialisation: Specialisation,
     description?: string
   ) {
-    // @ts-ignore
     this.when(new SpecialistUpdated(this.id, interaction, specialisation, description))
   }
 

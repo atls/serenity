@@ -11,7 +11,7 @@ export class ProjectQueriesController {
   ) {}
 
   @GrpcMethod('CollaborationService', 'getProjects')
-  getProjects({
+  async getProjects({
     filters,
     pager,
   }: {

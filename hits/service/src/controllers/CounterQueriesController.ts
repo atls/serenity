@@ -9,7 +9,7 @@ export class CounterQueriesController {
   constructor(@Inject(CounterService) private readonly counterService: CounterService) {}
 
   @GrpcMethod('HitsService', 'getCounters')
-  getCounters({ filters }: { filters?: { id?: string[] } }) {
+  async getCounters({ filters }: { filters?: { id?: Array<string> } }) {
     return this.counterService.findAll(filters)
   }
 }

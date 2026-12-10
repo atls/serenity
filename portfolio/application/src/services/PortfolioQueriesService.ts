@@ -8,7 +8,7 @@ import { Portfolio }  from '@portfolio/persistence'
 export class PortfolioQueriesService {
   constructor(@Inject(MikroORM) private readonly orm: MikroORM) {}
 
-  async findAll(filters?: { id?: string[]; userId?: string[] }) {
+  async findAll(filters?: { id?: Array<string>; userId?: Array<string> }) {
     const rows = await this.orm.em.fork().find(Portfolio, {
       ...(filters?.id?.length ? { id: { $in: filters.id } } : {}),
       ...(filters?.userId?.length ? { userId: { $in: filters.userId } } : {}),

@@ -33,7 +33,7 @@ export const Chat = ({
       lockScroll={false}
       bg='transparent'
     >
-      <ChatButton onClick={onOpen} unread={unread} />
+      <ChatButton unread={unread} onClick={onOpen} />
     </SlideDrawer>
     <SlideDrawer
       visible={visible}

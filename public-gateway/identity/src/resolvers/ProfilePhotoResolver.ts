@@ -26,7 +26,7 @@ export class ProfilePhotoResolver implements OnModuleInit {
 
   @ResolveField()
   photo(profile: any) {
-    if (!(profile.photo && profile.photo.id)) {
+    if (!profile.photo?.id) {
       return null
     }
 

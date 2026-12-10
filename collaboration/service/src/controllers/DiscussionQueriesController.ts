@@ -11,7 +11,7 @@ export class DiscussionQueriesController {
   ) {}
 
   @GrpcMethod('CollaborationService', 'getDiscussions')
-  getDiscussions({
+  async getDiscussions({
     filters,
     pager,
   }: {
@@ -22,7 +22,7 @@ export class DiscussionQueriesController {
   }
 
   @GrpcMethod('CollaborationService', 'getChatDiscussions')
-  getChatDiscussions({
+  async getChatDiscussions({
     filters,
     pager,
   }: {

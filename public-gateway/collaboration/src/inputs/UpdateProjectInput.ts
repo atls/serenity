@@ -14,7 +14,7 @@ export class UpdateProjectInput {
   description: string
 
   @Field((type) => [ID])
-  photos: string[]
+  photos: Array<string>
 
   @Field()
   address: string

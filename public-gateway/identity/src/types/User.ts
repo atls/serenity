@@ -22,17 +22,17 @@ export class User {
   profile: Profile
 
   @Field((type) => [Portfolio])
-  portfolio: Portfolio[]
+  portfolio: Array<Portfolio>
 
   @Field((type) => SpecialistMember, { nullable: true })
   member?: SpecialistMember | null
 
   @Field((type) => [Project])
-  projects: Project[]
+  projects: Array<Project>
 
   @Field((type) => [Reply])
-  replies: Reply[]
+  replies: Array<Reply>
 
   @Field((type) => [Discussion])
-  discussions: Discussion[]
+  discussions: Array<Discussion>
 }

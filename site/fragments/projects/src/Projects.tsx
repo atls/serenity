@@ -21,8 +21,8 @@ export const Projects = ({
   onSearch,
 }: {
   intl: IntlShape
-  projects?: ProjectRow[]
-  searchData?: { id: string; name: string }[]
+  projects?: Array<ProjectRow>
+  searchData?: Array<{ id: string; name: string }>
   onSearch?: (value: string) => void
 }) => (
   <Column>

@@ -1,9 +1,9 @@
-import { IncomingHttpHeaders } from 'http'
-import { GetServerSideProps }  from 'next'
+import type { GetServerSideProps }  from 'next'
+import type { IncomingHttpHeaders } from 'node:http'
 
-import LoginPage               from '@identity/login-page'
+import LoginPage                    from '@identity/login-page'
 
-const getQueryValue = (value?: string | string[]) => {
+const getQueryValue = (value?: Array<string> | string) => {
   if (Array.isArray(value)) {
     return value[0]
   }
@@ -45,7 +45,7 @@ const resolveDefaultReturnTo = (headers: IncomingHttpHeaders) => {
 }
 
 const resolveDestination = (
-  query: Record<string, string | string[]>,
+  query: Record<string, Array<string> | string>,
   headers: IncomingHttpHeaders
 ) => {
   const returnToValue = getQueryValue(query.return_to)
@@ -88,13 +88,13 @@ const hasSession = async (cookie: string) => {
 }
 
 export const getServerSideProps: GetServerSideProps = async ({ req, query }) => {
-  const refresh = getQueryValue((query as Record<string, string | string[]>).refresh)
+  const refresh = getQueryValue((query as Record<string, Array<string> | string>).refresh)
 
   if (refresh === 'true') {
     return { props: {} }
   }
 
-  const cookie = req.headers.cookie
+  const { cookie } = req.headers
 
   if (!cookie) {
     return { props: {} }
@@ -106,7 +106,7 @@ export const getServerSideProps: GetServerSideProps = async ({ req, query }) => 
 
   return {
     redirect: {
-      destination: resolveDestination(query as Record<string, string | string[]>, req.headers),
+      destination: resolveDestination(query as Record<string, Array<string> | string>, req.headers),
       permanent: false,
     },
   }

@@ -1,4 +1,5 @@
-import { ClientOptions }              from '@nestjs/microservices'
+import type { ClientOptions }         from '@nestjs/microservices'
+
 import { Transport }                  from '@nestjs/microservices'
 
 import { PROTO_PATH as COMMON_PROTO } from '@protos/common'

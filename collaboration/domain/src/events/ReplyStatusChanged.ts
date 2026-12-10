@@ -1,4 +1,4 @@
-import { ReplyStatus } from '../model/index.js'
+import type { ReplyStatus } from '../model/index.js'
 
 export class ReplyStatusChanged {
   static readonly NAME = 'collaboration/reply-status-changed'

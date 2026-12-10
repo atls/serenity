@@ -11,7 +11,7 @@ export class PortfolioQueriesController {
   ) {}
 
   @GrpcMethod('PortfolioService', 'getPortfolio')
-  getPortfolio({ filters }: { filters?: { id?: string[]; userId?: string[] } }) {
+  async getPortfolio({ filters }: { filters?: { id?: Array<string>; userId?: Array<string> } }) {
     return this.portfolioService.findAll(filters)
   }
 }

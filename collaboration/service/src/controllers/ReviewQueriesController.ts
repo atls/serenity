@@ -9,7 +9,7 @@ export class ReviewQueriesController {
   constructor(@Inject(ReviewQueriesService) private readonly reviewService: ReviewQueriesService) {}
 
   @GrpcMethod('CollaborationService', 'getReviews')
-  getReviews({
+  async getReviews({
     filters,
     pager,
   }: {

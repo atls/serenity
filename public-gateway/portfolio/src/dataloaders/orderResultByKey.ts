@@ -1,9 +1,9 @@
 export const orderResultByKey = <Row extends { id?: string | null }, Fallback = undefined>(
-  keys: readonly string[],
-  rows: readonly Row[] | null | undefined,
+  keys: ReadonlyArray<string>,
+  rows: ReadonlyArray<Row> | null | undefined,
   key: 'id' = 'id',
   defaultValue?: Fallback
-): Array<Row | Fallback | undefined> => {
+): Array<Fallback | Row | undefined> => {
   const rowsByKey = new Map<string, Row>()
 
   for (const row of rows ?? []) {

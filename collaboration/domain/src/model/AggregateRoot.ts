@@ -13,7 +13,7 @@ export abstract class AggregateRoot implements AggregateRootProperties {
 
   version: number = 0
 
-  private readonly domainEvents: DomainEvent[] = []
+  private readonly domainEvents: Array<DomainEvent> = []
 
   private removed: boolean = false
 
@@ -32,7 +32,7 @@ export abstract class AggregateRoot implements AggregateRootProperties {
     this.when(event)
   }
 
-  pullDomainEvents(): DomainEvent[] {
+  pullDomainEvents(): Array<DomainEvent> {
     const events = [...this.domainEvents]
 
     this.domainEvents.length = 0

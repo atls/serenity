@@ -44,7 +44,7 @@ const doNothing = () => {
 }
 
 export const ChatButton = ({ onClick = doNothing, unread = false }) => (
-  <StyledChatButton onClick={onClick} unread={unread}>
+  <StyledChatButton unread={unread} onClick={onClick}>
     <ChatIcon width={20} height={20} color='#999999' />
   </StyledChatButton>
 )

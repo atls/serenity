@@ -13,5 +13,5 @@ export class Portfolio {
   name: string
 
   @Field((type) => [File])
-  images: File[]
+  images: Array<File>
 }

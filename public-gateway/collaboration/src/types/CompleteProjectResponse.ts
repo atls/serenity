@@ -6,9 +6,8 @@ import { Review }                from './Review.js'
 
 @ObjectType()
 export class CompleteProjectResponse {
-  // @ts-ignore
   @Field((type) => Review, { nullable: true })
-  result?: any
+  result?: Review
 
   @Field((type) => CompleteProjectErrors, { nullable: true })
   errors?: CompleteProjectErrors

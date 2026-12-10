@@ -1,16 +1,16 @@
 import type { ComponentProps } from 'react'
 import type { ComponentRef }   from 'react'
+import type { styleFn }        from 'styled-system'
+
+import type { AddonProps }     from './types.js'
 
 import styled                  from '@emotion/styled'
 import { createElement }       from 'react'
 import { forwardRef }          from 'react'
 import { border }              from 'styled-system'
 import { color }               from 'styled-system'
-import { styleFn }             from 'styled-system'
 import { typography }          from 'styled-system'
 import { switchProp }          from 'styled-tools'
-
-import { AddonProps }          from './types.js'
 
 const base: styleFn = () => ({
   display: 'flex',

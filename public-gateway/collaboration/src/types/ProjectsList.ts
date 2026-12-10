@@ -8,7 +8,7 @@ import { Project }    from './Project.js'
 @ObjectType()
 export class ProjectsList {
   @Field((type) => [Project])
-  rows: Project[]
+  rows: Array<Project>
 
   @Field((type) => PageInfo)
   pageInfo: PageInfo

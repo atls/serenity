@@ -4,7 +4,9 @@ import { FormOfWork }   from '@collaboration/domain'
 
 export class Interaction {
   formOfWork = FormOfWork.person
+
   name?: string
+
   numberOfEmployees?: string
 }
 

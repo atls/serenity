@@ -8,7 +8,7 @@ import { Counter }    from '@hits/persistence'
 export class CounterService {
   constructor(@Inject(MikroORM) private readonly orm: MikroORM) {}
 
-  async findAll(filters?: { id?: string[] }) {
+  async findAll(filters?: { id?: Array<string> }) {
     const ids = filters?.id
     const rows = await this.orm.em.fork().find(Counter, ids?.length ? { id: { $in: ids } } : {})
     return { rows, pageInfo: { hasNext: false } }

@@ -1,10 +1,11 @@
+import type { OnModuleInit }         from '@nestjs/common'
+
 import { MikroORMConfig }            from '@atls/nestjs-mikro-orm-config'
 import { MikroORM }                  from '@mikro-orm/core'
 import { MikroOrmModule }            from '@mikro-orm/nestjs'
 import { PostgreSqlDriver }          from '@mikro-orm/postgresql'
 import { Inject }                    from '@nestjs/common'
 import { Module }                    from '@nestjs/common'
-import { type OnModuleInit }         from '@nestjs/common'
 
 import { DomainEventPublisher }      from './events/index.js'
 import { PortfolioEntityRepository } from './repositories/index.js'

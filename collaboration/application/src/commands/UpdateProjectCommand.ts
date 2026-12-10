@@ -17,7 +17,7 @@ export class UpdateProjectCommand {
 
   description: string
 
-  photos: string[]
+  photos: Array<string>
 
   @IsNotEmpty()
   address: string

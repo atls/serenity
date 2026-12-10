@@ -33,11 +33,7 @@ export const ProjectsDetailPage = ({ intl, project = {}, id, replies }: any) => 
     </Layout>
     <Column>
       <Layout flexBasis={[0, 50]} />
-      <ProjectReply
-        id={id}
-        {...replies}
-        ownerName={project.owner && project.owner.profile.personalInformation}
-      />
+      <ProjectReply id={id} {...replies} ownerName={project.owner?.profile.personalInformation} />
     </Column>
     <Footer />
   </>

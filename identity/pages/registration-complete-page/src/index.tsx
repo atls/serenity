@@ -5,7 +5,7 @@ import { Seo }                      from './Seo.js'
 
 export default class Page extends React.Component {
   static async getInitialProps(context: {
-    req?: { headers: Record<string, string | string[] | undefined> }
+    req?: { headers: Record<string, Array<string> | string | undefined> }
   }) {
     if (context.req) {
       const rawHost = context.req.headers['x-forwarded-host'] ?? context.req.headers.host

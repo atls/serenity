@@ -109,7 +109,7 @@ export const useDataProjects = (id: string | null) => {
     },
   })
 
-  return (data && data.projects && data.projects.rows[0]) || {}
+  return data?.projects?.rows[0] || {}
 }
 
 export const useDataReplies = (id: string | null) => {
@@ -119,5 +119,5 @@ export const useDataReplies = (id: string | null) => {
     },
   })
 
-  return (data && data.me && { profile: data.me.profile, replies: data.me.replies }) || {}
+  return (data?.me && { profile: data.me.profile, replies: data.me.replies }) || {}
 }

@@ -9,7 +9,7 @@ export class ReplyQueriesController {
   constructor(@Inject(ReplyQueriesService) private readonly replyService: ReplyQueriesService) {}
 
   @GrpcMethod('CollaborationService', 'getReplies')
-  getReplies({
+  async getReplies({
     filters,
     pager,
   }: {

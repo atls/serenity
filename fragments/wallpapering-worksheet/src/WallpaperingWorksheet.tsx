@@ -35,9 +35,9 @@ export const WallpaperingWorksheet = ({
           type='number'
           min={0}
           value={surfaceArea}
-          onChange={onChangeSurfaceArea}
           placeholder={intl.formatMessage(messages.enterArea)}
           addonAfter={intl.formatMessage(messages.squareMeter)}
+          onChange={onChangeSurfaceArea}
         />
       </Layout>
     </Column>

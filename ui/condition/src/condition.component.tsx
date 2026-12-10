@@ -5,6 +5,6 @@ interface ConditionProps {
   match: boolean
 }
 
-const Condition = ({ match, children }: ConditionProps) => match && children
+const Condition = ({ match, children }: ConditionProps) => (match ? <>{children}</> : null)
 
 export { Condition }

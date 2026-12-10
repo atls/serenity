@@ -46,12 +46,15 @@ export class DiscussionMutations implements OnModuleInit {
       this.identityService.getUsers({ filters: { id: [authorId] } })
     )
 
-    // @ts-ignore
-    const [sender] = rows
+    const sender = rows?.[0]
 
-    const params: any = { ...input, authorId }
+    if (!sender?.profile) {
+      return { errors: { authorId: 'Author profile not found' } }
+    }
 
-    if ((sender as any).profile.type === 'specialist') {
+    const params: collaboration.AddDiscussionMessageRequest = { ...input, authorId }
+
+    if (sender.profile.type === 'specialist') {
       params.specialistId = authorId
       params.customerId = input.recipientId
     } else {

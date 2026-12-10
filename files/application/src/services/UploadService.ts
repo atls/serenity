@@ -1,8 +1,9 @@
+import { extname }                from 'node:path'
+import { format }                 from 'node:path'
+
 import { SignedUrlSigner }        from '@atls/nestjs-signed-url'
 import { Inject }                 from '@nestjs/common'
 import { Injectable }             from '@nestjs/common'
-import { extname }                from 'path'
-import { format }                 from 'path'
 
 import { Upload }                 from '@files/domain'
 import { FileEntityRepository }   from '@files/persistence'

@@ -39,10 +39,10 @@ const ChatFragment = () => {
       unread={unread}
       discussions={discussions}
       {...data}
+      owner={owner}
       onOpen={open}
       onClose={close}
       onOpenChat={openChat}
-      owner={owner}
     />
   )
 }

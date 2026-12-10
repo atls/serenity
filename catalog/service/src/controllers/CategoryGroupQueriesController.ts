@@ -12,7 +12,7 @@ export class CategoryGroupQueriesController {
   ) {}
 
   @GrpcMethod('CatalogService', 'getCategoryGroups')
-  getCategoryGroups({ filters }: { filters?: { search?: string } }) {
+  async getCategoryGroups({ filters }: { filters?: { search?: string } }) {
     return this.categoryGroupService.findAll(filters)
   }
 }

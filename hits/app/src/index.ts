@@ -15,7 +15,9 @@ const bootstrap = async () => {
     socket: { host: process.env.REDIS_HOST || 'redis' },
   })
 
-  redis.on('error', () => logger.error('Redis session store connection failed'))
+  redis.on('error', () => {
+    logger.error('Redis session store connection failed')
+  })
   await redis.connect()
   app.enableShutdownHooks()
   app.getHttpServer().once('close', () => {

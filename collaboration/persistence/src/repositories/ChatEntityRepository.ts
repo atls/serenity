@@ -14,16 +14,19 @@ export class ChatEntityRepository {
     @Inject(MikroORM) private readonly orm: MikroORM,
     @Inject(DomainEventPublisher) private readonly publisher: DomainEventPublisher
   ) {}
+
   async getById(id: string): Promise<Aggregate> {
     const em = this.orm.em.fork()
     const row = await em.findOne(Chat, { id })
     if (!row) throw new ChatEntityNotFoundError(id)
     return this.toAggregate(row)
   }
+
   async getByParticipants(customerId: string, specialistId: string): Promise<Aggregate | null> {
     const row = await this.orm.em.fork().findOne(Chat, { customerId, specialistId })
     return row ? this.toAggregate(row) : null
   }
+
   private toAggregate(row: Chat): Aggregate {
     return Object.assign(new Aggregate(row.id), {
       version: row.version,
@@ -32,6 +35,7 @@ export class ChatEntityRepository {
       discussionId: row.discussionId,
     })
   }
+
   async save(root: Aggregate): Promise<void> {
     const em = this.orm.em.fork()
     if (root.isDeleted()) {

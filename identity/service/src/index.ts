@@ -8,10 +8,7 @@ import { serverOptions }    from '@protos/identity'
 import { ServiceModule }    from './module.js'
 
 const bootstrap = async () => {
-  const app = await NestFactory.createMicroservice<GrpcOptions>(
-    ServiceModule,
-    serverOptions as GrpcOptions
-  )
+  const app = await NestFactory.createMicroservice<GrpcOptions>(ServiceModule, serverOptions)
 
   // eslint-disable-next-line react-hooks/rules-of-hooks
   useContainer(app.select(ServiceModule), {

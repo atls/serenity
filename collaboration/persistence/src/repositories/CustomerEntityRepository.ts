@@ -15,6 +15,7 @@ export class CustomerEntityRepository {
     @Inject(MikroORM) private readonly orm: MikroORM<PostgreSqlDriver>,
     @Inject(DomainEventPublisher) private readonly publisher: DomainEventPublisher
   ) {}
+
   async getById(id: string): Promise<Aggregate> {
     const em = this.orm.em.fork()
     let row = await em.findOne(Customer, { id })
@@ -24,6 +25,7 @@ export class CustomerEntityRepository {
     }
     return this.toAggregate(row)
   }
+
   private toAggregate(row: Customer): Aggregate {
     return Object.assign(new Aggregate(row.id), {
       version: row.version,
@@ -31,6 +33,7 @@ export class CustomerEntityRepository {
       completedProjects: row.completedProjects,
     })
   }
+
   async save(root: Aggregate): Promise<void> {
     const em = this.orm.em.fork()
     if (root.isDeleted()) {

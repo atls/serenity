@@ -1,8 +1,9 @@
+import path         from 'node:path'
+
 import connectRedis from 'connect-redis'
 import express      from 'express'
 import session      from 'express-session'
 import next         from 'next'
-import path         from 'path'
 
 const RedisStore = connectRedis(session)
 
@@ -32,7 +33,7 @@ const bootstrap = async () => {
     })
   )
 
-  server.get('*', (req, res) => handle(req, res))
+  server.get('*', async (req, res) => handle(req, res))
 
   server.listen(process.env.PORT || 3000)
 }

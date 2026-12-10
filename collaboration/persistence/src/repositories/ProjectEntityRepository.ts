@@ -14,12 +14,14 @@ export class ProjectEntityRepository {
     @Inject(MikroORM) private readonly orm: MikroORM,
     @Inject(DomainEventPublisher) private readonly publisher: DomainEventPublisher
   ) {}
+
   async getById(id: string): Promise<Aggregate> {
     const em = this.orm.em.fork()
     const row = await em.findOne(Project, { id })
     if (!row) throw new ProjectEntityNotFoundError(id)
     return this.toAggregate(row)
   }
+
   private toAggregate(row: Project): Aggregate {
     return Object.assign(new Aggregate(row.id), {
       version: row.version,
@@ -39,6 +41,7 @@ export class ProjectEntityRepository {
       publicationDate: row.publicationDate?.getTime() ?? null,
     })
   }
+
   async save(root: Aggregate): Promise<void> {
     const em = this.orm.em.fork()
     if (root.isDeleted()) {

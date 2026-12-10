@@ -46,7 +46,7 @@ export const query = gql`
 `
 
 export const useData = (searchQuery: string, searchCategory: string) => {
-  const { data } = useQuery<{ search?: { specialists?: { rows: Specialist[] } } }>(query, {
+  const { data } = useQuery<{ search?: { specialists?: { rows: Array<Specialist> } } }>(query, {
     variables: {
       query: searchQuery,
       filters: searchCategory
@@ -57,5 +57,5 @@ export const useData = (searchQuery: string, searchCategory: string) => {
     },
   })
 
-  return (data && data.search && data.search.specialists && data.search.specialists.rows) || []
+  return data?.search?.specialists?.rows || []
 }

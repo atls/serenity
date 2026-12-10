@@ -16,7 +16,7 @@ type Props = State
 
 type Options = {
   default?: string
-  supported?: string[]
+  supported?: Array<string>
   load?: (locale: string) => Promise<State['messages']> | State['messages']
 }
 

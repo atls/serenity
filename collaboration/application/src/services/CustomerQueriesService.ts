@@ -7,7 +7,8 @@ import { Customer }   from '@collaboration/persistence'
 @Injectable()
 export class CustomerQueriesService {
   constructor(@Inject(MikroORM) private readonly orm: MikroORM) {}
-  async findAll(filters?: { id?: string[] }) {
+
+  async findAll(filters?: { id?: Array<string> }) {
     const records = await this.orm.em
       .fork()
       .find(Customer, { ...(filters?.id?.length ? { id: { $in: filters.id } } : {}) }, {})

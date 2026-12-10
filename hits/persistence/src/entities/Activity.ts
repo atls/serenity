@@ -2,6 +2,7 @@ import { EntitySchema } from '@mikro-orm/core'
 
 export class Activity {
   id!: string
+
   last!: Date
 }
 

@@ -15,7 +15,7 @@ import { Portfolio }    from '../types/index.js'
 @Resolver(() => Portfolio)
 export class PortfolioResolver {
   @ResolveField()
-  images(
+  async images(
     @Root() { images }: portfolio.Portfolio,
     @Loader(ImageLoader.name)
     imageLoader: DataLoader<portfolio.Portfolio['id'], File>
@@ -24,6 +24,6 @@ export class PortfolioResolver {
       return []
     }
 
-    return imageLoader.loadMany(images as any)
+    return imageLoader.loadMany(images)
   }
 }

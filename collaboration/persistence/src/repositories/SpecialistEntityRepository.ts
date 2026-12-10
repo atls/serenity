@@ -15,6 +15,7 @@ export class SpecialistEntityRepository {
     @Inject(MikroORM) private readonly orm: MikroORM<PostgreSqlDriver>,
     @Inject(DomainEventPublisher) private readonly publisher: DomainEventPublisher
   ) {}
+
   async getById(id: string): Promise<Aggregate> {
     const em = this.orm.em.fork()
     let row = await em.findOne(Specialist, { id })
@@ -24,6 +25,7 @@ export class SpecialistEntityRepository {
     }
     return this.toAggregate(row)
   }
+
   private toAggregate(row: Specialist): Aggregate {
     return Object.assign(new Aggregate(row.id), {
       version: row.version,
@@ -36,6 +38,7 @@ export class SpecialistEntityRepository {
       account: row.account,
     })
   }
+
   async save(root: Aggregate): Promise<void> {
     const em = this.orm.em.fork()
     if (root.isDeleted()) {

@@ -8,7 +8,7 @@ import { Activity }   from '@hits/persistence'
 export class ActivityService {
   constructor(@Inject(MikroORM) private readonly orm: MikroORM) {}
 
-  async findAll(filters?: { id?: string[] }) {
+  async findAll(filters?: { id?: Array<string> }) {
     const ids = filters?.id
     const rows = await this.orm.em.fork().find(Activity, ids?.length ? { id: { $in: ids } } : {})
     return {

@@ -25,7 +25,7 @@ export class ProjectOwnerResolver {
   }
 
   @ResolveField()
-  member(
+  async member(
     @Root() { customerId }: any,
     @Loader(CustomerLoader.name)
     customerLoader: DataLoader<any, any>
@@ -38,7 +38,7 @@ export class ProjectOwnerResolver {
   }
 
   @ResolveField()
-  activity(
+  async activity(
     @Root() { customerId }: any,
     @Loader(ActivityLoader.name)
     activityLoader: DataLoader<any, any>

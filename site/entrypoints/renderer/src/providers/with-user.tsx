@@ -5,13 +5,6 @@ import { Component }       from 'react'
 /* eslint-disable no-underscore-dangle */
 import React               from 'react'
 
-declare global {
-  interface Window {
-    // @ts-ignore
-    __NEXT_DATA__: any
-  }
-}
-
 type Props = {
   user?: string
 }
@@ -99,8 +92,9 @@ export const withUser = () =>
               user = await resolveUserFromKratos(cookie)
             }
           }
-        } else if ((process as any).browser) {
-          user = window.__NEXT_DATA__.props.user
+        } else if (typeof window !== 'undefined') {
+          const value: unknown = window.__NEXT_DATA__.props.user
+          user = typeof value === 'string' ? value : null
         }
 
         return {

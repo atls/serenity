@@ -25,7 +25,7 @@ export class SpecialistResolver {
   }
 
   @ResolveField()
-  portfolio(
+  async portfolio(
     @Root() { id }: any,
     @Loader(PortfolioLoader.name)
     portfolioLoader: DataLoader<any, any>
@@ -34,7 +34,7 @@ export class SpecialistResolver {
   }
 
   @ResolveField()
-  reviews(
+  async reviews(
     @Root() { id }: any,
     @Loader(ReviewLoader.name)
     reviewLoader: DataLoader<any, any>

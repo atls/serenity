@@ -54,11 +54,11 @@ const WallpaperingWorksheetFragment = ({
 
   return (
     <WallpaperingWorksheet
+      intl={intl}
       onChangeSurfaceArea={onChangeSurfaceArea}
       onChangeWallpaperType={onChangeWallpaperType}
       onChangePreparingWalls={onChangePreparingWalls}
       onChangeAdditionalWork={onChangeAdditionalWork}
-      intl={intl}
       {...data}
     />
   )

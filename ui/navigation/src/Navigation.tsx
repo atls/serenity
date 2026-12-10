@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
+import type { styleFn }   from 'styled-system'
 
 import styled             from '@emotion/styled'
-import { styleFn }        from 'styled-system'
 import { ifProp }         from 'styled-tools'
 import { switchProp }     from 'styled-tools'
 import React              from 'react'

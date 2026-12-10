@@ -18,7 +18,7 @@ interface Review {
   comment: string
 }
 
-export const Reviews = ({ reviews = [] }: { reviews?: Review[] }) => (
+export const Reviews = ({ reviews = [] }: { reviews?: Array<Review> }) => (
   <Column>
     {reviews.map((review) => (
       <Box

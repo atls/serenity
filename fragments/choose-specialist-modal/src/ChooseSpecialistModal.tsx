@@ -31,7 +31,7 @@ export const ChooseSpecialistModal = ({
   onSave,
   data = {},
 }: ChooseSpecialistProps) => (
-  <Modal visible={visible} onClose={onClose} opacity='small'>
+  <Modal visible={visible} opacity='small' onClose={onClose}>
     <Box
       maxWidth={['none', 512]}
       width='100%'
@@ -70,8 +70,7 @@ export const ChooseSpecialistModal = ({
           <Column>
             <Layout>
               <Text fontWeight='medium' fontSize='regular' lineHeight='medium' color='black'>
-                {data.personalInformation && data.personalInformation.firstName}{' '}
-                {data.personalInformation && data.personalInformation.lastName}
+                {data.personalInformation?.firstName} {data.personalInformation?.lastName}
               </Text>
             </Layout>
           </Column>
@@ -81,13 +80,13 @@ export const ChooseSpecialistModal = ({
       <Layout>
         <Row>
           <Layout flexGrow={1}>
-            <Button onClick={onClose} size='large' fill>
+            <Button size='large' fill onClick={onClose}>
               {intl.formatMessage(messages.cancel)}
             </Button>
           </Layout>
           <Layout flexBasis={16} />
           <Layout flexGrow={3}>
-            <Button onClick={onSave} size='large' color='chicago' fill>
+            <Button size='large' color='chicago' fill onClick={onSave}>
               {intl.formatMessage(messages.assign)}
             </Button>
           </Layout>

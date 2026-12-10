@@ -14,7 +14,7 @@ import { Reply }         from '../types/index.js'
 @Resolver(() => Reply)
 export class ReplyResolver {
   @ResolveField()
-  project(
+  async project(
     @Root() { projectId }: collaboration.Reply,
     @Loader(ProjectLoader.name)
     projectLoader: DataLoader<any, any>

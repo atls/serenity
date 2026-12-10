@@ -26,9 +26,11 @@ it('reads identities through the Kratos adapter and paginates requests with omit
   api.listen(0, '127.0.0.1')
   await once(api, 'listening')
   t.after(
-    () =>
+    async () =>
       new Promise<void>((resolve, reject) =>
-        api.close((error) => (error ? reject(error) : resolve())))
+        api.close((error) => {
+          error ? reject(error) : resolve()
+        }))
   )
   const address = api.address()
   assert.ok(address && typeof address !== 'string')

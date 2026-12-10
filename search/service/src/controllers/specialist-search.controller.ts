@@ -19,7 +19,7 @@ export class SpecialistSearchController {
     query?: string
     filters?: { specialisationId?: string }
   }) {
-    const filter: estypes.QueryDslQueryContainer[] = []
+    const filter: Array<estypes.QueryDslQueryContainer> = []
     if (filters?.specialisationId)
       filter.push({ term: { specialisationId: filters.specialisationId } })
     const { body } = await this.elasticsearchService.search<estypes.SearchResponse>({

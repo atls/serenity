@@ -53,7 +53,6 @@ export const Login = ({ intl }: any) => (
                   {...field.attributes}
                   autoComplete='current-password'
                   value={value || ''}
-                  onChange={onChange}
                   borderRight='0px !important'
                   placeholder={intl.formatMessage(messages.password)}
                   addonAfter={
@@ -61,6 +60,7 @@ export const Login = ({ intl }: any) => (
                       {intl.formatMessage(messages.restore)}
                     </Link>
                   }
+                  onChange={onChange}
                 />
               )}
             </FlowNode>

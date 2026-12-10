@@ -5,13 +5,6 @@ import { Component }       from 'react'
 /* eslint-disable no-underscore-dangle */
 import React               from 'react'
 
-declare global {
-  interface Window {
-    // @ts-ignore
-    __NEXT_DATA__: any
-  }
-}
-
 type Props = {
   token?: string
 }
@@ -38,8 +31,9 @@ export const withAuth = () =>
 
         if (req?.headers.authorization) {
           token = req.headers.authorization
-        } else if ((process as any).browser) {
-          token = window.__NEXT_DATA__.props.token
+        } else if (typeof window !== 'undefined') {
+          const value: unknown = window.__NEXT_DATA__.props.token
+          token = typeof value === 'string' ? value : null
         }
 
         return {

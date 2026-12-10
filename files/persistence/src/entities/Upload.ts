@@ -4,12 +4,19 @@ import { EntitySchema }     from '@mikro-orm/core'
 
 export class Upload {
   id!: string
+
   name!: string
+
   version = 0
+
   type!: string
+
   url!: string
-  fields!: UploadField[]
+
+  fields!: Array<UploadField>
+
   createdAt = new Date()
+
   updatedAt = new Date()
 }
 

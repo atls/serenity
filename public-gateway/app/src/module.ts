@@ -1,13 +1,14 @@
 import type { ApolloDriverConfig } from '@nestjs/apollo'
 import type { IncomingMessage }    from 'node:http'
 
+import { join }                    from 'node:path'
+
 import { DataLoaderInterceptor }   from '@atls/nestjs-dataloader'
 import { OathkeeperModule }        from '@atls/nestjs-oathkeeper'
 import { ApolloDriver }            from '@nestjs/apollo'
 import { Module }                  from '@nestjs/common'
 import { APP_INTERCEPTOR }         from '@nestjs/core'
 import { GraphQLModule }           from '@nestjs/graphql'
-import { join }                    from 'path'
 
 import { CatalogModule }           from '@public-gateway/catalog'
 import { CollaborationModule }     from '@public-gateway/collaboration'

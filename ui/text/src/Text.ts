@@ -11,9 +11,9 @@ import { space }                from 'styled-system'
 import { system }               from 'styled-system'
 import { typography }           from 'styled-system'
 
-type TextProps = SpaceProps &
+type TextProps = Omit<ColorProps, 'color'> &
   Omit<TypographyProps, 'fontWeight'> &
-  Omit<ColorProps, 'color'> & {
+  SpaceProps & {
     fontWeight?: TypographyProps['fontWeight'] | 'medium' | 'semiBold'
     color?: ColorProps['color']
     wordBreak?: string

@@ -4,6 +4,7 @@ import { NestDataLoader }   from '@atls/nestjs-dataloader'
 import { Injectable }       from '@nestjs/common'
 import { OnModuleInit }     from '@nestjs/common'
 import { Client }           from '@nestjs/microservices'
+import { firstValueFrom }   from 'rxjs'
 import { map }              from 'rxjs'
 import DataLoader           from 'dataloader'
 
@@ -23,15 +24,15 @@ export class ActivityLoader implements NestDataLoader, OnModuleInit {
     this.hitsService = this.client.getService<hits.HitsService>('HitsService')
   }
 
-  getActivities(id: string[]) {
-    return this.hitsService
-      .getActivities({ filters: { id } })
-      .pipe(map((data) => orderResultByKey(id, data.rows)))
-      .toPromise()
+  async getActivities(id: Array<string>) {
+    return firstValueFrom(
+      this.hitsService
+        .getActivities({ filters: { id } })
+        .pipe(map((data) => orderResultByKey(id, data.rows)))
+    )
   }
 
-  generateDataLoader(): DataLoader<any, any> {
-    // @ts-ignore
-    return new DataLoader<string, hits.Activity[]>(this.getActivities.bind(this))
+  generateDataLoader() {
+    return new DataLoader(async (ids: ReadonlyArray<string>) => this.getActivities([...ids]))
   }
 }

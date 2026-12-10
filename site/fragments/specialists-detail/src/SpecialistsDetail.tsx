@@ -52,8 +52,8 @@ export const SpecialistsDetail = ({
   intl: IntlShape
   visible?: boolean
   name?: string
-  images?: PortfolioImage[]
-  openGallery?: (images: PortfolioImage[], name: string) => void
+  images?: Array<PortfolioImage>
+  openGallery?: (images: Array<PortfolioImage>, name: string) => void
   closeGallery?: () => void
   onContact?: (recipient: ActiveChat) => void
 }) => (
@@ -110,44 +110,8 @@ export const SpecialistsDetail = ({
                 >
                   {intl.formatMessage(messages.specializes)}
                 </Text>
-                {specialisation.main &&
-                  specialisation.main.map((item, number, entries) => {
-                    if (entries.length <= 1 || entries.length === number + 1) {
-                      return (
-                        <Text
-                          key={item.id}
-                          fontSize={['extra', 'large', 'giant']}
-                          lineHeight='medium'
-                          color='black'
-                          textTransform='lowercase'
-                          wordBreak='break-word'
-                        >
-                          {item.name}
-                        </Text>
-                      )
-                    }
-                    if (entries.length === number + 2) {
-                      return (
-                        <Text
-                          key={item.id}
-                          fontSize={['extra', 'large', 'giant']}
-                          lineHeight='medium'
-                          color='black'
-                          textTransform='lowercase'
-                          wordBreak='break-word'
-                        >
-                          {item.name}
-                          <Text
-                            fontSize={['extra', 'large', 'giant']}
-                            lineHeight='medium'
-                            color='stormdust'
-                            wordBreak='break-word'
-                          >
-                            {` ${intl.formatMessage(messages.and)} `}
-                          </Text>
-                        </Text>
-                      )
-                    }
+                {specialisation.main?.map((item, number, entries) => {
+                  if (entries.length <= 1 || entries.length === number + 1) {
                     return (
                       <Text
                         key={item.id}
@@ -157,10 +121,45 @@ export const SpecialistsDetail = ({
                         textTransform='lowercase'
                         wordBreak='break-word'
                       >
-                        {`${item.name}, `}
+                        {item.name}
                       </Text>
                     )
-                  })}
+                  }
+                  if (entries.length === number + 2) {
+                    return (
+                      <Text
+                        key={item.id}
+                        fontSize={['extra', 'large', 'giant']}
+                        lineHeight='medium'
+                        color='black'
+                        textTransform='lowercase'
+                        wordBreak='break-word'
+                      >
+                        {item.name}
+                        <Text
+                          fontSize={['extra', 'large', 'giant']}
+                          lineHeight='medium'
+                          color='stormdust'
+                          wordBreak='break-word'
+                        >
+                          {` ${intl.formatMessage(messages.and)} `}
+                        </Text>
+                      </Text>
+                    )
+                  }
+                  return (
+                    <Text
+                      key={item.id}
+                      fontSize={['extra', 'large', 'giant']}
+                      lineHeight='medium'
+                      color='black'
+                      textTransform='lowercase'
+                      wordBreak='break-word'
+                    >
+                      {`${item.name}, `}
+                    </Text>
+                  )
+                })}
               </Layout>
             </Column>
           </Layout>
@@ -292,11 +291,9 @@ export const SpecialistsDetail = ({
                       onClick={() =>
                         onContact?.({
                           id,
-                          photo: (profile.photo && profile.photo.url) || null,
-                          firstName:
-                            profile.personalInformation && profile.personalInformation.firstName,
-                          lastName:
-                            profile.personalInformation && profile.personalInformation.lastName,
+                          photo: profile.photo?.url || null,
+                          firstName: profile.personalInformation?.firstName,
+                          lastName: profile.personalInformation?.lastName,
                         })
                       }
                     >
@@ -343,7 +340,7 @@ export const SpecialistsDetail = ({
                 <Layout flexBasis={34} />
               </>
             )}
-            {specialisation.additional && specialisation.additional[0] && (
+            {specialisation.additional?.[0] && (
               <>
                 <Layout>
                   <Text fontSize='giant' lineHeight='medium'>
@@ -401,9 +398,7 @@ export const SpecialistsDetail = ({
                 </Layout>
                 <Layout px={25}>
                   <Text fontSize='regular' lineHeight='medium' fontWeight='medium'>
-                    {profile.contactInformation &&
-                      profile.contactInformation.phone &&
-                      profile.contactInformation.phone.number}
+                    {profile.contactInformation?.phone?.number}
                   </Text>
                 </Layout>
                 {profile.website && (
@@ -421,7 +416,7 @@ export const SpecialistsDetail = ({
                     </Layout>
                   </>
                 )}
-                {profile.address && profile.address.formatted && (
+                {profile.address?.formatted && (
                   <>
                     <Layout flexBasis={16} />
                     <Layout px={25}>
@@ -462,7 +457,7 @@ export const SpecialistsDetail = ({
         </Layout>
       </Box>
     </Layout>
-    {portfolio && portfolio[0] && (
+    {portfolio?.[0] && (
       <Layout justifyContent='center'>
         <Column maxWidth={1200} px={[20, 20, 40]} boxSizing='border-box'>
           <Layout flexBasis={34} />
@@ -533,7 +528,7 @@ export const SpecialistsDetail = ({
         </Column>
       </Layout>
     )}
-    {reviews && reviews[0] && (
+    {reviews?.[0] && (
       <Layout justifyContent='center'>
         <Box maxWidth={1200} px={[20, 20, 40]} width='100%'>
           <Layout flexGrow={1}>
