@@ -20,7 +20,7 @@
     "react-intl": "12.2.3"
   },
   "devDependencies": {
-    "@testing-library/dom": "10.4.1",
+    "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",
     "@testing/fragment-dom": "workspace:*",
     "@types/react": "19.3.3",

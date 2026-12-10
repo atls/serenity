@@ -5,7 +5,7 @@ import type { ComponentProps }    from 'react'
 import assert                     from 'node:assert/strict'
 import { it }                     from 'node:test'
 
-import { MockedProvider }         from '@apollo/react-testing'
+import { MockedProvider }         from '@apollo/client/testing/index.js'
 import { UserContext }            from '@atls/react-user'
 import { fireEvent }              from '@testing-library/react'
 import { render }                 from '@testing-library/react'

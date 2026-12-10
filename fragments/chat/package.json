@@ -13,8 +13,6 @@
     "react-intl": "12.2.3"
   },
   "devDependencies": {
-    "@apollo/react-testing": "4.0.0",
-    "@testing-library/react": "9.5.0",
     "@types/react": "19.3.3",
     "@ui/chat": "0.0.1",
     "@ui/drawer": "0.3.1",

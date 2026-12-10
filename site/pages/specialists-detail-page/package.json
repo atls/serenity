@@ -19,7 +19,6 @@
     "@site/footer-fragment": "0.0.1",
     "@site/navigation-fragment": "0.0.1",
     "@site/specialists-detail-fragment": "0.0.1",
-    "@testing-library/react": "9.3.2",
     "@types/react": "19.3.3",
     "@ui/layout": "0.0.5",
     "react-intl": "12.2.3"
