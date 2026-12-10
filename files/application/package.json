@@ -9,19 +9,14 @@
     "@atls/nestjs-signed-url": "0.6.4",
     "@files/domain": "workspace:0.0.2",
     "@files/persistence": "workspace:0.0.2",
+    "@mikro-orm/core": "7.2.13",
     "@nestjs/common": "11.1.27",
-    "@nestjs/typeorm": "11.0.2",
+    "@nestjs/core": "11.1.27",
     "class-validator": "0.15.1",
-    "typeorm": "1.0.0"
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2"
   },
   "devDependencies": {
-    "@atls/nestjs-map-errors-interceptor": "^0.1.36",
-    "@nestjs/core": "11.1.27",
-    "@nestjs/microservices": "11.1.27",
-    "@nestjs/testing": "11.1.27",
-    "rxjs": "^7.0.1"
-  },
-  "peerDependencies": {
-    "@nestjs/core": "*"
+    "@nestjs/testing": "11.1.27"
   }
 }

@@ -1,67 +1,48 @@
-import { Injectable }             from '@nestjs/common'
-import { Connection }             from 'typeorm'
-import { Repository }             from 'typeorm'
+import { MikroORM }                  from '@mikro-orm/core'
+import { Inject }                    from '@nestjs/common'
+import { Injectable }                from '@nestjs/common'
 
-import { Upload as UploadEntity } from '@files/domain'
+import { Upload as Aggregate }       from '@files/domain'
 
-import { Upload }                 from '../entities/index.js'
-import { DomainEventPublisher }   from '../events/index.js'
-import { UploadEntityNotFoundError }      from './errors/upload-entity-not-found.error.js'
+import { Upload }                    from '../entities/index.js'
+import { DomainEventPublisher }      from '../events/index.js'
+import { UploadEntityNotFoundError } from './errors/upload-entity-not-found.error.js'
 
 @Injectable()
-// @ts-ignore
 export class UploadEntityRepository {
-  protected readonly repository: Repository<Upload>
-
   constructor(
-    connection: Connection,
-    private readonly bus: DomainEventPublisher
-  ) {
-    this.repository = connection.getRepository(Upload)
+    @Inject(MikroORM) private readonly orm: MikroORM,
+    @Inject(DomainEventPublisher) private readonly publisher: DomainEventPublisher
+  ) {}
+
+  async getById(id: string): Promise<Aggregate> {
+    const row = await this.orm.em.fork().findOne(Upload, { id })
+    if (!row) throw new UploadEntityNotFoundError(id)
+    return Object.assign(new Aggregate(id), {
+      name: row.name,
+      version: row.version,
+      type: row.type,
+      url: row.url,
+      fields: row.fields,
+    })
   }
 
-  async getById(id: string): Promise<UploadEntity> {
-    const writeModel = await (this.repository as any).findOne(id)
-
-    if (!writeModel) {
-      throw new UploadEntityNotFoundError(id)
-    }
-
-    return this.toAggregateRoot(writeModel)
-  }
-
-  async save(aggregateRoot: UploadEntity): Promise<void> {
-    const events = aggregateRoot.pullDomainEvents?.() || []
-
-    if (aggregateRoot.isDeleted?.()) {
-      await (this.repository as any).delete(aggregateRoot.id)
+  async save(root: Aggregate): Promise<void> {
+    const em = this.orm.em.fork()
+    if (root.isDeleted()) {
+      await em.nativeDelete(Upload, { id: root.id })
     } else {
-      await this.repository.save(this.toWriteModel(aggregateRoot) as any)
+      const row = (await em.findOne(Upload, { id: root.id })) ?? new Upload()
+      Object.assign(row, {
+        id: root.id,
+        name: root.name,
+        version: root.version,
+        type: root.type,
+        url: root.url,
+        fields: root.fields,
+      })
+      await em.persist(row).flush()
     }
-
-    for (const event of events) {
-      await this.bus.publish(event)
-    }
-  }
-
-  private toAggregateRoot(writeModel: Upload): UploadEntity {
-    const aggregateRoot = new UploadEntity(writeModel.id)
-
-    Object.assign(aggregateRoot, writeModel)
-    aggregateRoot.pullDomainEvents?.()
-
-    return aggregateRoot
-  }
-
-  private toWriteModel(aggregateRoot: UploadEntity): Upload {
-    const writeModel = this.repository.create() as Upload
-
-    for (const [key, value] of Object.entries(aggregateRoot)) {
-      if (key !== 'domainEvents' && key !== 'removed') {
-        ;(writeModel as any)[key] = value
-      }
-    }
-
-    return writeModel
+    for (const event of root.pullDomainEvents()) await this.publisher.publish(event)
   }
 }

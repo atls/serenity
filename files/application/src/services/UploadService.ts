@@ -1,4 +1,5 @@
 import { SignedUrlSigner }        from '@atls/nestjs-signed-url'
+import { Inject }                 from '@nestjs/common'
 import { Injectable }             from '@nestjs/common'
 import { extname }                from 'path'
 import { format }                 from 'path'
@@ -13,9 +14,9 @@ import { CreateUploadCommand }    from '../commands/index.js'
 @Injectable()
 export class UploadService {
   constructor(
-    private readonly uploadRepository: UploadEntityRepository,
-    private readonly fileRepository: FileEntityRepository,
-    private readonly signedUrlSigner: SignedUrlSigner
+    @Inject(UploadEntityRepository) private readonly uploadRepository: UploadEntityRepository,
+    @Inject(FileEntityRepository) private readonly fileRepository: FileEntityRepository,
+    @Inject(SignedUrlSigner) private readonly signedUrlSigner: SignedUrlSigner
   ) {}
 
   async create(command: CreateUploadCommand): Promise<any> {
@@ -24,13 +25,11 @@ export class UploadService {
       ext: extname(command.name),
     })
 
-    const { url, fields } = await this.signedUrlSigner.generateWriteUrl(
-      process.env.GCS_BUCKET,
-      filename,
-      {
-        contentType: command.type,
-      }
-    )
+    const bucket = process.env.GCS_BUCKET
+    if (!bucket) throw new Error('GCS_BUCKET is required to sign uploads')
+    const { url, fields = [] } = await this.signedUrlSigner.generateWriteUrl(bucket, filename, {
+      contentType: command.type,
+    })
 
     const upload = Upload.create(command.id, command.type, command.name, url, fields)
 
