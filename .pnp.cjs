@@ -23830,16 +23830,6 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
-    ["@types/react-text-mask", [\
-      ["npm:5.4.7", {\
-        "packageLocation": "../.yarn/berry/cache/@types-react-text-mask-npm-5.4.7-b783083ed0-10.zip/node_modules/@types/react-text-mask/",\
-        "packageDependencies": [\
-          ["@types/react", "npm:19.3.3"],\
-          ["@types/react-text-mask", "npm:5.4.7"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
     ["@types/redis", [\
       ["npm:2.8.32", {\
         "packageLocation": "../.yarn/berry/cache/@types-redis-npm-2.8.32-a5b861da6a-10.zip/node_modules/@types/redis/",\
@@ -24002,25 +23992,6 @@ const RAW_RUNTIME_STATE =
           ["@types/testing-library__dom", "npm:7.0.2"],\
           ["@types/testing-library__react", "npm:9.1.3"],\
           ["pretty-format", "npm:25.5.0"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
-    ["@types/text-mask-addons", [\
-      ["npm:3.8.4", {\
-        "packageLocation": "../.yarn/berry/cache/@types-text-mask-addons-npm-3.8.4-695bd47083-10.zip/node_modules/@types/text-mask-addons/",\
-        "packageDependencies": [\
-          ["@types/text-mask-addons", "npm:3.8.4"],\
-          ["@types/text-mask-core", "npm:5.1.3"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
-    ["@types/text-mask-core", [\
-      ["npm:5.1.3", {\
-        "packageLocation": "../.yarn/berry/cache/@types-text-mask-core-npm-5.1.3-13f799f2fd-10.zip/node_modules/@types/text-mask-core/",\
-        "packageDependencies": [\
-          ["@types/text-mask-core", "npm:5.1.3"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -25365,19 +25336,16 @@ const RAW_RUNTIME_STATE =
           ["@types/emotion__react", null],\
           ["@types/emotion__styled", null],\
           ["@types/react", "npm:19.3.3"],\
-          ["@types/react-text-mask", "npm:5.4.7"],\
           ["@types/styled-system", "npm:5.1.11"],\
           ["@types/styled-system__should-forward-prop", "npm:5.1.4"],\
-          ["@types/text-mask-addons", "npm:3.8.4"],\
           ["@ui/icons", "virtual:1652f6e8fb143679c465946c79e99677e8e717871eaf13bb232694ce0ae9e7cc600d1dd39191738f2e4f5aaf4d9045dbf7dc3e26532ccc0739107e82d58045fa#workspace:ui/icons"],\
           ["@ui/input", "virtual:39635db7f633ede0c594ecb4a8e0eeedd96f7507959c6212361bdcf4b446741bc24bd8a26bf771aafcb501d74f224a490b4cf32b04e80a9764aae63aa42f2b77#workspace:ui/input"],\
           ["@ui/theme", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#workspace:ui/theme"],\
           ["react", "npm:19.3.1"],\
           ["react-dom", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:19.3.1"],\
-          ["react-text-mask", "virtual:837fbd031228eca6d8e6674e86308c24b5dde21f74d164efe0e2ca53d58b802714cd280a71f2e8037eba5f7483d415b06df0548df49e0efe5ef49138b2eac076#npm:5.4.3"],\
+          ["react-number-format", "virtual:837fbd031228eca6d8e6674e86308c24b5dde21f74d164efe0e2ca53d58b802714cd280a71f2e8037eba5f7483d415b06df0548df49e0efe5ef49138b2eac076#npm:5.4.5"],\
           ["styled-system", "npm:5.1.5"],\
-          ["styled-tools", "npm:1.7.2"],\
-          ["text-mask-addons", "npm:3.8.0"]\
+          ["styled-tools", "npm:1.7.2"]\
         ],\
         "packagePeers": [\
           "@emotion/react",\
@@ -25399,19 +25367,16 @@ const RAW_RUNTIME_STATE =
           ["@types/emotion__react", null],\
           ["@types/emotion__styled", null],\
           ["@types/react", "npm:19.3.3"],\
-          ["@types/react-text-mask", "npm:5.4.7"],\
           ["@types/styled-system", "npm:5.1.11"],\
           ["@types/styled-system__should-forward-prop", "npm:5.1.4"],\
-          ["@types/text-mask-addons", "npm:3.8.4"],\
           ["@ui/icons", "virtual:1652f6e8fb143679c465946c79e99677e8e717871eaf13bb232694ce0ae9e7cc600d1dd39191738f2e4f5aaf4d9045dbf7dc3e26532ccc0739107e82d58045fa#workspace:ui/icons"],\
           ["@ui/input", "virtual:5204c4f9232dc7821ddfd02f4ebc49146832184aee724efb3d4f274a13f17c8fa258368c9284b2aa0177166c75eebf08be49933389ea1cc367eaa672ce4088e0#workspace:ui/input"],\
           ["@ui/theme", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#workspace:ui/theme"],\
           ["react", "npm:19.3.1"],\
           ["react-dom", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:19.3.1"],\
-          ["react-text-mask", "virtual:837fbd031228eca6d8e6674e86308c24b5dde21f74d164efe0e2ca53d58b802714cd280a71f2e8037eba5f7483d415b06df0548df49e0efe5ef49138b2eac076#npm:5.4.3"],\
+          ["react-number-format", "virtual:837fbd031228eca6d8e6674e86308c24b5dde21f74d164efe0e2ca53d58b802714cd280a71f2e8037eba5f7483d415b06df0548df49e0efe5ef49138b2eac076#npm:5.4.5"],\
           ["styled-system", "npm:5.1.5"],\
-          ["styled-tools", "npm:1.7.2"],\
-          ["text-mask-addons", "npm:3.8.0"]\
+          ["styled-tools", "npm:1.7.2"]\
         ],\
         "packagePeers": [\
           "@types/emotion__react",\
@@ -25429,19 +25394,16 @@ const RAW_RUNTIME_STATE =
           ["@testing-library/react", "virtual:5204c4f9232dc7821ddfd02f4ebc49146832184aee724efb3d4f274a13f17c8fa258368c9284b2aa0177166c75eebf08be49933389ea1cc367eaa672ce4088e0#npm:16.3.3"],\
           ["@testing/fragment-dom", "workspace:testing/dom"],\
           ["@types/react", "npm:19.3.3"],\
-          ["@types/react-text-mask", "npm:5.4.7"],\
           ["@types/styled-system", "npm:5.1.11"],\
           ["@types/styled-system__should-forward-prop", "npm:5.1.4"],\
-          ["@types/text-mask-addons", "npm:3.8.4"],\
           ["@ui/icons", "virtual:1652f6e8fb143679c465946c79e99677e8e717871eaf13bb232694ce0ae9e7cc600d1dd39191738f2e4f5aaf4d9045dbf7dc3e26532ccc0739107e82d58045fa#workspace:ui/icons"],\
           ["@ui/input", "workspace:ui/input"],\
           ["@ui/theme", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#workspace:ui/theme"],\
           ["react", "npm:19.3.1"],\
           ["react-dom", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:19.3.1"],\
-          ["react-text-mask", "virtual:837fbd031228eca6d8e6674e86308c24b5dde21f74d164efe0e2ca53d58b802714cd280a71f2e8037eba5f7483d415b06df0548df49e0efe5ef49138b2eac076#npm:5.4.3"],\
+          ["react-number-format", "virtual:837fbd031228eca6d8e6674e86308c24b5dde21f74d164efe0e2ca53d58b802714cd280a71f2e8037eba5f7483d415b06df0548df49e0efe5ef49138b2eac076#npm:5.4.5"],\
           ["styled-system", "npm:5.1.5"],\
-          ["styled-tools", "npm:1.7.2"],\
-          ["text-mask-addons", "npm:3.8.0"]\
+          ["styled-tools", "npm:1.7.2"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -41116,6 +41078,32 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["react-number-format", [\
+      ["npm:5.4.5", {\
+        "packageLocation": "../.yarn/berry/cache/react-number-format-npm-5.4.5-ba9cef4d18-10.zip/node_modules/react-number-format/",\
+        "packageDependencies": [\
+          ["react-number-format", "npm:5.4.5"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
+      ["virtual:837fbd031228eca6d8e6674e86308c24b5dde21f74d164efe0e2ca53d58b802714cd280a71f2e8037eba5f7483d415b06df0548df49e0efe5ef49138b2eac076#npm:5.4.5", {\
+        "packageLocation": "./.yarn/__virtual__/react-number-format-virtual-a48ffc5f56/2/.yarn/berry/cache/react-number-format-npm-5.4.5-ba9cef4d18-10.zip/node_modules/react-number-format/",\
+        "packageDependencies": [\
+          ["@types/react", "npm:19.3.3"],\
+          ["@types/react-dom", null],\
+          ["react", "npm:19.3.1"],\
+          ["react-dom", "virtual:7d6e35b7d20f2b55747d6ac6a1c96b484ad768c0735155df92f5de6d3a40c35726cfbbc20ccf9da90455896e0680df94f9d19a3ea0a883585eb0d01a7db4f95e#npm:19.3.1"],\
+          ["react-number-format", "virtual:837fbd031228eca6d8e6674e86308c24b5dde21f74d164efe0e2ca53d58b802714cd280a71f2e8037eba5f7483d415b06df0548df49e0efe5ef49138b2eac076#npm:5.4.5"]\
+        ],\
+        "packagePeers": [\
+          "@types/react-dom",\
+          "@types/react",\
+          "react-dom",\
+          "react"\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["react-remove-scroll", [\
       ["npm:2.7.2", {\
         "packageLocation": "../.yarn/berry/cache/react-remove-scroll-npm-2.7.2-0660218d2d-10.zip/node_modules/react-remove-scroll/",\
@@ -41282,29 +41270,6 @@ const RAW_RUNTIME_STATE =
           ["prop-types", "npm:15.7.2"],\
           ["react", "npm:19.3.1"],\
           ["react-swipeable", "virtual:afc93d055c21d07dae5a8075a19f45f6fd3707d4b49b3bff70b0eb577231c27508d1a07d50ca4d42efcf1934f6ae602f1862297d7d839ac6d3ef1a1f73c6542a#npm:5.5.0"]\
-        ],\
-        "packagePeers": [\
-          "@types/react",\
-          "react"\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
-    ["react-text-mask", [\
-      ["npm:5.4.3", {\
-        "packageLocation": "../.yarn/berry/cache/react-text-mask-npm-5.4.3-e85efefa7b-10.zip/node_modules/react-text-mask/",\
-        "packageDependencies": [\
-          ["react-text-mask", "npm:5.4.3"]\
-        ],\
-        "linkType": "SOFT"\
-      }],\
-      ["virtual:837fbd031228eca6d8e6674e86308c24b5dde21f74d164efe0e2ca53d58b802714cd280a71f2e8037eba5f7483d415b06df0548df49e0efe5ef49138b2eac076#npm:5.4.3", {\
-        "packageLocation": "./.yarn/__virtual__/react-text-mask-virtual-35c13cab01/2/.yarn/berry/cache/react-text-mask-npm-5.4.3-e85efefa7b-10.zip/node_modules/react-text-mask/",\
-        "packageDependencies": [\
-          ["@types/react", "npm:19.3.3"],\
-          ["prop-types", "npm:15.7.2"],\
-          ["react", "npm:19.3.1"],\
-          ["react-text-mask", "virtual:837fbd031228eca6d8e6674e86308c24b5dde21f74d164efe0e2ca53d58b802714cd280a71f2e8037eba5f7483d415b06df0548df49e0efe5ef49138b2eac076#npm:5.4.3"]\
         ],\
         "packagePeers": [\
           "@types/react",\
@@ -43959,15 +43924,6 @@ const RAW_RUNTIME_STATE =
           ["glob", "npm:7.1.6"],\
           ["minimatch", "npm:3.0.4"],\
           ["test-exclude", "npm:6.0.0"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
-    ["text-mask-addons", [\
-      ["npm:3.8.0", {\
-        "packageLocation": "../.yarn/berry/cache/text-mask-addons-npm-3.8.0-efbc09dac8-10.zip/node_modules/text-mask-addons/",\
-        "packageDependencies": [\
-          ["text-mask-addons", "npm:3.8.0"]\
         ],\
         "linkType": "HARD"\
       }]\

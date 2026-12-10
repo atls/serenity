@@ -1,35 +1,40 @@
-import type { createNumberMask as createNumberMaskType } from 'text-mask-addons'
+import type { InputHTMLAttributes } from 'react'
 
-import React                                             from 'react'
-import numberMask                                        from 'text-mask-addons/dist/createNumberMask.js'
+import { NumericFormat }            from 'react-number-format'
+import React                        from 'react'
 
-import { Input }                                         from './Input.js'
-
-const maskModule: unknown = numberMask
-const createNumberMask =
-  typeof maskModule === 'object' && maskModule !== null && 'default' in maskModule
-    ? maskModule.default
-    : maskModule
-
-if (typeof createNumberMask !== 'function') {
-  throw new TypeError('Expected createNumberMask from text-mask-addons')
-}
-const mask = (createNumberMask as typeof createNumberMaskType)({
-  prefix: '',
-  suffix: ' ₽',
-  thousandsSeparatorSymbol: ' ',
-})
+import { StyledInput }              from './parts/index.js'
 
 export const PriceInput = ({
   onChange,
+  size = 'normal',
+  value,
+  defaultValue,
   ...props
-}: Omit<React.InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'size'> & {
+}: Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  'defaultValue' | 'onChange' | 'size' | 'type' | 'value'
+> & {
   size?: 'large' | 'medium' | 'normal'
+  type?: 'tel' | 'text'
+  value?: number | string
+  defaultValue?: number | string
   onChange?: (price: number) => void
-}) => {
-  const onChangeFormatted = (value: number | string) => {
-    onChange?.(typeof value === 'string' ? Number(value.replace(/\s|₽/g, '')) : value)
-  }
-
-  return <Input mask={mask} onChange={onChangeFormatted} {...props} />
-}
+}) => (
+  <NumericFormat
+    {...props}
+    customInput={StyledInput}
+    size={size}
+    value={value}
+    defaultValue={defaultValue}
+    valueIsNumericString={false}
+    thousandSeparator=' '
+    suffix=' ₽'
+    decimalScale={0}
+    allowNegative={false}
+    allowLeadingZeros
+    onValueChange={({ floatValue }, { event }) => {
+      if (event) onChange?.(floatValue ?? 0)
+    }}
+  />
+)
