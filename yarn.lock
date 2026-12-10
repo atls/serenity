@@ -9759,12 +9759,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@wry/caches@npm:^1.0.0":
+"@wry/caches@npm:1.0.1":
   version: 1.0.1
   resolution: "@wry/caches@npm:1.0.1"
   dependencies:
     tslib: "npm:^2.3.0"
   checksum: 10/055f592ee52b5fd9aa86e274e54e4a8b2650f619000bf6f61880ce14aaf47eb2ab34f3ada2eab964fe8b2f19bf8097ecacddcea4638fcc64c3d3a0a512aaa07c
+  languageName: node
+  linkType: hard
+
+"@wry/caches@patch:@wry/caches@npm%3A1.0.1#~/.yarn/patches/@wry-caches-npm-1.0.1-45c77e1362.patch":
+  version: 1.0.1
+  resolution: "@wry/caches@patch:@wry/caches@npm%3A1.0.1#~/.yarn/patches/@wry-caches-npm-1.0.1-45c77e1362.patch::version=1.0.1&hash=2c0382"
+  dependencies:
+    tslib: "npm:^2.3.0"
+  checksum: 10/7aeefe59017b655ad2152b2ea725e20a762bfed85d1374b2b3a455c985927acf634b87b489fe1dc61f3516df6e86912b9e31d45b3680ce801ad3455915eeb999
   languageName: node
   linkType: hard
 

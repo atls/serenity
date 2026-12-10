@@ -1,0 +1,20 @@
+diff --git a/lib/strong.d.ts b/lib/strong.d.ts
+index 6eee5bf301bca68613df7448aa3ff84ac12b1fa0..1e16e1551fac44f1af75f25f13059fde191fa914 100644
+--- a/lib/strong.d.ts
++++ b/lib/strong.d.ts
+@@ -1,4 +1,4 @@
+-import type { CommonCache } from "./common";
++import type { CommonCache } from "./common.js";
+ export declare class StrongCache<K = any, V = any> implements CommonCache<K, V> {
+     private max;
+     dispose: (value: V, key: K) => void;
+diff --git a/lib/weak.d.ts b/lib/weak.d.ts
+index 4b5920f3ea37c91e28ce4aba90028151694def4c..a91283f7f1f471aab07df7bc78e761a2f5e555e9 100644
+--- a/lib/weak.d.ts
++++ b/lib/weak.d.ts
+@@ -1,4 +1,4 @@
+-import type { CommonCache } from "./common";
++import type { CommonCache } from "./common.js";
+ export declare class WeakCache<K extends object = any, V = any> implements CommonCache<K, V> {
+     private max;
+     dispose: (value: V, key?: K) => void;

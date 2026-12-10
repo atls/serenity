@@ -38,7 +38,8 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-intl": "12.2.3",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "@wry/caches@npm:^1.0.0": "patch:@wry/caches@npm%3A1.0.1#~/.yarn/patches/@wry-caches-npm-1.0.1-45c77e1362.patch"
   },
   "devDependencies": {
     "@atls/raijin": "2.1.3",
