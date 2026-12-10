@@ -1,16 +1,20 @@
-import type { ComponentProps } from 'react'
-import type { ComponentRef }   from 'react'
-import type { styleFn }        from 'styled-system'
+import type { ComponentProps }         from 'react'
+import type { ComponentRef }           from 'react'
+import type { BorderProps }            from 'styled-system'
+import type { ColorProps }             from 'styled-system'
+import type { TypographyProps }        from 'styled-system'
+import type { theme as serenityTheme } from '@ui/theme'
+import type { styleFn }                from 'styled-system'
 
-import type { AddonProps }     from './types.js'
+import type { AddonProps }             from './types.js'
 
-import styled                  from '@emotion/styled'
-import { createElement }       from 'react'
-import { forwardRef }          from 'react'
-import { border }              from 'styled-system'
-import { color }               from 'styled-system'
-import { typography }          from 'styled-system'
-import { switchProp }          from 'styled-tools'
+import styled                          from '@emotion/styled'
+import { createElement }               from 'react'
+import { forwardRef }                  from 'react'
+import { border as borderStyles }      from 'styled-system'
+import { color as colorStyles }        from 'styled-system'
+import { typography }                  from 'styled-system'
+import { switchProp }                  from 'styled-tools'
 
 const base: styleFn = () => ({
   display: 'flex',
@@ -18,7 +22,7 @@ const base: styleFn = () => ({
   boxSizing: 'border-box',
 })
 
-const size: styleFn = switchProp('size', ({ theme }: any) => ({
+const size: styleFn = switchProp('size', ({ theme }: { theme: typeof serenityTheme }) => ({
   normal: {
     fontSize: theme.fontSizes.tiny,
     paddingRight: 20,
@@ -39,7 +43,7 @@ const size: styleFn = switchProp('size', ({ theme }: any) => ({
   },
 }))
 
-const position: styleFn = switchProp('position', () => ({
+const positionStyles: styleFn = switchProp('position', () => ({
   before: {
     borderBottomRightRadius: 0,
     borderTopRightRadius: 0,
@@ -52,7 +56,14 @@ const position: styleFn = switchProp('position', () => ({
   },
 }))
 
-const BaseAddon = styled.span<AddonProps | any>(base, typography, border, color, size, position)
+const BaseAddon = styled.span<AddonProps & BorderProps & ColorProps & TypographyProps>(
+  base,
+  typography,
+  borderStyles,
+  colorStyles,
+  size,
+  positionStyles
+)
 
 const Addon = forwardRef<ComponentRef<typeof BaseAddon>, ComponentProps<typeof BaseAddon>>((
   {

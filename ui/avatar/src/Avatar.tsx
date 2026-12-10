@@ -1,5 +1,7 @@
-import styled     from '@emotion/styled'
-import { layout } from 'styled-system'
+import type { theme as serenityTheme } from '@ui/theme'
+
+import styled                          from '@emotion/styled'
+import { layout }                      from 'styled-system'
 
 interface AvatarProps {
   color?: string
@@ -9,8 +11,12 @@ interface AvatarProps {
 }
 
 const StyledAvatar = styled.div<AvatarProps>(
-  ({ theme, color, src }: any) => ({
-    background: src ? `url(${src})` : theme.colors[color],
+  ({ theme: providedTheme, color, src }) => ({
+    background: src
+      ? `url(${src})`
+      : ((providedTheme as typeof serenityTheme).colors as Record<string, string> | undefined)?.[
+          color ?? 'alto'
+        ],
     borderRadius: '50%',
     backgroundPosition: 'center',
     backgroundRepeat: 'no-repeat',

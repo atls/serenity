@@ -1,18 +1,20 @@
-import styled       from '@emotion/styled'
-import React        from 'react'
+import type { theme as serenityTheme } from '@ui/theme'
 
-import { ChatIcon } from '@ui/icons'
+import styled                          from '@emotion/styled'
+import React                           from 'react'
+
+import { ChatIcon }                    from '@ui/icons'
 
 const StyledChatButton = styled.div<{ unread: boolean }>(
-  ({ theme, unread }: any) =>
+  ({ theme: providedTheme, unread }) =>
     ({
       width: 56,
       height: 56,
-      background: theme.colors.white,
+      background: (providedTheme as Partial<typeof serenityTheme>).colors?.white,
       boxSizing: 'border-box',
       borderRadius: '50%',
-      boxShadow: theme.shadows.woodsmoke,
-      border: theme.borders.codgray,
+      boxShadow: (providedTheme as Partial<typeof serenityTheme>).shadows?.woodsmoke,
+      border: (providedTheme as Partial<typeof serenityTheme>).borders?.codgray,
       zIndex: 9,
       display: 'flex',
       alignItems: 'center',
@@ -20,7 +22,7 @@ const StyledChatButton = styled.div<{ unread: boolean }>(
       cursor: 'pointer',
       position: 'relative',
       '&:hover': {
-        boxShadow: theme.shadows.codgray,
+        boxShadow: (providedTheme as Partial<typeof serenityTheme>).shadows?.codgray,
       },
       '&:active': {
         transform: 'scale(0.9)',
@@ -34,7 +36,7 @@ const StyledChatButton = styled.div<{ unread: boolean }>(
         width: '10px',
         height: '10px',
         borderRadius: '100%',
-        backgroundColor: theme.colors.chicago,
+        backgroundColor: (providedTheme as Partial<typeof serenityTheme>).colors?.chicago,
       },
     }) as const
 )

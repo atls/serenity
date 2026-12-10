@@ -1,11 +1,12 @@
-import type { ComponentProps } from 'react'
-import type { ComponentRef }   from 'react'
+import type { ComponentProps }         from 'react'
+import type { ComponentRef }           from 'react'
+import type { theme as serenityTheme } from '@ui/theme'
 
-import styled                  from '@emotion/styled'
-import { createElement }       from 'react'
-import { forwardRef }          from 'react'
-import { typography }          from 'styled-system'
-import { switchProp }          from 'styled-tools'
+import styled                          from '@emotion/styled'
+import { createElement }               from 'react'
+import { forwardRef }                  from 'react'
+import { typography }                  from 'styled-system'
+import { switchProp }                  from 'styled-tools'
 
 interface LabelProps {
   fontFamily?: string
@@ -14,14 +15,14 @@ interface LabelProps {
   size?: string
 }
 
-const color = switchProp('color', ({ theme }: any) => ({
+const colorStyles = switchProp('color', ({ theme }: { theme: typeof serenityTheme }) => ({
   black: {
     background: theme.colors.black,
     color: theme.colors.white,
   },
 }))
 
-const size = switchProp('size', () => ({
+const sizeStyles = switchProp('size', () => ({
   normal: {
     borderRadius: 6,
     height: 32,
@@ -45,8 +46,8 @@ const BaseLabel = styled.div<LabelProps>(
     whiteSpace: 'nowrap' as const,
   }),
   typography,
-  color,
-  size
+  colorStyles,
+  sizeStyles
 )
 
 const Label = forwardRef<ComponentRef<typeof BaseLabel>, ComponentProps<typeof BaseLabel>>((
