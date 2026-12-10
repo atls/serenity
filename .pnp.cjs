@@ -1879,23 +1879,6 @@ const RAW_RUNTIME_STATE =
           "rxjs"\
         ],\
         "linkType": "HARD"\
-      }],\
-      ["virtual:c293e08bde02a552fc3b6a13577183e4f08c15c110cac7696443dcc705a2397fa9844a8d99a9a2835cdec7120c93a7a2766dd2e5a181d70987841a1f3ffa1cc4#npm:0.1.36", {\
-        "packageLocation": "./.yarn/__virtual__/@atls-nestjs-map-errors-interceptor-virtual-5527f608cc/2/.yarn/berry/cache/@atls-nestjs-map-errors-interceptor-npm-0.1.36-067e65c328-10.zip/node_modules/@atls/nestjs-map-errors-interceptor/",\
-        "packageDependencies": [\
-          ["@atls/nestjs-map-errors-interceptor", "virtual:c293e08bde02a552fc3b6a13577183e4f08c15c110cac7696443dcc705a2397fa9844a8d99a9a2835cdec7120c93a7a2766dd2e5a181d70987841a1f3ffa1cc4#npm:0.1.36"],\
-          ["@nestjs/common", "virtual:dca7c14921d93eb80522464133521a1a8a99162f06fb3083c224a6e954ad112135d3ee25e090970f1e405f1924998797e22214b897ece4742675d61bd54e6eec#npm:11.1.27"],\
-          ["@types/nestjs__common", null],\
-          ["@types/rxjs", null],\
-          ["rxjs", "npm:7.8.2"]\
-        ],\
-        "packagePeers": [\
-          "@nestjs/common",\
-          "@types/nestjs__common",\
-          "@types/rxjs",\
-          "rxjs"\
-        ],\
-        "linkType": "HARD"\
       }]\
     ]],\
     ["@atls/nestjs-mikro-orm-config", [\
@@ -9163,7 +9146,7 @@ const RAW_RUNTIME_STATE =
           ["pg-cursor", "virtual:f51143649cb245901a77a739795a76e0003a2e0f797bc7cb0917ae694160a7980cfae71721e19c7285ea68adff30efca2593b100529e23170b8a04d32ca4b51a#npm:2.22.1"],\
           ["postgres-array", "npm:3.0.4"],\
           ["postgres-date", "npm:2.1.0"],\
-          ["postgres-interval", "npm:4.1.0"]\
+          ["postgres-interval", "npm:4.1.1"]\
         ],\
         "packagePeers": [\
           "@mikro-orm/core",\
@@ -18943,7 +18926,6 @@ const RAW_RUNTIME_STATE =
       ["workspace:search/service", {\
         "packageLocation": "./search/service/",\
         "packageDependencies": [\
-          ["@atls/nestjs-map-errors-interceptor", "virtual:c293e08bde02a552fc3b6a13577183e4f08c15c110cac7696443dcc705a2397fa9844a8d99a9a2835cdec7120c93a7a2766dd2e5a181d70987841a1f3ffa1cc4#npm:0.1.36"],\
           ["@collaboration/domain", "virtual:ad7fc95f1857b2dbb0987f2aeb3385037a058e90f110b353467bdd7896524b08e1bfa68a87bb5fe2588e12475ee427f5a741473eca9d03a7e1b0ee516f25706c#workspace:collaboration/domain"],\
           ["@elastic/elasticsearch", "npm:7.17.14"],\
           ["@grpc/grpc-js", "npm:1.14.7"],\
@@ -37247,10 +37229,10 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "HARD"\
       }],\
-      ["npm:4.1.0", {\
-        "packageLocation": "../.yarn/berry/cache/postgres-interval-npm-4.1.0-dfa5e70413-10.zip/node_modules/postgres-interval/",\
+      ["npm:4.1.1", {\
+        "packageLocation": "../.yarn/berry/cache/postgres-interval-npm-4.1.1-5b52fcacee-10.zip/node_modules/postgres-interval/",\
         "packageDependencies": [\
-          ["postgres-interval", "npm:4.1.0"]\
+          ["postgres-interval", "npm:4.1.1"]\
         ],\
         "linkType": "HARD"\
       }]\

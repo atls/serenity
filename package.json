@@ -34,6 +34,7 @@
     "grpc@npm:^1.18.0": "npm:@grpc/grpc-js@1.5.3",
     "next@npm:16.5.1": "patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch",
     "pino": "6.13.4",
+    "postgres-interval@npm:4.1.0": "4.1.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-intl": "12.2.3",
