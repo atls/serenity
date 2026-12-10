@@ -1,14 +1,15 @@
 import { Controller }      from '@nestjs/common'
+import { Inject }          from '@nestjs/common'
+import { GrpcMethod }      from '@nestjs/microservices'
 
 import { ActivityService } from '@hits/queries'
-import { GrpcMethod }      from '@nestjs/microservices'
 
 @Controller()
 export class ActivityQueriesController {
-  constructor(private readonly activityService: ActivityService) {}
+  constructor(@Inject(ActivityService) private readonly activityService: ActivityService) {}
 
   @GrpcMethod('HitsService', 'getActivities')
-  getActivities({ filters }) {
+  getActivities({ filters }: { filters?: { id?: string[] } }) {
     return this.activityService.findAll(filters)
   }
 }

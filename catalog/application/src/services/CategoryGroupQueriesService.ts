@@ -1,40 +1,30 @@
-import { Injectable }       from '@nestjs/common'
-import { Brackets }         from 'typeorm'
-import { Repository }       from 'typeorm'
+import type { PostgreSqlDriver } from '@mikro-orm/postgresql'
 
-import { CategoryGroup }    from '@catalog/persistence'
-import { InjectRepository } from '@nestjs/typeorm'
+import { MikroORM }              from '@mikro-orm/core'
+import { Inject }                from '@nestjs/common'
+import { Injectable }            from '@nestjs/common'
+
+import { CategoryGroup }         from '@catalog/persistence'
 
 @Injectable()
 export class CategoryGroupQueriesService {
-  constructor(
-    @InjectRepository(CategoryGroup)
-    private readonly categoryGroupRepository: Repository<CategoryGroup>
-  ) {}
+  constructor(@Inject(MikroORM) private readonly orm: MikroORM<PostgreSqlDriver>) {}
 
-  async findAll(filters: any = {}): Promise<any> {
-    const qb = await this.categoryGroupRepository
-      .createQueryBuilder('group')
-      .leftJoinAndSelect('group.children', 'children')
-
-    if (filters.search) {
-      const common = `%${filters.search}%`
-
-      qb.andWhere(
-        new Brackets((searchQb) =>
-          searchQb
-            .where('group.name ILIKE :common', { common })
-            .orWhere('children.name ILIKE :common', { common }))
-      )
+  async findAll(filters?: { search?: string }) {
+    const query = this.orm.em
+      .fork()
+      .createQueryBuilder(CategoryGroup, 'g')
+      .leftJoinAndSelect('g.children', 'child')
+    if (filters?.search) {
+      const term = `%${filters.search}%`
+      query.where('g.name ilike ? or child.name ilike ?', [term, term])
     }
-
-    const rows = await qb.getMany()
-
-    return {
-      rows,
-      pageInfo: {
-        hasNext: false,
-      },
-    }
+    const groups = await query.getResultList()
+    const rows = groups.map(({ id, name, children }) => ({
+      id,
+      name,
+      children: children.getItems(),
+    }))
+    return { rows, pageInfo: { hasNext: false } }
   }
 }

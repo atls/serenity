@@ -1,59 +1,41 @@
+import { MikroORM }         from '@mikro-orm/core'
+import { Inject }           from '@nestjs/common'
 import { Injectable }       from '@nestjs/common'
-import { Repository }       from 'typeorm'
 
 import { Reply }            from '@collaboration/persistence'
-import { InjectRepository } from '@nestjs/typeorm'
 
-import { FindAllResponse }  from '../interfaces/index.js'
+import { discussionResult } from './discussion-result.js'
 
 @Injectable()
 export class ReplyQueriesService {
-  constructor(
-    @InjectRepository(Reply)
-    private readonly replyRepository: Repository<Reply>
-  ) {}
-
-  async findAll(pager?: any, filters?: any): Promise<FindAllResponse<Reply>> {
-    const qb = await this.replyRepository
-      .createQueryBuilder('reply')
-      .leftJoinAndSelect('reply.discussion', 'discussion')
-      .leftJoinAndSelect('discussion.messages', 'messages')
-
-    if (filters) {
-      if (filters.id && filters.id.length > 0) {
-        qb.andWhere('reply.id IN (:...id)', { id: filters.id })
-      }
-
-      if (filters.projectId && filters.projectId.length > 0) {
-        qb.andWhere('reply.projectId IN (:...projectId)', {
-          projectId: filters.projectId,
-        })
-      }
-
-      if (filters.specialistId && filters.specialistId.length > 0) {
-        qb.andWhere('reply.specialistId IN (:...specialistId)', {
-          specialistId: filters.specialistId,
-        })
-      }
-    }
-
-    if (pager) {
-      qb.skip(pager.offset || 0).take((pager.take || 25) + 1)
-    }
-
-    const rows = await qb.getMany()
-
-    return {
-      rows,
-      pageInfo: {
-        hasNext: qb.expressionMap.take ? rows.length >= qb.expressionMap.take : false,
-      },
-    }
+  constructor(@Inject(MikroORM) private readonly orm: MikroORM) {}
+  async findAll(
+    pager?: { offset?: number; take?: number } | null,
+    filters?: { id?: string[]; projectId?: string[]; specialistId?: string[] }
+  ) {
+    const records = await this.orm.em
+      .fork()
+      .find(
+        Reply,
+        {
+          ...(filters?.id?.length ? { id: { $in: filters.id } } : {}),
+          ...(filters?.projectId?.length ? { projectId: { $in: filters.projectId } } : {}),
+          ...(filters?.specialistId?.length ? { specialistId: { $in: filters.specialistId } } : {}),
+        },
+        {
+          ...(pager ? { offset: pager.offset || 0, limit: (pager.take || 25) + 1 } : {}),
+          populate: ['discussion.messages'],
+        }
+      )
+    const rows = records.map((row) => ({
+      ...row,
+      discussionId: row.discussionId,
+      discussion: discussionResult(row.discussion),
+    }))
+    return { rows, pageInfo: { hasNext: pager ? rows.length > (pager.take || 25) : false } }
   }
-
-  async findOne(id) {
-    const { rows } = await this.findAll({ take: 1, offset: 0 }, { id: [id] })
-
-    return rows[0]
+  async findOne(id: string) {
+    const result = await this.findAll({ take: 1, offset: 0 }, { id: [id] })
+    return result.rows[0]
   }
 }

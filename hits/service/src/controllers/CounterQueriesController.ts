@@ -1,14 +1,15 @@
 import { Controller }     from '@nestjs/common'
+import { Inject }         from '@nestjs/common'
+import { GrpcMethod }     from '@nestjs/microservices'
 
 import { CounterService } from '@hits/queries'
-import { GrpcMethod }     from '@nestjs/microservices'
 
 @Controller()
 export class CounterQueriesController {
-  constructor(private readonly counterService: CounterService) {}
+  constructor(@Inject(CounterService) private readonly counterService: CounterService) {}
 
   @GrpcMethod('HitsService', 'getCounters')
-  getCounters({ filters }) {
+  getCounters({ filters }: { filters?: { id?: string[] } }) {
     return this.counterService.findAll(filters)
   }
 }

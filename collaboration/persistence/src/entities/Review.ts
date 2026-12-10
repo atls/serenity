@@ -1,38 +1,42 @@
-import { Column }           from 'typeorm'
-import { CreateDateColumn } from 'typeorm'
-import { Entity }           from 'typeorm'
-import { PrimaryColumn }    from 'typeorm'
-import { UpdateDateColumn } from 'typeorm'
+import { EntitySchema } from '@mikro-orm/core'
 
-@Entity()
 export class Review {
-  @PrimaryColumn('uuid')
-  id: string
-
-  @Column({ default: 0 })
-  version: number = 0
-
-  @Column()
-  projectId: string
-
-  @Column()
-  replyId: string
-
-  @Column()
-  customerId: string
-
-  @Column()
-  specialistId: string
-
-  @Column()
-  rating: number
-
-  @Column()
-  comment: string
-
-  @CreateDateColumn()
-  createdAt: Date
-
-  @UpdateDateColumn()
-  updatedAt: Date
+  id!: string
+  version = 0
+  projectId!: string
+  replyId!: string
+  customerId!: string
+  specialistId!: string
+  rating!: number
+  comment!: string
+  createdAt = new Date()
+  updatedAt = new Date()
 }
+
+export const reviewSchema = new EntitySchema<Review>({
+  class: Review,
+  tableName: 'review',
+  properties: {
+    id: { type: 'uuid', primary: true },
+    version: { type: 'integer', default: 0 },
+    projectId: { type: 'string', columnType: 'character varying', fieldName: 'projectId' },
+    replyId: { type: 'string', columnType: 'character varying', fieldName: 'replyId' },
+    customerId: { type: 'string', columnType: 'character varying', fieldName: 'customerId' },
+    specialistId: { type: 'string', columnType: 'character varying', fieldName: 'specialistId' },
+    rating: { type: 'integer' },
+    comment: { type: 'string', columnType: 'character varying' },
+    createdAt: {
+      type: 'datetime',
+      columnType: 'timestamp',
+      fieldName: 'createdAt',
+      defaultRaw: 'now()',
+    },
+    updatedAt: {
+      type: 'datetime',
+      columnType: 'timestamp',
+      fieldName: 'updatedAt',
+      defaultRaw: 'now()',
+      onUpdate: () => new Date(),
+    },
+  },
+})

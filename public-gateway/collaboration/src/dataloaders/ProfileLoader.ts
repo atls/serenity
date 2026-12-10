@@ -1,11 +1,12 @@
+import type { ClientGrpc }  from '@nestjs/microservices'
+
+import { NestDataLoader }   from '@atls/nestjs-dataloader'
 import { Injectable }       from '@nestjs/common'
 import { OnModuleInit }     from '@nestjs/common'
+import { Client }           from '@nestjs/microservices'
 import { map }              from 'rxjs'
 import DataLoader           from 'dataloader'
 
-import { NestDataLoader }   from '@atls/nestjs-dataloader'
-import { Client }           from '@nestjs/microservices'
-import { ClientGrpc }       from '@nestjs/microservices'
 import { clientOptions }    from '@protos/identity'
 import { identity }         from '@protos/interfaces'
 
@@ -25,7 +26,9 @@ export class ProfileLoader implements NestDataLoader, OnModuleInit {
   getProfiles(id: string[]) {
     return this.identityService
       .getUsers({ filters: { id } })
-      .pipe(map((data) => orderResultByKey(id, (data as any).rows).map((row) => row && row.profile)))
+      .pipe(
+        map((data) => orderResultByKey(id, (data as any).rows).map((row) => row && row.profile))
+      )
       .toPromise()
   }
 

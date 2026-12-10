@@ -1,18 +1,13 @@
-import { Injectable }       from '@nestjs/common'
-import { Repository }       from 'typeorm'
+import { Injectable }        from '@nestjs/common'
 
-import { Sending }          from '@mailer/db'
-import { InjectRepository } from '@nestjs/typeorm'
+import { Sending }           from '@mailer/db'
+import { SendingRepository } from '@mailer/db'
 
 @Injectable()
 export class MailerService {
-  constructor(
-    @InjectRepository(Sending)
-    private readonly sendingRepository: Repository<Sending>
-  ) {}
+  constructor(private readonly sendingRepository: SendingRepository) {}
 
-  findSending(id: string): Promise<Sending> {
-    // @ts-ignore
+  async findSending(id: string): Promise<Sending> {
     return this.sendingRepository.findOne(id)
   }
 }

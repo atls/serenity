@@ -1,31 +1,37 @@
-import { Column }           from 'typeorm'
-import { CreateDateColumn } from 'typeorm'
-import { Entity }           from 'typeorm'
-import { Index }            from 'typeorm'
-import { PrimaryColumn }    from 'typeorm'
-import { UpdateDateColumn } from 'typeorm'
+import { EntitySchema } from '@mikro-orm/core'
 
-@Entity()
-@Index(['customerId', 'specialistId'], { unique: true })
 export class Chat {
-  @PrimaryColumn('uuid')
-  id: string
-
-  @Column({ default: 0 })
-  version: number = 0
-
-  @Column()
-  customerId: string
-
-  @Column()
-  specialistId: string
-
-  @Column()
-  discussionId: string
-
-  @CreateDateColumn()
-  createdAt: Date
-
-  @UpdateDateColumn()
-  updatedAt: Date
+  id!: string
+  version = 0
+  customerId!: string
+  specialistId!: string
+  discussionId!: string
+  createdAt = new Date()
+  updatedAt = new Date()
 }
+
+export const chatSchema = new EntitySchema<Chat>({
+  class: Chat,
+  tableName: 'chat',
+  uniques: [{ name: 'IDX_c4a38c3ae146ecc147b34cdd58', properties: ['customerId', 'specialistId'] }],
+  properties: {
+    id: { type: 'uuid', primary: true },
+    version: { type: 'integer', default: 0 },
+    customerId: { type: 'string', columnType: 'character varying', fieldName: 'customerId' },
+    specialistId: { type: 'string', columnType: 'character varying', fieldName: 'specialistId' },
+    discussionId: { type: 'string', columnType: 'character varying', fieldName: 'discussionId' },
+    createdAt: {
+      type: 'datetime',
+      columnType: 'timestamp',
+      fieldName: 'createdAt',
+      defaultRaw: 'now()',
+    },
+    updatedAt: {
+      type: 'datetime',
+      columnType: 'timestamp',
+      fieldName: 'updatedAt',
+      defaultRaw: 'now()',
+      onUpdate: () => new Date(),
+    },
+  },
+})

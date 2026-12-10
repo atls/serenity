@@ -1,8 +1,10 @@
-import { Injectable } from '@nestjs/common'
+import type { Portfolio } from '@portfolio/domain'
+
+import { Injectable }     from '@nestjs/common'
 
 @Injectable()
 export class DomainEventPublisher {
-  publish(): Promise<void> {
+  publish(_event: ReturnType<Portfolio['pullDomainEvents']>[number]): Promise<void> {
     return Promise.resolve()
   }
 }

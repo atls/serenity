@@ -1,3 +1,4 @@
+import { Inject }                   from '@nestjs/common'
 import { Injectable }               from '@nestjs/common'
 
 import { Address }                  from '@collaboration/domain'
@@ -14,11 +15,11 @@ import { ProjectIdService }         from './ProjectIdService.js'
 @Injectable()
 export class CustomerService {
   constructor(
-    private readonly customerRepository: CustomerEntityRepository,
-    private readonly projectRepository: ProjectEntityRepository,
-    private readonly replyRepository: ReplyEntityRepository,
-    private readonly reviewRepository: ReviewEntityRepository,
-    private readonly projectIdService: ProjectIdService
+    @Inject(CustomerEntityRepository) private readonly customerRepository: CustomerEntityRepository,
+    @Inject(ProjectEntityRepository) private readonly projectRepository: ProjectEntityRepository,
+    @Inject(ReplyEntityRepository) private readonly replyRepository: ReplyEntityRepository,
+    @Inject(ReviewEntityRepository) private readonly reviewRepository: ReviewEntityRepository,
+    @Inject(ProjectIdService) private readonly projectIdService: ProjectIdService
   ) {}
 
   async createProject(command: CreateProjectCommand): Promise<any> {

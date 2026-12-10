@@ -29,7 +29,6 @@
   },
   "resolutions": {
     "next@npm:16.5.1": "patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch",
-    "@nestjs/terminus": "11.1.1",
     "@types/jest": "^26.0.23",
     "@types/node": "24.19.4",
     "@types/react": "19.3.3",
@@ -43,7 +42,6 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-intl": "12.2.3",
-    "typeorm": "1.0.0",
     "typescript": "5.9.3",
     "@types/redis@npm:*": "2.8.32"
   },

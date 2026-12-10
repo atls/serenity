@@ -1,96 +1,58 @@
+import { MikroORM }         from '@mikro-orm/core'
+import { Inject }           from '@nestjs/common'
 import { Injectable }       from '@nestjs/common'
-import { Repository }       from 'typeorm'
 
-import { Chat }             from '@collaboration/persistence'
 import { Discussion }       from '@collaboration/persistence'
-import { InjectRepository } from '@nestjs/typeorm'
+import { Chat }             from '@collaboration/persistence'
 
-import { FindAllResponse }  from '../interfaces/index.js'
+import { discussionResult } from './discussion-result.js'
 
 @Injectable()
 export class DiscussionQueriesService {
-  constructor(
-    @InjectRepository(Discussion)
-    private readonly discussionRepository: Repository<Discussion>,
-    @InjectRepository(Chat)
-    private readonly chatRepository: Repository<Chat>
-  ) {}
-
-  async findAll(pager?: any, filters?: any): Promise<FindAllResponse<Discussion>> {
-    const qb = await this.discussionRepository
-      .createQueryBuilder('discussion')
-      .leftJoinAndSelect('discussion.messages', 'messages')
-
-    if (filters) {
-      if (filters.id && filters.id.length > 0) {
-        qb.andWhere('discussion.id IN (:...id)', { id: filters.id })
-      }
-
-      if (filters.customerId && filters.customerId.length > 0) {
-        qb.andWhere('discussion.customerId IN (:...customerId)', {
-          customerId: filters.customerId,
-        })
-      }
-
-      if (filters.specialistId && filters.specialistId.length > 0) {
-        qb.andWhere('discussion.specialistId IN (:...specialistId)', {
-          specialistId: filters.specialistId,
-        })
-      }
-    }
-
-    if (pager) {
-      qb.skip(pager.offset || 0).take((pager.take || 25) + 1)
-    }
-
-    const rows = await qb.getMany()
-
-    return {
-      rows,
-      pageInfo: {
-        hasNext: qb.expressionMap.take ? rows.length >= qb.expressionMap.take : false,
-      },
-    }
+  constructor(@Inject(MikroORM) private readonly orm: MikroORM) {}
+  async findAll(
+    pager?: { offset?: number; take?: number } | null,
+    filters?: { id?: string[]; customerId?: string[]; specialistId?: string[] }
+  ) {
+    const records = await this.orm.em
+      .fork()
+      .find(
+        Discussion,
+        {
+          ...(filters?.id?.length ? { id: { $in: filters.id } } : {}),
+          ...(filters?.customerId?.length ? { customerId: { $in: filters.customerId } } : {}),
+          ...(filters?.specialistId?.length ? { specialistId: { $in: filters.specialistId } } : {}),
+        },
+        {
+          ...(pager ? { offset: pager.offset || 0, limit: (pager.take || 25) + 1 } : {}),
+          populate: ['messages'],
+        }
+      )
+    const rows = records.map(discussionResult)
+    return { rows, pageInfo: { hasNext: pager ? rows.length > (pager.take || 25) : false } }
   }
-
-  async findChatAll(pager?: any, filters?: any): Promise<FindAllResponse<Discussion>> {
-    const qb = await this.chatRepository.createQueryBuilder('chat')
-
-    if (filters) {
-      if (filters.id && filters.id.length > 0) {
-        qb.andWhere('chat.id IN (:...id)', { id: filters.id })
-      }
-
-      if (filters.customerId && filters.customerId.length > 0) {
-        qb.andWhere('chat.customerId IN (:...customerId)', {
-          customerId: filters.customerId,
-        })
-      }
-
-      if (filters.specialistId && filters.specialistId.length > 0) {
-        qb.andWhere('chat.specialistId IN (:...specialistId)', {
-          specialistId: filters.specialistId,
-        })
-      }
-    }
-
-    if (pager) {
-      qb.skip(pager.offset || 0).take((pager.take || 25) + 1)
-    }
-
-    const chats = await qb.getMany()
-
-    const rows = await this.discussionRepository
-      .createQueryBuilder('discussion')
-      .leftJoinAndSelect('discussion.messages', 'messages')
-      .where('discussion.id IN (:...id)', { id: chats.map((chat) => chat.discussionId) })
-      .getMany()
-
-    return {
-      rows,
-      pageInfo: {
-        hasNext: qb.expressionMap.take ? rows.length >= qb.expressionMap.take : false,
+  async findChatAll(
+    pager?: { offset?: number; take?: number } | null,
+    filters?: { id?: string[]; customerId?: string[]; specialistId?: string[] }
+  ) {
+    const em = this.orm.em.fork()
+    const chats = await em.find(
+      Chat,
+      {
+        ...(filters?.id?.length ? { id: { $in: filters.id } } : {}),
+        ...(filters?.customerId?.length ? { customerId: { $in: filters.customerId } } : {}),
+        ...(filters?.specialistId?.length ? { specialistId: { $in: filters.specialistId } } : {}),
       },
-    }
+      { ...(pager ? { offset: pager.offset || 0, limit: (pager.take || 25) + 1 } : {}) }
+    )
+    const threads = chats.length
+      ? await em.find(
+          Discussion,
+          { id: { $in: chats.map((chat) => chat.discussionId) } },
+          { populate: ['messages'] }
+        )
+      : []
+    const rows = threads.map(discussionResult)
+    return { rows, pageInfo: { hasNext: pager ? rows.length > (pager.take || 25) : false } }
   }
 }

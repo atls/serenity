@@ -1,3 +1,4 @@
+import { Inject }                     from '@nestjs/common'
 import { Injectable }                 from '@nestjs/common'
 
 import { Company }                    from '@collaboration/domain'
@@ -11,7 +12,10 @@ import { UpdateSpecialistCommand }    from '../commands/index.js'
 
 @Injectable()
 export class SpecialistService {
-  constructor(private readonly specialistRepository: SpecialistEntityRepository) {}
+  constructor(
+    @Inject(SpecialistEntityRepository)
+    private readonly specialistRepository: SpecialistEntityRepository
+  ) {}
 
   async update(command: UpdateSpecialistCommand): Promise<any> {
     const specialist = await this.specialistRepository.getById(command.id)

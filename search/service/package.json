@@ -12,25 +12,27 @@
   "dependencies": {
     "@atls/nestjs-map-errors-interceptor": "^0.1.36",
     "@collaboration/domain": "0.0.1",
-    "@elastic/elasticsearch": "7.5.0",
-    "@godaddy/terminus": "4.3.1",
+    "@elastic/elasticsearch": "7.17.14",
+    "@grpc/grpc-js": "1.14.7",
+    "@grpc/proto-loader": "0.8.1",
     "@nestjs/common": "11.1.27",
     "@nestjs/core": "11.1.27",
     "@nestjs/elasticsearch": "11.1.0",
     "@nestjs/microservices": "11.1.27",
+    "@nestjs/platform-express": "11.1.27",
     "@nestjs/terminus": "11.1.1",
     "@protos/catalog": "0.1.1",
     "@protos/collaboration": "0.0.1",
     "@protos/interfaces": "0.1.1",
     "@protos/search": "0.0.0",
+    "amqp-connection-manager": "5.0.1",
     "amqplib": "^0.9.1",
-    "reflect-metadata": "0.1.13",
-    "rxjs": "6.5.3"
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2"
   },
   "devDependencies": {
     "@protos/common": "workspace:^",
     "@types/amqplib": "^0",
-    "@types/elasticsearch": "5.0.36",
     "@types/node": "12.12.14",
     "typescript": "5.9.3"
   }

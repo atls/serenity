@@ -1,18 +1,18 @@
-import { TypeOrmModuleOptions } from '@nestjs/typeorm'
+import { MikroORMConfigModule }    from '@atls/nestjs-mikro-orm-config'
+import { PostgreSqlDriver }        from '@mikro-orm/postgresql'
 
-import * as entities            from './entities/index.js'
-import * as migrations          from './migrations/index.js'
+import { Migration20261209000001 } from './migrations/Migration20261209000001.js'
 
-const config: TypeOrmModuleOptions = {
-  type: 'postgres',
-  uuidExtension: 'pgcrypto',
-  host: process.env.DB_HOST || 'db',
-  database: process.env.DB_NAME || 'db',
-  username: process.env.DB_USERNAME || 'postgres',
-  password: process.env.DB_PASSWORD || 'password',
-  migrations: Object.values(migrations),
-  entities: Object.values(entities),
-  migrationsRun: true,
-}
+export const createCatalogDatabaseConfig = (env: Readonly<Record<string, string | undefined>>) =>
+  MikroORMConfigModule.register({
+    driver: PostgreSqlDriver,
+    host: env.DB_HOST || 'db',
+    port: Number(env.DB_PORT || 5432),
+    database: env.DB_NAME || 'db',
+    username: env.DB_USERNAME || 'postgres',
+    password: env.DB_PASSWORD || 'password',
+    migrationsTableName: 'catalog_mikro_orm_migrations',
+    migrationsList: { Migration20261209000001 },
+  })
 
-export default config
+export const catalogDatabaseConfig = createCatalogDatabaseConfig(process.env)

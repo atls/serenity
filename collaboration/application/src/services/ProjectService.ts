@@ -1,3 +1,4 @@
+import { Inject }                     from '@nestjs/common'
 import { Injectable }                 from '@nestjs/common'
 
 import { Address }                    from '@collaboration/domain'
@@ -19,12 +20,14 @@ import { UpdateProjectCommand }       from '../commands/index.js'
 @Injectable()
 export class ProjectService {
   constructor(
-    private readonly projectRepository: ProjectEntityRepository,
+    @Inject(ProjectEntityRepository) private readonly projectRepository: ProjectEntityRepository,
+    @Inject(SpecialistEntityRepository)
     private readonly specialistRepository: SpecialistEntityRepository,
-    private readonly customerRepository: CustomerEntityRepository,
-    private readonly messageRepository: MessageEntityRepository,
+    @Inject(CustomerEntityRepository) private readonly customerRepository: CustomerEntityRepository,
+    @Inject(MessageEntityRepository) private readonly messageRepository: MessageEntityRepository,
+    @Inject(DiscussionEntityRepository)
     private readonly discussionRepository: DiscussionEntityRepository,
-    private readonly replyRepository: ReplyEntityRepository
+    @Inject(ReplyEntityRepository) private readonly replyRepository: ReplyEntityRepository
   ) {}
 
   async update(command: UpdateProjectCommand): Promise<any> {

@@ -1,46 +1,41 @@
-/* eslint-disable no-underscore-dangle */
-import { Column }           from 'typeorm'
-import { CreateDateColumn } from 'typeorm'
-import { Entity }           from 'typeorm'
-import { JoinColumn }       from 'typeorm'
-import { ManyToOne }        from 'typeorm'
-import { PrimaryColumn }    from 'typeorm'
-import { UpdateDateColumn } from 'typeorm'
+import { EntitySchema }  from '@mikro-orm/core'
 
-import { CategoryGroup }    from './CategoryGroup.js'
+import { CategoryGroup } from './CategoryGroup.js'
 
-@Entity()
 export class Category {
-  @PrimaryColumn('uuid')
-  id: string
-
-  @Column({ default: 0 })
-  version: number = 0
-
-  @Column()
-  name: string
-
-  @ManyToOne((type) => CategoryGroup)
-  @JoinColumn()
-  group: CategoryGroup | string
-
-  @CreateDateColumn()
-  createdAt: Date
-
-  @UpdateDateColumn()
-  updatedAt: Date
-
-  private _groupId: string
-
-  set groupId(groupId) {
-    if (!this.group) {
-      this.group = groupId
-    }
-
-    this._groupId = groupId
-  }
-
-  get groupId() {
-    return this._groupId
-  }
+  id!: string
+  name!: string
+  group!: CategoryGroup | null
+  version = 0
+  createdAt = new Date()
+  updatedAt = new Date()
 }
+
+export const categorySchema = new EntitySchema<Category>({
+  class: Category,
+  tableName: 'category',
+  properties: {
+    id: { type: 'uuid', primary: true },
+    name: { type: 'string', columnType: 'character varying' },
+    group: {
+      kind: 'm:1',
+      entity: () => CategoryGroup,
+      fieldName: 'groupId',
+      nullable: true,
+    },
+    version: { type: 'integer', default: 0 },
+    createdAt: {
+      type: 'datetime',
+      columnType: 'timestamp',
+      fieldName: 'createdAt',
+      defaultRaw: 'now()',
+    },
+    updatedAt: {
+      type: 'datetime',
+      columnType: 'timestamp',
+      fieldName: 'updatedAt',
+      defaultRaw: 'now()',
+      onUpdate: () => new Date(),
+    },
+  },
+})

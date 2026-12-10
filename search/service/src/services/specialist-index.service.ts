@@ -1,10 +1,14 @@
+import type { OnModuleInit }    from '@nestjs/common'
+
+import { Inject }               from '@nestjs/common'
 import { Injectable }           from '@nestjs/common'
-import { OnModuleInit }         from '@nestjs/common'
 import { ElasticsearchService } from '@nestjs/elasticsearch'
 
 @Injectable()
 export class SpecialistIndexService implements OnModuleInit {
-  constructor(private readonly elasticsearchService: ElasticsearchService) {}
+  constructor(
+    @Inject(ElasticsearchService) private readonly elasticsearchService: ElasticsearchService
+  ) {}
 
   async onModuleInit() {
     await this.createIndex()
@@ -27,22 +31,20 @@ export class SpecialistIndexService implements OnModuleInit {
     const mapping = {
       properties: {
         description: {
-          type: 'text',
+          type: 'text' as const,
         },
         specialisation: {
-          type: 'text',
+          type: 'text' as const,
         },
         specialisationId: {
-          type: 'text',
+          type: 'text' as const,
         },
       },
     }
 
     await client.indices.putMapping({
       index: 'specialists',
-      type: 'ciphertrick',
       body: mapping,
-      includeTypeName: true,
-    } as any)
+    })
   }
 }
