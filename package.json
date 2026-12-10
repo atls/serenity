@@ -43,7 +43,6 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-intl": "12.2.3",
-    "typeorm": "1.0.0",
     "typescript": "5.9.3",
     "@types/redis@npm:*": "2.8.32"
   },
