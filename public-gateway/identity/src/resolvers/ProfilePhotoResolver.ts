@@ -20,10 +20,6 @@ export class ProfilePhotoResolver implements OnModuleInit {
 
   private filesService: files.FilesService
 
-  onModuleInit() {
-    this.filesService = this.client.getService<files.FilesService>('FilesService')
-  }
-
   @ResolveField()
   photo(profile: any) {
     if (!profile.photo?.id) {
@@ -33,5 +29,9 @@ export class ProfilePhotoResolver implements OnModuleInit {
     return this.filesService
       .getFiles({ filters: { id: [profile.photo.id] } })
       .pipe(map((data) => (data as any).rows[0]))
+  }
+
+  onModuleInit() {
+    this.filesService = this.client.getService<files.FilesService>('FilesService')
   }
 }

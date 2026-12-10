@@ -28,14 +28,6 @@ export class DiscussionMutations implements OnModuleInit {
 
   private identityService: identity.IdentityService
 
-  onModuleInit() {
-    this.collaborationService =
-      this.client.getService<collaboration.CollaborationService>('CollaborationService')
-
-    this.identityService =
-      this.identityClient.getService<identity.IdentityService>('IdentityService')
-  }
-
   @Mutation((returns) => AddDiscussionMessageResponse)
   async addDiscussionMessage(
     @Args('input')
@@ -63,5 +55,13 @@ export class DiscussionMutations implements OnModuleInit {
     }
 
     return this.collaborationService.addDiscussionMessage(params)
+  }
+
+  onModuleInit() {
+    this.collaborationService =
+      this.client.getService<collaboration.CollaborationService>('CollaborationService')
+
+    this.identityService =
+      this.identityClient.getService<identity.IdentityService>('IdentityService')
   }
 }

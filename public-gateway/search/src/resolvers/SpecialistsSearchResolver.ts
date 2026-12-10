@@ -29,15 +29,6 @@ export class SpecialistsSearchResolver implements OnModuleInit {
 
   private collaborationService: collaboration.CollaborationService
 
-  onModuleInit() {
-    this.searchService = this.searchClient.getService<search.SearchService>('SearchService')
-
-    this.collaborationService =
-      this.collaborationClient.getService<collaboration.CollaborationService>(
-        'CollaborationService'
-      )
-  }
-
   @ResolveField()
   async specialists(
     @Args('query')
@@ -71,5 +62,14 @@ export class SpecialistsSearchResolver implements OnModuleInit {
     )
 
     return { rows: rows ?? [] }
+  }
+
+  onModuleInit() {
+    this.searchService = this.searchClient.getService<search.SearchService>('SearchService')
+
+    this.collaborationService =
+      this.collaborationClient.getService<collaboration.CollaborationService>(
+        'CollaborationService'
+      )
   }
 }

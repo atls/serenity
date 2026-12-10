@@ -22,11 +22,6 @@ export class SpecialistMutations implements OnModuleInit {
 
   private collaborationService: collaboration.CollaborationService
 
-  onModuleInit() {
-    this.collaborationService =
-      this.client.getService<collaboration.CollaborationService>('CollaborationService')
-  }
-
   @Mutation((returns) => UpdateSpecialistResponse)
   updateSpecialist(
     @Args('input')
@@ -46,5 +41,10 @@ export class SpecialistMutations implements OnModuleInit {
       ...input,
       specialistId,
     })
+  }
+
+  onModuleInit() {
+    this.collaborationService =
+      this.client.getService<collaboration.CollaborationService>('CollaborationService')
   }
 }

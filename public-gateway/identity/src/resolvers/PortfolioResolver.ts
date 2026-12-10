@@ -23,10 +23,6 @@ export class PortfolioResolver implements OnModuleInit {
 
   private portfolioService: portfolio.PortfolioService
 
-  onModuleInit() {
-    this.portfolioService = this.client.getService<portfolio.PortfolioService>('PortfolioService')
-  }
-
   @ResolveField()
   portfolio(
     @Root()
@@ -37,5 +33,9 @@ export class PortfolioResolver implements OnModuleInit {
     return this.portfolioService
       .getPortfolio({ filters: { userId: [user.id], id: id ? [id] : null } })
       .pipe(map((data: any) => data.rows))
+  }
+
+  onModuleInit() {
+    this.portfolioService = this.client.getService<portfolio.PortfolioService>('PortfolioService')
   }
 }

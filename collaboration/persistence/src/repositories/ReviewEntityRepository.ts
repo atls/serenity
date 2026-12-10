@@ -22,18 +22,6 @@ export class ReviewEntityRepository {
     return this.toAggregate(row)
   }
 
-  private toAggregate(row: Review): Aggregate {
-    return Object.assign(new Aggregate(row.id), {
-      version: row.version,
-      projectId: row.projectId,
-      replyId: row.replyId,
-      specialistId: row.specialistId,
-      customerId: row.customerId,
-      rating: row.rating,
-      comment: row.comment,
-    })
-  }
-
   async save(root: Aggregate): Promise<void> {
     const em = this.orm.em.fork()
     if (root.isDeleted()) {
@@ -56,5 +44,17 @@ export class ReviewEntityRepository {
       await previous
       await this.publisher.publish(event)
     }, Promise.resolve())
+  }
+
+  private toAggregate(row: Review): Aggregate {
+    return Object.assign(new Aggregate(row.id), {
+      version: row.version,
+      projectId: row.projectId,
+      replyId: row.replyId,
+      specialistId: row.specialistId,
+      customerId: row.customerId,
+      rating: row.rating,
+      comment: row.comment,
+    })
   }
 }

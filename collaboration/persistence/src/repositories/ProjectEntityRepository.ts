@@ -22,26 +22,6 @@ export class ProjectEntityRepository {
     return this.toAggregate(row)
   }
 
-  private toAggregate(row: Project): Aggregate {
-    return Object.assign(new Aggregate(row.id), {
-      version: row.version,
-      customerId: row.customerId,
-      name: row.name,
-      categoryId: row.categoryId,
-      budget: row.budget,
-      legalEntitiesOnly: row.legalEntitiesOnly,
-      beginningOfWork: row.beginningOfWork,
-      description: row.description,
-      photos: row.photos,
-      worksheet: row.worksheet,
-      status: row.status,
-      selectedReplyId: row.selectedReplyId,
-      replyCount: row.replyCount,
-      address: row.address,
-      publicationDate: row.publicationDate?.getTime() ?? null,
-    })
-  }
-
   async save(root: Aggregate): Promise<void> {
     const em = this.orm.em.fork()
     if (root.isDeleted()) {
@@ -72,5 +52,25 @@ export class ProjectEntityRepository {
       await previous
       await this.publisher.publish(event)
     }, Promise.resolve())
+  }
+
+  private toAggregate(row: Project): Aggregate {
+    return Object.assign(new Aggregate(row.id), {
+      version: row.version,
+      customerId: row.customerId,
+      name: row.name,
+      categoryId: row.categoryId,
+      budget: row.budget,
+      legalEntitiesOnly: row.legalEntitiesOnly,
+      beginningOfWork: row.beginningOfWork,
+      description: row.description,
+      photos: row.photos,
+      worksheet: row.worksheet,
+      status: row.status,
+      selectedReplyId: row.selectedReplyId,
+      replyCount: row.replyCount,
+      address: row.address,
+      publicationDate: row.publicationDate?.getTime() ?? null,
+    })
   }
 }

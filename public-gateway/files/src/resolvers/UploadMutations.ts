@@ -21,10 +21,6 @@ export class UploadMutations implements OnModuleInit {
 
   private fileService: files.FilesService
 
-  onModuleInit() {
-    this.fileService = this.client.getService<files.FilesService>('FilesService')
-  }
-
   @Mutation((returns) => CreateUploadResponse)
   createUpload(
     @Args('input')
@@ -39,5 +35,9 @@ export class UploadMutations implements OnModuleInit {
     input: ConfirmUploadInput
   ) {
     return this.fileService.confirmUpload(input)
+  }
+
+  onModuleInit() {
+    this.fileService = this.client.getService<files.FilesService>('FilesService')
   }
 }

@@ -26,11 +26,6 @@ export class ProjectMutations implements OnModuleInit {
 
   private collaborationService: collaboration.CollaborationService
 
-  onModuleInit() {
-    this.collaborationService =
-      this.client.getService<collaboration.CollaborationService>('CollaborationService')
-  }
-
   @Mutation((returns) => CreateProjectResponse)
   createProject(
     @Args('input')
@@ -65,5 +60,10 @@ export class ProjectMutations implements OnModuleInit {
     @Context('user') customerId: string
   ) {
     return this.collaborationService.completeProject({ ...input, customerId })
+  }
+
+  onModuleInit() {
+    this.collaborationService =
+      this.client.getService<collaboration.CollaborationService>('CollaborationService')
   }
 }

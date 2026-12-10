@@ -19,14 +19,14 @@ export class IdentityQueries implements OnModuleInit {
 
   private identityService: identity.IdentityService
 
-  onModuleInit() {
-    this.identityService = this.client.getService<identity.IdentityService>('IdentityService')
-  }
-
   @Query((returns) => User)
   me(@Context('user') user: string) {
     return this.identityService
       .getUsers({ filters: { id: [user] } })
       .pipe(map((data) => (data as any).rows[0]))
+  }
+
+  onModuleInit() {
+    this.identityService = this.client.getService<identity.IdentityService>('IdentityService')
   }
 }

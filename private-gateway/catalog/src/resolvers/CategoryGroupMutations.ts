@@ -24,10 +24,6 @@ export class CategoryGroupMutations implements OnModuleInit {
 
   private catalogService: catalog.CatalogService
 
-  onModuleInit() {
-    this.catalogService = this.client.getService<catalog.CatalogService>('CatalogService')
-  }
-
   @Mutation((returns) => CreateCategoryGroupResponse)
   createCategoryGroup(
     @Args('input', new ValidationPipe({ transform: true }))
@@ -50,5 +46,9 @@ export class CategoryGroupMutations implements OnModuleInit {
     input: DeleteCategoryGroupInput
   ) {
     return this.catalogService.deleteCategoryGroup(input)
+  }
+
+  onModuleInit() {
+    this.catalogService = this.client.getService<catalog.CatalogService>('CatalogService')
   }
 }

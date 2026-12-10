@@ -30,11 +30,6 @@ export class ReplyMutations implements OnModuleInit {
 
   private collaborationService: collaboration.CollaborationService
 
-  onModuleInit() {
-    this.collaborationService =
-      this.client.getService<collaboration.CollaborationService>('CollaborationService')
-  }
-
   @Mutation((returns) => AddProjectReplyResponse)
   addProjectReply(
     @Args('input')
@@ -93,5 +88,10 @@ export class ReplyMutations implements OnModuleInit {
     @Context('user') customerId: string
   ) {
     return this.collaborationService.chooseSpecialist({ ...input, customerId })
+  }
+
+  onModuleInit() {
+    this.collaborationService =
+      this.client.getService<collaboration.CollaborationService>('CollaborationService')
   }
 }

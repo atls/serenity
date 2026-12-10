@@ -20,11 +20,6 @@ export class MemberResolver {
 
   private collaborationService: collaboration.CollaborationService
 
-  onModuleInit() {
-    this.collaborationService =
-      this.client.getService<collaboration.CollaborationService>('CollaborationService')
-  }
-
   @ResolveField()
   member(
     @Root()
@@ -33,5 +28,10 @@ export class MemberResolver {
     return this.collaborationService
       .getSpecialists({ filters: { id: [user.id] } })
       .pipe(map((data: any) => data.rows[0]))
+  }
+
+  onModuleInit() {
+    this.collaborationService =
+      this.client.getService<collaboration.CollaborationService>('CollaborationService')
   }
 }

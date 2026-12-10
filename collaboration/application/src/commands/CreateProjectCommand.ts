@@ -15,15 +15,6 @@ export class CreateProjectCommand {
   categoryId: string
 
   @IsNotEmpty()
-  get category() {
-    return this.categoryId
-  }
-
-  description: string
-
-  photos: Array<string>
-
-  @IsNotEmpty()
   address: string
 
   @IsEnum(BeginningOfWork)
@@ -32,7 +23,16 @@ export class CreateProjectCommand {
   @Min(0)
   budget: number
 
+  description: string
+
+  photos: Array<string>
+
   legalEntitiesOnly: boolean
 
   worksheet: string
+
+  @IsNotEmpty()
+  get category() {
+    return this.categoryId
+  }
 }

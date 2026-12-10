@@ -27,15 +27,6 @@ export class ChatEntityRepository {
     return row ? this.toAggregate(row) : null
   }
 
-  private toAggregate(row: Chat): Aggregate {
-    return Object.assign(new Aggregate(row.id), {
-      version: row.version,
-      customerId: row.customerId,
-      specialistId: row.specialistId,
-      discussionId: row.discussionId,
-    })
-  }
-
   async save(root: Aggregate): Promise<void> {
     const em = this.orm.em.fork()
     if (root.isDeleted()) {
@@ -55,5 +46,14 @@ export class ChatEntityRepository {
       await previous
       await this.publisher.publish(event)
     }, Promise.resolve())
+  }
+
+  private toAggregate(row: Chat): Aggregate {
+    return Object.assign(new Aggregate(row.id), {
+      version: row.version,
+      customerId: row.customerId,
+      specialistId: row.specialistId,
+      discussionId: row.discussionId,
+    })
   }
 }

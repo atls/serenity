@@ -21,11 +21,6 @@ export class DiscussionsResolver implements OnModuleInit {
 
   private collaborationService: collaboration.CollaborationService
 
-  onModuleInit() {
-    this.collaborationService =
-      this.client.getService<collaboration.CollaborationService>('CollaborationService')
-  }
-
   @ResolveField()
   discussions(
     @Root()
@@ -42,5 +37,10 @@ export class DiscussionsResolver implements OnModuleInit {
     return this.collaborationService
       .getChatDiscussions({ filters })
       .pipe(map((data: any) => data.rows))
+  }
+
+  onModuleInit() {
+    this.collaborationService =
+      this.client.getService<collaboration.CollaborationService>('CollaborationService')
   }
 }

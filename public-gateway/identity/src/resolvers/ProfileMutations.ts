@@ -20,10 +20,6 @@ export class ProfileMutations implements OnModuleInit {
 
   private identityService: identity.IdentityService
 
-  onModuleInit() {
-    this.identityService = this.client.getService<identity.IdentityService>('IdentityService')
-  }
-
   @Mutation((returns) => UpdateProfileResponse)
   updateProfile(
     @Args('input')
@@ -31,5 +27,9 @@ export class ProfileMutations implements OnModuleInit {
     @Context('user') id: string
   ) {
     return this.identityService.updateProfile({ ...input, id })
+  }
+
+  onModuleInit() {
+    this.identityService = this.client.getService<identity.IdentityService>('IdentityService')
   }
 }

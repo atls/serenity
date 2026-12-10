@@ -27,14 +27,6 @@ export class DiscussionEntityRepository {
     return row ? this.toAggregate(row) : null
   }
 
-  private toAggregate(row: Discussion): Aggregate {
-    return Object.assign(new Aggregate(row.id), {
-      version: row.version,
-      specialistId: row.specialistId,
-      customerId: row.customerId,
-    })
-  }
-
   async save(root: Aggregate): Promise<void> {
     const em = this.orm.em.fork()
     if (root.isDeleted()) {
@@ -53,5 +45,13 @@ export class DiscussionEntityRepository {
       await previous
       await this.publisher.publish(event)
     }, Promise.resolve())
+  }
+
+  private toAggregate(row: Discussion): Aggregate {
+    return Object.assign(new Aggregate(row.id), {
+      version: row.version,
+      specialistId: row.specialistId,
+      customerId: row.customerId,
+    })
   }
 }

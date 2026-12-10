@@ -24,16 +24,6 @@ export class ReplyEntityRepository {
     return this.toAggregate(row)
   }
 
-  private toAggregate(row: Reply): Aggregate {
-    return Object.assign(new Aggregate(row.id), {
-      version: row.version,
-      projectId: row.projectId,
-      specialistId: row.specialistId,
-      status: row.status,
-      discussionId: row.discussion?.id,
-    })
-  }
-
   async save(root: Aggregate): Promise<void> {
     const em = this.orm.em.fork()
     if (root.isDeleted()) {
@@ -54,5 +44,15 @@ export class ReplyEntityRepository {
       await previous
       await this.publisher.publish(event)
     }, Promise.resolve())
+  }
+
+  private toAggregate(row: Reply): Aggregate {
+    return Object.assign(new Aggregate(row.id), {
+      version: row.version,
+      projectId: row.projectId,
+      specialistId: row.specialistId,
+      status: row.status,
+      discussionId: row.discussion?.id,
+    })
   }
 }

@@ -22,10 +22,6 @@ export class PortfolioMutations implements OnModuleInit {
 
   private portfolioService: portfolio.PortfolioService
 
-  onModuleInit() {
-    this.portfolioService = this.client.getService<portfolio.PortfolioService>('PortfolioService')
-  }
-
   @Mutation((returns) => CreatePortfolioResponse)
   createPortfolio(
     @Args('input')
@@ -42,5 +38,9 @@ export class PortfolioMutations implements OnModuleInit {
     @Context('user') userId: string
   ) {
     return this.portfolioService.updatePortfolio({ ...input, userId })
+  }
+
+  onModuleInit() {
+    this.portfolioService = this.client.getService<portfolio.PortfolioService>('PortfolioService')
   }
 }

@@ -22,11 +22,6 @@ export class ProjectQueries implements OnModuleInit {
 
   private collaborationService: collaboration.CollaborationService
 
-  onModuleInit() {
-    this.collaborationService =
-      this.client.getService<collaboration.CollaborationService>('CollaborationService')
-  }
-
   @Query((returns) => ProjectsList)
   projects(
     @Args({ name: 'offset', nullable: true, type: () => Int as any }, new OffsetToPagerPipe())
@@ -36,5 +31,10 @@ export class ProjectQueries implements OnModuleInit {
     filters: ProjectsFilter
   ) {
     return this.collaborationService.getProjects({ pager, filters })
+  }
+
+  onModuleInit() {
+    this.collaborationService =
+      this.client.getService<collaboration.CollaborationService>('CollaborationService')
   }
 }

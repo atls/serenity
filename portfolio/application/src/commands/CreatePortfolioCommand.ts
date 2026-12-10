@@ -4,8 +4,6 @@ import { IsUUID }     from 'class-validator'
 import { MinLength }  from 'class-validator'
 
 export class CreatePortfolioCommand {
-  id: string = randomUUID()
-
   @IsUUID('4')
   userId: string
 
@@ -13,4 +11,6 @@ export class CreatePortfolioCommand {
   name: string
 
   images: Array<string>
+
+  id: string = randomUUID()
 }

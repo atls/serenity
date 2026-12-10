@@ -23,20 +23,6 @@ export class MessageEntityRepository {
     return this.toAggregate(row)
   }
 
-  private toAggregate(row: Message): Aggregate {
-    return Object.assign(
-      new Aggregate(row.id, row.discussion?.id ?? '', row.authorId, row.content),
-      {
-        version: row.version,
-        authorId: row.authorId,
-        content: row.content,
-        read: row.read,
-        discussionId: row.discussion?.id,
-        sendDate: row.sendDate?.getTime() ?? null,
-      }
-    )
-  }
-
   async save(root: Aggregate): Promise<void> {
     const em = this.orm.em.fork()
     if (root.isDeleted()) {
@@ -58,5 +44,19 @@ export class MessageEntityRepository {
       await previous
       await this.publisher.publish(event)
     }, Promise.resolve())
+  }
+
+  private toAggregate(row: Message): Aggregate {
+    return Object.assign(
+      new Aggregate(row.id, row.discussion?.id ?? '', row.authorId, row.content),
+      {
+        version: row.version,
+        authorId: row.authorId,
+        content: row.content,
+        read: row.read,
+        discussionId: row.discussion?.id,
+        sendDate: row.sendDate?.getTime() ?? null,
+      }
+    )
   }
 }

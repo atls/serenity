@@ -22,11 +22,6 @@ export class SpecialistQueries implements OnModuleInit {
 
   private collaborationService: collaboration.CollaborationService
 
-  onModuleInit() {
-    this.collaborationService =
-      this.client.getService<collaboration.CollaborationService>('CollaborationService')
-  }
-
   @Query((returns) => SpecialistsList)
   specialists(
     @Args({ name: 'offset', nullable: true, type: () => Int as any }, new OffsetToPagerPipe())
@@ -36,5 +31,10 @@ export class SpecialistQueries implements OnModuleInit {
     filters: SpecialistsFilter
   ) {
     return this.collaborationService.getSpecialists({ pager, filters })
+  }
+
+  onModuleInit() {
+    this.collaborationService =
+      this.client.getService<collaboration.CollaborationService>('CollaborationService')
   }
 }

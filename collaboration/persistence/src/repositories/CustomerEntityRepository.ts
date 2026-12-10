@@ -26,14 +26,6 @@ export class CustomerEntityRepository {
     return this.toAggregate(row)
   }
 
-  private toAggregate(row: Customer): Aggregate {
-    return Object.assign(new Aggregate(row.id), {
-      version: row.version,
-      openProjects: row.openProjects,
-      completedProjects: row.completedProjects,
-    })
-  }
-
   async save(root: Aggregate): Promise<void> {
     const em = this.orm.em.fork()
     if (root.isDeleted()) {
@@ -52,5 +44,13 @@ export class CustomerEntityRepository {
       await previous
       await this.publisher.publish(event)
     }, Promise.resolve())
+  }
+
+  private toAggregate(row: Customer): Aggregate {
+    return Object.assign(new Aggregate(row.id), {
+      version: row.version,
+      openProjects: row.openProjects,
+      completedProjects: row.completedProjects,
+    })
   }
 }

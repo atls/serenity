@@ -17,12 +17,12 @@ export class CategoryGroupQueries implements OnModuleInit {
 
   private catalogService: catalog.CatalogService
 
-  onModuleInit() {
-    this.catalogService = this.client.getService<catalog.CatalogService>('CatalogService')
-  }
-
   @Query((returns) => CategoryGroupsList)
   categoryGroups() {
     return this.catalogService.getCategoryGroups({})
+  }
+
+  onModuleInit() {
+    this.catalogService = this.client.getService<catalog.CatalogService>('CatalogService')
   }
 }

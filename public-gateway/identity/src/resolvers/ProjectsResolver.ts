@@ -23,11 +23,6 @@ export class ProjectsResolver implements OnModuleInit {
 
   private collaborationService: collaboration.CollaborationService
 
-  onModuleInit() {
-    this.collaborationService =
-      this.client.getService<collaboration.CollaborationService>('CollaborationService')
-  }
-
   @ResolveField()
   projects(
     @Root()
@@ -38,5 +33,10 @@ export class ProjectsResolver implements OnModuleInit {
     return this.collaborationService
       .getProjects({ filters: { customerId: [user.id], id: id ? [id] : null } })
       .pipe(map((data: any) => data.rows))
+  }
+
+  onModuleInit() {
+    this.collaborationService =
+      this.client.getService<collaboration.CollaborationService>('CollaborationService')
   }
 }

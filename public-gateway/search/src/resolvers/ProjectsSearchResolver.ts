@@ -29,15 +29,6 @@ export class ProjectsSearchResolver implements OnModuleInit {
 
   private collaborationService: collaboration.CollaborationService
 
-  onModuleInit() {
-    this.searchService = this.searchClient.getService<search.SearchService>('SearchService')
-
-    this.collaborationService =
-      this.collaborationClient.getService<collaboration.CollaborationService>(
-        'CollaborationService'
-      )
-  }
-
   @ResolveField()
   async projects(
     @Args('query')
@@ -69,5 +60,14 @@ export class ProjectsSearchResolver implements OnModuleInit {
     return {
       rows: (rows ?? []).sort((a, b) => (b.publicationDate ?? 0) - (a.publicationDate ?? 0)),
     }
+  }
+
+  onModuleInit() {
+    this.searchService = this.searchClient.getService<search.SearchService>('SearchService')
+
+    this.collaborationService =
+      this.collaborationClient.getService<collaboration.CollaborationService>(
+        'CollaborationService'
+      )
   }
 }
