@@ -25,6 +25,7 @@
     "seed:local": "bash ./devops/seed/apply.local.seed.sh"
   },
   "resolutions": {
+    "@apollo/client@npm:3.14.1": "patch:@apollo/client@npm%3A3.14.1#~/.yarn/patches/@apollo-client-npm-3.14.1-20332afb12.patch",
     "@types/jest": "^26.0.23",
     "@types/node": "24.19.4",
     "@types/react": "19.3.3",
