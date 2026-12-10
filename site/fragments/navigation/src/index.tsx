@@ -38,16 +38,13 @@ const resolveLocalAuthBaseUrl = () => {
   return null
 }
 
-const NavigationFragment = () => {
-  const user = useUser()
+const NavigationContent = ({ profile }: { profile: ReturnType<typeof useProfile> }) => {
 
   const { visible: visibleMenu, open: openMenu, close: closeMenu } = useDrawer('menu')
   const { visible: visibleCatalog, open: openCatalog, close: closeCatalog } = useDrawer('catalog')
 
   const intl = useIntl()
 
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  const profile = user ? useProfile() : {}
 
   let endpoint: string | null = null
 
@@ -121,5 +118,9 @@ const NavigationFragment = () => {
     />
   )
 }
+
+const MemberNavigation = () => <NavigationContent profile={useProfile()} />
+
+const NavigationFragment = () => useUser() ? <MemberNavigation /> : <NavigationContent profile={{}} />
 
 export default NavigationFragment

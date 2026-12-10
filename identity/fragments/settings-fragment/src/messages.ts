@@ -1,22 +1,22 @@
 import { defineMessages } from 'react-intl'
 
-import { name }           from '../package.json'
+import metadata from '../package.json' with { type: 'json' }
 
 export default defineMessages({
   profileSettings: {
-    id: `${name}.profile_settings`,
+    id: `${metadata.name}.profile_settings`,
     defaultMessage: 'Редактирование профиля',
   },
   enterNewEmail: {
-    id: `${name}.enter_new_email`,
+    id: `${metadata.name}.enter_new_email`,
     defaultMessage: 'Введите новую почту',
   },
   confirmPassword: {
-    id: `${name}.confirm_password`,
+    id: `${metadata.name}.confirm_password`,
     defaultMessage: 'Подтвердите пароль',
   },
   save: {
-    id: `${name}.save`,
+    id: `${metadata.name}.save`,
     defaultMessage: 'Сохранить',
   },
 })

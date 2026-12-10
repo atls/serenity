@@ -7,16 +7,18 @@
   "dependencies": {
     "graphql": "^16.3.0",
     "graphql-tag": "^2.10.0",
-    "react": "19.2.7"
+    "react": "19.3.1"
   },
   "devDependencies": {
-    "@apollo/client": "^3.5.8",
-    "@apollo/react-testing": "4.0.0",
+    "@apollo/client": "3.14.1",
     "@atls/react-user": "^0.1.40",
-    "@emotion/react": "^11.7.1",
-    "@emotion/styled": "^11.6.0",
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
     "@fragments/choose-specialist-modal": "0.0.1",
-    "@testing-library/react": "9.3.2",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@testing/fragment-dom": "workspace:*",
+    "@types/react": "19.3.3",
     "@ui/avatar": "0.0.1",
     "@ui/button": "0.3.1",
     "@ui/divider": "0.0.1",
@@ -27,7 +29,8 @@
     "@ui/select": "0.0.1",
     "@ui/text": "0.3.1",
     "@ui/theme": "0.0.5",
-    "react-intl": "^5.24.4"
+    "react-dom": "19.3.1",
+    "react-intl": "12.2.3"
   },
   "peerDependencies": {
     "@apollo/client": "*",

@@ -1,9 +1,9 @@
-export const isDirectionTop = (direction) => direction === 'top'
+export const isDirectionTop = (direction: string | undefined) => direction === 'top'
 
-export const isDirectionBottom = (direction) => direction === 'bottom'
+export const isDirectionBottom = (direction: string | undefined) => direction === 'bottom'
 
-export const isDirectionLeft = (direction) => direction === 'left'
+export const isDirectionLeft = (direction: string | undefined) => direction === 'left'
 
-export const isDirectionRight = (direction) => direction === 'right'
+export const isDirectionRight = (direction: string | undefined) => direction === 'right'
 
 export const isClientSide = () => typeof window !== 'undefined'

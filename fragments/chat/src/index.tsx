@@ -1,4 +1,4 @@
-import { useUser }              from '@atlantis-lab/react-user'
+import { useUser }              from '@atls/react-user'
 import { useEffect }            from 'react'
 import { useState }             from 'react'
 import { useIntl }              from 'react-intl'
@@ -18,7 +18,7 @@ const ChatFragment = () => {
   const { visible, activeChat, open, close, openChat } = useUiChat('chat')
 
   useEffect(() => {
-    if (activeChat) {
+    if (activeChat.id) {
       onAddChat(activeChat)
     }
   }, [activeChat, onAddChat])

@@ -1,3 +1,4 @@
+import type { ProfileProps } from './navigation.interfaces.js'
 import React                      from 'react'
 
 import { Avatar }                 from '@ui/avatar'
@@ -16,7 +17,7 @@ import messages                   from './messages.js'
 export const Profile = ({
   intl,
   type,
-  photo = {},
+  photo,
   name,
   onLogout,
   onOpenSettings,
@@ -25,7 +26,7 @@ export const Profile = ({
   onOpenMyProjects,
   onOpenNewMyProjects,
   onOpenMyReplies,
-}: any) => (
+}: ProfileProps) => (
   <Row justifyContent='flex-end'>
     {type === 'specialist' && (
       <>
@@ -86,7 +87,7 @@ export const Profile = ({
       >
         <Row>
           <Layout alignItems='center'>
-            <Avatar width={36} height={36} color='alto' src={(photo && photo.url) || null} />
+            <Avatar width={36} height={36} color='alto' src={photo?.url} />
           </Layout>
           <Layout px={12} alignItems='center'>
             <Text color='white' fontWeight='semiBold' fontSize='tiny'>

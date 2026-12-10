@@ -1,4 +1,4 @@
-import gql          from 'graphql-tag'
+import { gql } from 'graphql-tag'
 
 import { useQuery } from '@apollo/client'
 
@@ -70,7 +70,7 @@ export const query = gql`
   }
 `
 
-export const useData = (id) => {
+export const useData = (id: string | null) => {
   const { data } = useQuery(query, {
     variables: {
       filters: {

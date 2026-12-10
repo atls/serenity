@@ -1,8 +1,8 @@
+import styled         from '@emotion/styled'
 import { switchProp } from 'styled-tools'
 import React          from 'react'
 
 import { StarIcon }   from '@ui/icons'
-import styled         from '@emotion/styled'
 
 interface ContainerProps {
   color: string
@@ -53,7 +53,7 @@ const StarContainer = styled.div<StarContainerProps>(
 
 export const ActiveRating = ({
   rating = 0,
-  onChange = (el) => el,
+  onChange = (el: number) => el,
   size = 'normal',
   color = '#999999',
 }) => (

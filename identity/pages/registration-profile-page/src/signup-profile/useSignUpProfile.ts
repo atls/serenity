@@ -3,14 +3,22 @@
 import { useCallback } from 'react'
 import { useReducer }  from 'react'
 
-const initialState = {
+interface ProfileForm {
+  type: string
+  firstName: string
+  lastName: string
+  errors: Partial<Record<'type' | 'firstName' | 'lastName', string>>
+}
+type Action = { type: 'CHANGE'; field: 'type' | 'firstName' | 'lastName'; value: string } | { type: 'SET_ERRORS'; errors: ProfileForm['errors'] } | { type: 'RESET' }
+
+const initialState: ProfileForm = {
   type: 'specialist',
   firstName: '',
   lastName: '',
   errors: {},
 }
 
-const reducer = (state, action) => {
+const reducer = (state: ProfileForm, action: Action) => {
   if (action.type === 'CHANGE') {
     return {
       ...state,
@@ -32,17 +40,17 @@ export const useSignUpProfile = () => {
   const [state, dispatch] = useReducer(reducer, initialState)
 
   const onChangeType = useCallback(
-    (value) => dispatch({ type: 'CHANGE', field: 'type', value }),
+    (value: string) => dispatch({ type: 'CHANGE', field: 'type', value }),
     []
   )
 
   const onChangeFirstName = useCallback(
-    (value) => dispatch({ type: 'CHANGE', field: 'firstName', value }),
+    (value: string) => dispatch({ type: 'CHANGE', field: 'firstName', value }),
     []
   )
 
   const onChangeLastName = useCallback(
-    (value) => dispatch({ type: 'CHANGE', field: 'lastName', value }),
+    (value: string) => dispatch({ type: 'CHANGE', field: 'lastName', value }),
     []
   )
 

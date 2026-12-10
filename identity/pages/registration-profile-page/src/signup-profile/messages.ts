@@ -1,30 +1,30 @@
 import { defineMessages } from 'react-intl'
 
-import { name }           from '../../package.json'
+import metadata from '../../package.json' with { type: 'json' }
 
 export default defineMessages({
   yourData: {
-    id: `${name}.your_data`,
+    id: `${metadata.name}.your_data`,
     defaultMessage: 'Ваши данные',
   },
   specialist: {
-    id: `${name}.specialist`,
+    id: `${metadata.name}.specialist`,
     defaultMessage: 'Я исполнитель',
   },
   customer: {
-    id: `${name}.customer`,
+    id: `${metadata.name}.customer`,
     defaultMessage: 'Я заказчик',
   },
   firstName: {
-    id: `${name}.first_name`,
+    id: `${metadata.name}.first_name`,
     defaultMessage: 'Имя',
   },
   lastName: {
-    id: `${name}.last_name`,
+    id: `${metadata.name}.last_name`,
     defaultMessage: 'Фамилия',
   },
   save: {
-    id: `${name}.save`,
+    id: `${metadata.name}.save`,
     defaultMessage: 'Сохранить',
   },
 })
