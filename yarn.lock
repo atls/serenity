@@ -681,9 +681,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@atls/raijin@npm:2.1.2":
-  version: 2.1.2
-  resolution: "@atls/raijin@npm:2.1.2"
+"@atls/raijin@npm:2.1.3":
+  version: 2.1.3
+  resolution: "@atls/raijin@npm:2.1.3"
   dependencies:
     "@angular-devkit/core": "npm:22.1.8"
     "@angular-devkit/schematics": "npm:22.1.8"
@@ -716,7 +716,7 @@ __metadata:
   bin:
     raijin: bin/raijin.js
     raijin-hooks: bin/raijin-hooks.js
-  checksum: 10/565821ce3cc199b9f930aa913663da535c7517b2fd2468b6fd5b2ad76fb9216906c96affa158140275cae5930c4f0310db83233c31eede5e88d7350eae46f282
+  checksum: 10/3979cfd2de40335bcdd9ea84e7a0da6b227d8003ebca6498751d2a65817e35adcfd0f84cab5040e17e9222577a29437d688f5b061e1e9623c4a32b772466f358
   languageName: node
   linkType: hard
 
@@ -23537,7 +23537,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "root-workspace-0b6124@workspace:."
   dependencies:
-    "@atls/raijin": "npm:2.1.2"
+    "@atls/raijin": "npm:2.1.3"
     "@jest/core": "npm:^27.4.7"
     "@types/eslint": "npm:^8"
     "@types/jest": "npm:^26.0.23"
