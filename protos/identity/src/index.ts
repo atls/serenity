@@ -1,6 +1,8 @@
 import type { ServiceClientConstructor } from '@grpc/grpc-js'
 import type { GrpcOptions }              from '@nestjs/microservices'
 
+import { dirname }                       from 'node:path'
+
 import { Transport }                     from '@nestjs/microservices'
 import { loadSync }                      from '@grpc/proto-loader'
 import grpc                              from '@grpc/grpc-js'
@@ -22,7 +24,7 @@ export const clientOptions = {
     protoPath: PROTO_PATH,
     loader: {
       arrays: true,
-      includeDirs: [COMMON_PROTO],
+      includeDirs: [dirname(COMMON_PROTO)],
     },
   },
 } satisfies GrpcOptions
@@ -35,7 +37,7 @@ export const serverOptions = {
     protoPath: PROTO_PATH,
     loader: {
       arrays: true,
-      includeDirs: [COMMON_PROTO],
+      includeDirs: [dirname(COMMON_PROTO)],
     },
   },
 } satisfies GrpcOptions

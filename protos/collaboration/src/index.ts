@@ -1,5 +1,7 @@
 import type { GrpcOptions }           from '@nestjs/microservices'
 
+import { dirname }                    from 'node:path'
+
 import { Transport }                  from '@nestjs/microservices'
 
 import { PROTO_PATH as COMMON_PROTO } from '@protos/common'
@@ -20,7 +22,7 @@ export const clientOptions = {
     loader: {
       arrays: true,
       objects: true,
-      includeDirs: [COMMON_PROTO],
+      includeDirs: [dirname(COMMON_PROTO)],
     },
   },
 } satisfies GrpcOptions
@@ -34,7 +36,7 @@ export const serverOptions = {
     loader: {
       arrays: true,
       objects: true,
-      includeDirs: [COMMON_PROTO],
+      includeDirs: [dirname(COMMON_PROTO)],
     },
   },
 } satisfies GrpcOptions

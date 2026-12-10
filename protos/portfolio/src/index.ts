@@ -1,5 +1,7 @@
 import type { ClientOptions }         from '@nestjs/microservices'
 
+import { dirname }                    from 'node:path'
+
 import { Transport }                  from '@nestjs/microservices'
 
 import { PROTO_PATH as COMMON_PROTO } from '@protos/common'
@@ -19,7 +21,7 @@ export const clientOptions: ClientOptions = {
     protoPath: PROTO_PATH,
     loader: {
       arrays: true,
-      includeDirs: [COMMON_PROTO],
+      includeDirs: [dirname(COMMON_PROTO)],
     },
   },
 }
@@ -32,7 +34,7 @@ export const serverOptions: ClientOptions = {
     protoPath: PROTO_PATH,
     loader: {
       arrays: true,
-      includeDirs: [COMMON_PROTO],
+      includeDirs: [dirname(COMMON_PROTO)],
     },
   },
 }
