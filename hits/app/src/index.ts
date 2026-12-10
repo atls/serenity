@@ -48,4 +48,4 @@ const bootstrap = async () => {
   }
 }
 
-void bootstrap()
+await bootstrap()

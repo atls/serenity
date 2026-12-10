@@ -15,4 +15,4 @@ const bootstrap = async () => {
   await app.listen(Number(process.env.PORT || 3000))
 }
 
-void bootstrap()
+await bootstrap()

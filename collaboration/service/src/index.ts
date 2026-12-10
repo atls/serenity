@@ -14,4 +14,4 @@ const bootstrap = async () => {
   await app.listen()
 }
 
-void bootstrap()
+await bootstrap()
