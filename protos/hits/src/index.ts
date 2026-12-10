@@ -5,7 +5,7 @@ import { Transport }                  from '@nestjs/microservices'
 import { PROTO_PATH as COMMON_PROTO } from '@protos/common'
 import { resolveProtoPath }           from '@protos/common'
 
-export const PROTO_PATH = resolveProtoPath('@protos/hits', 'hits.proto')
+export const PROTO_PATH = resolveProtoPath('@protos/hits', 'hits.proto', import.meta.resolve)
 
 export const clientOptions: ClientOptions = {
   transport: Transport.GRPC,

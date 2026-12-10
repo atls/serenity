@@ -8,7 +8,11 @@ import grpc                              from '@grpc/grpc-js'
 import { PROTO_PATH as COMMON_PROTO }    from '@protos/common'
 import { resolveProtoPath }              from '@protos/common'
 
-export const PROTO_PATH = resolveProtoPath('@protos/identity', 'identity.proto')
+export const PROTO_PATH = resolveProtoPath(
+  '@protos/identity',
+  'identity.proto',
+  import.meta.resolve
+)
 
 export const clientOptions = {
   transport: Transport.GRPC,
