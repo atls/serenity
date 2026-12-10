@@ -1,18 +1,13 @@
-import { LinkHTMLAttributes } from 'react'
+import type { ComponentProps } from 'react'
+import React from 'react'
+import styled from '@emotion/styled'
+import { Text } from '@ui/text'
 
-import { StyledComponent }    from '@emotion/styled'
-import { Text }               from '@ui/text'
-import styled                 from '@emotion/styled'
-
-type TextProps = typeof Text.defaultProps
-
-export const Link: any = Object.assign(
-  // @ts-ignore
-  styled<StyledComponent<LinkHTMLAttributes<any>, TextProps, any>>(Text.withComponent('a'))({
-    textDecoration: 'none',
-    cursor: 'pointer',
-  }),
-  {
-    defaultProps: Text.defaultProps,
-  }
+const Anchor = (props: ComponentProps<typeof Text> & React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
+  <Text {...props} as='a' />
 )
+
+export const Link = styled(Anchor)({
+  textDecoration: 'none',
+  cursor: 'pointer',
+})

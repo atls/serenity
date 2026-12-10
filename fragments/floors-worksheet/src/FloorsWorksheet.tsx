@@ -35,7 +35,7 @@ export const FloorsWorksheet = ({
           type='number'
           min={0}
           value={floorArea}
-          onChange={(value) => onChangeFloorArea(value)}
+          onChange={onChangeFloorArea}
           placeholder={intl.formatMessage(messages.enterArea)}
           addonAfter={intl.formatMessage(messages.squareMeter)}
         />

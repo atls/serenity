@@ -1,6 +1,7 @@
-import gql          from 'graphql-tag'
+import type { Category } from './catalog.interfaces.js'
 
-import { useQuery } from '@apollo/client'
+import { useQuery }      from '@apollo/client/react/index.js'
+import { gql }           from 'graphql-tag'
 
 export const query = gql`
   query Categorys {
@@ -18,7 +19,7 @@ export const query = gql`
 `
 
 export const useData = () => {
-  const { data } = useQuery(query)
+  const { data } = useQuery<{ categoryGroups?: { rows: Array<Category> } }>(query)
 
-  return data && data.categoryGroups ? data.categoryGroups.rows : []
+  return data?.categoryGroups?.rows ?? []
 }

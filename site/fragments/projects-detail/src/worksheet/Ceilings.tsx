@@ -1,11 +1,15 @@
+import type { CeilingsWorksheetValue } from '@fragments/ceilings-worksheet'
+import type { IntlShape } from 'react-intl'
 import React         from 'react'
 
 import { Column }    from '@ui/layout'
 import { Layout }    from '@ui/layout'
 import { Text }      from '@ui/text'
-import messages      from '@fragments/ceilings-worksheet/src/messages'
+import messages      from '@fragments/ceilings-worksheet/messages'
 
 import { CheckItem } from './CheckItem.js'
+
+const hasLabel = (key?: string): key is keyof typeof messages => Boolean(key && Object.hasOwn(messages, key))
 
 export const Ceilings = ({
   intl,
@@ -16,10 +20,10 @@ export const Ceilings = ({
   installationRoom = {},
   projectStage = {},
   requireAdditionally = {},
-}) => (
+}: CeilingsWorksheetValue & { intl: IntlShape }) => (
   <Column>
     <Layout>
-      {ceilingType.group && (
+      {hasLabel(ceilingType.group) && (
         <Column>
           <Layout>
             <Text fontWeight='medium' color='stormdust' lineHeight='medium'>
@@ -30,9 +34,9 @@ export const Ceilings = ({
           <Layout>
             <Text fontSize='regular' lineHeight='medium'>
               {intl.formatMessage(messages[ceilingType.group])}
-              {ceilingType.type && ', '}
+              {hasLabel(ceilingType.type) && ', '}
             </Text>
-            {ceilingType.type && (
+            {hasLabel(ceilingType.type) && (
               <Text fontSize='regular' lineHeight='medium'>
                 {intl.formatMessage(messages[ceilingType.type])}
               </Text>

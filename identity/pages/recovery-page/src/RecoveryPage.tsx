@@ -1,4 +1,4 @@
-import { RecoveryFlow }         from '@atls/next-identity-integration'
+import { RecoveryFlow }         from '@atls/next-identity-integration/page-router'
 import React                    from 'react'
 
 import { ForwardArrowLeftIcon } from '@ui/icons'
