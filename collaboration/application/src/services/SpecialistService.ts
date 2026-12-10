@@ -17,7 +17,7 @@ export class SpecialistService {
     private readonly specialistRepository: SpecialistEntityRepository
   ) {}
 
-  async update(command: UpdateSpecialistCommand): Promise<any> {
+  async update(command: UpdateSpecialistCommand) {
     const specialist = await this.specialistRepository.getById(command.id)
 
     const interaction =
@@ -36,7 +36,7 @@ export class SpecialistService {
     return specialist
   }
 
-  async changeAccountType(command: ChangeAccountTypeCommand): Promise<any> {
+  async changeAccountType(command: ChangeAccountTypeCommand) {
     const specialist = await this.specialistRepository.getById(command.specialistId)
 
     specialist.changeAccountType(command.type)

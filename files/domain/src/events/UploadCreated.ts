@@ -1,4 +1,4 @@
-import { UploadField } from '../model/index.js'
+import type { UploadField } from '../model/index.js'
 
 export class UploadCreated {
   static readonly NAME = 'files/upload-created'
@@ -12,6 +12,6 @@ export class UploadCreated {
     readonly type: string,
     readonly name: string,
     readonly url: string,
-    readonly fields: UploadField[]
+    readonly fields: Array<UploadField>
   ) {}
 }

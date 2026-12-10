@@ -7,7 +7,11 @@ import { Specialist } from '@collaboration/persistence'
 @Injectable()
 export class SpecialistQueriesService {
   constructor(@Inject(MikroORM) private readonly orm: MikroORM) {}
-  async findAll(pager?: { offset?: number; take?: number } | null, filters?: { id?: string[] }) {
+
+  async findAll(
+    pager?: { offset?: number; take?: number } | null,
+    filters?: { id?: Array<string> }
+  ) {
     const records = await this.orm.em
       .fork()
       .find(

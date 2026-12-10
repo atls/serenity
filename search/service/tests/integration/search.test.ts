@@ -1,5 +1,8 @@
 import 'reflect-metadata'
 
+import type { IncomingMessage }       from 'node:http'
+import type { ServerResponse }        from 'node:http'
+
 import assert                         from 'node:assert/strict'
 import { once }                       from 'node:events'
 import { createServer }               from 'node:http'
@@ -22,7 +25,7 @@ it('creates typeless mappings, reads Elasticsearch scores and separates readines
   const existing = new Set(['/specialists'])
   const searches = new Map<string, unknown>()
   let reachable = true
-  const elastic = createServer(async (req, res) => {
+  const handleElastic = async (req: IncomingMessage, res: ServerResponse) => {
     res.setHeader('content-type', 'application/json')
     res.setHeader('x-elastic-product', 'Elasticsearch')
     const path = req.url?.split('?')[0] ?? ''
@@ -36,8 +39,11 @@ it('creates typeless mappings, reads Elasticsearch scores and separates readines
       )
       return
     }
-    const chunks: Buffer[] = []
-    for await (const chunk of req) chunks.push(chunk)
+    const chunks: Array<Buffer> = []
+    for await (const chunk of req) {
+      if (!Buffer.isBuffer(chunk)) throw new TypeError('Expected a binary HTTP body')
+      chunks.push(chunk)
+    }
     const raw = Buffer.concat(chunks).toString()
     if (req.method === 'HEAD') {
       res.statusCode = existing.has(path) ? 200 : 404
@@ -61,13 +67,22 @@ it('creates typeless mappings, reads Elasticsearch scores and separates readines
     }
     res.statusCode = 400
     res.end('{"error":"unexpected request"}')
+  }
+  const elastic = createServer((req, res) => {
+    handleElastic(req, res).catch((error: unknown) => {
+      res.destroy(error instanceof Error ? error : undefined)
+    })
   })
   elastic.listen(0, '127.0.0.1')
   await once(elastic, 'listening')
   t.after(
-    () =>
-      new Promise<void>((resolve, reject) =>
-        elastic.close((error) => (error ? reject(error) : resolve())))
+    async () =>
+      new Promise<void>((resolve, reject) => {
+        elastic.close((error) => {
+          if (error) reject(error)
+          else resolve()
+        })
+      })
   )
   const address = elastic.address()
   assert.ok(address && typeof address !== 'string')
@@ -89,7 +104,7 @@ it('creates typeless mappings, reads Elasticsearch scores and separates readines
     const base = await app.getUrl()
     assert.deepEqual([...existing].sort(), ['/projects', '/specialists'])
     assert.deepEqual([...mappings.keys()].sort(), ['/projects/_mapping', '/specialists/_mapping'])
-    assert.equal((await fetch(base + '/health/ready')).status, 200)
+    assert.equal((await fetch(`${base}/health/ready`)).status, 200)
     const hits = { rows: [{ id: 'fixture', score: 2.5 }] }
     assert.deepEqual(
       await app.get(ProjectSearchController).searchProjects({
@@ -113,10 +128,10 @@ it('creates typeless mappings, reads Elasticsearch scores and separates readines
       },
     })
     reachable = false
-    const down = await fetch(base + '/health/ready')
+    const down = await fetch(`${base}/health/ready`)
     assert.equal(down.status, 503)
     assert.equal((await down.json()).error.elasticsearch.status, 'down')
-    assert.equal((await fetch(base + '/health/alive')).status, 200)
+    assert.equal((await fetch(`${base}/health/alive`)).status, 200)
   } finally {
     await app.close()
   }

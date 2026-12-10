@@ -14,7 +14,7 @@ export class CategoryService {
     @Inject(CategoryEntityRepository) private readonly categoryRepository: CategoryEntityRepository
   ) {}
 
-  async create(command: CreateCategoryCommand): Promise<any> {
+  async create(command: CreateCategoryCommand) {
     const category = await Category.create(command.id, command.groupId, command.name)
 
     await this.categoryRepository.save(category)
@@ -22,7 +22,7 @@ export class CategoryService {
     return category
   }
 
-  async update(command: UpdateCategoryCommand): Promise<any> {
+  async update(command: UpdateCategoryCommand) {
     const category = await this.categoryRepository.getById(command.id)
 
     category.update(command.name)
@@ -32,7 +32,7 @@ export class CategoryService {
     return category
   }
 
-  async delete(command: DeleteCategoryCommand): Promise<any> {
+  async delete(command: DeleteCategoryCommand) {
     const category = await this.categoryRepository.getById(command.id)
 
     category.purge()

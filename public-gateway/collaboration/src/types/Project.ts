@@ -1,5 +1,6 @@
 import { Field }          from '@nestjs/graphql'
 import { ObjectType }     from '@nestjs/graphql'
+
 import { Category }       from '@public-gateway/catalog'
 import { File }           from '@public-gateway/files'
 
@@ -22,7 +23,7 @@ export class Project {
   description: string
 
   @Field((type) => [File])
-  photos: File[]
+  photos: Array<File>
 
   @Field((type) => ProjectAddress)
   address: ProjectAddress
@@ -43,7 +44,7 @@ export class Project {
   worksheet: string
 
   @Field((type) => [Reply])
-  replies: Reply[]
+  replies: Array<Reply>
 
   @Field()
   status: string
@@ -54,12 +55,12 @@ export class Project {
   @Field()
   replyCount: number
 
+  publishedAt?: Date
+
   @Field(() => Date, { nullable: true })
   get publicationDate(): Date | undefined {
     return this.publishedAt
   }
-
-  publishedAt?: Date
 
   set publicationDate(value) {
     if (value) {

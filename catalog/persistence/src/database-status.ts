@@ -6,7 +6,7 @@ import { Injectable } from '@nestjs/common'
 export class DatabaseStatus {
   constructor(@Inject(MikroORM) private readonly orm: MikroORM) {}
 
-  isConnected(): Promise<boolean> {
+  async isConnected(): Promise<boolean> {
     return this.orm.isConnected()
   }
 }

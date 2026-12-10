@@ -18,7 +18,7 @@ export class DiscussionService {
     @Inject(ChatEntityRepository) private readonly chatRepository: ChatEntityRepository
   ) {}
 
-  async addMessage(command: AddDiscussionMessageCommand): Promise<any> {
+  async addMessage(command: AddDiscussionMessageCommand) {
     let chat = await this.chatRepository.getByParticipants(command.customerId, command.specialistId)
 
     if (!chat) {

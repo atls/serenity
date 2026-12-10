@@ -1,28 +1,31 @@
 import 'reflect-metadata'
 
-import assert           from 'node:assert/strict'
-import { execFileSync } from 'node:child_process'
-import { randomUUID }   from 'node:crypto'
-import { mkdtemp }      from 'node:fs/promises'
-import { mkdir }        from 'node:fs/promises'
-import { rm }           from 'node:fs/promises'
-import { tmpdir }       from 'node:os'
-import { join }         from 'node:path'
-import { it }           from 'node:test'
+import assert         from 'node:assert/strict'
+import { execFile }   from 'node:child_process'
+import { randomUUID } from 'node:crypto'
+import { mkdtemp }    from 'node:fs/promises'
+import { mkdir }      from 'node:fs/promises'
+import { rm }         from 'node:fs/promises'
+import { tmpdir }     from 'node:os'
+import { join }       from 'node:path'
+import { it }         from 'node:test'
+import { promisify }  from 'node:util'
 
-import { Test }         from '@nestjs/testing'
+import { Test }       from '@nestjs/testing'
+
+const run = promisify(execFile)
 
 it('preserves legacy image lists and combines portfolio and owner filters', async (t) => {
-  const bindir = execFileSync('pg_config', ['--bindir'], { encoding: 'utf8' }).trim()
+  const bindir = (await run('pg_config', ['--bindir'], { encoding: 'utf8' })).stdout.trim()
   const root = await mkdtemp(join(tmpdir(), 'portfolio-'))
-  t.after(() => rm(root, { force: true, recursive: true }))
+  t.after(async () => rm(root, { force: true, recursive: true }))
   const data = join(root, 'pg')
   const socket = join(root, 'socket')
   await mkdir(socket)
   const user = 'portfolio_test'
   const database = 'portfolio_test'
-  execFileSync(join(bindir, 'initdb'), ['-D', data, '-U', user, '-A', 'trust', '--no-locale'])
-  execFileSync(join(bindir, 'pg_ctl'), [
+  await run(join(bindir, 'initdb'), ['-D', data, '-U', user, '-A', 'trust', '--no-locale'])
+  await run(join(bindir, 'pg_ctl'), [
     '-D',
     data,
     '-l',
@@ -43,18 +46,20 @@ it('preserves legacy image lists and combines portfolio and owner filters', asyn
       await import('../../src/index.js')
     const { MikroORM } = await import('@mikro-orm/core')
     const connection = ['-h', socket, '-U', user]
-    const sql = (query: string) =>
-      execFileSync(
-        join(bindir, 'psql'),
-        ['-XAt', '-v', 'ON_ERROR_STOP=1', ...connection, '-d', database, '-c', query],
-        { encoding: 'utf8' }
-      ).trim()
+    const sql = async (query: string) =>
+      (
+        await run(
+          join(bindir, 'psql'),
+          ['-XAt', '-v', 'ON_ERROR_STOP=1', ...connection, '-d', database, '-c', query],
+          { encoding: 'utf8' }
+        )
+      ).stdout.trim()
     const id = '11111111-1111-4111-8111-111111111111'
     const owner = '22222222-2222-4222-8222-222222222222'
-    for (const existing of [false, true]) {
-      execFileSync(join(bindir, 'createdb'), [...connection, database])
+    const verifyStorage = async (existing: boolean) => {
+      await run(join(bindir, 'createdb'), [...connection, database])
       if (existing) {
-        sql(`create table portfolio(id uuid primary key, version integer not null default 0,
+        await sql(`create table portfolio(id uuid primary key, version integer not null default 0,
           "userId" varchar not null, name varchar not null, images text,
           "createdAt" timestamp not null default now(), "updatedAt" timestamp not null default now());
           insert into portfolio(id,version,"userId",name,images) values
@@ -87,7 +92,7 @@ it('preserves legacy image lists and combines portfolio and owner filters', asyn
         assert.equal(updated.version, existing ? 8 : 2)
         assert.equal(updated.userId, owner)
         assert.equal(
-          sql("select images from portfolio where id='11111111-1111-4111-8111-111111111111'"),
+          await sql("select images from portfolio where id='11111111-1111-4111-8111-111111111111'"),
           'z,x,z'
         )
         const result = await reads.findAll({ id: [id] })
@@ -99,13 +104,15 @@ it('preserves legacy image lists and combines portfolio and owner filters', asyn
           writes.update({ id: randomUUID(), userId: owner, name: 'Missing', images: [] }),
           { name: 'PortfolioEntityNotFoundError' }
         )
-        assert.equal(sql('select count(*) from portfolio_mikro_orm_migrations'), '1')
+        assert.equal(await sql('select count(*) from portfolio_mikro_orm_migrations'), '1')
       } finally {
         await app.close()
       }
-      execFileSync(join(bindir, 'dropdb'), [...connection, database])
+      await run(join(bindir, 'dropdb'), [...connection, database])
     }
+    await verifyStorage(false)
+    await verifyStorage(true)
   } finally {
-    execFileSync(join(bindir, 'pg_ctl'), ['-D', data, '-m', 'fast', '-w', 'stop'])
+    await run(join(bindir, 'pg_ctl'), ['-D', data, '-m', 'fast', '-w', 'stop'])
   }
 })

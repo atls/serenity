@@ -1,25 +1,25 @@
-import { MapValidationErrorsInterceptor } from '@atls/nestjs-map-errors-interceptor'
-import { Controller }                     from '@nestjs/common'
-import { Inject }                         from '@nestjs/common'
-import { UseInterceptors }                from '@nestjs/common'
-import { UsePipes }                       from '@nestjs/common'
-import { ValidationPipe }                 from '@nestjs/common'
-import { GrpcMethod }                     from '@nestjs/microservices'
+import { Controller }                 from '@nestjs/common'
+import { Inject }                     from '@nestjs/common'
+import { UseFilters }                 from '@nestjs/common'
+import { UsePipes }                   from '@nestjs/common'
+import { GrpcMethod }                 from '@nestjs/microservices'
 
-import { CategoryGroupService }           from '@catalog/application'
-import { CreateCategoryGroupCommand }     from '@catalog/application'
-import { DeleteCategoryGroupCommand }     from '@catalog/application'
-import { UpdateCategoryGroupCommand }     from '@catalog/application'
+import { CategoryGroupService }       from '@catalog/application'
+import { CreateCategoryGroupCommand } from '@catalog/application'
+import { DeleteCategoryGroupCommand } from '@catalog/application'
+import { UpdateCategoryGroupCommand } from '@catalog/application'
+import { GrpcFieldValidationFilter }  from '@protos/common/grpc-validation'
+import { grpcFieldValidation }        from '@protos/common/grpc-validation'
 
 @Controller()
-@UseInterceptors(MapValidationErrorsInterceptor)
+@UseFilters(GrpcFieldValidationFilter)
 export class CategoryGroupController {
   constructor(
     @Inject(CategoryGroupService) private readonly categoryGroupService: CategoryGroupService
   ) {}
 
   @GrpcMethod('CatalogService', 'createCategoryGroup')
-  @UsePipes(new ValidationPipe({ transform: true }))
+  @UsePipes(grpcFieldValidation)
   async createCategoryGroup(request: CreateCategoryGroupCommand) {
     const result = await this.categoryGroupService.create(request)
 
@@ -29,7 +29,7 @@ export class CategoryGroupController {
   }
 
   @GrpcMethod('CatalogService', 'updateCategoryGroup')
-  @UsePipes(new ValidationPipe({ transform: true }))
+  @UsePipes(grpcFieldValidation)
   async updateCategoryGroup(request: UpdateCategoryGroupCommand) {
     const result = await this.categoryGroupService.update(request)
 
@@ -39,7 +39,7 @@ export class CategoryGroupController {
   }
 
   @GrpcMethod('CatalogService', 'deleteCategoryGroup')
-  @UsePipes(new ValidationPipe({ transform: true }))
+  @UsePipes(grpcFieldValidation)
   async deleteCategoryGroup(request: DeleteCategoryGroupCommand) {
     const result = await this.categoryGroupService.delete(request)
 

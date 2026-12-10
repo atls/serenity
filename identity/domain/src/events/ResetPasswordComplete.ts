@@ -1,4 +1,4 @@
-import { Email } from '../model/index.js'
+import type { Email } from '../model/index.js'
 
 export class ResetPasswordComplete {
   static readonly NAME = 'identity/reset-password-complete'

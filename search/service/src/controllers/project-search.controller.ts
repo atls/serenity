@@ -19,7 +19,7 @@ export class ProjectSearchController {
     query?: string
     filters?: { categoryId?: string; status?: string }
   }) {
-    const filter: estypes.QueryDslQueryContainer[] = []
+    const filter: Array<estypes.QueryDslQueryContainer> = []
     if (filters?.categoryId) filter.push({ term: { categoryId: filters.categoryId } })
     if (filters?.status) filter.push({ term: { status: filters.status } })
     const { body } = await this.elasticsearchService.search<estypes.SearchResponse>({

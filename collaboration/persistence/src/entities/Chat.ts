@@ -2,11 +2,17 @@ import { EntitySchema } from '@mikro-orm/core'
 
 export class Chat {
   id!: string
+
   version = 0
+
   customerId!: string
+
   specialistId!: string
+
   discussionId!: string
+
   createdAt = new Date()
+
   updatedAt = new Date()
 }
 

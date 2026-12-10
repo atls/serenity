@@ -1,11 +1,12 @@
+import type { ClientGrpc }   from '@nestjs/microservices'
+
 import { Injectable }        from '@nestjs/common'
 import { OnModuleInit }      from '@nestjs/common'
-
 import { Args }              from '@nestjs/graphql'
 import { Query }             from '@nestjs/graphql'
 import { Int }               from '@nestjs/graphql'
 import { Client }            from '@nestjs/microservices'
-import { ClientGrpc }        from '@nestjs/microservices'
+
 import { OffsetToPagerPipe } from '@public-gateway/utils'
 import { Pager }             from '@public-gateway/utils'
 import { clientOptions }     from '@protos/collaboration'
@@ -21,19 +22,19 @@ export class SpecialistQueries implements OnModuleInit {
 
   private collaborationService: collaboration.CollaborationService
 
-  onModuleInit() {
-    this.collaborationService =
-      this.client.getService<collaboration.CollaborationService>('CollaborationService')
-  }
-
   @Query((returns) => SpecialistsList)
   specialists(
-    @Args({ name: 'offset', nullable: true, type: () => Int as any }, new OffsetToPagerPipe())
+    @Args({ name: 'offset', nullable: true, type: () => Int }, new OffsetToPagerPipe())
     pager: Pager,
 
     @Args({ name: 'filters', nullable: true, type: () => SpecialistsFilter })
     filters: SpecialistsFilter
   ) {
     return this.collaborationService.getSpecialists({ pager, filters })
+  }
+
+  onModuleInit() {
+    this.collaborationService =
+      this.client.getService<collaboration.CollaborationService>('CollaborationService')
   }
 }

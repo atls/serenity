@@ -15,21 +15,15 @@ export class ReplyEntityRepository {
     @Inject(MikroORM) private readonly orm: MikroORM,
     @Inject(DomainEventPublisher) private readonly publisher: DomainEventPublisher
   ) {}
-  async getById(id: string): Promise<Aggregate> {
+
+  async getById(id: string | null | undefined): Promise<Aggregate> {
+    if (!id) throw new ReplyEntityNotFoundError(id ?? '')
     const em = this.orm.em.fork()
     const row = await em.findOne(Reply, { id })
     if (!row) throw new ReplyEntityNotFoundError(id)
     return this.toAggregate(row)
   }
-  private toAggregate(row: Reply): Aggregate {
-    return Object.assign(new Aggregate(row.id), {
-      version: row.version,
-      projectId: row.projectId,
-      specialistId: row.specialistId,
-      status: row.status,
-      discussionId: row.discussion?.id,
-    })
-  }
+
   async save(root: Aggregate): Promise<void> {
     const em = this.orm.em.fork()
     if (root.isDeleted()) {
@@ -42,10 +36,23 @@ export class ReplyEntityRepository {
         projectId: root.projectId,
         specialistId: root.specialistId,
         status: root.status,
-        discussion: root.discussionId ? em.getReference(Discussion, root.discussionId) : null,
+        discussion: em.getReference(Discussion, root.discussionId),
       })
       await em.persist(row).flush()
     }
-    for (const event of root.pullDomainEvents()) await this.publisher.publish(event)
+    await root.pullDomainEvents().reduce(async (previous, event) => {
+      await previous
+      await this.publisher.publish(event)
+    }, Promise.resolve())
+  }
+
+  private toAggregate(row: Reply): Aggregate {
+    return Object.assign(new Aggregate(row.id), {
+      version: row.version,
+      projectId: row.projectId,
+      specialistId: row.specialistId,
+      status: row.status,
+      discussionId: row.discussion.id,
+    })
   }
 }

@@ -4,11 +4,17 @@ import { PortfolioImagesType } from './portfolio-images.type.js'
 
 export class Portfolio {
   id!: string
+
   name!: string
+
   version = 0
+
   userId!: string
-  images!: string[] | null
+
+  images!: Array<string> | null
+
   createdAt = new Date()
+
   updatedAt = new Date()
 }
 

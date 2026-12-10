@@ -1,8 +1,9 @@
+import { extname }                from 'node:path'
+import { format }                 from 'node:path'
+
 import { SignedUrlSigner }        from '@atls/nestjs-signed-url'
 import { Inject }                 from '@nestjs/common'
 import { Injectable }             from '@nestjs/common'
-import { extname }                from 'path'
-import { format }                 from 'path'
 
 import { Upload }                 from '@files/domain'
 import { FileEntityRepository }   from '@files/persistence'
@@ -19,7 +20,7 @@ export class UploadService {
     @Inject(SignedUrlSigner) private readonly signedUrlSigner: SignedUrlSigner
   ) {}
 
-  async create(command: CreateUploadCommand): Promise<any> {
+  async create(command: CreateUploadCommand) {
     const filename = format({
       name: command.id,
       ext: extname(command.name),
@@ -38,7 +39,7 @@ export class UploadService {
     return upload
   }
 
-  async confirm(command: ConfirmUploadCommand): Promise<any> {
+  async confirm(command: ConfirmUploadCommand) {
     const upload = await this.uploadRepository.getById(command.id)
 
     const file = upload.confirm()

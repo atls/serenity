@@ -6,15 +6,25 @@ import { Specialisation } from './Specialisation.js'
 
 export class Specialist {
   id!: string
+
   version = 0
+
   description!: string | null
+
   createdAt = new Date()
+
   updatedAt = new Date()
+
   rating = 0
+
   reviewCount = 0
+
   completedProjects = 0
+
   specialisation = new Specialisation()
+
   interaction = new Interaction()
+
   account = new Account()
 }
 

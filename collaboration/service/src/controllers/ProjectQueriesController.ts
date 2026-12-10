@@ -11,7 +11,13 @@ export class ProjectQueriesController {
   ) {}
 
   @GrpcMethod('CollaborationService', 'getProjects')
-  getProjects({ filters, pager }) {
+  async getProjects({
+    filters,
+    pager,
+  }: {
+    filters?: Parameters<ProjectQueriesService['findAll']>[1]
+    pager?: Parameters<ProjectQueriesService['findAll']>[0]
+  }) {
     return this.projectService.findAll(pager, filters)
   }
 }

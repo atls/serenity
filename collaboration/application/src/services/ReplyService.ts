@@ -19,7 +19,7 @@ export class ReplyService {
     @Inject(ReplyEntityRepository) private readonly replyRepository: ReplyEntityRepository
   ) {}
 
-  async addMessage(command: AddReplyMessageCommand): Promise<any> {
+  async addMessage(command: AddReplyMessageCommand) {
     const reply = await this.replyRepository.getById(command.replyId)
     const discussion = await this.discussionRepository.getById(reply.discussionId)
 
@@ -30,7 +30,7 @@ export class ReplyService {
     return message
   }
 
-  async changeStatus(command: ChangeReplyStatusCommand): Promise<any> {
+  async changeStatus(command: ChangeReplyStatusCommand) {
     const reply = await this.replyRepository.getById(command.replyId)
     const project = await this.projectRepository.getById(reply.projectId)
 

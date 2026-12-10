@@ -1,11 +1,12 @@
+import type { ClientGrpc }             from '@nestjs/microservices'
+
 import { Injectable }                  from '@nestjs/common'
 import { OnModuleInit }                from '@nestjs/common'
 import { ValidationPipe }              from '@nestjs/common'
-
 import { Args }                        from '@nestjs/graphql'
 import { Mutation }                    from '@nestjs/graphql'
 import { Client }                      from '@nestjs/microservices'
-import { ClientGrpc }                  from '@nestjs/microservices'
+
 import { clientOptions }               from '@protos/catalog'
 import { catalog }                     from '@protos/interfaces'
 
@@ -22,10 +23,6 @@ export class CategoryGroupMutations implements OnModuleInit {
   private readonly client: ClientGrpc
 
   private catalogService: catalog.CatalogService
-
-  onModuleInit() {
-    this.catalogService = this.client.getService<catalog.CatalogService>('CatalogService')
-  }
 
   @Mutation((returns) => CreateCategoryGroupResponse)
   createCategoryGroup(
@@ -49,5 +46,9 @@ export class CategoryGroupMutations implements OnModuleInit {
     input: DeleteCategoryGroupInput
   ) {
     return this.catalogService.deleteCategoryGroup(input)
+  }
+
+  onModuleInit() {
+    this.catalogService = this.client.getService<catalog.CatalogService>('CatalogService')
   }
 }

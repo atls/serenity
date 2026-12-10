@@ -1,6 +1,6 @@
-import { PageInfo } from './page-info.interface.js'
+import type { PageInfo } from './page-info.interface.js'
 
 export interface FindAllResponse<T> {
-  rows: T[]
+  rows: Array<T>
   pageInfo: PageInfo
 }

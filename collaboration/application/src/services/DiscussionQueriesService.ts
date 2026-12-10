@@ -10,30 +10,30 @@ import { discussionResult } from './discussion-result.js'
 @Injectable()
 export class DiscussionQueriesService {
   constructor(@Inject(MikroORM) private readonly orm: MikroORM) {}
+
   async findAll(
     pager?: { offset?: number; take?: number } | null,
-    filters?: { id?: string[]; customerId?: string[]; specialistId?: string[] }
+    filters?: { id?: Array<string>; customerId?: Array<string>; specialistId?: Array<string> }
   ) {
-    const records = await this.orm.em
-      .fork()
-      .find(
-        Discussion,
-        {
-          ...(filters?.id?.length ? { id: { $in: filters.id } } : {}),
-          ...(filters?.customerId?.length ? { customerId: { $in: filters.customerId } } : {}),
-          ...(filters?.specialistId?.length ? { specialistId: { $in: filters.specialistId } } : {}),
-        },
-        {
-          ...(pager ? { offset: pager.offset || 0, limit: (pager.take || 25) + 1 } : {}),
-          populate: ['messages'],
-        }
-      )
+    const records = await this.orm.em.fork().find(
+      Discussion,
+      {
+        ...(filters?.id?.length ? { id: { $in: filters.id } } : {}),
+        ...(filters?.customerId?.length ? { customerId: { $in: filters.customerId } } : {}),
+        ...(filters?.specialistId?.length ? { specialistId: { $in: filters.specialistId } } : {}),
+      },
+      {
+        ...(pager ? { offset: pager.offset || 0, limit: (pager.take || 25) + 1 } : {}),
+        populate: ['messages'],
+      }
+    )
     const rows = records.map(discussionResult)
     return { rows, pageInfo: { hasNext: pager ? rows.length > (pager.take || 25) : false } }
   }
+
   async findChatAll(
     pager?: { offset?: number; take?: number } | null,
-    filters?: { id?: string[]; customerId?: string[]; specialistId?: string[] }
+    filters?: { id?: Array<string>; customerId?: Array<string>; specialistId?: Array<string> }
   ) {
     const em = this.orm.em.fork()
     const chats = await em.find(

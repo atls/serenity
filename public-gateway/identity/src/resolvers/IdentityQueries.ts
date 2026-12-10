@@ -1,15 +1,16 @@
-import { Injectable }    from '@nestjs/common'
-import { OnModuleInit }  from '@nestjs/common'
-import { map }           from 'rxjs'
+import type { ClientGrpc } from '@nestjs/microservices'
 
-import { Context }       from '@nestjs/graphql'
-import { Query }         from '@nestjs/graphql'
-import { Client }        from '@nestjs/microservices'
-import { ClientGrpc }    from '@nestjs/microservices'
-import { clientOptions } from '@protos/identity'
-import { identity }      from '@protos/interfaces'
+import { Injectable }      from '@nestjs/common'
+import { OnModuleInit }    from '@nestjs/common'
+import { Context }         from '@nestjs/graphql'
+import { Query }           from '@nestjs/graphql'
+import { Client }          from '@nestjs/microservices'
+import { map }             from 'rxjs'
 
-import { User }          from '../types/index.js'
+import { clientOptions }   from '@protos/identity'
+import { identity }        from '@protos/interfaces'
+
+import { User }            from '../types/index.js'
 
 @Injectable()
 export class IdentityQueries implements OnModuleInit {
@@ -18,14 +19,14 @@ export class IdentityQueries implements OnModuleInit {
 
   private identityService: identity.IdentityService
 
-  onModuleInit() {
-    this.identityService = this.client.getService<identity.IdentityService>('IdentityService')
-  }
-
   @Query((returns) => User)
   me(@Context('user') user: string) {
     return this.identityService
       .getUsers({ filters: { id: [user] } })
-      .pipe(map((data) => (data as any).rows[0]))
+      .pipe(map((data) => data.rows?.[0] ?? null))
+  }
+
+  onModuleInit() {
+    this.identityService = this.client.getService<identity.IdentityService>('IdentityService')
   }
 }

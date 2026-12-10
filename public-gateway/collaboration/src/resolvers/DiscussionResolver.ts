@@ -1,7 +1,5 @@
-import { Injectable }   from '@nestjs/common'
-import DataLoader       from 'dataloader'
-
 import { Loader }       from '@atls/nestjs-dataloader'
+import { Injectable }   from '@nestjs/common'
 import { Context }      from '@nestjs/graphql'
 import { ResolveField } from '@nestjs/graphql'
 import { Resolver }     from '@nestjs/graphql'
@@ -11,13 +9,13 @@ import { UserLoader }   from '../dataloaders/index.js'
 import { Discussion }   from '../types/index.js'
 
 @Injectable()
-@Resolver((of) => Discussion)
+@Resolver(() => Discussion)
 export class DiscussionResolver {
   @ResolveField()
-  recipient(
-    @Root() { customerId, specialistId }: any,
+  async recipient(
+    @Root() { customerId, specialistId }: { customerId: string; specialistId: string },
     @Loader(UserLoader.name)
-    userLoader: DataLoader<any, any>,
+    userLoader: ReturnType<UserLoader['generateDataLoader']>,
     @Context('user') userId: string
   ) {
     if (userId === customerId) {

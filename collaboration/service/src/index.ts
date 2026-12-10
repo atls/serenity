@@ -7,11 +7,8 @@ import { serverOptions }    from '@protos/collaboration'
 import { ServiceModule }    from './module.js'
 
 const bootstrap = async () => {
-  const app = await NestFactory.createMicroservice<GrpcOptions>(
-    ServiceModule,
-    serverOptions as GrpcOptions
-  )
+  const app = await NestFactory.createMicroservice<GrpcOptions>(ServiceModule, serverOptions)
   await app.listen()
 }
 
-void bootstrap()
+await bootstrap()

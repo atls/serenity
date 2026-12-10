@@ -6,16 +6,24 @@ import { Discussion }   from './Discussion.js'
 
 export class Reply {
   id!: string
+
   version = 0
+
   projectId!: string
+
   specialistId!: string
+
   createdAt = new Date()
+
   updatedAt = new Date()
+
   discussion!: Discussion
-  get discussionId() {
-    return this.discussion?.id
-  }
+
   status: ReplyStatus = ReplyStatus.new
+
+  get discussionId() {
+    return this.discussion.id
+  }
 }
 
 export const replySchema = new EntitySchema<Reply>({

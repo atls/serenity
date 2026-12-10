@@ -4,10 +4,15 @@ import { CategoryGroup } from './CategoryGroup.js'
 
 export class Category {
   id!: string
+
   name!: string
+
   group!: CategoryGroup | null
+
   version = 0
+
   createdAt = new Date()
+
   updatedAt = new Date()
 }
 

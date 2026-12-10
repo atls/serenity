@@ -4,17 +4,26 @@ import { Discussion }   from './Discussion.js'
 
 export class Message {
   id!: string
+
   version = 0
+
   authorId!: string
+
   content!: string
+
   createdAt = new Date()
+
   updatedAt = new Date()
+
   discussion!: Discussion | null
+
+  sendDate!: Date | null
+
+  read = false
+
   get discussionId() {
     return this.discussion?.id
   }
-  sendDate!: Date | null
-  read = false
 }
 
 export const messageSchema = new EntitySchema<Message>({

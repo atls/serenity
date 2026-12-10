@@ -11,7 +11,13 @@ export class SpecialistQueriesController {
   ) {}
 
   @GrpcMethod('CollaborationService', 'getSpecialists')
-  getSpecialists({ filters, pager }) {
+  async getSpecialists({
+    filters,
+    pager,
+  }: {
+    filters?: Parameters<SpecialistQueriesService['findAll']>[1]
+    pager?: Parameters<SpecialistQueriesService['findAll']>[0]
+  }) {
     return this.specialistService.findAll(pager, filters)
   }
 }

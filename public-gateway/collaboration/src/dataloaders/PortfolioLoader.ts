@@ -1,13 +1,15 @@
-import { Injectable }     from '@nestjs/common'
-import { OnModuleInit }   from '@nestjs/common'
-import { map }            from 'rxjs'
-import DataLoader         from 'dataloader'
+import type { ClientGrpc } from '@nestjs/microservices'
 
-import { NestDataLoader } from '@atls/nestjs-dataloader'
-import { Client }         from '@nestjs/microservices'
-import { ClientGrpc }     from '@nestjs/microservices'
-import { portfolio }      from '@protos/interfaces'
-import { clientOptions }  from '@protos/portfolio'
+import { NestDataLoader }  from '@atls/nestjs-dataloader'
+import { Injectable }      from '@nestjs/common'
+import { OnModuleInit }    from '@nestjs/common'
+import { Client }          from '@nestjs/microservices'
+import { firstValueFrom }  from 'rxjs'
+import { map }             from 'rxjs'
+import DataLoader          from 'dataloader'
+
+import { portfolio }       from '@protos/interfaces'
+import { clientOptions }   from '@protos/portfolio'
 
 @Injectable()
 export class PortfolioLoader implements NestDataLoader, OnModuleInit {
@@ -20,14 +22,16 @@ export class PortfolioLoader implements NestDataLoader, OnModuleInit {
     this.portfolioService = this.client.getService<portfolio.PortfolioService>('PortfolioService')
   }
 
-  getPortfolio = async (userIds: string[]) =>
-    this.portfolioService
-      .getPortfolio({ filters: { userId: userIds } })
-      .pipe(map((data: any) => userIds.map((id) => data.rows.filter((item) => item.userId === id))))
-      .toPromise()
+  getPortfolio = async (userIds: Array<string>) =>
+    firstValueFrom(
+      this.portfolioService
+        .getPortfolio({ filters: { userId: userIds } })
+        .pipe(
+          map((data) => userIds.map((id) => (data.rows ?? []).filter((item) => item.userId === id)))
+        )
+    )
 
-  generateDataLoader(): DataLoader<any, any> {
-    // @ts-ignore
-    return new DataLoader<string, portfolio.Portfolio>(this.getPortfolio)
+  generateDataLoader() {
+    return new DataLoader(async (ids: ReadonlyArray<string>) => this.getPortfolio([...ids]))
   }
 }

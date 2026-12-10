@@ -22,7 +22,7 @@ export class CustomerService {
     @Inject(ProjectIdService) private readonly projectIdService: ProjectIdService
   ) {}
 
-  async createProject(command: CreateProjectCommand): Promise<any> {
+  async createProject(command: CreateProjectCommand) {
     const customer = await this.customerRepository.getById(command.customerId)
     const projectId = await this.projectIdService.generate()
 
@@ -44,7 +44,7 @@ export class CustomerService {
     return project
   }
 
-  async publishProject(command: PublishProjectCommand): Promise<any> {
+  async publishProject(command: PublishProjectCommand) {
     const project = await this.projectRepository.getById(command.projectId)
     const customer = await this.customerRepository.getById(project.customerId)
 
@@ -56,7 +56,7 @@ export class CustomerService {
     return project
   }
 
-  async completeProject(command: CompleteProjectCommand): Promise<any> {
+  async completeProject(command: CompleteProjectCommand) {
     const project = await this.projectRepository.getById(command.projectId)
     const customer = await this.customerRepository.getById(project.customerId)
     const reply = await this.replyRepository.getById(project.selectedReplyId)

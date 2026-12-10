@@ -1,11 +1,12 @@
+import type { ClientGrpc }       from '@nestjs/microservices'
+
 import { Injectable }            from '@nestjs/common'
 import { OnModuleInit }          from '@nestjs/common'
-
 import { Args }                  from '@nestjs/graphql'
 import { Context }               from '@nestjs/graphql'
 import { Mutation }              from '@nestjs/graphql'
 import { Client }                from '@nestjs/microservices'
-import { ClientGrpc }            from '@nestjs/microservices'
+
 import { clientOptions }         from '@protos/identity'
 import { identity }              from '@protos/interfaces'
 
@@ -19,10 +20,6 @@ export class ProfileMutations implements OnModuleInit {
 
   private identityService: identity.IdentityService
 
-  onModuleInit() {
-    this.identityService = this.client.getService<identity.IdentityService>('IdentityService')
-  }
-
   @Mutation((returns) => UpdateProfileResponse)
   updateProfile(
     @Args('input')
@@ -30,5 +27,9 @@ export class ProfileMutations implements OnModuleInit {
     @Context('user') id: string
   ) {
     return this.identityService.updateProfile({ ...input, id })
+  }
+
+  onModuleInit() {
+    this.identityService = this.client.getService<identity.IdentityService>('IdentityService')
   }
 }

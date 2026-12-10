@@ -1,5 +1,6 @@
 import { Field }      from '@nestjs/graphql'
 import { ObjectType } from '@nestjs/graphql'
+
 import { User }       from '@public-gateway/identity'
 
 import { Message }    from './Message.js'
@@ -10,7 +11,7 @@ export class Discussion {
   id: string
 
   @Field((type) => [Message])
-  messages: Message[]
+  messages: Array<Message>
 
   @Field((type) => User)
   recipient: User

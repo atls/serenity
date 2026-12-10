@@ -15,6 +15,7 @@ export class CustomerEntityRepository {
     @Inject(MikroORM) private readonly orm: MikroORM<PostgreSqlDriver>,
     @Inject(DomainEventPublisher) private readonly publisher: DomainEventPublisher
   ) {}
+
   async getById(id: string): Promise<Aggregate> {
     const em = this.orm.em.fork()
     let row = await em.findOne(Customer, { id })
@@ -24,13 +25,7 @@ export class CustomerEntityRepository {
     }
     return this.toAggregate(row)
   }
-  private toAggregate(row: Customer): Aggregate {
-    return Object.assign(new Aggregate(row.id), {
-      version: row.version,
-      openProjects: row.openProjects,
-      completedProjects: row.completedProjects,
-    })
-  }
+
   async save(root: Aggregate): Promise<void> {
     const em = this.orm.em.fork()
     if (root.isDeleted()) {
@@ -45,6 +40,17 @@ export class CustomerEntityRepository {
       })
       await em.persist(row).flush()
     }
-    for (const event of root.pullDomainEvents()) await this.publisher.publish(event)
+    await root.pullDomainEvents().reduce(async (previous, event) => {
+      await previous
+      await this.publisher.publish(event)
+    }, Promise.resolve())
+  }
+
+  private toAggregate(row: Customer): Aggregate {
+    return Object.assign(new Aggregate(row.id), {
+      version: row.version,
+      openProjects: row.openProjects,
+      completedProjects: row.completedProjects,
+    })
   }
 }

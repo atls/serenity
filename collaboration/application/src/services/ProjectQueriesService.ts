@@ -7,20 +7,19 @@ import { Project }    from '@collaboration/persistence'
 @Injectable()
 export class ProjectQueriesService {
   constructor(@Inject(MikroORM) private readonly orm: MikroORM) {}
+
   async findAll(
     pager?: { offset?: number; take?: number } | null,
-    filters?: { id?: string[]; customerId?: string[] }
+    filters?: { id?: Array<string>; customerId?: Array<string> }
   ) {
-    const records = await this.orm.em
-      .fork()
-      .find(
-        Project,
-        {
-          ...(filters?.id?.length ? { id: { $in: filters.id } } : {}),
-          ...(filters?.customerId?.length ? { customerId: { $in: filters.customerId } } : {}),
-        },
-        { ...(pager ? { offset: pager.offset || 0, limit: (pager.take || 25) + 1 } : {}) }
-      )
+    const records = await this.orm.em.fork().find(
+      Project,
+      {
+        ...(filters?.id?.length ? { id: { $in: filters.id } } : {}),
+        ...(filters?.customerId?.length ? { customerId: { $in: filters.customerId } } : {}),
+      },
+      { ...(pager ? { offset: pager.offset || 0, limit: (pager.take || 25) + 1 } : {}) }
+    )
     const rows = records.map((row) => ({
       ...row,
       publicationDate: row.publicationDate?.getTime() ?? null,

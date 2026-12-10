@@ -7,6 +7,7 @@ import { Inject }                                      from '@nestjs/common'
 import { Injectable }                                  from '@nestjs/common'
 import { ElasticsearchService }                        from '@nestjs/elasticsearch'
 import { Client }                                      from '@nestjs/microservices'
+import { firstValueFrom }                              from 'rxjs'
 
 import { clientOptions as catalogClientOptions }       from '@protos/catalog'
 import { clientOptions as collaborationClientOptions } from '@protos/collaboration'
@@ -37,15 +38,15 @@ export class ProjectDataService implements OnModuleInit {
   }
 
   async handle(projectId: string): Promise<void> {
-    const projects = await this.collaborationService
-      .getProjects({ filters: { id: [projectId] } })
-      .toPromise()
-    const project = projects?.rows?.[0]
+    const projects = await firstValueFrom(
+      this.collaborationService.getProjects({ filters: { id: [projectId] } })
+    )
+    const project = projects.rows?.[0]
     if (!project?.id || !project.categoryId) throw new Error('Project or category ID is missing')
-    const categories = await this.catalogService
-      .getCategories({ filters: { id: [project.categoryId] } })
-      .toPromise()
-    const category = categories?.rows?.[0]
+    const categories = await firstValueFrom(
+      this.catalogService.getCategories({ filters: { id: [project.categoryId] } })
+    )
+    const category = categories.rows?.[0]
     if (!category) throw new Error('Project category was not found')
     const body = {
       name: project.name,

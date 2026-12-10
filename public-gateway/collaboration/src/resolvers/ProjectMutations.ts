@@ -1,11 +1,12 @@
+import type { ClientGrpc }         from '@nestjs/microservices'
+
 import { Injectable }              from '@nestjs/common'
 import { OnModuleInit }            from '@nestjs/common'
-
 import { Args }                    from '@nestjs/graphql'
 import { Context }                 from '@nestjs/graphql'
 import { Mutation }                from '@nestjs/graphql'
 import { Client }                  from '@nestjs/microservices'
-import { ClientGrpc }              from '@nestjs/microservices'
+
 import { clientOptions }           from '@protos/collaboration'
 import { collaboration }           from '@protos/interfaces'
 
@@ -24,11 +25,6 @@ export class ProjectMutations implements OnModuleInit {
   private readonly client: ClientGrpc
 
   private collaborationService: collaboration.CollaborationService
-
-  onModuleInit() {
-    this.collaborationService =
-      this.client.getService<collaboration.CollaborationService>('CollaborationService')
-  }
 
   @Mutation((returns) => CreateProjectResponse)
   createProject(
@@ -64,5 +60,10 @@ export class ProjectMutations implements OnModuleInit {
     @Context('user') customerId: string
   ) {
     return this.collaborationService.completeProject({ ...input, customerId })
+  }
+
+  onModuleInit() {
+    this.collaborationService =
+      this.client.getService<collaboration.CollaborationService>('CollaborationService')
   }
 }

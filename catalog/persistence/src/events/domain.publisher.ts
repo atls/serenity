@@ -4,7 +4,7 @@ import { Injectable }    from '@nestjs/common'
 
 @Injectable()
 export class DomainEventPublisher {
-  publish(_event: ReturnType<Category['pullDomainEvents']>[number]): Promise<void> {
+  async publish(_event: ReturnType<Category['pullDomainEvents']>[number]): Promise<void> {
     return Promise.resolve()
   }
 }

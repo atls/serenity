@@ -1,6 +1,7 @@
-import { FileCreated }             from '../events/index.js'
-import { AggregateRoot }           from './AggregateRoot.js'
-import { AggregateRootProperties } from './AggregateRoot.js'
+import type { AggregateRootProperties } from './AggregateRoot.js'
+
+import { FileCreated }                  from '../events/index.js'
+import { AggregateRoot }                from './AggregateRoot.js'
 
 export interface FileProperties extends AggregateRootProperties {
   type: string

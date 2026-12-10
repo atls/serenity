@@ -7,6 +7,7 @@ import { Inject }                                      from '@nestjs/common'
 import { Injectable }                                  from '@nestjs/common'
 import { ElasticsearchService }                        from '@nestjs/elasticsearch'
 import { Client }                                      from '@nestjs/microservices'
+import { firstValueFrom }                              from 'rxjs'
 
 import { clientOptions as catalogClientOptions }       from '@protos/catalog'
 import { clientOptions as collaborationClientOptions } from '@protos/collaboration'
@@ -37,17 +38,17 @@ export class SpecialistDataService implements OnModuleInit {
   }
 
   async handle(specialistId: string): Promise<void> {
-    const specialists = await this.collaborationService
-      .getSpecialists({ filters: { id: [specialistId] } })
-      .toPromise()
-    const specialist = specialists?.rows?.[0]
+    const specialists = await firstValueFrom(
+      this.collaborationService.getSpecialists({ filters: { id: [specialistId] } })
+    )
+    const specialist = specialists.rows?.[0]
     if (!specialist?.id) throw new Error('Specialist was not found')
     const ids = [
       ...(specialist.specialisation?.main ?? []),
       ...(specialist.specialisation?.additional ?? []),
     ]
     const categories = ids.length
-      ? ((await this.catalogService.getCategories({ filters: { id: ids } }).toPromise())?.rows ??
+      ? ((await firstValueFrom(this.catalogService.getCategories({ filters: { id: ids } }))).rows ??
         [])
       : []
     const body = {

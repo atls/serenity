@@ -1,7 +1,7 @@
 import 'reflect-metadata'
 
 import assert              from 'node:assert/strict'
-import { execFileSync }    from 'node:child_process'
+import { execFile }        from 'node:child_process'
 import { randomUUID }      from 'node:crypto'
 import { mkdtemp }         from 'node:fs/promises'
 import { mkdir }           from 'node:fs/promises'
@@ -9,6 +9,7 @@ import { rm }              from 'node:fs/promises'
 import { tmpdir }          from 'node:os'
 import { join }            from 'node:path'
 import { it }              from 'node:test'
+import { promisify }       from 'node:util'
 
 import { Test }            from '@nestjs/testing'
 import { of }              from 'rxjs'
@@ -16,17 +17,19 @@ import { of }              from 'rxjs'
 import { FormOfWork }      from '@collaboration/domain'
 import { BeginningOfWork } from '@collaboration/domain'
 
+const run = promisify(execFile)
+
 it('creates a project and a linked specialist reply with its discussion', async (t) => {
-  const bindir = execFileSync('pg_config', ['--bindir'], { encoding: 'utf8' }).trim()
+  const bindir = (await run('pg_config', ['--bindir'], { encoding: 'utf8' })).stdout.trim()
   const root = await mkdtemp(join(tmpdir(), 'collab-'))
-  t.after(() => rm(root, { force: true, recursive: true }))
+  t.after(async () => rm(root, { force: true, recursive: true }))
   const data = join(root, 'pg')
   const socket = join(root, 'socket')
   await mkdir(socket)
   const user = 'collab_test'
   const database = 'collab_test'
-  execFileSync(join(bindir, 'initdb'), ['-D', data, '-U', user, '-A', 'trust', '--no-locale'])
-  execFileSync(join(bindir, 'pg_ctl'), [
+  await run(join(bindir, 'initdb'), ['-D', data, '-U', user, '-A', 'trust', '--no-locale'])
+  await run(join(bindir, 'pg_ctl'), [
     '-D',
     data,
     '-l',
@@ -43,7 +46,7 @@ it('creates a project and a linked specialist reply with its discussion', async 
       DB_NAME: database,
       DB_USERNAME: user,
     })
-    execFileSync(join(bindir, 'createdb'), ['-h', socket, '-U', user, database])
+    await run(join(bindir, 'createdb'), ['-h', socket, '-U', user, database])
     const {
       ApplicationModule,
       CreateProjectCommand,
@@ -52,7 +55,7 @@ it('creates a project and a linked specialist reply with its discussion', async 
       SpecialistService,
       ReplyQueriesService,
     } = await import('../../src/index.js')
-    const events: string[] = []
+    const events: Array<string> = []
     const app = await Test.createTestingModule({ imports: [ApplicationModule] })
       .overrideProvider('SEARCH_EVENTS_CLIENT')
       .useValue({
@@ -108,6 +111,6 @@ it('creates a project and a linked specialist reply with its discussion', async 
       await app.close()
     }
   } finally {
-    execFileSync(join(bindir, 'pg_ctl'), ['-D', data, '-m', 'fast', '-w', 'stop'])
+    await run(join(bindir, 'pg_ctl'), ['-D', data, '-m', 'fast', '-w', 'stop'])
   }
 })

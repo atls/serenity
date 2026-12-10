@@ -9,7 +9,13 @@ export class ReviewQueriesController {
   constructor(@Inject(ReviewQueriesService) private readonly reviewService: ReviewQueriesService) {}
 
   @GrpcMethod('CollaborationService', 'getReviews')
-  getReviews({ filters, pager }) {
+  async getReviews({
+    filters,
+    pager,
+  }: {
+    filters?: Parameters<ReviewQueriesService['findAll']>[1]
+    pager?: Parameters<ReviewQueriesService['findAll']>[0]
+  }) {
     return this.reviewService.findAll(pager, filters)
   }
 }

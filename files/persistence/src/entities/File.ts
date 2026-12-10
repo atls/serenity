@@ -2,11 +2,17 @@ import { EntitySchema } from '@mikro-orm/core'
 
 export class File {
   id!: string
+
   name!: string
+
   version = 0
+
   type!: string
+
   url!: string
+
   createdAt = new Date()
+
   updatedAt = new Date()
 }
 

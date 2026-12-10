@@ -11,7 +11,7 @@ export class CategoryQueriesController {
   ) {}
 
   @GrpcMethod('CatalogService', 'getCategories')
-  getCategories({ filters }: { filters?: { id?: string[] } }) {
+  async getCategories({ filters }: { filters?: { id?: Array<string> } }) {
     return this.categoryService.findAll(filters)
   }
 }

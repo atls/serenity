@@ -2,9 +2,13 @@ import { EntitySchema } from '@mikro-orm/core'
 
 export class View {
   id!: number
+
   version!: number
+
   subject!: string
+
   resource!: string
+
   createdAt!: Date
 }
 

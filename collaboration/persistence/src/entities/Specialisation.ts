@@ -3,8 +3,9 @@ import { EntitySchema }   from '@mikro-orm/core'
 import { StringListType } from './string-list.type.js'
 
 export class Specialisation {
-  main: string[] | null = []
-  additional: string[] | null = []
+  main: Array<string> | null = []
+
+  additional: Array<string> | null = []
 }
 
 export const specialisationSchema = new EntitySchema<Specialisation>({

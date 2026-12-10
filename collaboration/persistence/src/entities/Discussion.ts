@@ -6,12 +6,19 @@ import { Reply }        from './Reply.js'
 
 export class Discussion {
   id!: string
+
   version = 0
+
   specialistId!: string
+
   customerId!: string
+
   createdAt = new Date()
+
   updatedAt = new Date()
+
   messages = new Collection<Message>(this)
+
   reply?: Reply
 }
 

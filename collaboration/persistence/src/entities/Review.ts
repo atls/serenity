@@ -2,14 +2,23 @@ import { EntitySchema } from '@mikro-orm/core'
 
 export class Review {
   id!: string
+
   version = 0
+
   projectId!: string
+
   replyId!: string
+
   customerId!: string
+
   specialistId!: string
+
   rating!: number
+
   comment!: string
+
   createdAt = new Date()
+
   updatedAt = new Date()
 }
 

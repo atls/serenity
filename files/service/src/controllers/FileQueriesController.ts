@@ -9,7 +9,7 @@ export class FileQueriesController {
   constructor(@Inject(FileQueriesService) private readonly fileService: FileQueriesService) {}
 
   @GrpcMethod('FilesService', 'getFiles')
-  getFiles({ filters }: { filters?: { id?: string[] } }) {
+  async getFiles({ filters }: { filters?: { id?: Array<string> } }) {
     return this.fileService.findAll(filters)
   }
 }

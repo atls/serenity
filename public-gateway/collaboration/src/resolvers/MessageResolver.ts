@@ -1,7 +1,5 @@
-import { Injectable }   from '@nestjs/common'
-import DataLoader       from 'dataloader'
-
 import { Loader }       from '@atls/nestjs-dataloader'
+import { Injectable }   from '@nestjs/common'
 import { ResolveField } from '@nestjs/graphql'
 import { Resolver }     from '@nestjs/graphql'
 import { Root }         from '@nestjs/graphql'
@@ -11,24 +9,24 @@ import { UserLoader }   from '../dataloaders/index.js'
 import { Message }      from '../types/index.js'
 
 @Injectable()
-@Resolver((of) => Message)
+@Resolver(() => Message)
 export class MessageResolver {
   @ResolveField()
   async author(
-    @Root() { authorId }: any,
+    @Root() { authorId }: { authorId: string },
     @Loader(UserLoader.name)
-    userLoader: DataLoader<any, any>
+    userLoader: ReturnType<UserLoader['generateDataLoader']>
   ) {
     const user = await userLoader.load(authorId)
 
-    return user.profile
+    return user?.profile
   }
 
   @ResolveField()
-  member(
-    @Root() { authorId }: any,
+  async member(
+    @Root() { authorId }: { authorId: string },
     @Loader(MemberLoader.name)
-    memberLoader: DataLoader<any, any>
+    memberLoader: ReturnType<MemberLoader['generateDataLoader']>
   ) {
     if (!authorId) {
       return null

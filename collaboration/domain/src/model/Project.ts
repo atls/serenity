@@ -1,18 +1,19 @@
-import { ProjectCompleted }          from '../events/index.js'
-import { ProjectCreated }            from '../events/index.js'
-import { ProjectPublished }          from '../events/index.js'
-import { ProjectReplyConfirmed }     from '../events/index.js'
-import { ProjectReplyRejected }      from '../events/index.js'
-import { ProjectSpecialistSelected } from '../events/index.js'
-import { ProjectUpdated }            from '../events/index.js'
-import { Address }                   from './Address.js'
-import { AggregateRoot }             from './AggregateRoot.js'
-import { AggregateRootProperties }   from './AggregateRoot.js'
-import { BeginningOfWork }           from './BeginningOfWork.js'
-import { ProjectStatus }             from './ProjectStatus.js'
-import { Reply }                     from './Reply.js'
-import { ReplyStatus }               from './ReplyStatus.js'
-import { Review }                    from './Review.js'
+import type { Address }                 from './Address.js'
+import type { AggregateRootProperties } from './AggregateRoot.js'
+import type { BeginningOfWork }         from './BeginningOfWork.js'
+import type { Reply }                   from './Reply.js'
+
+import { ProjectCompleted }             from '../events/index.js'
+import { ProjectCreated }               from '../events/index.js'
+import { ProjectPublished }             from '../events/index.js'
+import { ProjectReplyConfirmed }        from '../events/index.js'
+import { ProjectReplyRejected }         from '../events/index.js'
+import { ProjectSpecialistSelected }    from '../events/index.js'
+import { ProjectUpdated }               from '../events/index.js'
+import { AggregateRoot }                from './AggregateRoot.js'
+import { ProjectStatus }                from './ProjectStatus.js'
+import { ReplyStatus }                  from './ReplyStatus.js'
+import { Review }                       from './Review.js'
 
 export interface ProjectProperties extends AggregateRootProperties {
   customerId: string
@@ -21,9 +22,9 @@ export interface ProjectProperties extends AggregateRootProperties {
 
   categoryId: string
 
-  description: string
+  description?: string
 
-  photos: string[]
+  photos: Array<string>
 
   address: Address
 
@@ -37,11 +38,11 @@ export interface ProjectProperties extends AggregateRootProperties {
 
   status: ProjectStatus
 
-  selectedReplyId: string
+  selectedReplyId?: string | null
 
   replyCount: number
 
-  publicationDate: number
+  publicationDate?: number | null
 }
 
 export class Project extends AggregateRoot implements ProjectProperties {
@@ -51,9 +52,9 @@ export class Project extends AggregateRoot implements ProjectProperties {
 
   categoryId: string
 
-  description: string
+  description?: string
 
-  photos: string[]
+  photos: Array<string>
 
   address: Address
 
@@ -67,18 +68,18 @@ export class Project extends AggregateRoot implements ProjectProperties {
 
   status: ProjectStatus = ProjectStatus.draft
 
-  selectedReplyId: string
+  selectedReplyId?: string | null
 
   replyCount: number
 
-  publicationDate: number
+  publicationDate?: number | null
 
   static create(
     id: string,
     customerId: string,
     name: string,
     categoryId: string,
-    photos: string[],
+    photos: Array<string>,
     address: Address,
     beginningOfWork: BeginningOfWork,
     budget: number,
@@ -109,7 +110,7 @@ export class Project extends AggregateRoot implements ProjectProperties {
 
   update(
     name: string,
-    photos: string[],
+    photos: Array<string>,
     address: Address,
     beginningOfWork: BeginningOfWork,
     budget: number,
@@ -171,14 +172,7 @@ export class Project extends AggregateRoot implements ProjectProperties {
 
     this.when(new ProjectCompleted(this.id))
 
-    return Review.create(
-      this.id,
-      this.selectedReplyId,
-      this.customerId,
-      reply.specialistId,
-      rating,
-      comment
-    )
+    return Review.create(this.id, reply.id, this.customerId, reply.specialistId, rating, comment)
   }
 
   incrementReplyCount() {
@@ -189,7 +183,6 @@ export class Project extends AggregateRoot implements ProjectProperties {
     this.customerId = event.customerId
     this.name = event.name
     this.categoryId = event.categoryId
-    // @ts-ignore
     this.description = event.description
     this.photos = event.photos
     this.address = event.address
@@ -201,7 +194,6 @@ export class Project extends AggregateRoot implements ProjectProperties {
 
   protected whenProjectUpdated(event: ProjectUpdated): void {
     this.name = event.name
-    // @ts-ignore
     this.description = event.description
     this.photos = event.photos
     this.address = event.address
@@ -227,7 +219,6 @@ export class Project extends AggregateRoot implements ProjectProperties {
 
   protected whenProjectReplyRejected(event: ProjectReplyRejected): void {
     this.status = ProjectStatus.published
-    // @ts-ignore
     this.selectedReplyId = null
   }
 

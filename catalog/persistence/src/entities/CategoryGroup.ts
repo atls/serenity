@@ -5,10 +5,15 @@ import { Category }     from './Category.js'
 
 export class CategoryGroup {
   id!: string
+
   name!: string
+
   version = 0
+
   children = new Collection<Category>(this)
+
   createdAt = new Date()
+
   updatedAt = new Date()
 }
 

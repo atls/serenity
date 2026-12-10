@@ -12,5 +12,5 @@ export class Upload {
   url: string
 
   @Field((type) => [UploadField])
-  fields: UploadField[]
+  fields: Array<UploadField>
 }
