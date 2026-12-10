@@ -1,15 +1,16 @@
-import connectRedis from 'connect-redis'
-import express      from 'express'
-import session      from 'express-session'
-import next         from 'next'
-import path         from 'path'
+import { fileURLToPath } from 'node:url'
+
+import connectRedis      from 'connect-redis'
+import express           from 'express'
+import session           from 'express-session'
+import next              from 'next'
 
 const RedisStore = connectRedis(session)
 
 const bootstrap = async () => {
   const app = next({
     dev: process.env.NODE_ENV !== 'production',
-    dir: process.env.NODE_ENV !== 'production' ? path.join(__dirname, '../src/index.js') : __dirname,
+    dir: fileURLToPath(new URL('../', import.meta.url)),
   })
 
   const handle = app.getRequestHandler()
@@ -32,7 +33,9 @@ const bootstrap = async () => {
     })
   )
 
-  server.get('*', (req, res) => handle(req, res))
+  server.get('*', (req, res, done) => {
+    handle(req, res).catch(done)
+  })
 
   server.listen(process.env.PORT || 3000)
 }

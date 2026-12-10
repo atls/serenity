@@ -1,8 +1,9 @@
-import { randomUUID }              from 'node:crypto'
+import type { AggregateRootProperties } from './AggregateRoot.js'
 
-import { ReviewCreated }           from '../events/index.js'
-import { AggregateRoot }           from './AggregateRoot.js'
-import { AggregateRootProperties } from './AggregateRoot.js'
+import { randomUUID }                   from 'node:crypto'
+
+import { ReviewCreated }                from '../events/index.js'
+import { AggregateRoot }                from './AggregateRoot.js'
 
 export class Review extends AggregateRoot implements AggregateRootProperties {
   projectId: string

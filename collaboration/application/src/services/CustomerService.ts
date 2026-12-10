@@ -1,3 +1,4 @@
+import { Inject }                   from '@nestjs/common'
 import { Injectable }               from '@nestjs/common'
 
 import { Address }                  from '@collaboration/domain'
@@ -14,14 +15,14 @@ import { ProjectIdService }         from './ProjectIdService.js'
 @Injectable()
 export class CustomerService {
   constructor(
-    private readonly customerRepository: CustomerEntityRepository,
-    private readonly projectRepository: ProjectEntityRepository,
-    private readonly replyRepository: ReplyEntityRepository,
-    private readonly reviewRepository: ReviewEntityRepository,
-    private readonly projectIdService: ProjectIdService
+    @Inject(CustomerEntityRepository) private readonly customerRepository: CustomerEntityRepository,
+    @Inject(ProjectEntityRepository) private readonly projectRepository: ProjectEntityRepository,
+    @Inject(ReplyEntityRepository) private readonly replyRepository: ReplyEntityRepository,
+    @Inject(ReviewEntityRepository) private readonly reviewRepository: ReviewEntityRepository,
+    @Inject(ProjectIdService) private readonly projectIdService: ProjectIdService
   ) {}
 
-  async createProject(command: CreateProjectCommand): Promise<any> {
+  async createProject(command: CreateProjectCommand) {
     const customer = await this.customerRepository.getById(command.customerId)
     const projectId = await this.projectIdService.generate()
 
@@ -43,7 +44,7 @@ export class CustomerService {
     return project
   }
 
-  async publishProject(command: PublishProjectCommand): Promise<any> {
+  async publishProject(command: PublishProjectCommand) {
     const project = await this.projectRepository.getById(command.projectId)
     const customer = await this.customerRepository.getById(project.customerId)
 
@@ -55,7 +56,7 @@ export class CustomerService {
     return project
   }
 
-  async completeProject(command: CompleteProjectCommand): Promise<any> {
+  async completeProject(command: CompleteProjectCommand) {
     const project = await this.projectRepository.getById(command.projectId)
     const customer = await this.customerRepository.getById(project.customerId)
     const reply = await this.replyRepository.getById(project.selectedReplyId)

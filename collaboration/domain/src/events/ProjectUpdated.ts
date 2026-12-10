@@ -1,5 +1,5 @@
-import { Address }         from '../model/index.js'
-import { BeginningOfWork } from '../model/index.js'
+import type { Address }         from '../model/index.js'
+import type { BeginningOfWork } from '../model/index.js'
 
 export class ProjectUpdated {
   static readonly NAME = 'collaboration/project-updated'
@@ -11,7 +11,7 @@ export class ProjectUpdated {
   constructor(
     readonly projectId: string,
     readonly name: string,
-    readonly photos: string[],
+    readonly photos: Array<string>,
     readonly address: Address,
     readonly beginningOfWork: BeginningOfWork,
     readonly budget: number,

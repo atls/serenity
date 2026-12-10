@@ -1,26 +1,39 @@
-import { Column }                 from 'typeorm'
-import { CreateDateColumn }       from 'typeorm'
-import { Entity }                 from 'typeorm'
-import { PrimaryGeneratedColumn } from 'typeorm'
-import { UpdateDateColumn }       from 'typeorm'
+import { EntitySchema } from '@mikro-orm/core'
 
-@Entity()
 export class Sending {
-  @PrimaryGeneratedColumn('uuid')
-  id: string
+  id!: string
 
-  @Column()
-  email: string
+  email!: string
 
-  @Column()
-  template: string
+  template!: string
 
-  @Column('jsonb')
-  payload: any
+  payload!: Record<string, unknown> | null
 
-  @CreateDateColumn()
-  createdAt: Date
+  createdAt = new Date()
 
-  @UpdateDateColumn()
-  updatedAt: Date
+  updatedAt = new Date()
 }
+
+export const sendingSchema = new EntitySchema<Sending>({
+  class: Sending,
+  tableName: 'sending',
+  properties: {
+    id: { type: 'uuid', primary: true, defaultRaw: 'gen_random_uuid()' },
+    email: { type: 'string', columnType: 'character varying' },
+    template: { type: 'string', columnType: 'character varying' },
+    payload: { type: 'json', columnType: 'jsonb' },
+    createdAt: {
+      type: 'datetime',
+      columnType: 'timestamp',
+      fieldName: 'createdAt',
+      defaultRaw: 'now()',
+    },
+    updatedAt: {
+      type: 'datetime',
+      columnType: 'timestamp',
+      fieldName: 'updatedAt',
+      defaultRaw: 'now()',
+      onUpdate: () => new Date(),
+    },
+  },
+})

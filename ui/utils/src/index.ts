@@ -1,2 +1,2 @@
-export * from './useWindowSize.js'
+export *                                 from './useWindowSize.js'
 export { contentWidth, widthWithMargin } from './getElementSize.js'

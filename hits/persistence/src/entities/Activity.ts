@@ -1,30 +1,16 @@
-import { Column }        from 'typeorm'
-import { Entity }        from 'typeorm'
-import { PrimaryColumn } from 'typeorm'
+import { EntitySchema } from '@mikro-orm/core'
 
-@Entity()
 export class Activity {
-  @PrimaryColumn()
-  id: string
+  id!: string
 
-  @Column({
-    type: Date,
-    transformer: {
-      from(value: Date): number | null {
-        if (!value) {
-          return null
-        }
-
-        return value.getTime()
-      },
-      to(value: number): Date | null {
-        if (!value) {
-          return null
-        }
-
-        return new Date(value)
-      },
-    },
-  })
-  last: number
+  last!: Date
 }
+
+export const activitySchema = new EntitySchema<Activity>({
+  class: Activity,
+  tableName: 'activity',
+  properties: {
+    id: { type: 'string', columnType: 'character varying', primary: true },
+    last: { type: 'datetime', columnType: 'timestamp' },
+  },
+})

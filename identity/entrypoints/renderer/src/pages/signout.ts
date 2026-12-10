@@ -1,6 +1,6 @@
-import { GetServerSideProps } from 'next'
+import type { GetServerSideProps } from 'next'
 
-const getQueryValue = (value?: string | string[]) => {
+const getQueryValue = (value?: Array<string> | string) => {
   if (Array.isArray(value)) {
     return value[0]
   }
@@ -8,7 +8,7 @@ const getQueryValue = (value?: string | string[]) => {
   return value
 }
 
-const resolveDestination = (query: Record<string, string | string[]>) => {
+const resolveDestination = (query: Record<string, Array<string> | string | undefined>) => {
   const continueValue = getQueryValue(query.continue)
   const returnToValue = getQueryValue(query.return_to)
   const destination = returnToValue || continueValue || '/'
@@ -19,7 +19,7 @@ const resolveDestination = (query: Record<string, string | string[]>) => {
     if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
       return parsed.toString()
     }
-  } catch (error) {
+  } catch {
     if (destination.startsWith('/')) {
       return destination
     }
@@ -29,41 +29,47 @@ const resolveDestination = (query: Record<string, string | string[]>) => {
 }
 
 const resolveLogoutUrl = async (kratosBaseUrl: string, cookie: string) => {
-  const flowResponse = await fetch(new URL('/self-service/logout/browser', kratosBaseUrl).toString(), {
-    headers: {
-      accept: 'application/json',
-      cookie,
-    },
-  })
+  const flowResponse = await fetch(
+    new URL('/self-service/logout/browser', kratosBaseUrl).toString(),
+    {
+      headers: {
+        accept: 'application/json',
+        cookie,
+      },
+    }
+  )
 
   if (!flowResponse.ok) {
     return null
   }
 
-  const flow: any = await flowResponse.json()
-
-  const logoutUrl = flow?.logout_url
-
-  if (!logoutUrl) {
+  const flow: unknown = await flowResponse.json()
+  if (
+    !flow ||
+    typeof flow !== 'object' ||
+    !('logout_url' in flow) ||
+    typeof flow.logout_url !== 'string' ||
+    !flow.logout_url
+  ) {
     return null
   }
 
   try {
-    const resolved = new URL(logoutUrl)
+    const resolved = new URL(flow.logout_url)
     const internal = new URL(kratosBaseUrl)
 
     resolved.protocol = internal.protocol
     resolved.host = internal.host
 
     return resolved.toString()
-  } catch (error) {
+  } catch {
     return null
   }
 }
 
 export const getServerSideProps: GetServerSideProps = async ({ query, req }) => {
-  const destination = resolveDestination(query as Record<string, string | string[]>)
-  const cookie = req.headers.cookie
+  const destination = resolveDestination(query)
+  const { cookie } = req.headers
 
   if (cookie) {
     const kratosBaseUrl = process.env.KRATOS_PUBLIC_URL || 'http://kratos:4433'
@@ -78,7 +84,9 @@ export const getServerSideProps: GetServerSideProps = async ({ query, req }) => 
           },
         })
       }
-    } catch (error) {}
+    } catch {
+      return { redirect: { destination, permanent: false } }
+    }
   }
 
   return {

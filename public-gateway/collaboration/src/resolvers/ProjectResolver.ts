@@ -1,12 +1,9 @@
-import { Injectable }     from '@nestjs/common'
-import DataLoader         from 'dataloader'
-
 import { Loader }         from '@atls/nestjs-dataloader'
+import { Injectable }     from '@nestjs/common'
 import { ResolveField }   from '@nestjs/graphql'
 import { Resolver }       from '@nestjs/graphql'
 import { Root }           from '@nestjs/graphql'
-import { Category }       from '@public-gateway/catalog'
-import { File }           from '@public-gateway/files'
+
 import { collaboration }  from '@protos/interfaces'
 
 import { CategoryLoader } from '../dataloaders/index.js'
@@ -16,13 +13,13 @@ import { ReplyLoader }    from '../dataloaders/index.js'
 import { Project }        from '../types/index.js'
 
 @Injectable()
-@Resolver((of) => Project)
+@Resolver(() => Project)
 export class ProjectResolver {
   @ResolveField()
-  category(
+  async category(
     @Root() { categoryId }: collaboration.Project,
     @Loader(CategoryLoader.name)
-    categoryLoader: DataLoader<any, Category>
+    categoryLoader: ReturnType<CategoryLoader['generateDataLoader']>
   ) {
     if (!categoryId) {
       return null
@@ -37,10 +34,10 @@ export class ProjectResolver {
   }
 
   @ResolveField()
-  photos(
+  async photos(
     @Root() { photos }: collaboration.Project,
     @Loader(FilesLoader.name)
-    filesLoader: DataLoader<any, File>
+    filesLoader: ReturnType<FilesLoader['generateDataLoader']>
   ) {
     if (!(photos && photos.length > 0)) {
       return []
@@ -50,22 +47,22 @@ export class ProjectResolver {
   }
 
   @ResolveField()
-  replies(
-    @Root() { id }: collaboration.Reply,
+  async replies(
+    @Root() { id }: collaboration.Project,
     @Loader(ReplyLoader.name)
-    replyLoader: DataLoader<any, File>
+    replyLoader: ReturnType<ReplyLoader['generateDataLoader']>
   ) {
-    return replyLoader.load(id)
+    return id ? replyLoader.load(id) : []
   }
 
   @ResolveField()
   async views(
-    @Root() { id }: any,
+    @Root() { id }: { id: string },
     @Loader(CounterLoader.name)
-    counterLoader: DataLoader<any, any>
+    counterLoader: ReturnType<CounterLoader['generateDataLoader']>
   ) {
     const counter = await counterLoader.load(id)
 
-    return counter ? counter.value : 0
+    return typeof counter === 'number' ? counter : (counter?.value ?? 0)
   }
 }

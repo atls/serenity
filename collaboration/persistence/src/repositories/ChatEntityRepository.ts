@@ -1,82 +1,59 @@
-import { Injectable }           from '@nestjs/common'
-import { Connection }           from 'typeorm'
-import { Repository }           from 'typeorm'
+import { MikroORM }                from '@mikro-orm/core'
+import { Inject }                  from '@nestjs/common'
+import { Injectable }              from '@nestjs/common'
 
-import { Chat as ChatEntity }   from '@collaboration/domain'
+import { Chat as Aggregate }       from '@collaboration/domain'
 
-import { Chat }                 from '../entities/index.js'
-import { DomainEventPublisher } from '../events/index.js'
-import { ChatEntityNotFoundError }        from './errors/chat-entity-not-found.error.js'
+import { Chat }                    from '../entities/index.js'
+import { DomainEventPublisher }    from '../events/index.js'
+import { ChatEntityNotFoundError } from './errors/chat-entity-not-found.error.js'
 
 @Injectable()
-// @ts-ignore
 export class ChatEntityRepository {
-  protected readonly repository: Repository<Chat>
-
   constructor(
-    connection: Connection,
-    private readonly bus: DomainEventPublisher
-  ) {
-    this.repository = connection.getRepository(Chat)
+    @Inject(MikroORM) private readonly orm: MikroORM,
+    @Inject(DomainEventPublisher) private readonly publisher: DomainEventPublisher
+  ) {}
+
+  async getById(id: string): Promise<Aggregate> {
+    const em = this.orm.em.fork()
+    const row = await em.findOne(Chat, { id })
+    if (!row) throw new ChatEntityNotFoundError(id)
+    return this.toAggregate(row)
   }
 
-  async getById(id: string): Promise<ChatEntity> {
-    const writeModel = await (this.repository as any).findOne(id)
-
-    if (!writeModel) {
-      throw new ChatEntityNotFoundError(id)
-    }
-
-    return this.toAggregateRoot(writeModel)
+  async getByParticipants(customerId: string, specialistId: string): Promise<Aggregate | null> {
+    const row = await this.orm.em.fork().findOne(Chat, { customerId, specialistId })
+    return row ? this.toAggregate(row) : null
   }
 
-  async save(aggregateRoot: ChatEntity): Promise<void> {
-    const events = aggregateRoot.pullDomainEvents?.() || []
-
-    if (aggregateRoot.isDeleted?.()) {
-      await (this.repository as any).delete(aggregateRoot.id)
+  async save(root: Aggregate): Promise<void> {
+    const em = this.orm.em.fork()
+    if (root.isDeleted()) {
+      await em.nativeDelete(Chat, { id: root.id })
     } else {
-      await this.repository.save(this.toWriteModel(aggregateRoot) as any)
+      const row = (await em.findOne(Chat, { id: root.id })) ?? new Chat()
+      Object.assign(row, {
+        id: root.id,
+        version: root.version,
+        customerId: root.customerId,
+        specialistId: root.specialistId,
+        discussionId: root.discussionId,
+      })
+      await em.persist(row).flush()
     }
-
-    for (const event of events) {
-      await this.bus.publish(event)
-    }
+    await root.pullDomainEvents().reduce(async (previous, event) => {
+      await previous
+      await this.publisher.publish(event)
+    }, Promise.resolve())
   }
 
-  private toAggregateRoot(writeModel: Chat): ChatEntity {
-    const aggregateRoot = new ChatEntity(writeModel.id)
-
-    Object.assign(aggregateRoot, writeModel)
-    aggregateRoot.pullDomainEvents?.()
-
-    return aggregateRoot
-  }
-
-  private toWriteModel(aggregateRoot: ChatEntity): Chat {
-    const writeModel = this.repository.create() as Chat
-
-    for (const [key, value] of Object.entries(aggregateRoot)) {
-      if (key !== 'domainEvents' && key !== 'removed') {
-        ;(writeModel as any)[key] = value
-      }
-    }
-
-    return writeModel
-  }
-
-  async getByParticipants(customerId: string, specialistId: string): Promise<ChatEntity | null> {
-    const writeModel = await this.repository.findOne({
-      where: {
-        customerId,
-        specialistId,
-      },
+  private toAggregate(row: Chat): Aggregate {
+    return Object.assign(new Aggregate(row.id), {
+      version: row.version,
+      customerId: row.customerId,
+      specialistId: row.specialistId,
+      discussionId: row.discussionId,
     })
-
-    if (writeModel) {
-      return this.toAggregateRoot(writeModel)
-    }
-
-    return null
   }
 }

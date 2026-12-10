@@ -1,10 +1,11 @@
+import type { ClientGrpc }       from '@nestjs/microservices'
+
 import { Injectable }            from '@nestjs/common'
 import { OnModuleInit }          from '@nestjs/common'
-
 import { Args }                  from '@nestjs/graphql'
 import { Mutation }              from '@nestjs/graphql'
 import { Client }                from '@nestjs/microservices'
-import { ClientGrpc }            from '@nestjs/microservices'
+
 import { clientOptions }         from '@protos/files'
 import { files }                 from '@protos/interfaces'
 
@@ -20,10 +21,6 @@ export class UploadMutations implements OnModuleInit {
 
   private fileService: files.FilesService
 
-  onModuleInit() {
-    this.fileService = this.client.getService<files.FilesService>('FilesService')
-  }
-
   @Mutation((returns) => CreateUploadResponse)
   createUpload(
     @Args('input')
@@ -38,5 +35,9 @@ export class UploadMutations implements OnModuleInit {
     input: ConfirmUploadInput
   ) {
     return this.fileService.confirmUpload(input)
+  }
+
+  onModuleInit() {
+    this.fileService = this.client.getService<files.FilesService>('FilesService')
   }
 }

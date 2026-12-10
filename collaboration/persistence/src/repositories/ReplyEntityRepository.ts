@@ -1,67 +1,58 @@
-import { Injectable }           from '@nestjs/common'
-import { Connection }           from 'typeorm'
-import { Repository }           from 'typeorm'
+import { MikroORM }                 from '@mikro-orm/core'
+import { Inject }                   from '@nestjs/common'
+import { Injectable }               from '@nestjs/common'
 
-import { Reply as ReplyEntity } from '@collaboration/domain'
+import { Reply as Aggregate }       from '@collaboration/domain'
 
-import { Reply }                from '../entities/index.js'
-import { DomainEventPublisher } from '../events/index.js'
-import { ReplyEntityNotFoundError }       from './errors/reply-entity-not-found.error.js'
+import { Reply }                    from '../entities/index.js'
+import { Discussion }               from '../entities/index.js'
+import { DomainEventPublisher }     from '../events/index.js'
+import { ReplyEntityNotFoundError } from './errors/reply-entity-not-found.error.js'
 
 @Injectable()
-// @ts-ignore
 export class ReplyEntityRepository {
-  protected readonly repository: Repository<Reply>
-
   constructor(
-    connection: Connection,
-    private readonly bus: DomainEventPublisher
-  ) {
-    this.repository = connection.getRepository(Reply)
+    @Inject(MikroORM) private readonly orm: MikroORM,
+    @Inject(DomainEventPublisher) private readonly publisher: DomainEventPublisher
+  ) {}
+
+  async getById(id: string | null | undefined): Promise<Aggregate> {
+    if (!id) throw new ReplyEntityNotFoundError(id ?? '')
+    const em = this.orm.em.fork()
+    const row = await em.findOne(Reply, { id })
+    if (!row) throw new ReplyEntityNotFoundError(id)
+    return this.toAggregate(row)
   }
 
-  async getById(id: string): Promise<ReplyEntity> {
-    const writeModel = await (this.repository as any).findOne(id)
-
-    if (!writeModel) {
-      throw new ReplyEntityNotFoundError(id)
-    }
-
-    return this.toAggregateRoot(writeModel)
-  }
-
-  async save(aggregateRoot: ReplyEntity): Promise<void> {
-    const events = aggregateRoot.pullDomainEvents?.() || []
-
-    if (aggregateRoot.isDeleted?.()) {
-      await (this.repository as any).delete(aggregateRoot.id)
+  async save(root: Aggregate): Promise<void> {
+    const em = this.orm.em.fork()
+    if (root.isDeleted()) {
+      await em.nativeDelete(Reply, { id: root.id })
     } else {
-      await this.repository.save(this.toWriteModel(aggregateRoot) as any)
+      const row = (await em.findOne(Reply, { id: root.id })) ?? new Reply()
+      Object.assign(row, {
+        id: root.id,
+        version: root.version,
+        projectId: root.projectId,
+        specialistId: root.specialistId,
+        status: root.status,
+        discussion: em.getReference(Discussion, root.discussionId),
+      })
+      await em.persist(row).flush()
     }
-
-    for (const event of events) {
-      await this.bus.publish(event)
-    }
+    await root.pullDomainEvents().reduce(async (previous, event) => {
+      await previous
+      await this.publisher.publish(event)
+    }, Promise.resolve())
   }
 
-  private toAggregateRoot(writeModel: Reply): ReplyEntity {
-    const aggregateRoot = new ReplyEntity(writeModel.id)
-
-    Object.assign(aggregateRoot, writeModel)
-    aggregateRoot.pullDomainEvents?.()
-
-    return aggregateRoot
-  }
-
-  private toWriteModel(aggregateRoot: ReplyEntity): Reply {
-    const writeModel = this.repository.create() as Reply
-
-    for (const [key, value] of Object.entries(aggregateRoot)) {
-      if (key !== 'domainEvents' && key !== 'removed') {
-        ;(writeModel as any)[key] = value
-      }
-    }
-
-    return writeModel
+  private toAggregate(row: Reply): Aggregate {
+    return Object.assign(new Aggregate(row.id), {
+      version: row.version,
+      projectId: row.projectId,
+      specialistId: row.specialistId,
+      status: row.status,
+      discussionId: row.discussion.id,
+    })
   }
 }

@@ -1,62 +1,41 @@
+import type { estypes }         from '@elastic/elasticsearch'
+import { Inject }               from '@nestjs/common'
 /* eslint-disable no-underscore-dangle */
 import { Controller }           from '@nestjs/common'
 import { ElasticsearchService } from '@nestjs/elasticsearch'
-
 import { GrpcMethod }           from '@nestjs/microservices'
 
 @Controller()
 export class ProjectSearchController {
-  constructor(private readonly elasticsearchService: ElasticsearchService) {}
+  constructor(
+    @Inject(ElasticsearchService) private readonly elasticsearchService: ElasticsearchService
+  ) {}
 
   @GrpcMethod('SearchService', 'searchProjects')
-  async searchProjects({ query, filters }: any) {
-    const body: any = {}
-
-    if (query || filters) {
-      body.query = {
-        bool: {},
-      }
-    }
-
-    if (query) {
-      body.query.bool.must = {
-        multi_match: {
-          query,
-          fields: ['name', 'description', 'category'],
-        },
-      }
-    }
-
-    if (filters && (filters.categoryId || filters.status)) {
-      body.query.bool.filter = []
-
-      if (filters.categoryId) {
-        body.query.bool.filter.push({
-          term: { categoryId: filters.categoryId },
-        })
-      }
-
-      if (filters.status) {
-        body.query.bool.filter.push({
-          term: { status: filters.status },
-        })
-      }
-    }
-
-    const {
-      body: { hits: result },
-    }: any = await this.elasticsearchService.search({
+  async searchProjects({
+    query,
+    filters,
+  }: {
+    query?: string
+    filters?: { categoryId?: string; status?: string }
+  }) {
+    const filter: Array<estypes.QueryDslQueryContainer> = []
+    if (filters?.categoryId) filter.push({ term: { categoryId: filters.categoryId } })
+    if (filters?.status) filter.push({ term: { status: filters.status } })
+    const { body } = await this.elasticsearchService.search<estypes.SearchResponse>({
       index: 'projects',
-      type: 'ciphertrick',
-      body,
+      body: {
+        query: {
+          bool: {
+            must: query
+              ? [{ multi_match: { query, fields: ['name', 'description', 'category'] } }]
+              : [],
+            filter,
+          },
+        },
+      },
     })
-
-    const rows = result.hits.map((hit) => ({
-      id: hit._id,
-      score: hit.score,
-      source: hit.source,
-    }))
-
+    const rows = body.hits.hits.map((hit) => ({ id: hit._id, score: hit._score ?? 0 }))
     return {
       rows,
     }

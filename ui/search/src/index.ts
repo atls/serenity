@@ -1,3 +1,3 @@
-export * from './Search.js'
-export { Option } from 'rc-select'
-export { OptGroup } from 'rc-select'
+export *            from './Search.js'
+export { Option }   from '@rc-component/select'
+export { OptGroup } from '@rc-component/select'

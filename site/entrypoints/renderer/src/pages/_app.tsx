@@ -1,70 +1,114 @@
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-underscore-dangle */
+import type { NormalizedCacheObject } from '@apollo/client'
+import type { AppContext }            from 'next/app'
+import type { AppProps }              from 'next/app'
 
-import { withApollo }         from '@atls/next-app-with-apollo'
-import { withHelmet }         from '@atls/next-app-with-helmet'
-import App                    from 'next/app'
-import compose                from 'recompose/compose'
+import { ApolloClient }               from '@apollo/client'
+import { HttpLink }                   from '@apollo/client'
+import { InMemoryCache }              from '@apollo/client'
+import { ApolloProvider }             from '@apollo/client/react'
+import { prerenderStatic }            from '@apollo/client/react/ssr'
+import { renderToString }             from 'react-dom/server'
+import App                            from 'next/app'
+import React                          from 'react'
 
-import { ChatProvider }       from '@ui/chat'
-import { ThemeProvider }      from '@ui/theme'
-import { withProvider }       from '@atls/next-app-with-provider'
-import { injectGlobalStyles } from '@ui/theme'
+import { ChatProvider }               from '@ui/chat'
+import { ThemeProvider }              from '@ui/theme'
+import { injectGlobalStyles }         from '@ui/theme'
 
-import { withAuth }           from '../providers/index.js'
-import { withEmotion }        from '../providers/index.js'
-import { withUser }           from '../providers/index.js'
-import { withIntl }           from '../providers/index.js'
+import { withAuth }                   from '../providers/index.js'
+import { withEmotion }                from '../providers/index.js'
+import { withIntl }                   from '../providers/index.js'
+import { withUser }                   from '../providers/index.js'
 
-const nextHeadModule: any = require('next/head')
-
-if (typeof nextHeadModule.rewind !== 'function') {
-  nextHeadModule.rewind = () => null
+interface ApolloProps {
+  apolloUrl: string
+  apolloState?: NormalizedCacheObject
+  apolloClient?: ApolloClient
+  token?: string | null
 }
 
-if (nextHeadModule.default && typeof nextHeadModule.default.rewind !== 'function') {
-  nextHeadModule.default.rewind = () => null
+function createClient({ apolloUrl, apolloState, token }: ApolloProps) {
+  const cache = new InMemoryCache()
+  if (apolloState) cache.restore(apolloState)
+  return new ApolloClient({
+    cache,
+    ssrMode: typeof window === 'undefined',
+    link: new HttpLink({
+      uri: apolloUrl,
+      credentials: 'same-origin',
+      headers: token ? { authorization: token } : {},
+    }),
+  })
 }
 
-export const withProviders = compose(
-  withApollo({
-    uri: (process as any).browser
-      ? window.__NEXT_DATA__.props.apolloUrl
-      : process.env.PUBLIC_GATEWAY_URL || 'https://public-gateway.local.serenity.atls.tech',
-    // @ts-ignore
-    fetch: (uri, options, props) => {
-      if (props.token) {
-        options.headers.authorization = props.token
-      }
+function SiteApp({ Component, pageProps }: AppProps) {
+  return (
+    <ChatProvider>
+      <Component {...pageProps} />
+    </ChatProvider>
+  )
+}
 
-      if (typeof window !== 'undefined' && window.__NEXT_DATA__.props.token) {
-        options.headers.authorization = window.__NEXT_DATA__.props.token
-      }
+const StyledPage = withEmotion({ Provider: ThemeProvider, injectGlobalStyles })(SiteApp)
+const LocalizedPage = withIntl({ default: 'ru' })<AppProps>((props) => <StyledPage {...props} />)
+const UserPage = withUser()<React.ComponentProps<typeof LocalizedPage>>(LocalizedPage)
+const Page = withAuth()<React.ComponentProps<typeof UserPage>>(UserPage)
 
-      return fetch(uri, options)
-    },
-  }),
-  withAuth(),
-  withUser(),
-  withIntl({
-    default: 'ru',
-  }),
-  withEmotion({
-    Provider: ThemeProvider,
-    injectGlobalStyles,
-  }),
-  withHelmet(),
-  withProvider(ChatProvider)
-)
+let browserClient: ReturnType<typeof createClient> | undefined
+let browserToken: ApolloProps['token']
 
-export default withProviders(App)
-
-try {
-  if (!(Intl as any).RelativeTimeFormat) {
-    require('@formatjs/intl-relativetimeformat/polyfill')
-    require('@formatjs/intl-relativetimeformat/dist/locale-data/ru')
+function SerenityApp({
+  apolloClient,
+  apolloUrl,
+  apolloState,
+  token,
+  ...props
+}: ApolloProps & React.ComponentProps<typeof Page>) {
+  const apolloProps = { apolloUrl, apolloState, token }
+  let client = apolloClient
+  if (!client && typeof window !== 'undefined') {
+    // Do not share cached account data across login or logout.
+    if (!browserClient || browserToken !== token) {
+      browserClient = createClient(apolloProps)
+      browserToken = token
+    }
+    client = browserClient
   }
-} catch (error) {
-  // eslint-disable-next-line
-  console.log(error)
+  return (
+    <ApolloProvider client={client ?? createClient(apolloProps)}>
+      <Page {...props} token={token ?? undefined} />
+    </ApolloProvider>
+  )
 }
+
+SerenityApp.getInitialProps = async (context: AppContext) => {
+  const props = await App.getInitialProps(context)
+  const providers = await Page.getInitialProps(context)
+  const nextData: unknown =
+    typeof window === 'undefined' ? undefined : Reflect.get(window, '__NEXT_DATA__')
+  const browserUrl =
+    nextData &&
+    typeof nextData === 'object' &&
+    'props' in nextData &&
+    nextData.props &&
+    typeof nextData.props === 'object' &&
+    'apolloUrl' in nextData.props
+      ? nextData.props.apolloUrl
+      : undefined
+  const apolloUrl =
+    typeof browserUrl === 'string'
+      ? browserUrl
+      : (process.env.PUBLIC_GATEWAY_URL ?? 'https://public-gateway.local.serenity.atls.tech')
+  const initial = { ...props, ...providers, apolloUrl }
+  if (typeof window !== 'undefined' || context.ctx.res?.writableEnded) return initial
+
+  const client = createClient(initial)
+  await prerenderStatic({
+    tree: <context.AppTree {...initial} apolloClient={client} />,
+    context: { client },
+    renderFunction: renderToString,
+  })
+  return { ...initial, apolloState: client.extract() }
+}
+
+export default SerenityApp

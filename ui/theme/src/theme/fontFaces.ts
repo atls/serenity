@@ -14,4 +14,4 @@ export const fontFaces = [
     weight: 400,
     type: 'Regular',
   },
-]
+] as const

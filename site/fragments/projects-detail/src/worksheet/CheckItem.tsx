@@ -4,7 +4,15 @@ import { Column } from '@ui/layout'
 import { Layout } from '@ui/layout'
 import { Text }   from '@ui/text'
 
-export const CheckItem = ({ caption, data, values }) => {
+export const CheckItem = ({
+  caption,
+  data,
+  values,
+}: {
+  caption: string
+  data: Record<string, boolean>
+  values: Record<string, string>
+}) => {
   const keys = Object.keys(data)
   const filtered = keys.filter((key) => data[key])
 

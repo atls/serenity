@@ -1,15 +1,17 @@
-import React      from 'react'
+import type { IntlShape } from 'react-intl'
 
-import { Button } from '@ui/button'
-import { Box }    from '@ui/layout'
-import { Column } from '@ui/layout'
-import { Layout } from '@ui/layout'
-import { Link }   from '@ui/link'
-import { Text }   from '@ui/text'
+import React              from 'react'
 
-import messages   from './messages.js'
+import { Button }         from '@ui/button'
+import { Box }            from '@ui/layout'
+import { Column }         from '@ui/layout'
+import { Layout }         from '@ui/layout'
+import { Link }           from '@ui/link'
+import { Text }           from '@ui/text'
 
-export const RecoveryComplete = ({ intl, siteUrl }: any) => (
+import messages           from './messages.js'
+
+export const RecoveryComplete = ({ intl, siteUrl }: { intl: IntlShape; siteUrl?: string }) => (
   <Box width={400} mx={[32, 0]}>
     <Column>
       <Layout>

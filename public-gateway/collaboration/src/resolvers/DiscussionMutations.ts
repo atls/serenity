@@ -1,12 +1,13 @@
+import type { ClientGrpc }                        from '@nestjs/microservices'
+
 import { Injectable }                             from '@nestjs/common'
 import { OnModuleInit }                           from '@nestjs/common'
-import { firstValueFrom }                         from 'rxjs'
-
 import { Args }                                   from '@nestjs/graphql'
 import { Context }                                from '@nestjs/graphql'
 import { Mutation }                               from '@nestjs/graphql'
 import { Client }                                 from '@nestjs/microservices'
-import { ClientGrpc }                             from '@nestjs/microservices'
+import { firstValueFrom }                         from 'rxjs'
+
 import { clientOptions }                          from '@protos/collaboration'
 import { clientOptions as identityClientOptions } from '@protos/identity'
 import { collaboration }                          from '@protos/interfaces'
@@ -27,14 +28,6 @@ export class DiscussionMutations implements OnModuleInit {
 
   private identityService: identity.IdentityService
 
-  onModuleInit() {
-    this.collaborationService =
-      this.client.getService<collaboration.CollaborationService>('CollaborationService')
-
-    this.identityService =
-      this.identityClient.getService<identity.IdentityService>('IdentityService')
-  }
-
   @Mutation((returns) => AddDiscussionMessageResponse)
   async addDiscussionMessage(
     @Args('input')
@@ -45,12 +38,15 @@ export class DiscussionMutations implements OnModuleInit {
       this.identityService.getUsers({ filters: { id: [authorId] } })
     )
 
-    // @ts-ignore
-    const [sender] = rows
+    const sender = rows?.[0]
 
-    const params: any = { ...input, authorId }
+    if (!sender?.profile) {
+      return { errors: { authorId: 'Author profile not found' } }
+    }
 
-    if ((sender as any).profile.type === 'specialist') {
+    const params: collaboration.AddDiscussionMessageRequest = { ...input, authorId }
+
+    if (sender.profile.type === 'specialist') {
       params.specialistId = authorId
       params.customerId = input.recipientId
     } else {
@@ -59,5 +55,13 @@ export class DiscussionMutations implements OnModuleInit {
     }
 
     return this.collaborationService.addDiscussionMessage(params)
+  }
+
+  onModuleInit() {
+    this.collaborationService =
+      this.client.getService<collaboration.CollaborationService>('CollaborationService')
+
+    this.identityService =
+      this.identityClient.getService<identity.IdentityService>('IdentityService')
   }
 }

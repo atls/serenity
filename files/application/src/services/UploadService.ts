@@ -1,7 +1,9 @@
+import { extname }                from 'node:path'
+import { format }                 from 'node:path'
+
 import { SignedUrlSigner }        from '@atls/nestjs-signed-url'
+import { Inject }                 from '@nestjs/common'
 import { Injectable }             from '@nestjs/common'
-import { extname }                from 'path'
-import { format }                 from 'path'
 
 import { Upload }                 from '@files/domain'
 import { FileEntityRepository }   from '@files/persistence'
@@ -13,24 +15,22 @@ import { CreateUploadCommand }    from '../commands/index.js'
 @Injectable()
 export class UploadService {
   constructor(
-    private readonly uploadRepository: UploadEntityRepository,
-    private readonly fileRepository: FileEntityRepository,
-    private readonly signedUrlSigner: SignedUrlSigner
+    @Inject(UploadEntityRepository) private readonly uploadRepository: UploadEntityRepository,
+    @Inject(FileEntityRepository) private readonly fileRepository: FileEntityRepository,
+    @Inject(SignedUrlSigner) private readonly signedUrlSigner: SignedUrlSigner
   ) {}
 
-  async create(command: CreateUploadCommand): Promise<any> {
+  async create(command: CreateUploadCommand) {
     const filename = format({
       name: command.id,
       ext: extname(command.name),
     })
 
-    const { url, fields } = await this.signedUrlSigner.generateWriteUrl(
-      process.env.GCS_BUCKET,
-      filename,
-      {
-        contentType: command.type,
-      }
-    )
+    const bucket = process.env.GCS_BUCKET
+    if (!bucket) throw new Error('GCS_BUCKET is required to sign uploads')
+    const { url, fields = [] } = await this.signedUrlSigner.generateWriteUrl(bucket, filename, {
+      contentType: command.type,
+    })
 
     const upload = Upload.create(command.id, command.type, command.name, url, fields)
 
@@ -39,7 +39,7 @@ export class UploadService {
     return upload
   }
 
-  async confirm(command: ConfirmUploadCommand): Promise<any> {
+  async confirm(command: ConfirmUploadCommand) {
     const upload = await this.uploadRepository.getById(command.id)
 
     const file = upload.confirm()

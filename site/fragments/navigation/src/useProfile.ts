@@ -1,10 +1,11 @@
-import { useEffect } from 'react'
-import { useState }  from 'react'
-import gql           from 'graphql-tag'
+import type { TypedDocumentNode } from '@apollo/client'
 
-import { useQuery }  from '@apollo/client'
+import type { NavigationProfile } from './navigation.interfaces.js'
 
-export const query = gql`
+import { useQuery }               from '@apollo/client/react'
+import { gql }                    from 'graphql-tag'
+
+export const query: TypedDocumentNode<ProfileQuery> = gql`
   query Me {
     me {
       profile {
@@ -29,23 +30,31 @@ export const query = gql`
   }
 `
 
-export const useProfile = () => {
-  const [state, setProfile] = useState({})
-  const { data = {} }: any = useQuery(query)
-
-  useEffect(() => {
-    if (data.me && data.me.profile) {
-      setProfile({
-        name:
-          data.me.member && data.me.member.interaction.formOfWork === 'company'
-            ? data.me.member.interaction.name
-            : data.me.profile.personalInformation.firstName,
-        account: data.me.member && data.me.member.account,
-        type: data.me.profile.type,
-        photo: data.me.profile.photo,
-      })
+interface ProfileQuery {
+  me?: {
+    profile?: {
+      type: string
+      personalInformation: { firstName: string }
+      photo?: NavigationProfile['photo']
     }
-  }, [data.me])
+    member?: {
+      interaction: { formOfWork: string; name: string }
+      account?: NavigationProfile['account']
+    }
+  }
+}
 
-  return state
+export const useProfile = (): NavigationProfile => {
+  const { data } = useQuery(query)
+  const me = data?.me
+  if (!me?.profile) return {}
+  return {
+    name:
+      me.member?.interaction.formOfWork === 'company'
+        ? me.member.interaction.name
+        : me.profile.personalInformation.firstName,
+    account: me.member?.account,
+    type: me.profile.type,
+    photo: me.profile.photo,
+  }
 }

@@ -9,12 +9,12 @@ export class IsFieldEqualConstraint implements ValidatorConstraintInterface {
   async validate(value: string, args: ValidationArguments) {
     const [target] = args.constraints
 
-    return value === args.object[target]
+    return typeof target === 'string' && value === Reflect.get(args.object, target)
   }
 }
 
 export const IsFieldEqual = (target: string, validationOptions?: ValidationOptions) =>
-  (object: any, propertyName: string) => {
+  (object: object, propertyName: string) => {
     registerDecorator({
       target: object.constructor,
       options: validationOptions,

@@ -1,92 +1,102 @@
-import { Column }           from 'typeorm'
-import { Entity }           from 'typeorm'
-import { PrimaryColumn }    from 'typeorm'
-import { CreateDateColumn } from 'typeorm'
-import { UpdateDateColumn } from 'typeorm'
+import { EntitySchema }    from '@mikro-orm/core'
 
-import { BeginningOfWork }  from '@collaboration/domain'
-import { ProjectStatus }    from '@collaboration/domain'
+import { BeginningOfWork } from '@collaboration/domain'
+import { ProjectStatus }   from '@collaboration/domain'
 
-import { Address }          from './Address.js'
+import { Address }         from './Address.js'
+import { StringListType }  from './string-list.type.js'
 
-@Entity()
 export class Project {
-  @PrimaryColumn()
-  id: string
+  id!: string
 
-  @Column({ default: 0 })
-  version: number = 0
+  version = 0
 
-  @Column()
-  customerId: string
+  customerId!: string
 
-  @Column()
-  name: string
+  name!: string
 
-  @Column()
-  categoryId: string
+  categoryId!: string
 
-  @Column()
-  budget: number
+  budget!: number
 
-  @Column()
-  legalEntitiesOnly: boolean
+  legalEntitiesOnly!: boolean
 
-  @Column('enum', {
-    enum: BeginningOfWork,
-    nullable: true,
-  })
-  beginningOfWork: BeginningOfWork
+  beginningOfWork!: BeginningOfWork | null
 
-  @Column({ nullable: true })
-  description: string
+  description!: string | null
 
-  @Column('simple-array')
-  photos: string[]
+  photos!: Array<string>
 
-  @Column((type) => Address)
-  address: Address
+  createdAt = new Date()
 
-  @Column('text', { default: '{}' })
-  worksheet: string
+  updatedAt = new Date()
 
-  @Column('enum', {
-    enum: ProjectStatus,
-    default: ProjectStatus.draft,
-  })
-  status: ProjectStatus
+  worksheet = '{}'
 
-  @Column({ nullable: true })
-  selectedReplyId: string
+  status: ProjectStatus = ProjectStatus.draft
 
-  @Column({ default: 0 })
-  replyCount: number = 0
+  selectedReplyId!: string | null
 
-  @Column({
-    type: Date,
-    nullable: true,
-    transformer: {
-      from(value: Date): number | null {
-        if (!value) {
-          return null
-        }
+  replyCount = 0
 
-        return value.getTime()
-      },
-      to(value: number): Date | null {
-        if (!value) {
-          return null
-        }
+  publicationDate!: Date | null
 
-        return new Date(value)
-      },
-    },
-  })
-  publicationDate: number
-
-  @CreateDateColumn()
-  createdAt: Date
-
-  @UpdateDateColumn()
-  updatedAt: Date
+  address = new Address()
 }
+
+export const projectSchema = new EntitySchema<Project>({
+  class: Project,
+  tableName: 'project',
+  properties: {
+    id: { type: 'string', columnType: 'character varying', primary: true },
+    version: { type: 'integer', default: 0 },
+    customerId: { type: 'string', columnType: 'character varying', fieldName: 'customerId' },
+    name: { type: 'string', columnType: 'character varying' },
+    categoryId: { type: 'string', columnType: 'character varying', fieldName: 'categoryId' },
+    budget: { type: 'integer' },
+    legalEntitiesOnly: { type: 'boolean', fieldName: 'legalEntitiesOnly' },
+    beginningOfWork: {
+      enum: true,
+      items: () => BeginningOfWork,
+      nativeEnumName: 'project_beginningofwork_enum',
+      fieldName: 'beginningOfWork',
+      nullable: true,
+    },
+    description: { type: 'string', columnType: 'character varying', nullable: true },
+    photos: { type: StringListType },
+    createdAt: {
+      type: 'datetime',
+      columnType: 'timestamp',
+      fieldName: 'createdAt',
+      defaultRaw: 'now()',
+    },
+    updatedAt: {
+      type: 'datetime',
+      columnType: 'timestamp',
+      fieldName: 'updatedAt',
+      onUpdate: () => new Date(),
+      defaultRaw: 'now()',
+    },
+    worksheet: { type: 'text', default: '{}' },
+    status: {
+      enum: true,
+      items: () => ProjectStatus,
+      nativeEnumName: 'project_status_enum',
+      default: ProjectStatus.draft,
+    },
+    selectedReplyId: {
+      type: 'string',
+      columnType: 'character varying',
+      fieldName: 'selectedReplyId',
+      nullable: true,
+    },
+    replyCount: { type: 'integer', fieldName: 'replyCount', default: 0 },
+    publicationDate: {
+      type: 'datetime',
+      columnType: 'timestamp',
+      fieldName: 'publicationDate',
+      nullable: true,
+    },
+    address: { kind: 'embedded', entity: () => Address, prefix: false },
+  },
+})

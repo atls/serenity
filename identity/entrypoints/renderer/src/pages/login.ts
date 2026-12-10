@@ -1,11 +1,13 @@
-import { GetServerSideProps } from 'next'
+import type { GetServerSideProps } from 'next'
 
-const buildSearch = (query: Record<string, string | string[]>) => {
+const buildSearch = (query: Record<string, Array<string> | string>) => {
   const search = new URLSearchParams()
 
   Object.entries(query).forEach(([key, value]) => {
     if (Array.isArray(value)) {
-      value.forEach((item) => search.append(key, item))
+      value.forEach((item) => {
+        search.append(key, item)
+      })
       return
     }
 
@@ -19,7 +21,7 @@ const buildSearch = (query: Record<string, string | string[]>) => {
 
 export const getServerSideProps: GetServerSideProps = async ({ query }) => ({
   redirect: {
-    destination: `/auth/login${buildSearch(query as Record<string, string | string[]>)}`,
+    destination: `/auth/login${buildSearch(query as Record<string, Array<string> | string>)}`,
     permanent: false,
   },
 })

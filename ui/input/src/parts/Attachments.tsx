@@ -1,9 +1,14 @@
-import React      from 'react'
+import type { ReactNode } from 'react'
 
-import styled     from '@emotion/styled'
+import type { Size }      from './types.js'
 
-import { Prefix } from './PrefixSuffix.js'
-import { Suffix } from './PrefixSuffix.js'
+import styled             from '@emotion/styled'
+import { Fragment }       from 'react'
+import { createElement }  from 'react'
+import React              from 'react'
+
+import { Prefix }         from './PrefixSuffix.js'
+import { Suffix }         from './PrefixSuffix.js'
 
 const Container = styled.span({
   display: 'flex',
@@ -12,9 +17,19 @@ const Container = styled.span({
   width: '100%',
 })
 
-export const Attachments = ({ size, prefix, suffix, children }: any) => {
+export const Attachments = ({
+  size,
+  prefix,
+  suffix,
+  children,
+}: {
+  size?: Size
+  prefix?: ReactNode
+  suffix?: ReactNode
+  children?: ReactNode
+}) => {
   if (!prefix && !suffix) {
-    return children
+    return createElement(Fragment, null, children)
   }
 
   return (

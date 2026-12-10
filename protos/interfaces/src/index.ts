@@ -1,16 +1,16 @@
-import * as grpc      from '@grpc/grpc-js'
-import { Observable } from 'rxjs'
+import type * as grpc      from '@grpc/grpc-js'
+import type { Observable } from 'rxjs'
 
 /** Namespace common. */
 export namespace common {
   /** Contains all the RPC service clients. */
-  export interface ClientFactory {}
+  export type ClientFactory = Record<string, never>
 
   /** Builder for an RPC service server. */
-  export interface ServerBuilder {}
+  export type ServerBuilder = Record<string, never>
 
   /** Properties of an Empty. */
-  export interface Empty {}
+  export type Empty = Record<string, never>
 
   /** Properties of a Pager. */
   export interface Pager {
@@ -44,7 +44,7 @@ export namespace catalog {
     /**
      * Returns the CatalogService service client.
      */
-    getCatalogService(): catalog.CatalogService
+    getCatalogService: () => CatalogService
   }
 
   /** Builder for an RPC service server. */
@@ -53,7 +53,7 @@ export namespace catalog {
      * Adds a CatalogService service implementation.
      * @param impl CatalogService service implementation
      */
-    addCatalogService(impl: catalog.CatalogService): catalog.ServerBuilder
+    addCatalogService: (impl: CatalogService) => ServerBuilder
   }
 
   /** Constructs a new CatalogService service. */
@@ -64,10 +64,10 @@ export namespace catalog {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    getCategoryGroups(
-      request: catalog.GetCategoryGroupsRequest,
+    getCategoryGroups: (
+      request: GetCategoryGroupsRequest,
       metadata?: grpc.Metadata
-    ): Observable<catalog.GetCategoryGroupsResponse>
+    ) => Observable<GetCategoryGroupsResponse>
 
     /**
      * Calls getCategories.
@@ -75,10 +75,10 @@ export namespace catalog {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    getCategories(
-      request: catalog.GetCategoriesRequest,
+    getCategories: (
+      request: GetCategoriesRequest,
       metadata?: grpc.Metadata
-    ): Observable<catalog.GetCategoriesResponse>
+    ) => Observable<GetCategoriesResponse>
 
     /**
      * Calls createCategoryGroup.
@@ -86,10 +86,10 @@ export namespace catalog {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    createCategoryGroup(
-      request: catalog.CreateCategoryGroupRequest,
+    createCategoryGroup: (
+      request: CreateCategoryGroupRequest,
       metadata?: grpc.Metadata
-    ): Observable<catalog.CreateCategoryGroupResponse>
+    ) => Observable<CreateCategoryGroupResponse>
 
     /**
      * Calls updateCategoryGroup.
@@ -97,10 +97,10 @@ export namespace catalog {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    updateCategoryGroup(
-      request: catalog.UpdateCategoryGroupRequest,
+    updateCategoryGroup: (
+      request: UpdateCategoryGroupRequest,
       metadata?: grpc.Metadata
-    ): Observable<catalog.UpdateCategoryGroupResponse>
+    ) => Observable<UpdateCategoryGroupResponse>
 
     /**
      * Calls deleteCategoryGroup.
@@ -108,10 +108,10 @@ export namespace catalog {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    deleteCategoryGroup(
-      request: catalog.DeleteCategoryGroupRequest,
+    deleteCategoryGroup: (
+      request: DeleteCategoryGroupRequest,
       metadata?: grpc.Metadata
-    ): Observable<catalog.DeleteCategoryGroupResponse>
+    ) => Observable<DeleteCategoryGroupResponse>
 
     /**
      * Calls createCategory.
@@ -119,10 +119,10 @@ export namespace catalog {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    createCategory(
-      request: catalog.CreateCategoryRequest,
+    createCategory: (
+      request: CreateCategoryRequest,
       metadata?: grpc.Metadata
-    ): Observable<catalog.CreateCategoryResponse>
+    ) => Observable<CreateCategoryResponse>
 
     /**
      * Calls updateCategory.
@@ -130,10 +130,10 @@ export namespace catalog {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    updateCategory(
-      request: catalog.UpdateCategoryRequest,
+    updateCategory: (
+      request: UpdateCategoryRequest,
       metadata?: grpc.Metadata
-    ): Observable<catalog.UpdateCategoryResponse>
+    ) => Observable<UpdateCategoryResponse>
 
     /**
      * Calls deleteCategory.
@@ -141,10 +141,10 @@ export namespace catalog {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    deleteCategory(
-      request: catalog.DeleteCategoryRequest,
+    deleteCategory: (
+      request: DeleteCategoryRequest,
       metadata?: grpc.Metadata
-    ): Observable<catalog.DeleteCategoryResponse>
+    ) => Observable<DeleteCategoryResponse>
   }
 
   /** Properties of a Category. */
@@ -165,13 +165,13 @@ export namespace catalog {
     name?: string | null
 
     /** CategoryGroup children */
-    children?: catalog.Category[] | null
+    children?: Array<Category> | null
   }
 
   /** Properties of a CategoryGroupsFilter. */
   export interface CategoryGroupsFilter {
     /** CategoryGroupsFilter id */
-    id?: string[] | null
+    id?: Array<string> | null
 
     /** CategoryGroupsFilter search */
     search?: string | null
@@ -186,13 +186,13 @@ export namespace catalog {
     order?: common.Order | null
 
     /** GetCategoryGroupsRequest filters */
-    filters?: catalog.CategoryGroupsFilter | null
+    filters?: CategoryGroupsFilter | null
   }
 
   /** Properties of a GetCategoryGroupsResponse. */
   export interface GetCategoryGroupsResponse {
     /** GetCategoryGroupsResponse rows */
-    rows?: catalog.CategoryGroup[] | null
+    rows?: Array<CategoryGroup> | null
 
     /** GetCategoryGroupsResponse pageInfo */
     pageInfo?: common.PageInfo | null
@@ -201,7 +201,7 @@ export namespace catalog {
   /** Properties of a CategoriesFilter. */
   export interface CategoriesFilter {
     /** CategoriesFilter id */
-    id?: string[] | null
+    id?: Array<string> | null
 
     /** CategoriesFilter search */
     search?: string | null
@@ -216,13 +216,13 @@ export namespace catalog {
     order?: common.Order | null
 
     /** GetCategoriesRequest filters */
-    filters?: catalog.CategoriesFilter | null
+    filters?: CategoriesFilter | null
   }
 
   /** Properties of a GetCategoriesResponse. */
   export interface GetCategoriesResponse {
     /** GetCategoriesResponse rows */
-    rows?: catalog.Category[] | null
+    rows?: Array<Category> | null
 
     /** GetCategoriesResponse pageInfo */
     pageInfo?: common.PageInfo | null
@@ -243,10 +243,10 @@ export namespace catalog {
   /** Properties of a CreateCategoryGroupResponse. */
   export interface CreateCategoryGroupResponse {
     /** CreateCategoryGroupResponse errors */
-    errors?: catalog.CreateCategoryGroupErrors | null
+    errors?: CreateCategoryGroupErrors | null
 
     /** CreateCategoryGroupResponse result */
-    result?: catalog.CategoryGroup | null
+    result?: CategoryGroup | null
   }
 
   /** Properties of an UpdateCategoryGroupRequest. */
@@ -270,10 +270,10 @@ export namespace catalog {
   /** Properties of an UpdateCategoryGroupResponse. */
   export interface UpdateCategoryGroupResponse {
     /** UpdateCategoryGroupResponse errors */
-    errors?: catalog.UpdateCategoryGroupErrors | null
+    errors?: UpdateCategoryGroupErrors | null
 
     /** UpdateCategoryGroupResponse result */
-    result?: catalog.CategoryGroup | null
+    result?: CategoryGroup | null
   }
 
   /** Properties of a DeleteCategoryGroupRequest. */
@@ -291,7 +291,7 @@ export namespace catalog {
   /** Properties of a DeleteCategoryGroupResponse. */
   export interface DeleteCategoryGroupResponse {
     /** DeleteCategoryGroupResponse errors */
-    errors?: catalog.DeleteCategoryGroupErrors | null
+    errors?: DeleteCategoryGroupErrors | null
   }
 
   /** Properties of a CreateCategoryRequest. */
@@ -315,10 +315,10 @@ export namespace catalog {
   /** Properties of a CreateCategoryResponse. */
   export interface CreateCategoryResponse {
     /** CreateCategoryResponse errors */
-    errors?: catalog.CreateCategoryErrors | null
+    errors?: CreateCategoryErrors | null
 
     /** CreateCategoryResponse result */
-    result?: catalog.Category | null
+    result?: Category | null
   }
 
   /** Properties of an UpdateCategoryRequest. */
@@ -342,10 +342,10 @@ export namespace catalog {
   /** Properties of an UpdateCategoryResponse. */
   export interface UpdateCategoryResponse {
     /** UpdateCategoryResponse errors */
-    errors?: catalog.UpdateCategoryErrors | null
+    errors?: UpdateCategoryErrors | null
 
     /** UpdateCategoryResponse result */
-    result?: catalog.Category | null
+    result?: Category | null
   }
 
   /** Properties of a DeleteCategoryRequest. */
@@ -363,7 +363,7 @@ export namespace catalog {
   /** Properties of a DeleteCategoryResponse. */
   export interface DeleteCategoryResponse {
     /** DeleteCategoryResponse errors */
-    errors?: catalog.DeleteCategoryErrors | null
+    errors?: DeleteCategoryErrors | null
   }
 }
 
@@ -374,7 +374,7 @@ export namespace mailer {
     /**
      * Returns the MailerService service client.
      */
-    getMailerService(): mailer.MailerService
+    getMailerService: () => MailerService
   }
 
   /** Builder for an RPC service server. */
@@ -383,7 +383,7 @@ export namespace mailer {
      * Adds a MailerService service implementation.
      * @param impl MailerService service implementation
      */
-    addMailerService(impl: mailer.MailerService): mailer.ServerBuilder
+    addMailerService: (impl: MailerService) => ServerBuilder
   }
 
   /** Constructs a new MailerService service. */
@@ -394,10 +394,7 @@ export namespace mailer {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    getSending(
-      request: mailer.getSendingRequest,
-      metadata?: grpc.Metadata
-    ): Observable<mailer.Sending>
+    getSending: (request: getSendingRequest, metadata?: grpc.Metadata) => Observable<Sending>
   }
 
   /** Properties of a Sending. */
@@ -427,7 +424,7 @@ export namespace identity {
     /**
      * Returns the IdentityService service client.
      */
-    getIdentityService(): identity.IdentityService
+    getIdentityService: () => IdentityService
   }
 
   /** Builder for an RPC service server. */
@@ -436,7 +433,7 @@ export namespace identity {
      * Adds a IdentityService service implementation.
      * @param impl IdentityService service implementation
      */
-    addIdentityService(impl: identity.IdentityService): identity.ServerBuilder
+    addIdentityService: (impl: IdentityService) => ServerBuilder
   }
 
   /** Constructs a new IdentityService service. */
@@ -447,10 +444,7 @@ export namespace identity {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    register(
-      request: identity.RegisterRequest,
-      metadata?: grpc.Metadata
-    ): Observable<identity.RegisterResponse>
+    register: (request: RegisterRequest, metadata?: grpc.Metadata) => Observable<RegisterResponse>
 
     /**
      * Calls authenticate.
@@ -458,10 +452,10 @@ export namespace identity {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    authenticate(
-      request: identity.AuthenticateRequest,
+    authenticate: (
+      request: AuthenticateRequest,
       metadata?: grpc.Metadata
-    ): Observable<identity.AuthenticateResponse>
+    ) => Observable<AuthenticateResponse>
 
     /**
      * Calls verifyEmail.
@@ -469,10 +463,10 @@ export namespace identity {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    verifyEmail(
-      request: identity.VerifyEmailRequest,
+    verifyEmail: (
+      request: VerifyEmailRequest,
       metadata?: grpc.Metadata
-    ): Observable<identity.VerifyEmailResponse>
+    ) => Observable<VerifyEmailResponse>
 
     /**
      * Calls resetPassword.
@@ -480,10 +474,10 @@ export namespace identity {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    resetPassword(
-      request: identity.ResetPasswordRequest,
+    resetPassword: (
+      request: ResetPasswordRequest,
       metadata?: grpc.Metadata
-    ): Observable<identity.ResetPasswordResponse>
+    ) => Observable<ResetPasswordResponse>
 
     /**
      * Calls changePassword.
@@ -491,10 +485,10 @@ export namespace identity {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    changePassword(
-      request: identity.ChangePasswordRequest,
+    changePassword: (
+      request: ChangePasswordRequest,
       metadata?: grpc.Metadata
-    ): Observable<identity.ChangePasswordResponse>
+    ) => Observable<ChangePasswordResponse>
 
     /**
      * Calls createProfile.
@@ -502,10 +496,10 @@ export namespace identity {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    createProfile(
-      request: identity.CreateProfileRequest,
+    createProfile: (
+      request: CreateProfileRequest,
       metadata?: grpc.Metadata
-    ): Observable<identity.CreateProfileResponse>
+    ) => Observable<CreateProfileResponse>
 
     /**
      * Calls getUsers.
@@ -513,10 +507,7 @@ export namespace identity {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    getUsers(
-      request: identity.GetUsersRequest,
-      metadata?: grpc.Metadata
-    ): Observable<identity.GetUsersResponse>
+    getUsers: (request: GetUsersRequest, metadata?: grpc.Metadata) => Observable<GetUsersResponse>
 
     /**
      * Calls updateProfile.
@@ -524,10 +515,10 @@ export namespace identity {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    updateProfile(
-      request: identity.UpdateProfileRequest,
+    updateProfile: (
+      request: UpdateProfileRequest,
       metadata?: grpc.Metadata
-    ): Observable<identity.UpdateProfileResponse>
+    ) => Observable<UpdateProfileResponse>
   }
 
   /** Properties of an Email. */
@@ -563,7 +554,7 @@ export namespace identity {
   /** Properties of a ContactInformation. */
   export interface ContactInformation {
     /** ContactInformation phone */
-    phone?: identity.Phone | null
+    phone?: Phone | null
   }
 
   /** Properties of a Photo. */
@@ -578,16 +569,16 @@ export namespace identity {
     type?: string | null
 
     /** Profile photo */
-    photo?: identity.Photo | null
+    photo?: Photo | null
 
     /** Profile personalInformation */
-    personalInformation?: identity.PersonalInformation | null
+    personalInformation?: PersonalInformation | null
 
     /** Profile contactInformation */
-    contactInformation?: identity.ContactInformation | null
+    contactInformation?: ContactInformation | null
 
     /** Profile address */
-    address?: identity.Address | null
+    address?: Address | null
 
     /** Profile website */
     website?: string | null
@@ -599,10 +590,10 @@ export namespace identity {
     id?: string | null
 
     /** User email */
-    email?: identity.Email | null
+    email?: Email | null
 
     /** User profile */
-    profile?: identity.Profile | null
+    profile?: Profile | null
   }
 
   /** Properties of a VerifyEmailRequest. */
@@ -620,10 +611,10 @@ export namespace identity {
   /** Properties of a VerifyEmailResponse. */
   export interface VerifyEmailResponse {
     /** VerifyEmailResponse errors */
-    errors?: identity.VerifyEmailErrors | null
+    errors?: VerifyEmailErrors | null
 
     /** VerifyEmailResponse result */
-    result?: identity.User | null
+    result?: User | null
   }
 
   /** Properties of a RegisterRequest. */
@@ -653,10 +644,10 @@ export namespace identity {
   /** Properties of a RegisterResponse. */
   export interface RegisterResponse {
     /** RegisterResponse errors */
-    errors?: identity.RegisterErrors | null
+    errors?: RegisterErrors | null
 
     /** RegisterResponse result */
-    result?: identity.User | null
+    result?: User | null
   }
 
   /** Properties of an AuthenticateRequest. */
@@ -680,10 +671,10 @@ export namespace identity {
   /** Properties of an AuthenticateResponse. */
   export interface AuthenticateResponse {
     /** AuthenticateResponse errors */
-    errors?: identity.AuthenticateErrors | null
+    errors?: AuthenticateErrors | null
 
     /** AuthenticateResponse result */
-    result?: identity.User | null
+    result?: User | null
   }
 
   /** Properties of a ResetPasswordRequest. */
@@ -701,7 +692,7 @@ export namespace identity {
   /** Properties of a ResetPasswordResponse. */
   export interface ResetPasswordResponse {
     /** ResetPasswordResponse errors */
-    errors?: identity.ResetPasswordErrors | null
+    errors?: ResetPasswordErrors | null
   }
 
   /** Properties of a ChangePasswordRequest. */
@@ -731,10 +722,10 @@ export namespace identity {
   /** Properties of a ChangePasswordResponse. */
   export interface ChangePasswordResponse {
     /** ChangePasswordResponse errors */
-    errors?: identity.ChangePasswordErrors | null
+    errors?: ChangePasswordErrors | null
 
     /** ChangePasswordResponse result */
-    result?: identity.User | null
+    result?: User | null
   }
 
   /** Properties of a CreateProfileRequest. */
@@ -770,16 +761,16 @@ export namespace identity {
   /** Properties of a CreateProfileResponse. */
   export interface CreateProfileResponse {
     /** CreateProfileResponse errors */
-    errors?: identity.CreateProfileErrors | null
+    errors?: CreateProfileErrors | null
 
     /** CreateProfileResponse result */
-    result?: identity.User | null
+    result?: User | null
   }
 
   /** Properties of a UsersFilter. */
   export interface UsersFilter {
     /** UsersFilter id */
-    id?: string[] | null
+    id?: Array<string> | null
   }
 
   /** Properties of a GetUsersRequest. */
@@ -791,13 +782,13 @@ export namespace identity {
     order?: common.Order | null
 
     /** GetUsersRequest filters */
-    filters?: identity.UsersFilter | null
+    filters?: UsersFilter | null
   }
 
   /** Properties of a GetUsersResponse. */
   export interface GetUsersResponse {
     /** GetUsersResponse rows */
-    rows?: identity.User[] | null
+    rows?: Array<User> | null
 
     /** GetUsersResponse pageInfo */
     pageInfo?: common.PageInfo | null
@@ -854,10 +845,10 @@ export namespace identity {
   /** Properties of an UpdateProfileResponse. */
   export interface UpdateProfileResponse {
     /** UpdateProfileResponse errors */
-    errors?: identity.UpdateProfileErrors | null
+    errors?: UpdateProfileErrors | null
 
     /** UpdateProfileResponse result */
-    result?: identity.Profile | null
+    result?: Profile | null
   }
 }
 
@@ -868,7 +859,7 @@ export namespace files {
     /**
      * Returns the FilesService service client.
      */
-    getFilesService(): files.FilesService
+    getFilesService: () => FilesService
   }
 
   /** Builder for an RPC service server. */
@@ -877,7 +868,7 @@ export namespace files {
      * Adds a FilesService service implementation.
      * @param impl FilesService service implementation
      */
-    addFilesService(impl: files.FilesService): files.ServerBuilder
+    addFilesService: (impl: FilesService) => ServerBuilder
   }
 
   /** Constructs a new FilesService service. */
@@ -888,10 +879,7 @@ export namespace files {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    getFiles(
-      request: files.GetFilesRequest,
-      metadata?: grpc.Metadata
-    ): Observable<files.GetFilesResponse>
+    getFiles: (request: GetFilesRequest, metadata?: grpc.Metadata) => Observable<GetFilesResponse>
 
     /**
      * Calls createUpload.
@@ -899,10 +887,10 @@ export namespace files {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    createUpload(
-      request: files.CreateUploadRequest,
+    createUpload: (
+      request: CreateUploadRequest,
       metadata?: grpc.Metadata
-    ): Observable<files.CreateUploadResponse>
+    ) => Observable<CreateUploadResponse>
 
     /**
      * Calls confirmUpload.
@@ -910,16 +898,16 @@ export namespace files {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    confirmUpload(
-      request: files.ConfirmUploadRequest,
+    confirmUpload: (
+      request: ConfirmUploadRequest,
       metadata?: grpc.Metadata
-    ): Observable<files.ConfirmUploadResponse>
+    ) => Observable<ConfirmUploadResponse>
   }
 
   /** Properties of a FilesFilter. */
   export interface FilesFilter {
     /** FilesFilter id */
-    id?: string[] | null
+    id?: Array<string> | null
   }
 
   /** Properties of a File. */
@@ -949,7 +937,7 @@ export namespace files {
     url?: string | null
 
     /** Upload fields */
-    fields?: files.UploadField[] | null
+    fields?: Array<UploadField> | null
   }
 
   /** Properties of a CreateUploadRequest. */
@@ -964,7 +952,7 @@ export namespace files {
   /** Properties of a CreateUploadResponse. */
   export interface CreateUploadResponse {
     /** CreateUploadResponse result */
-    result?: files.Upload | null
+    result?: Upload | null
   }
 
   /** Properties of a ConfirmUploadRequest. */
@@ -976,7 +964,7 @@ export namespace files {
   /** Properties of a ConfirmUploadResponse. */
   export interface ConfirmUploadResponse {
     /** ConfirmUploadResponse result */
-    result?: files.File | null
+    result?: File | null
   }
 
   /** Properties of a GetFilesRequest. */
@@ -988,13 +976,13 @@ export namespace files {
     order?: common.Order | null
 
     /** GetFilesRequest filters */
-    filters?: files.FilesFilter | null
+    filters?: FilesFilter | null
   }
 
   /** Properties of a GetFilesResponse. */
   export interface GetFilesResponse {
     /** GetFilesResponse rows */
-    rows?: files.File[] | null
+    rows?: Array<File> | null
 
     /** GetFilesResponse pageInfo */
     pageInfo?: common.PageInfo | null
@@ -1008,7 +996,7 @@ export namespace portfolio {
     /**
      * Returns the PortfolioService service client.
      */
-    getPortfolioService(): portfolio.PortfolioService
+    getPortfolioService: () => PortfolioService
   }
 
   /** Builder for an RPC service server. */
@@ -1017,7 +1005,7 @@ export namespace portfolio {
      * Adds a PortfolioService service implementation.
      * @param impl PortfolioService service implementation
      */
-    addPortfolioService(impl: portfolio.PortfolioService): portfolio.ServerBuilder
+    addPortfolioService: (impl: PortfolioService) => ServerBuilder
   }
 
   /** Constructs a new PortfolioService service. */
@@ -1028,10 +1016,10 @@ export namespace portfolio {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    getPortfolio(
-      request: portfolio.GetPortfolioRequest,
+    getPortfolio: (
+      request: GetPortfolioRequest,
       metadata?: grpc.Metadata
-    ): Observable<portfolio.GetPortfolioResponse>
+    ) => Observable<GetPortfolioResponse>
 
     /**
      * Calls createPortfolio.
@@ -1039,10 +1027,10 @@ export namespace portfolio {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    createPortfolio(
-      request: portfolio.CreatePortfolioRequest,
+    createPortfolio: (
+      request: CreatePortfolioRequest,
       metadata?: grpc.Metadata
-    ): Observable<portfolio.CreatePortfolioResponse>
+    ) => Observable<CreatePortfolioResponse>
 
     /**
      * Calls updatePortfolio.
@@ -1050,19 +1038,19 @@ export namespace portfolio {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    updatePortfolio(
-      request: portfolio.UpdatePortfolioRequest,
+    updatePortfolio: (
+      request: UpdatePortfolioRequest,
       metadata?: grpc.Metadata
-    ): Observable<portfolio.UpdatePortfolioResponse>
+    ) => Observable<UpdatePortfolioResponse>
   }
 
   /** Properties of a PortfolioFilter. */
   export interface PortfolioFilter {
     /** PortfolioFilter id */
-    id?: string[] | null
+    id?: Array<string> | null
 
     /** PortfolioFilter userId */
-    userId?: string[] | null
+    userId?: Array<string> | null
   }
 
   /** Properties of a Portfolio. */
@@ -1074,7 +1062,7 @@ export namespace portfolio {
     name?: string | null
 
     /** Portfolio images */
-    images?: string[] | null
+    images?: Array<string> | null
 
     /** Portfolio userId */
     userId?: string | null
@@ -1089,13 +1077,13 @@ export namespace portfolio {
     order?: common.Order | null
 
     /** GetPortfolioRequest filters */
-    filters?: portfolio.PortfolioFilter | null
+    filters?: PortfolioFilter | null
   }
 
   /** Properties of a GetPortfolioResponse. */
   export interface GetPortfolioResponse {
     /** GetPortfolioResponse rows */
-    rows?: portfolio.Portfolio[] | null
+    rows?: Array<Portfolio> | null
 
     /** GetPortfolioResponse pageInfo */
     pageInfo?: common.PageInfo | null
@@ -1110,7 +1098,7 @@ export namespace portfolio {
     name?: string | null
 
     /** CreatePortfolioRequest images */
-    images?: string[] | null
+    images?: Array<string> | null
   }
 
   /** Properties of a CreatePortfolioErrors. */
@@ -1122,10 +1110,10 @@ export namespace portfolio {
   /** Properties of a CreatePortfolioResponse. */
   export interface CreatePortfolioResponse {
     /** CreatePortfolioResponse errors */
-    errors?: portfolio.CreatePortfolioErrors | null
+    errors?: CreatePortfolioErrors | null
 
     /** CreatePortfolioResponse result */
-    result?: portfolio.Portfolio | null
+    result?: Portfolio | null
   }
 
   /** Properties of an UpdatePortfolioRequest. */
@@ -1140,7 +1128,7 @@ export namespace portfolio {
     name?: string | null
 
     /** UpdatePortfolioRequest images */
-    images?: string[] | null
+    images?: Array<string> | null
   }
 
   /** Properties of an UpdatePortfolioErrors. */
@@ -1158,10 +1146,10 @@ export namespace portfolio {
   /** Properties of an UpdatePortfolioResponse. */
   export interface UpdatePortfolioResponse {
     /** UpdatePortfolioResponse errors */
-    errors?: portfolio.UpdatePortfolioErrors | null
+    errors?: UpdatePortfolioErrors | null
 
     /** UpdatePortfolioResponse result */
-    result?: portfolio.Portfolio | null
+    result?: Portfolio | null
   }
 }
 
@@ -1172,7 +1160,7 @@ export namespace collaboration {
     /**
      * Returns the CollaborationService service client.
      */
-    getCollaborationService(): collaboration.CollaborationService
+    getCollaborationService: () => CollaborationService
   }
 
   /** Builder for an RPC service server. */
@@ -1181,7 +1169,7 @@ export namespace collaboration {
      * Adds a CollaborationService service implementation.
      * @param impl CollaborationService service implementation
      */
-    addCollaborationService(impl: collaboration.CollaborationService): collaboration.ServerBuilder
+    addCollaborationService: (impl: CollaborationService) => ServerBuilder
   }
 
   /** Constructs a new CollaborationService service. */
@@ -1192,10 +1180,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    getCustomers(
-      request: collaboration.GetCustomersRequest,
+    getCustomers: (
+      request: GetCustomersRequest,
       metadata?: grpc.Metadata
-    ): Observable<collaboration.GetCustomersResponse>
+    ) => Observable<GetCustomersResponse>
 
     /**
      * Calls getSpecialists.
@@ -1203,10 +1191,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    getSpecialists(
-      request: collaboration.GetSpecialistsRequest,
+    getSpecialists: (
+      request: GetSpecialistsRequest,
       metadata?: grpc.Metadata
-    ): Observable<collaboration.GetSpecialistsResponse>
+    ) => Observable<GetSpecialistsResponse>
 
     /**
      * Calls getDiscussions.
@@ -1214,10 +1202,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    getDiscussions(
-      request: collaboration.GetDiscussionsRequest,
+    getDiscussions: (
+      request: GetDiscussionsRequest,
       metadata?: grpc.Metadata
-    ): Observable<collaboration.GetDiscussionsResponse>
+    ) => Observable<GetDiscussionsResponse>
 
     /**
      * Calls getChatDiscussions.
@@ -1225,10 +1213,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    getChatDiscussions(
-      request: collaboration.GetDiscussionsRequest,
+    getChatDiscussions: (
+      request: GetDiscussionsRequest,
       metadata?: grpc.Metadata
-    ): Observable<collaboration.GetDiscussionsResponse>
+    ) => Observable<GetDiscussionsResponse>
 
     /**
      * Calls updateSpecialist.
@@ -1236,10 +1224,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    updateSpecialist(
-      request: collaboration.UpdateSpecialistRequest,
+    updateSpecialist: (
+      request: UpdateSpecialistRequest,
       metadata?: grpc.Metadata
-    ): Observable<collaboration.UpdateSpecialistResponse>
+    ) => Observable<UpdateSpecialistResponse>
 
     /**
      * Calls changeAccountType.
@@ -1247,10 +1235,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    changeAccountType(
-      request: collaboration.ChangeAccountTypeRequest,
+    changeAccountType: (
+      request: ChangeAccountTypeRequest,
       metadata?: grpc.Metadata
-    ): Observable<collaboration.ChangeAccountTypeResponse>
+    ) => Observable<ChangeAccountTypeResponse>
 
     /**
      * Calls createProject.
@@ -1258,10 +1246,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    createProject(
-      request: collaboration.CreateProjectRequest,
+    createProject: (
+      request: CreateProjectRequest,
       metadata?: grpc.Metadata
-    ): Observable<collaboration.CreateProjectResponse>
+    ) => Observable<CreateProjectResponse>
 
     /**
      * Calls updateProject.
@@ -1269,10 +1257,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    updateProject(
-      request: collaboration.UpdateProjectRequest,
+    updateProject: (
+      request: UpdateProjectRequest,
       metadata?: grpc.Metadata
-    ): Observable<collaboration.UpdateProjectResponse>
+    ) => Observable<UpdateProjectResponse>
 
     /**
      * Calls getProjects.
@@ -1280,10 +1268,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    getProjects(
-      request: collaboration.GetProjectsRequest,
+    getProjects: (
+      request: GetProjectsRequest,
       metadata?: grpc.Metadata
-    ): Observable<collaboration.GetProjectsResponse>
+    ) => Observable<GetProjectsResponse>
 
     /**
      * Calls addProjectReply.
@@ -1291,10 +1279,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    addProjectReply(
-      request: collaboration.AddProjectReplyRequest,
+    addProjectReply: (
+      request: AddProjectReplyRequest,
       metadata?: grpc.Metadata
-    ): Observable<collaboration.AddProjectReplyResponse>
+    ) => Observable<AddProjectReplyResponse>
 
     /**
      * Calls rejectProjectReply.
@@ -1302,10 +1290,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    rejectProjectReply(
-      request: collaboration.RejectProjectReplyRequest,
+    rejectProjectReply: (
+      request: RejectProjectReplyRequest,
       metadata?: grpc.Metadata
-    ): Observable<collaboration.RejectProjectReplyResponse>
+    ) => Observable<RejectProjectReplyResponse>
 
     /**
      * Calls confirmProjectReply.
@@ -1313,10 +1301,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    confirmProjectReply(
-      request: collaboration.ConfirmProjectReplyRequest,
+    confirmProjectReply: (
+      request: ConfirmProjectReplyRequest,
       metadata?: grpc.Metadata
-    ): Observable<collaboration.ConfirmProjectReplyResponse>
+    ) => Observable<ConfirmProjectReplyResponse>
 
     /**
      * Calls getReplies.
@@ -1324,10 +1312,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    getReplies(
-      request: collaboration.GetRepliesRequest,
+    getReplies: (
+      request: GetRepliesRequest,
       metadata?: grpc.Metadata
-    ): Observable<collaboration.GetRepliesResponse>
+    ) => Observable<GetRepliesResponse>
 
     /**
      * Calls addReplyMessage.
@@ -1335,10 +1323,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    addReplyMessage(
-      request: collaboration.AddReplyMessageRequest,
+    addReplyMessage: (
+      request: AddReplyMessageRequest,
       metadata?: grpc.Metadata
-    ): Observable<collaboration.AddReplyMessageResponse>
+    ) => Observable<AddReplyMessageResponse>
 
     /**
      * Calls changeReplyStatus.
@@ -1346,10 +1334,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    changeReplyStatus(
-      request: collaboration.ChangeReplyStatusRequest,
+    changeReplyStatus: (
+      request: ChangeReplyStatusRequest,
       metadata?: grpc.Metadata
-    ): Observable<collaboration.ChangeReplyStatusResponse>
+    ) => Observable<ChangeReplyStatusResponse>
 
     /**
      * Calls chooseSpecialist.
@@ -1357,10 +1345,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    chooseSpecialist(
-      request: collaboration.ChooseSpecialistRequest,
+    chooseSpecialist: (
+      request: ChooseSpecialistRequest,
       metadata?: grpc.Metadata
-    ): Observable<collaboration.ChooseSpecialistResponse>
+    ) => Observable<ChooseSpecialistResponse>
 
     /**
      * Calls completeProject.
@@ -1368,10 +1356,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    completeProject(
-      request: collaboration.CompleteProjectRequest,
+    completeProject: (
+      request: CompleteProjectRequest,
       metadata?: grpc.Metadata
-    ): Observable<collaboration.CompleteProjectResponse>
+    ) => Observable<CompleteProjectResponse>
 
     /**
      * Calls publishProject.
@@ -1379,10 +1367,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    publishProject(
-      request: collaboration.PublishProjectRequest,
+    publishProject: (
+      request: PublishProjectRequest,
       metadata?: grpc.Metadata
-    ): Observable<collaboration.PublishProjectResponse>
+    ) => Observable<PublishProjectResponse>
 
     /**
      * Calls getReviews.
@@ -1390,10 +1378,10 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    getReviews(
-      request: collaboration.GetReviewsRequest,
+    getReviews: (
+      request: GetReviewsRequest,
       metadata?: grpc.Metadata
-    ): Observable<collaboration.GetReviewsResponse>
+    ) => Observable<GetReviewsResponse>
 
     /**
      * Calls addDiscussionMessage.
@@ -1401,19 +1389,19 @@ export namespace collaboration {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    addDiscussionMessage(
-      request: collaboration.AddDiscussionMessageRequest,
+    addDiscussionMessage: (
+      request: AddDiscussionMessageRequest,
       metadata?: grpc.Metadata
-    ): Observable<collaboration.AddDiscussionMessageResponse>
+    ) => Observable<AddDiscussionMessageResponse>
   }
 
   /** Properties of a ProjectsFilter. */
   export interface ProjectsFilter {
     /** ProjectsFilter id */
-    id?: string[] | null
+    id?: Array<string> | null
 
     /** ProjectsFilter customerId */
-    customerId?: string[] | null
+    customerId?: Array<string> | null
   }
 
   /** Properties of a GetProjectsRequest. */
@@ -1425,13 +1413,13 @@ export namespace collaboration {
     order?: common.Order | null
 
     /** GetProjectsRequest filters */
-    filters?: collaboration.ProjectsFilter | null
+    filters?: ProjectsFilter | null
   }
 
   /** Properties of a GetProjectsResponse. */
   export interface GetProjectsResponse {
     /** GetProjectsResponse rows */
-    rows?: collaboration.Project[] | null
+    rows?: Array<Project> | null
 
     /** GetProjectsResponse pageInfo */
     pageInfo?: common.PageInfo | null
@@ -1470,10 +1458,10 @@ export namespace collaboration {
   /** Properties of a Specialisation. */
   export interface Specialisation {
     /** Specialisation main */
-    main?: string[] | null
+    main?: Array<string> | null
 
     /** Specialisation additional */
-    additional?: string[] | null
+    additional?: Array<string> | null
   }
 
   /** Properties of an Account. */
@@ -1491,10 +1479,10 @@ export namespace collaboration {
     id?: string | null
 
     /** Specialist interaction */
-    interaction?: collaboration.Interaction | null
+    interaction?: Interaction | null
 
     /** Specialist specialisation */
-    specialisation?: collaboration.Specialisation | null
+    specialisation?: Specialisation | null
 
     /** Specialist description */
     description?: string | null
@@ -1509,7 +1497,7 @@ export namespace collaboration {
     completedProjects?: number | null
 
     /** Specialist account */
-    account?: collaboration.Account | null
+    account?: Account | null
   }
 
   /** Properties of a Project. */
@@ -1527,10 +1515,10 @@ export namespace collaboration {
     description?: string | null
 
     /** Project photos */
-    photos?: string[] | null
+    photos?: Array<string> | null
 
     /** Project address */
-    address?: collaboration.Address | null
+    address?: Address | null
 
     /** Project beginningOfWork */
     beginningOfWork?: string | null
@@ -1587,7 +1575,7 @@ export namespace collaboration {
     specialistId?: string | null
 
     /** Discussion messages */
-    messages?: collaboration.Message[] | null
+    messages?: Array<Message> | null
   }
 
   /** Properties of a Reply. */
@@ -1599,7 +1587,7 @@ export namespace collaboration {
     projectId?: string | null
 
     /** Reply discussion */
-    discussion?: collaboration.Discussion | null
+    discussion?: Discussion | null
 
     /** Reply status */
     status?: string | null
@@ -1632,7 +1620,7 @@ export namespace collaboration {
   /** Properties of a CustomersFilter. */
   export interface CustomersFilter {
     /** CustomersFilter id */
-    id?: string[] | null
+    id?: Array<string> | null
   }
 
   /** Properties of a GetCustomersRequest. */
@@ -1644,13 +1632,13 @@ export namespace collaboration {
     order?: common.Order | null
 
     /** GetCustomersRequest filters */
-    filters?: collaboration.CustomersFilter | null
+    filters?: CustomersFilter | null
   }
 
   /** Properties of a GetCustomersResponse. */
   export interface GetCustomersResponse {
     /** GetCustomersResponse rows */
-    rows?: collaboration.Customer[] | null
+    rows?: Array<Customer> | null
 
     /** GetCustomersResponse pageInfo */
     pageInfo?: common.PageInfo | null
@@ -1659,7 +1647,7 @@ export namespace collaboration {
   /** Properties of a SpecialistsFilter. */
   export interface SpecialistsFilter {
     /** SpecialistsFilter id */
-    id?: string[] | null
+    id?: Array<string> | null
   }
 
   /** Properties of a GetSpecialistsRequest. */
@@ -1671,13 +1659,13 @@ export namespace collaboration {
     order?: common.Order | null
 
     /** GetSpecialistsRequest filters */
-    filters?: collaboration.SpecialistsFilter | null
+    filters?: SpecialistsFilter | null
   }
 
   /** Properties of a GetSpecialistsResponse. */
   export interface GetSpecialistsResponse {
     /** GetSpecialistsResponse rows */
-    rows?: collaboration.Specialist[] | null
+    rows?: Array<Specialist> | null
 
     /** GetSpecialistsResponse pageInfo */
     pageInfo?: common.PageInfo | null
@@ -1686,13 +1674,13 @@ export namespace collaboration {
   /** Properties of a DiscussionsFilter. */
   export interface DiscussionsFilter {
     /** DiscussionsFilter id */
-    id?: string[] | null
+    id?: Array<string> | null
 
     /** DiscussionsFilter customerId */
-    customerId?: string[] | null
+    customerId?: Array<string> | null
 
     /** DiscussionsFilter specialistId */
-    specialistId?: string[] | null
+    specialistId?: Array<string> | null
   }
 
   /** Properties of a GetDiscussionsRequest. */
@@ -1704,13 +1692,13 @@ export namespace collaboration {
     order?: common.Order | null
 
     /** GetDiscussionsRequest filters */
-    filters?: collaboration.DiscussionsFilter | null
+    filters?: DiscussionsFilter | null
   }
 
   /** Properties of a GetDiscussionsResponse. */
   export interface GetDiscussionsResponse {
     /** GetDiscussionsResponse rows */
-    rows?: collaboration.Discussion[] | null
+    rows?: Array<Discussion> | null
 
     /** GetDiscussionsResponse pageInfo */
     pageInfo?: common.PageInfo | null
@@ -1731,10 +1719,10 @@ export namespace collaboration {
     companyName?: string | null
 
     /** UpdateSpecialistRequest mainSpecialisation */
-    mainSpecialisation?: string[] | null
+    mainSpecialisation?: Array<string> | null
 
     /** UpdateSpecialistRequest additionalSpecialisation */
-    additionalSpecialisation?: string[] | null
+    additionalSpecialisation?: Array<string> | null
 
     /** UpdateSpecialistRequest description */
     description?: string | null
@@ -1767,10 +1755,10 @@ export namespace collaboration {
   /** Properties of an UpdateSpecialistResponse. */
   export interface UpdateSpecialistResponse {
     /** UpdateSpecialistResponse errors */
-    errors?: collaboration.UpdateSpecialistErrors | null
+    errors?: UpdateSpecialistErrors | null
 
     /** UpdateSpecialistResponse result */
-    result?: collaboration.Specialist | null
+    result?: Specialist | null
   }
 
   /** Properties of a ChangeAccountTypeRequest. */
@@ -1794,10 +1782,10 @@ export namespace collaboration {
   /** Properties of a ChangeAccountTypeResponse. */
   export interface ChangeAccountTypeResponse {
     /** ChangeAccountTypeResponse errors */
-    errors?: collaboration.ChangeAccountTypeErrors | null
+    errors?: ChangeAccountTypeErrors | null
 
     /** ChangeAccountTypeResponse result */
-    result?: collaboration.Specialist | null
+    result?: Specialist | null
   }
 
   /** Properties of a CreateProjectRequest. */
@@ -1815,7 +1803,7 @@ export namespace collaboration {
     description?: string | null
 
     /** CreateProjectRequest photos */
-    photos?: string[] | null
+    photos?: Array<string> | null
 
     /** CreateProjectRequest address */
     address?: string | null
@@ -1866,10 +1854,10 @@ export namespace collaboration {
   /** Properties of a CreateProjectResponse. */
   export interface CreateProjectResponse {
     /** CreateProjectResponse errors */
-    errors?: collaboration.CreateProjectErrors | null
+    errors?: CreateProjectErrors | null
 
     /** CreateProjectResponse result */
-    result?: collaboration.Project | null
+    result?: Project | null
   }
 
   /** Properties of an UpdateProjectRequest. */
@@ -1887,7 +1875,7 @@ export namespace collaboration {
     description?: string | null
 
     /** UpdateProjectRequest photos */
-    photos?: string[] | null
+    photos?: Array<string> | null
 
     /** UpdateProjectRequest address */
     address?: string | null
@@ -1938,10 +1926,10 @@ export namespace collaboration {
   /** Properties of an UpdateProjectResponse. */
   export interface UpdateProjectResponse {
     /** UpdateProjectResponse errors */
-    errors?: collaboration.UpdateProjectErrors | null
+    errors?: UpdateProjectErrors | null
 
     /** UpdateProjectResponse result */
-    result?: collaboration.Project | null
+    result?: Project | null
   }
 
   /** Properties of an AddProjectReplyRequest. */
@@ -1971,10 +1959,10 @@ export namespace collaboration {
   /** Properties of an AddProjectReplyResponse. */
   export interface AddProjectReplyResponse {
     /** AddProjectReplyResponse errors */
-    errors?: collaboration.AddProjectReplyErrors | null
+    errors?: AddProjectReplyErrors | null
 
     /** AddProjectReplyResponse result */
-    result?: collaboration.Reply | null
+    result?: Reply | null
   }
 
   /** Properties of a RejectProjectReplyRequest. */
@@ -1998,10 +1986,10 @@ export namespace collaboration {
   /** Properties of a RejectProjectReplyResponse. */
   export interface RejectProjectReplyResponse {
     /** RejectProjectReplyResponse errors */
-    errors?: collaboration.RejectProjectReplyErrors | null
+    errors?: RejectProjectReplyErrors | null
 
     /** RejectProjectReplyResponse result */
-    result?: collaboration.Reply | null
+    result?: Reply | null
   }
 
   /** Properties of a ConfirmProjectReplyRequest. */
@@ -2025,22 +2013,22 @@ export namespace collaboration {
   /** Properties of a ConfirmProjectReplyResponse. */
   export interface ConfirmProjectReplyResponse {
     /** ConfirmProjectReplyResponse errors */
-    errors?: collaboration.ConfirmProjectReplyErrors | null
+    errors?: ConfirmProjectReplyErrors | null
 
     /** ConfirmProjectReplyResponse result */
-    result?: collaboration.Reply | null
+    result?: Reply | null
   }
 
   /** Properties of a RepliesFilter. */
   export interface RepliesFilter {
     /** RepliesFilter id */
-    id?: string[] | null
+    id?: Array<string> | null
 
     /** RepliesFilter projectId */
-    projectId?: string[] | null
+    projectId?: Array<string> | null
 
     /** RepliesFilter specialistId */
-    specialistId?: string[] | null
+    specialistId?: Array<string> | null
   }
 
   /** Properties of a GetRepliesRequest. */
@@ -2052,13 +2040,13 @@ export namespace collaboration {
     order?: common.Order | null
 
     /** GetRepliesRequest filters */
-    filters?: collaboration.RepliesFilter | null
+    filters?: RepliesFilter | null
   }
 
   /** Properties of a GetRepliesResponse. */
   export interface GetRepliesResponse {
     /** GetRepliesResponse rows */
-    rows?: collaboration.Reply[] | null
+    rows?: Array<Reply> | null
 
     /** GetRepliesResponse pageInfo */
     pageInfo?: common.PageInfo | null
@@ -2067,13 +2055,13 @@ export namespace collaboration {
   /** Properties of a ReviewsFilter. */
   export interface ReviewsFilter {
     /** ReviewsFilter id */
-    id?: string[] | null
+    id?: Array<string> | null
 
     /** ReviewsFilter projectId */
-    projectId?: string[] | null
+    projectId?: Array<string> | null
 
     /** ReviewsFilter specialistId */
-    specialistId?: string[] | null
+    specialistId?: Array<string> | null
   }
 
   /** Properties of a GetReviewsRequest. */
@@ -2085,13 +2073,13 @@ export namespace collaboration {
     order?: common.Order | null
 
     /** GetReviewsRequest filters */
-    filters?: collaboration.ReviewsFilter | null
+    filters?: ReviewsFilter | null
   }
 
   /** Properties of a GetReviewsResponse. */
   export interface GetReviewsResponse {
     /** GetReviewsResponse rows */
-    rows?: collaboration.Review[] | null
+    rows?: Array<Review> | null
 
     /** GetReviewsResponse pageInfo */
     pageInfo?: common.PageInfo | null
@@ -2124,10 +2112,10 @@ export namespace collaboration {
   /** Properties of an AddReplyMessageResponse. */
   export interface AddReplyMessageResponse {
     /** AddReplyMessageResponse errors */
-    errors?: collaboration.AddReplyMessageErrors | null
+    errors?: AddReplyMessageErrors | null
 
     /** AddReplyMessageResponse result */
-    result?: collaboration.Message | null
+    result?: Message | null
   }
 
   /** Properties of a ChangeReplyStatusRequest. */
@@ -2154,10 +2142,10 @@ export namespace collaboration {
   /** Properties of a ChangeReplyStatusResponse. */
   export interface ChangeReplyStatusResponse {
     /** ChangeReplyStatusResponse errors */
-    errors?: collaboration.ChangeReplyStatusErrors | null
+    errors?: ChangeReplyStatusErrors | null
 
     /** ChangeReplyStatusResponse result */
-    result?: collaboration.Reply | null
+    result?: Reply | null
   }
 
   /** Properties of a ChooseSpecialistRequest. */
@@ -2181,10 +2169,10 @@ export namespace collaboration {
   /** Properties of a ChooseSpecialistResponse. */
   export interface ChooseSpecialistResponse {
     /** ChooseSpecialistResponse errors */
-    errors?: collaboration.ChooseSpecialistErrors | null
+    errors?: ChooseSpecialistErrors | null
 
     /** ChooseSpecialistResponse result */
-    result?: collaboration.Project | null
+    result?: Project | null
   }
 
   /** Properties of a PublishProjectRequest. */
@@ -2208,10 +2196,10 @@ export namespace collaboration {
   /** Properties of a PublishProjectResponse. */
   export interface PublishProjectResponse {
     /** PublishProjectResponse errors */
-    errors?: collaboration.PublishProjectErrors | null
+    errors?: PublishProjectErrors | null
 
     /** PublishProjectResponse result */
-    result?: collaboration.Project | null
+    result?: Project | null
   }
 
   /** Properties of a CompleteProjectRequest. */
@@ -2247,10 +2235,10 @@ export namespace collaboration {
   /** Properties of a CompleteProjectResponse. */
   export interface CompleteProjectResponse {
     /** CompleteProjectResponse errors */
-    errors?: collaboration.CompleteProjectErrors | null
+    errors?: CompleteProjectErrors | null
 
     /** CompleteProjectResponse result */
-    result?: collaboration.Review | null
+    result?: Review | null
   }
 
   /** Properties of an AddDiscussionMessageRequest. */
@@ -2286,10 +2274,10 @@ export namespace collaboration {
   /** Properties of an AddDiscussionMessageResponse. */
   export interface AddDiscussionMessageResponse {
     /** AddDiscussionMessageResponse errors */
-    errors?: collaboration.AddDiscussionMessageErrors | null
+    errors?: AddDiscussionMessageErrors | null
 
     /** AddDiscussionMessageResponse result */
-    result?: collaboration.Message | null
+    result?: Message | null
   }
 }
 
@@ -2300,7 +2288,7 @@ export namespace hits {
     /**
      * Returns the HitsService service client.
      */
-    getHitsService(): hits.HitsService
+    getHitsService: () => HitsService
   }
 
   /** Builder for an RPC service server. */
@@ -2309,7 +2297,7 @@ export namespace hits {
      * Adds a HitsService service implementation.
      * @param impl HitsService service implementation
      */
-    addHitsService(impl: hits.HitsService): hits.ServerBuilder
+    addHitsService: (impl: HitsService) => ServerBuilder
   }
 
   /** Constructs a new HitsService service. */
@@ -2320,10 +2308,10 @@ export namespace hits {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    getCounters(
-      request: hits.GetCountersRequest,
+    getCounters: (
+      request: GetCountersRequest,
       metadata?: grpc.Metadata
-    ): Observable<hits.GetCountersResponse>
+    ) => Observable<GetCountersResponse>
 
     /**
      * Calls getActivities.
@@ -2331,10 +2319,10 @@ export namespace hits {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    getActivities(
-      request: hits.GetActivitiesRequest,
+    getActivities: (
+      request: GetActivitiesRequest,
       metadata?: grpc.Metadata
-    ): Observable<hits.GetActivitiesResponse>
+    ) => Observable<GetActivitiesResponse>
 
     /**
      * Calls trackActivity.
@@ -2342,16 +2330,16 @@ export namespace hits {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    trackActivity(
-      request: hits.TrackActivityRequest,
+    trackActivity: (
+      request: TrackActivityRequest,
       metadata?: grpc.Metadata
-    ): Observable<hits.TrackActivityResponse>
+    ) => Observable<TrackActivityResponse>
   }
 
   /** Properties of a CountersFilter. */
   export interface CountersFilter {
     /** CountersFilter id */
-    id?: string[] | null
+    id?: Array<string> | null
   }
 
   /** Properties of a Counter. */
@@ -2372,13 +2360,13 @@ export namespace hits {
     order?: common.Order | null
 
     /** GetCountersRequest filters */
-    filters?: hits.CountersFilter | null
+    filters?: CountersFilter | null
   }
 
   /** Properties of a GetCountersResponse. */
   export interface GetCountersResponse {
     /** GetCountersResponse rows */
-    rows?: hits.Counter[] | null
+    rows?: Array<Counter> | null
 
     /** GetCountersResponse pageInfo */
     pageInfo?: common.PageInfo | null
@@ -2387,7 +2375,7 @@ export namespace hits {
   /** Properties of an ActivitiesFilter. */
   export interface ActivitiesFilter {
     /** ActivitiesFilter id */
-    id?: string[] | null
+    id?: Array<string> | null
   }
 
   /** Properties of an Activity. */
@@ -2408,13 +2396,13 @@ export namespace hits {
     order?: common.Order | null
 
     /** GetActivitiesRequest filters */
-    filters?: hits.ActivitiesFilter | null
+    filters?: ActivitiesFilter | null
   }
 
   /** Properties of a GetActivitiesResponse. */
   export interface GetActivitiesResponse {
     /** GetActivitiesResponse rows */
-    rows?: hits.Activity[] | null
+    rows?: Array<Activity> | null
 
     /** GetActivitiesResponse pageInfo */
     pageInfo?: common.PageInfo | null
@@ -2435,10 +2423,10 @@ export namespace hits {
   /** Properties of a TrackActivityResponse. */
   export interface TrackActivityResponse {
     /** TrackActivityResponse errors */
-    errors?: hits.TrackActivityErrors | null
+    errors?: TrackActivityErrors | null
 
     /** TrackActivityResponse result */
-    result?: hits.Activity | null
+    result?: Activity | null
   }
 }
 
@@ -2449,7 +2437,7 @@ export namespace search {
     /**
      * Returns the SearchService service client.
      */
-    getSearchService(): search.SearchService
+    getSearchService: () => SearchService
   }
 
   /** Builder for an RPC service server. */
@@ -2458,7 +2446,7 @@ export namespace search {
      * Adds a SearchService service implementation.
      * @param impl SearchService service implementation
      */
-    addSearchService(impl: search.SearchService): search.ServerBuilder
+    addSearchService: (impl: SearchService) => ServerBuilder
   }
 
   /** Constructs a new SearchService service. */
@@ -2469,10 +2457,10 @@ export namespace search {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    searchProjects(
-      request: search.SearchProjectsRequest,
+    searchProjects: (
+      request: SearchProjectsRequest,
       metadata?: grpc.Metadata
-    ): Observable<search.SearchProjectsResponse>
+    ) => Observable<SearchProjectsResponse>
 
     /**
      * Calls searchSpecialists.
@@ -2480,10 +2468,10 @@ export namespace search {
      * @param metadata Optional metadata
      * @returns Promise
      */
-    searchSpecialists(
-      request: search.SearchSpecialistsRequest,
+    searchSpecialists: (
+      request: SearchSpecialistsRequest,
       metadata?: grpc.Metadata
-    ): Observable<search.SearchSpecialistsResponse>
+    ) => Observable<SearchSpecialistsResponse>
   }
 
   /** Properties of a Search. */
@@ -2498,7 +2486,7 @@ export namespace search {
   /** Properties of a ProjectsFilter. */
   export interface ProjectsFilter {
     /** ProjectsFilter id */
-    id?: string[] | null
+    id?: Array<string> | null
 
     /** ProjectsFilter categoryId */
     categoryId?: string | null
@@ -2516,7 +2504,7 @@ export namespace search {
     order?: common.Order | null
 
     /** SearchProjectsRequest filters */
-    filters?: search.ProjectsFilter | null
+    filters?: ProjectsFilter | null
 
     /** SearchProjectsRequest query */
     query?: string | null
@@ -2525,7 +2513,7 @@ export namespace search {
   /** Properties of a SearchProjectsResponse. */
   export interface SearchProjectsResponse {
     /** SearchProjectsResponse rows */
-    rows?: search.Search[] | null
+    rows?: Array<Search> | null
 
     /** SearchProjectsResponse pageInfo */
     pageInfo?: common.PageInfo | null
@@ -2534,7 +2522,7 @@ export namespace search {
   /** Properties of a SpecialistsFilter. */
   export interface SpecialistsFilter {
     /** SpecialistsFilter id */
-    id?: string[] | null
+    id?: Array<string> | null
 
     /** SpecialistsFilter specialisationId */
     specialisationId?: string | null
@@ -2549,7 +2537,7 @@ export namespace search {
     order?: common.Order | null
 
     /** SearchSpecialistsRequest filters */
-    filters?: search.SpecialistsFilter | null
+    filters?: SpecialistsFilter | null
 
     /** SearchSpecialistsRequest query */
     query?: string | null
@@ -2558,7 +2546,7 @@ export namespace search {
   /** Properties of a SearchSpecialistsResponse. */
   export interface SearchSpecialistsResponse {
     /** SearchSpecialistsResponse rows */
-    rows?: search.Search[] | null
+    rows?: Array<Search> | null
 
     /** SearchSpecialistsResponse pageInfo */
     pageInfo?: common.PageInfo | null

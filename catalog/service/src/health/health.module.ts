@@ -1,23 +1,9 @@
-import { Module }                 from '@nestjs/common'
-/* eslint-disable max-classes-per-file */
-import { TerminusModule }         from '@nestjs/terminus'
+import { Module }            from '@nestjs/common'
+import { TerminusModule }    from '@nestjs/terminus'
 
-import { TerminusOptionsService } from './terminus-options.service.js'
+import { PersistenceModule } from '@catalog/persistence'
 
-@Module({
-  imports: [TerminusModule],
-  providers: [TerminusOptionsService],
-  exports: [TerminusOptionsService],
-})
-export class HealthCoreModule {}
+import { HealthController }  from './health.controller.js'
 
-@Module({
-  imports: [
-    HealthCoreModule,
-    TerminusModule.forRootAsync({
-      imports: [HealthCoreModule],
-      useExisting: TerminusOptionsService,
-    }),
-  ],
-})
+@Module({ imports: [PersistenceModule, TerminusModule], controllers: [HealthController] })
 export class HealthModule {}

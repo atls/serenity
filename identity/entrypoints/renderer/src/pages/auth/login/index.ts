@@ -1,8 +1,9 @@
-import LoginPage                 from '@identity/login-page'
-import { GetServerSideProps }    from 'next'
-import { IncomingHttpHeaders }   from 'http'
+import type { GetServerSideProps }  from 'next'
+import type { IncomingHttpHeaders } from 'node:http'
 
-const getQueryValue = (value?: string | string[]) => {
+import LoginPage                    from '@identity/login-page'
+
+const getQueryValue = (value?: Array<string> | string) => {
   if (Array.isArray(value)) {
     return value[0]
   }
@@ -21,7 +22,10 @@ const getHeaderValue = (headers: IncomingHttpHeaders, name: string) => {
 }
 
 const resolveDefaultReturnTo = (headers: IncomingHttpHeaders) => {
-  const host = getHeaderValue(headers, 'x-forwarded-host') || getHeaderValue(headers, 'host') || 'localhost:3002'
+  const host =
+    getHeaderValue(headers, 'x-forwarded-host') ||
+    getHeaderValue(headers, 'host') ||
+    'localhost:3002'
   const protocol = getHeaderValue(headers, 'x-forwarded-proto') || 'http'
   const hostname = host.split(':')[0]
 
@@ -41,7 +45,7 @@ const resolveDefaultReturnTo = (headers: IncomingHttpHeaders) => {
 }
 
 const resolveDestination = (
-  query: Record<string, string | string[]>,
+  query: Record<string, Array<string> | string>,
   headers: IncomingHttpHeaders
 ) => {
   const returnToValue = getQueryValue(query.return_to)
@@ -54,7 +58,7 @@ const resolveDestination = (
     if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
       return parsed.toString()
     }
-  } catch (error) {
+  } catch {
     if (destination.startsWith('/')) {
       return destination
     }
@@ -78,19 +82,19 @@ const hasSession = async (cookie: string) => {
     })
 
     return response.ok
-  } catch (error) {
+  } catch {
     return false
   }
 }
 
 export const getServerSideProps: GetServerSideProps = async ({ req, query }) => {
-  const refresh = getQueryValue((query as Record<string, string | string[]>).refresh)
+  const refresh = getQueryValue((query as Record<string, Array<string> | string>).refresh)
 
   if (refresh === 'true') {
     return { props: {} }
   }
 
-  const cookie = req.headers.cookie
+  const { cookie } = req.headers
 
   if (!cookie) {
     return { props: {} }
@@ -102,7 +106,7 @@ export const getServerSideProps: GetServerSideProps = async ({ req, query }) => 
 
   return {
     redirect: {
-      destination: resolveDestination(query as Record<string, string | string[]>, req.headers),
+      destination: resolveDestination(query as Record<string, Array<string> | string>, req.headers),
       permanent: false,
     },
   }

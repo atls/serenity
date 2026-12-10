@@ -6,9 +6,7 @@ export const getStateKey = () => {
   return `${date.getUTCMonth()}.${date.getUTCFullYear()}`
 }
 
-export interface AccountStat {
-  [key: string]: number
-}
+export type AccountStat = Record<string, number>
 
 export class Account {
   type: AccountType = AccountType.free

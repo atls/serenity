@@ -3,12 +3,12 @@ import { ObjectType } from '@nestjs/graphql'
 
 @ObjectType()
 export class Activity {
+  lastActivity?: Date
+
   @Field(() => Date, { nullable: true })
   get last(): Date | undefined {
     return this.lastActivity
   }
-
-  lastActivity?: Date
 
   set last(value) {
     if (value) {

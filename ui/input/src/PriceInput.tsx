@@ -1,22 +1,40 @@
-import React            from 'react'
-import createNumberMask from 'text-mask-addons/dist/createNumberMask'
+import type { InputHTMLAttributes } from 'react'
 
-import { Input }        from './Input.js'
+import { NumericFormat }            from 'react-number-format'
+import React                        from 'react'
 
-const doNothing = (...args) => {
-  // do nothing
-}
+import { StyledInput }              from './parts/index.js'
 
-const mask = createNumberMask({
-  prefix: '',
-  suffix: ' ₽',
-  thousandsSeparatorSymbol: ' ',
-})
-
-export const PriceInput = ({ onChange = doNothing, ...props }) => {
-  const onChangeFormatted = (value) => {
-    onChange(typeof value === 'string' ? Number(value.replace(/\s|₽/g, '')) : value)
-  }
-
-  return <Input onChange={onChangeFormatted} mask={mask} {...props} />
-}
+export const PriceInput = ({
+  onChange,
+  size = 'normal',
+  value,
+  defaultValue,
+  ...props
+}: Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  'defaultValue' | 'onChange' | 'size' | 'type' | 'value'
+> & {
+  size?: 'large' | 'medium' | 'normal'
+  type?: 'tel' | 'text'
+  value?: number | string
+  defaultValue?: number | string
+  onChange?: (price: number) => void
+}) => (
+  <NumericFormat
+    {...props}
+    customInput={StyledInput}
+    size={size}
+    value={value}
+    defaultValue={defaultValue}
+    valueIsNumericString={false}
+    thousandSeparator=' '
+    suffix=' ₽'
+    decimalScale={0}
+    allowNegative={false}
+    allowLeadingZeros
+    onValueChange={({ floatValue }, { event }) => {
+      if (event) onChange?.(floatValue ?? 0)
+    }}
+  />
+)

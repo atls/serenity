@@ -1,29 +1,42 @@
-import { Column }           from 'typeorm'
-import { CreateDateColumn } from 'typeorm'
-import { Entity }           from 'typeorm'
-import { PrimaryColumn }    from 'typeorm'
-import { UpdateDateColumn } from 'typeorm'
+import { EntitySchema } from '@mikro-orm/core'
 
-@Entity()
 export class File {
-  @PrimaryColumn('uuid')
-  id: string
+  id!: string
 
-  @Column({ default: 0 })
-  version: number = 0
+  name!: string
 
-  @Column()
-  type: string
+  version = 0
 
-  @Column()
-  name: string
+  type!: string
 
-  @Column()
-  url: string
+  url!: string
 
-  @CreateDateColumn()
-  createdAt: Date
+  createdAt = new Date()
 
-  @UpdateDateColumn()
-  updatedAt: Date
+  updatedAt = new Date()
 }
+
+export const fileSchema = new EntitySchema<File>({
+  class: File,
+  tableName: 'file',
+  properties: {
+    id: { type: 'uuid', primary: true },
+    name: { type: 'string', columnType: 'character varying' },
+    type: { type: 'string', columnType: 'character varying' },
+    url: { type: 'string', columnType: 'character varying' },
+    version: { type: 'integer', default: 0 },
+    createdAt: {
+      type: 'datetime',
+      columnType: 'timestamp',
+      fieldName: 'createdAt',
+      defaultRaw: 'now()',
+    },
+    updatedAt: {
+      type: 'datetime',
+      columnType: 'timestamp',
+      fieldName: 'updatedAt',
+      defaultRaw: 'now()',
+      onUpdate: () => new Date(),
+    },
+  },
+})

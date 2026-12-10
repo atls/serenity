@@ -1,8 +1,18 @@
-import { Column }                   from 'typeorm'
+import { EntitySchema } from '@mikro-orm/core'
 
-import { Address as AddressEntity } from '@collaboration/domain'
-
-export class Address extends AddressEntity {
-  @Column({ nullable: true })
-  formatted: string
+export class Address {
+  formatted!: string | null
 }
+
+export const addressSchema = new EntitySchema<Address>({
+  class: Address,
+  embeddable: true,
+  properties: {
+    formatted: {
+      type: 'string',
+      columnType: 'character varying',
+      nullable: true,
+      fieldName: 'addressFormatted',
+    },
+  },
+})

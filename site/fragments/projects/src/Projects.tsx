@@ -1,16 +1,30 @@
-import React        from 'react'
+import type { IntlShape } from 'react-intl'
 
-import { Box }      from '@ui/layout'
-import { Column }   from '@ui/layout'
-import { Layout }   from '@ui/layout'
-import { Option }   from '@ui/search'
-import { Search }   from '@ui/search'
-import { Text }     from '@ui/text'
-import ProjectShort from '@fragments/project-short'
+import React              from 'react'
 
-import messages     from './messages.js'
+import { Box }            from '@ui/layout'
+import { Column }         from '@ui/layout'
+import { Layout }         from '@ui/layout'
+import { Option }         from '@ui/search'
+import { Search }         from '@ui/search'
+import { Text }           from '@ui/text'
+import ProjectShort       from '@fragments/project-short'
 
-export const Projects = ({ intl, projects = [], searchData = [], onSearch }: any) => (
+import messages           from './messages.js'
+
+export type ProjectRow = Omit<React.ComponentProps<typeof ProjectShort>, 'intl'> & { id: string }
+
+export const Projects = ({
+  intl,
+  projects = [],
+  searchData = [],
+  onSearch,
+}: {
+  intl: IntlShape
+  projects?: Array<ProjectRow>
+  searchData?: Array<{ id: string; name: string }>
+  onSearch?: (value: string) => void
+}) => (
   <Column>
     <Layout flexBasis={48} alignItems='baseline'>
       <Text fontSize='massive' fontWeight='semiBold'>

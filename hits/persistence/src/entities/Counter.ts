@@ -1,23 +1,35 @@
-import { Column }           from 'typeorm'
-import { CreateDateColumn } from 'typeorm'
-import { Entity }           from 'typeorm'
-import { PrimaryColumn }    from 'typeorm'
-import { UpdateDateColumn } from 'typeorm'
+import { EntitySchema } from '@mikro-orm/core'
 
-@Entity()
 export class Counter {
-  @PrimaryColumn()
-  id: string
+  id!: string
 
-  @Column({ default: 0 })
-  version: number = 0
+  version!: number
 
-  @Column({ default: 0 })
-  value: number = 0
+  value!: number
 
-  @CreateDateColumn()
-  createdAt: Date
+  createdAt!: Date
 
-  @UpdateDateColumn()
-  updatedAt: Date
+  updatedAt!: Date
 }
+
+export const counterSchema = new EntitySchema<Counter>({
+  class: Counter,
+  tableName: 'counter',
+  properties: {
+    id: { type: 'string', columnType: 'character varying', primary: true },
+    version: { type: 'integer', default: 0 },
+    value: { type: 'integer', default: 0 },
+    createdAt: {
+      type: 'datetime',
+      columnType: 'timestamp',
+      fieldName: 'createdAt',
+      defaultRaw: 'now()',
+    },
+    updatedAt: {
+      type: 'datetime',
+      columnType: 'timestamp',
+      fieldName: 'updatedAt',
+      defaultRaw: 'now()',
+    },
+  },
+})

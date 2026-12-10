@@ -1,10 +1,11 @@
-import { useAttach }     from './useAttach.js'
-import { useMask }       from './useMask.js'
-import { useOnChange }   from './useOnChange.js'
-import { useOnKeyPress } from './useOnKeyPress.js'
+import type { InputHookProps } from './input-hook-props.js'
 
-const compose = (...items) =>
-  (props) =>
-    Object.assign({}, ...items.map((item) => item(props)))
+import { useAttach }           from './useAttach.js'
+import { useOnChange }         from './useOnChange.js'
+import { useOnKeyDown }        from './useOnKeyDown.js'
 
-export const useHooks = compose(useOnKeyPress, useOnChange, useAttach, useMask)
+export const useHooks = (props: InputHookProps) => ({
+  ...useOnKeyDown(props),
+  ...useOnChange(props),
+  ...useAttach(props),
+})

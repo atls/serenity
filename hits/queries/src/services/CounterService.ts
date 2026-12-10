@@ -1,41 +1,16 @@
-import { Injectable }       from '@nestjs/common'
-import { Repository }       from 'typeorm'
+import { MikroORM }   from '@mikro-orm/core'
+import { Inject }     from '@nestjs/common'
+import { Injectable } from '@nestjs/common'
 
-import { Counter }          from '@hits/persistence'
-import { InjectRepository } from '@nestjs/typeorm'
-
-interface PageInfo {
-  hasNext: boolean
-}
-
-interface FindAllResponse<T> {
-  rows: T[]
-  pageInfo: PageInfo
-}
+import { Counter }    from '@hits/persistence'
 
 @Injectable()
 export class CounterService {
-  constructor(
-    @InjectRepository(Counter)
-    private readonly counterRepository: Repository<Counter>
-  ) {}
+  constructor(@Inject(MikroORM) private readonly orm: MikroORM) {}
 
-  async findAll(filters: any): Promise<FindAllResponse<Counter>> {
-    const qb = await this.counterRepository.createQueryBuilder('counter')
-
-    if (filters) {
-      if (filters.id && filters.id.length > 0) {
-        qb.andWhere('counter.id IN (:...id)', { id: filters.id })
-      }
-    }
-
-    const rows = await qb.getMany()
-
-    return {
-      rows,
-      pageInfo: {
-        hasNext: false,
-      },
-    }
+  async findAll(filters?: { id?: Array<string> }) {
+    const ids = filters?.id
+    const rows = await this.orm.em.fork().find(Counter, ids?.length ? { id: { $in: ids } } : {})
+    return { rows, pageInfo: { hasNext: false } }
   }
 }

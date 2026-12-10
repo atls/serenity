@@ -7,20 +7,24 @@
   "dependencies": {
     "@collaboration/domain": "0.0.1",
     "@collaboration/persistence": "0.0.1",
-    "@nestjs/typeorm": "11.0.2",
+    "@mikro-orm/core": "7.2.13",
     "class-validator": "0.15.1",
-    "typeorm": "1.0.0"
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2"
   },
   "devDependencies": {
-    "@atls/nestjs-map-errors-interceptor": "^0.1.36",
+    "@grpc/grpc-js": "1.14.7",
+    "@grpc/proto-loader": "0.8.1",
     "@nestjs/common": "11.1.27",
     "@nestjs/core": "11.1.27",
     "@nestjs/microservices": "11.1.27",
     "@nestjs/testing": "11.1.27",
-    "rxjs": "^7.0.1"
+    "amqp-connection-manager": "5.0.1",
+    "amqplib": "^0.9.1"
   },
   "peerDependencies": {
-    "@nestjs/common": "*",
-    "@nestjs/core": "*"
+    "@nestjs/common": "11.1.27",
+    "@nestjs/core": "11.1.27",
+    "@nestjs/microservices": "11.1.27"
   }
 }

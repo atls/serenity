@@ -1,34 +1,41 @@
-import { color }    from 'styled-system'
-import { flexbox }  from 'styled-system'
-import { layout }   from 'styled-system'
-import { position } from 'styled-system'
-import { space }    from 'styled-system'
-import { system }   from 'styled-system'
+import type { ComponentProps } from 'react'
 
-import styled       from '@emotion/styled'
+import styled                  from '@emotion/styled'
+import { createElement }       from 'react'
+import { forwardRef }          from 'react'
+import { color }               from 'styled-system'
+import { flexbox }             from 'styled-system'
+import { layout }              from 'styled-system'
+import { position }            from 'styled-system'
+import { space }               from 'styled-system'
+import { system }              from 'styled-system'
 
 const boxSizing = system({
   boxSizing: true,
 })
 
-export const Column = Object.assign(styled.div(layout, space, flexbox, position, boxSizing), {
-  defaultProps: {
-    width: '100%',
-    flexDirection: 'column',
-    display: 'flex',
-  },
-})
+const Flex = styled.div(layout, space, flexbox, position, boxSizing)
+const Space = styled.div(layout, space, flexbox, position, color, boxSizing)
 
-export const Row = Object.assign(styled.div(layout, space, flexbox, position, boxSizing), {
-  defaultProps: {
-    width: '100%',
-    flexDirection: 'row',
-    display: 'flex',
-  },
-})
+export const Column = forwardRef<HTMLDivElement, ComponentProps<typeof Flex>>((props, ref) =>
+  createElement(Flex, {
+    ...props,
+    width: props.width ?? '100%',
+    flexDirection: props.flexDirection ?? 'column',
+    display: props.display ?? 'flex',
+    ref,
+  }))
 
-export const Layout = Object.assign(styled.div(layout, space, flexbox, position, color, boxSizing), {
-  defaultProps: {
-    display: 'flex',
-  },
-})
+export const Row = forwardRef<HTMLDivElement, ComponentProps<typeof Flex>>((props, ref) =>
+  createElement(Flex, {
+    ...props,
+    width: props.width ?? '100%',
+    flexDirection: props.flexDirection ?? 'row',
+    display: props.display ?? 'flex',
+    ref,
+  }))
+
+export const Layout = forwardRef<HTMLDivElement, ComponentProps<typeof Space>>((
+  { display = 'flex', ...props },
+  ref
+) => createElement(Space, { ...props, display, ref }))

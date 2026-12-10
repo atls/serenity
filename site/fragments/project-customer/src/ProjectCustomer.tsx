@@ -1,17 +1,33 @@
-import React            from 'react'
+import type { IntlShape } from 'react-intl'
 
-import { Avatar }       from '@ui/avatar'
-import { Divider }      from '@ui/divider'
-import { Box }          from '@ui/layout'
-import { Column }       from '@ui/layout'
-import { Layout }       from '@ui/layout'
-import { Row }          from '@ui/layout'
-import { RelativeTime } from '@ui/relative-time'
-import { Text }         from '@ui/text'
+import React              from 'react'
 
-import messages         from './messages.js'
+import { Avatar }         from '@ui/avatar'
+import { Divider }        from '@ui/divider'
+import { Box }            from '@ui/layout'
+import { Column }         from '@ui/layout'
+import { Layout }         from '@ui/layout'
+import { Row }            from '@ui/layout'
+import { RelativeTime }   from '@ui/relative-time'
+import { Text }           from '@ui/text'
 
-export const ProjectCustomer = ({ intl, profile, member, activity }: any) => (
+import messages           from './messages.js'
+
+export const ProjectCustomer = ({
+  intl,
+  profile,
+  member,
+  activity,
+}: {
+  intl: IntlShape
+  profile?: {
+    photo?: { url: string }
+    personalInformation?: { firstName: string; lastName: string }
+    address?: { formatted: string }
+  }
+  member?: { completedProjects: number; openProjects: number }
+  activity?: { last: string }
+}) => (
   <Box
     width='100%'
     border='black'
@@ -22,18 +38,17 @@ export const ProjectCustomer = ({ intl, profile, member, activity }: any) => (
   >
     <Column px={25} boxSizing='border-box'>
       <Layout position='absolute' top={-80} alignSelf='center'>
-        <Avatar width={160} height={160} src={profile && profile.photo && profile.photo.url} />
+        <Avatar width={160} height={160} src={profile?.photo?.url} />
       </Layout>
       <Layout flexBasis={95} />
       <Layout justifyContent='center'>
         <Text fontSize='regular' lineHeight='medium' wordBreak='break-word'>
-          {profile &&
-            profile.personalInformation &&
+          {profile?.personalInformation &&
             `${profile.personalInformation.firstName} ${profile.personalInformation.lastName}`}
         </Text>
       </Layout>
       <Layout flexBasis='2px' />
-      {profile && profile.address && profile.address.formatted && (
+      {profile?.address?.formatted && (
         <Layout justifyContent='center'>
           <Text color='silver' lineHeight='medium' wordBreak='break-word'>
             {profile.address.formatted}
@@ -55,7 +70,7 @@ export const ProjectCustomer = ({ intl, profile, member, activity }: any) => (
           <Layout flexBasis={20} />
           <Layout>
             <Text fontWeight='medium' lineHeight='extra'>
-              {member && member.completedProjects}
+              {member?.completedProjects}
             </Text>
           </Layout>
         </Row>
@@ -71,7 +86,7 @@ export const ProjectCustomer = ({ intl, profile, member, activity }: any) => (
           <Layout flexBasis={20} />
           <Layout>
             <Text fontWeight='medium' lineHeight='extra'>
-              {member && member.openProjects}
+              {member?.openProjects}
             </Text>
           </Layout>
         </Row>
@@ -87,7 +102,7 @@ export const ProjectCustomer = ({ intl, profile, member, activity }: any) => (
           <Layout flexBasis={20} />
           <Layout>
             <Text fontWeight='medium' lineHeight='extra'>
-              {activity && activity.last && <RelativeTime value={activity.last} />}
+              {activity?.last && <RelativeTime value={activity.last} />}
             </Text>
           </Layout>
         </Row>

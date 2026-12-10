@@ -1,2 +1,2 @@
-export * from './Select.js'
-export { Option } from 'rc-select'
+export *          from './Select.js'
+export { Option } from '@rc-component/select'

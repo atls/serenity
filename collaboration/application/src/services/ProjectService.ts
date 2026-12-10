@@ -1,3 +1,4 @@
+import { Inject }                     from '@nestjs/common'
 import { Injectable }                 from '@nestjs/common'
 
 import { Address }                    from '@collaboration/domain'
@@ -19,15 +20,17 @@ import { UpdateProjectCommand }       from '../commands/index.js'
 @Injectable()
 export class ProjectService {
   constructor(
-    private readonly projectRepository: ProjectEntityRepository,
+    @Inject(ProjectEntityRepository) private readonly projectRepository: ProjectEntityRepository,
+    @Inject(SpecialistEntityRepository)
     private readonly specialistRepository: SpecialistEntityRepository,
-    private readonly customerRepository: CustomerEntityRepository,
-    private readonly messageRepository: MessageEntityRepository,
+    @Inject(CustomerEntityRepository) private readonly customerRepository: CustomerEntityRepository,
+    @Inject(MessageEntityRepository) private readonly messageRepository: MessageEntityRepository,
+    @Inject(DiscussionEntityRepository)
     private readonly discussionRepository: DiscussionEntityRepository,
-    private readonly replyRepository: ReplyEntityRepository
+    @Inject(ReplyEntityRepository) private readonly replyRepository: ReplyEntityRepository
   ) {}
 
-  async update(command: UpdateProjectCommand): Promise<any> {
+  async update(command: UpdateProjectCommand) {
     const project = await this.projectRepository.getById(command.id)
 
     project.update(
@@ -46,7 +49,7 @@ export class ProjectService {
     return project
   }
 
-  async addReply(command: AddProjectReplyCommand): Promise<any> {
+  async addReply(command: AddProjectReplyCommand) {
     const project = await this.projectRepository.getById(command.projectId)
     const specialist = await this.specialistRepository.getById(command.specialistId)
     const customer = await this.customerRepository.getById(project.customerId)
@@ -63,7 +66,7 @@ export class ProjectService {
     return reply
   }
 
-  async rejectReply(command: RejectProjectReplyCommand): Promise<any> {
+  async rejectReply(command: RejectProjectReplyCommand) {
     const project = await this.projectRepository.getById(command.projectId)
     const reply = await this.replyRepository.getById(project.selectedReplyId)
 
@@ -75,7 +78,7 @@ export class ProjectService {
     return reply
   }
 
-  async confirmReply(command: ConfirmProjectReplyCommand): Promise<any> {
+  async confirmReply(command: ConfirmProjectReplyCommand) {
     const project = await this.projectRepository.getById(command.projectId)
     const reply = await this.replyRepository.getById(project.selectedReplyId)
 
@@ -87,7 +90,7 @@ export class ProjectService {
     return reply
   }
 
-  async chooseSpecialist(command: ChooseSpecialistCommand): Promise<any> {
+  async chooseSpecialist(command: ChooseSpecialistCommand) {
     const reply = await this.replyRepository.getById(command.replyId)
     const project = await this.projectRepository.getById(reply.projectId)
 

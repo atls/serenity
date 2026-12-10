@@ -1,3 +1,4 @@
+import { Inject }                    from '@nestjs/common'
 import { Injectable }                from '@nestjs/common'
 
 import { Portfolio }                 from '@portfolio/domain'
@@ -8,9 +9,12 @@ import { UpdatePortfolioCommand }    from '../commands/index.js'
 
 @Injectable()
 export class PortfolioService {
-  constructor(private readonly portfolioRepository: PortfolioEntityRepository) {}
+  constructor(
+    @Inject(PortfolioEntityRepository)
+    private readonly portfolioRepository: PortfolioEntityRepository
+  ) {}
 
-  async create(command: CreatePortfolioCommand): Promise<any> {
+  async create(command: CreatePortfolioCommand) {
     const portfolio = await Portfolio.create(
       command.id,
       command.userId,
@@ -23,7 +27,7 @@ export class PortfolioService {
     return portfolio
   }
 
-  async update(command: UpdatePortfolioCommand): Promise<any> {
+  async update(command: UpdatePortfolioCommand) {
     const portfolio = await this.portfolioRepository.getById(command.id)
 
     portfolio.update(command.name, command.images)

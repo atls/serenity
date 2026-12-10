@@ -1,15 +1,18 @@
-import { Column }                                 from 'typeorm'
+import { EntitySchema }   from '@mikro-orm/core'
 
-import { Specialisation as SpecialisationEntity } from '@collaboration/domain'
+import { StringListType } from './string-list.type.js'
 
-export class Specialisation extends SpecialisationEntity {
-  @Column('simple-array', {
-    nullable: true,
-  })
-  main: string[] = []
+export class Specialisation {
+  main: Array<string> | null = []
 
-  @Column('simple-array', {
-    nullable: true,
-  })
-  additional: string[] = []
+  additional: Array<string> | null = []
 }
+
+export const specialisationSchema = new EntitySchema<Specialisation>({
+  class: Specialisation,
+  embeddable: true,
+  properties: {
+    main: { type: StringListType, nullable: true, fieldName: 'specialisationMain' },
+    additional: { type: StringListType, nullable: true, fieldName: 'specialisationAdditional' },
+  },
+})

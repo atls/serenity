@@ -1,41 +1,16 @@
-import { Injectable }       from '@nestjs/common'
-import { Repository }       from 'typeorm'
+import { MikroORM }   from '@mikro-orm/core'
+import { Inject }     from '@nestjs/common'
+import { Injectable } from '@nestjs/common'
 
-import { File }             from '@files/persistence'
-import { InjectRepository } from '@nestjs/typeorm'
-
-interface PageInfo {
-  hasNext: boolean
-}
-
-interface FindAllResponse<T> {
-  rows: T[]
-  pageInfo: PageInfo
-}
+import { File }       from '@files/persistence'
 
 @Injectable()
 export class FileQueriesService {
-  constructor(
-    @InjectRepository(File)
-    private readonly fileRepository: Repository<File>
-  ) {}
+  constructor(@Inject(MikroORM) private readonly orm: MikroORM) {}
 
-  async findAll(filters: any): Promise<FindAllResponse<File>> {
-    const qb = await this.fileRepository.createQueryBuilder('file')
-
-    if (filters) {
-      if (filters.id && filters.id.length > 0) {
-        qb.andWhere('file.id IN (:...id)', { id: filters.id })
-      }
-    }
-
-    const rows = await qb.getMany()
-
-    return {
-      rows,
-      pageInfo: {
-        hasNext: false,
-      },
-    }
+  async findAll(filters?: { id?: Array<string> }) {
+    const ids = filters?.id
+    const rows = await this.orm.em.fork().find(File, ids?.length ? { id: { $in: ids } } : {})
+    return { rows, pageInfo: { hasNext: false } }
   }
 }

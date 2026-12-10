@@ -12,17 +12,6 @@ export class CreateProjectCommand {
   @IsNotEmpty()
   name: string
 
-  categoryId: string
-
-  @IsNotEmpty()
-  get category() {
-    return this.categoryId
-  }
-
-  description: string
-
-  photos: string[]
-
   @IsNotEmpty()
   address: string
 
@@ -32,7 +21,18 @@ export class CreateProjectCommand {
   @Min(0)
   budget: number
 
+  categoryId: string
+
+  description: string
+
+  photos: Array<string>
+
   legalEntitiesOnly: boolean
 
   worksheet: string
+
+  @IsNotEmpty()
+  get category() {
+    return this.categoryId
+  }
 }

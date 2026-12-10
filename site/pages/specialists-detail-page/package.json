@@ -5,23 +5,24 @@
   "type": "module",
   "main": "src/index.tsx",
   "dependencies": {
+    "@ui/page-metadata": "workspace:*",
     "graphql": "^16.3.0",
     "graphql-tag": "^2.10.0",
-    "next": "16.2.9",
-    "react": "19.2.7",
-    "react-helmet": "^5.2.0"
+    "next": "16.5.1",
+    "react": "19.3.1"
   },
   "devDependencies": {
-    "@apollo/client": "^3.5.8",
-    "@emotion/react": "^11.7.1",
-    "@emotion/styled": "^11.6.0",
+    "@apollo/client": "4.3.9",
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
     "@site/catalog-fragment": "0.0.1",
     "@site/footer-fragment": "0.0.1",
     "@site/navigation-fragment": "0.0.1",
     "@site/specialists-detail-fragment": "0.0.1",
-    "@testing-library/react": "9.3.2",
+    "@types/react": "19.3.3",
     "@ui/layout": "0.0.5",
-    "react-intl": "^5.24.4"
+    "react-intl": "12.2.3",
+    "rxjs": "7.8.2"
   },
   "peerDependencies": {
     "@apollo/client": "*",

@@ -1,13 +1,26 @@
-import React           from 'react'
+import type { IntlShape }             from 'react-intl'
 
-import { CheckButton } from '@ui/button'
-import { Divider }     from '@ui/divider'
-import { Box }         from '@ui/layout'
-import { Column }      from '@ui/layout'
-import { Layout }      from '@ui/layout'
-import { Text }        from '@ui/text'
+import type { WeldingWorksheetValue } from './index.js'
 
-import messages        from './messages.js'
+import React                          from 'react'
+
+import { CheckButton }                from '@ui/button'
+import { Divider }                    from '@ui/divider'
+import { Box }                        from '@ui/layout'
+import { Column }                     from '@ui/layout'
+import { Layout }                     from '@ui/layout'
+import { Text }                       from '@ui/text'
+
+import messages                       from './messages.js'
+
+interface WeldingWorksheetProps extends Partial<WeldingWorksheetValue> {
+  intl: IntlShape
+  onChangeNeedToWeld: (value: string) => void
+  onChangeWhereToWeld: (value: string) => void
+  onChangeTask: (value: string) => void
+  onChangeProjectStage: (value: string) => void
+  onChangeRequireAdditionally: (value: string) => void
+}
 
 export const WeldingWorksheet = ({
   intl,
@@ -21,7 +34,7 @@ export const WeldingWorksheet = ({
   onChangeTask,
   onChangeProjectStage,
   onChangeRequireAdditionally,
-}: any) => (
+}: WeldingWorksheetProps) => (
   <Column>
     <Column px={30} boxSizing='border-box'>
       <Layout flexBasis={20} />

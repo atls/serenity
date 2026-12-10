@@ -7,7 +7,9 @@ import { Layout }       from '@ui/layout'
 
 import RecoveryComplete from './recovery-complete/index.js'
 
-export const RecoveryCompletePage = ({ accountUrl, siteUrl }: any) => (
+export const RecoveryCompletePage = ({
+  siteUrl,
+}: React.ComponentProps<typeof RecoveryComplete>) => (
   <Box bg='rgb(159, 159, 159)' height='100vh'>
     <Column>
       <Layout flexGrow={1} />
@@ -16,7 +18,7 @@ export const RecoveryCompletePage = ({ accountUrl, siteUrl }: any) => (
       </Layout>
       <Layout flexGrow={2} />
       <Layout justifyContent='center'>
-        <RecoveryComplete accountUrl={accountUrl} siteUrl={siteUrl} />
+        <RecoveryComplete siteUrl={siteUrl} />
       </Layout>
       <Layout flexGrow={3} />
     </Column>

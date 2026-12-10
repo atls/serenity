@@ -7,20 +7,15 @@
   "dependencies": {
     "@catalog/domain": "0.1.1",
     "@catalog/persistence": "0.1.1",
-    "@nestjs/typeorm": "11.0.2",
-    "class-validator": "0.15.1",
-    "typeorm": "1.0.0"
-  },
-  "devDependencies": {
-    "@atls/nestjs-map-errors-interceptor": "^0.1.36",
+    "@mikro-orm/core": "7.2.13",
+    "@mikro-orm/postgresql": "7.2.13",
     "@nestjs/common": "11.1.27",
     "@nestjs/core": "11.1.27",
-    "@nestjs/microservices": "11.1.27",
-    "@nestjs/testing": "11.1.27",
-    "rxjs": "^7.0.1"
+    "class-validator": "0.15.1",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2"
   },
-  "peerDependencies": {
-    "@nestjs/common": "*",
-    "@nestjs/core": "*"
+  "devDependencies": {
+    "@nestjs/testing": "11.1.27"
   }
 }

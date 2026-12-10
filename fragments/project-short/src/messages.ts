@@ -1,52 +1,59 @@
+import { defineMessage }  from 'react-intl'
 import { defineMessages } from 'react-intl'
 
-import { name }           from '../package.json'
+import metadata from '../package.json' with { type: 'json' }
 
-export default defineMessages({
+const labels = defineMessages({
   selected: {
-    id: `${name}.selected`,
+    id: `${metadata.name}.selected`,
     defaultMessage: 'Исполнитель выбран',
   },
   notSelected: {
-    id: `${name}.not_selected`,
+    id: `${metadata.name}.not_selected`,
     defaultMessage: 'Исполнитель не выбран',
   },
   notYouSelected: {
-    id: `${name}.not_you_selected`,
+    id: `${metadata.name}.not_you_selected`,
     defaultMessage: 'Заказчик выбрал другого исполнителя',
   },
-  replyCount: {
-    id: `${name}.reply_count`,
+  draft: {
+    id: `${metadata.name}.draft`,
+    defaultMessage: 'Черновик',
+  },
+  published: {
+    id: `${metadata.name}.published`,
+    defaultMessage: 'Открытый',
+  },
+  performed: {
+    id: `${metadata.name}.performed`,
+    defaultMessage: 'В работе',
+  },
+  completed: {
+    id: `${metadata.name}.completed`,
+    defaultMessage: 'Завершенный',
+  },
+})
+
+export default {
+  ...labels,
+  replyCount: defineMessage<{ сount: number }>({
+    id: `${metadata.name}.reply_count`,
     defaultMessage: `{сount, plural,
       one { отклик}
       few { отклика}
       many { откликов}
       other { откликов}
     }`,
-  },
-  views: {
-    id: `${name}.views`,
+  }),
+  views: defineMessage<{ сount: number }>({
+    id: `${metadata.name}.views`,
     defaultMessage: `{сount, plural,
       one { просмотр}
       few { просмотра}
       many { просмотров}
       other { просмотров}
     }`,
-  },
-  draft: {
-    id: `${name}.draft`,
-    defaultMessage: 'Черновик',
-  },
-  published: {
-    id: `${name}.published`,
-    defaultMessage: 'Открытый',
-  },
-  performed: {
-    id: `${name}.performed`,
-    defaultMessage: 'В работе',
-  },
-  completed: {
-    id: `${name}.completed`,
-    defaultMessage: 'Завершенный',
-  },
-})
+  }),
+}
+
+export { labels }

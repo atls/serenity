@@ -2,16 +2,14 @@ import { NestFactory }       from '@nestjs/core'
 
 import { ApplicationModule } from './module.js'
 
-declare const module: any
-
 const bootstrap = async () => {
   const app = await NestFactory.create(ApplicationModule)
 
-  await app.listen(process.env.PORT || 3000)
+  await app.listen(Number(process.env.PORT || 3000))
 
-  if (module.hot) {
-    module.hot.accept()
-    module.hot.dispose(() => app.close())
+  if (import.meta.webpackHot) {
+    import.meta.webpackHot.accept()
+    import.meta.webpackHot.dispose(async () => app.close())
   }
 }
 

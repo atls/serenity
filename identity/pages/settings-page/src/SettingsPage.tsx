@@ -1,4 +1,4 @@
-import { SettingsFlow }         from '@atls/next-identity-integration'
+import { SettingsFlow }         from '@atls/next-identity-integration/page-router'
 import React                    from 'react'
 
 import { ForwardArrowLeftIcon } from '@ui/icons'

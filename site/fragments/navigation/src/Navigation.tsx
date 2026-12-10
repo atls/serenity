@@ -1,25 +1,28 @@
-import { WithUser as BaseWithUser }            from '@atls/react-user'
-import { WithoutUser as BaseWithoutUser }      from '@atls/react-user'
-import type { ComponentType }                  from 'react'
-import type { PropsWithChildren }              from 'react'
-import React                                   from 'react'
+import type { ComponentType }             from 'react'
+import type { PropsWithChildren }         from 'react'
 
-import { Button }                     from '@ui/button'
-import { DrawerProvider }             from '@ui/drawer'
-import { Hamburger }                  from '@ui/hamburger'
-import { ArrowDownIcon }              from '@ui/icons'
-import { LogoIcon }                   from '@ui/icons'
-import { Layout }                     from '@ui/layout'
-import { Row }                        from '@ui/layout'
-import { NavLink as BaseNavLink }     from '@ui/link'
-import { NextLink as Link }           from '@ui/link'
-import { NextNavLink as NavLink }     from '@ui/link'
-import { Navigation as UINavigation } from '@ui/navigation'
-import Chat                           from '@fragments/chat'
+import type { NavigationProps }           from './navigation.interfaces.js'
 
-import { Drawer }                     from './Drawer.js'
-import { Profile }                    from './Profile.js'
-import messages                       from './messages.js'
+import { WithUser as BaseWithUser }       from '@atls/react-user'
+import { WithoutUser as BaseWithoutUser } from '@atls/react-user'
+import React                              from 'react'
+
+import { Button }                         from '@ui/button'
+import { DrawerProvider }                 from '@ui/drawer'
+import { Hamburger }                      from '@ui/hamburger'
+import { ArrowDownIcon }                  from '@ui/icons'
+import { LogoIcon }                       from '@ui/icons'
+import { Layout }                         from '@ui/layout'
+import { Row }                            from '@ui/layout'
+import { NavLink as BaseNavLink }         from '@ui/link'
+import { NextLink as Link }               from '@ui/link'
+import { NextNavLink as NavLink }         from '@ui/link'
+import { Navigation as UINavigation }     from '@ui/navigation'
+import Chat                               from '@fragments/chat'
+
+import { Drawer }                         from './Drawer.js'
+import { Profile }                        from './Profile.js'
+import messages                           from './messages.js'
 
 const WithUser = BaseWithUser as ComponentType<PropsWithChildren>
 const WithoutUser = BaseWithoutUser as ComponentType<PropsWithChildren>
@@ -41,7 +44,7 @@ export const Navigation = ({
   onOpenMyProjects,
   onOpenNewMyProjects,
   onOpenMyReplies,
-}) => (
+}: NavigationProps) => (
   <DrawerProvider>
     <UINavigation>
       <Layout flexBasis={32} />
@@ -58,7 +61,10 @@ export const Navigation = ({
               color={visibleCatalog ? 'whiteBlack' : 'chicago'}
               fontWeight='bold'
               borderRadius={20}
-              onClick={() => (visibleCatalog ? closeCatalog() : openCatalog())}
+              onClick={() => {
+                if (visibleCatalog) closeCatalog()
+                else openCatalog()
+              }}
             >
               {intl.formatMessage(messages.catalog)}
               <ArrowDownIcon color={visibleCatalog ? '#000000' : '#FFFFFF'} />
@@ -76,19 +82,17 @@ export const Navigation = ({
       </Layout>
       <Layout display={['none', 'flex']} flexGrow={[0, 1]}>
         <WithUser>
-          {profile && (
-            <Profile
-              {...profile}
-              intl={intl}
-              onLogout={onLogout}
-              onOpenSettings={onOpenSettings}
-              onOpenPortfolio={onOpenPortfolio}
-              onOpenSubscription={onOpenSubscription}
-              onOpenMyProjects={onOpenMyProjects}
-              onOpenNewMyProjects={onOpenNewMyProjects}
-              onOpenMyReplies={onOpenMyReplies}
-            />
-          )}
+          <Profile
+            {...profile}
+            intl={intl}
+            onLogout={onLogout}
+            onOpenSettings={onOpenSettings}
+            onOpenPortfolio={onOpenPortfolio}
+            onOpenSubscription={onOpenSubscription}
+            onOpenMyProjects={onOpenMyProjects}
+            onOpenNewMyProjects={onOpenNewMyProjects}
+            onOpenMyReplies={onOpenMyReplies}
+          />
         </WithUser>
       </Layout>
       <Layout>
@@ -116,8 +120,6 @@ export const Navigation = ({
       onOpenNewMyProjects={onOpenNewMyProjects}
       onOpenMyReplies={onOpenMyReplies}
     />
-    {(profile.type === 'customer' || (profile.account && profile.account.type === 'pro')) && (
-      <Chat />
-    )}
+    {(profile.type === 'customer' || profile.account?.type === 'pro') && <Chat />}
   </DrawerProvider>
 )

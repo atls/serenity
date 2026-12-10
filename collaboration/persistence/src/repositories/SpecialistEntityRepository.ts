@@ -1,68 +1,66 @@
-import { Injectable }                     from '@nestjs/common'
-import { Connection }                     from 'typeorm'
-import { Repository }                     from 'typeorm'
+import type { PostgreSqlDriver }   from '@mikro-orm/postgresql'
 
-import { Specialist as SpecialistEntity } from '@collaboration/domain'
+import { MikroORM }                from '@mikro-orm/core'
+import { Inject }                  from '@nestjs/common'
+import { Injectable }              from '@nestjs/common'
 
-import { Specialist }                     from '../entities/index.js'
-import { DomainEventPublisher }           from '../events/index.js'
+import { Specialist as Aggregate } from '@collaboration/domain'
+
+import { Specialist }              from '../entities/index.js'
+import { DomainEventPublisher }    from '../events/index.js'
 
 @Injectable()
-// @ts-ignore
 export class SpecialistEntityRepository {
-  protected readonly repository: Repository<Specialist>
-
   constructor(
-    connection: Connection,
-    private readonly bus: DomainEventPublisher
-  ) {
-    this.repository = connection.getRepository(Specialist)
+    @Inject(MikroORM) private readonly orm: MikroORM<PostgreSqlDriver>,
+    @Inject(DomainEventPublisher) private readonly publisher: DomainEventPublisher
+  ) {}
+
+  async getById(id: string): Promise<Aggregate> {
+    const em = this.orm.em.fork()
+    let row = await em.findOne(Specialist, { id })
+    if (!row) {
+      await em.execute('insert into specialist (id) values (?) on conflict (id) do nothing', [id])
+      row = await em.findOneOrFail(Specialist, { id })
+    }
+    return this.toAggregate(row)
   }
 
-  async save(aggregateRoot: SpecialistEntity): Promise<void> {
-    const events = aggregateRoot.pullDomainEvents?.() || []
-
-    if (aggregateRoot.isDeleted?.()) {
-      await (this.repository as any).delete(aggregateRoot.id)
+  async save(root: Aggregate): Promise<void> {
+    const em = this.orm.em.fork()
+    if (root.isDeleted()) {
+      await em.nativeDelete(Specialist, { id: root.id })
     } else {
-      await this.repository.save(this.toWriteModel(aggregateRoot) as any)
+      const row = (await em.findOne(Specialist, { id: root.id })) ?? new Specialist()
+      Object.assign(row, {
+        id: root.id,
+        version: root.version,
+        description: root.description,
+        rating: root.rating,
+        reviewCount: root.reviewCount,
+        completedProjects: root.completedProjects,
+        interaction: root.interaction,
+        specialisation: root.specialisation,
+        account: root.account,
+      })
+      await em.persist(row).flush()
     }
-
-    for (const event of events) {
-      await this.bus.publish(event)
-    }
+    await root.pullDomainEvents().reduce(async (previous, event) => {
+      await previous
+      await this.publisher.publish(event)
+    }, Promise.resolve())
   }
 
-  private toAggregateRoot(writeModel: Specialist): SpecialistEntity {
-    const aggregateRoot = new SpecialistEntity(writeModel.id)
-
-    Object.assign(aggregateRoot, writeModel)
-    aggregateRoot.pullDomainEvents?.()
-
-    return aggregateRoot
-  }
-
-  private toWriteModel(aggregateRoot: SpecialistEntity): Specialist {
-    const writeModel = this.repository.create() as Specialist
-
-    for (const [key, value] of Object.entries(aggregateRoot)) {
-      if (key !== 'domainEvents' && key !== 'removed') {
-        ;(writeModel as any)[key] = value
-      }
-    }
-
-    return writeModel
-  }
-
-  async getById(id: string): Promise<SpecialistEntity> {
-    let writeModel = await this.repository.findOne(id)
-
-    if (writeModel === undefined) {
-      writeModel = this.repository.create({ id })
-
-      await this.repository.save(writeModel)
-    }
-
-    return this.toAggregateRoot(writeModel)
+  private toAggregate(row: Specialist): Aggregate {
+    return Object.assign(new Aggregate(row.id), {
+      version: row.version,
+      description: row.description,
+      rating: row.rating,
+      reviewCount: row.reviewCount,
+      completedProjects: row.completedProjects,
+      _interaction: row.interaction,
+      specialisation: row.specialisation,
+      account: row.account,
+    })
   }
 }

@@ -1,11 +1,14 @@
-import React         from 'react'
+import type { WallpaperingWorksheetValue } from '@fragments/wallpapering-worksheet'
+import type { IntlShape }                  from 'react-intl'
 
-import { Column }    from '@ui/layout'
-import { Layout }    from '@ui/layout'
-import { Text }      from '@ui/text'
-import messages      from '@fragments/wallpapering-worksheet/src/messages'
+import React                               from 'react'
 
-import { CheckItem } from './CheckItem.js'
+import { Column }                          from '@ui/layout'
+import { Layout }                          from '@ui/layout'
+import { Text }                            from '@ui/text'
+import messages                            from '@fragments/wallpapering-worksheet/messages'
+
+import { CheckItem }                       from './CheckItem.js'
 
 export const Wallpapering = ({
   intl,
@@ -13,7 +16,7 @@ export const Wallpapering = ({
   wallpaperType = {},
   preparingWalls = {},
   additionalWork = {},
-}) => (
+}: WallpaperingWorksheetValue & { intl: IntlShape }) => (
   <Column>
     <Layout>
       {surfaceArea && (

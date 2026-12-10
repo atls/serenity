@@ -1,8 +1,9 @@
-import { Address }         from './Address.js'
-import { AggregateRoot }   from './AggregateRoot.js'
-import { BeginningOfWork } from './BeginningOfWork.js'
-import { Project }         from './Project.js'
-import { Reply }           from './Reply.js'
+import type { Address }         from './Address.js'
+import type { BeginningOfWork } from './BeginningOfWork.js'
+import type { Reply }           from './Reply.js'
+
+import { AggregateRoot }        from './AggregateRoot.js'
+import { Project }              from './Project.js'
 
 export class Customer extends AggregateRoot {
   openProjects: number
@@ -13,7 +14,7 @@ export class Customer extends AggregateRoot {
     projectId: string,
     name: string,
     categoryId: string,
-    photos: string[],
+    photos: Array<string>,
     address: Address,
     beginningOfWork: BeginningOfWork,
     budget: number,
