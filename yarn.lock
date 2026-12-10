@@ -8389,15 +8389,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/react-motion@npm:0.0.40":
-  version: 0.0.40
-  resolution: "@types/react-motion@npm:0.0.40"
-  dependencies:
-    "@types/react": "npm:*"
-  checksum: 10/fcce491f00a2b6eb1e653250e18c89c56314cecc41c317f2ec58457da87d62501127a8031c21cb9c927bce7981031db10b73e268368421e223cfe098bcccc523
-  languageName: node
-  linkType: hard
-
 "@types/react-text-mask@npm:^5":
   version: 5.4.7
   resolution: "@types/react-text-mask@npm:5.4.7"
@@ -8931,7 +8922,7 @@ __metadata:
     "@ui/layout": "workspace:0.0.5"
     "@ui/text": "workspace:0.3.1"
     "@ui/theme": "workspace:^"
-    framer-motion: "npm:12.43.0"
+    framer-motion: "npm:15.0.2"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     styled-system: "npm:^5.1.5"
@@ -9071,17 +9062,15 @@ __metadata:
     "@testing/fragment-dom": "workspace:*"
     "@types/react": "npm:19.3.3"
     "@types/react-dom": "npm:19.3.0"
-    "@types/react-motion": "npm:0.0.40"
     "@types/styled-system": "npm:5.1.4"
     "@ui/button": "npm:0.3.1"
     "@ui/icons": "npm:0.1.1"
     "@ui/link": "npm:0.0.5"
     "@ui/theme": "workspace:^"
-    framer-motion: "npm:12.43.0"
+    framer-motion: "npm:15.0.2"
     next: "npm:16.5.1"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-motion: "npm:^0.5.2"
     react-remove-scroll: "npm:2.7.2"
     styled-system: "npm:^5.1.0"
   peerDependencies:
@@ -9294,7 +9283,7 @@ __metadata:
     "@testing-library/react": "npm:16.3.3"
     "@types/react": "npm:19.3.3"
     "@types/react-dom": "npm:19.3.0"
-    framer-motion: "npm:12.43.0"
+    framer-motion: "npm:15.0.2"
     global-jsdom: "npm:31.0.0"
     jsdom: "npm:31.0.1"
     react: "npm:19.3.1"
@@ -16011,25 +16000,24 @@ __metadata:
   languageName: node
   linkType: hard
 
-"framer-motion@npm:12.43.0":
-  version: 12.43.0
-  resolution: "framer-motion@npm:12.43.0"
+"framer-motion@npm:15.0.2":
+  version: 15.0.2
+  resolution: "framer-motion@npm:15.0.2"
   dependencies:
-    motion-dom: "npm:^12.43.0"
-    motion-utils: "npm:^12.39.0"
-    tslib: "npm:^2.4.0"
+    motion-dom: "npm:15.0.2"
+    motion-utils: "npm:15.0.0"
   peerDependencies:
-    "@emotion/is-prop-valid": "*"
     react: ^18.0.0 || ^19.0.0
     react-dom: ^18.0.0 || ^19.0.0
+    remix: ^3.1.0
   peerDependenciesMeta:
-    "@emotion/is-prop-valid":
-      optional: true
     react:
       optional: true
     react-dom:
       optional: true
-  checksum: 10/c8013cae9f1eec14af4fa769c6589a3af08ad7b4e7e0e9b67010d4a75ca12c347b8c735750ba798f6c5df09251e4c1f60c7650d24fb6fddc6328d022cdd7f11d
+    remix:
+      optional: true
+  checksum: 10/3864d897ca70f20e6b3becfde49766018a09e724f8f43e32d904c9b4f8bc96975bc200bf1afdcc493bcd23adfb7ff2f9028aa68d5791a6a7c0b272e29d817614
   languageName: node
   linkType: hard
 
@@ -20328,19 +20316,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"motion-dom@npm:^12.43.0":
-  version: 12.43.0
-  resolution: "motion-dom@npm:12.43.0"
+"motion-dom@npm:15.0.2":
+  version: 15.0.2
+  resolution: "motion-dom@npm:15.0.2"
   dependencies:
-    motion-utils: "npm:^12.39.0"
-  checksum: 10/ac5f7164b77e317f265bf1382156e4a106a1091b442dc1c546f9b565c119baa9e139abec2c2c55ad710ad9d69c02c1c8b96a6932b1904726b64137e7c443f82d
+    motion-utils: "npm:15.0.0"
+  checksum: 10/33d6ed95ae0dfbc3338a3b7093672a6ff2e19542f224a86ffa543620c762c757ea50e565b3e5528371daf61fee5f4aad425bb930997d2b4e4b1d7ea6ce5d0160
   languageName: node
   linkType: hard
 
-"motion-utils@npm:^12.39.0":
-  version: 12.39.0
-  resolution: "motion-utils@npm:12.39.0"
-  checksum: 10/5aa2972bf38c44e44e0a39a70202ce69d585d88d28b37975ca0849756b8614e28d5ebd263ed806e94886b1fe684ce28ee630c4556c465581eaa6dca420249486
+"motion-utils@npm:15.0.0":
+  version: 15.0.0
+  resolution: "motion-utils@npm:15.0.0"
+  checksum: 10/37039571c89a74a3108224cbb9e778ded806c0f6a862b54bb6698565be4cb044633e8456796339281927b9898b33c2d5b7c350e830f4a92534232a170177a6a2
   languageName: node
   linkType: hard
 
@@ -21673,20 +21661,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"performance-now@npm:^0.2.0":
-  version: 0.2.0
-  resolution: "performance-now@npm:0.2.0"
-  checksum: 10/30a18ecfb57bad08540ce0cf07e4d186617d12fdea9c50b9a16e0bd6b4e7095187ade3e30c35b4dd7ffcaf4c38b50183c31e0c790d89c7ff7981b92405d52a80
-  languageName: node
-  linkType: hard
-
-"performance-now@npm:^2.1.0":
-  version: 2.1.0
-  resolution: "performance-now@npm:2.1.0"
-  checksum: 10/534e641aa8f7cba160f0afec0599b6cecefbb516a2e837b512be0adbe6c1da5550e89c78059c7fabc5c9ffdf6627edabe23eb7c518c4500067a898fa65c2b550
-  languageName: node
-  linkType: hard
-
 "pg-connection-string@npm:^2.4.0, pg-connection-string@npm:^2.5.0":
   version: 2.5.0
   resolution: "pg-connection-string@npm:2.5.0"
@@ -22269,15 +22243,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"raf@npm:^3.1.0":
-  version: 3.4.1
-  resolution: "raf@npm:3.4.1"
-  dependencies:
-    performance-now: "npm:^2.1.0"
-  checksum: 10/4c4b4c826b09d2aec6ca809f1a3c3c12136e7ec8d13fbb91f495dd2c99cd43345240e003da3bfd16036a432e635049fc6d9f69f9187f5f22ea88bb146ec75881
-  languageName: node
-  linkType: hard
-
 "random-bytes@npm:~1.0.0":
   version: 1.0.0
   resolution: "random-bytes@npm:1.0.0"
@@ -22535,19 +22500,6 @@ __metadata:
   peerDependencies:
     react: ^0.14.0 || ^15.0.0-0 || ^16.0.0-0
   checksum: 10/2130ba004989d7eb8528b2bdbec211fd22b4be6001c4f8ad635ebdc05ebb7741532b62685d7b5803584fcc17d93e02ad39d0cbd793bc6378dcd8bfabb3fee6c7
-  languageName: node
-  linkType: hard
-
-"react-motion@npm:^0.5.2":
-  version: 0.5.2
-  resolution: "react-motion@npm:0.5.2"
-  dependencies:
-    performance-now: "npm:^0.2.0"
-    prop-types: "npm:^15.5.8"
-    raf: "npm:^3.1.0"
-  peerDependencies:
-    react: ^0.14.9 || ^15.3.0 || ^16.0.0
-  checksum: 10/a63229a09c1fd9d4afc62d2256261af28d2d982b722f680a1e979b8efa4120461646a07f59118264be37fdd19a554cf3d0788710c6fca7c8a50284644cb2ab98
   languageName: node
   linkType: hard
 

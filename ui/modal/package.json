@@ -6,7 +6,7 @@
   "type": "module",
   "main": "src/index.ts",
   "dependencies": {
-    "framer-motion": "12.43.0",
+    "framer-motion": "15.0.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-remove-scroll": "2.7.2",
