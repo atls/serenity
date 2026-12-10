@@ -20617,7 +20617,7 @@ __metadata:
 
 "next@patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch":
   version: 16.5.1
-  resolution: "next@patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=204e55"
+  resolution: "next@patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=0223e7"
   dependencies:
     "@next/env": "npm:16.5.1"
     "@next/safe-image-optimization": "npm:0.0.5"
@@ -20672,7 +20672,7 @@ __metadata:
       optional: true
   bin:
     next: ./dist/bin/next
-  checksum: 10/f0b45096df6a6806a377fce43ebdfa840a6516337bde8f81cde232c78c585cb942386e1727d7a0bf3264598f6e4def904a72a45ee029bee6c9cd15ed86c42328
+  checksum: 10/be71d502b111d6af689b3348080551fb4eb99862542f55807de44527fff29cff30cba0f25d14ca8dac2213a01ba50c95a63e88ed4d8ee4ec9577889afb6c428a
   languageName: node
   linkType: hard
 
