@@ -7,13 +7,13 @@
   "main": "src/index.ts",
   "dependencies": {
     "rc-trigger": "5.2.8",
-    "react": "19.2.7",
+    "react": "19.3.1",
     "styled-tools": "^1.7.0"
   },
   "devDependencies": {
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
-    "@types/react": "19.2.17"
+    "@types/react": "19.3.3"
   },
   "peerDependencies": {
     "@emotion/react": "*",

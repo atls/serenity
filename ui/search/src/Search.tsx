@@ -1,13 +1,13 @@
-import type { SelectProps as RcSelectProps } from 'rc-select'
+import type { SelectProps as RcSelectProps } from '@rc-component/select'
 import type { ComponentType }                from 'react'
 
 import styled                                from '@emotion/styled'
+import selectModule                          from '@rc-component/select'
 import { useEffect }                         from 'react'
 import { useRef }                            from 'react'
 import { useState }                          from 'react'
 import { switchProp }                        from 'styled-tools'
 import React                                 from 'react'
-import selectModule                          from 'rc-select'
 
 import { ArrowForwardIcon }                  from '@ui/icons'
 import { SearchIcon }                        from '@ui/icons'
@@ -63,9 +63,13 @@ const StyledSearchIcon = styled.div<IconProps>(
 const StyledSelect = styled(RcSelect)<{ size?: IconProps['size'] }>(selectStyles, ({ size }) =>
   size === 'normal' ? selectSizeNormal : selectSizeLarge)
 
-interface SearchProps extends Omit<RcSelectProps<string>, 'defaultValue' | 'onSelect'> {
+interface SearchProps extends Omit<
+  RcSelectProps<string>,
+  'defaultValue' | 'onSearch' | 'onSelect'
+> {
   defaultValue?: string
   label?: string
+  onSearch?: (value: string) => void
   onSelect?: (value: string) => void
   onSelectValue?: (value: string) => void
   showArrow?: boolean
@@ -113,7 +117,7 @@ export const Search = ({
     }
   }
 
-  const onKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+  const onKeyDown = (event: React.KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     if (event.key === 'Enter') {
       submitValue()
     }
@@ -122,16 +126,15 @@ export const Search = ({
   return (
     <Container>
       <StyledSelect
-        dropdownClassName={dropdownClassName}
+        popupClassName={dropdownClassName}
         notFoundContent=''
         defaultActiveFirstOption={false}
         value={value}
-        showSearch
+        showSearch={{ onSearch: fetchData }}
         mode='combobox'
-        suffixIcon={
+        suffix={
           showArrow ? <ArrowForwardIcon width={24} height={24} onClick={submitValue} /> : null
         }
-        onSearch={fetchData}
         onSelect={onSelect}
         onChange={onChange}
         onInputKeyDown={onKeyDown}

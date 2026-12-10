@@ -10,6 +10,7 @@ import React             from 'react'
 import { ThemeProvider } from '@ui/theme'
 
 import { Input }         from '../Input.js'
+import { PriceInput }    from '../PriceInput.js'
 
 it('handles Enter without forwarding the custom onEnter handler to the input element', (t) => {
   const onEnter = t.mock.fn()
@@ -33,4 +34,25 @@ it('handles Enter without forwarding the custom onEnter handler to the input ele
   assert.equal(onEnter.mock.callCount(), 1)
   assert.equal(onKeyPress.mock.callCount(), 2)
   assert.equal(consoleError.mock.callCount(), 0)
+})
+
+it('formats a price in rubles and emits its numeric value when edited or cleared', (t) => {
+  const onChange = t.mock.fn()
+  const view = render(
+    <ThemeProvider>
+      <PriceInput aria-label='Price' defaultValue={12500} onChange={onChange} />
+    </ThemeProvider>
+  )
+  t.after(view.unmount)
+  const input = view.getByRole<HTMLInputElement>('textbox', { name: 'Price' })
+
+  assert.equal(input.value, '12 500 ₽')
+  assert.equal(onChange.mock.callCount(), 0)
+  fireEvent.change(input, { target: { value: '12 750 ₽' } })
+  assert.equal(input.value, '12 750 ₽')
+  assert.deepEqual(onChange.mock.calls.at(-1)?.arguments, [12750])
+
+  fireEvent.change(input, { target: { value: '' } })
+  assert.equal(input.value, '')
+  assert.deepEqual(onChange.mock.calls.at(-1)?.arguments, [0])
 })

@@ -1,8 +1,14 @@
 import '@testing/fragment-dom'
 
+import type { ComponentProps }    from 'react'
+
+import assert                     from 'node:assert/strict'
 import { it }                     from 'node:test'
 
 import { MockedProvider }         from '@apollo/client/testing/index.js'
+import { UserContext }            from '@atls/react-user'
+import { fireEvent }              from '@testing-library/react'
+import { render }                 from '@testing-library/react'
 import { IntlProvider }           from 'react-intl'
 import { useIntl }                from 'react-intl'
 import React                      from 'react'
@@ -32,4 +38,43 @@ it('renders the Project reply', async (t) => {
   )
 
   await assertFragmentSnapshot(fragment, new URL('./ProjectReply.snapshot.txt', import.meta.url))
+})
+
+it('invokes reply actions without passing the DOM click event to the mutation', (t) => {
+  const accept = t.mock.fn(async () => ({}))
+  const reject = t.mock.fn(async () => ({}))
+  const save = t.mock.fn(async () => ({}))
+  const showReply = (replies: ComponentProps<typeof ProjectReply>['replies']) => {
+    const Reply = () => (
+      <ProjectReply
+        intl={useIntl()}
+        profile={{ type: 'specialist' }}
+        replies={replies}
+        onAcceptProject={accept}
+        onRejectProject={reject}
+        onSaveMessage={save}
+      />
+    )
+    return (
+      <UserContext.Provider value={{} as unknown as null}>
+        <IntlProvider locale='ru' defaultLocale='ru'>
+          <ThemeProvider>
+            <Reply />
+          </ThemeProvider>
+        </IntlProvider>
+      </UserContext.Provider>
+    )
+  }
+  const view = render(showReply([{ id: 'reply', status: 'chosen', discussion: { messages: [] } }]))
+  t.after(view.unmount)
+
+  fireEvent.click(view.getByRole('button', { name: 'Начать сотрудничество' }))
+  fireEvent.click(view.getByRole('button', { name: 'Отказаться' }))
+  view.rerender(showReply([]))
+  fireEvent.click(view.getByRole('button', { name: 'Откликнуться' }))
+
+  for (const action of [accept, reject, save]) {
+    assert.equal(action.mock.callCount(), 1)
+    assert.deepEqual(action.mock.calls[0].arguments, [])
+  }
 })

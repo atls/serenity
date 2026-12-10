@@ -5,17 +5,19 @@
   "type": "module",
   "main": "src/index.tsx",
   "dependencies": {
-    "react": "19.2.7",
-    "react-helmet": "^5.2.0"
+    "@ui/page-metadata": "workspace:*",
+    "next": "16.5.1",
+    "react": "19.3.1"
   },
   "devDependencies": {
-    "@atls/next-identity-integration": "^0.0.8",
+    "@atls/next-identity-integration": "1.0.6",
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
     "@identity/login-fragment": "0.0.0",
+    "@types/react": "19.3.3",
     "@ui/icons": "workspace:ui/icons",
     "@ui/layout": "workspace:ui/layout",
-    "react-intl": "^5.24.4"
+    "react-intl": "12.2.3"
   },
   "peerDependencies": {
     "@atls/next-identity-integration": "*",

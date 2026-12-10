@@ -18,6 +18,8 @@ export interface Discussion {
 }
 
 export interface ActiveChat {
+  firstName?: string
+  lastName?: string
   id?: string
   name?: string
   photo?: string | null

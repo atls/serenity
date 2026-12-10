@@ -1,19 +1,19 @@
-import type { HomeBuildingWorksheetValue } from './HomeBuildingWorksheet.js'
+import type { HomeBuildingWorksheetValue as WorksheetFields } from './HomeBuildingWorksheet.js'
 
-import { useIntl }                         from 'react-intl'
-import React                               from 'react'
+import { useIntl }                                            from 'react-intl'
+import React                                                  from 'react'
 
-import { HomeBuildingWorksheet }           from './HomeBuildingWorksheet.js'
+import { HomeBuildingWorksheet }                              from './HomeBuildingWorksheet.js'
 
-type WorksheetData = Required<Omit<HomeBuildingWorksheetValue, 'floorsNumber'>> & {
+export type HomeBuildingWorksheetValue = Required<Omit<WorksheetFields, 'floorsNumber'>> & {
   floorsNumber?: number
   type: 'home-building'
 }
 
 interface HomeBuildingWorksheetFragmentProps {
   id?: string
-  value: HomeBuildingWorksheetValue
-  onChange?: (data: WorksheetData) => void
+  value: WorksheetFields
+  onChange?: (data: HomeBuildingWorksheetValue) => void
 }
 
 const HomeBuildingWorksheetFragment = ({
@@ -23,7 +23,7 @@ const HomeBuildingWorksheetFragment = ({
 }: HomeBuildingWorksheetFragmentProps) => {
   const intl = useIntl()
   if (id !== '354c5f69-5308-4847-bb62-7c6a022d2c16') return null
-  const data: WorksheetData = {
+  const data: HomeBuildingWorksheetValue = {
     houseType: value.houseType || {},
     foundationType: value.foundationType || {},
     roofingType: value.roofingType || {},

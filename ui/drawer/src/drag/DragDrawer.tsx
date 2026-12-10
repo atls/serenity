@@ -1,10 +1,8 @@
 import type { ReactNode }    from 'react'
 
 import { Component }         from 'react'
-import { Motion }            from 'react-motion'
+import { motion }            from 'framer-motion'
 import { createPortal }      from 'react-dom'
-import { spring }            from 'react-motion'
-/* eslint-disable jsx-a11y/no-static-element-interactions */
 /* eslint-disable react/static-property-placement */
 /* eslint-disable react/state-in-constructor */
 import React                 from 'react'
@@ -64,6 +62,7 @@ interface DragDrawerState {
 
 const CLOSE_DURATION_MS = 300
 const WEBKIT_REFLOW_DELAY_MS = 300
+const DRAWER_SPRING = { type: 'spring', stiffness: 170, damping: 26 } as const
 
 export default class DragDrawer extends Component<DragDrawerProps, DragDrawerState> {
   static defaultProps = {
@@ -92,6 +91,8 @@ export default class DragDrawer extends Component<DragDrawerProps, DragDrawerSta
 
   private drawer: HTMLDivElement | null = null
 
+  private modalElement: HTMLDivElement | null = null
+
   private closeTimer?: ReturnType<typeof setTimeout>
 
   private reflowTimer?: ReturnType<typeof setTimeout>
@@ -107,7 +108,14 @@ export default class DragDrawer extends Component<DragDrawerProps, DragDrawerSta
   }
 
   componentDidUpdate(prevProps: DragDrawerProps) {
-    const { open, onOpen } = this.props
+    const { open, onOpen, disable, dontApplyListeners } = this.props
+    if (
+      open !== prevProps.open ||
+      disable !== prevProps.disable ||
+      dontApplyListeners !== prevProps.dontApplyListeners
+    ) {
+      this.syncListeners()
+    }
     if (!open && prevProps.open) {
       this.closeTimer = setTimeout(() => {
         this.setState({ present: false })
@@ -137,6 +145,16 @@ export default class DragDrawer extends Component<DragDrawerProps, DragDrawerSta
       return hiddenPosition - position
     }
     return position
+  }
+
+  setModalElement = (element: HTMLDivElement | null) => {
+    this.modalElement = element
+    this.syncListeners()
+  }
+
+  syncListeners = () => {
+    const { open, disable, dontApplyListeners } = this.props
+    this.attachListeners(open && !disable && !dontApplyListeners ? this.modalElement : null)
   }
 
   attachListeners = (drawer: HTMLDivElement | null) => {
@@ -329,21 +347,21 @@ export default class DragDrawer extends Component<DragDrawerProps, DragDrawerSta
     )
   }
 
-  getDrawerTransform = (value: number) => {
+  getDrawerOffset = (value: number) => {
     const { direction } = this.props
     if (isDirectionBottom(direction)) {
-      return { transform: `translate3d(0, ${value}px, 0)` }
+      return { y: value }
     }
     if (isDirectionTop(direction)) {
-      return { transform: `translate3d(0, -${value}px, 0)` }
+      return { y: -value }
     }
     if (isDirectionLeft(direction)) {
-      return { transform: `translate3d(-${value}px, 0, 0)` }
+      return { x: -value }
     }
     if (isDirectionRight(direction)) {
-      return { transform: `translate3d(${value}px, 0, 0)` }
+      return { x: value }
     }
-    return undefined
+    return {}
   }
 
   getElementSize = () => {
@@ -370,8 +388,6 @@ export default class DragDrawer extends Component<DragDrawerProps, DragDrawerSta
       children,
       modalElementClass,
       open,
-      disable,
-      dontApplyListeners,
     } = this.props
 
     const { present } = this.state
@@ -403,37 +419,28 @@ export default class DragDrawer extends Component<DragDrawerProps, DragDrawerSta
     }
 
     return createPortal(
-      <Motion
-        style={{
-          translate: spring(open ? position : hiddenPosition),
-        }}
-        defaultStyle={{
-          translate: hiddenPosition,
-        }}
-      >
-        {({ translate }) => (
-          <RemoveScroll forwardProps>
-            <StyledDragDrawer
-              ref={getContainerRef}
-              id={id}
-              style={containerStyle}
-              className={containerElementClass || ''}
-              onClick={this.onDismiss}
-              onKeyDown={this.onDismiss}
-            >
-              <div
-                ref={open && !disable && !dontApplyListeners ? this.attachListeners : undefined}
-                style={this.getDrawerTransform(translate)}
-                className={modalElementClass || ''}
-                onClick={this.onInnerInteraction}
-                onKeyDown={this.onInnerInteraction}
-              >
-                {children}
-              </div>
-            </StyledDragDrawer>
-          </RemoveScroll>
-        )}
-      </Motion>,
+      <RemoveScroll forwardProps>
+        <StyledDragDrawer
+          ref={getContainerRef}
+          id={id}
+          style={containerStyle}
+          className={containerElementClass || ''}
+          onClick={this.onDismiss}
+          onKeyDown={this.onDismiss}
+        >
+          <motion.div
+            ref={this.setModalElement}
+            className={modalElementClass || ''}
+            initial={this.getDrawerOffset(hiddenPosition)}
+            animate={this.getDrawerOffset(open ? position : hiddenPosition)}
+            transition={DRAWER_SPRING}
+            onClick={this.onInnerInteraction}
+            onKeyDown={this.onInnerInteraction}
+          >
+            {children}
+          </motion.div>
+        </StyledDragDrawer>
+      </RemoveScroll>,
       parentElement ?? document.body
     )
   }

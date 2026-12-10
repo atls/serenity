@@ -1,3 +1,4 @@
+import type { IntlShape } from 'react-intl'
 import React      from 'react'
 
 import { Avatar } from '@ui/avatar'
@@ -11,7 +12,15 @@ import { Text }   from '@ui/text'
 
 import messages   from './messages.js'
 
-export const ChooseSpecialistModal = ({ intl, visible, onClose, onSave, data = {} }: any) => (
+interface ChooseSpecialistProps {
+  intl: IntlShape
+  visible?: boolean
+  onClose?: () => void
+  onSave?: () => void
+  data?: { photo?: { url: string } | null; personalInformation?: { firstName: string; lastName: string } }
+}
+
+export const ChooseSpecialistModal = ({ intl, visible, onClose, onSave, data = {} }: ChooseSpecialistProps) => (
   <Modal visible={visible} onClose={onClose} opacity='small'>
     <Box
       maxWidth={['none', 512]}
@@ -44,7 +53,7 @@ export const ChooseSpecialistModal = ({ intl, visible, onClose, onSave, data = {
         alignItems='center'
       >
         <Layout>
-          <Avatar src={data.photo && data.photo.url} width={56} height={56} color='alto' />
+          <Avatar src={data.photo?.url} width={56} height={56} color='alto' />
         </Layout>
         <Layout flexBasis={16} />
         <Layout>

@@ -1,3 +1,4 @@
+import type { DrawerProps } from './navigation.interfaces.js'
 import { WithUser as BaseWithUser }       from '@atls/react-user'
 import { WithoutUser as BaseWithoutUser } from '@atls/react-user'
 import type { ComponentType }             from 'react'
@@ -31,7 +32,7 @@ export const Drawer = ({
   onOpenMyProjects,
   onOpenNewMyProjects,
   onOpenMyReplies,
-}) => (
+}: DrawerProps) => (
   <UIDrawer visible={visible} onClose={onClose}>
     <Column pt={20}>
       <Layout pl={20}>

@@ -1,3 +1,4 @@
+import type { AppContext } from 'next/app'
 import { LocaleProvider } from '@atls/react-locale'
 import { LocaleStore }    from '@atls/react-locale'
 import { Component }      from 'react'
@@ -9,26 +10,14 @@ import Cookies            from 'universal-cookie'
 
 const DEFAULT_LOCALE = 'ru'
 
-declare global {
-  interface Window {
-    // @ts-ignore
-    __NEXT_DATA__: any
-  }
-}
 
-type Props = {
-  messages: any
-}
-
-type State = {
-  locale: string
-  messages: any
-}
+type State = { locale: string; messages: Record<string, string> }
+type Props = State
 
 type Options = {
   default?: string
   supported?: string[]
-  load?: any
+  load?: (locale: string) => Promise<State['messages']> | State['messages']
 }
 
 export const withIntl = ({
@@ -36,16 +25,14 @@ export const withIntl = ({
     supported: supportedLocales = [],
     load = (locale: string) => ({}),
   }: Options) =>
-  (WrapperComponent) =>
-    class WithIntl extends Component<Props, State> {
+  <P extends object>(WrapperComponent: React.ComponentType<P & Props> & { getInitialProps?: (context: AppContext) => Promise<object> }) =>
+    class WithIntl extends Component<P & Props, State> {
       store: LocaleStore
 
-      static async getInitialProps(context) {
+      static async getInitialProps(context: AppContext) {
         let props = {}
 
-        const {
-          ctx: { req, res },
-        } = context
+        const { req, res } = context.ctx
 
         if (WrapperComponent.getInitialProps) {
           props = await WrapperComponent.getInitialProps(context)
@@ -54,7 +41,7 @@ export const withIntl = ({
         if (!(process as any).browser) {
           let locale = defaultLocale
 
-          if (!req.acceptsLanguages) {
+          if (!req || !('acceptsLanguages' in req) || typeof req.acceptsLanguages !== 'function') {
             return {
               ...props,
               locale: defaultLocale,
@@ -66,17 +53,17 @@ export const withIntl = ({
             typeof req.acceptsLanguages === 'function' &&
             req.acceptsLanguages(defaultLocale, ...supportedLocales)
 
-          if (supportedLocales.includes(acceptLang)) {
+          if (typeof acceptLang === 'string' && supportedLocales.includes(acceptLang)) {
             locale = acceptLang
           }
 
-          const cookies = new Cookies(typeof req.get === 'function' && req.get('cookie'))
+          const cookies = new Cookies(req.headers?.cookie)
 
           if (cookies.get('locale')) {
             if (supportedLocales.includes(cookies.get('locale'))) {
               locale = cookies.get('locale')
             }
-          } else if (!res.headersSent) {
+          } else if (res && !res.headersSent && 'cookie' in res && typeof res.cookie === 'function') {
             res.cookie('locale', locale)
           }
 
@@ -96,7 +83,7 @@ export const withIntl = ({
         }
       }
 
-      constructor(props) {
+      constructor(props: P & Props) {
         super(props)
 
         this.state = {
@@ -107,7 +94,7 @@ export const withIntl = ({
         this.store = new LocaleStore(props.locale, supportedLocales)
       }
 
-      onChange = async (locale) => {
+      onChange = async (locale: string) => {
         const messages = load ? await load(locale) : {}
 
         const cookies = new Cookies()

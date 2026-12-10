@@ -1,3 +1,4 @@
+import type { PortfolioImage, SpecialistDetail } from './specialist-detail.interfaces.js'
 import { useState }          from 'react'
 import { useIntl }           from 'react-intl'
 import React                 from 'react'
@@ -6,14 +7,14 @@ import { useChat }           from '@ui/chat'
 
 import { SpecialistsDetail } from './SpecialistsDetail.js'
 
-const SpecialistsDetailFragment = (data) => {
+const SpecialistsDetailFragment = (data: SpecialistDetail) => {
   const intl = useIntl()
   const [visible, setVisible] = useState(false)
   const [name, setName] = useState('')
-  const [images, setImages] = useState([])
+  const [images, setImages] = useState<PortfolioImage[]>([])
   const { openChat } = useChat('chat')
 
-  const openGallery = (activeImages, activeName) => {
+  const openGallery = (activeImages: PortfolioImage[], activeName: string) => {
     setImages(activeImages)
     setName(activeName)
     setVisible(true)
