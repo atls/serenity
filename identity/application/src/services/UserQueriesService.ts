@@ -77,7 +77,7 @@ export class UserQueriesService {
   constructor(private readonly kratosService: KratosService) {}
 
   async getUsers(pager, order, filters) {
-    const { offset, take } = pager || defaultPager
+    const { offset = defaultPager.offset, take = defaultPager.take } = pager || defaultPager
 
     const allIdentities = await this.kratosService.getProfiles()
     let identities = allIdentities
