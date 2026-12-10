@@ -1,0 +1,10 @@
+diff --git a/dist/server/image-optimizer/sharp.d.ts b/dist/server/image-optimizer/sharp.d.ts
+index 254eb8b4b5cb39f9dca9d5b541efec9533fe92d3..962989c473ff8cf1727934cee34fd0a0e2f022b0 100644
+--- a/dist/server/image-optimizer/sharp.d.ts
++++ b/dist/server/image-optimizer/sharp.d.ts
+@@ -1,4 +1,4 @@
+-export declare function getSharp(concurrency: number | null | undefined, operationCache: boolean | null | undefined): import("sharp").SharpConstructor;
++export declare function getSharp(concurrency: number | null | undefined, operationCache: boolean | null | undefined): import("sharp", { with: { "resolution-mode": "import" } }).SharpConstructor;
+ export declare function optimizeImage({ buffer, contentType, quality, width, height, concurrency, operationCache, maxInputPixels, sequentialRead, timeoutInSeconds, mozjpeg, }: {
+     buffer: Buffer;
+     contentType: string;

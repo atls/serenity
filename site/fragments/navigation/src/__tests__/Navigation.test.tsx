@@ -1,27 +1,25 @@
-/**
- * @jest-environment jsdom
- */
+import '@testing/fragment-dom'
 
-import { IntlProvider }  from 'react-intl'
-import React             from 'react'
+import { it }                     from 'node:test'
 
-import { ThemeProvider } from '@ui/theme'
-import { render }        from '@testing-library/react'
+import { IntlProvider }           from 'react-intl'
+import React                      from 'react'
 
-import Navigation        from '..'
+import { ThemeProvider }          from '@ui/theme'
+import { assertFragmentSnapshot } from '@testing/fragment-dom'
+import { renderFragment }         from '@testing/fragment-dom'
 
-describe('Navigation fragment', () => {
-  describe('snapshots', () => {
-    it('should match latest render snapshot', () => {
-      const { asFragment } = render(
-        <IntlProvider locale='ru' defaultLocale='ru' messages={{}}>
-          <ThemeProvider>
-            <Navigation />
-          </ThemeProvider>
-        </IntlProvider>
-      )
+import Navigation                 from '../index.js'
 
-      expect(asFragment()).toMatchSnapshot()
-    })
-  })
+it('renders the Navigation fragment', async (t) => {
+  const fragment = renderFragment(
+    t,
+    <IntlProvider locale='ru' defaultLocale='ru' messages={{}}>
+      <ThemeProvider>
+        <Navigation />
+      </ThemeProvider>
+    </IntlProvider>
+  )
+
+  await assertFragmentSnapshot(fragment, new URL('./Navigation.snapshot.txt', import.meta.url))
 })

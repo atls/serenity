@@ -1,3 +1,4 @@
+import type { AppContext } from 'next/app'
 import { UserProvider } from '@atls/react-user'
 import { Component }    from 'react'
 /* eslint-disable no-underscore-dangle */
@@ -67,9 +68,9 @@ const resolveUserFromKratos = async (cookie: string): Promise<string | null> => 
   return null
 }
 
-export const withUser = () => (WrapperComponent) =>
-  class WithUser extends Component<Props> {
-    static async getInitialProps(context) {
+export const withUser = () => <P extends object>(WrapperComponent: React.ComponentType<P & Props> & { getInitialProps?: (context: AppContext) => Promise<object> }) =>
+  class WithUser extends Component<P & Props> {
+    static async getInitialProps(context: AppContext) {
       let props = {}
 
       const {

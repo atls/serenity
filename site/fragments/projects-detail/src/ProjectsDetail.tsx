@@ -11,6 +11,13 @@ import ProjectsShort from '@fragments/project-short'
 import Worksheet     from './worksheet/index.js'
 import messages      from './messages.js'
 
+type ProjectsDetailProps = React.ComponentProps<typeof ProjectsShort> & {
+  beginningOfWork?: string
+  address?: { formatted?: string }
+  worksheet?: string
+  photos?: { id: string; url: string }[]
+}
+
 export const ProjectsDetail = ({
   intl,
   name,
@@ -26,7 +33,7 @@ export const ProjectsDetail = ({
   replyCount,
   publicationDate,
   photos,
-}: any) => (
+}: ProjectsDetailProps) => (
   <Column>
     <Layout flexBasis={80}>
       <ProjectsShort

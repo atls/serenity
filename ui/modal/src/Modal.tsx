@@ -1,43 +1,25 @@
-import { motion }       from 'framer-motion'
 import type { ReactNode } from 'react'
-import { useRef }       from 'react'
-import { createPortal } from 'react-dom'
-import { ifProp }       from 'styled-tools'
-import { switchProp }   from 'styled-tools'
-import React            from 'react'
-import ScrollLock       from 'react-scrolllock'
-import document         from 'global/document'
 
-import styled           from '@emotion/styled'
-
-interface ContainerProps {
-  visible: boolean
-  opacity: string
-}
+import styled             from '@emotion/styled'
+import { RemoveScroll }   from 'react-remove-scroll'
+import { motion }         from 'framer-motion'
+import { createPortal }   from 'react-dom'
+import React              from 'react'
 
 const variants = {
   visible: { opacity: 1 },
   hidden: { opacity: 0 },
 }
 
-const isVisible = ifProp('visible', { display: 'flex', zIndex: 10 })
-
-const opacities = switchProp('opacity', () => ({
-  small: {
-    background: 'rgba(0, 0, 0, 0.2)',
-  },
-  large: {
-    background: 'rgba(0, 0, 0, 0.8)',
-  },
-}))
-
-// @ts-ignore
-const StyledContainer = styled(motion.nav)<ContainerProps>(
+const StyledContainer = styled(motion.nav, { shouldForwardProp: (key) => key !== 'backdrop' })<{
+  backdrop: string
+}>(
   {
     width: '100%',
     height: '100%',
     position: 'fixed',
-    display: 'none',
+    display: 'flex',
+    zIndex: 10,
     background: 'rgba(0, 0, 0, 0.8)',
     top: 0,
     left: 0,
@@ -47,8 +29,9 @@ const StyledContainer = styled(motion.nav)<ContainerProps>(
     justifyContent: 'center',
     alignItems: 'center',
   },
-  isVisible,
-  opacities
+  ({ backdrop }) => ({
+    background: backdrop === 'small' ? 'rgba(0, 0, 0, 0.2)' : 'rgba(0, 0, 0, 0.8)',
+  })
 )
 
 interface ModalProps {
@@ -59,28 +42,25 @@ interface ModalProps {
 }
 
 export const Modal = ({ children, visible = false, onClose, opacity = 'large' }: ModalProps) => {
-  const node = useRef(null)
   if (typeof window !== 'undefined') {
-    const handleClick = (event) => {
-      if (!(node.current && node.current.children[0].contains(event.target))) {
+    const handleClick = (event: React.MouseEvent<HTMLElement>) => {
+      if (event.target === event.currentTarget) {
         onClose?.()
       }
     }
 
     if (visible) {
       return createPortal(
-        <ScrollLock>
+        <RemoveScroll forwardProps>
           <StyledContainer
-            onClick={handleClick}
-            animate={visible ? 'visible' : 'hidden'}
+            animate='visible'
             variants={variants}
-            visible={visible}
-            opacity={opacity}
-            ref={node}
+            backdrop={opacity}
+            onClick={handleClick}
           >
             {children}
           </StyledContainer>
-        </ScrollLock>,
+        </RemoveScroll>,
         document.body
       )
     }

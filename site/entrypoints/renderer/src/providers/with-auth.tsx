@@ -1,3 +1,4 @@
+import type { AppContext } from 'next/app'
 import { AuthProvider } from '@atls/react-auth'
 import { Component }    from 'react'
 /* eslint-disable no-underscore-dangle */
@@ -14,9 +15,9 @@ type Props = {
   token?: string
 }
 
-export const withAuth = () => (WrapperComponent) =>
-  class WithAuth extends Component<Props> {
-    static async getInitialProps(context) {
+export const withAuth = () => <P extends object>(WrapperComponent: React.ComponentType<P & Props> & { getInitialProps?: (context: AppContext) => Promise<object> }) =>
+  class WithAuth extends Component<P & Props> {
+    static async getInitialProps(context: AppContext) {
       let props = {}
 
       const {
@@ -29,8 +30,8 @@ export const withAuth = () => (WrapperComponent) =>
 
       let token = null
 
-      if (req && typeof req.get === 'function' && req.get('authorization')) {
-        token = req.get('authorization')
+      if (req?.headers.authorization) {
+        token = req.headers.authorization
       } else if ((process as any).browser) {
         token = window.__NEXT_DATA__.props.token
       }

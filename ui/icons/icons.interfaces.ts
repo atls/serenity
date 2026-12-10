@@ -1,6 +1,3 @@
-import { SVGProps } from 'react'
+import type { SVGProps } from 'react'
 
-export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'color' | 'stroke'> {
-  color?: string | boolean | any
-  stroke?: string | boolean | any
-}
+export type IconProps = SVGProps<SVGSVGElement>

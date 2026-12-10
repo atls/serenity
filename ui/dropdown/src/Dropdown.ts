@@ -12,4 +12,4 @@ export const Dropdown = styled.div(({ theme }: any) => ({
   border: theme.borders.black,
   right: 32,
   top: 56,
-}))
+} as const))
