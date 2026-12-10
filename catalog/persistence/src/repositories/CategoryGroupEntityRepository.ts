@@ -30,6 +30,9 @@ export class CategoryGroupEntityRepository {
       Object.assign(row, { id: root.id, name: root.name, version: root.version })
       await em.persist(row).flush()
     }
-    for (const event of root.pullDomainEvents()) await this.publisher.publish(event)
+    await root.pullDomainEvents().reduce(async (previous, event) => {
+      await previous
+      await this.publisher.publish(event)
+    }, Promise.resolve())
   }
 }

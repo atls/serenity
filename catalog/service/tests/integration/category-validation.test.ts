@@ -48,11 +48,11 @@ it('returns protobuf field errors without invoking the command and preserves oth
       url: `unix:${join(root, 'rpc.sock')}`,
     },
   }
-  const module = await Test.createTestingModule({
+  const testingModule = await Test.createTestingModule({
     controllers: [CategoryController],
     providers: [{ provide: CategoryService, useValue: { create } }],
   }).compile()
-  const app = module.createNestMicroservice({ ...options, logger: false })
+  const app = testingModule.createNestMicroservice({ ...options, logger: false })
   const proxy = new ClientGrpcProxy(options.options)
   t.after(async () => {
     proxy.close()

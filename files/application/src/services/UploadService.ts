@@ -20,7 +20,7 @@ export class UploadService {
     @Inject(SignedUrlSigner) private readonly signedUrlSigner: SignedUrlSigner
   ) {}
 
-  async create(command: CreateUploadCommand): Promise<any> {
+  async create(command: CreateUploadCommand) {
     const filename = format({
       name: command.id,
       ext: extname(command.name),
@@ -39,7 +39,7 @@ export class UploadService {
     return upload
   }
 
-  async confirm(command: ConfirmUploadCommand): Promise<any> {
+  async confirm(command: ConfirmUploadCommand) {
     const upload = await this.uploadRepository.getById(command.id)
 
     const file = upload.confirm()

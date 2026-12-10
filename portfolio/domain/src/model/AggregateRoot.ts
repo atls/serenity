@@ -21,17 +21,6 @@ export abstract class AggregateRoot implements AggregateRootProperties {
     this.id = id
   }
 
-  protected when(event: DomainEvent): void {
-    this.apply(event)
-    this.version += 1
-    this.domainEvents.push(event)
-  }
-
-  protected delete(event: DomainEvent): void {
-    this.removed = true
-    this.when(event)
-  }
-
   pullDomainEvents(): Array<DomainEvent> {
     const events = [...this.domainEvents]
 
@@ -44,11 +33,22 @@ export abstract class AggregateRoot implements AggregateRootProperties {
     return this.removed
   }
 
+  protected when(event: DomainEvent): void {
+    this.apply(event)
+    this.version += 1
+    this.domainEvents.push(event)
+  }
+
+  protected delete(event: DomainEvent): void {
+    this.removed = true
+    this.when(event)
+  }
+
   private apply(event: DomainEvent): void {
-    const handler = (this as any)[`when${event.constructor.name}`]
+    const handler: unknown = Reflect.get(this, `when${event.constructor.name}`)
 
     if (typeof handler === 'function') {
-      handler.call(this, event)
+      Reflect.apply(handler, this, [event])
     }
   }
 }

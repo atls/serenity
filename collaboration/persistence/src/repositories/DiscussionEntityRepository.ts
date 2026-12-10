@@ -49,6 +49,9 @@ export class DiscussionEntityRepository {
       })
       await em.persist(row).flush()
     }
-    for (const event of root.pullDomainEvents()) await this.publisher.publish(event)
+    await root.pullDomainEvents().reduce(async (previous, event) => {
+      await previous
+      await this.publisher.publish(event)
+    }, Promise.resolve())
   }
 }
