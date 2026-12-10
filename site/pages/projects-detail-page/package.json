@@ -22,7 +22,6 @@
     "@site/project-customer-fragment": "0.0.1",
     "@site/project-reply-fragment": "0.0.1",
     "@site/projects-detail-fragment": "0.0.1",
-    "@testing-library/react": "9.3.2",
     "@ui/layout": "0.0.5",
     "react-intl": "^5.24.4"
   },

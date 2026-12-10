@@ -18,7 +18,6 @@
     "@site/footer-fragment": "0.0.1",
     "@site/navigation-fragment": "0.0.1",
     "@site/projects-fragment": "0.0.1",
-    "@testing-library/react": "9.3.2",
     "@ui/layout": "0.0.5",
     "react-intl": "^5.24.4"
   },
