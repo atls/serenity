@@ -66,8 +66,12 @@ const createOathkeeperAuth = (forwardedHost: string) => {
         }
       })
       .then(
-        () => done(),
-        () => done()
+        () => {
+          done()
+        },
+        () => {
+          done()
+        }
       )
   }
 

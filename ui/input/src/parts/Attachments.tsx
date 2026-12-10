@@ -3,8 +3,8 @@ import type { ReactNode } from 'react'
 import type { Size }      from './types.js'
 
 import styled             from '@emotion/styled'
-import { createElement }  from 'react'
 import { Fragment }       from 'react'
+import { createElement }  from 'react'
 import React              from 'react'
 
 import { Prefix }         from './PrefixSuffix.js'
