@@ -10,7 +10,6 @@
     "start": "yarn node dist/index.js"
   },
   "dependencies": {
-    "@atls/nestjs-map-errors-interceptor": "^0.1.36",
     "@collaboration/application": "workspace:0.0.1",
     "@grpc/grpc-js": "1.14.7",
     "@grpc/proto-loader": "0.8.1",
@@ -18,6 +17,7 @@
     "@nestjs/core": "11.1.27",
     "@nestjs/microservices": "11.1.27",
     "@protos/collaboration": "0.0.1",
+    "@protos/common": "workspace:^",
     "amqp-connection-manager": "5.0.1",
     "amqplib": "^0.9.1",
     "class-transformer": "0.5.1",
@@ -27,7 +27,6 @@
   },
   "devDependencies": {
     "@collaboration/domain": "workspace:0.0.1",
-    "@protos/common": "workspace:^",
     "@types/node": "12.12.14",
     "typescript": "5.9.3"
   }

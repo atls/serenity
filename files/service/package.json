@@ -10,7 +10,6 @@
     "start": "yarn node dist/index.js"
   },
   "dependencies": {
-    "@atls/nestjs-map-errors-interceptor": "^0.1.36",
     "@files/application": "workspace:0.0.2",
     "@files/persistence": "workspace:0.0.2",
     "@grpc/grpc-js": "1.14.7",

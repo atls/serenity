@@ -449,16 +449,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@atls/nestjs-map-errors-interceptor@npm:^0.1.36":
-  version: 0.1.36
-  resolution: "@atls/nestjs-map-errors-interceptor@npm:0.1.36"
-  peerDependencies:
-    "@nestjs/common": ^8.0.4
-    rxjs: ^7.2.0
-  checksum: 10/0708d86cf14895619d921bfe8c20b5945133e5692c4dc7573e7c7164bbc458f9035dc3efd1c73d65c0de57e76f8d737165faa6859b429652c835c83d4226bcb2
-  languageName: node
-  linkType: hard
-
 "@atls/nestjs-mikro-orm-config@npm:1.0.0":
   version: 1.0.0
   resolution: "@atls/nestjs-mikro-orm-config@npm:1.0.0"
@@ -2640,7 +2630,6 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@catalog/service@workspace:catalog/service"
   dependencies:
-    "@atls/nestjs-map-errors-interceptor": "npm:^0.1.36"
     "@catalog/application": "npm:0.1.1"
     "@catalog/domain": "npm:0.1.1"
     "@catalog/persistence": "npm:0.1.1"
@@ -2651,6 +2640,7 @@ __metadata:
     "@nestjs/microservices": "npm:11.1.27"
     "@nestjs/platform-express": "npm:11.1.27"
     "@nestjs/terminus": "npm:11.1.1"
+    "@nestjs/testing": "npm:11.1.27"
     "@protos/catalog": "npm:0.1.1"
     "@protos/common": "workspace:^"
     "@types/node": "npm:12.12.14"
@@ -2751,7 +2741,6 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@collaboration/service@workspace:collaboration/service"
   dependencies:
-    "@atls/nestjs-map-errors-interceptor": "npm:^0.1.36"
     "@collaboration/application": "workspace:0.0.1"
     "@collaboration/domain": "workspace:0.0.1"
     "@grpc/grpc-js": "npm:1.14.7"
@@ -3530,7 +3519,6 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@files/service@workspace:files/service"
   dependencies:
-    "@atls/nestjs-map-errors-interceptor": "npm:^0.1.36"
     "@files/application": "workspace:0.0.2"
     "@files/persistence": "workspace:0.0.2"
     "@grpc/grpc-js": "npm:1.14.7"
@@ -4116,7 +4104,6 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@hits/service@workspace:hits/service"
   dependencies:
-    "@atls/nestjs-map-errors-interceptor": "npm:^0.1.36"
     "@grpc/grpc-js": "npm:1.14.7"
     "@grpc/proto-loader": "npm:0.8.1"
     "@hits/commands": "npm:0.0.1"
@@ -6278,7 +6265,6 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@portfolio/service@workspace:portfolio/service"
   dependencies:
-    "@atls/nestjs-map-errors-interceptor": "npm:^0.1.36"
     "@grpc/grpc-js": "npm:1.14.7"
     "@grpc/proto-loader": "npm:0.8.1"
     "@nestjs/common": "npm:11.1.27"
@@ -6491,6 +6477,12 @@ __metadata:
 "@protos/common@npm:0.3.1, @protos/common@workspace:0.3.1, @protos/common@workspace:^, @protos/common@workspace:protos/common":
   version: 0.0.0-use.local
   resolution: "@protos/common@workspace:protos/common"
+  dependencies:
+    "@nestjs/common": "npm:11.1.27"
+    class-transformer: "npm:0.5.1"
+    class-validator: "npm:0.15.1"
+    reflect-metadata: "npm:0.2.2"
+    rxjs: "npm:7.8.2"
   peerDependencies:
     "@nestjs/core": "*"
   languageName: unknown

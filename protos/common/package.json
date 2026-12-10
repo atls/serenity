@@ -3,7 +3,19 @@
   "version": "0.3.1",
   "license": "BSD-3-Clause",
   "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./grpc-validation": "./src/grpc-validation.ts",
+    "./package.json": "./package.json"
+  },
   "main": "src/index.ts",
+  "dependencies": {
+    "@nestjs/common": "11.1.27",
+    "class-transformer": "0.5.1",
+    "class-validator": "0.15.1",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2"
+  },
   "peerDependencies": {
     "@nestjs/core": "*"
   }

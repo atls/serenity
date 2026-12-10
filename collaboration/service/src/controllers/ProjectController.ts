@@ -1,21 +1,21 @@
-import { MapValidationErrorsInterceptor } from '@atls/nestjs-map-errors-interceptor'
-import { Inject }                         from '@nestjs/common'
-import { Controller }                     from '@nestjs/common'
-import { UseInterceptors }                from '@nestjs/common'
-import { UsePipes }                       from '@nestjs/common'
-import { ValidationPipe }                 from '@nestjs/common'
-import { GrpcMethod }                     from '@nestjs/microservices'
+import { Inject }                     from '@nestjs/common'
+import { Controller }                 from '@nestjs/common'
+import { UseFilters }                 from '@nestjs/common'
+import { UsePipes }                   from '@nestjs/common'
+import { GrpcMethod }                 from '@nestjs/microservices'
 
-import { AddProjectReplyCommand }         from '@collaboration/application'
-import { ChooseSpecialistCommand }        from '@collaboration/application'
-import { ConfirmProjectReplyCommand }     from '@collaboration/application'
-import { ProjectService }                 from '@collaboration/application'
-import { RejectProjectReplyCommand }      from '@collaboration/application'
-import { ReplyQueriesService }            from '@collaboration/application'
-import { UpdateProjectCommand }           from '@collaboration/application'
+import { AddProjectReplyCommand }     from '@collaboration/application'
+import { ChooseSpecialistCommand }    from '@collaboration/application'
+import { ConfirmProjectReplyCommand } from '@collaboration/application'
+import { ProjectService }             from '@collaboration/application'
+import { RejectProjectReplyCommand }  from '@collaboration/application'
+import { ReplyQueriesService }        from '@collaboration/application'
+import { UpdateProjectCommand }       from '@collaboration/application'
+import { GrpcFieldValidationFilter }  from '@protos/common/grpc-validation'
+import { grpcFieldValidation }        from '@protos/common/grpc-validation'
 
 @Controller()
-@UseInterceptors(MapValidationErrorsInterceptor)
+@UseFilters(GrpcFieldValidationFilter)
 export class ProjectController {
   constructor(
     @Inject(ProjectService) private readonly projectService: ProjectService,
@@ -23,7 +23,7 @@ export class ProjectController {
   ) {}
 
   @GrpcMethod('CollaborationService', 'updateProject')
-  @UsePipes(new ValidationPipe({ transform: true }))
+  @UsePipes(grpcFieldValidation)
   async updateProject(request: UpdateProjectCommand) {
     const result = await this.projectService.update(request)
 
@@ -33,7 +33,7 @@ export class ProjectController {
   }
 
   @GrpcMethod('CollaborationService', 'addProjectReply')
-  @UsePipes(new ValidationPipe({ transform: true }))
+  @UsePipes(grpcFieldValidation)
   async addProjectReply(request: AddProjectReplyCommand) {
     const { id } = await this.projectService.addReply(request)
     const result = await this.replyService.findOne(id)
@@ -44,7 +44,7 @@ export class ProjectController {
   }
 
   @GrpcMethod('CollaborationService', 'rejectProjectReply')
-  @UsePipes(new ValidationPipe({ transform: true }))
+  @UsePipes(grpcFieldValidation)
   async rejectProjectReply(request: RejectProjectReplyCommand) {
     const result = await this.projectService.rejectReply(request)
 
@@ -54,7 +54,7 @@ export class ProjectController {
   }
 
   @GrpcMethod('CollaborationService', 'confirmProjectReply')
-  @UsePipes(new ValidationPipe({ transform: true }))
+  @UsePipes(grpcFieldValidation)
   async confirmProjectReply(request: ConfirmProjectReplyCommand) {
     const result = await this.projectService.confirmReply(request)
 
@@ -64,7 +64,7 @@ export class ProjectController {
   }
 
   @GrpcMethod('CollaborationService', 'chooseSpecialist')
-  @UsePipes(new ValidationPipe({ transform: true }))
+  @UsePipes(grpcFieldValidation)
   async chooseSpecialist(request: ChooseSpecialistCommand) {
     const result = await this.projectService.chooseSpecialist(request)
 
