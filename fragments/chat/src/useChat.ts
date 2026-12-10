@@ -1,14 +1,15 @@
-import type { ActiveChat } from '@ui/chat'
-import type { Discussion } from '@ui/chat'
+import type { TypedDocumentNode } from '@apollo/client'
+import type { ActiveChat }        from '@ui/chat'
+import type { Discussion }        from '@ui/chat'
 
-import { useMutation }     from '@apollo/client/react/index.js'
-import { useQuery }        from '@apollo/client/react/index.js'
-import { gql }             from 'graphql-tag'
-import { useCallback }     from 'react'
-import { useEffect }       from 'react'
-import { useReducer }      from 'react'
+import { useMutation }            from '@apollo/client/react'
+import { useQuery }               from '@apollo/client/react'
+import { gql }                    from 'graphql-tag'
+import { useCallback }            from 'react'
+import { useEffect }              from 'react'
+import { useReducer }             from 'react'
 
-export const query = gql`
+export const query: TypedDocumentNode<{ me?: { discussions: Array<Discussion> } }> = gql`
   query Me {
     me {
       discussions {
@@ -45,7 +46,9 @@ export const query = gql`
   }
 `
 
-const mutation = gql`
+const mutation: TypedDocumentNode<{
+  addDiscussionMessage?: { errors?: Record<string, string>; result?: { id: string } }
+}> = gql`
   mutation AddDiscussionMessage($input: AddDiscussionMessageInput!) {
     addDiscussionMessage(input: $input) {
       result {
@@ -112,7 +115,7 @@ const reducer = (state: ChatState, action: ChatAction): ChatState => {
 const REFETCH_TIMEOUT = 10 * 1000
 
 export const useChat = () => {
-  const { data } = useQuery<{ me?: { discussions: Array<Discussion> } }>(query, {
+  const { data } = useQuery(query, {
     pollInterval: REFETCH_TIMEOUT,
   })
 

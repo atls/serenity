@@ -3,7 +3,7 @@ import '@testing/fragment-dom'
 import assert             from 'node:assert/strict'
 import { it }             from 'node:test'
 
-import { MockedProvider } from '@apollo/client/testing/index.js'
+import { MockedProvider } from '@apollo/client/testing/react'
 import { fireEvent }      from '@testing-library/react'
 import { render }         from '@testing-library/react'
 import { waitFor }        from '@testing-library/react'

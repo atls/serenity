@@ -1,10 +1,13 @@
-import type { ComponentProps } from 'react'
-import type SpecialistsDetail  from '@site/specialists-detail-fragment'
+import type { TypedDocumentNode } from '@apollo/client'
+import type { ComponentProps }    from 'react'
+import type SpecialistsDetail     from '@site/specialists-detail-fragment'
 
-import { useQuery }            from '@apollo/client'
-import { gql }                 from 'graphql-tag'
+import { useQuery }               from '@apollo/client/react'
+import { gql }                    from 'graphql-tag'
 
-export const query = gql`
+export const query: TypedDocumentNode<{
+  specialists?: { rows: Array<ComponentProps<typeof SpecialistsDetail>> }
+}> = gql`
   query Specialists($filters: SpecialistsFilter) {
     specialists(filters: $filters) {
       rows {
@@ -73,9 +76,7 @@ export const query = gql`
 `
 
 export const useData = (id: string | null) => {
-  const { data } = useQuery<{
-    specialists?: { rows: Array<ComponentProps<typeof SpecialistsDetail>> }
-  }>(query, {
+  const { data } = useQuery(query, {
     variables: {
       filters: {
         id,

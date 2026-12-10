@@ -2,7 +2,7 @@ import '@testing/fragment-dom'
 
 import { it }                     from 'node:test'
 
-import { MockedProvider }         from '@apollo/client/testing/index.js'
+import { MockedProvider }         from '@apollo/client/testing/react'
 import React                      from 'react'
 
 import { ThemeProvider }          from '@ui/theme'

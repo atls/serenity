@@ -5,11 +5,11 @@ import type { PropsWithChildren } from 'react'
 import assert                     from 'node:assert/strict'
 import { it }                     from 'node:test'
 
-import { ApolloClient }           from '@apollo/client/core/index.js'
-import { ApolloLink }             from '@apollo/client/core/index.js'
-import { InMemoryCache }          from '@apollo/client/core/index.js'
-import { Observable }             from '@apollo/client/core/index.js'
-import { ApolloProvider }         from '@apollo/client/react/index.js'
+import { ApolloClient }           from '@apollo/client'
+import { ApolloLink }             from '@apollo/client'
+import { InMemoryCache }          from '@apollo/client'
+import { Observable }             from '@apollo/client'
+import { ApolloProvider }         from '@apollo/client/react'
 import { act }                    from '@testing-library/react'
 import { renderHook }             from '@testing-library/react'
 import { waitFor }                from '@testing-library/react'
@@ -32,7 +32,7 @@ it('reports a rejected status update and specialist selection with the selected 
     link: new ApolloLink(
       (operation) =>
         new Observable((observer) => {
-          requests.push({ name: operation.operationName, variables: operation.variables })
+          requests.push({ name: operation.operationName ?? '', variables: operation.variables })
           observer.error(new Error(`Rejected ${operation.operationName}`))
         })
     ),

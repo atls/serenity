@@ -1,9 +1,11 @@
+import type { TypedDocumentNode } from '@apollo/client'
+
 import type { NavigationProfile } from './navigation.interfaces.js'
 
-import { useQuery }               from '@apollo/client/react/index.js'
+import { useQuery }               from '@apollo/client/react'
 import { gql }                    from 'graphql-tag'
 
-export const query = gql`
+export const query: TypedDocumentNode<ProfileQuery> = gql`
   query Me {
     me {
       profile {
@@ -43,7 +45,7 @@ interface ProfileQuery {
 }
 
 export const useProfile = (): NavigationProfile => {
-  const { data } = useQuery<ProfileQuery>(query)
+  const { data } = useQuery(query)
   const me = data?.me
   if (!me?.profile) return {}
   return {

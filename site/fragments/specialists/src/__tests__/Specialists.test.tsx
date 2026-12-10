@@ -3,7 +3,7 @@ import '@testing/fragment-dom'
 import assert             from 'node:assert/strict'
 import { it }             from 'node:test'
 
-import { MockedProvider } from '@apollo/client/testing/index.js'
+import { MockedProvider } from '@apollo/client/testing/react'
 import { IntlProvider }   from 'react-intl'
 import { useIntl }        from 'react-intl'
 import React              from 'react'

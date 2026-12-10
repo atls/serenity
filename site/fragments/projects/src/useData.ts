@@ -1,33 +1,36 @@
-import type { ProjectRow } from './Projects.js'
+import type { TypedDocumentNode } from '@apollo/client'
 
-import { useQuery }        from '@apollo/client/react/index.js'
-import { gql }             from 'graphql-tag'
+import type { ProjectRow }        from './Projects.js'
 
-export const query = gql`
-  query SearchProjects($filters: SearchProjectsFilter, $query: String!) {
-    search {
-      projects(filters: $filters, query: $query) {
-        rows {
-          id
-          name
-          category {
+import { useQuery }               from '@apollo/client/react'
+import { gql }                    from 'graphql-tag'
+
+export const query: TypedDocumentNode<{ search?: { projects?: { rows: Array<ProjectRow> } } }> =
+  gql`
+    query SearchProjects($filters: SearchProjectsFilter, $query: String!) {
+      search {
+        projects(filters: $filters, query: $query) {
+          rows {
             id
             name
+            category {
+              id
+              name
+            }
+            description
+            budget
+            legalEntitiesOnly
+            views
+            replyCount
+            publicationDate
           }
-          description
-          budget
-          legalEntitiesOnly
-          views
-          replyCount
-          publicationDate
         }
       }
     }
-  }
-`
+  `
 
 export const useData = (searchQuery: string, searchCategory: string) => {
-  const { data } = useQuery<{ search?: { projects?: { rows: Array<ProjectRow> } } }>(query, {
+  const { data } = useQuery(query, {
     variables: {
       query: searchQuery,
       filters: searchCategory

@@ -10,14 +10,15 @@
     "react": "19.3.1"
   },
   "devDependencies": {
-    "@apollo/client": "3.14.1",
+    "@apollo/client": "4.3.9",
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
     "@site/catalog-fragment": "0.0.1",
     "@site/main-fragment": "0.0.1",
     "@site/navigation-fragment": "0.0.1",
     "@types/react": "19.3.3",
-    "react-intl": "12.2.3"
+    "react-intl": "12.2.3",
+    "rxjs": "7.8.2"
   },
   "peerDependencies": {
     "@apollo/client": "*",

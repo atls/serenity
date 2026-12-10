@@ -1,18 +1,22 @@
-import type { Reply }        from './reply.interfaces.js'
-import type { ReplyAuthor }  from './reply.interfaces.js'
-import type { ReplyMessage } from './reply.interfaces.js'
+import type { TypedDocumentNode } from '@apollo/client'
 
-import { useMutation }       from '@apollo/client/react/index.js'
-import { gql }               from 'graphql-tag'
-import { useCallback }       from 'react'
-import { useEffect }         from 'react'
-import { useReducer }        from 'react'
-import { useState }          from 'react'
+import type { Reply }             from './reply.interfaces.js'
+import type { ReplyAuthor }       from './reply.interfaces.js'
+import type { ReplyMessage }      from './reply.interfaces.js'
 
-import { initialState }      from './reply.reducer.js'
-import { reducer }           from './reply.reducer.js'
+import { useMutation }            from '@apollo/client/react'
+import { gql }                    from 'graphql-tag'
+import { useCallback }            from 'react'
+import { useEffect }              from 'react'
+import { useReducer }             from 'react'
+import { useState }               from 'react'
 
-const messageMutation = gql`
+import { initialState }           from './reply.reducer.js'
+import { reducer }                from './reply.reducer.js'
+
+const messageMutation: TypedDocumentNode<{
+  addProjectReply?: { result?: Reply }
+}> = gql`
   mutation AddProjectReply($input: AddProjectReplyInput!) {
     addProjectReply(input: $input) {
       result {
@@ -38,7 +42,9 @@ const messageMutation = gql`
   }
 `
 
-const commentMutation = gql`
+const commentMutation: TypedDocumentNode<{
+  addReplyMessage?: { result?: ReplyMessage; errors?: { message?: string } }
+}> = gql`
   mutation AddReplyMessage($input: AddReplyMessageInput!) {
     addReplyMessage(input: $input) {
       result {
@@ -72,7 +78,9 @@ const statusMutation = gql`
   }
 `
 
-const chooseMutation = gql`
+const chooseMutation: TypedDocumentNode<{
+  chooseSpecialist?: { result?: { id: string } }
+}> = gql`
   mutation ChooseSpecialist($input: ChooseSpecialistInput!) {
     chooseSpecialist(input: $input) {
       result {
@@ -124,9 +132,7 @@ export const useCreate = (projectId: string, replies?: Array<Reply>) => {
     dispatch({ type: 'COMMENT', id, value })
   }, [])
 
-  const [onSaveMessage, { data: messageData, loading }] = useMutation<{
-    addProjectReply?: { result?: Reply }
-  }>(messageMutation, {
+  const [onSaveMessage, { data: messageData, loading }] = useMutation(messageMutation, {
     variables: {
       input: {
         projectId,
@@ -135,9 +141,7 @@ export const useCreate = (projectId: string, replies?: Array<Reply>) => {
     },
   })
 
-  const [saveComment, { data: commentData }] = useMutation<{
-    addReplyMessage?: { result?: ReplyMessage; errors?: { message?: string } }
-  }>(commentMutation)
+  const [saveComment, { data: commentData }] = useMutation(commentMutation)
 
   const onSaveComment = async (id: string) => {
     const sent = state.comments[id] ?? ''

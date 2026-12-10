@@ -46,72 +46,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@apollo/client@npm:3.14.1":
-  version: 3.14.1
-  resolution: "@apollo/client@npm:3.14.1"
-  dependencies:
-    "@graphql-typed-document-node/core": "npm:^3.1.1"
-    "@wry/caches": "npm:^1.0.0"
-    "@wry/equality": "npm:^0.5.6"
-    "@wry/trie": "npm:^0.5.0"
-    graphql-tag: "npm:^2.12.6"
-    hoist-non-react-statics: "npm:^3.3.2"
-    optimism: "npm:^0.18.0"
-    prop-types: "npm:^15.7.2"
-    rehackt: "npm:^0.1.0"
-    symbol-observable: "npm:^4.0.0"
-    ts-invariant: "npm:^0.10.3"
-    tslib: "npm:^2.3.0"
-    zen-observable-ts: "npm:^1.2.5"
-  peerDependencies:
-    graphql: ^15.0.0 || ^16.0.0
-    graphql-ws: ^5.5.5 || ^6.0.3
-    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || >=19.0.0-rc
-    react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || >=19.0.0-rc
-    subscriptions-transport-ws: ^0.9.0 || ^0.11.0
-  peerDependenciesMeta:
-    graphql-ws:
-      optional: true
-    react:
-      optional: true
-    react-dom:
-      optional: true
-    subscriptions-transport-ws:
-      optional: true
-  checksum: 10/e22f3449b0d3710e5e1e7be9668cf83f69af907b8647c6caf18d58a421dd0f7cb2921f13733930613f243a6da59aa68a8add60ef24f8229a226881450e1ee07b
-  languageName: node
-  linkType: hard
-
-"@apollo/client@npm:^3.0.0-beta.23":
-  version: 3.5.8
-  resolution: "@apollo/client@npm:3.5.8"
-  dependencies:
-    "@graphql-typed-document-node/core": "npm:^3.0.0"
-    "@wry/context": "npm:^0.6.0"
-    "@wry/equality": "npm:^0.5.0"
-    "@wry/trie": "npm:^0.3.0"
-    graphql-tag: "npm:^2.12.3"
-    hoist-non-react-statics: "npm:^3.3.2"
-    optimism: "npm:^0.16.1"
-    prop-types: "npm:^15.7.2"
-    symbol-observable: "npm:^4.0.0"
-    ts-invariant: "npm:^0.9.4"
-    tslib: "npm:^2.3.0"
-    zen-observable-ts: "npm:^1.2.0"
-  peerDependencies:
-    graphql: ^14.0.0 || ^15.0.0 || ^16.0.0
-    react: ^16.8.0 || ^17.0.0
-    subscriptions-transport-ws: ^0.9.0 || ^0.11.0
-  peerDependenciesMeta:
-    react:
-      optional: true
-    subscriptions-transport-ws:
-      optional: true
-  checksum: 10/d0a8ddf90376aba73b90d97c2bcd50b9517c5c9cd4bd426a453c58c234fa32f26d84b9b0ec0918996ec76014ed576841cf2a13ad305c89b5b12ab647371b7421
-  languageName: node
-  linkType: hard
-
-"@apollo/client@npm:latest":
+"@apollo/client@npm:4.3.9":
   version: 4.3.9
   resolution: "@apollo/client@npm:4.3.9"
   dependencies:
@@ -139,42 +74,6 @@ __metadata:
     subscriptions-transport-ws:
       optional: true
   checksum: 10/e4be8ec84373718f44c99064c22f617bb5c50178c7efe2a13164c680793e4527315b71abf3077b37636e819cbf37c7e9210177d093791d3c28f69cad134c0a53
-  languageName: node
-  linkType: hard
-
-"@apollo/client@patch:@apollo/client@npm%3A3.14.1#~/.yarn/patches/@apollo-client-npm-3.14.1-20332afb12.patch":
-  version: 3.14.1
-  resolution: "@apollo/client@patch:@apollo/client@npm%3A3.14.1#~/.yarn/patches/@apollo-client-npm-3.14.1-20332afb12.patch::version=3.14.1&hash=e9f4fa"
-  dependencies:
-    "@graphql-typed-document-node/core": "npm:^3.1.1"
-    "@wry/caches": "npm:^1.0.0"
-    "@wry/equality": "npm:^0.5.6"
-    "@wry/trie": "npm:^0.5.0"
-    graphql-tag: "npm:^2.12.6"
-    hoist-non-react-statics: "npm:^3.3.2"
-    optimism: "npm:^0.18.0"
-    prop-types: "npm:^15.7.2"
-    rehackt: "npm:^0.1.0"
-    symbol-observable: "npm:^4.0.0"
-    ts-invariant: "npm:^0.10.3"
-    tslib: "npm:^2.3.0"
-    zen-observable-ts: "npm:^1.2.5"
-  peerDependencies:
-    graphql: ^15.0.0 || ^16.0.0
-    graphql-ws: ^5.5.5 || ^6.0.3
-    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || >=19.0.0-rc
-    react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || >=19.0.0-rc
-    subscriptions-transport-ws: ^0.9.0 || ^0.11.0
-  peerDependenciesMeta:
-    graphql-ws:
-      optional: true
-    react:
-      optional: true
-    react-dom:
-      optional: true
-    subscriptions-transport-ws:
-      optional: true
-  checksum: 10/5c13dbdb9dc4c739a1da668a0615ec367dd1b10a2a7e7f0f584c6519565c9fa74e4b9d8ee79ba0f2a73400e4bde3645ce1af30caffe1bf0439ff58587b2df2cf
   languageName: node
   linkType: hard
 
@@ -242,16 +141,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@apollo/link-error@npm:^2.0.0-beta.3":
-  version: 2.0.0-beta.3
-  resolution: "@apollo/link-error@npm:2.0.0-beta.3"
-  dependencies:
-    "@apollo/client": "npm:^3.0.0-beta.23"
-    tslib: "npm:^1.9.3"
-  checksum: 10/e3fce77e26e204d865cfdc7999dc5f744eed80fb32c83340effa098540e58d3c62928127c30b613c7d6b5b012b4b382650cb9aeadb3828b230a0b1dc4d808cef
-  languageName: node
-  linkType: hard
-
 "@apollo/protobufjs@npm:1.2.8":
   version: 1.2.8
   resolution: "@apollo/protobufjs@npm:1.2.8"
@@ -302,15 +191,6 @@ __metadata:
   peerDependencies:
     graphql: ^16.5.0 || ^17.0.0
   checksum: 10/778883cf3dd460d5e8025b7037b2b51e7fbd5f0e86ef028cee87da0891772a2b40c8dc63d506e8cd99aa909da21843d3209c0fad79ed1b8648a1cb5a99979117
-  languageName: node
-  linkType: hard
-
-"@apollo/react-ssr@npm:4.0.0":
-  version: 4.0.0
-  resolution: "@apollo/react-ssr@npm:4.0.0"
-  dependencies:
-    "@apollo/client": "npm:latest"
-  checksum: 10/2855b97957eb6a8cad1f35dd008fc7c196215f3e07f2b949ad92a464e2a12b3249d8d9ce72aeef8404506b562c98470b872f188948644e42441384038b3b01a2
   languageName: node
   linkType: hard
 
@@ -3810,7 +3690,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@fragments/chat@workspace:fragments/chat"
   dependencies:
-    "@apollo/client": "npm:3.14.1"
+    "@apollo/client": "npm:4.3.9"
     "@atls/react-user": "npm:^0.1.40"
     "@types/react": "npm:19.3.3"
     "@ui/chat": "npm:0.0.1"
@@ -3820,6 +3700,7 @@ __metadata:
     graphql-tag: "npm:^2.10.0"
     react: "npm:19.3.1"
     react-intl: "npm:12.2.3"
+    rxjs: "npm:7.8.2"
   languageName: unknown
   linkType: soft
 
@@ -4099,15 +3980,6 @@ __metadata:
   peerDependencies:
     graphql: ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
   checksum: 10/337225844f139312e364cef441372503ba0b6240d1a266873852daed83b11d721a809f0ac3b221e645ae67e22e9a8fdbec43a4b02aa8c141608770ba65913c82
-  languageName: node
-  linkType: hard
-
-"@graphql-typed-document-node/core@npm:^3.0.0":
-  version: 3.1.1
-  resolution: "@graphql-typed-document-node/core@npm:3.1.1"
-  peerDependencies:
-    graphql: ^0.8.0 || ^0.9.0 || ^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0 || ^14.0.0 || ^15.0.0 || ^16.0.0
-  checksum: 10/87ff4cee308f1075f4472b80f9f9409667979940f8f701e87f0aa35ce5cf104d94b41258ea8192d05a0893475cd0f086a3929a07663b4fe8d0e805a277f07ed5
   languageName: node
   linkType: hard
 
@@ -7509,7 +7381,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@site/catalog-fragment@workspace:site/fragments/catalog"
   dependencies:
-    "@apollo/client": "npm:3.14.1"
+    "@apollo/client": "npm:4.3.9"
     "@egjs/grid": "npm:1.18.1"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
@@ -7528,6 +7400,7 @@ __metadata:
     graphql-tag: "npm:^2.10.0"
     react: "npm:19.3.1"
     react-intl: "npm:12.2.3"
+    rxjs: "npm:7.8.2"
   peerDependencies:
     "@apollo/client": "*"
     "@emotion/react": "*"
@@ -7540,7 +7413,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@site/filters-fragment@workspace:site/fragments/filters"
   dependencies:
-    "@apollo/client": "npm:3.14.1"
+    "@apollo/client": "npm:4.3.9"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@testing/fragment-dom": "workspace:*"
@@ -7558,6 +7431,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
+    rxjs: "npm:7.8.2"
   peerDependencies:
     "@apollo/client": "*"
     "@emotion/react": "*"
@@ -7571,7 +7445,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@site/footer-fragment@workspace:site/fragments/footer"
   dependencies:
-    "@apollo/client": "npm:3.14.1"
+    "@apollo/client": "npm:4.3.9"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@testing-library/dom": "npm:10.4.2"
@@ -7586,6 +7460,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
+    rxjs: "npm:7.8.2"
   peerDependencies:
     "@apollo/client": "*"
     "@emotion/react": "*"
@@ -7598,7 +7473,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@site/index-page@workspace:site/pages/index-page"
   dependencies:
-    "@apollo/client": "npm:3.14.1"
+    "@apollo/client": "npm:4.3.9"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@site/catalog-fragment": "npm:0.0.1"
@@ -7609,6 +7484,7 @@ __metadata:
     next: "npm:16.5.1"
     react: "npm:19.3.1"
     react-intl: "npm:12.2.3"
+    rxjs: "npm:7.8.2"
   peerDependencies:
     "@apollo/client": "*"
     "@emotion/react": "*"
@@ -7621,7 +7497,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@site/main-fragment@workspace:site/fragments/main"
   dependencies:
-    "@apollo/client": "npm:3.14.1"
+    "@apollo/client": "npm:4.3.9"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@testing-library/dom": "npm:10.4.2"
@@ -7641,6 +7517,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
+    rxjs: "npm:7.8.2"
   peerDependencies:
     "@apollo/client": "*"
     "@emotion/react": "*"
@@ -7653,7 +7530,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@site/navigation-fragment@workspace:site/fragments/navigation"
   dependencies:
-    "@apollo/client": "npm:3.14.1"
+    "@apollo/client": "npm:4.3.9"
     "@atls/react-user": "npm:^0.1.40"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
@@ -7675,6 +7552,7 @@ __metadata:
     graphql-tag: "npm:^2.10.0"
     react: "npm:19.3.1"
     react-intl: "npm:12.2.3"
+    rxjs: "npm:7.8.2"
   peerDependencies:
     "@apollo/client": "*"
     "@emotion/react": "*"
@@ -7687,7 +7565,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@site/project-customer-fragment@workspace:site/fragments/project-customer"
   dependencies:
-    "@apollo/client": "npm:3.14.1"
+    "@apollo/client": "npm:4.3.9"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@types/react": "npm:19.3.3"
@@ -7702,6 +7580,7 @@ __metadata:
     graphql-tag: "npm:^2.10.0"
     react: "npm:19.3.1"
     react-intl: "npm:12.2.3"
+    rxjs: "npm:7.8.2"
   peerDependencies:
     "@apollo/client": "*"
     "@emotion/react": "*"
@@ -7714,7 +7593,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@site/project-reply-fragment@workspace:site/fragments/project-reply"
   dependencies:
-    "@apollo/client": "npm:3.14.1"
+    "@apollo/client": "npm:4.3.9"
     "@atls/react-user": "npm:^0.1.40"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
@@ -7738,6 +7617,7 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
+    rxjs: "npm:7.8.2"
   peerDependencies:
     "@apollo/client": "*"
     "@emotion/react": "*"
@@ -7750,7 +7630,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@site/projects-detail-fragment@workspace:site/fragments/projects-detail"
   dependencies:
-    "@apollo/client": "npm:3.14.1"
+    "@apollo/client": "npm:4.3.9"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@fragments/ceilings-worksheet": "npm:0.0.1"
@@ -7774,6 +7654,7 @@ __metadata:
     next: "npm:16.5.1"
     react: "npm:19.3.1"
     react-intl: "npm:12.2.3"
+    rxjs: "npm:7.8.2"
   peerDependencies:
     "@apollo/client": "*"
     "@emotion/react": "*"
@@ -7786,7 +7667,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@site/projects-detail-page@workspace:site/pages/projects-detail-page"
   dependencies:
-    "@apollo/client": "npm:3.14.1"
+    "@apollo/client": "npm:4.3.9"
     "@atls/react-user": "npm:^0.1.40"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
@@ -7804,6 +7685,7 @@ __metadata:
     next: "npm:16.5.1"
     react: "npm:19.3.1"
     react-intl: "npm:12.2.3"
+    rxjs: "npm:7.8.2"
   peerDependencies:
     "@apollo/client": "*"
     "@emotion/react": "*"
@@ -7816,7 +7698,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@site/projects-fragment@workspace:site/fragments/projects"
   dependencies:
-    "@apollo/client": "npm:3.14.1"
+    "@apollo/client": "npm:4.3.9"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@fragments/project-short": "npm:0.0.1"
@@ -7830,6 +7712,7 @@ __metadata:
     graphql-tag: "npm:^2.10.0"
     react: "npm:19.3.1"
     react-intl: "npm:12.2.3"
+    rxjs: "npm:7.8.2"
   peerDependencies:
     "@apollo/client": "*"
     "@emotion/react": "*"
@@ -7842,7 +7725,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@site/projects-page@workspace:site/pages/projects-page"
   dependencies:
-    "@apollo/client": "npm:3.14.1"
+    "@apollo/client": "npm:4.3.9"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@site/catalog-fragment": "npm:0.0.1"
@@ -7856,6 +7739,7 @@ __metadata:
     next: "npm:16.5.1"
     react: "npm:19.3.1"
     react-intl: "npm:12.2.3"
+    rxjs: "npm:7.8.2"
   peerDependencies:
     "@apollo/client": "*"
     "@emotion/react": "*"
@@ -7868,9 +7752,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@site/renderer-entrypoint@workspace:site/entrypoints/renderer"
   dependencies:
-    "@apollo/client": "npm:3.14.1"
-    "@apollo/link-error": "npm:^2.0.0-beta.3"
-    "@apollo/react-ssr": "npm:4.0.0"
+    "@apollo/client": "npm:4.3.9"
     "@atls/nestjs-oathkeeper": "npm:0.1.4"
     "@atls/next-config-with-extract-intl-messages": "npm:^0.0.1"
     "@atls/next-config-with-pnp-workspaces": "npm:^0.0.1"
@@ -7918,7 +7800,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@site/specialists-detail-fragment@workspace:site/fragments/specialists-detail"
   dependencies:
-    "@apollo/client": "npm:3.14.1"
+    "@apollo/client": "npm:4.3.9"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@fragments/reviews": "npm:0.0.1"
@@ -7940,6 +7822,7 @@ __metadata:
     next: "npm:16.5.1"
     react: "npm:19.3.1"
     react-intl: "npm:12.2.3"
+    rxjs: "npm:7.8.2"
   peerDependencies:
     "@apollo/client": "*"
     "@emotion/react": "*"
@@ -7952,7 +7835,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@site/specialists-detail-page@workspace:site/pages/specialists-detail-page"
   dependencies:
-    "@apollo/client": "npm:3.14.1"
+    "@apollo/client": "npm:4.3.9"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@site/catalog-fragment": "npm:0.0.1"
@@ -7967,6 +7850,7 @@ __metadata:
     next: "npm:16.5.1"
     react: "npm:19.3.1"
     react-intl: "npm:12.2.3"
+    rxjs: "npm:7.8.2"
   peerDependencies:
     "@apollo/client": "*"
     "@emotion/react": "*"
@@ -7979,7 +7863,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@site/specialists-fragment@workspace:site/fragments/specialists"
   dependencies:
-    "@apollo/client": "npm:3.14.1"
+    "@apollo/client": "npm:4.3.9"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@testing/fragment-dom": "workspace:*"
@@ -8000,6 +7884,7 @@ __metadata:
     next: "npm:16.5.1"
     react: "npm:19.3.1"
     react-intl: "npm:12.2.3"
+    rxjs: "npm:7.8.2"
   peerDependencies:
     "@apollo/client": "*"
     "@emotion/react": "*"
@@ -8012,7 +7897,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@site/specialists-page@workspace:site/pages/specialists-page"
   dependencies:
-    "@apollo/client": "npm:3.14.1"
+    "@apollo/client": "npm:4.3.9"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@site/catalog-fragment": "npm:0.0.1"
@@ -8026,6 +7911,7 @@ __metadata:
     next: "npm:16.5.1"
     react: "npm:19.3.1"
     react-intl: "npm:12.2.3"
+    rxjs: "npm:7.8.2"
   peerDependencies:
     "@apollo/client": "*"
     "@emotion/react": "*"
@@ -9586,7 +9472,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@ui/accordion@workspace:ui/accordion"
   dependencies:
-    "@apollo/client": "npm:3.14.1"
+    "@apollo/client": "npm:4.3.9"
     "@emotion/css": "npm:^11.7.1"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
@@ -9606,6 +9492,7 @@ __metadata:
     framer-motion: "npm:15.0.2"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
+    rxjs: "npm:7.8.2"
     styled-system: "npm:^5.1.5"
   peerDependencies:
     "@apollo/client": "*"
@@ -10323,15 +10210,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@wry/context@npm:^0.6.0":
-  version: 0.6.1
-  resolution: "@wry/context@npm:0.6.1"
-  dependencies:
-    tslib: "npm:^2.3.0"
-  checksum: 10/ff9c3ddd651dffb65ef84dba6038acec6051356833742b17d3dd4c14b136d1eed0bdfde784f263125e5802dde7638ffe3b3a09143f96c6fc6a4af5f5d83ffc7a
-  languageName: node
-  linkType: hard
-
 "@wry/context@npm:^0.7.0":
   version: 0.7.4
   resolution: "@wry/context@npm:0.7.4"
@@ -10341,30 +10219,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@wry/equality@npm:^0.5.0":
-  version: 0.5.2
-  resolution: "@wry/equality@npm:0.5.2"
-  dependencies:
-    tslib: "npm:^2.3.0"
-  checksum: 10/5cf613038edc2528a3100927bd0fb12de5c8eaab7152ca3c4542fb44b3c10611f7f6680350116efc5f81c2929f5cfca719c0cc57229f285a989257f4e545733a
-  languageName: node
-  linkType: hard
-
 "@wry/equality@npm:^0.5.6":
   version: 0.5.7
   resolution: "@wry/equality@npm:0.5.7"
   dependencies:
     tslib: "npm:^2.3.0"
   checksum: 10/69dccf33c0c41fd7ec5550f5703b857c6484a949412ad747001da941270ea436648c3ab988a2091765304249585ac30c7b417fad8be9a7ce19c1221f71548e35
-  languageName: node
-  linkType: hard
-
-"@wry/trie@npm:^0.3.0":
-  version: 0.3.1
-  resolution: "@wry/trie@npm:0.3.1"
-  dependencies:
-    tslib: "npm:^2.3.0"
-  checksum: 10/c3f6b200aefc64b5cd9976b7ed0dd22852eb826d835c5dccd3d03ef788d258af50ca64e8de654e5f812134afdb9d5890f334c8de2276d0dca1751785694654f9
   languageName: node
   linkType: hard
 
@@ -16680,7 +16540,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"graphql-tag@npm:2.12.6, graphql-tag@npm:^2.10.0, graphql-tag@npm:^2.12.3":
+"graphql-tag@npm:2.12.6, graphql-tag@npm:^2.10.0":
   version: 2.12.6
   resolution: "graphql-tag@npm:2.12.6"
   dependencies:
@@ -16877,7 +16737,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"hoist-non-react-statics@npm:^3.3.1, hoist-non-react-statics@npm:^3.3.2":
+"hoist-non-react-statics@npm:^3.3.1":
   version: 3.3.2
   resolution: "hoist-non-react-statics@npm:3.3.2"
   dependencies:
@@ -21149,16 +21009,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"optimism@npm:^0.16.1":
-  version: 0.16.1
-  resolution: "optimism@npm:0.16.1"
-  dependencies:
-    "@wry/context": "npm:^0.6.0"
-    "@wry/trie": "npm:^0.3.0"
-  checksum: 10/d1d49d546e022677e2967dbd4c474bccd87513c2e739b5b26d94ab91ac8783ccd396ef9661b6732ce3ee94f0dab00c89a105e38eb7027b2c99424e9d99175fb9
-  languageName: node
-  linkType: hard
-
 "optimism@npm:^0.18.0":
   version: 0.18.1
   resolution: "optimism@npm:0.18.1"
@@ -22913,21 +22763,6 @@ __metadata:
   bin:
     regjsparser: bin/parser
   checksum: 10/4abc6b18905f6885400512c9bd654b23e11c7e06c4204257ac5e8db2b01bfc5a5906d3c3c7e401b53ffe0ea86c701bbfa2bfda1ab6b324f4e8c3af265074c96a
-  languageName: node
-  linkType: hard
-
-"rehackt@npm:^0.1.0":
-  version: 0.1.0
-  resolution: "rehackt@npm:0.1.0"
-  peerDependencies:
-    "@types/react": "*"
-    react: "*"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-    react:
-      optional: true
-  checksum: 10/c81adead82c165dffc574cbf9e1de3605522782a56b48df48b68d53d45c4d8c9253df3790109335bf97072424e54ad2423bb9544ca3a985fa91995dda43452fc
   languageName: node
   linkType: hard
 
@@ -24814,13 +24649,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"symbol-observable@npm:^4.0.0":
-  version: 4.0.0
-  resolution: "symbol-observable@npm:4.0.0"
-  checksum: 10/983aef3912ad080fc834b9ad115d44bc2994074c57cea4fb008e9f7ab9bb4118b908c63d9edc861f51257bc0595025510bdf7263bb09d8953a6929f240165c24
-  languageName: node
-  linkType: hard
-
 "symbol-tree@npm:^3.2.4":
   version: 3.2.4
   resolution: "symbol-tree@npm:3.2.4"
@@ -25236,24 +25064,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ts-invariant@npm:^0.10.3":
-  version: 0.10.3
-  resolution: "ts-invariant@npm:0.10.3"
-  dependencies:
-    tslib: "npm:^2.1.0"
-  checksum: 10/bb07d56fe4aae69d8860e0301dfdee2d375281159054bc24bf1e49e513fb0835bf7f70a11351344d213a79199c5e695f37ebbf5a447188a377ce0cd81d91ddb5
-  languageName: node
-  linkType: hard
-
-"ts-invariant@npm:^0.9.4":
-  version: 0.9.4
-  resolution: "ts-invariant@npm:0.9.4"
-  dependencies:
-    tslib: "npm:^2.1.0"
-  checksum: 10/2fd6f9320065c016607c369b5d3b57963664e9f20d48882f85d63bdd9de1b62dca43d1c1f09596a871dc2473e86468eec62626a5afc9cc114b614543e78b7822
-  languageName: node
-  linkType: hard
-
 "ts-loader@npm:9.5.2":
   version: 9.5.2
   resolution: "ts-loader@npm:9.5.2"
@@ -25287,7 +25097,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tslib@npm:^1.9.0, tslib@npm:^1.9.3":
+"tslib@npm:^1.9.0":
   version: 1.14.1
   resolution: "tslib@npm:1.14.1"
   checksum: 10/7dbf34e6f55c6492637adb81b555af5e3b4f9cc6b998fb440dac82d3b42bdc91560a35a5fb75e20e24a076c651438234da6743d139e4feabf0783f3cdfe1dddb
@@ -26431,31 +26241,6 @@ __metadata:
   version: 2.2.0
   resolution: "yoctocolors@npm:2.2.0"
   checksum: 10/8b2761daad30ca3b5b717fc12d9a30aea23f8d757d355b29b6b53c3a570de236fd85b17040c5196b18573fe38a4a981f48f111efa9a29c743e0878e26137b2b1
-  languageName: node
-  linkType: hard
-
-"zen-observable-ts@npm:^1.2.0":
-  version: 1.2.3
-  resolution: "zen-observable-ts@npm:1.2.3"
-  dependencies:
-    zen-observable: "npm:0.8.15"
-  checksum: 10/51fb8104232efbba5ecbd04ee210b339dd37409f7a732c55cb5172186157575a4395e867b5accc8da2dacd8b943b9c8572a9e45cee431efd2da21a24de072baf
-  languageName: node
-  linkType: hard
-
-"zen-observable-ts@npm:^1.2.5":
-  version: 1.2.5
-  resolution: "zen-observable-ts@npm:1.2.5"
-  dependencies:
-    zen-observable: "npm:0.8.15"
-  checksum: 10/2384cf92a60e39e7b9735a0696f119684fee0f8bcc81d71474c92d656eca1bc3e87b484a04e97546e56bd539f8756bf97cf21a28a933ff7a94b35a8d217848eb
-  languageName: node
-  linkType: hard
-
-"zen-observable@npm:0.8.15":
-  version: 0.8.15
-  resolution: "zen-observable@npm:0.8.15"
-  checksum: 10/30eac3f4055d33f446b4cd075d3543da347c2c8e68fbc35c3f5a19fb43be67c6ed27ee136bc8f8933efa547be7ce04957809ad00ee7f1b00a964f199ae6fb514
   languageName: node
   linkType: hard
 

@@ -1,12 +1,13 @@
-import type { NormalizedCacheObject } from '@apollo/client/core/index.js'
+import type { NormalizedCacheObject } from '@apollo/client'
 import type { AppContext }            from 'next/app'
 import type { AppProps }              from 'next/app'
 
-import { ApolloClient }               from '@apollo/client/core/index.js'
-import { HttpLink }                   from '@apollo/client/core/index.js'
-import { InMemoryCache }              from '@apollo/client/core/index.js'
-import { ApolloProvider }             from '@apollo/client/react/index.js'
-import { getDataFromTree }            from '@apollo/client/react/ssr/index.js'
+import { ApolloClient }               from '@apollo/client'
+import { HttpLink }                   from '@apollo/client'
+import { InMemoryCache }              from '@apollo/client'
+import { ApolloProvider }             from '@apollo/client/react'
+import { prerenderStatic }            from '@apollo/client/react/ssr'
+import { renderToString }             from 'react-dom/server'
 import App                            from 'next/app'
 import React                          from 'react'
 
@@ -22,7 +23,7 @@ import { withUser }                   from '../providers/index.js'
 interface ApolloProps {
   apolloUrl: string
   apolloState?: NormalizedCacheObject
-  apolloClient?: ApolloClient<NormalizedCacheObject>
+  apolloClient?: ApolloClient
   token?: string | null
 }
 
@@ -102,7 +103,11 @@ SerenityApp.getInitialProps = async (context: AppContext) => {
   if (typeof window !== 'undefined' || context.ctx.res?.writableEnded) return initial
 
   const client = createClient(initial)
-  await getDataFromTree(<context.AppTree {...initial} apolloClient={client} />)
+  await prerenderStatic({
+    tree: <context.AppTree {...initial} apolloClient={client} />,
+    context: { client },
+    renderFunction: renderToString,
+  })
   return { ...initial, apolloState: client.extract() }
 }
 

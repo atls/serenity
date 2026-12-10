@@ -5,7 +5,7 @@
   "type": "module",
   "main": "src/index.tsx",
   "dependencies": {
-    "@apollo/client": "3.14.1",
+    "@apollo/client": "4.3.9",
     "@atls/react-user": "^0.1.40",
     "graphql": "^16.3.0",
     "graphql-tag": "^2.10.0",
@@ -16,6 +16,7 @@
     "@types/react": "19.3.3",
     "@ui/chat": "0.0.1",
     "@ui/drawer": "0.3.1",
-    "@ui/theme": "0.0.5"
+    "@ui/theme": "0.0.5",
+    "rxjs": "7.8.2"
   }
 }
