@@ -1,3 +1,5 @@
+import type { Server }       from 'node:http'
+
 import { Logger }            from '@nestjs/common'
 import { NestFactory }       from '@nestjs/core'
 import { ExpressAdapter }    from '@nestjs/platform-express'
@@ -20,7 +22,8 @@ const bootstrap = async () => {
   })
   await redis.connect()
   app.enableShutdownHooks()
-  app.getHttpServer<Server>().once('close', () => {
+  const server: Server = app.getHttpServer()
+  server.once('close', () => {
     if (redis.isOpen) redis.destroy()
   })
 
@@ -49,4 +52,3 @@ const bootstrap = async () => {
 }
 
 await bootstrap()
-import type { Server }       from 'node:http'
