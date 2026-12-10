@@ -3,7 +3,7 @@ import React        from 'react'
 import { ChatIcon } from '@ui/icons'
 import styled       from '@emotion/styled'
 
-const StyledChatButton = styled.div(({ theme, unread }: any) => ({
+const StyledChatButton = styled.div<{ unread: boolean }>(({ theme, unread }: any) => ({
   width: 56,
   height: 56,
   background: theme.colors.white,
@@ -34,7 +34,7 @@ const StyledChatButton = styled.div(({ theme, unread }: any) => ({
     borderRadius: '100%',
     backgroundColor: theme.colors.chicago,
   },
-}))
+} as const))
 
 const doNothing = () => {
   // do nothing

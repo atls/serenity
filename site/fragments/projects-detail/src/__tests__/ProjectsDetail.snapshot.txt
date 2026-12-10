@@ -1,19 +1,5 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
-
-exports[`Project detail snapshots should match latest render snapshot 1`] = `
 <DocumentFragment>
   .emotion-0 {
-  width: 100%;
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-flex-direction: column;
-  -ms-flex-direction: column;
-  flex-direction: column;
-}
-
-.emotion-0 {
   width: 100%;
   display: -webkit-box;
   display: -webkit-flex;
@@ -41,13 +27,6 @@ exports[`Project detail snapshots should match latest render snapshot 1`] = `
   display: flex;
 }
 
-.emotion-3 {
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: -ms-flexbox;
-  display: flex;
-}
-
 .emotion-4 {
   width: 100%;
   display: -webkit-box;
@@ -63,27 +42,17 @@ exports[`Project detail snapshots should match latest render snapshot 1`] = `
 }
 
 .emotion-6 {
-  color: black;
-  font-weight: medium;
-  font-size: extra;
-  line-height: extra;
-  font-family: primary;
+  color: rgb(0, 0, 0);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.3;
+  font-family: Inter;
 }
 
 @media screen and (min-width: 40em) {
   .emotion-6 {
-    font-size: large;
+    font-size: 22px;
   }
-}
-
-.emotion-7 {
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-flex-basis: 20px;
-  -ms-flex-preferred-size: 20px;
-  flex-basis: 20px;
 }
 
 .emotion-7 {
@@ -109,11 +78,11 @@ exports[`Project detail snapshots should match latest render snapshot 1`] = `
 
 .emotion-9 {
   white-space: nowrap;
-  color: mountainmist;
-  font-weight: medium;
-  font-size: extra;
-  line-height: extra;
-  font-family: primary;
+  color: rgb(153, 153, 153);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.3;
+  font-family: Inter;
 }
 
 .emotion-10 {
@@ -127,10 +96,10 @@ exports[`Project detail snapshots should match latest render snapshot 1`] = `
 }
 
 .emotion-12 {
-  line-height: medium;
-  font-family: primary;
-  font-weight: normal;
-  font-size: normal;
+  line-height: 1.6;
+  font-family: Inter;
+  font-weight: 400;
+  font-size: 13px;
 }
 
 .emotion-13 {
@@ -217,14 +186,14 @@ exports[`Project detail snapshots should match latest render snapshot 1`] = `
 }
 
 .emotion-18 {
-  color: silver;
-  background-color: alto;
+  color: rgb(190, 190, 190);
+  background-color: rgb(216, 216, 216);
   padding-left: 6px;
   padding-right: 6px;
-  font-weight: medium;
-  line-height: medium;
-  font-family: primary;
-  font-size: normal;
+  font-weight: 500;
+  line-height: 1.6;
+  font-family: Inter;
+  font-size: 13px;
 }
 
 .emotion-19 {
@@ -371,11 +340,11 @@ exports[`Project detail snapshots should match latest render snapshot 1`] = `
 
 .emotion-26 {
   white-space: nowrap;
-  color: mountainmist;
+  color: rgb(153, 153, 153);
   padding-left: 4px;
-  font-weight: semiBold;
-  font-size: tiny;
-  font-family: primary;
+  font-weight: 600;
+  font-size: 12px;
+  font-family: Inter;
 }
 
 @media screen and (min-width: 40em) {
@@ -808,4 +777,3 @@ exports[`Project detail snapshots should match latest render snapshot 1`] = `
     </div>
   </div>
 </DocumentFragment>
-`;

@@ -2,7 +2,7 @@ import styled   from '@emotion/styled'
 
 import { Link } from './Link.js'
 
-export const NavLink: any = Object.assign(
+export const NavLink: any =
   styled(Link)(({ theme }: any) => ({
     display: 'flex',
     alignItems: 'center',
@@ -15,8 +15,4 @@ export const NavLink: any = Object.assign(
     '&::first-letter': {
       textTransform: 'uppercase',
     },
-  })),
-  {
-    defaultProps: Link.defaultProps,
-  }
-)
+  } as const))

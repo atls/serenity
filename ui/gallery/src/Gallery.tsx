@@ -2,7 +2,6 @@ import { useEffect }         from 'react'
 import { useRef }            from 'react'
 import { useState }          from 'react'
 import { useSwipeable }      from 'react-swipeable'
-import { ifProp }            from 'styled-tools'
 import React                 from 'react'
 
 import { ArrowBackwardIcon } from '@ui/icons'
@@ -20,7 +19,6 @@ interface GalleryProps {
   transition: boolean
 }
 
-const transition = ifProp('transition', { transition: '0.3s' })
 
 const Container = styled.div({
   display: 'flex',
@@ -63,7 +61,7 @@ const StyledGallery = styled.div<GalleryProps>(
     flexDirection: 'row',
     height: 'auto',
   },
-  transition
+  ({ transition }) => transition && { transition: '0.3s' }
 )
 
 const Image = styled.img({
@@ -98,7 +96,7 @@ const Name = styled.span(({ theme }: any) => ({
   marginBottom: 20,
   paddingRight: 20,
   paddingLeft: 20,
-  textAlign: 'center',
+  textAlign: 'center' as const,
   '@media screen and (min-width: 40em)': {
     marginBottom: 40,
     paddingRight: 40,

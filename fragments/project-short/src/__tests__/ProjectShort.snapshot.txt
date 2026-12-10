@@ -1,6 +1,3 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
-
-exports[`Customer projects list snapshots should match latest render snapshot 1`] = `
 <DocumentFragment>
   .emotion-0 {
   width: 100%;
@@ -551,4 +548,3 @@ exports[`Customer projects list snapshots should match latest render snapshot 1`
     </div>
   </div>
 </DocumentFragment>
-`;

@@ -6,8 +6,8 @@
   "main": "src/index.tsx",
   "devDependencies": {
     "@atls/next-identity-integration": "^0.0.8",
-    "@emotion/react": "^11.7.1",
-    "@emotion/styled": "^11.6.0",
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
     "@identity/settings-fragment": "workspace:identity/fragments/settings-fragment",
     "@types/react": "19.2.17",
     "@types/react-helmet": "^6",

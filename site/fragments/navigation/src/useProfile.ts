@@ -1,8 +1,7 @@
+import { useQuery }  from '@apollo/client/react/index.js'
+import { gql }       from 'graphql-tag'
 import { useEffect } from 'react'
 import { useState }  from 'react'
-import gql           from 'graphql-tag'
-
-import { useQuery }  from '@apollo/client'
 
 export const query = gql`
   query Me {

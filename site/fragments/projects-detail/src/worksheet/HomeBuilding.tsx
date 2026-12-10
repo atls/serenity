@@ -4,7 +4,7 @@ import { Column }    from '@ui/layout'
 import { Layout }    from '@ui/layout'
 import { Row }       from '@ui/layout'
 import { Text }      from '@ui/text'
-import messages      from '@fragments/home-building-worksheet/src/messages'
+import messages      from '@fragments/home-building-worksheet/messages'
 
 import { CheckItem } from './CheckItem.js'
 

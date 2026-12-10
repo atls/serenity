@@ -3,7 +3,7 @@ import React         from 'react'
 import { Column }    from '@ui/layout'
 import { Layout }    from '@ui/layout'
 import { Text }      from '@ui/text'
-import messages      from '@fragments/ceilings-worksheet/src/messages'
+import messages      from '@fragments/ceilings-worksheet/messages'
 
 import { CheckItem } from './CheckItem.js'
 

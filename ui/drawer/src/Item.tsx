@@ -1,4 +1,4 @@
-import { withRouter } from 'next/router'
+import { withRouter } from 'next/router.js'
 import type { ReactNode } from 'react'
 import React          from 'react'
 
@@ -24,7 +24,7 @@ const StyledItem = styled(Link)(({ theme }: any) => ({
   '&::first-letter': {
     textTransform: 'uppercase',
   },
-}))
+} as const))
 
 const StyledIcon = styled.div({
   display: 'flex',
@@ -39,7 +39,7 @@ export const Item = withRouter(({ router, href, children, icon, onClick, ...prop
   <StyledItem
     {...props}
     href={href}
-    active={router && router.pathname === href}
+    aria-current={router.pathname === href ? 'page' : undefined}
     onClick={
       onClick ||
       ((event) => {

@@ -6,7 +6,6 @@ import { useState }          from 'react'
 import type { ReactNode }    from 'react'
 import { useSwipeable }      from 'react-swipeable'
 import { layout }            from 'styled-system'
-import { ifProp }            from 'styled-tools'
 import React                 from 'react'
 
 import { ArrowBackwardIcon } from '@ui/icons'
@@ -17,10 +16,7 @@ import styled                from '@emotion/styled'
 
 import { SlideButton }       from './SlideButton.js'
 
-const transition = ifProp('transition', { transition: '0.3s' })
-
-// @ts-ignore
-const StyledCarousel = styled.div<any>(
+const StyledCarousel = styled.div<{ transition: boolean }>(
   {
     position: 'relative',
     display: 'flex',
@@ -30,10 +26,10 @@ const StyledCarousel = styled.div<any>(
       pointerEvents: 'none',
     },
   },
-  transition
+  ({ transition }) => transition && { transition: '0.3s' }
 )
 
-const Container = styled.div<any>(({ show }) => ({
+const Container = styled.div<{ show: boolean }>(({ show }) => ({
   width: '100%',
   display: show ? 'flex' : 'none',
   position: 'relative',

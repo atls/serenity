@@ -9,7 +9,7 @@ import { spring }            from 'react-motion'
 /* eslint-disable react/state-in-constructor */
 import React                 from 'react'
 import ScrollLock            from 'react-scrolllock'
-import document              from 'global/document'
+import document              from 'global/document.js'
 
 import styled                from '@emotion/styled'
 

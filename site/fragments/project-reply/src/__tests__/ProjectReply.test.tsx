@@ -1,16 +1,17 @@
-/**
- * @jest-environment jsdom
- */
+import '@testing/fragment-dom'
 
-import { MockedProvider } from '@apollo/react-testing'
-import { IntlProvider }   from 'react-intl'
-import { useIntl }        from 'react-intl'
-import React              from 'react'
+import { it }                     from 'node:test'
 
-import { ThemeProvider }  from '@ui/theme'
-import { render }         from '@testing-library/react'
+import { MockedProvider }         from '@apollo/client/testing/index.js'
+import { IntlProvider }           from 'react-intl'
+import { useIntl }                from 'react-intl'
+import React                      from 'react'
 
-import { ProjectReply }   from '../ProjectReply.js'
+import { ThemeProvider }          from '@ui/theme'
+import { assertFragmentSnapshot } from '@testing/fragment-dom'
+import { renderFragment }         from '@testing/fragment-dom'
+
+import { ProjectReply }           from '../ProjectReply.js'
 
 const TestComponent = () => {
   const intl = useIntl()
@@ -18,20 +19,17 @@ const TestComponent = () => {
   return <ProjectReply intl={intl} />
 }
 
-describe('Project reply', () => {
-  describe('snapshots', () => {
-    it('should match latest render snapshot', () => {
-      const { asFragment } = render(
-        <MockedProvider mocks={[]} addTypename={false}>
-          <IntlProvider locale='ru' defaultLocale='ru' messages={{}}>
-            <ThemeProvider>
-              <TestComponent />
-            </ThemeProvider>
-          </IntlProvider>
-        </MockedProvider>
-      )
+it('renders the Project reply', async (t) => {
+  const fragment = renderFragment(
+    t,
+    <MockedProvider mocks={[]} addTypename={false}>
+      <IntlProvider locale='ru' defaultLocale='ru' messages={{}}>
+        <ThemeProvider>
+          <TestComponent />
+        </ThemeProvider>
+      </IntlProvider>
+    </MockedProvider>
+  )
 
-      expect(asFragment()).toMatchSnapshot()
-    })
-  })
+  await assertFragmentSnapshot(fragment, new URL('./ProjectReply.snapshot.txt', import.meta.url))
 })

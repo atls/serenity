@@ -2,42 +2,24 @@ import { motion }       from 'framer-motion'
 import type { ReactNode } from 'react'
 import { useRef }       from 'react'
 import { createPortal } from 'react-dom'
-import { ifProp }       from 'styled-tools'
-import { switchProp }   from 'styled-tools'
 import React            from 'react'
 import ScrollLock       from 'react-scrolllock'
-import document         from 'global/document'
+import document         from 'global/document.js'
 
 import styled           from '@emotion/styled'
-
-interface ContainerProps {
-  visible: boolean
-  opacity: string
-}
 
 const variants = {
   visible: { opacity: 1 },
   hidden: { opacity: 0 },
 }
 
-const isVisible = ifProp('visible', { display: 'flex', zIndex: 10 })
-
-const opacities = switchProp('opacity', () => ({
-  small: {
-    background: 'rgba(0, 0, 0, 0.2)',
-  },
-  large: {
-    background: 'rgba(0, 0, 0, 0.8)',
-  },
-}))
-
-// @ts-ignore
-const StyledContainer = styled(motion.nav)<ContainerProps>(
+const StyledContainer = styled(motion.nav, { shouldForwardProp: (key) => key !== 'backdrop' })<{ backdrop: string }>(
   {
     width: '100%',
     height: '100%',
     position: 'fixed',
-    display: 'none',
+    display: 'flex',
+    zIndex: 10,
     background: 'rgba(0, 0, 0, 0.8)',
     top: 0,
     left: 0,
@@ -47,8 +29,7 @@ const StyledContainer = styled(motion.nav)<ContainerProps>(
     justifyContent: 'center',
     alignItems: 'center',
   },
-  isVisible,
-  opacities
+  ({ backdrop }) => ({ background: backdrop === 'small' ? 'rgba(0, 0, 0, 0.2)' : 'rgba(0, 0, 0, 0.8)' })
 )
 
 interface ModalProps {
@@ -74,8 +55,7 @@ export const Modal = ({ children, visible = false, onClose, opacity = 'large' }:
             onClick={handleClick}
             animate={visible ? 'visible' : 'hidden'}
             variants={variants}
-            visible={visible}
-            opacity={opacity}
+            backdrop={opacity}
             ref={node}
           >
             {children}

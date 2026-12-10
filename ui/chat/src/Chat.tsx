@@ -23,10 +23,10 @@ interface ItemProps {
 
 const Container = styled.div(({ theme }: any) => ({
   display: 'flex',
-  flexDirection: 'column',
+  flexDirection: 'column' as const,
   width: '100%',
   height: '100%',
-  boxSizing: 'border-box',
+  boxSizing: 'border-box' as const,
   border: theme.borders.codgray,
   boxShadow: theme.shadows.woodsmoke,
   borderRadius: '4px',
@@ -66,7 +66,7 @@ const ChatItem = styled.div<ItemProps>(
     width: '100%',
     boxShadow: theme.shadows['inner-black'],
     padding: '12px 16px',
-    boxSizing: 'border-box',
+    boxSizing: 'border-box' as const,
     cursor: 'pointer',
     flexShrink: 0,
     '&:hover': {

@@ -1,6 +1,5 @@
-import gql          from 'graphql-tag'
-
-import { useQuery } from '@apollo/client'
+import { useQuery } from '@apollo/client/react/index.js'
+import { gql }      from 'graphql-tag'
 
 export const query = gql`
   query SearchProjects($filters: SearchProjectsFilter, $query: String!) {

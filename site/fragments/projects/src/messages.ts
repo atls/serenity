@@ -1,14 +1,14 @@
 import { defineMessages } from 'react-intl'
 
-import { name }           from '../package.json'
+import metadata from '../package.json' with { type: 'json' }
 
 export default defineMessages({
   orders: {
-    id: `${name}.orders`,
+    id: `${metadata.name}.orders`,
     defaultMessage: 'Заказы',
   },
   search: {
-    id: `${name}.search`,
+    id: `${metadata.name}.search`,
     defaultMessage: 'Поиск заказов',
   },
 })

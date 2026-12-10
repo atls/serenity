@@ -1,3 +1,5 @@
+import { createElement, forwardRef } from 'react'
+import type { ComponentProps, ComponentRef } from 'react'
 import { createShouldForwardProp } from '@styled-system/should-forward-prop'
 import { border }                  from 'styled-system'
 import { color }                   from 'styled-system'
@@ -70,8 +72,7 @@ const shouldForwardProp = createShouldForwardProp([
   'prefix',
 ])
 
-const StyledInput = Object.assign(
-  styled('input', { shouldForwardProp })(
+const BaseStyledInput = styled('input', { shouldForwardProp })(
     clear,
     base,
     typography,
@@ -81,17 +82,11 @@ const StyledInput = Object.assign(
     offset,
     attach,
     invalid
-  ),
-  {
-    defaultProps: {
-      fontFamily: 'primary',
-      fontWeight: 'medium',
-      borderRadius: 'extra',
-      border: 'black',
-      color: 'black',
-      bg: 'white',
-    },
-  }
+  )
+
+const StyledInput = forwardRef<ComponentRef<typeof BaseStyledInput>, ComponentProps<typeof BaseStyledInput>>(
+  ({ fontFamily = 'primary', fontWeight = 'medium', borderRadius = 'extra', border = 'black', color = 'black', bg = 'white', ...props }, ref) =>
+    createElement(BaseStyledInput, { ...props, fontFamily, fontWeight, borderRadius, border, color, bg, ref })
 )
 
 export { StyledInput }
