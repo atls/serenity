@@ -87,14 +87,21 @@ export const useChat = () => {
   const [saveMessage, { data: messageData, loading }] = useMutation(mutation)
 
   const onSave = (recipientId: string) => {
+    if (loading || !Object.hasOwn(state.messages, recipientId)) return
+
+    const message = state.messages[recipientId]
+    if (!message.trim()) return
+
     saveMessage({
-      variables: {
-        input: {
-          recipientId,
-          message: state.messages[recipientId],
-        },
-      },
+      variables: { input: { recipientId, message } },
       refetchQueries: ['Me'],
+      onCompleted: (response) => {
+        if (response.addDiscussionMessage?.result?.id) {
+          dispatch({ type: 'MESSAGE_SENT', id: recipientId, value: message })
+        }
+      },
+    }).catch((error: unknown) => {
+      window.reportError(error)
     })
   }
 

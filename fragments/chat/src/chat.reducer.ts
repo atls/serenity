@@ -11,6 +11,7 @@ type ChatAction =
     | { type: 'ADD'; chat: ActiveChat & { id: string } }
     | { type: 'CHANGE_MESSAGES'; id: string; value: string }
     | { type: 'LOAD'; discussions: Array<Discussion> }
+    | { type: 'MESSAGE_SENT'; id: string; value: string }
 
 export const initialState: ChatState = { messages: {}, discussions: [], localRecipients: new Set() }
 
@@ -43,6 +44,9 @@ export const reducer = (state: ChatState, action: ChatAction): ChatState => {
     }
     case 'CHANGE_MESSAGES':
       return { ...state, messages: { ...state.messages, [action.id]: action.value } }
+    case 'MESSAGE_SENT':
+      if (state.messages[action.id] !== action.value) return state
+      return { ...state, messages: { ...state.messages, [action.id]: '' } }
     case 'LOAD': {
       const byRecipient = new Map(action.discussions.map((item) => [item.recipient.id, item]))
       const localRecipients = new Set<string>()

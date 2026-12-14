@@ -37,3 +37,17 @@ it('replaces the local conversation with the server record without losing its dr
   assert.deepEqual(removed.discussions, [])
   assert.deepEqual(removed.messages, {})
 })
+
+it('clears only the submitted draft for the recipient after a successful send', () => {
+  const first = reducer(openWithDraft(), { type: 'ADD', chat: { id: 'bob', name: 'Bob' } })
+  const state = reducer(first, { type: 'CHANGE_MESSAGES', id: 'bob', value: 'Unsent' })
+  const sent = reducer(state, { type: 'MESSAGE_SENT', id: 'alice', value: 'Draft' })
+  const refreshed = reducer(sent, { type: 'LOAD', discussions: [aliceOnServer] })
+
+  assert.deepEqual(refreshed.messages, { alice: '', bob: 'Unsent' })
+})
+
+it('preserves a draft edited while the submitted text was in flight', () => {
+  const edited = reducer(openWithDraft(), { type: 'CHANGE_MESSAGES', id: 'alice', value: 'New' })
+  assert.equal(reducer(edited, { type: 'MESSAGE_SENT', id: 'alice', value: 'Draft' }), edited)
+})
