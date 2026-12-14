@@ -3,30 +3,21 @@ import { createTransport } from 'nodemailer'
 
 import { Transport }       from './Transport.js'
 import { createSesSender } from './ses.sender.js'
-
-const getMailhogOptions = () => ({
-  host: process.env.MAILER_SMTP_HOST || 'mailhog',
-  port: Number(process.env.MAILER_SMTP_PORT || 1025),
-  secure: false,
-  auth: {
-    user: 'user',
-    pass: 'pass',
-  },
-})
+import { getSmtpOptions }  from './smtp.options.js'
 
 const createConfiguredTransport = async (): Promise<Transport> => {
-  const mode =
-    process.env.MAILER_TRANSPORT || (process.env.NODE_ENV === 'production' ? 'ses' : 'smtp')
-  const sender = process.env.SENDER || 'no-reply@example.com'
+  const mode = process.env.MAILER_TRANSPORT || 'smtp'
 
   if (mode === 'smtp') {
-    const smtp = createTransport(getMailhogOptions())
+    const { sender, options } = getSmtpOptions(process.env)
+    const smtp = createTransport(options)
     return new Transport(sender, async (message) => {
       await smtp.sendMail(message)
     })
   }
 
   if (mode === 'ses') {
+    const sender = process.env.SENDER || 'no-reply@example.com'
     const { SESClient } = await import('@aws-sdk/client-ses')
     const accessKeyId = process.env.SES_KEY
     const secretAccessKey = process.env.SES_SECRET

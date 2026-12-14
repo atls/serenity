@@ -13,7 +13,12 @@ yarn workspace @mailer/service build
 MAILER_TRANSPORT=smtp MAILER_SMTP_HOST=127.0.0.1 yarn workspace @mailer/service service start
 ```
 
-`MAILER_TRANSPORT=ses` selects AWS SES and uses the existing SES configuration
-and `ses:SendRawEmail` permission.
-Without an explicit transport, production builds use SES and development uses
-SMTP.
+Production uses SMTP with required STARTTLS. The default endpoint is
+`postbox.cloud.yandex.net:587`; override it with `MAILER_SMTP_HOST` and
+`MAILER_SMTP_PORT` when necessary. Supply `MAILER_SMTP_USER`,
+`MAILER_SMTP_PASSWORD`, and `SENDER` at runtime. The sender must belong to a
+verified Postbox identity. A smoke message may use
+`success@simulator.pstbx.ru`, the Postbox successful-delivery simulator.
+
+`MAILER_TRANSPORT=ses` explicitly selects AWS SES and uses the existing SES
+configuration and `ses:SendRawEmail` permission.
