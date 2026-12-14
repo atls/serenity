@@ -1,13 +1,18 @@
-/* eslint-disable no-else-return */
-import { useCallback } from 'react'
-import { useEffect }   from 'react'
-import { useReducer }  from 'react'
-import gql             from 'graphql-tag'
+import type { TypedDocumentNode } from '@apollo/client'
+import type { ActiveChat }        from '@ui/chat'
+import type { Discussion }        from '@ui/chat'
 
-import { useMutation } from '@apollo/client'
-import { useQuery }    from '@apollo/client'
+import { useMutation }            from '@apollo/client/react'
+import { useQuery }               from '@apollo/client/react'
+import { gql }                    from 'graphql-tag'
+import { useCallback }            from 'react'
+import { useEffect }              from 'react'
+import { useReducer }             from 'react'
 
-export const query = gql`
+import { initialState }           from './chat.reducer.js'
+import { reducer }                from './chat.reducer.js'
+
+export const query: TypedDocumentNode<{ me?: { discussions: Array<Discussion> } }> = gql`
   query Me {
     me {
       discussions {
@@ -44,7 +49,9 @@ export const query = gql`
   }
 `
 
-const mutation = gql`
+const mutation: TypedDocumentNode<{
+  addDiscussionMessage?: { errors?: Record<string, string>; result?: { id: string } }
+}> = gql`
   mutation AddDiscussionMessage($input: AddDiscussionMessageInput!) {
     addDiscussionMessage(input: $input) {
       result {
@@ -54,125 +61,57 @@ const mutation = gql`
   }
 `
 
-const initialState = {
-  messages: {},
-  discussions: [],
-}
-
-const reducer = (state, action) => {
-  if (action.type === 'CHANGE') {
-    return {
-      ...state,
-      [action.field]: action.value,
-    }
-  } else if (action.type === 'ADD') {
-    const { messages, discussions } = state
-
-    messages[action.newChat.id] = ''
-    discussions.push({
-      id: action.newChat.id,
-      recipient: {
-        id: action.newChat.id,
-        profile: {
-          photo: {
-            url: action.newChat.photo || null,
-          },
-          personalInformation: {
-            firstName: action.newChat.firstName,
-            lastName: action.newChat.lastName,
-          },
-        },
-      },
-      messages: [],
-    })
-
-    return {
-      ...state,
-      messages: { ...state.messages, [action.id]: action.value },
-    }
-  } else if (action.type === 'CHANGE_MESSAGES') {
-    return {
-      ...state,
-      messages: { ...state.messages, [action.id]: action.value },
-    }
-  } else if (action.type === 'LOAD') {
-    const messages = {}
-    const discussions = {}
-    action.discussions.forEach((item) => {
-      messages[item.recipient.id] = ''
-      discussions[item.recipient.id] = item
-    })
-
-    return {
-      ...state,
-      discussions: Object.keys(discussions).map((item) => discussions[item]),
-      messages,
-    }
-  }
-
-  return state
-}
-
 const REFETCH_TIMEOUT = 10 * 1000
 
 export const useChat = () => {
-  const { data = {}, refetch }: any = useQuery(query)
-
-  useEffect(() => {
-    const pool = async () => {
-      if (refetch) {
-        try {
-          await refetch()
-        } catch (error) {
-          console.log(error) // eslint-disable-line
-        }
-      }
-
-      setTimeout(() => pool(), REFETCH_TIMEOUT)
-    }
-
-    setTimeout(() => pool(), REFETCH_TIMEOUT)
-  }, [refetch])
+  const { data } = useQuery(query, {
+    pollInterval: REFETCH_TIMEOUT,
+  })
 
   const [state, dispatch] = useReducer(reducer, initialState)
 
   useEffect(() => {
-    if (data.me) {
+    if (data?.me) {
       dispatch({ type: 'LOAD', discussions: data.me.discussions })
     }
-  }, [data.me])
+  }, [data?.me])
 
-  const onChangeMessage = useCallback(
-    (value, id) => dispatch({ type: 'CHANGE_MESSAGES', id, value }),
-    []
-  )
+  const onChangeMessage = useCallback((value: string, id: string) => {
+    dispatch({ type: 'CHANGE_MESSAGES', id, value })
+  }, [])
 
-  function onAddChat(value) {
-    if (value.id && !Object.keys(state.messages).includes(value.id)) {
-      dispatch({ type: 'ADD', newChat: value })
-    }
-  }
+  const onAddChat = useCallback((chat: ActiveChat) => {
+    if (chat.id) dispatch({ type: 'ADD', chat: { ...chat, id: chat.id } })
+  }, [])
 
-  const [saveMessage, { data: messageData, loading }] = useMutation<any>(mutation)
+  const [saveMessage, { data: messageData, loading }] = useMutation(mutation)
 
-  const onSave = (recipientId) => {
+  const onSave = (recipientId: string) => {
+    if (loading || !Object.hasOwn(state.messages, recipientId)) return
+
+    const message = state.messages[recipientId]
+    if (!message.trim()) return
+
     saveMessage({
-      variables: {
-        input: {
-          recipientId,
-          message: state.messages[recipientId],
-        },
-      },
+      variables: { input: { recipientId, message } },
       refetchQueries: ['Me'],
+      onCompleted: (response) => {
+        if (response.addDiscussionMessage?.result?.id) {
+          dispatch({ type: 'MESSAGE_SENT', id: recipientId, value: message })
+        }
+      },
+    }).catch((error: unknown) => {
+      window.reportError(error)
     })
   }
 
-  const responseMessage = messageData && messageData.addDiscussionMessage
+  const responseMessage = messageData?.addDiscussionMessage
 
-  const errors = (responseMessage && responseMessage.errors) || {}
+  const errors = responseMessage?.errors || {}
 
   return {
-    ...state,
+    discussions: state.discussions,
+    messages: state.messages,
     loading,
     errors,
     onChangeMessage,

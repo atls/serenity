@@ -1,38 +1,35 @@
-import { Injectable }    from '@nestjs/common'
-import { OnModuleInit }  from '@nestjs/common'
-import { map }           from 'rxjs'
+import type { ClientGrpc } from '@nestjs/microservices'
+import type { identity }   from '@protos/interfaces'
 
-import { ResolveField }  from '@nestjs/graphql'
-import { Resolver }      from '@nestjs/graphql'
-import { Root }          from '@nestjs/graphql'
-import { Client }        from '@nestjs/microservices'
-import { ClientGrpc }    from '@nestjs/microservices'
-import { clientOptions } from '@protos/collaboration'
-import { collaboration } from '@protos/interfaces'
+import { Injectable }      from '@nestjs/common'
+import { OnModuleInit }    from '@nestjs/common'
+import { ResolveField }    from '@nestjs/graphql'
+import { Resolver }        from '@nestjs/graphql'
+import { Root }            from '@nestjs/graphql'
+import { Client }          from '@nestjs/microservices'
+import { map }             from 'rxjs'
 
-import { User }          from '../types/index.js'
+import { clientOptions }   from '@protos/collaboration'
+import { collaboration }   from '@protos/interfaces'
+
+import { User }            from '../types/index.js'
 
 @Injectable()
-@Resolver((of) => User)
+@Resolver(() => User)
 export class DiscussionsResolver implements OnModuleInit {
   @Client(clientOptions)
   private readonly client: ClientGrpc
 
   private collaborationService: collaboration.CollaborationService
 
-  onModuleInit() {
-    this.collaborationService =
-      this.client.getService<collaboration.CollaborationService>('CollaborationService')
-  }
-
   @ResolveField()
   discussions(
     @Root()
-    user: any
+    user: identity.User & { id: string }
   ) {
-    const filters: any = {}
+    const filters: collaboration.DiscussionsFilter = {}
 
-    if (user.profile.type === 'specialist') {
+    if (user.profile?.type === 'specialist') {
       filters.specialistId = [user.id]
     } else {
       filters.customerId = [user.id]
@@ -40,6 +37,11 @@ export class DiscussionsResolver implements OnModuleInit {
 
     return this.collaborationService
       .getChatDiscussions({ filters })
-      .pipe(map((data: any) => data.rows))
+      .pipe(map((data) => data.rows ?? []))
+  }
+
+  onModuleInit() {
+    this.collaborationService =
+      this.client.getService<collaboration.CollaborationService>('CollaborationService')
   }
 }

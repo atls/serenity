@@ -1,21 +1,22 @@
-import { MapValidationErrorsInterceptor } from '@atls/nestjs-map-errors-interceptor'
-import { Controller }                     from '@nestjs/common'
-import { UseInterceptors }                from '@nestjs/common'
-import { UsePipes }                       from '@nestjs/common'
-import { ValidationPipe }                 from '@nestjs/common'
+import { Controller }                from '@nestjs/common'
+import { Inject }                    from '@nestjs/common'
+import { UseFilters }                from '@nestjs/common'
+import { UsePipes }                  from '@nestjs/common'
+import { GrpcMethod }                from '@nestjs/microservices'
 
-import { GrpcMethod }                     from '@nestjs/microservices'
-import { CreatePortfolioCommand }         from '@portfolio/application'
-import { PortfolioService }               from '@portfolio/application'
-import { UpdatePortfolioCommand }         from '@portfolio/application'
+import { CreatePortfolioCommand }    from '@portfolio/application'
+import { PortfolioService }          from '@portfolio/application'
+import { UpdatePortfolioCommand }    from '@portfolio/application'
+import { GrpcFieldValidationFilter } from '@protos/common/grpc-validation'
+import { grpcFieldValidation }       from '@protos/common/grpc-validation'
 
 @Controller()
-@UseInterceptors(MapValidationErrorsInterceptor)
+@UseFilters(GrpcFieldValidationFilter)
 export class PortfolioController {
-  constructor(private readonly portfolioService: PortfolioService) {}
+  constructor(@Inject(PortfolioService) private readonly portfolioService: PortfolioService) {}
 
   @GrpcMethod('PortfolioService', 'createPortfolio')
-  @UsePipes(new ValidationPipe({ transform: true }))
+  @UsePipes(grpcFieldValidation)
   async createPortfolio(request: CreatePortfolioCommand) {
     const result = await this.portfolioService.create(request)
 
@@ -25,7 +26,7 @@ export class PortfolioController {
   }
 
   @GrpcMethod('PortfolioService', 'updatePortfolio')
-  @UsePipes(new ValidationPipe({ transform: true }))
+  @UsePipes(grpcFieldValidation)
   async updatePortfolio(request: UpdatePortfolioCommand) {
     const result = await this.portfolioService.update(request)
 

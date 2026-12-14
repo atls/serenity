@@ -12,5 +12,5 @@ export class CategoryGroup {
   name: string
 
   @Field((type) => [Category])
-  children: Category[]
+  children: Array<Category>
 }

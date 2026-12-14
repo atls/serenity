@@ -1,10 +1,11 @@
-import { styleFn }     from 'styled-system'
-import { switchProp }  from 'styled-tools'
+import type { ReactNode }   from 'react'
+import type { styleFn }     from 'styled-system'
 
-import styled          from '@emotion/styled'
+import type { PrefixProps } from './types.js'
+import type { SuffixProps } from './types.js'
 
-import { PrefixProps } from './types.js'
-import { SuffixProps } from './types.js'
+import styled               from '@emotion/styled'
+import { switchProp }       from 'styled-tools'
 
 const base: styleFn = () => ({
   position: 'absolute',
@@ -30,7 +31,13 @@ const size = switchProp('size', () => ({
   },
 }))
 
-const offset: styleFn = switchProp('size', ({ prefix, suffix }: any) => ({
+const offset: styleFn = switchProp('size', ({
+  prefix,
+  suffix,
+}: {
+  prefix?: ReactNode
+  suffix?: ReactNode
+}) => ({
   normal: {
     paddingLeft: prefix ? 56 : null,
     paddingRight: suffix ? 56 : null,

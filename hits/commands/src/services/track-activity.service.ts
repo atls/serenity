@@ -1,34 +1,22 @@
-import { Injectable }       from '@nestjs/common'
-import { Repository }       from 'typeorm'
+import { MikroORM }   from '@mikro-orm/core'
+import { Inject }     from '@nestjs/common'
+import { Injectable } from '@nestjs/common'
+import { Logger }     from '@nestjs/common'
 
-import { Activity }         from '@hits/persistence'
-import { InjectRepository } from '@nestjs/typeorm'
+import { Activity }   from '@hits/persistence'
 
 @Injectable()
 export class TrackActivityService {
-  constructor(
-    @InjectRepository(Activity)
-    private readonly activityRepository: Repository<Activity>
-  ) {}
+  private readonly logger = new Logger(TrackActivityService.name)
 
-  async track(id: string): Promise<any> {
+  constructor(@Inject(MikroORM) private readonly orm: MikroORM) {}
+
+  async track(id: string) {
     try {
-      let activity = await this.activityRepository.findOne(id)
-
-      if (!activity) {
-        activity = this.activityRepository.create({
-          id,
-        })
-      }
-
-      activity.last = Date.now()
-
-      await this.activityRepository.save(activity)
-
-      return activity
-    } catch (error) {
-      console.log(error) // eslint-disable-line
-
+      const row = await this.orm.em.fork().upsert(Activity, { id, last: new Date() })
+      return { id: row.id, last: row.last.getTime() }
+    } catch {
+      this.logger.error('Could not record activity')
       return null
     }
   }

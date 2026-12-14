@@ -1,0 +1,118 @@
+import 'reflect-metadata'
+
+import assert         from 'node:assert/strict'
+import { execFile }   from 'node:child_process'
+import { randomUUID } from 'node:crypto'
+import { mkdtemp }    from 'node:fs/promises'
+import { mkdir }      from 'node:fs/promises'
+import { rm }         from 'node:fs/promises'
+import { tmpdir }     from 'node:os'
+import { join }       from 'node:path'
+import { it }         from 'node:test'
+import { promisify }  from 'node:util'
+
+import { Test }       from '@nestjs/testing'
+
+const run = promisify(execFile)
+
+it('preserves legacy image lists and combines portfolio and owner filters', async (t) => {
+  const bindir = (await run('pg_config', ['--bindir'], { encoding: 'utf8' })).stdout.trim()
+  const root = await mkdtemp(join(tmpdir(), 'portfolio-'))
+  t.after(async () => rm(root, { force: true, recursive: true }))
+  const data = join(root, 'pg')
+  const socket = join(root, 'socket')
+  await mkdir(socket)
+  const user = 'portfolio_test'
+  const database = 'portfolio_test'
+  await run(join(bindir, 'initdb'), ['-D', data, '-U', user, '-A', 'trust', '--no-locale'])
+  await run(join(bindir, 'pg_ctl'), [
+    '-D',
+    data,
+    '-l',
+    join(root, 'postgres.log'),
+    '-o',
+    `-k ${socket} -c listen_addresses=''`,
+    '-w',
+    'start',
+  ])
+  try {
+    Object.assign(process.env, {
+      DB_HOST: socket,
+      DB_PORT: '5432',
+      DB_NAME: database,
+      DB_USERNAME: user,
+    })
+    const { ApplicationModule, PortfolioService, PortfolioQueriesService } =
+      await import('../../src/index.js')
+    const { MikroORM } = await import('@mikro-orm/core')
+    const connection = ['-h', socket, '-U', user]
+    const sql = async (query: string) =>
+      (
+        await run(
+          join(bindir, 'psql'),
+          ['-XAt', '-v', 'ON_ERROR_STOP=1', ...connection, '-d', database, '-c', query],
+          { encoding: 'utf8' }
+        )
+      ).stdout.trim()
+    const id = '11111111-1111-4111-8111-111111111111'
+    const owner = '22222222-2222-4222-8222-222222222222'
+    const verifyStorage = async (existing: boolean) => {
+      await run(join(bindir, 'createdb'), [...connection, database])
+      if (existing) {
+        await sql(`create table portfolio(id uuid primary key, version integer not null default 0,
+          "userId" varchar not null, name varchar not null, images text,
+          "createdAt" timestamp not null default now(), "updatedAt" timestamp not null default now());
+          insert into portfolio(id,version,"userId",name,images) values
+          ('11111111-1111-4111-8111-111111111111',7,'22222222-2222-4222-8222-222222222222','Legacy','a,b'),
+          ('33333333-3333-4333-8333-333333333333',0,'other','No images',null)`)
+      }
+      const app = await Test.createTestingModule({ imports: [ApplicationModule] }).compile()
+      try {
+        await app.init()
+        await app.get(MikroORM).migrator.up()
+        const writes = app.get(PortfolioService)
+        const reads = app.get(PortfolioQueriesService)
+        if (!existing) {
+          assert.deepEqual((await reads.findAll()).rows, [])
+          await writes.create({ id, userId: owner, name: 'New', images: ['a', 'b'] })
+        } else {
+          assert.equal((await reads.findAll({ userId: ['other'] })).rows[0].images, null)
+        }
+        assert.deepEqual((await reads.findAll({ id: [id], userId: [owner] })).rows[0].images, [
+          'a',
+          'b',
+        ])
+        assert.deepEqual((await reads.findAll({ id: [id], userId: ['other'] })).rows, [])
+        const updated = await writes.update({
+          id,
+          userId: owner,
+          name: 'Renamed',
+          images: ['z', 'x', 'z'],
+        })
+        assert.equal(updated.version, existing ? 8 : 2)
+        assert.equal(updated.userId, owner)
+        assert.equal(
+          await sql("select images from portfolio where id='11111111-1111-4111-8111-111111111111'"),
+          'z,x,z'
+        )
+        const result = await reads.findAll({ id: [id] })
+        assert.deepEqual(result.rows[0].images, ['z', 'x', 'z'])
+        assert.equal(result.pageInfo.hasNext, false)
+        await writes.update({ id, userId: owner, name: 'Empty', images: [] })
+        assert.deepEqual((await reads.findAll({ id: [id] })).rows[0].images, [])
+        await assert.rejects(
+          writes.update({ id: randomUUID(), userId: owner, name: 'Missing', images: [] }),
+          { name: 'PortfolioEntityNotFoundError' }
+        )
+        assert.equal(await sql('select count(*) from portfolio_mikro_orm_migrations'), '1')
+      } finally {
+        await app.close()
+      }
+      await run(join(bindir, 'dropdb'), [...connection, database])
+    }
+    await verifyStorage(false)
+    await verifyStorage(true)
+  } finally {
+    await run(join(bindir, 'pg_ctl'), ['-D', data, '-m', 'fast', '-w', 'stop'])
+  }
+})

@@ -1,20 +1,16 @@
-import { Injectable }                         from '@nestjs/common'
-import { Transporter as NodemailerTransport } from 'nodemailer'
-import { createTransport }                    from 'nodemailer'
+import type { SendMailOptions } from 'nodemailer'
+
+import { Injectable }           from '@nestjs/common'
 
 @Injectable()
 export class Transport {
-  private transport: NodemailerTransport
-
   constructor(
     private readonly sender: string,
-    private readonly options: any
-  ) {
-    this.transport = createTransport(options)
-  }
+    private readonly sendMail: (options: SendMailOptions) => Promise<void>
+  ) {}
 
-  send(to, subject, html, text) {
-    return this.transport.sendMail({
+  async send(to: string, subject: string, html: string, text: string): Promise<void> {
+    await this.sendMail({
       to,
       subject,
       from: this.sender,

@@ -1,12 +1,15 @@
-import React         from 'react'
+import type { HomeBuildingWorksheetValue } from '@fragments/home-building-worksheet'
+import type { IntlShape }                  from 'react-intl'
 
-import { Column }    from '@ui/layout'
-import { Layout }    from '@ui/layout'
-import { Row }       from '@ui/layout'
-import { Text }      from '@ui/text'
-import messages      from '@fragments/home-building-worksheet/src/messages'
+import React                               from 'react'
 
-import { CheckItem } from './CheckItem.js'
+import { Column }                          from '@ui/layout'
+import { Layout }                          from '@ui/layout'
+import { Row }                             from '@ui/layout'
+import { Text }                            from '@ui/text'
+import messages                            from '@fragments/home-building-worksheet/messages'
+
+import { CheckItem }                       from './CheckItem.js'
 
 export const HomeBuilding = ({
   intl,
@@ -17,7 +20,7 @@ export const HomeBuilding = ({
   floorsNumber,
   projectStage,
   requireAdditionally,
-}) => (
+}: HomeBuildingWorksheetValue & { intl: IntlShape }) => (
   <Column>
     <Layout>
       {houseType.id && (

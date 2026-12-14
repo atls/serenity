@@ -1,90 +1,90 @@
 import { defineMessages } from 'react-intl'
 
-import { name }           from '../package.json'
+import metadata from '../package.json' with { type: 'json' }
 
 export default defineMessages({
   houseType: {
-    id: `${name}.house_type`,
+    id: `${metadata.name}.house_type`,
     defaultMessage: 'Тип дома:',
   },
   houseTypePlaceholder: {
-    id: `${name}.house_type_placeholder`,
+    id: `${metadata.name}.house_type_placeholder`,
     defaultMessage: 'Выберите',
   },
   foundationType: {
-    id: `${name}.foundation_type`,
+    id: `${metadata.name}.foundation_type`,
     defaultMessage: 'Тип фундамента:',
   },
   foundationTypePlaceholder: {
-    id: `${name}.foundation_type_placeholder`,
+    id: `${metadata.name}.foundation_type_placeholder`,
     defaultMessage: 'Выберите',
   },
   roofingType: {
-    id: `${name}.roofing_type`,
+    id: `${metadata.name}.roofing_type`,
     defaultMessage: 'Вид кровельного материала:',
   },
   roofingTypePlaceholder: {
-    id: `${name}.roofing_type_placeholder`,
+    id: `${metadata.name}.roofing_type_placeholder`,
     defaultMessage: 'Выберите',
   },
   houseArea: {
-    id: `${name}.house_area`,
+    id: `${metadata.name}.house_area`,
     defaultMessage: 'Площадь дома',
   },
   houseAreaPlaceholder: {
-    id: `${name}.house_area_placeholder`,
+    id: `${metadata.name}.house_area_placeholder`,
     defaultMessage: 'Введите',
   },
   squareMeter: {
-    id: `${name}.square_meter`,
+    id: `${metadata.name}.square_meter`,
     defaultMessage: 'м2',
   },
   floorsNumber: {
-    id: `${name}.floors_number`,
+    id: `${metadata.name}.floors_number`,
     defaultMessage: 'Кол-во этажей',
   },
   floorsNumberPlaceholder: {
-    id: `${name}.floors_number_placeholder`,
+    id: `${metadata.name}.floors_number_placeholder`,
     defaultMessage: 'Выберите',
   },
   projectStage: {
-    id: `${name}.project_stage`,
+    id: `${metadata.name}.project_stage`,
     defaultMessage: 'На каком этапе находится проект?',
   },
   planning: {
-    id: `${name}.planning`,
+    id: `${metadata.name}.planning`,
     defaultMessage: 'Планирование',
   },
   budgeting: {
-    id: `${name}.budgeting`,
+    id: `${metadata.name}.budgeting`,
     defaultMessage: 'Составление бюджета',
   },
   executorSearching: {
-    id: `${name}.executor_searching`,
+    id: `${metadata.name}.executor_searching`,
     defaultMessage: 'Поиск исполнителя',
   },
   requireAdditionally: {
-    id: `${name}.require_additionally`,
+    id: `${metadata.name}.require_additionally`,
     defaultMessage: 'Дополнительно потребуется:',
   },
   purchaseMaterials: {
-    id: `${name}.purchase_materials`,
+    id: `${metadata.name}.purchase_materials`,
     defaultMessage: 'Закупка материалов',
   },
   unloadingAndLifting: {
-    id: `${name}.unloading_and_lifting`,
+    id: `${metadata.name}.unloading_and_lifting`,
     defaultMessage: 'Разгрузка и подъем материалов',
   },
   dismantling: {
-    id: `${name}.dismantling`,
+    id: `${metadata.name}.dismantling`,
     defaultMessage: 'Демонтаж',
   },
   garbageRemoval: {
-    id: `${name}.garbage_removal`,
+    id: `${metadata.name}.garbage_removal`,
     defaultMessage: 'Вывоз мусора',
   },
   cleaning: {
-    id: `${name}.cleaning`,
+    id: `${metadata.name}.cleaning`,
     defaultMessage: 'Уборка после ремонта',
   },
 })

@@ -1,26 +1,26 @@
-import { useEffect }         from 'react'
-import { useRef }            from 'react'
-import { useState }          from 'react'
-import { useSwipeable }      from 'react-swipeable'
-import { ifProp }            from 'styled-tools'
-import React                 from 'react'
+import type { SwipeEventData }         from 'react-swipeable'
+import type { theme as serenityTheme } from '@ui/theme'
 
-import { ArrowBackwardIcon } from '@ui/icons'
-import { ArrowForwardIcon }  from '@ui/icons'
-import { CloseIcon }         from '@ui/icons'
-import { Modal }             from '@ui/modal'
-import { contentWidth }      from '@ui/utils'
-import { useWindowSize }     from '@ui/utils'
-import styled                from '@emotion/styled'
+import styled                          from '@emotion/styled'
+import { useEffect }                   from 'react'
+import { useRef }                      from 'react'
+import { useState }                    from 'react'
+import { useSwipeable }                from 'react-swipeable'
+import React                           from 'react'
 
-import { CloseButton }       from './Buttons.js'
-import { SlideButton }       from './Buttons.js'
+import { ArrowBackwardIcon }           from '@ui/icons'
+import { ArrowForwardIcon }            from '@ui/icons'
+import { CloseIcon }                   from '@ui/icons'
+import { Modal }                       from '@ui/modal'
+import { contentWidth }                from '@ui/utils'
+import { useWindowSize }               from '@ui/utils'
+
+import { CloseButton }                 from './Buttons.js'
+import { SlideButton }                 from './Buttons.js'
 
 interface GalleryProps {
   transition: boolean
 }
-
-const transition = ifProp('transition', { transition: '0.3s' })
 
 const Container = styled.div({
   display: 'flex',
@@ -55,7 +55,6 @@ const Screen = styled.div({
   maxHeight: '100%',
 })
 
-// @ts-ignore
 const StyledGallery = styled.div<GalleryProps>(
   {
     position: 'relative',
@@ -63,7 +62,7 @@ const StyledGallery = styled.div<GalleryProps>(
     flexDirection: 'row',
     height: 'auto',
   },
-  transition
+  ({ transition }) => (transition ? { transition: '0.3s' } : undefined)
 )
 
 const Image = styled.img({
@@ -89,16 +88,16 @@ const ImageContainer = styled.div({
   },
 })
 
-const Name = styled.span(({ theme }: any) => ({
-  fontFamily: theme.fonts.primary,
-  fontSize: theme.fontSizes.regular,
-  fontWeight: theme.fontWeights.medium,
-  lineHeight: theme.lineHeights.extra,
-  color: theme.colors.white,
+const Name = styled.span(({ theme }) => ({
+  fontFamily: (theme as typeof serenityTheme).fonts.primary,
+  fontSize: (theme as typeof serenityTheme).fontSizes.regular,
+  fontWeight: (theme as typeof serenityTheme).fontWeights.medium,
+  lineHeight: (theme as typeof serenityTheme).lineHeights.extra,
+  color: (theme as typeof serenityTheme).colors.white,
   marginBottom: 20,
   paddingRight: 20,
   paddingLeft: 20,
-  textAlign: 'center',
+  textAlign: 'center' as const,
   '@media screen and (min-width: 40em)': {
     marginBottom: 40,
     paddingRight: 40,
@@ -106,18 +105,26 @@ const Name = styled.span(({ theme }: any) => ({
   },
 }))
 
-export const BaseGallery = ({ images, name = '', onClose }) => {
+interface GalleryContentProps {
+  images: ReadonlyArray<{ id: number | string; url: string }>
+  name?: string
+  onClose: () => void
+}
+
+export const BaseGallery = ({ images, name = '', onClose }: GalleryContentProps) => {
   const [enableTransition, setEnableTransition] = useState(true)
   const [innerWidth, setInnerWidth] = useState(0)
   const [fullWidth, setFullWidth] = useState(0)
   const [buttonLeftDisabled, setButtonLeftDisabled] = useState(true)
   const [buttonRightDisabled, setButtonRightDisabled] = useState(images.length <= 1)
   const [left, setLeft] = useState(0)
-  const containerNode = useRef(null)
-  const screenNode = useRef(null)
+  const swipeStartLeft = useRef(0)
+  const containerNode = useRef<HTMLDivElement>(null)
+  const screenNode = useRef<HTMLDivElement>(null)
   const { innerWidth: widthWindow } = useWindowSize()
 
   const setWidth = () => {
+    if (!containerNode.current || !screenNode.current) return
     setInnerWidth(contentWidth(containerNode.current))
     setFullWidth(contentWidth(screenNode.current))
   }
@@ -128,35 +135,27 @@ export const BaseGallery = ({ images, name = '', onClose }) => {
 
   useEffect(() => {
     window.addEventListener('resize', setWidth)
-    return () => window.removeEventListener('resize', setWidth)
+    return () => {
+      window.removeEventListener('resize', setWidth)
+    }
   }, [])
 
-  const swiping = (data) => {
+  const swiping = (data: SwipeEventData) => {
     if (innerWidth >= fullWidth) {
       return
     }
-    let newLeft = 0
-    newLeft = data.event.movementX * 2 + left
+    if (data.first) swipeStartLeft.current = left
 
-    if (newLeft >= -5) {
-      setButtonLeftDisabled(true)
-    } else {
-      setButtonLeftDisabled(false)
-    }
+    const minLeft = innerWidth - fullWidth
+    const newLeft = Math.min(0, Math.max(minLeft, swipeStartLeft.current + data.deltaX * 2))
 
-    if (fullWidth <= innerWidth - newLeft + 5) {
-      setButtonRightDisabled(true)
-    } else {
-      setButtonRightDisabled(false)
-    }
-
-    if (newLeft >= 2 || fullWidth <= innerWidth - newLeft - 2) return
-
-    setLeft(data.event.movementX * 2 + left)
+    setButtonLeftDisabled(newLeft >= -5)
+    setButtonRightDisabled(newLeft <= minLeft + 5)
+    setLeft(newLeft)
     setEnableTransition(false)
   }
 
-  const handleClick = (direction) => {
+  const handleClick = (direction: 'left' | 'right') => {
     setEnableTransition(true)
     let newLeft = 0
     if (direction === 'left') {
@@ -191,8 +190,12 @@ export const BaseGallery = ({ images, name = '', onClose }) => {
     setLeft(newLeft)
   }
 
-  const handlers = useSwipeable({
-    onSwiping: (data) => ((widthWindow as any) >= 640 ? {} : swiping(data)),
+  const { ref: swipeRef, ...handlers } = useSwipeable({
+    onSwiping: (data) => {
+      if ((widthWindow ?? 0) < 640) {
+        swiping(data)
+      }
+    },
     preventDefaultTouchmoveEvent: true,
     trackMouse: true,
     trackTouch: true,
@@ -203,16 +206,21 @@ export const BaseGallery = ({ images, name = '', onClose }) => {
     <Container>
       <GalleryContainer>
         <SlideButton
-          onClick={() => handleClick('left')}
           disabled={buttonLeftDisabled}
           direction='left'
+          onClick={() => {
+            handleClick('left')
+          }}
         >
           <ArrowBackwardIcon width={24} height={24} color='#FFF' />
         </SlideButton>
         <Screen ref={containerNode}>
           <StyledGallery
             {...handlers}
-            ref={screenNode}
+            ref={(node) => {
+              screenNode.current = node
+              swipeRef(node)
+            }}
             style={{ left }}
             transition={enableTransition}
           >
@@ -224,9 +232,11 @@ export const BaseGallery = ({ images, name = '', onClose }) => {
           </StyledGallery>
         </Screen>
         <SlideButton
-          onClick={() => handleClick('right')}
           disabled={buttonRightDisabled}
           direction='right'
+          onClick={() => {
+            handleClick('right')
+          }}
         >
           <ArrowForwardIcon width={24} height={24} color='#FFF' />
         </SlideButton>
@@ -239,7 +249,12 @@ export const BaseGallery = ({ images, name = '', onClose }) => {
   )
 }
 
-export const Gallery = ({ images, name, visible, onClose }) => (
+export const Gallery = ({
+  images,
+  name,
+  visible,
+  onClose,
+}: GalleryContentProps & { visible: boolean }) => (
   <Modal visible={visible} onClose={onClose}>
     <BaseGallery images={images} name={name} onClose={onClose} />
   </Modal>

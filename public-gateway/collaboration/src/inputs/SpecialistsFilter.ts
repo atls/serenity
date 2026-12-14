@@ -5,5 +5,5 @@ import { InputType } from '@nestjs/graphql'
 @InputType()
 export class SpecialistsFilter {
   @Field((type) => [ID], { nullable: true })
-  id: string[]
+  id: Array<string>
 }

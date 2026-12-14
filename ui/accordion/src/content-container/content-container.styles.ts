@@ -1,4 +1,4 @@
-import { CSSObject } from '@emotion/css'
+import type { CSSObject } from '@emotion/css'
 
 export const baseStyles: CSSObject = {
   display: 'flex',

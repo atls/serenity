@@ -9,6 +9,6 @@ export class PortfolioUpdated {
     readonly portfolioId: string,
     readonly userId: string,
     readonly name: string,
-    readonly images: string[]
+    readonly images: Array<string>
   ) {}
 }

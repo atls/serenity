@@ -1,19 +1,34 @@
+import { Inject }                   from '@nestjs/common'
 import { Controller }               from '@nestjs/common'
+import { GrpcMethod }               from '@nestjs/microservices'
 
 import { DiscussionQueriesService } from '@collaboration/application'
-import { GrpcMethod }               from '@nestjs/microservices'
 
 @Controller()
 export class DiscussionQueriesController {
-  constructor(private readonly discussionService: DiscussionQueriesService) {}
+  constructor(
+    @Inject(DiscussionQueriesService) private readonly discussionService: DiscussionQueriesService
+  ) {}
 
   @GrpcMethod('CollaborationService', 'getDiscussions')
-  getDiscussions({ filters, pager }) {
+  async getDiscussions({
+    filters,
+    pager,
+  }: {
+    filters?: Parameters<DiscussionQueriesService['findAll']>[1]
+    pager?: Parameters<DiscussionQueriesService['findAll']>[0]
+  }) {
     return this.discussionService.findAll(pager, filters)
   }
 
   @GrpcMethod('CollaborationService', 'getChatDiscussions')
-  getChatDiscussions({ filters, pager }) {
+  async getChatDiscussions({
+    filters,
+    pager,
+  }: {
+    filters?: Parameters<DiscussionQueriesService['findAll']>[1]
+    pager?: Parameters<DiscussionQueriesService['findAll']>[0]
+  }) {
     return this.discussionService.findChatAll(pager, filters)
   }
 }

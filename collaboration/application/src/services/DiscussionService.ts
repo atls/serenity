@@ -1,3 +1,4 @@
+import { Inject }                      from '@nestjs/common'
 import { Injectable }                  from '@nestjs/common'
 
 import { Chat }                        from '@collaboration/domain'
@@ -11,12 +12,13 @@ import { AddDiscussionMessageCommand } from '../commands/index.js'
 @Injectable()
 export class DiscussionService {
   constructor(
-    private readonly messageRepository: MessageEntityRepository,
+    @Inject(MessageEntityRepository) private readonly messageRepository: MessageEntityRepository,
+    @Inject(DiscussionEntityRepository)
     private readonly discussionRepository: DiscussionEntityRepository,
-    private readonly chatRepository: ChatEntityRepository
+    @Inject(ChatEntityRepository) private readonly chatRepository: ChatEntityRepository
   ) {}
 
-  async addMessage(command: AddDiscussionMessageCommand): Promise<any> {
+  async addMessage(command: AddDiscussionMessageCommand) {
     let chat = await this.chatRepository.getByParticipants(command.customerId, command.specialistId)
 
     if (!chat) {

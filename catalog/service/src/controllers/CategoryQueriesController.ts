@@ -1,14 +1,17 @@
 import { Controller }             from '@nestjs/common'
+import { Inject }                 from '@nestjs/common'
+import { GrpcMethod }             from '@nestjs/microservices'
 
 import { CategoryQueriesService } from '@catalog/application'
-import { GrpcMethod }             from '@nestjs/microservices'
 
 @Controller()
 export class CategoryQueriesController {
-  constructor(private readonly categoryService: CategoryQueriesService) {}
+  constructor(
+    @Inject(CategoryQueriesService) private readonly categoryService: CategoryQueriesService
+  ) {}
 
   @GrpcMethod('CatalogService', 'getCategories')
-  getCategories({ filters }) {
+  async getCategories({ filters }: { filters?: { id?: Array<string> } }) {
     return this.categoryService.findAll(filters)
   }
 }

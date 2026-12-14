@@ -11,5 +11,5 @@ export class UpdatePortfolioCommand {
   @MinLength(1)
   name: string
 
-  images: string[]
+  images: Array<string>
 }

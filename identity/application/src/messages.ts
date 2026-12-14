@@ -1,4 +1,6 @@
-import { name } from '../package.json'
+import manifest from '../package.json' with { type: 'json' }
+
+const { name } = manifest
 
 export default {
   notFound: {

@@ -1,74 +1,60 @@
-/* eslint-disable no-underscore-dangle */
-import { Column }           from 'typeorm'
-import { CreateDateColumn } from 'typeorm'
-import { Entity }           from 'typeorm'
-import { JoinColumn }       from 'typeorm'
-import { ManyToOne }        from 'typeorm'
-import { PrimaryColumn }    from 'typeorm'
-import { UpdateDateColumn } from 'typeorm'
+import { EntitySchema } from '@mikro-orm/core'
 
-import { Discussion }       from './Discussion.js'
+import { Discussion }   from './Discussion.js'
 
-@Entity()
 export class Message {
-  @PrimaryColumn('uuid')
-  id: string
+  id!: string
 
-  @Column({ default: 0 })
-  version: number = 0
+  version = 0
 
-  @Column()
-  authorId: string
+  authorId!: string
 
-  @Column('text')
-  content: string
+  content!: string
 
-  @ManyToOne((type) => Discussion)
-  @JoinColumn()
-  discussion: Discussion | string
+  createdAt = new Date()
 
-  @CreateDateColumn()
-  createdAt: Date
+  updatedAt = new Date()
 
-  @UpdateDateColumn()
-  updatedAt: Date
+  discussion!: Discussion | null
 
-  private _discussionId: string
+  sendDate!: Date | null
 
-  set discussionId(discussionId) {
-    if (!this.discussion) {
-      this.discussion = discussionId
-    }
-
-    this._discussionId = discussionId
-  }
+  read = false
 
   get discussionId() {
-    return this._discussionId
+    return this.discussion?.id
   }
-
-  @Column({
-    type: Date,
-    nullable: true,
-    transformer: {
-      from(value: Date): number | null {
-        if (!value) {
-          return null
-        }
-
-        return value.getTime()
-      },
-      to(value: number): Date | null {
-        if (!value) {
-          return null
-        }
-
-        return new Date(value)
-      },
-    },
-  })
-  sendDate: number
-
-  @Column({ default: false })
-  read: boolean = false
 }
+
+export const messageSchema = new EntitySchema<Message>({
+  class: Message,
+  tableName: 'message',
+  properties: {
+    discussionId: { type: 'string', persist: false, getter: true },
+    id: { type: 'uuid', primary: true },
+    version: { type: 'integer', default: 0 },
+    authorId: { type: 'string', columnType: 'character varying', fieldName: 'authorId' },
+    content: { type: 'text' },
+    createdAt: {
+      type: 'datetime',
+      columnType: 'timestamp',
+      fieldName: 'createdAt',
+      defaultRaw: 'now()',
+    },
+    updatedAt: {
+      type: 'datetime',
+      columnType: 'timestamp',
+      fieldName: 'updatedAt',
+      onUpdate: () => new Date(),
+      defaultRaw: 'now()',
+    },
+    discussion: {
+      kind: 'm:1',
+      entity: () => Discussion,
+      fieldName: 'discussionId',
+      nullable: true,
+    },
+    sendDate: { type: 'datetime', columnType: 'timestamp', fieldName: 'sendDate', nullable: true },
+    read: { type: 'boolean', default: false },
+  },
+})

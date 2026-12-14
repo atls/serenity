@@ -11,5 +11,5 @@ export class UpdatePortfolioInput {
   name: string
 
   @Field((type) => [ID])
-  images: string[]
+  images: Array<string>
 }

@@ -1,11 +1,13 @@
+import type { ClientGrpc }  from '@nestjs/microservices'
+
+import { NestDataLoader }   from '@atls/nestjs-dataloader'
 import { Injectable }       from '@nestjs/common'
 import { OnModuleInit }     from '@nestjs/common'
+import { Client }           from '@nestjs/microservices'
+import { firstValueFrom }   from 'rxjs'
 import { map }              from 'rxjs'
 import DataLoader           from 'dataloader'
 
-import { NestDataLoader }   from '@atls/nestjs-dataloader'
-import { Client }           from '@nestjs/microservices'
-import { ClientGrpc }       from '@nestjs/microservices'
 import { clientOptions }    from '@protos/hits'
 import { hits }             from '@protos/interfaces'
 
@@ -22,15 +24,15 @@ export class CounterLoader implements NestDataLoader, OnModuleInit {
     this.hitsService = this.client.getService<hits.HitsService>('HitsService')
   }
 
-  getCounters(ids: string[]) {
-    return this.hitsService
-      .getCounters({ filters: { id: ids } })
-      .pipe(map((data) => orderResultByKey(ids, data.rows, 'id', 0)))
-      .toPromise()
+  async getCounters(ids: Array<string>) {
+    return firstValueFrom(
+      this.hitsService
+        .getCounters({ filters: { id: ids } })
+        .pipe(map((data) => orderResultByKey(ids, data.rows, 'id', 0)))
+    )
   }
 
-  generateDataLoader(): DataLoader<any, any> {
-    // @ts-ignore
-    return new DataLoader<string, hits.Counter[]>(this.getCounters.bind(this))
+  generateDataLoader() {
+    return new DataLoader(async (ids: ReadonlyArray<string>) => this.getCounters([...ids]))
   }
 }

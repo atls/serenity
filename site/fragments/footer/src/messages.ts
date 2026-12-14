@@ -1,10 +1,10 @@
 import { defineMessages } from 'react-intl'
 
-import { name }           from '../package.json'
+import metadata from '../package.json' with { type: 'json' }
 
 export default defineMessages({
   footer: {
-    id: `${name}.footer`,
+    id: `${metadata.name}.footer`,
     defaultMessage: 'footer',
   },
 })

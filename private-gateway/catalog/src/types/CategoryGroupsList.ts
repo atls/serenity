@@ -6,5 +6,5 @@ import { CategoryGroup } from './CategoryGroup.js'
 @ObjectType()
 export class CategoryGroupsList {
   @Field((type) => [CategoryGroup])
-  rows: CategoryGroup[]
+  rows: Array<CategoryGroup>
 }

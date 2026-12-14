@@ -7,7 +7,10 @@ import { Layout }     from '@ui/layout'
 
 import SignupComplete from './registration-complete/index.js'
 
-export const RegistrationCompletePage = ({ accountUrl, siteUrl }: any) => (
+export const RegistrationCompletePage = ({
+  accountUrl,
+  siteUrl,
+}: React.ComponentProps<typeof SignupComplete>) => (
   <Box bg='rgb(159, 159, 159)' height='100vh'>
     <Column>
       <Layout flexGrow={1} />

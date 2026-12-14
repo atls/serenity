@@ -1,23 +1,18 @@
-import { ConnectionOptions } from 'typeorm'
+import { MikroORMConfigModule }    from '@atls/nestjs-mikro-orm-config'
+import { PostgreSqlDriver }        from '@mikro-orm/postgresql'
 
-import { Portfolio }         from './entities/index.js'
-import migrations            from './migrations.js'
+import { Migration20261209000004 } from './migrations/Migration20261209000004.js'
 
-const config: ConnectionOptions = {
-  type: 'postgres',
-  uuidExtension: 'pgcrypto',
-  host: process.env.DB_HOST || 'db',
-  database: process.env.DB_NAME || 'db',
-  username: process.env.DB_USERNAME || 'postgres',
-  password: process.env.DB_PASSWORD || 'password',
-  entities: [Portfolio],
-  migrations,
-  migrationsRun: true,
-  synchronize: false,
-  logging: false,
-  cli: {
-    migrationsDir: 'src/migrations',
-  },
-}
+export const createPortfolioDatabaseConfig = (env: Readonly<Record<string, string | undefined>>) =>
+  MikroORMConfigModule.register({
+    driver: PostgreSqlDriver,
+    host: env.DB_HOST || 'db',
+    port: Number(env.DB_PORT || 5432),
+    database: env.DB_NAME || 'db',
+    username: env.DB_USERNAME || 'postgres',
+    password: env.DB_PASSWORD || 'password',
+    migrationsTableName: 'portfolio_mikro_orm_migrations',
+    migrationsList: { Migration20261209000004 },
+  })
 
-export default config
+export const portfolioDatabaseConfig = createPortfolioDatabaseConfig(process.env)

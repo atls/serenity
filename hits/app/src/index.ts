@@ -1,17 +1,31 @@
-import connectRedis          from 'connect-redis'
+import type { Server }       from 'node:http'
+
+import { Logger }            from '@nestjs/common'
+import { NestFactory }       from '@nestjs/core'
+import { ExpressAdapter }    from '@nestjs/platform-express'
+import { RedisStore }        from 'connect-redis'
+import { createClient }      from 'redis'
 import cookieParser          from 'cookie-parser'
 import session               from 'express-session'
 
-import { NestFactory }       from '@nestjs/core'
-
 import { ApplicationModule } from './module.js'
 
-declare const module: any
-
-const RedisStore = connectRedis(session)
-
 const bootstrap = async () => {
-  const app = await NestFactory.create(ApplicationModule)
+  const logger = new Logger('Hits')
+  const app = await NestFactory.create(ApplicationModule, new ExpressAdapter())
+  const redis = createClient({
+    socket: { host: process.env.REDIS_HOST || 'redis' },
+  })
+
+  redis.on('error', () => {
+    logger.error('Redis session store connection failed')
+  })
+  await redis.connect()
+  app.enableShutdownHooks()
+  const server: Server = app.getHttpServer()
+  server.once('close', () => {
+    if (redis.isOpen) redis.destroy()
+  })
 
   app.enableCors()
 
@@ -23,17 +37,18 @@ const bootstrap = async () => {
       secret: process.env.SESSION_SECRET || 'session-secret',
       saveUninitialized: true,
       store: new RedisStore({
-        host: process.env.REDIS_HOST || 'redis',
+        client: redis,
       }),
     })
   )
 
-  await app.listen(process.env.PORT || 3000)
-
-  if (module.hot) {
-    module.hot.accept()
-    module.hot.dispose(() => app.close())
+  try {
+    await app.listen(Number(process.env.PORT || 3000))
+  } catch (error) {
+    if (redis.isOpen) redis.destroy()
+    await app.close()
+    throw error
   }
 }
 
-bootstrap()
+await bootstrap()

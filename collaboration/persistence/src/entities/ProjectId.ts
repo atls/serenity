@@ -1,18 +1,17 @@
-import { Entity }                 from 'typeorm'
-import { PrimaryGeneratedColumn } from 'typeorm'
+import { EntitySchema } from '@mikro-orm/core'
 
-@Entity()
 export class ProjectId {
-  @PrimaryGeneratedColumn()
-  id: number
+  id!: number
 
-  build() {
-    const length = String(this.id).length // eslint-disable-line
-
-    const fill = Array.apply(0, Array(6 - length))
-      .fill(0)
-      .join('')
-
-    return `P${fill}${this.id}`
+  build(): string {
+    return `P${String(this.id).padStart(6, '0')}`
   }
 }
+
+export const projectIdSchema = new EntitySchema<ProjectId>({
+  class: ProjectId,
+  tableName: 'project_id',
+  properties: {
+    id: { type: 'integer', primary: true, autoincrement: true },
+  },
+})

@@ -1,0 +1,25 @@
+export const resolveReturnTo = (
+  requested: string | undefined,
+  siteUrl: string,
+  accountsUrl: string
+): string => {
+  if (!requested) return siteUrl
+
+  try {
+    const target = new URL(requested, accountsUrl)
+    const siteOrigin = new URL(siteUrl).origin
+    const accountsOrigin = new URL(accountsUrl).origin
+    if (
+      (target.protocol === 'https:' || target.protocol === 'http:') &&
+      !target.username &&
+      !target.password &&
+      (target.origin === siteOrigin || target.origin === accountsOrigin)
+    ) {
+      return target.href
+    }
+  } catch {
+    return siteUrl
+  }
+
+  return siteUrl
+}

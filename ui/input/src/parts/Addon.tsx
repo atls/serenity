@@ -1,12 +1,20 @@
-import { border }     from 'styled-system'
-import { color }      from 'styled-system'
-import { styleFn }    from 'styled-system'
-import { typography } from 'styled-system'
-import { switchProp } from 'styled-tools'
+import type { ComponentProps }         from 'react'
+import type { ComponentRef }           from 'react'
+import type { BorderProps }            from 'styled-system'
+import type { ColorProps }             from 'styled-system'
+import type { TypographyProps }        from 'styled-system'
+import type { theme as serenityTheme } from '@ui/theme'
+import type { styleFn }                from 'styled-system'
 
-import styled         from '@emotion/styled'
+import type { AddonProps }             from './types.js'
 
-import { AddonProps } from './types.js'
+import styled                          from '@emotion/styled'
+import { createElement }               from 'react'
+import { forwardRef }                  from 'react'
+import { border as borderStyles }      from 'styled-system'
+import { color as colorStyles }        from 'styled-system'
+import { typography }                  from 'styled-system'
+import { switchProp }                  from 'styled-tools'
 
 const base: styleFn = () => ({
   display: 'flex',
@@ -14,7 +22,7 @@ const base: styleFn = () => ({
   boxSizing: 'border-box',
 })
 
-const size: styleFn = switchProp('size', ({ theme }: any) => ({
+const size: styleFn = switchProp('size', ({ theme }: { theme: typeof serenityTheme }) => ({
   normal: {
     fontSize: theme.fontSizes.tiny,
     paddingRight: 20,
@@ -35,7 +43,7 @@ const size: styleFn = switchProp('size', ({ theme }: any) => ({
   },
 }))
 
-const position: styleFn = switchProp('position', () => ({
+const positionStyles: styleFn = switchProp('position', () => ({
   before: {
     borderBottomRightRadius: 0,
     borderTopRightRadius: 0,
@@ -48,19 +56,38 @@ const position: styleFn = switchProp('position', () => ({
   },
 }))
 
-const Addon = Object.assign(
-  styled.span<AddonProps | any>(base, typography, border, color, size, position),
-  {
-    defaultProps: {
-      position: 'before',
-      fontFamily: 'primary',
-      fontWeight: 'medium',
-      borderRadius: 'extra',
-      border: 'black',
-      color: 'black',
-      bg: 'white',
-    },
-  }
+const BaseAddon = styled.span<AddonProps & BorderProps & ColorProps & TypographyProps>(
+  base,
+  typography,
+  borderStyles,
+  colorStyles,
+  size,
+  positionStyles
 )
+
+const Addon = forwardRef<ComponentRef<typeof BaseAddon>, ComponentProps<typeof BaseAddon>>((
+  {
+    position = 'before',
+    fontFamily = 'primary',
+    fontWeight = 'medium',
+    borderRadius = 'extra',
+    border = 'black',
+    color = 'black',
+    bg = 'white',
+    ...props
+  },
+  ref
+) =>
+  createElement(BaseAddon, {
+    ...props,
+    position,
+    fontFamily,
+    fontWeight,
+    borderRadius,
+    border,
+    color,
+    bg,
+    ref,
+  }))
 
 export { Addon }

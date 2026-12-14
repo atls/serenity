@@ -1,18 +1,18 @@
 import { defineMessages } from 'react-intl'
 
-import { name }           from '../package.json'
+import metadata from '../package.json' with { type: 'json' }
 
 export default defineMessages({
   resetPassword: {
-    id: `${name}.reset_password`,
+    id: `${metadata.name}.reset_password`,
     defaultMessage: 'Восстановление пароля',
   },
   email: {
-    id: `${name}.email`,
+    id: `${metadata.name}.email`,
     defaultMessage: 'Ваша почта',
   },
   sendMail: {
-    id: `${name}.send_mail`,
+    id: `${metadata.name}.send_mail`,
     defaultMessage: 'Выслать письмо',
   },
 })

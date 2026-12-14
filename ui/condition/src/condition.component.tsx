@@ -1,10 +1,14 @@
 import type { ReactNode } from 'react'
 
+import { Fragment }       from 'react'
+import { createElement }  from 'react'
+
 interface ConditionProps {
   children?: ReactNode
   match: boolean
 }
 
-const Condition = ({ match, children }: ConditionProps) => match && children
+const Condition = ({ match, children }: ConditionProps) =>
+  match ? createElement(Fragment, null, children) : null
 
 export { Condition }

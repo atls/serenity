@@ -15,10 +15,6 @@ export class UpdateProjectCommand {
   @IsNotEmpty()
   name: string
 
-  description: string
-
-  photos: string[]
-
   @IsNotEmpty()
   address: string
 
@@ -27,6 +23,10 @@ export class UpdateProjectCommand {
 
   @Min(0)
   budget: number
+
+  description: string
+
+  photos: Array<string>
 
   legalEntitiesOnly: boolean
 

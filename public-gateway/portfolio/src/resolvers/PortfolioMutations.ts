@@ -1,11 +1,12 @@
+import type { ClientGrpc }         from '@nestjs/microservices'
+
 import { Injectable }              from '@nestjs/common'
 import { OnModuleInit }            from '@nestjs/common'
-
 import { Args }                    from '@nestjs/graphql'
 import { Context }                 from '@nestjs/graphql'
 import { Mutation }                from '@nestjs/graphql'
 import { Client }                  from '@nestjs/microservices'
-import { ClientGrpc }              from '@nestjs/microservices'
+
 import { portfolio }               from '@protos/interfaces'
 import { clientOptions }           from '@protos/portfolio'
 
@@ -20,10 +21,6 @@ export class PortfolioMutations implements OnModuleInit {
   private readonly client: ClientGrpc
 
   private portfolioService: portfolio.PortfolioService
-
-  onModuleInit() {
-    this.portfolioService = this.client.getService<portfolio.PortfolioService>('PortfolioService')
-  }
 
   @Mutation((returns) => CreatePortfolioResponse)
   createPortfolio(
@@ -41,5 +38,9 @@ export class PortfolioMutations implements OnModuleInit {
     @Context('user') userId: string
   ) {
     return this.portfolioService.updatePortfolio({ ...input, userId })
+  }
+
+  onModuleInit() {
+    this.portfolioService = this.client.getService<portfolio.PortfolioService>('PortfolioService')
   }
 }

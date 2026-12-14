@@ -1,7 +1,5 @@
-import { Injectable }     from '@nestjs/common'
-import DataLoader         from 'dataloader'
-
 import { Loader }         from '@atls/nestjs-dataloader'
+import { Injectable }     from '@nestjs/common'
 import { ResolveField }   from '@nestjs/graphql'
 import { Resolver }       from '@nestjs/graphql'
 import { Root }           from '@nestjs/graphql'
@@ -12,24 +10,24 @@ import { UserLoader }     from '../dataloaders/index.js'
 import { ProjectOwner }   from '../types/index.js'
 
 @Injectable()
-@Resolver((of) => ProjectOwner)
+@Resolver(() => ProjectOwner)
 export class ProjectOwnerResolver {
   @ResolveField()
   async profile(
-    @Root() { customerId }: any,
+    @Root() { customerId }: { customerId: string },
     @Loader(UserLoader.name)
-    userLoader: DataLoader<any, any>
+    userLoader: ReturnType<UserLoader['generateDataLoader']>
   ) {
-    const user = await userLoader.load(customerId)
+    const user = customerId ? await userLoader.load(customerId) : undefined
 
-    return user.profile
+    return user?.profile
   }
 
   @ResolveField()
-  member(
-    @Root() { customerId }: any,
+  async member(
+    @Root() { customerId }: { customerId: string },
     @Loader(CustomerLoader.name)
-    customerLoader: DataLoader<any, any>
+    customerLoader: ReturnType<CustomerLoader['generateDataLoader']>
   ) {
     if (!customerId) {
       return null
@@ -39,10 +37,10 @@ export class ProjectOwnerResolver {
   }
 
   @ResolveField()
-  activity(
-    @Root() { customerId }: any,
+  async activity(
+    @Root() { customerId }: { customerId: string },
     @Loader(ActivityLoader.name)
-    activityLoader: DataLoader<any, any>
+    activityLoader: ReturnType<ActivityLoader['generateDataLoader']>
   ) {
     if (!customerId) {
       return null

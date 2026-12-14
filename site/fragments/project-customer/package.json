@@ -6,14 +6,13 @@
   "main": "src/index.tsx",
   "dependencies": {
     "graphql-tag": "^2.10.0",
-    "react": "19.2.7"
+    "react": "19.3.1"
   },
   "devDependencies": {
-    "@apollo/client": "^3.5.8",
-    "@apollo/react-testing": "4.0.0",
-    "@emotion/react": "^11.7.1",
-    "@emotion/styled": "^11.6.0",
-    "@testing-library/react": "9.3.2",
+    "@apollo/client": "4.3.9",
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@types/react": "19.3.3",
     "@ui/avatar": "0.0.1",
     "@ui/divider": "0.0.1",
     "@ui/icons": "0.1.1",
@@ -22,7 +21,8 @@
     "@ui/relative-time": "0.0.1",
     "@ui/text": "0.3.1",
     "@ui/theme": "0.0.5",
-    "react-intl": "^5.24.4"
+    "react-intl": "12.2.3",
+    "rxjs": "7.8.2"
   },
   "peerDependencies": {
     "@apollo/client": "*",

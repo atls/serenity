@@ -1,62 +1,49 @@
-import { withRouter }  from 'next/router'
-import type { ReactNode } from 'react'
-import React           from 'react'
+import type { NextRouter }     from 'next/router.js'
+import type { ComponentProps } from 'react'
 
-import { Link }        from './Link.js'
-import { NavLink }     from './NavLink.js'
-import { SidebarLink } from './SidebarLink.js'
+import { withRouter }          from 'next/router.js'
+import React                   from 'react'
 
-const BaseLink: any = Link
-const BaseNavLink: any = NavLink
-const BaseSidebarLink: any = SidebarLink
+import { Link }                from './Link.js'
+import { NavLink }             from './NavLink.js'
+import { SidebarLink }         from './SidebarLink.js'
 
-interface NextLinkProps {
-  fontWeight?: string | number | string[] | number[]
-  lineHeight?: string | number | string[] | number[]
-  fontSize?: string | number | string[] | number[]
-  color?: string
+type NextLinkProps = Omit<ComponentProps<typeof Link>, 'href' | 'onClick'> & {
   href: string
-  children?: ReactNode
-  router: any
+  router: NextRouter
 }
 
-interface NextSidebarLinkProps {
-  href?: string
-  children?: ReactNode
-  router: any
+type NextSidebarLinkProps = Omit<ComponentProps<'a'>, 'onClick'> & {
+  router: NextRouter
 }
 
 export const NextLink = withRouter(({ router, href, children, ...props }: NextLinkProps) => (
-  <BaseLink
+  <Link
     {...props}
     href={href}
-    onClick={(event) => {
+    onClick={(event: React.MouseEvent<HTMLAnchorElement>) => {
       event.preventDefault()
 
-      if (router) {
-        router.push(href)
-      }
+      router.push(href).catch(reportError)
     }}
   >
     {children}
-  </BaseLink>
+  </Link>
 ))
 
 export const NextNavLink = withRouter(({ router, href, children, ...props }: NextLinkProps) => (
-  <BaseNavLink
+  <NavLink
     {...props}
     href={href}
-    active={router && router.pathname === href}
-    onClick={(event) => {
+    active={router.pathname === href}
+    onClick={(event: React.MouseEvent<HTMLAnchorElement>) => {
       event.preventDefault()
 
-      if (router) {
-        router.push(href)
-      }
+      router.push(href).catch(reportError)
     }}
   >
     {children}
-  </BaseNavLink>
+  </NavLink>
 ))
 
 export const NextSidebarLink = withRouter(({
@@ -65,18 +52,18 @@ export const NextSidebarLink = withRouter(({
   children,
   ...props
 }: NextSidebarLinkProps) => (
-  <BaseSidebarLink
+  <SidebarLink
     {...props}
     href={href}
-    active={router && router.asPath === href}
-    onClick={(event) => {
+    active={router.asPath === href}
+    onClick={(event: React.MouseEvent<HTMLAnchorElement>) => {
       event.preventDefault()
 
-      if (router && href) {
-        router.push(href)
+      if (href) {
+        router.push(href).catch(reportError)
       }
     }}
   >
     {children}
-  </BaseSidebarLink>
+  </SidebarLink>
 ))

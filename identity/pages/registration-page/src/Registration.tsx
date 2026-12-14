@@ -1,4 +1,7 @@
-import { RegistrationFlow }     from '@atls/next-identity-integration'
+import { RegistrationFlow }     from '@atls/next-identity-integration/page-router'
+import { useFlow }              from '@atls/next-identity-integration'
+import { useRouter }            from 'next/router.js'
+import { useEffect }            from 'react'
 import React                    from 'react'
 
 import { ForwardArrowLeftIcon } from '@ui/icons'
@@ -10,8 +13,22 @@ import { Row }                  from '@ui/layout'
 import { Link }                 from '@ui/link'
 import SignUp                   from '@identity/registration-fragment'
 
+function RegistrationFallback() {
+  const { isValid, flow } = useFlow()
+  const router = useRouter()
+  useEffect(() => {
+    if (isValid && !flow?.return_to) {
+      router.push('/profile/settings').catch((error: unknown) => {
+        window.reportError(error)
+      })
+    }
+  }, [isValid, flow, router])
+  return null
+}
+
 export const Registration = () => (
-  <RegistrationFlow>
+  <RegistrationFlow shouldRedirect={false} passEmail={false}>
+    <RegistrationFallback />
     <Box bg='rgb(159, 159, 159)' height='100vh'>
       <Column>
         <Layout flexBasis={12} />

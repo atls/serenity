@@ -1,34 +1,39 @@
+import { defineMessage }  from 'react-intl'
 import { defineMessages } from 'react-intl'
 
-import { name }           from '../package.json'
+import metadata from '../package.json' with { type: 'json' }
 
-export default defineMessages({
+const messages = defineMessages({
   subject: {
-    id: `${name}.subject`,
+    id: `${metadata.name}.subject`,
     defaultMessage: 'Сброс пароля',
   },
-  resetPassword: {
-    id: `${name}.reset_password`,
-    defaultMessage: 'Сброс пароля на {site}',
-  },
-  description: {
-    id: `${name}.description`,
-    defaultMessage: 'Мы получили запрос на восстановление пароля к Вашему аккаунту на {site}',
-  },
   press: {
-    id: `${name}.press`,
+    id: `${metadata.name}.press`,
     defaultMessage: 'Для смены пароля нажмите кнопку ниже:',
   },
   changePassword: {
-    id: `${name}.change_password`,
+    id: `${metadata.name}.change_password`,
     defaultMessage: 'Сменить пароль',
   },
   ignore: {
-    id: `${name}.ignore`,
+    id: `${metadata.name}.ignore`,
     defaultMessage: 'Если вы не создали эту учетную запись, просто проигнорируйте это сообщение.',
   },
   webVersion: {
-    id: `${name}.web_version`,
+    id: `${metadata.name}.web_version`,
     defaultMessage: 'Web-версия',
   },
 })
+
+export default {
+  ...messages,
+  resetPassword: defineMessage<{ site: string }>({
+    id: `${metadata.name}.reset_password`,
+    defaultMessage: 'Сброс пароля на {site}',
+  }),
+  description: defineMessage<{ site: string }>({
+    id: `${metadata.name}.description`,
+    defaultMessage: 'Мы получили запрос на восстановление пароля к Вашему аккаунту на {site}',
+  }),
+}

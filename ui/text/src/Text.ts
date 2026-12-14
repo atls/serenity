@@ -1,18 +1,29 @@
-import { color }      from 'styled-system'
-import { space }      from 'styled-system'
-import { system }     from 'styled-system'
-import { typography } from 'styled-system'
+import type { ComponentProps }  from 'react'
+import type { ColorProps }      from 'styled-system'
+import type { SpaceProps }      from 'styled-system'
+import type { TypographyProps } from 'styled-system'
 
-import styled         from '@emotion/styled'
+import styled                   from '@emotion/styled'
+import { createElement }        from 'react'
+import { forwardRef }           from 'react'
+import { color }                from 'styled-system'
+import { space }                from 'styled-system'
+import { system }               from 'styled-system'
+import { typography }           from 'styled-system'
 
-const textDefaultProps = {
-  fontFamily: 'primary',
-  fontWeight: 'normal',
-  fontSize: 'normal',
-}
+type TextProps = Omit<ColorProps, 'color'> &
+  Omit<TypographyProps, 'fontWeight'> &
+  SpaceProps & {
+    fontWeight?: TypographyProps['fontWeight'] | 'medium' | 'semiBold'
+    color?: ColorProps['color']
+    wordBreak?: string
+    whiteSpace?: string
+    textTransform?: string
+    textOverflow?: string
+    cursor?: string
+  }
 
-export const Text = Object.assign(
-  styled.span(
+const StyledText = styled.span<TextProps>(
   system({
     wordBreak: true,
     whiteSpace: true,
@@ -23,8 +34,13 @@ export const Text = Object.assign(
   color,
   space,
   typography
-  ),
-  {
-    defaultProps: textDefaultProps,
-  }
 )
+
+export const Text = forwardRef<HTMLSpanElement, ComponentProps<typeof StyledText>>((props, ref) =>
+  createElement(StyledText, {
+    ...props,
+    fontFamily: props.fontFamily ?? 'primary',
+    fontWeight: props.fontWeight ?? 'normal',
+    fontSize: props.fontSize ?? 'normal',
+    ref,
+  }))

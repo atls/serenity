@@ -1,17 +1,40 @@
-import { Global }        from '@nestjs/common'
-import { Module }        from '@nestjs/common'
+import type { OnModuleInit }    from '@nestjs/common'
 
-import { TypeOrmModule } from '@nestjs/typeorm'
+import { MikroORMConfig }       from '@atls/nestjs-mikro-orm-config'
+import { MikroORM }             from '@mikro-orm/core'
+import { MikroOrmModule }       from '@mikro-orm/nestjs'
+import { PostgreSqlDriver }     from '@mikro-orm/postgresql'
+import { Inject }               from '@nestjs/common'
+import { Module }               from '@nestjs/common'
 
-import { Sending }       from './entities/index.js'
-import config            from './config.js'
+import { SendingRepository }    from './sending.repository.js'
+import { mailerDatabaseConfig } from './config.js'
+import { sendingSchema }        from './entities/Sending.js'
 
-const feature = TypeOrmModule.forFeature([Sending])
-
-@Global()
 @Module({
-  imports: [feature.module, TypeOrmModule.forRoot(config)],
-  providers: feature.providers,
-  exports: feature.exports,
+  imports: [
+    MikroOrmModule.forRootAsync({
+      driver: PostgreSqlDriver,
+      imports: [mailerDatabaseConfig],
+      inject: [MikroORMConfig],
+      useFactory: (config: MikroORMConfig) => {
+        const options = config.createMikroOrmOptions()
+        return {
+          ...options,
+          entities: [sendingSchema],
+          registerRequestContext: false,
+          migrations: { ...options.migrations, snapshot: false },
+        }
+      },
+    }),
+  ],
+  providers: [SendingRepository],
+  exports: [SendingRepository],
 })
-export class DbModule {}
+export class DbModule implements OnModuleInit {
+  constructor(@Inject(MikroORM) private readonly orm: MikroORM) {}
+
+  async onModuleInit(): Promise<void> {
+    await this.orm.migrator.up()
+  }
+}

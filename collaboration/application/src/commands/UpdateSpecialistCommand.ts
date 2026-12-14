@@ -16,7 +16,7 @@ export class UpdateSpecialistCommand {
 
   description: string
 
-  mainSpecialisation: string[]
+  mainSpecialisation: Array<string>
 
-  additionalSpecialisation: string[]
+  additionalSpecialisation: Array<string>
 }

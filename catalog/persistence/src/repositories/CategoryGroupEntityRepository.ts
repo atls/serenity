@@ -1,67 +1,38 @@
-import { Injectable }                           from '@nestjs/common'
-import { Connection }                           from 'typeorm'
-import { Repository }                           from 'typeorm'
+import { MikroORM }                         from '@mikro-orm/core'
+import { Inject }                           from '@nestjs/common'
+import { Injectable }                       from '@nestjs/common'
 
-import { CategoryGroup as CategoryGroupEntity } from '@catalog/domain'
+import { CategoryGroup as Aggregate }       from '@catalog/domain'
 
-import { CategoryGroup }                        from '../entities/index.js'
-import { DomainEventPublisher }                 from '../events/index.js'
+import { CategoryGroup }                    from '../entities/index.js'
+import { DomainEventPublisher }             from '../events/index.js'
 import { CategoryGroupEntityNotFoundError } from './errors/category-group-entity-not-found.error.js'
 
 @Injectable()
-// @ts-ignore
 export class CategoryGroupEntityRepository {
-  protected readonly repository: Repository<CategoryGroup>
-
   constructor(
-    connection: Connection,
-    private readonly bus: DomainEventPublisher
-  ) {
-    this.repository = connection.getRepository(CategoryGroup)
+    @Inject(MikroORM) private readonly orm: MikroORM,
+    @Inject(DomainEventPublisher) private readonly publisher: DomainEventPublisher
+  ) {}
+
+  async getById(id: string): Promise<Aggregate> {
+    const row = await this.orm.em.fork().findOne(CategoryGroup, { id })
+    if (!row) throw new CategoryGroupEntityNotFoundError(id)
+    return Object.assign(new Aggregate(id), { name: row.name, version: row.version })
   }
 
-  async getById(id: string): Promise<CategoryGroupEntity> {
-    const writeModel = await (this.repository as any).findOne(id)
-
-    if (!writeModel) {
-      throw new CategoryGroupEntityNotFoundError(id)
-    }
-
-    return this.toAggregateRoot(writeModel)
-  }
-
-  async save(aggregateRoot: CategoryGroupEntity): Promise<void> {
-    const events = aggregateRoot.pullDomainEvents?.() || []
-
-    if (aggregateRoot.isDeleted?.()) {
-      await (this.repository as any).delete(aggregateRoot.id)
+  async save(root: Aggregate): Promise<void> {
+    const em = this.orm.em.fork()
+    if (root.isDeleted()) {
+      await em.nativeDelete(CategoryGroup, { id: root.id })
     } else {
-      await this.repository.save(this.toWriteModel(aggregateRoot) as any)
+      const row = (await em.findOne(CategoryGroup, { id: root.id })) ?? new CategoryGroup()
+      Object.assign(row, { id: root.id, name: root.name, version: root.version })
+      await em.persist(row).flush()
     }
-
-    for (const event of events) {
-      await this.bus.publish(event)
-    }
-  }
-
-  private toAggregateRoot(writeModel: CategoryGroup): CategoryGroupEntity {
-    const aggregateRoot = new CategoryGroupEntity(writeModel.id)
-
-    Object.assign(aggregateRoot, writeModel)
-    aggregateRoot.pullDomainEvents?.()
-
-    return aggregateRoot
-  }
-
-  private toWriteModel(aggregateRoot: CategoryGroupEntity): CategoryGroup {
-    const writeModel = this.repository.create() as CategoryGroup
-
-    for (const [key, value] of Object.entries(aggregateRoot)) {
-      if (key !== 'domainEvents' && key !== 'removed') {
-        ;(writeModel as any)[key] = value
-      }
-    }
-
-    return writeModel
+    await root.pullDomainEvents().reduce(async (previous, event) => {
+      await previous
+      await this.publisher.publish(event)
+    }, Promise.resolve())
   }
 }

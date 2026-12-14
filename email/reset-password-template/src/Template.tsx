@@ -1,16 +1,26 @@
-import { Mjml }        from 'mjml-react/dist/src/mjml'
-import { MjmlBody }    from 'mjml-react/dist/src/mjml-body'
-import { MjmlButton }  from 'mjml-react/dist/src/mjml-button'
-import { MjmlColumn }  from 'mjml-react/dist/src/mjml-column'
-import { MjmlHead }    from 'mjml-react/dist/src/mjml-head'
-import { MjmlSection } from 'mjml-react/dist/src/mjml-section'
-import { MjmlText }    from 'mjml-react/dist/src/mjml-text'
-import { MjmlTitle }   from 'mjml-react/dist/src/mjml-title'
-import React           from 'react'
+import type { IntlShape } from 'react-intl'
 
-import messages        from './messages.js'
+import { Mjml }           from '@faire/mjml-react'
+import { MjmlBody }       from '@faire/mjml-react'
+import { MjmlButton }     from '@faire/mjml-react'
+import { MjmlColumn }     from '@faire/mjml-react'
+import { MjmlHead }       from '@faire/mjml-react'
+import { MjmlSection }    from '@faire/mjml-react'
+import { MjmlText }       from '@faire/mjml-react'
+import { MjmlTitle }      from '@faire/mjml-react'
+import React              from 'react'
 
-export const Template = ({ intl, link, webVersionUrl }: any) => (
+import messages           from './messages.js'
+
+export const Template = ({
+  intl,
+  link,
+  webVersionUrl,
+}: {
+  intl: IntlShape
+  link: string
+  webVersionUrl?: string
+}) => (
   <Mjml>
     <MjmlHead>
       <MjmlTitle>{intl.formatMessage(messages.subject)}</MjmlTitle>

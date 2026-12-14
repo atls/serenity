@@ -1,43 +1,58 @@
-import { WithUser as BaseWithUser }       from '@atls/react-user'
-import { WithoutUser as BaseWithoutUser } from '@atls/react-user'
 import type { ComponentType }             from 'react'
 import type { PropsWithChildren }         from 'react'
+import type { IntlShape }                 from 'react-intl'
+
+import type { ReplyFragmentProps }        from './reply.interfaces.js'
+import type { useCreate }                 from './useCreate.js'
+
+import { WithUser as BaseWithUser }       from '@atls/react-user'
+import { WithoutUser as BaseWithoutUser } from '@atls/react-user'
 import React                              from 'react'
 
-import { Avatar }            from '@ui/avatar'
-import { Button }            from '@ui/button'
-import { Divider }           from '@ui/divider'
-import { StarIcon }          from '@ui/icons'
-import { ThumbUpIcon }       from '@ui/icons'
-import { Input }             from '@ui/input'
-import { Textarea }          from '@ui/input'
-import { Box }               from '@ui/layout'
-import { Column }            from '@ui/layout'
-import { Layout }            from '@ui/layout'
-import { Row }               from '@ui/layout'
-import { Link }              from '@ui/link'
-import { SidebarLink }       from '@ui/link'
-import { Option }            from '@ui/select'
-import { Select }            from '@ui/select'
-import { Text }              from '@ui/text'
-import ChooseSpecialistModal from '@fragments/choose-specialist-modal'
+import { Avatar }                         from '@ui/avatar'
+import { Button }                         from '@ui/button'
+import { Divider }                        from '@ui/divider'
+import { StarIcon }                       from '@ui/icons'
+import { ThumbUpIcon }                    from '@ui/icons'
+import { Input }                          from '@ui/input'
+import { Textarea }                       from '@ui/input'
+import { Box }                            from '@ui/layout'
+import { Column }                         from '@ui/layout'
+import { Layout }                         from '@ui/layout'
+import { Row }                            from '@ui/layout'
+import { Link }                           from '@ui/link'
+import { SidebarLink }                    from '@ui/link'
+import { Option }                         from '@ui/select'
+import { Select }                         from '@ui/select'
+import { Text }                           from '@ui/text'
+import ChooseSpecialistModal              from '@fragments/choose-specialist-modal'
 
-import messages              from './messages.js'
+import messages                           from './messages.js'
 
 const WithUser = BaseWithUser as ComponentType<PropsWithChildren>
 const WithoutUser = BaseWithoutUser as ComponentType<PropsWithChildren>
+
+type ViewProps = Partial<ReturnType<typeof useCreate>> &
+  Pick<ReplyFragmentProps, 'ownerName' | 'profile' | 'status'> & {
+    intl: IntlShape
+    activeFilter?: string
+    onFilterReplies?: (key: string) => void
+    onOpenSpecialist?: (id: string) => void
+    onRegistration?: () => void
+    onLogin?: () => void
+  }
 
 export const ProjectReply = ({
   intl,
   message,
   profile = {},
-  replies,
+  replies = [],
   loading,
-  errors,
-  comments,
+  errors = {},
+  comments = {},
   visible,
-  status,
-  ownerName,
+  status = '',
+  ownerName = {},
   replyChooseData,
   activeFilter,
   onChangeMessage,
@@ -53,10 +68,10 @@ export const ProjectReply = ({
   onAcceptProject,
   onRejectProject,
   onFilterReplies,
-}: any) => (
+}: ViewProps) => (
   <>
     <WithUser>
-      {profile && (profile.type === 'specialist' || profile.type === 'owner') && (
+      {(profile.type === 'specialist' || profile.type === 'owner') && (
         <Box bg='alabaster' alignItems='center' flexDirection='column'>
           <Divider />
           <Layout flexBasis={25} />
@@ -84,7 +99,7 @@ export const ProjectReply = ({
                     </>
                   )}
                 </Layout>
-                {profile.type === 'specialist' && replies[0] && replies[0].status === 'chosen' && (
+                {profile.type === 'specialist' && replies.at(0)?.status === 'chosen' && (
                   <Box
                     mt={24}
                     py={24}
@@ -113,11 +128,26 @@ export const ProjectReply = ({
                           </Layout>
                           <Layout flexBasis={26} />
                           <Layout>
-                            <Button borderRadius='large' onClick={onRejectProject}>
+                            <Button
+                              borderRadius='large'
+                              onClick={() => {
+                                onRejectProject?.().catch((error: unknown) => {
+                                  window.reportError(error)
+                                })
+                              }}
+                            >
                               {intl.formatMessage(messages.projectReject)}
                             </Button>
                             <Layout flexBasis={16} flexShrink={0} />
-                            <Button color='chicago' borderRadius='large' onClick={onAcceptProject}>
+                            <Button
+                              color='chicago'
+                              borderRadius='large'
+                              onClick={() => {
+                                onAcceptProject?.().catch((error: unknown) => {
+                                  window.reportError(error)
+                                })
+                              }}
+                            >
                               {intl.formatMessage(messages.projectAccept)}
                             </Button>
                           </Layout>
@@ -132,12 +162,7 @@ export const ProjectReply = ({
                   <Layout>
                     <Row>
                       <Layout>
-                        <Avatar
-                          src={profile.photo && profile.photo.url}
-                          width={56}
-                          height={56}
-                          color='alto'
-                        />
+                        <Avatar src={profile.photo?.url} width={56} height={56} color='alto' />
                       </Layout>
                       <Layout flexBasis={22} />
                       <Layout flexGrow={1}>
@@ -152,13 +177,21 @@ export const ProjectReply = ({
                               boxShadow='black'
                               rows={6}
                               value={message}
-                              onChange={onChangeMessage}
                               placeholder={intl.formatMessage(messages.messagePlaceholder)}
+                              onChange={onChangeMessage}
                             />
                           </Layout>
                           <Layout flexBasis={22} />
                           <Layout>
-                            <Button onClick={onSaveMessage} disabled={loading} color='chicago'>
+                            <Button
+                              disabled={loading}
+                              color='chicago'
+                              onClick={() => {
+                                onSaveMessage?.().catch((error: unknown) => {
+                                  window.reportError(error)
+                                })
+                              }}
+                            >
                               {intl.formatMessage(messages.respondButton)}
                             </Button>
                           </Layout>
@@ -196,11 +229,7 @@ export const ProjectReply = ({
                                       width={index === 0 ? 56 : 32}
                                       height={index === 0 ? 56 : 32}
                                       color='alto'
-                                      src={
-                                        (replyMessage.author.photo &&
-                                          replyMessage.author.photo.url) ||
-                                        null
-                                      }
+                                      src={replyMessage.author.photo?.url}
                                     />
                                   </Layout>
                                   <Layout flexBasis={13} />
@@ -208,8 +237,7 @@ export const ProjectReply = ({
                                     <Layout alignItems='center' justifyContent='center'>
                                       <Layout>
                                         <Text lineHeight='medium'>
-                                          {(replyMessage.member && replyMessage.member.rating) ||
-                                            0.0}
+                                          {replyMessage.member?.rating || 0.0}
                                         </Text>
                                       </Layout>
                                       <Layout pl='4px'>
@@ -236,20 +264,18 @@ export const ProjectReply = ({
                                               as={replyMessage.member ? Link : Text}
                                               onClick={() => {
                                                 if (replyMessage.member) {
-                                                  onOpenSpecialist(replyMessage.member.id)
+                                                  onOpenSpecialist?.(replyMessage.member.id)
                                                 }
                                               }}
                                             >
-                                              {replyMessage.member &&
-                                              replyMessage.member.interaction.formOfWork ===
-                                                'company'
+                                              {replyMessage.member?.interaction.formOfWork ===
+                                              'company'
                                                 ? replyMessage.member.interaction.name
                                                 : `${replyMessage.author.personalInformation.firstName} ${replyMessage.author.personalInformation.lastName}`}
                                             </Text>
                                           </Layout>
                                           {index === 0 &&
-                                            replyMessage.member &&
-                                            replyMessage.member.specialisation.main && (
+                                            replyMessage.member?.specialisation?.main && (
                                               <Layout alignItems='center'>
                                                 <Layout>
                                                   <Text
@@ -263,23 +289,22 @@ export const ProjectReply = ({
                                                   </Text>
                                                 </Layout>
                                                 <Layout>
-                                                  {replyMessage.member.specialisation.additional &&
-                                                    replyMessage.member.specialisation
-                                                      .additional[0] && (
-                                                      <Box
-                                                        bg='alto'
-                                                        ml='12px'
-                                                        px='4px'
-                                                        height={20}
-                                                        alignItems='center'
-                                                        display='inline-block'
-                                                      >
-                                                        <Text
-                                                          color='silver'
-                                                          fontWeight='medium'
-                                                        >{`+${replyMessage.member.specialisation.additional.length}`}</Text>
-                                                      </Box>
-                                                    )}
+                                                  {replyMessage.member.specialisation
+                                                    .additional?.[0] && (
+                                                    <Box
+                                                      bg='alto'
+                                                      ml='12px'
+                                                      px='4px'
+                                                      height={20}
+                                                      alignItems='center'
+                                                      display='inline-block'
+                                                    >
+                                                      <Text
+                                                        color='silver'
+                                                        fontWeight='medium'
+                                                      >{`+${replyMessage.member.specialisation.additional.length}`}</Text>
+                                                    </Box>
+                                                  )}
                                                 </Layout>
                                               </Layout>
                                             )}
@@ -290,33 +315,34 @@ export const ProjectReply = ({
                                         <Layout flexBasis={144}>
                                           <Select
                                             rounded
+                                            value={reply.status}
+                                            optionLabelProp='label'
                                             disabled={
                                               status === 'selected' ||
                                               status === 'performed' ||
                                               status === 'completed'
                                             }
-                                            value={reply.status}
-                                            onChange={(value) =>
-                                              onChangeStatus(value, status, {
+                                            onChange={(value) => {
+                                              if (typeof value !== 'string') return
+                                              onChangeStatus?.(value, status, {
                                                 photo: replyMessage.author.photo,
                                                 personalInformation:
                                                   replyMessage.author.personalInformation,
                                                 id: reply.id,
                                               })
-                                            }
-                                            optionLabelProp='label'
+                                            }}
                                           >
                                             <Option
-                                              className='hidden'
                                               key='new'
+                                              className='hidden'
                                               value='new'
                                               label={intl.formatMessage(messages.newRequest)}
                                             >
                                               {intl.formatMessage(messages.newRequest)}
                                             </Option>
                                             <Option
-                                              className='hidden'
                                               key='rejected'
+                                              className='hidden'
                                               value='rejected'
                                               label={intl.formatMessage(messages.denied)}
                                             >
@@ -370,18 +396,17 @@ export const ProjectReply = ({
                       <Layout px={24}>
                         <Input
                           size='medium'
-                          prefix={
-                            <Avatar
-                              width={32}
-                              height={32}
-                              color='alto'
-                              src={(profile.photo && profile.photo.url) || null}
-                            />
-                          }
                           value={comments[reply.id]}
                           placeholder={intl.formatMessage(messages.commentPlaceholder)}
-                          onChange={(value) => onChangeComment(value, reply.id)}
-                          onEnter={() => onSaveComment(reply.id)}
+                          prefix={
+                            <Avatar width={32} height={32} color='alto' src={profile.photo?.url} />
+                          }
+                          onChange={(value: string) => onChangeComment?.(value, reply.id)}
+                          onEnter={() => {
+                            onSaveComment?.(reply.id).catch((error: unknown) => {
+                              window.reportError(error)
+                            })
+                          }}
                         />
                       </Layout>
                       <Layout flexBasis={24} />
@@ -398,7 +423,7 @@ export const ProjectReply = ({
                       <Layout>
                         <SidebarLink
                           active={activeFilter === ''}
-                          onClick={() => onFilterReplies('')}
+                          onClick={() => onFilterReplies?.('')}
                         >
                           {intl.formatMessage(messages.allResponsesSidebar)}
                         </SidebarLink>
@@ -407,7 +432,7 @@ export const ProjectReply = ({
                       <Layout>
                         <SidebarLink
                           active={activeFilter === 'new'}
-                          onClick={() => onFilterReplies('new')}
+                          onClick={() => onFilterReplies?.('new')}
                         >
                           {intl.formatMessage(messages.newResponsesSidebar)}
                         </SidebarLink>
@@ -416,7 +441,7 @@ export const ProjectReply = ({
                       <Layout>
                         <SidebarLink
                           active={activeFilter === 'candidate'}
-                          onClick={() => onFilterReplies('candidate')}
+                          onClick={() => onFilterReplies?.('candidate')}
                         >
                           {intl.formatMessage(messages.candidatesSidebar)}
                         </SidebarLink>
@@ -425,7 +450,7 @@ export const ProjectReply = ({
                       <Layout>
                         <SidebarLink
                           active={activeFilter === 'denied'}
-                          onClick={() => onFilterReplies('denied')}
+                          onClick={() => onFilterReplies?.('denied')}
                         >
                           {intl.formatMessage(messages.deniedSidebar)}
                         </SidebarLink>
@@ -467,13 +492,13 @@ export const ProjectReply = ({
                 <Layout>
                   <Box width='100%' flexDirection={['column', 'row']}>
                     <Layout>
-                      <Button onClick={onRegistration} borderRadius='large' color='chicago' fill>
+                      <Button borderRadius='large' color='chicago' fill onClick={onRegistration}>
                         {intl.formatMessage(messages.registrationButton)}
                       </Button>
                     </Layout>
                     <Layout flexBasis={16} />
                     <Layout>
-                      <Button onClick={onLogin} borderRadius='large' fill>
+                      <Button borderRadius='large' fill onClick={onLogin}>
                         <Layout px={14}>{intl.formatMessage(messages.loginButton)}</Layout>
                       </Button>
                     </Layout>

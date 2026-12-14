@@ -1,11 +1,13 @@
+import type { ClientGrpc }  from '@nestjs/microservices'
+
+import { NestDataLoader }   from '@atls/nestjs-dataloader'
 import { Injectable }       from '@nestjs/common'
 import { OnModuleInit }     from '@nestjs/common'
+import { Client }           from '@nestjs/microservices'
+import { firstValueFrom }   from 'rxjs'
 import { map }              from 'rxjs'
 import DataLoader           from 'dataloader'
 
-import { NestDataLoader }   from '@atls/nestjs-dataloader'
-import { Client }           from '@nestjs/microservices'
-import { ClientGrpc }       from '@nestjs/microservices'
 import { clientOptions }    from '@protos/identity'
 import { identity }         from '@protos/interfaces'
 
@@ -22,15 +24,15 @@ export class UserLoader implements NestDataLoader, OnModuleInit {
     this.identityService = this.client.getService<identity.IdentityService>('IdentityService')
   }
 
-  getUsers(id: string[]) {
-    return this.identityService
-      .getUsers({ filters: { id } })
-      .pipe(map((data) => orderResultByKey(id, data.rows)))
-      .toPromise()
+  async getUsers(id: Array<string>) {
+    return firstValueFrom(
+      this.identityService
+        .getUsers({ filters: { id } })
+        .pipe(map((data) => orderResultByKey(id, data.rows)))
+    )
   }
 
-  generateDataLoader(): DataLoader<any, any> {
-    // @ts-ignore
-    return new DataLoader<string, identity.User>(this.getUsers.bind(this))
+  generateDataLoader() {
+    return new DataLoader(async (ids: ReadonlyArray<string>) => this.getUsers([...ids]))
   }
 }

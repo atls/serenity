@@ -1,0 +1,30 @@
+diff --git a/dist/compiled/@vercel/og/types.d.ts b/dist/compiled/@vercel/og/types.d.ts
+index 301d228d11ceeb7c318e21ca4739ee4d00f419d0..cf05cecc5052c1c94d196b9faaef8dac687c0093 100644
+--- a/dist/compiled/@vercel/og/types.d.ts
++++ b/dist/compiled/@vercel/og/types.d.ts
+@@ -1,4 +1,4 @@
+-import { SatoriOptions } from "next/dist/compiled/@vercel/og/satori";
++import { SatoriOptions } from "./satori/index.js";
+ import { OutgoingHttpHeader } from 'http';
+
+ declare const apis: {
+diff --git a/dist/server/image-optimizer/sharp.d.ts b/dist/server/image-optimizer/sharp.d.ts
+index 254eb8b4b5cb39f9dca9d5b541efec9533fe92d3..962989c473ff8cf1727934cee34fd0a0e2f022b0 100644
+--- a/dist/server/image-optimizer/sharp.d.ts
++++ b/dist/server/image-optimizer/sharp.d.ts
+@@ -1,4 +1,4 @@
+-export declare function getSharp(concurrency: number | null | undefined, operationCache: boolean | null | undefined): import("sharp").SharpConstructor;
++export declare function getSharp(concurrency: number | null | undefined, operationCache: boolean | null | undefined): import("sharp", { with: { "resolution-mode": "import" } }).SharpConstructor;
+ export declare function optimizeImage({ buffer, contentType, quality, width, height, concurrency, operationCache, maxInputPixels, sequentialRead, timeoutInSeconds, mozjpeg, }: {
+     buffer: Buffer;
+     contentType: string;
+diff --git a/dist/server/web/spec-extension/url-pattern.d.ts b/dist/server/web/spec-extension/url-pattern.d.ts
+index 098f7a2e427d80d5cbcb553983816d6a33c65405..3144e663b17595f299a6978b701b17fb39074107 100644
+--- a/dist/server/web/spec-extension/url-pattern.d.ts
++++ b/dist/server/web/spec-extension/url-pattern.d.ts
+@@ -1,3 +1,5 @@
++import type { URLPatternInit, URLPatternOptions } from "node:url";
++type URLPatternInput = string | URLPatternInit;
+ declare const GlobalURLPattern: {
+     new (input: URLPatternInput, baseURL: string | URL, options?: URLPatternOptions): URLPattern;
+     new (input?: URLPatternInput, options?: URLPatternOptions): URLPattern;

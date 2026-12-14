@@ -1,8 +1,8 @@
-import { Address }             from './Address.js'
-import { ContactInformation }  from './ContactInformation.js'
-import { PersonalInformation } from './PersonalInformation.js'
-import { Photo }               from './Photo.js'
-import { ProfileType }         from './ProfileType.js'
+import type { Address }             from './Address.js'
+import type { ContactInformation }  from './ContactInformation.js'
+import type { PersonalInformation } from './PersonalInformation.js'
+import type { Photo }               from './Photo.js'
+import type { ProfileType }         from './ProfileType.js'
 
 export class Profile {
   type: ProfileType

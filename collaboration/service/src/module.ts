@@ -1,7 +1,6 @@
 import { Module }                      from '@nestjs/common'
 
 import { ApplicationModule }           from '@collaboration/application'
-import { PersistenceModule }           from '@collaboration/persistence'
 
 import { CustomerController }          from './controllers/index.js'
 import { CustomerQueriesController }   from './controllers/index.js'
@@ -16,7 +15,7 @@ import { SpecialistController }        from './controllers/index.js'
 import { SpecialistQueriesController } from './controllers/index.js'
 
 @Module({
-  imports: [PersistenceModule, ApplicationModule],
+  imports: [ApplicationModule],
   controllers: [
     CustomerQueriesController,
     SpecialistQueriesController,

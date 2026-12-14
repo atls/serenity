@@ -1,67 +1,76 @@
-import { Injectable }               from '@nestjs/common'
-import { Connection }               from 'typeorm'
-import { Repository }               from 'typeorm'
+import { MikroORM }                   from '@mikro-orm/core'
+import { Inject }                     from '@nestjs/common'
+import { Injectable }                 from '@nestjs/common'
 
-import { Project as ProjectEntity } from '@collaboration/domain'
+import { Project as Aggregate }       from '@collaboration/domain'
 
-import { Project }                  from '../entities/index.js'
-import { DomainEventPublisher }     from '../events/index.js'
-import { ProjectEntityNotFoundError }     from './errors/project-entity-not-found.error.js'
+import { Project }                    from '../entities/index.js'
+import { DomainEventPublisher }       from '../events/index.js'
+import { ProjectEntityNotFoundError } from './errors/project-entity-not-found.error.js'
 
 @Injectable()
-// @ts-ignore
 export class ProjectEntityRepository {
-  protected readonly repository: Repository<Project>
-
   constructor(
-    connection: Connection,
-    private readonly bus: DomainEventPublisher
-  ) {
-    this.repository = connection.getRepository(Project)
+    @Inject(MikroORM) private readonly orm: MikroORM,
+    @Inject(DomainEventPublisher) private readonly publisher: DomainEventPublisher
+  ) {}
+
+  async getById(id: string): Promise<Aggregate> {
+    const em = this.orm.em.fork()
+    const row = await em.findOne(Project, { id })
+    if (!row) throw new ProjectEntityNotFoundError(id)
+    return this.toAggregate(row)
   }
 
-  async getById(id: string): Promise<ProjectEntity> {
-    const writeModel = await (this.repository as any).findOne(id)
-
-    if (!writeModel) {
-      throw new ProjectEntityNotFoundError(id)
-    }
-
-    return this.toAggregateRoot(writeModel)
-  }
-
-  async save(aggregateRoot: ProjectEntity): Promise<void> {
-    const events = aggregateRoot.pullDomainEvents?.() || []
-
-    if (aggregateRoot.isDeleted?.()) {
-      await (this.repository as any).delete(aggregateRoot.id)
+  async save(root: Aggregate): Promise<void> {
+    const em = this.orm.em.fork()
+    if (root.isDeleted()) {
+      await em.nativeDelete(Project, { id: root.id })
     } else {
-      await this.repository.save(this.toWriteModel(aggregateRoot) as any)
+      const row = (await em.findOne(Project, { id: root.id })) ?? new Project()
+      Object.assign(row, {
+        id: root.id,
+        version: root.version,
+        customerId: root.customerId,
+        name: root.name,
+        categoryId: root.categoryId,
+        budget: root.budget,
+        legalEntitiesOnly: root.legalEntitiesOnly,
+        beginningOfWork: root.beginningOfWork,
+        description: root.description,
+        photos: root.photos,
+        worksheet: root.worksheet,
+        status: root.status,
+        selectedReplyId: root.selectedReplyId,
+        replyCount: root.replyCount,
+        address: root.address,
+        publicationDate: root.publicationDate == null ? null : new Date(root.publicationDate),
+      })
+      await em.persist(row).flush()
     }
-
-    for (const event of events) {
-      await this.bus.publish(event)
-    }
+    await root.pullDomainEvents().reduce(async (previous, event) => {
+      await previous
+      await this.publisher.publish(event)
+    }, Promise.resolve())
   }
 
-  private toAggregateRoot(writeModel: Project): ProjectEntity {
-    const aggregateRoot = new ProjectEntity(writeModel.id)
-
-    Object.assign(aggregateRoot, writeModel)
-    aggregateRoot.pullDomainEvents?.()
-
-    return aggregateRoot
-  }
-
-  private toWriteModel(aggregateRoot: ProjectEntity): Project {
-    const writeModel = this.repository.create() as Project
-
-    for (const [key, value] of Object.entries(aggregateRoot)) {
-      if (key !== 'domainEvents' && key !== 'removed') {
-        ;(writeModel as any)[key] = value
-      }
-    }
-
-    return writeModel
+  private toAggregate(row: Project): Aggregate {
+    return Object.assign(new Aggregate(row.id), {
+      version: row.version,
+      customerId: row.customerId,
+      name: row.name,
+      categoryId: row.categoryId,
+      budget: row.budget,
+      legalEntitiesOnly: row.legalEntitiesOnly,
+      beginningOfWork: row.beginningOfWork,
+      description: row.description,
+      photos: row.photos,
+      worksheet: row.worksheet,
+      status: row.status,
+      selectedReplyId: row.selectedReplyId,
+      replyCount: row.replyCount,
+      address: row.address,
+      publicationDate: row.publicationDate?.getTime() ?? null,
+    })
   }
 }

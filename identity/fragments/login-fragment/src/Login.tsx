@@ -1,26 +1,28 @@
-import { FlowNode }   from '@atls/next-identity-integration'
-import { FlowSubmit } from '@atls/next-identity-integration'
-import React          from 'react'
+import type { IntlShape } from 'react-intl'
 
-import { Button }     from '@ui/button'
-import { Input }      from '@ui/input'
-import { Box }        from '@ui/layout'
-import { Column }     from '@ui/layout'
-import { Layout }     from '@ui/layout'
-import { Row }        from '@ui/layout'
-import { Link }       from '@ui/link'
-import { Text }       from '@ui/text'
+import { FlowNode }       from '@atls/next-identity-integration'
+import { FlowSubmit }     from '@atls/next-identity-integration'
+import React              from 'react'
 
-import messages       from './messages.js'
+import { Button }         from '@ui/button'
+import { Input }          from '@ui/input'
+import { Box }            from '@ui/layout'
+import { Column }         from '@ui/layout'
+import { Layout }         from '@ui/layout'
+import { Row }            from '@ui/layout'
+import { Link }           from '@ui/link'
+import { Text }           from '@ui/text'
 
-export const Login = ({ intl }: any) => (
+import messages           from './messages.js'
+
+export const Login = ({ intl }: { intl: IntlShape }) => (
   <FlowSubmit>
     {({ onSubmit }) => (
       <Box
         as='form'
         width={400}
         mx={[32, 0]}
-        onSubmit={(event: React.FormEvent<HTMLFormElement>) => {
+        onSubmit={(event: React.SubmitEvent<HTMLFormElement>) => {
           event.preventDefault()
           onSubmit({ method: 'password' })
         }}
@@ -53,7 +55,6 @@ export const Login = ({ intl }: any) => (
                   {...field.attributes}
                   autoComplete='current-password'
                   value={value || ''}
-                  onChange={onChange}
                   borderRight='0px !important'
                   placeholder={intl.formatMessage(messages.password)}
                   addonAfter={
@@ -61,6 +62,7 @@ export const Login = ({ intl }: any) => (
                       {intl.formatMessage(messages.restore)}
                     </Link>
                   }
+                  onChange={onChange}
                 />
               )}
             </FlowNode>

@@ -1,13 +1,22 @@
-/* eslint-disable no-else-return */
-import { useCallback } from 'react'
-import { useEffect }   from 'react'
-import { useReducer }  from 'react'
-import { useState }    from 'react'
-import gql             from 'graphql-tag'
+import type { TypedDocumentNode } from '@apollo/client'
 
-import { useMutation } from '@apollo/client'
+import type { Reply }             from './reply.interfaces.js'
+import type { ReplyAuthor }       from './reply.interfaces.js'
+import type { ReplyMessage }      from './reply.interfaces.js'
 
-const messageMutation = gql`
+import { useMutation }            from '@apollo/client/react'
+import { gql }                    from 'graphql-tag'
+import { useCallback }            from 'react'
+import { useEffect }              from 'react'
+import { useReducer }             from 'react'
+import { useState }               from 'react'
+
+import { initialState }           from './reply.reducer.js'
+import { reducer }                from './reply.reducer.js'
+
+const messageMutation: TypedDocumentNode<{
+  addProjectReply?: { result?: Reply }
+}> = gql`
   mutation AddProjectReply($input: AddProjectReplyInput!) {
     addProjectReply(input: $input) {
       result {
@@ -33,7 +42,9 @@ const messageMutation = gql`
   }
 `
 
-const commentMutation = gql`
+const commentMutation: TypedDocumentNode<{
+  addReplyMessage?: { result?: ReplyMessage; errors?: { message?: string } }
+}> = gql`
   mutation AddReplyMessage($input: AddReplyMessageInput!) {
     addReplyMessage(input: $input) {
       result {
@@ -67,7 +78,9 @@ const statusMutation = gql`
   }
 `
 
-const chooseMutation = gql`
+const chooseMutation: TypedDocumentNode<{
+  chooseSpecialist?: { result?: { id: string } }
+}> = gql`
   mutation ChooseSpecialist($input: ChooseSpecialistInput!) {
     chooseSpecialist(input: $input) {
       result {
@@ -100,68 +113,26 @@ const rejectMutation = gql`
   }
 `
 
-const initialState = {
-  comments: {},
-  message: '',
-  replies: [],
-  activeId: '',
-}
-
-const reducer = (state, action) => {
-  if (action.type === 'CHANGE') {
-    return {
-      ...state,
-      [action.field]: action.value,
-    }
-  } else if (action.type === 'CHANGE_COMMENTS') {
-    return {
-      ...state,
-      comments: { ...state.comments, [action.id]: action.value },
-    }
-  } else if (action.type === 'LOAD') {
-    const comments = {}
-    const { length } = Object.keys(state.comments)
-    if (length === 0) {
-      action.replies.forEach((item) => {
-        comments[item.id] = ''
-      })
-    }
-
-    return {
-      ...state,
-      replies: action.replies,
-      comments: length === 0 ? comments : state.comments,
-    }
-  }
-
-  return state
-}
-
-export const useCreate = (projectId, replies) => {
+export const useCreate = (projectId: string, replies?: Array<Reply>) => {
   const [state, dispatch] = useReducer(reducer, initialState)
   const [visible, setVisible] = useState(false)
-  const [replyChooseData, setReplyChooseData]: any = useState({})
+  const [replyChooseData, setReplyChooseData] = useState<
+    (ReplyAuthor & { id: string }) | undefined
+  >()
 
   useEffect(() => {
-    if (replies && replies[0]) {
-      dispatch({
-        type: 'LOAD',
-        replies,
-      })
-    }
+    if (replies) dispatch({ type: 'LOAD', replies })
   }, [replies])
 
-  const onChangeMessage = useCallback(
-    (value) => dispatch({ type: 'CHANGE', field: 'message', value }),
-    []
-  )
+  const onChangeMessage = useCallback((value: string) => {
+    dispatch({ type: 'MESSAGE', value })
+  }, [])
 
-  const onChangeComment = useCallback(
-    (value, id) => dispatch({ type: 'CHANGE_COMMENTS', id, value }),
-    []
-  )
+  const onChangeComment = useCallback((value: string, id: string) => {
+    dispatch({ type: 'COMMENT', id, value })
+  }, [])
 
-  const [onSaveMessage, { data: messageData, loading }] = useMutation<any>(messageMutation, {
+  const [onSaveMessage, { data: messageData, loading }] = useMutation(messageMutation, {
     variables: {
       input: {
         projectId,
@@ -170,23 +141,29 @@ export const useCreate = (projectId, replies) => {
     },
   })
 
-  const [saveComment, { data: commentData }] = useMutation<any>(commentMutation)
+  const [saveComment, { data: commentData }] = useMutation(commentMutation)
 
-  const onSaveComment = (id) => {
-    dispatch({ type: 'CHANGE', field: 'activeId', value: id })
-    saveComment({
+  const onSaveComment = async (id: string) => {
+    const sent = state.comments[id] ?? ''
+    const { data } = await saveComment({
       variables: {
         input: {
           replyId: id,
-          message: state.comments[id],
+          message: sent,
         },
       },
     })
+    const result = data?.addReplyMessage?.result
+    if (result) dispatch({ type: 'COMMENT_SAVED', id, sent, result })
   }
 
-  const [changeStatus] = useMutation<any>(statusMutation)
+  const [changeStatus] = useMutation(statusMutation)
 
-  const onChangeStatus = (value, status, replyData) => {
+  const onChangeStatus = (
+    value: string,
+    status: string,
+    replyData: ReplyAuthor & { id: string }
+  ) => {
     if (status === 'draft' || status === 'published') {
       if (value === 'chosen') {
         setReplyChooseData(replyData)
@@ -199,27 +176,33 @@ export const useCreate = (projectId, replies) => {
               status: value,
             },
           },
+        }).catch((error: unknown) => {
+          window.reportError(error)
         })
       }
     }
   }
 
-  const [chooseSpecialist, { data: chooseData }] = useMutation<any>(chooseMutation, {
+  const [chooseSpecialist, { data: chooseData }] = useMutation(chooseMutation, {
     variables: {
       input: {
-        replyId: replyChooseData.id,
+        replyId: replyChooseData?.id,
       },
     },
     refetchQueries: ['Me'],
   })
 
   const onChooseSpecialist = () => {
-    chooseSpecialist()
+    chooseSpecialist().catch((error: unknown) => {
+      window.reportError(error)
+    })
   }
 
-  const closeChooseSpecialist = () => setVisible(false)
+  const closeChooseSpecialist = () => {
+    setVisible(false)
+  }
 
-  const [onAcceptProject] = useMutation<any>(acceptMutation, {
+  const [onAcceptProject] = useMutation(acceptMutation, {
     variables: {
       input: {
         projectId,
@@ -228,7 +211,7 @@ export const useCreate = (projectId, replies) => {
     refetchQueries: ['Me', 'Projects'],
   })
 
-  const [onRejectProject] = useMutation<any>(rejectMutation, {
+  const [onRejectProject] = useMutation(rejectMutation, {
     variables: {
       input: {
         projectId,
@@ -237,16 +220,16 @@ export const useCreate = (projectId, replies) => {
     refetchQueries: ['Me'],
   })
 
-  const responseMessage = messageData && messageData.addProjectReply
-  const responseComment = commentData && commentData.addReplyMessage
-  const responseChoose = chooseData && chooseData.chooseSpecialist
+  const responseMessage = messageData?.addProjectReply
+  const responseComment = commentData?.addReplyMessage
+  const responseChoose = chooseData?.chooseSpecialist
 
   useEffect(() => {
     closeChooseSpecialist()
   }, [responseChoose])
 
   useEffect(() => {
-    if (responseMessage && responseMessage.result) {
+    if (responseMessage?.result) {
       dispatch({
         type: 'LOAD',
         replies: [responseMessage.result],
@@ -254,31 +237,7 @@ export const useCreate = (projectId, replies) => {
     }
   }, [responseMessage])
 
-  useEffect(() => {
-    if (responseComment && responseComment.result) {
-      dispatch({
-        type: 'CHANGE',
-        field: 'comments',
-        value: {
-          ...state.comments,
-          [state.activeId]: '',
-        },
-      })
-
-      dispatch({
-        type: 'LOAD',
-        replies: state.replies.map((item) => {
-          if (item.id === state.activeId) {
-            item.discussion.messages.push(responseComment.result)
-          }
-          return item
-        }),
-      })
-    }
-  }, [responseComment, state.activeId, state.comments, state.replies])
-
-  const errors =
-    (responseMessage && responseMessage.errors) || (responseComment && responseComment.errors) || {}
+  const errors = responseComment?.errors ?? {}
 
   return {
     ...state,

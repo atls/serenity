@@ -1,26 +1,39 @@
-import { Column }           from 'typeorm'
-import { CreateDateColumn } from 'typeorm'
-import { Entity }           from 'typeorm'
-import { PrimaryColumn }    from 'typeorm'
-import { UpdateDateColumn } from 'typeorm'
+import { EntitySchema } from '@mikro-orm/core'
 
-@Entity()
 export class Customer {
-  @PrimaryColumn('uuid')
-  id: string
+  id!: string
 
-  @Column({ default: 0 })
-  version: number = 0
+  version = 0
 
-  @Column({ default: 0 })
-  openProjects: number = 0
+  createdAt = new Date()
 
-  @Column({ default: 0 })
-  completedProjects: number = 0
+  updatedAt = new Date()
 
-  @CreateDateColumn()
-  createdAt: Date
+  openProjects = 0
 
-  @UpdateDateColumn()
-  updatedAt: Date
+  completedProjects = 0
 }
+
+export const customerSchema = new EntitySchema<Customer>({
+  class: Customer,
+  tableName: 'customer',
+  properties: {
+    id: { type: 'uuid', primary: true },
+    version: { type: 'integer', default: 0 },
+    createdAt: {
+      type: 'datetime',
+      columnType: 'timestamp',
+      fieldName: 'createdAt',
+      defaultRaw: 'now()',
+    },
+    updatedAt: {
+      type: 'datetime',
+      columnType: 'timestamp',
+      fieldName: 'updatedAt',
+      defaultRaw: 'now()',
+      onUpdate: () => new Date(),
+    },
+    openProjects: { type: 'integer', fieldName: 'openProjects', default: 0 },
+    completedProjects: { type: 'integer', fieldName: 'completedProjects', default: 0 },
+  },
+})

@@ -1,5 +1,3 @@
-import { UiText } from '@ory/kratos-client'
-
 export interface FieldMessagesProps {
-  messages?: UiText[]
+  messages?: ReadonlyArray<{ id: number | string; type: string; text: string }>
 }

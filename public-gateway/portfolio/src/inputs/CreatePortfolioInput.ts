@@ -8,5 +8,5 @@ export class CreatePortfolioInput {
   name: string
 
   @Field((type) => [ID])
-  images: string[]
+  images: Array<string>
 }

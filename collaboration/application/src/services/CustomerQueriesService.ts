@@ -1,34 +1,18 @@
-import { Injectable }       from '@nestjs/common'
-import { Repository }       from 'typeorm'
+import { MikroORM }   from '@mikro-orm/core'
+import { Inject }     from '@nestjs/common'
+import { Injectable } from '@nestjs/common'
 
-import { Customer }         from '@collaboration/persistence'
-import { InjectRepository } from '@nestjs/typeorm'
-
-import { FindAllResponse }  from '../interfaces/index.js'
+import { Customer }   from '@collaboration/persistence'
 
 @Injectable()
 export class CustomerQueriesService {
-  constructor(
-    @InjectRepository(Customer)
-    private readonly customerRepository: Repository<Customer>
-  ) {}
+  constructor(@Inject(MikroORM) private readonly orm: MikroORM) {}
 
-  async findAll(filters: any = {}): Promise<FindAllResponse<Customer>> {
-    const qb = await this.customerRepository.createQueryBuilder('customer')
-
-    if (filters) {
-      if (filters.id && filters.id.length > 0) {
-        qb.andWhere('customer.id IN (:...id)', { id: filters.id })
-      }
-    }
-
-    const rows = await qb.getMany()
-
-    return {
-      rows,
-      pageInfo: {
-        hasNext: false,
-      },
-    }
+  async findAll(filters?: { id?: Array<string> }) {
+    const records = await this.orm.em
+      .fork()
+      .find(Customer, { ...(filters?.id?.length ? { id: { $in: filters.id } } : {}) }, {})
+    const rows = records
+    return { rows, pageInfo: { hasNext: false } }
   }
 }

@@ -1,19 +1,18 @@
-import { NestFactory }   from '@nestjs/core'
-import { Transport }     from '@nestjs/microservices'
+import { NestFactory }    from '@nestjs/core'
+import { Transport }      from '@nestjs/microservices'
+import { ExpressAdapter } from '@nestjs/platform-express'
 
-import { serverOptions } from '@protos/mailer'
+import { serverOptions }  from '@protos/mailer'
 
-import { AppModule }     from './module.js'
-
-declare const module: any
+import { AppModule }      from './module.js'
 
 const bootstrap = async () => {
   const busUrl =
     process.env.BUS_URL || 'amqp://local:password@rabbitmq:5672/?heartbeat=30&frameMax=8192'
 
-  const app = await NestFactory.create(AppModule)
+  const app = await NestFactory.create(AppModule, new ExpressAdapter())
 
-  app.connectMicroservice(serverOptions as any)
+  app.connectMicroservice(serverOptions)
   app.connectMicroservice({
     transport: Transport.RMQ,
     options: {
@@ -22,13 +21,8 @@ const bootstrap = async () => {
     },
   })
 
-  await app.startAllMicroservicesAsync()
   await app.init()
-
-  if (module.hot) {
-    module.hot.accept()
-    module.hot.dispose(() => app.close())
-  }
+  await app.startAllMicroservices()
 }
 
 bootstrap()

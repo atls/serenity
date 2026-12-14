@@ -1,19 +1,22 @@
-import { useState }          from 'react'
-import { useIntl }           from 'react-intl'
-import React                 from 'react'
+import type { PortfolioImage }   from './specialist-detail.interfaces.js'
+import type { SpecialistDetail } from './specialist-detail.interfaces.js'
 
-import { useChat }           from '@ui/chat'
+import { useState }              from 'react'
+import { useIntl }               from 'react-intl'
+import React                     from 'react'
 
-import { SpecialistsDetail } from './SpecialistsDetail.js'
+import { useChat }               from '@ui/chat'
 
-const SpecialistsDetailFragment = (data) => {
+import { SpecialistsDetail }     from './SpecialistsDetail.js'
+
+const SpecialistsDetailFragment = (data: SpecialistDetail) => {
   const intl = useIntl()
   const [visible, setVisible] = useState(false)
   const [name, setName] = useState('')
-  const [images, setImages] = useState([])
+  const [images, setImages] = useState<Array<PortfolioImage>>([])
   const { openChat } = useChat('chat')
 
-  const openGallery = (activeImages, activeName) => {
+  const openGallery = (activeImages: Array<PortfolioImage>, activeName: string) => {
     setImages(activeImages)
     setName(activeName)
     setVisible(true)
@@ -27,7 +30,9 @@ const SpecialistsDetailFragment = (data) => {
       name={name}
       images={images}
       openGallery={openGallery}
-      closeGallery={() => setVisible(false)}
+      closeGallery={() => {
+        setVisible(false)
+      }}
       onContact={openChat}
     />
   )

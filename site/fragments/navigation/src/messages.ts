@@ -1,50 +1,50 @@
 import { defineMessages } from 'react-intl'
 
-import { name }           from '../package.json'
+import metadata from '../package.json' with { type: 'json' }
 
 export default defineMessages({
   catalog: {
-    id: `${name}.catalog`,
+    id: `${metadata.name}.catalog`,
     defaultMessage: 'Каталог услуг',
   },
   specialists: {
-    id: `${name}.specialists`,
+    id: `${metadata.name}.specialists`,
     defaultMessage: 'Специалисты',
   },
   orders: {
-    id: `${name}.orders`,
+    id: `${metadata.name}.orders`,
     defaultMessage: 'Заказы',
   },
   login: {
-    id: `${name}.login`,
+    id: `${metadata.name}.login`,
     defaultMessage: 'Войти',
   },
   logout: {
-    id: `${name}.logout`,
+    id: `${metadata.name}.logout`,
     defaultMessage: 'Выйти',
   },
   portfolio: {
-    id: `${name}.portfolio`,
+    id: `${metadata.name}.portfolio`,
     defaultMessage: 'Портфолио',
   },
   subscription: {
-    id: `${name}.subscription`,
+    id: `${metadata.name}.subscription`,
     defaultMessage: 'Подписка',
   },
   settings: {
-    id: `${name}.settings`,
+    id: `${metadata.name}.settings`,
     defaultMessage: 'Настройки',
   },
   myProjects: {
-    id: `${name}.my_projects`,
+    id: `${metadata.name}.my_projects`,
     defaultMessage: 'Мои проекты',
   },
   newMyProjects: {
-    id: `${name}.new_my_projects`,
+    id: `${metadata.name}.new_my_projects`,
     defaultMessage: 'Создать проект',
   },
   myReplies: {
-    id: `${name}.my_replies`,
+    id: `${metadata.name}.my_replies`,
     defaultMessage: 'Мои отклики',
   },
 })

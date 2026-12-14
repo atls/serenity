@@ -4,7 +4,7 @@ import { fontFaces }       from './theme/index.js'
 import { injectFontFaces } from './utils.js'
 
 export const injectGlobalStyles = () => {
-  injectFontFaces(fontFaces as any)
+  injectFontFaces(fontFaces)
 
   injectGlobal({
     html: {},

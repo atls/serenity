@@ -1,11 +1,10 @@
-import { useCallback }  from 'react'
-import { useEffect }    from 'react'
-import { useState }     from 'react'
-import { useIntl }      from 'react-intl'
-import React            from 'react'
+import { useCallback }             from 'react'
+import { useState }                from 'react'
+import { useIntl }                 from 'react-intl'
+import React                       from 'react'
 
-import { ProjectReply } from './ProjectReply.js'
-import { useCreate }    from './useCreate.js'
+import { ProjectReply }            from './ProjectReply.js'
+import { useCreate }               from './useCreate.js'
 
 const TRAEFIK_LOCAL_PORTS = ['18880', '18443']
 
@@ -37,22 +36,26 @@ const resolveLocalAuthBaseUrl = () => {
   return null
 }
 
-const ProjectReplyFragment = ({ id, replies, profile, status = '', ownerName = {} }) => {
+import type { ReplyFragmentProps } from './reply.interfaces.js'
+
+const ProjectReplyFragment = ({
+  id,
+  replies,
+  profile,
+  status = '',
+  ownerName = {},
+}: ReplyFragmentProps) => {
   const intl = useIntl()
   const [activeFilter, setActiveFilter] = useState('')
   const { replies: dataReplies, ...data } = useCreate(id, replies)
-  const [filteredReplies, setFilteredReplies] = useState([])
-
-  useEffect(() => {
-    setFilteredReplies(dataReplies)
-  }, [dataReplies])
+  const filteredReplies = activeFilter
+    ? dataReplies.filter((reply) => reply.status === activeFilter)
+    : dataReplies
 
   let endpoint: string | null = null
 
   if (typeof window !== 'undefined') {
-    endpoint = window.location.hostname.includes('atls.tech')
-      ? 'serenity.atls.tech'
-      : window.location.hostname
+    endpoint = window.location.hostname
   }
 
   const localAuthBaseUrl = resolveLocalAuthBaseUrl()
@@ -60,42 +63,33 @@ const ProjectReplyFragment = ({ id, replies, profile, status = '', ownerName = {
   const authBaseUrl = localAuthBaseUrl || `https://accounts.${endpoint}`
 
   const onRegistration = useCallback(() => {
-    window.location.href = `${authBaseUrl}/signup`
+    window.location.href = `${authBaseUrl}/signup?continue=${encodeURIComponent(window.location.href)}`
   }, [authBaseUrl])
 
   const onLogin = useCallback(() => {
-    window.location.href = `${authBaseUrl}/signin`
+    window.location.href = `${authBaseUrl}/signin?continue=${encodeURIComponent(window.location.href)}`
   }, [authBaseUrl])
 
-  const onOpenSpecialist = useCallback(
-    (specialistId) => {
-      window.location.href = `https://${endpoint}/specialists/${specialistId}`
-    },
-    [endpoint]
-  )
+  const onOpenSpecialist = useCallback((specialistId: string) => {
+    window.location.href = `/specialists/${encodeURIComponent(specialistId)}`
+  }, [])
 
-  const onFilterReplies = (filterName) => {
-    if (filterName) {
-      setFilteredReplies(replies.filter((reply) => reply.status === filterName))
-      setActiveFilter(filterName)
-    } else {
-      setFilteredReplies(dataReplies)
-      setActiveFilter('')
-    }
+  const onFilterReplies = (filterName: string) => {
+    setActiveFilter(filterName)
   }
 
   return (
     <ProjectReply
       intl={intl}
-      onRegistration={onRegistration}
-      onLogin={onLogin}
-      onOpenSpecialist={onOpenSpecialist}
-      onFilterReplies={onFilterReplies}
       activeFilter={activeFilter}
       profile={profile}
       status={status}
       replies={filteredReplies}
       ownerName={ownerName}
+      onRegistration={onRegistration}
+      onLogin={onLogin}
+      onOpenSpecialist={onOpenSpecialist}
+      onFilterReplies={onFilterReplies}
       {...data}
     />
   )

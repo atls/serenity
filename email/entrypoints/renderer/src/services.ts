@@ -1,32 +1,60 @@
-import grpc         from '@grpc/grpc-js'
-import path         from 'path'
+import type { ClientUnaryCall } from '@grpc/grpc-js'
+import type { ServiceError }    from '@grpc/grpc-js'
 
-import { loadSync } from '@grpc/proto-loader'
+import { dirname }              from 'node:path'
+import { join }                 from 'node:path'
+import { fileURLToPath }        from 'node:url'
 
-const PROTO_PATH = path.join(path.dirname(require.resolve('@protos/mailer')), '../mailer.proto')
+import { load }                 from '@grpc/proto-loader'
+import grpc                     from '@grpc/grpc-js'
 
-const COMMON_PROTO = path.join(path.dirname(require.resolve('@protos/common')), '../common.proto')
-
-const createMailerService = () => {
-  const packageDefinition = loadSync(PROTO_PATH, {
-    arrays: true,
-    includeDirs: [COMMON_PROTO],
-  })
-
-  const { mailer }: any = grpc.loadPackageDefinition(packageDefinition)
-
-  return new mailer.MailerService('mailer-service:50051', grpc.credentials.createInsecure())
+interface Sending {
+  id: string
+  template: string
+  payload: string
 }
 
-const mailerService = createMailerService()
+const protoPath = join(
+  dirname(fileURLToPath(import.meta.resolve('@protos/mailer'))),
+  '../mailer.proto'
+)
+type GetSending = (
+  request: { id: string },
+  callback: (error: ServiceError | null, sending: Sending) => void
+) => ClientUnaryCall
 
-export const getSending = (id) =>
-  new Promise((resolve, reject) => {
-    mailerService.getSending({ id }, (error, response) => {
-      if (error) {
-        reject(error)
-      } else {
-        resolve(response)
-      }
+const loadGetSending = async (): Promise<GetSending> => {
+  const definitions: Partial<grpc.GrpcObject> = grpc.loadPackageDefinition(
+    await load(protoPath, { arrays: true })
+  )
+  const namespace = definitions.mailer
+  if (
+    !namespace ||
+    !('MailerService' in namespace) ||
+    typeof namespace.MailerService !== 'function'
+  ) {
+    throw new Error('Missing MailerService in mailer.proto')
+  }
+  const client = new namespace.MailerService(
+    process.env.MAILER_SERVICE_URL || 'mailer-service:50051',
+    grpc.credentials.createInsecure()
+  )
+  const method: unknown = client.getSending
+  if (typeof method !== 'function') {
+    throw new Error('Missing getSending in MailerService')
+  }
+  return (method as GetSending).bind(client)
+}
+
+let requestSending: Promise<GetSending> | undefined
+
+export async function getSending(id: string): Promise<Sending> {
+  requestSending ??= loadGetSending()
+  const request = await requestSending
+  return new Promise((resolve, reject) => {
+    request({ id }, (error, sending) => {
+      if (error) reject(error)
+      else resolve(sending)
     })
   })
+}

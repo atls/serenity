@@ -1,15 +1,29 @@
-import RcSelect                from 'rc-select'
-import type { ReactNode }      from 'react'
-import React                   from 'react'
+import type { SelectProps as RcSelectProps } from '@rc-component/select'
+import type { ComponentType }                from 'react'
+import type { ReactNode }                    from 'react'
 
-import { ArrowDownIcon }       from '@ui/icons'
+import selectModule                          from '@rc-component/select'
+import React                                 from 'react'
 
-import { dropdownStyles }      from './styles.js'
-import { selectRoundedStyles } from './styles.js'
-import { selectStyles }        from './styles.js'
+import { ArrowDownIcon }                     from '@ui/icons'
 
-interface SelectProps {
-  [key: string]: any
+import { dropdownStyles }                    from './styles.js'
+import { selectRoundedStyles }               from './styles.js'
+import { selectStyles }                      from './styles.js'
+
+type SelectValue = Array<number | string> | number | string
+
+type SelectBinding = RcSelectProps<SelectValue>
+
+// Node exposes the CommonJS namespace; webpack selects the package's ESM entry.
+function resolveSelect(
+  entry: ComponentType<SelectBinding> | { default: ComponentType<SelectBinding> }
+) {
+  return 'default' in entry ? entry.default : entry
+}
+const RcSelect = resolveSelect(selectModule)
+
+interface SelectProps extends SelectBinding {
   children?: ReactNode
   invalid?: boolean
   multiple?: boolean
@@ -25,12 +39,10 @@ export const Select = ({
 }: SelectProps) => (
   <RcSelect
     className={`${selectStyles} ${rounded ? selectRoundedStyles : ''}`}
-    // @ts-ignore
-    dropdownClassName={dropdownStyles.name}
+    popupClassName={dropdownStyles}
     showSearch={false}
-    multiple={multiple}
-    showArrow
-    inputIcon={<ArrowDownIcon color='#999999' width={8} height={8} />}
+    mode={multiple ? 'multiple' : undefined}
+    suffix={<ArrowDownIcon color='#999999' width={8} height={8} />}
     style={invalid ? { borderColor: 'rgb(236,27,52)' } : {}}
     {...props}
   >

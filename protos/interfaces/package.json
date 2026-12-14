@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@grpc/grpc-js": "^1.5.3",
-    "rxjs": "6.5.3"
+    "rxjs": "7.8.2"
   },
   "devDependencies": {
     "rxjs-grpc": "0.2.5"

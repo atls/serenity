@@ -38,23 +38,16 @@ const resolveLocalAuthBaseUrl = () => {
   return null
 }
 
-const NavigationFragment = () => {
-  const user = useUser()
-
+const NavigationContent = ({ profile }: { profile: ReturnType<typeof useProfile> }) => {
   const { visible: visibleMenu, open: openMenu, close: closeMenu } = useDrawer('menu')
   const { visible: visibleCatalog, open: openCatalog, close: closeCatalog } = useDrawer('catalog')
 
   const intl = useIntl()
 
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  const profile = user ? useProfile() : {}
-
   let endpoint: string | null = null
 
   if (typeof window !== 'undefined') {
-    endpoint = window.location.hostname.includes('atls.tech')
-      ? 'serenity.atls.tech'
-      : window.location.hostname
+    endpoint = window.location.hostname
   }
 
   const localAuthBaseUrl = resolveLocalAuthBaseUrl()
@@ -62,23 +55,18 @@ const NavigationFragment = () => {
   const authBaseUrl = localAuthBaseUrl || `https://accounts.${endpoint}`
 
   const onLogin = useCallback(() => {
-    window.location.href = `${authBaseUrl}/signin?continue=${window.location.href}`
+    window.location.href = `${authBaseUrl}/signin?continue=${encodeURIComponent(window.location.href)}`
   }, [authBaseUrl])
 
   const onLogout = useCallback(() => {
     const continueUrl = `${window.location.origin}/`
 
-    window.location.href = `${authBaseUrl}/signout?continue=${continueUrl}`
+    window.location.href = `${authBaseUrl}/signout?continue=${encodeURIComponent(continueUrl)}`
   }, [authBaseUrl])
 
   const onOpenSettings = useCallback(() => {
-    if (localAuthBaseUrl) {
-      window.location.href = `${localAuthBaseUrl}/profile/settings`
-      return
-    }
-
-    window.location.href = `https://cabinet.${endpoint}/`
-  }, [endpoint, localAuthBaseUrl])
+    window.location.href = `${authBaseUrl}/profile/settings`
+  }, [authBaseUrl])
 
   const onOpenPortfolio = useCallback(() => {
     window.location.href = `https://cabinet.${endpoint}/portfolio`
@@ -119,6 +107,17 @@ const NavigationFragment = () => {
       onOpenNewMyProjects={onOpenNewMyProjects}
       onOpenMyReplies={onOpenMyReplies}
     />
+  )
+}
+
+const MemberNavigation = () => <NavigationContent profile={useProfile()} />
+
+const NavigationFragment = () => {
+  const user: unknown = useUser()
+  return typeof user === 'string' && user.length > 0 ? (
+    <MemberNavigation />
+  ) : (
+    <NavigationContent profile={{}} />
   )
 }
 

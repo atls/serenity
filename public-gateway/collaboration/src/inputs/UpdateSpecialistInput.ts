@@ -17,8 +17,8 @@ export class UpdateSpecialistInput {
   description: string
 
   @Field((type) => [ID])
-  mainSpecialisation: string[]
+  mainSpecialisation: Array<string>
 
   @Field((type) => [ID])
-  additionalSpecialisation: string[]
+  additionalSpecialisation: Array<string>
 }

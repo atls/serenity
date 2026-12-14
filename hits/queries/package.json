@@ -6,10 +6,10 @@
   "main": "src/index.ts",
   "dependencies": {
     "@hits/persistence": "0.0.1",
+    "@mikro-orm/core": "7.2.13",
     "@nestjs/common": "11.1.27",
-    "@nestjs/typeorm": "11.0.2",
-    "rxjs": "7.8.2",
-    "typeorm": "1.0.0"
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2"
   },
   "devDependencies": {
     "@nestjs/core": "11.1.27"

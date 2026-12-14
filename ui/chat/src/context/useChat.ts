@@ -1,37 +1,37 @@
-import { useCallback } from 'react'
-import { useContext }  from 'react'
-import { useEffect }   from 'react'
-import { useMemo }     from 'react'
-import { useState }    from 'react'
+import type { ActiveChat } from '../discussion.interfaces.js'
 
-import { ChatContext } from './ChatContext.js'
-import { ChatStore }   from './ChatStore.js'
+import { useCallback }     from 'react'
+import { useContext }      from 'react'
+import { useEffect }       from 'react'
+import { useMemo }         from 'react'
+import { useState }        from 'react'
 
-export const useChat = (id) => {
-  const store: ChatStore = useContext(ChatContext)
+import { ChatContext }     from './ChatContext.js'
 
-  if (!store) {
-    throw new Error('Missing <ChatProvider>')
-  }
+export const useChat = (id: string) => {
+  const store = useContext(ChatContext)
 
   const [visible, setVisible] = useState(false)
-  const [activeChat, setActiveChat] = useState('')
+  const [activeChat, setActiveChat] = useState<ActiveChat>({})
 
   useEffect(() => {
-    store.addListener(id, (visibleChat, active) => {
+    const update = (visibleChat: boolean, active?: ActiveChat) => {
       setVisible(visibleChat)
-      setActiveChat(active)
-    })
+      setActiveChat(active ?? {})
+    }
+    store.addListener(id, update)
 
     return () => {
-      store.removeListener(id, setVisible)
+      store.removeListener(id, update)
     }
   }, [id, store])
 
   const open = useMemo(() => store.open.bind(store, id), [id, store])
   const close = useMemo(() => store.close.bind(store, id), [id, store])
   const openChat = useCallback(
-    (recipientId) => store.openChat.bind(store, id, recipientId)(),
+    (recipient: ActiveChat) => {
+      store.openChat(id, recipient)
+    },
     [id, store]
   )
 

@@ -1,4 +1,4 @@
-import { Phone } from './Phone.js'
+import type { Phone } from './Phone.js'
 
 export class ContactInformation {
   phone: Phone

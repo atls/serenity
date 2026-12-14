@@ -1,11 +1,12 @@
+import type { ClientGrpc }           from '@nestjs/microservices'
+
 import { Injectable }                from '@nestjs/common'
 import { OnModuleInit }              from '@nestjs/common'
-
 import { Args }                      from '@nestjs/graphql'
 import { Context }                   from '@nestjs/graphql'
 import { Mutation }                  from '@nestjs/graphql'
 import { Client }                    from '@nestjs/microservices'
-import { ClientGrpc }                from '@nestjs/microservices'
+
 import { clientOptions }             from '@protos/collaboration'
 import { collaboration }             from '@protos/interfaces'
 
@@ -20,11 +21,6 @@ export class SpecialistMutations implements OnModuleInit {
   private readonly client: ClientGrpc
 
   private collaborationService: collaboration.CollaborationService
-
-  onModuleInit() {
-    this.collaborationService =
-      this.client.getService<collaboration.CollaborationService>('CollaborationService')
-  }
 
   @Mutation((returns) => UpdateSpecialistResponse)
   updateSpecialist(
@@ -45,5 +41,10 @@ export class SpecialistMutations implements OnModuleInit {
       ...input,
       specialistId,
     })
+  }
+
+  onModuleInit() {
+    this.collaborationService =
+      this.client.getService<collaboration.CollaborationService>('CollaborationService')
   }
 }

@@ -1,17 +1,13 @@
-import { Component }         from 'react'
 import type { ReactNode }    from 'react'
-import { Motion }            from 'react-motion'
-import { TouchScrollable }   from 'react-scrolllock'
+
+import { Component }         from 'react'
+import { motion }            from 'framer-motion'
 import { createPortal }      from 'react-dom'
-import { spring }            from 'react-motion'
-/* eslint-disable jsx-a11y/no-static-element-interactions */
 /* eslint-disable react/static-property-placement */
 /* eslint-disable react/state-in-constructor */
 import React                 from 'react'
-import ScrollLock            from 'react-scrolllock'
-import document              from 'global/document'
-
 import styled                from '@emotion/styled'
+import { RemoveScroll }      from 'react-remove-scroll'
 
 import { isClientSide }      from './helpers.js'
 import { isDirectionBottom } from './helpers.js'
@@ -43,34 +39,36 @@ interface DragDrawerProps {
   disable: boolean
   children?: ReactNode
   onRequestClose?: () => void
-  onDrag?: (e: any) => void
+  onDrag?: (event: { newPosition: number }) => void
   onOpen?: () => void
   allowClose?: boolean
-  notifyWillClose?: (e: any) => void
+  notifyWillClose?: (willClose: boolean) => void
   direction?: string
   modalElementClass?: string
+  modalStyle?: React.CSSProperties
   containerElementClass?: string
-  getContainerRef?: () => void
-  getModalRef?: (e: any) => {}
+  getContainerRef?: React.RefCallback<HTMLDivElement>
+  getModalRef?: (drawer: HTMLDivElement) => void
   dontApplyListeners?: boolean
   id?: string
-  parentElement?: any
+  parentElement?: DocumentFragment | Element
 }
 
-const doNothing = (...args) => {
-  // do nothing
+interface DragDrawerState {
+  present: boolean
+  thumb: number
+  start: number
+  position: number
 }
 
-export default class DragDrawer extends Component<DragDrawerProps> {
+const CLOSE_DURATION_MS = 300
+const WEBKIT_REFLOW_DELAY_MS = 300
+const DRAWER_SPRING = { type: 'spring', stiffness: 170, damping: 26 } as const
+
+export default class DragDrawer extends Component<DragDrawerProps, DragDrawerState> {
   static defaultProps = {
-    notifyWillClose: doNothing,
-    onOpen: doNothing,
-    onDrag: doNothing,
-    onRequestClose: doNothing,
-    getContainerRef: doNothing,
-    getModalRef: doNothing,
     direction: 'bottom',
-    parentElement: document.body,
+
     allowClose: true,
     dontApplyListeners: false,
     containerElementClass: '',
@@ -79,16 +77,12 @@ export default class DragDrawer extends Component<DragDrawerProps> {
 
   state = {
     /* eslint-disable react/destructuring-assignment */
-    open: this.props.open,
-    disableDrag: this.props.disable,
+    present: this.props.open,
     /* eslint-enable react/destructuring-assignment */
     thumb: 0,
     start: 0,
     position: 0,
-    listenersAttached: false,
   }
-
-  drawer
 
   MAX_NEGATIVE_SCROLL = 20
 
@@ -96,44 +90,55 @@ export default class DragDrawer extends Component<DragDrawerProps> {
 
   ALLOW_DRAWER_TRANSFORM = true
 
-  NEW_POSITION
+  private drawer: HTMLDivElement | null = null
 
-  MOVING_POSITION
+  private modalElement: HTMLDivElement | null = null
 
-  NEGATIVE_SCROLL
+  private closeTimer?: ReturnType<typeof setTimeout>
 
-  componentDidUpdate(prevProps) {
-    const { open, onOpen } = this.props
-    // in the process of closing the drawer
+  private reflowTimer?: ReturnType<typeof setTimeout>
+
+  private NEW_POSITION = 0
+
+  private MOVING_POSITION = 0
+
+  private NEGATIVE_SCROLL = 0
+
+  static getDerivedStateFromProps({ open }: DragDrawerProps, { present }: DragDrawerState) {
+    return open && !present ? { present: true } : null
+  }
+
+  componentDidUpdate(prevProps: DragDrawerProps) {
+    const { open, onOpen, disable, dontApplyListeners } = this.props
+    if (
+      open !== prevProps.open ||
+      disable !== prevProps.disable ||
+      dontApplyListeners !== prevProps.dontApplyListeners
+    ) {
+      this.syncListeners()
+    }
     if (!open && prevProps.open) {
-      this.removeListeners()
-
-      setTimeout(() => {
-        this.setState(() => ({
-          open: false,
-        }))
-      }, 300)
+      this.closeTimer = setTimeout(() => {
+        this.setState({ present: false })
+      }, CLOSE_DURATION_MS)
     }
 
     if (this.drawer) {
       this.getNegativeScroll(this.drawer)
     }
 
-    // in the process of opening the drawer
     if (open && !prevProps.open) {
-      onOpen()
-      /* eslint-disable-next-line react/no-did-update-set-state */
-      this.setState(() => ({
-        open: true,
-      }))
+      clearTimeout(this.closeTimer)
+      onOpen?.()
     }
   }
 
   componentWillUnmount() {
+    clearTimeout(this.closeTimer)
     this.removeListeners()
   }
 
-  getPosition(hiddenPosition) {
+  getPosition(hiddenPosition: number) {
     const { position } = this.state
     const { direction } = this.props
 
@@ -143,15 +148,24 @@ export default class DragDrawer extends Component<DragDrawerProps> {
     return position
   }
 
-  attachListeners = (drawer) => {
-    const { dontApplyListeners, getModalRef, direction } = this.props
-    const { listenersAttached } = this.state
+  setModalElement = (element: HTMLDivElement | null) => {
+    this.modalElement = element
+    this.syncListeners()
+  }
 
-    // only attach listeners once as this function gets called every re-render
-    if (!drawer || listenersAttached || dontApplyListeners) return
+  syncListeners = () => {
+    const { open, disable, dontApplyListeners } = this.props
+    this.attachListeners(open && !disable && !dontApplyListeners ? this.modalElement : null)
+  }
 
+  attachListeners = (drawer: HTMLDivElement | null) => {
+    if (this.drawer === drawer) return
+    this.removeListeners()
+    if (!drawer) return
+
+    const { getModalRef, direction } = this.props
     this.drawer = drawer
-    getModalRef(drawer)
+    getModalRef?.(drawer)
 
     this.drawer.addEventListener('touchend', this.release)
     this.drawer.addEventListener('touchmove', this.drag)
@@ -163,15 +177,15 @@ export default class DragDrawer extends Component<DragDrawerProps> {
       position = drawer.scrollWidth
     }
 
-    this.setState({ listenersAttached: true, position }, () => {
-      setTimeout(() => {
-        // trigger reflow so webkit browsers calculate height properly 😔
-        // https://bugs.webkit.org/show_bug.cgi?id=184905
-        this.drawer.style.display = 'none'
-        void this.drawer.offsetHeight /* eslint-disable-line no-void */
-        this.drawer.style.display = ''
-      }, 300)
-    })
+    this.setState({ position })
+    this.reflowTimer = setTimeout(() => {
+      // trigger reflow so webkit browsers calculate height properly 😔
+      // https://bugs.webkit.org/show_bug.cgi?id=184905
+      if (this.drawer !== drawer || !drawer.isConnected) return
+      drawer.style.display = 'none'
+      void drawer.offsetHeight /* eslint-disable-line no-void */
+      drawer.style.display = ''
+    }, WEBKIT_REFLOW_DELAY_MS)
   }
 
   removeListeners = () => {
@@ -180,11 +194,11 @@ export default class DragDrawer extends Component<DragDrawerProps> {
     this.drawer.removeEventListener('touchend', this.release)
     this.drawer.removeEventListener('touchmove', this.drag)
     this.drawer.removeEventListener('touchstart', this.tap)
-
-    this.setState({ listenersAttached: false })
+    clearTimeout(this.reflowTimer)
+    this.drawer = null
   }
 
-  tap = (event) => {
+  tap = (event: TouchEvent) => {
     const { pageY, pageX } = event.touches[0]
     const { direction } = this.props
 
@@ -200,7 +214,7 @@ export default class DragDrawer extends Component<DragDrawerProps> {
     }))
   }
 
-  drag = (event) => {
+  drag = (event: TouchEvent) => {
     const { direction, notifyWillClose, onDrag } = this.props
     const { thumb, position } = this.state
     const { pageY, pageX } = event.touches[0]
@@ -213,7 +227,7 @@ export default class DragDrawer extends Component<DragDrawerProps> {
       // stop android's pull to refresh behavior
       event.preventDefault()
 
-      onDrag({ newPosition })
+      onDrag?.({ newPosition })
       // we set this, so we can access it in shouldWeCloseDrawer. Since setState is async, we're not guranteed we'll have the
       // value in time
       this.MOVING_POSITION = movingPosition
@@ -222,13 +236,13 @@ export default class DragDrawer extends Component<DragDrawerProps> {
       let positionThreshold = 0
 
       if (isDirectionRight(direction)) {
-        positionThreshold = this.drawer.scrollWidth
+        positionThreshold = this.drawer?.scrollWidth ?? 0
       }
 
       if (newPosition < positionThreshold && this.shouldWeCloseDrawer()) {
-        notifyWillClose(true)
+        notifyWillClose?.(true)
       } else {
-        notifyWillClose(false)
+        notifyWillClose?.(false)
       }
 
       // not at the bottom
@@ -245,12 +259,12 @@ export default class DragDrawer extends Component<DragDrawerProps> {
     const { direction } = this.props
 
     if (this.shouldWeCloseDrawer()) {
-      this.hideDrawer()
+      this.onDismiss()
     } else {
       let newPosition = 0
 
       if (isDirectionRight(direction)) {
-        newPosition = this.drawer.scrollWidth
+        newPosition = this.drawer?.scrollWidth ?? 0
       }
 
       this.setState(() => ({
@@ -259,34 +273,34 @@ export default class DragDrawer extends Component<DragDrawerProps> {
     }
   }
 
-  getNegativeScroll = (element) => {
+  getNegativeScroll = (element: HTMLDivElement) => {
     const { direction } = this.props
     const size = this.getElementSize()
+    if (size === undefined) return
 
     if (isDirectionBottom(direction) || isDirectionTop(direction)) {
-      // @ts-ignore
       this.NEGATIVE_SCROLL = size - element.scrollHeight - this.MAX_NEGATIVE_SCROLL
     } else {
-      // @ts-ignore
       this.NEGATIVE_SCROLL = size - element.scrollWidth - this.MAX_NEGATIVE_SCROLL
     }
   }
 
-  hideDrawer = () => {
+  onDismiss = (): void => {
     const { allowClose, onRequestClose, direction } = this.props
 
     let defaultPosition = 0
 
     if (isDirectionRight(direction)) {
-      defaultPosition = this.drawer.scrollWidth
+      defaultPosition = this.drawer?.scrollWidth ?? 0
     }
 
     if (allowClose === false) {
       // if we aren't going to allow close, let's animate back to the default position
-      return this.setState(() => ({
+      this.setState(() => ({
         position: defaultPosition,
         thumb: 0,
       }))
+      return
     }
 
     this.setState(() => ({
@@ -295,8 +309,7 @@ export default class DragDrawer extends Component<DragDrawerProps> {
 
     // cleanup
     this.removeListeners()
-    onRequestClose()
-    return undefined
+    onRequestClose?.()
   }
 
   shouldWeCloseDrawer = () => {
@@ -306,7 +319,7 @@ export default class DragDrawer extends Component<DragDrawerProps> {
     let initialPosition = 0
 
     if (isDirectionRight(direction)) {
-      initialPosition = this.drawer.scrollWidth
+      initialPosition = this.drawer?.scrollWidth ?? 0
     }
 
     if (this.MOVING_POSITION === initialPosition) return false
@@ -335,21 +348,21 @@ export default class DragDrawer extends Component<DragDrawerProps> {
     )
   }
 
-  getDrawerTransform = (value) => {
+  getDrawerOffset = (value: number) => {
     const { direction } = this.props
     if (isDirectionBottom(direction)) {
-      return { transform: `translate3d(0, ${value}px, 0)` }
+      return { y: value }
     }
     if (isDirectionTop(direction)) {
-      return { transform: `translate3d(0, -${value}px, 0)` }
+      return { y: -value }
     }
     if (isDirectionLeft(direction)) {
-      return { transform: `translate3d(-${value}px, 0, 0)` }
+      return { x: -value }
     }
     if (isDirectionRight(direction)) {
-      return { transform: `translate3d(${value}px, 0, 0)` }
+      return { x: value }
     }
-    return undefined
+    return {}
   }
 
   getElementSize = () => {
@@ -362,7 +375,9 @@ export default class DragDrawer extends Component<DragDrawerProps> {
     return undefined
   }
 
-  stopPropagation = (event) => event.stopPropagation()
+  onInnerInteraction = (event: React.SyntheticEvent) => {
+    event.stopPropagation()
+  }
 
   render() {
     const {
@@ -373,27 +388,27 @@ export default class DragDrawer extends Component<DragDrawerProps> {
       parentElement,
       children,
       modalElementClass,
+      modalStyle,
       open,
     } = this.props
 
-    const { open: stateOpen, disableDrag } = this.state
-
-    const opened = stateOpen && open
+    const { present } = this.state
 
     // If drawer isn't open or in the process of opening/closing, then remove it from the DOM
     // also, if we're not client side we need to return early because createPortal is only
     // a clientside method
-    if ((!stateOpen && !open) || !isClientSide()) {
+    if (!present || !isClientSide()) {
       return null
     }
 
     const hiddenPosition = this.getElementSize()
+    if (hiddenPosition === undefined) return null
 
     const position = this.getPosition(hiddenPosition)
 
     // Style object for the container element
     let containerStyle = {
-      backgroundColor: `rgba(55, 56, 56, ${opened ? 0.6 : 0})`,
+      backgroundColor: `rgba(55, 56, 56, ${open ? 0.6 : 0})`,
     } as React.CSSProperties
 
     // If direction is right, we set the overflowX property to 'hidden' to hide the x scrollbar during
@@ -406,41 +421,30 @@ export default class DragDrawer extends Component<DragDrawerProps> {
     }
 
     return createPortal(
-      <ScrollLock>
-        <Motion
-          style={{
-            // @ts-ignore
-            translate: spring(opened ? position : hiddenPosition),
-          }}
-          defaultStyle={{
-            // @ts-ignore
-            translate: hiddenPosition,
-          }}
+      <RemoveScroll forwardProps>
+        <StyledDragDrawer
+          ref={getContainerRef}
+          id={id}
+          style={containerStyle}
+          className={containerElementClass || ''}
+          onClick={this.onDismiss}
+          onKeyDown={this.onDismiss}
         >
-          {({ translate }) => (
-            <StyledDragDrawer
-              id={id}
-              style={containerStyle}
-              onClick={this.hideDrawer}
-              onKeyDown={this.hideDrawer}
-              className={containerElementClass || ''}
-              ref={getContainerRef}
-            >
-              <div
-                onClick={this.stopPropagation}
-                onKeyDown={this.stopPropagation}
-                style={this.getDrawerTransform(translate)}
-                ref={disableDrag ? undefined : this.attachListeners}
-                className={modalElementClass || ''}
-              >
-                {/* @ts-ignore */}
-                <TouchScrollable>{children}</TouchScrollable>
-              </div>
-            </StyledDragDrawer>
-          )}
-        </Motion>
-      </ScrollLock>,
-      parentElement
+          <motion.div
+            ref={this.setModalElement}
+            className={modalElementClass || ''}
+            style={modalStyle}
+            initial={this.getDrawerOffset(hiddenPosition)}
+            animate={this.getDrawerOffset(open ? position : hiddenPosition)}
+            transition={DRAWER_SPRING}
+            onClick={this.onInnerInteraction}
+            onKeyDown={this.onInnerInteraction}
+          >
+            {children}
+          </motion.div>
+        </StyledDragDrawer>
+      </RemoveScroll>,
+      parentElement ?? document.body
     )
   }
 }

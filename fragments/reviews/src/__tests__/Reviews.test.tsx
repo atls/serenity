@@ -1,24 +1,22 @@
-/**
- * @jest-environment jsdom
- */
+import '@testing/fragment-dom'
 
-import React             from 'react'
+import { it }                     from 'node:test'
 
-import { ThemeProvider } from '@ui/theme'
-import { render }        from '@testing-library/react'
+import React                      from 'react'
 
-import { Reviews }       from '../Reviews.js'
+import { ThemeProvider }          from '@ui/theme'
+import { assertFragmentSnapshot } from '@testing/fragment-dom'
+import { renderFragment }         from '@testing/fragment-dom'
 
-describe('Reviews', () => {
-  describe('snapshots', () => {
-    it('should match latest render snapshot', () => {
-      const { asFragment } = render(
-        <ThemeProvider>
-          <Reviews />
-        </ThemeProvider>
-      )
+import { Reviews }                from '../Reviews.js'
 
-      expect(asFragment()).toMatchSnapshot()
-    })
-  })
+it('renders the Reviews', async (t) => {
+  const fragment = renderFragment(
+    t,
+    <ThemeProvider>
+      <Reviews />
+    </ThemeProvider>
+  )
+
+  await assertFragmentSnapshot(fragment, new URL('./Reviews.snapshot.txt', import.meta.url))
 })

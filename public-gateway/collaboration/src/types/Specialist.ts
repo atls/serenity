@@ -1,5 +1,6 @@
 import { Field }          from '@nestjs/graphql'
 import { ObjectType }     from '@nestjs/graphql'
+
 import { Profile }        from '@public-gateway/identity'
 import { Portfolio }      from '@public-gateway/portfolio'
 
@@ -34,8 +35,8 @@ export class Specialist {
   profile: Profile
 
   @Field((type) => [Portfolio])
-  portfolio: Portfolio[]
+  portfolio: Array<Portfolio>
 
   @Field((type) => [Review])
-  reviews: Review[]
+  reviews: Array<Review>
 }

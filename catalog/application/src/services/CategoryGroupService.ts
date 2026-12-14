@@ -1,3 +1,4 @@
+import { Inject }                        from '@nestjs/common'
 import { Injectable }                    from '@nestjs/common'
 
 import { CategoryGroup }                 from '@catalog/domain'
@@ -9,9 +10,12 @@ import { UpdateCategoryGroupCommand }    from '../commands/index.js'
 
 @Injectable()
 export class CategoryGroupService {
-  constructor(private readonly categoryGroupRepository: CategoryGroupEntityRepository) {}
+  constructor(
+    @Inject(CategoryGroupEntityRepository)
+    private readonly categoryGroupRepository: CategoryGroupEntityRepository
+  ) {}
 
-  async create(command: CreateCategoryGroupCommand): Promise<any> {
+  async create(command: CreateCategoryGroupCommand) {
     const categoryGroup = await CategoryGroup.create(command.id, command.name)
 
     await this.categoryGroupRepository.save(categoryGroup)
@@ -19,7 +23,7 @@ export class CategoryGroupService {
     return categoryGroup
   }
 
-  async update(command: UpdateCategoryGroupCommand): Promise<any> {
+  async update(command: UpdateCategoryGroupCommand) {
     const categoryGroup = await this.categoryGroupRepository.getById(command.id)
 
     categoryGroup.update(command.name)
@@ -29,7 +33,7 @@ export class CategoryGroupService {
     return categoryGroup
   }
 
-  async delete(command: DeleteCategoryGroupCommand): Promise<any> {
+  async delete(command: DeleteCategoryGroupCommand) {
     const categoryGroup = await this.categoryGroupRepository.getById(command.id)
 
     categoryGroup.purge()

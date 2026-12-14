@@ -1,17 +1,32 @@
-import React     from 'react'
+import type { ReactNode } from 'react'
 
-import styled    from '@emotion/styled'
+import type { Size }      from './types.js'
 
-import { Addon } from './Addon.js'
+import styled             from '@emotion/styled'
+import { Fragment }       from 'react'
+import { createElement }  from 'react'
+import React              from 'react'
+
+import { Addon }          from './Addon.js'
 
 const Container = styled.div({
   width: '100%',
   display: 'flex',
 })
 
-export const Addons = ({ size, addonBefore, addonAfter, children }: any) => {
+export const Addons = ({
+  size,
+  addonBefore,
+  addonAfter,
+  children,
+}: {
+  size?: Size
+  addonBefore?: ReactNode
+  addonAfter?: ReactNode
+  children?: ReactNode
+}) => {
   if (!addonBefore && !addonAfter) {
-    return children
+    return createElement(Fragment, null, children)
   }
 
   return (

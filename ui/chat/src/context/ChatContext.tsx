@@ -1,8 +1,9 @@
-import { createContext } from 'react'
 import type { PropsWithChildren } from 'react'
-import React             from 'react'
 
-import { ChatStore }     from './ChatStore.js'
+import { createContext }          from 'react'
+import React                      from 'react'
+
+import { ChatStore }              from './ChatStore.js'
 
 export const ChatContext = createContext(new ChatStore())
 

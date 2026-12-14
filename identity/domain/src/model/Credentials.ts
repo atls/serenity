@@ -19,12 +19,14 @@ export class Credentials {
     this.password = await argon2.hash(password)
   }
 
-  verifyPassword(password: string) {
+  async verifyPassword(password: string) {
     return argon2.verify(this.password, password)
   }
 
   generateResetToken() {
-    this.resetToken = randomUUID()
+    const token = randomUUID()
+    this.resetToken = token
+    return token
   }
 
   clearResetToken() {

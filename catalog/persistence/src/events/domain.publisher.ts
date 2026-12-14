@@ -1,8 +1,10 @@
-import { Injectable } from '@nestjs/common'
+import type { Category } from '@catalog/domain'
+
+import { Injectable }    from '@nestjs/common'
 
 @Injectable()
 export class DomainEventPublisher {
-  publish(): Promise<void> {
+  async publish(_event: ReturnType<Category['pullDomainEvents']>[number]): Promise<void> {
     return Promise.resolve()
   }
 }

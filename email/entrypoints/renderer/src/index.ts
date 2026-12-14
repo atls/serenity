@@ -1,14 +1,17 @@
-import express        from 'express'
-import mjml2html      from 'mjml'
-import next           from 'next'
-import path           from 'path'
+import { dirname }       from 'node:path'
+import { resolve }       from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-import { getSending } from './services.js'
+import express           from 'express'
+import nextApp           from 'next'
+
+import { renderMail }    from './render-mail.js'
+import { getSending }    from './services.js'
 
 const bootstrap = async () => {
-  const app = next({
+  const app = nextApp({
     dev: process.env.NODE_ENV !== 'production',
-    dir: process.env.NODE_ENV !== 'production' ? path.join(__dirname, '../src/index.js') : __dirname,
+    dir: resolve(dirname(fileURLToPath(import.meta.url)), '..'),
   })
 
   const handle = app.getRequestHandler()
@@ -17,60 +20,34 @@ const bootstrap = async () => {
 
   const server = express()
 
-  server.get('/_render/:template', async (req, res) => {
-    const webVersionUrl = `${process.env.WEB_VERSION_URL}/${req.query.sendingId}`
-
-    const result = await app.renderToHTML(req, res, `/${req.params.template}`, {
-      ...req.query,
-      webVersionUrl,
-    })
-
+  server.get('/_render/:template', (req, res, forwardError) => {
     try {
-      const { html } = mjml2html(result, {
-        validationLevel: 'strict',
-        keepComments: false,
-        beautify: false,
-        minify: true,
-      })
-
-      res.send(html)
+      const { sendingId } = req.query
+      if (typeof sendingId !== 'string' || !sendingId) {
+        res.sendStatus(400)
+        return
+      }
+      res.send(
+        renderMail(req.params.template, req.query, `${process.env.WEB_VERSION_URL}/${sendingId}`)
+      )
     } catch (error) {
-      console.log(error) // eslint-disable-line no-console
-
-      res.send(result)
+      forwardError(error)
     }
   })
 
-  server.get('/s/:id', async (req, res) => {
-    const { id, template, payload }: any = await getSending(req.params.id)
-
-    const webVersionUrl = `${process.env.WEB_VERSION_URL}/${id}`
-    const data = payload ? JSON.parse(payload) : {}
-
-    const result = await app.renderToHTML(req, res, `/${template}`, {
-      ...data,
-      webVersionUrl,
-    })
-
-    try {
-      const { html } = mjml2html(result, {
-        validationLevel: 'strict',
-        keepComments: false,
-        beautify: false,
-        minify: true,
+  server.get('/s/:id', (req, res, forwardError) => {
+    getSending(req.params.id)
+      .then(({ id, template, payload }) => {
+        res.send(renderMail(template, JSON.parse(payload), `${process.env.WEB_VERSION_URL}/${id}`))
       })
-
-      res.send(html)
-    } catch (error) {
-      console.log(error) // eslint-disable-line no-console
-
-      res.send(result)
-    }
+      .catch(forwardError)
   })
 
-  server.get('*', (req, res) => handle(req, res))
+  server.get('*', (req, res, forwardError) => {
+    handle(req, res).catch(forwardError)
+  })
 
   server.listen(process.env.PORT || 3000)
 }
 
-bootstrap()
+await bootstrap()

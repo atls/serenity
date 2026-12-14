@@ -1,4 +1,4 @@
-import { Profile } from '../model/index.js'
+import type { Profile } from '../model/index.js'
 
 export class ProfileCreated {
   static readonly NAME = 'identity/profile-created'

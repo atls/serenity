@@ -1,47 +1,55 @@
-import { Column }           from 'typeorm'
-import { CreateDateColumn } from 'typeorm'
-import { Entity }           from 'typeorm'
-import { Index }            from 'typeorm'
-import { JoinColumn }       from 'typeorm'
-import { OneToOne }         from 'typeorm'
-import { PrimaryColumn }    from 'typeorm'
-import { UpdateDateColumn } from 'typeorm'
+import { EntitySchema } from '@mikro-orm/core'
 
-import { ReplyStatus }      from '@collaboration/domain'
+import { ReplyStatus }  from '@collaboration/domain'
 
-import { Discussion }       from './Discussion.js'
+import { Discussion }   from './Discussion.js'
 
-@Entity()
-@Index(['projectId', 'specialistId'], { unique: true })
 export class Reply {
-  @PrimaryColumn('uuid')
-  id: string
+  id!: string
 
-  @Column({ default: 0 })
-  version: number = 0
+  version = 0
 
-  @Column()
-  projectId: string
+  projectId!: string
 
-  @Column()
-  specialistId: string
+  specialistId!: string
 
-  @OneToOne((type) => Discussion)
-  @JoinColumn()
-  discussion: Discussion | string
+  createdAt = new Date()
 
-  @Column()
-  discussionId: string
+  updatedAt = new Date()
 
-  @Column('enum', {
-    enum: ReplyStatus,
-    default: ReplyStatus.new,
-  })
-  status: ReplyStatus
+  discussion!: Discussion
 
-  @CreateDateColumn()
-  createdAt: Date
+  status: ReplyStatus = ReplyStatus.new
 
-  @UpdateDateColumn()
-  updatedAt: Date
+  get discussionId() {
+    return this.discussion.id
+  }
 }
+
+export const replySchema = new EntitySchema<Reply>({
+  class: Reply,
+  tableName: 'reply',
+  uniques: [{ name: 'IDX_39a03911c3037819e2db3919fc', properties: ['projectId', 'specialistId'] }],
+  properties: {
+    discussionId: { type: 'string', persist: false, getter: true },
+    id: { type: 'uuid', primary: true },
+    version: { type: 'integer', default: 0 },
+    projectId: { type: 'string', columnType: 'character varying', fieldName: 'projectId' },
+    specialistId: { type: 'string', columnType: 'character varying', fieldName: 'specialistId' },
+    createdAt: {
+      type: 'datetime',
+      columnType: 'timestamp',
+      fieldName: 'createdAt',
+      defaultRaw: 'now()',
+    },
+    updatedAt: {
+      type: 'datetime',
+      columnType: 'timestamp',
+      fieldName: 'updatedAt',
+      onUpdate: () => new Date(),
+      defaultRaw: 'now()',
+    },
+    discussion: { kind: '1:1', entity: () => Discussion, fieldName: 'discussionId', owner: true },
+    status: { type: 'string', columnType: 'reply_status_enum', default: ReplyStatus.new },
+  },
+})

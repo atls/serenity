@@ -1,8 +1,11 @@
-import LoginPage                 from '@identity/login-page'
-import { GetServerSideProps }    from 'next'
-import { IncomingHttpHeaders }   from 'http'
+import type { GetServerSideProps }  from 'next'
+import type { IncomingHttpHeaders } from 'node:http'
 
-const getQueryValue = (value?: string | string[]) => {
+import LoginPage                    from '@identity/login-page'
+
+import { resolveReturnTo }          from '../../../providers/return-to.js'
+
+const getQueryValue = (value?: Array<string> | string) => {
   if (Array.isArray(value)) {
     return value[0]
   }
@@ -21,7 +24,10 @@ const getHeaderValue = (headers: IncomingHttpHeaders, name: string) => {
 }
 
 const resolveDefaultReturnTo = (headers: IncomingHttpHeaders) => {
-  const host = getHeaderValue(headers, 'x-forwarded-host') || getHeaderValue(headers, 'host') || 'localhost:3002'
+  const host =
+    getHeaderValue(headers, 'x-forwarded-host') ||
+    getHeaderValue(headers, 'host') ||
+    'localhost:3002'
   const protocol = getHeaderValue(headers, 'x-forwarded-proto') || 'http'
   const hostname = host.split(':')[0]
 
@@ -41,26 +47,14 @@ const resolveDefaultReturnTo = (headers: IncomingHttpHeaders) => {
 }
 
 const resolveDestination = (
-  query: Record<string, string | string[]>,
+  query: Record<string, Array<string> | string>,
   headers: IncomingHttpHeaders
 ) => {
   const returnToValue = getQueryValue(query.return_to)
   const continueValue = getQueryValue(query.continue)
-  const destination = returnToValue || continueValue || resolveDefaultReturnTo(headers)
-
-  try {
-    const parsed = new URL(destination)
-
-    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
-      return parsed.toString()
-    }
-  } catch (error) {
-    if (destination.startsWith('/')) {
-      return destination
-    }
-  }
-
-  return resolveDefaultReturnTo(headers)
+  const siteUrl = process.env.SERENITY_SITE_URL || resolveDefaultReturnTo(headers)
+  const accountsUrl = process.env.SERENITY_ACCOUNTS_URL || siteUrl
+  return resolveReturnTo(returnToValue || continueValue, siteUrl, accountsUrl)
 }
 
 const hasSession = async (cookie: string) => {
@@ -75,22 +69,24 @@ const hasSession = async (cookie: string) => {
         accept: 'application/json',
         cookie,
       },
+      signal: AbortSignal.timeout(5000),
+      redirect: 'error',
     })
 
     return response.ok
-  } catch (error) {
+  } catch {
     return false
   }
 }
 
 export const getServerSideProps: GetServerSideProps = async ({ req, query }) => {
-  const refresh = getQueryValue((query as Record<string, string | string[]>).refresh)
+  const refresh = getQueryValue((query as Record<string, Array<string> | string>).refresh)
 
   if (refresh === 'true') {
     return { props: {} }
   }
 
-  const cookie = req.headers.cookie
+  const { cookie } = req.headers
 
   if (!cookie) {
     return { props: {} }
@@ -102,7 +98,7 @@ export const getServerSideProps: GetServerSideProps = async ({ req, query }) => 
 
   return {
     redirect: {
-      destination: resolveDestination(query as Record<string, string | string[]>, req.headers),
+      destination: resolveDestination(query as Record<string, Array<string> | string>, req.headers),
       permanent: false,
     },
   }

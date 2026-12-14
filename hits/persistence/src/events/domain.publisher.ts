@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common'
 
 @Injectable()
 export class DomainEventPublisher {
-  publish(): Promise<void> {
+  async publish(): Promise<void> {
     return Promise.resolve()
   }
 }

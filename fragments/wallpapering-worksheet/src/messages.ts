@@ -1,94 +1,94 @@
 import { defineMessages } from 'react-intl'
 
-import { name }           from '../package.json'
+import metadata from '../package.json' with { type: 'json' }
 
 export default defineMessages({
   surfaceArea: {
-    id: `${name}.surface_area`,
+    id: `${metadata.name}.surface_area`,
     defaultMessage: 'Площадь поверхности?',
   },
   enterArea: {
-    id: `${name}.enter_area`,
+    id: `${metadata.name}.enter_area`,
     defaultMessage: 'Введите',
   },
   squareMeter: {
-    id: `${name}.square_meter`,
+    id: `${metadata.name}.square_meter`,
     defaultMessage: 'м2',
   },
   wallpaperType: {
-    id: `${name}.wallpaper_type`,
+    id: `${metadata.name}.wallpaper_type`,
     defaultMessage: 'Тип обоев?',
   },
   paper: {
-    id: `${name}.paper`,
+    id: `${metadata.name}.paper`,
     defaultMessage: 'Бумажные',
   },
   vinyl: {
-    id: `${name}.vinyl`,
+    id: `${metadata.name}.vinyl`,
     defaultMessage: 'Виниловые',
   },
   nonWoven: {
-    id: `${name}.non_woven`,
+    id: `${metadata.name}.non_woven`,
     defaultMessage: 'Флизелиновые',
   },
   liquid: {
-    id: `${name}.liquid`,
+    id: `${metadata.name}.liquid`,
     defaultMessage: 'Жидкие',
   },
   photowallPaper: {
-    id: `${name}.photowall_paper`,
+    id: `${metadata.name}.photowall_paper`,
     defaultMessage: 'Фотообои',
   },
   glassPaper: {
-    id: `${name}.glass_paper`,
+    id: `${metadata.name}.glass_paper`,
     defaultMessage: 'Стеклообои',
   },
   forPainting: {
-    id: `${name}.for_painting`,
+    id: `${metadata.name}.for_painting`,
     defaultMessage: 'Обои под покраску',
   },
   textile: {
-    id: `${name}.textile`,
+    id: `${metadata.name}.textile`,
     defaultMessage: 'Текстильные',
   },
   wallpaperTypeAnother: {
-    id: `${name}.wallpaper_type_another`,
+    id: `${metadata.name}.wallpaper_type_another`,
     defaultMessage: 'Другое',
   },
   preparingWalls: {
-    id: `${name}.preparing_walls`,
+    id: `${metadata.name}.preparing_walls`,
     defaultMessage: 'Подготовка стен к поклейке обоев:',
   },
   brickConcrete: {
-    id: `${name}.brick_concrete`,
+    id: `${metadata.name}.brick_concrete`,
     defaultMessage: 'Кирпичные/бетонные стены',
   },
   plastered: {
-    id: `${name}.plastered`,
+    id: `${metadata.name}.plastered`,
     defaultMessage: 'Оштукатуренные стены',
   },
   gypsum: {
-    id: `${name}.gypsum`,
+    id: `${metadata.name}.gypsum`,
     defaultMessage: 'ГКЛ стены',
   },
   preparingWallsAnother: {
-    id: `${name}.preparing_walls_another`,
+    id: `${metadata.name}.preparing_walls_another`,
     defaultMessage: 'Другое',
   },
   additionalWork: {
-    id: `${name}.additional_work`,
+    id: `${metadata.name}.additional_work`,
     defaultMessage: 'Дополнительные работы:',
   },
   dismantlingOldFinish: {
-    id: `${name}.dismantling_old_finish`,
+    id: `${metadata.name}.dismantling_old_finish`,
     defaultMessage: 'Демонтаж старой отделки',
   },
   align: {
-    id: `${name}.align`,
+    id: `${metadata.name}.align`,
     defaultMessage: 'Выровнять стены',
   },
   installSkirting: {
-    id: `${name}.install_skirting`,
+    id: `${metadata.name}.install_skirting`,
     defaultMessage: 'Монтаж потолочных/напольных плинтусов',
   },
 })

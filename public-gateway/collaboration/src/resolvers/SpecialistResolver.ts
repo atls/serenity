@@ -1,7 +1,5 @@
-import { Injectable }      from '@nestjs/common'
-import DataLoader          from 'dataloader'
-
 import { Loader }          from '@atls/nestjs-dataloader'
+import { Injectable }      from '@nestjs/common'
 import { ResolveField }    from '@nestjs/graphql'
 import { Resolver }        from '@nestjs/graphql'
 import { Root }            from '@nestjs/graphql'
@@ -12,33 +10,33 @@ import { UserLoader }      from '../dataloaders/index.js'
 import { Specialist }      from '../types/index.js'
 
 @Injectable()
-@Resolver((of) => Specialist)
+@Resolver(() => Specialist)
 export class SpecialistResolver {
   @ResolveField()
   async profile(
-    @Root() { id }: any,
+    @Root() { id }: { id: string },
     @Loader(UserLoader.name)
-    userLoader: DataLoader<any, any>
+    userLoader: ReturnType<UserLoader['generateDataLoader']>
   ) {
     const user = await userLoader.load(id)
 
-    return user.profile
+    return user?.profile
   }
 
   @ResolveField()
-  portfolio(
-    @Root() { id }: any,
+  async portfolio(
+    @Root() { id }: { id: string },
     @Loader(PortfolioLoader.name)
-    portfolioLoader: DataLoader<any, any>
+    portfolioLoader: ReturnType<PortfolioLoader['generateDataLoader']>
   ) {
     return portfolioLoader.load(id)
   }
 
   @ResolveField()
-  reviews(
-    @Root() { id }: any,
+  async reviews(
+    @Root() { id }: { id: string },
     @Loader(ReviewLoader.name)
-    reviewLoader: DataLoader<any, any>
+    reviewLoader: ReturnType<ReviewLoader['generateDataLoader']>
   ) {
     return reviewLoader.load(id)
   }

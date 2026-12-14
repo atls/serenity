@@ -1,18 +1,20 @@
-import { TypeOrmModuleOptions } from '@nestjs/typeorm'
+import { MikroORMConfigModule }    from '@atls/nestjs-mikro-orm-config'
+import { PostgreSqlDriver }        from '@mikro-orm/postgresql'
 
-import * as entities            from './entities/index.js'
-import * as migrations          from './migrations/index.js'
+import { Migration20261209000005 } from './migrations/Migration20261209000005.js'
 
-const config: TypeOrmModuleOptions = {
-  type: 'postgres',
-  uuidExtension: 'pgcrypto',
-  host: process.env.DB_HOST || 'localhost',
-  database: process.env.DB_NAME || 'db',
-  username: process.env.DB_USERNAME || 'postgres',
-  password: process.env.DB_PASSWORD || 'password',
-  migrations: Object.values(migrations),
-  entities: Object.values(entities),
-  migrationsRun: true,
-}
+export const createCollaborationDatabaseConfig = (
+  env: Readonly<Record<string, string | undefined>>
+) =>
+  MikroORMConfigModule.register({
+    driver: PostgreSqlDriver,
+    host: env.DB_HOST || 'localhost',
+    port: Number(env.DB_PORT || 5432),
+    database: env.DB_NAME || 'db',
+    username: env.DB_USERNAME || 'postgres',
+    password: env.DB_PASSWORD || 'password',
+    migrationsTableName: 'collaboration_mikro_orm_migrations',
+    migrationsList: { Migration20261209000005 },
+  })
 
-export default config
+export const collaborationDatabaseConfig = createCollaborationDatabaseConfig(process.env)

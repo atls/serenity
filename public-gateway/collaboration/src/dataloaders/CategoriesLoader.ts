@@ -1,11 +1,13 @@
+import type { ClientGrpc }  from '@nestjs/microservices'
+
+import { NestDataLoader }   from '@atls/nestjs-dataloader'
 import { Injectable }       from '@nestjs/common'
 import { OnModuleInit }     from '@nestjs/common'
+import { Client }           from '@nestjs/microservices'
+import { firstValueFrom }   from 'rxjs'
 import { map }              from 'rxjs'
 import DataLoader           from 'dataloader'
 
-import { NestDataLoader }   from '@atls/nestjs-dataloader'
-import { Client }           from '@nestjs/microservices'
-import { ClientGrpc }       from '@nestjs/microservices'
 import { clientOptions }    from '@protos/catalog'
 import { catalog }          from '@protos/interfaces'
 
@@ -22,15 +24,15 @@ export class CategoriesLoader implements NestDataLoader, OnModuleInit {
     this.catalogService = this.client.getService<catalog.CatalogService>('CatalogService')
   }
 
-  getCategories(id: string[]) {
-    return this.catalogService
-      .getCategories({ filters: { id } })
-      .pipe(map((data) => orderResultByKey(id, data.rows)))
-      .toPromise()
+  async getCategories(id: Array<string>) {
+    return firstValueFrom(
+      this.catalogService
+        .getCategories({ filters: { id } })
+        .pipe(map((data) => orderResultByKey(id, data.rows)))
+    )
   }
 
-  generateDataLoader(): DataLoader<any, any> {
-    // @ts-ignore
-    return new DataLoader<string[], catalog.Category[]>(this.getCategories.bind(this))
+  generateDataLoader() {
+    return new DataLoader(async (ids: ReadonlyArray<string>) => this.getCategories([...ids]))
   }
 }

@@ -1,6 +1,7 @@
 import { Field }      from '@nestjs/graphql'
 import { ID }         from '@nestjs/graphql'
 import { ObjectType } from '@nestjs/graphql'
+
 import { File }       from '@public-gateway/files'
 
 @ObjectType()
@@ -12,5 +13,5 @@ export class Portfolio {
   name: string
 
   @Field((type) => [File])
-  images: File[]
+  images: Array<File>
 }

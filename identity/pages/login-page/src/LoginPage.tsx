@@ -1,4 +1,4 @@
-import { LoginFlow }            from '@atls/next-identity-integration'
+import { LoginFlow }            from '@atls/next-identity-integration/page-router'
 import React                    from 'react'
 
 import { ForwardArrowLeftIcon } from '@ui/icons'
@@ -9,8 +9,8 @@ import { Layout }               from '@ui/layout'
 import { Row }                  from '@ui/layout'
 import SignIn                   from '@identity/login-fragment'
 
-export const LoginPage = ({ onBack }) => (
-  <LoginFlow>
+export const LoginPage = ({ onBack }: { onBack: () => void }) => (
+  <LoginFlow returnToUrl='/profile/settings'>
     <Box bg='stardust' height='100vh'>
       <Column>
         <Layout flexBasis={12} />

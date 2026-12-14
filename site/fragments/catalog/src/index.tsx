@@ -15,11 +15,7 @@ const CatalogFragment = () => {
 
   return (
     <Box height='100%'>
-      <Desktop
-        data={data}
-        visible={visible && innerWidth ? innerWidth : 0 >= 640}
-        linksPath={linksPath}
-      />
+      <Desktop data={data} visible={visible && (innerWidth ?? 0) >= 640} linksPath={linksPath} />
     </Box>
   )
 }

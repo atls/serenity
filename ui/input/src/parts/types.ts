@@ -1,8 +1,8 @@
-export type Size = 'normal' | 'medium' | 'large'
+export type Size = 'large' | 'medium' | 'normal'
 
-export type Attachment = 'left' | 'right' | 'both'
+export type Attachment = 'both' | 'left' | 'right'
 
-export type Position = 'before' | 'after'
+export type Position = 'after' | 'before'
 
 export interface PrefixProps {
   size?: Size

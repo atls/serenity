@@ -1,4 +1,4 @@
-import { css } from '@emotion/react'
+import { css } from '@emotion/css'
 
 export const selectStyles = css`
   font-family: 'Inter';
@@ -31,7 +31,7 @@ export const selectStyles = css`
   &.rc-select-disabled {
     cursor: not-allowed;
 
-    .rc-select-selection {
+    .rc-select-content {
       opacity: 0.3;
       background-color: #dedede;
     }
@@ -41,7 +41,7 @@ export const selectStyles = css`
     border: 1px solid rgba(0, 0, 0, 0.08);
   }
 
-  .rc-select-arrow {
+  .rc-select-suffix {
     height: 100%;
     position: absolute;
     display: flex;
@@ -50,12 +50,12 @@ export const selectStyles = css`
     right: 20px;
   }
 
-  &:hover .rc-select-arrow rect,
-  &.rc-select-focused .rc-select-arrow rect {
+  &:hover .rc-select-suffix rect,
+  &.rc-select-focused .rc-select-suffix rect {
     fill: #000000;
   }
 
-  .rc-select-selection {
+  .rc-select-content {
     outline: none;
     user-select: none;
     box-sizing: border-box;
@@ -65,19 +65,14 @@ export const selectStyles = css`
     height: 100%;
     padding: 0 40px 5px 20px;
 
-    .rc-select-selection__rendered {
-      display: flex;
-      align-items: center;
-
-      .rc-select-selection__placeholder {
-        position: absolute;
-        top: 50%;
-        margin-top: -7.5px;
-      }
+    .rc-select-placeholder {
+      position: absolute;
+      top: 50%;
+      margin-top: -7.5px;
     }
   }
 
-  .rc-select-selection__choice {
+  .rc-select-selection-item {
     display: flex;
     align-items: center;
     background-color: #f3f3f3;
@@ -92,10 +87,10 @@ export const selectStyles = css`
     overflow: hidden;
     cursor: auto;
 
-    .rc-select-selection__choice__remove {
+    .rc-select-selection-item-remove {
       margin-left: 10px;
 
-      .rc-select-selection__choice__remove-icon {
+      .rc-select-selection-item-remove-icon {
         font-style: normal;
         color: #9e9e9e;
         cursor: pointer;
@@ -106,33 +101,21 @@ export const selectStyles = css`
     }
   }
 
-  .rc-select-search {
-    position: static;
-    float: left;
-    width: auto;
-    max-width: 100%;
-    padding: 0;
-    margin-top: 5px;
-    height: 30px;
-    display: flex;
-    align-items: center;
-
-    .rc-select-search__field {
-      border: none;
-      font-size: 16px;
-      background: transparent;
-      outline: 0px;
-      width: 2px;
-      padding: 0px;
-      cursor: pointer;
-      display: inline-block;
-      @media (max-width: 640px) {
-        display: none;
-      }
+  .rc-select-input {
+    border: none;
+    font-size: 16px;
+    background: transparent;
+    outline: 0px;
+    width: 2px;
+    padding: 0px;
+    cursor: pointer;
+    display: inline-block;
+    @media (max-width: 640px) {
+      display: none;
     }
   }
 
-  .rc-select-selection-selected-value {
+  .rc-select-content-value {
     opacity: 1 !important;
     position: absolute;
     top: 50%;
@@ -148,7 +131,7 @@ export const selectRoundedStyles = css`
   &.rc-select-disabled {
     background-color: transparent;
 
-    .rc-select-selection {
+    .rc-select-content {
       opacity: 0.5;
       background-color: transparent;
     }
@@ -172,7 +155,7 @@ export const dropdownStyles = css`
     display: none;
   }
 
-  .rc-select-dropdown-menu {
+  .rc-virtual-list-holder-inner {
     outline: none;
     margin: 0;
     padding: 0;
@@ -180,7 +163,7 @@ export const dropdownStyles = css`
     z-index: 9999;
     box-sizing: border-box;
 
-    .rc-select-dropdown-menu-item {
+    .rc-select-item-option {
       font-family: 'Inter';
       font-weight: 600;
       font-size: 12px;
@@ -189,27 +172,27 @@ export const dropdownStyles = css`
       outline: none;
     }
 
-    .rc-select-dropdown-menu-item.hidden {
+    .rc-select-item-option.hidden {
       display: none;
     }
 
-    .rc-select-dropdown-menu-item:first-of-type.hidden + .rc-select-dropdown-menu-item {
+    .rc-select-item-option:first-of-type.hidden + .rc-select-item-option {
       padding-top: 19px;
     }
 
-    .rc-select-dropdown-menu-item:last-of-type.hidden + .rc-select-dropdown-menu-item {
+    .rc-select-item-option:last-of-type.hidden + .rc-select-item-option {
       padding-bottom: 19px;
     }
 
-    .rc-select-dropdown-menu-item:first-of-type {
+    .rc-select-item-option:first-of-type {
       padding-top: 19px;
     }
 
-    .rc-select-dropdown-menu-item:last-of-type {
+    .rc-select-item-option:last-of-type {
       padding-bottom: 19px;
     }
 
-    .rc-select-dropdown-menu-item-active {
+    .rc-select-item-option-active {
       color: #bebebe;
     }
   }

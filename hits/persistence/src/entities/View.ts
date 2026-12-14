@@ -1,24 +1,31 @@
-import { Column }                 from 'typeorm'
-import { CreateDateColumn }       from 'typeorm'
-import { Entity }                 from 'typeorm'
-import { Index }                  from 'typeorm'
-import { PrimaryGeneratedColumn } from 'typeorm'
+import { EntitySchema } from '@mikro-orm/core'
 
-@Entity()
-@Index(['subject', 'resource'], { unique: true })
 export class View {
-  @PrimaryGeneratedColumn()
-  id: number
+  id!: number
 
-  @Column({ default: 0 })
-  version: number = 0
+  version!: number
 
-  @Column()
-  subject: string
+  subject!: string
 
-  @Column()
-  resource: string
+  resource!: string
 
-  @CreateDateColumn()
-  createdAt: Date
+  createdAt!: Date
 }
+
+export const viewSchema = new EntitySchema<View>({
+  class: View,
+  tableName: 'view',
+  uniques: [{ name: 'IDX_09bdf7cb878aac917493d5dc46', properties: ['subject', 'resource'] }],
+  properties: {
+    id: { type: 'integer', primary: true, autoincrement: true },
+    version: { type: 'integer', default: 0 },
+    subject: { type: 'string', columnType: 'character varying' },
+    resource: { type: 'string', columnType: 'character varying' },
+    createdAt: {
+      type: 'datetime',
+      columnType: 'timestamp',
+      fieldName: 'createdAt',
+      defaultRaw: 'now()',
+    },
+  },
+})

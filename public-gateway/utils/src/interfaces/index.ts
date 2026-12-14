@@ -1,1 +1,1 @@
-export * from './Pager.js'
+export type * from './Pager.js'

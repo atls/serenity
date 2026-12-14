@@ -1,14 +1,21 @@
+import { Inject }               from '@nestjs/common'
 import { Controller }           from '@nestjs/common'
+import { GrpcMethod }           from '@nestjs/microservices'
 
 import { ReviewQueriesService } from '@collaboration/application'
-import { GrpcMethod }           from '@nestjs/microservices'
 
 @Controller()
 export class ReviewQueriesController {
-  constructor(private readonly reviewService: ReviewQueriesService) {}
+  constructor(@Inject(ReviewQueriesService) private readonly reviewService: ReviewQueriesService) {}
 
   @GrpcMethod('CollaborationService', 'getReviews')
-  getReviews({ filters, pager }) {
+  async getReviews({
+    filters,
+    pager,
+  }: {
+    filters?: Parameters<ReviewQueriesService['findAll']>[1]
+    pager?: Parameters<ReviewQueriesService['findAll']>[0]
+  }) {
     return this.reviewService.findAll(pager, filters)
   }
 }

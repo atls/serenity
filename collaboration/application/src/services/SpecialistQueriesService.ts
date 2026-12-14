@@ -1,38 +1,25 @@
-import { Injectable }       from '@nestjs/common'
-import { Repository }       from 'typeorm'
+import { MikroORM }   from '@mikro-orm/core'
+import { Inject }     from '@nestjs/common'
+import { Injectable } from '@nestjs/common'
 
-import { Specialist }       from '@collaboration/persistence'
-import { InjectRepository } from '@nestjs/typeorm'
-
-import { FindAllResponse }  from '../interfaces/index.js'
+import { Specialist } from '@collaboration/persistence'
 
 @Injectable()
 export class SpecialistQueriesService {
-  constructor(
-    @InjectRepository(Specialist)
-    private readonly specialistRepository: Repository<Specialist>
-  ) {}
+  constructor(@Inject(MikroORM) private readonly orm: MikroORM) {}
 
-  async findAll(pager?: any, filters?: any): Promise<FindAllResponse<Specialist>> {
-    const qb = await this.specialistRepository.createQueryBuilder('specialist')
-
-    if (filters) {
-      if (filters.id && filters.id.length > 0) {
-        qb.andWhere('specialist.id IN (:...id)', { id: filters.id })
-      }
-    }
-
-    if (pager) {
-      qb.skip(pager.offset || 0).take((pager.take || 25) + 1)
-    }
-
-    const rows = await qb.getMany()
-
-    return {
-      rows,
-      pageInfo: {
-        hasNext: qb.expressionMap.take ? rows.length >= qb.expressionMap.take : false,
-      },
-    }
+  async findAll(
+    pager?: { offset?: number; take?: number } | null,
+    filters?: { id?: Array<string> }
+  ) {
+    const records = await this.orm.em
+      .fork()
+      .find(
+        Specialist,
+        { ...(filters?.id?.length ? { id: { $in: filters.id } } : {}) },
+        { ...(pager ? { offset: pager.offset || 0, limit: (pager.take || 25) + 1 } : {}) }
+      )
+    const rows = records
+    return { rows, pageInfo: { hasNext: pager ? rows.length > (pager.take || 25) : false } }
   }
 }

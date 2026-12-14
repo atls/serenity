@@ -1,15 +1,16 @@
-/**
- * @jest-environment jsdom
- */
+import '@testing/fragment-dom'
 
-import { MockedProvider } from '@apollo/react-testing'
-import React              from 'react'
+import { it }                     from 'node:test'
 
-import { ThemeProvider }  from '@ui/theme'
-import { render }         from '@testing-library/react'
+import { MockedProvider }         from '@apollo/client/testing/react'
+import React                      from 'react'
 
-import { query }          from '../useData.js'
-import Filters            from '..'
+import { ThemeProvider }          from '@ui/theme'
+import { assertFragmentSnapshot } from '@testing/fragment-dom'
+import { renderFragment }         from '@testing/fragment-dom'
+
+import { query }                  from '../useData.js'
+import Filters                    from '../index.js'
 
 const mocks = [
   {
@@ -17,13 +18,16 @@ const mocks = [
     result: {
       data: {
         categoryGroups: {
+          __typename: 'CategoryGroupsList',
           rows: [
             {
-              id: 1,
+              __typename: 'CategoryGroup',
+              id: '1',
               name: 'name',
               children: [
                 {
-                  id: 1,
+                  __typename: 'Category',
+                  id: '1',
                   name: 'name',
                 },
               ],
@@ -35,18 +39,15 @@ const mocks = [
   },
 ]
 
-describe('Filters fragment', () => {
-  describe('snapshots', () => {
-    it('should match latest render snapshot', () => {
-      const { asFragment } = render(
-        <MockedProvider mocks={mocks} addTypename={false}>
-          <ThemeProvider>
-            <Filters />
-          </ThemeProvider>
-        </MockedProvider>
-      )
+it('renders the Filters fragment', async (t) => {
+  const fragment = renderFragment(
+    t,
+    <MockedProvider mocks={mocks}>
+      <ThemeProvider>
+        <Filters />
+      </ThemeProvider>
+    </MockedProvider>
+  )
 
-      expect(asFragment()).toMatchSnapshot()
-    })
-  })
+  await assertFragmentSnapshot(fragment, new URL('./Filters.snapshot.txt', import.meta.url))
 })

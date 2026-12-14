@@ -1,21 +1,22 @@
-import { MapValidationErrorsInterceptor } from '@atls/nestjs-map-errors-interceptor'
-import { Controller }                     from '@nestjs/common'
-import { UseInterceptors }                from '@nestjs/common'
-import { UsePipes }                       from '@nestjs/common'
-import { ValidationPipe }                 from '@nestjs/common'
+import { Inject }                    from '@nestjs/common'
+import { Controller }                from '@nestjs/common'
+import { UseFilters }                from '@nestjs/common'
+import { UsePipes }                  from '@nestjs/common'
+import { GrpcMethod }                from '@nestjs/microservices'
 
-import { AddReplyMessageCommand }         from '@collaboration/application'
-import { ChangeReplyStatusCommand }       from '@collaboration/application'
-import { ReplyService }                   from '@collaboration/application'
-import { GrpcMethod }                     from '@nestjs/microservices'
+import { AddReplyMessageCommand }    from '@collaboration/application'
+import { ChangeReplyStatusCommand }  from '@collaboration/application'
+import { ReplyService }              from '@collaboration/application'
+import { GrpcFieldValidationFilter } from '@protos/common/grpc-validation'
+import { grpcFieldValidation }       from '@protos/common/grpc-validation'
 
 @Controller()
-@UseInterceptors(MapValidationErrorsInterceptor)
+@UseFilters(GrpcFieldValidationFilter)
 export class ReplyController {
-  constructor(private readonly replyService: ReplyService) {}
+  constructor(@Inject(ReplyService) private readonly replyService: ReplyService) {}
 
   @GrpcMethod('CollaborationService', 'addReplyMessage')
-  @UsePipes(new ValidationPipe({ transform: true }))
+  @UsePipes(grpcFieldValidation)
   async addReplyMessage(request: AddReplyMessageCommand) {
     const result = await this.replyService.addMessage(request)
 
@@ -25,7 +26,7 @@ export class ReplyController {
   }
 
   @GrpcMethod('CollaborationService', 'changeReplyStatus')
-  @UsePipes(new ValidationPipe({ transform: true }))
+  @UsePipes(grpcFieldValidation)
   async changeReplyStatus(request: ChangeReplyStatusCommand) {
     const result = await this.replyService.changeStatus(request)
 
