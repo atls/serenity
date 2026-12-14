@@ -7,6 +7,7 @@ DB_NAME="${DB_NAME:-serenity}"
 DB_USER="${DB_USER:-}"
 DB_PASSWORD="${DB_PASSWORD:-}"
 KRATOS_ADMIN_URL="${KRATOS_ADMIN_URL:-http://localhost:4434}"
+KRATOS_IDENTITIES_URL="${KRATOS_ADMIN_URL%/}/admin/identities"
 ELASTIC_URL="${ELASTIC_URL:-http://localhost:9200}"
 
 CATEGORY_GROUP_ID="11111111-1111-4111-8111-111111111111"
@@ -37,8 +38,8 @@ ensure_identity() {
   local identities_json
   local id
 
-  identities_json="$(curl -fsS "$KRATOS_ADMIN_URL/identities")"
-  id="$(echo "$identities_json" | jq -r --arg email "$email" '.[] | select(.traits.email == $email) | .id' | head -n 1)"
+  identities_json="$(curl -fsS "$KRATOS_IDENTITIES_URL")"
+  id="$(jq -r --arg email "$email" 'first(.[] | select(.traits.email == $email) | .id) // empty' <<<"$identities_json")"
 
   if [[ -n "$id" && "$id" != "null" ]]; then
     echo "$id"
@@ -47,9 +48,9 @@ ensure_identity() {
 
   id="$(
     curl -fsS \
-      -X POST "$KRATOS_ADMIN_URL/identities" \
+      -X POST "$KRATOS_IDENTITIES_URL" \
       -H 'Content-Type: application/json' \
-      -d "{\"schema_id\":\"default\",\"traits\":{\"email\":\"$email\"},\"state\":\"active\"}" \
+      --data-binary "$(jq -nc --arg email "$email" '{schema_id:"default", traits:{email:$email}, state:"active"}')" \
       | jq -r '.id'
   )"
 
@@ -263,21 +264,21 @@ SQL
 
 curl -fsS \
   -X PUT \
-  "$ELASTIC_URL/projects/ciphertrick/$PROJECT_ONE_ID" \
+  "$ELASTIC_URL/projects/_doc/$PROJECT_ONE_ID" \
   -H 'Content-Type: application/json' \
   -d "{\"name\":\"Kitchen renovation in city apartment\",\"description\":\"Demolition, electrical rework, and final finish.\",\"status\":\"published\",\"category\":\"Apartment renovation\",\"categoryId\":\"$CATEGORY_MAIN_ID\"}" \
   >/dev/null
 
 curl -fsS \
   -X PUT \
-  "$ELASTIC_URL/projects/ciphertrick/$PROJECT_TWO_ID" \
+  "$ELASTIC_URL/projects/_doc/$PROJECT_TWO_ID" \
   -H 'Content-Type: application/json' \
   -d "{\"name\":\"Office cosmetic renovation\",\"description\":\"Painting, lighting, partitions, and opening prep.\",\"status\":\"published\",\"category\":\"Office renovation\",\"categoryId\":\"$CATEGORY_OFFICE_ID\"}" \
   >/dev/null
 
 curl -fsS \
   -X PUT \
-  "$ELASTIC_URL/specialists/ciphertrick/$specialist_id" \
+  "$ELASTIC_URL/specialists/_doc/$specialist_id" \
   -H 'Content-Type: application/json' \
   -d "{\"description\":\"Full-cycle team: from rough-in to final handover.\",\"specialisation\":[\"Apartment renovation\",\"Office renovation\"],\"specialisationId\":[\"$CATEGORY_MAIN_ID\",\"$CATEGORY_OFFICE_ID\"]}" \
   >/dev/null
