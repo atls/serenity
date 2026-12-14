@@ -1,7 +1,6 @@
 import { extname }                from 'node:path'
 import { format }                 from 'node:path'
 
-import { SignedUrlSigner }        from '@atls/nestjs-signed-url'
 import { Inject }                 from '@nestjs/common'
 import { Injectable }             from '@nestjs/common'
 
@@ -11,26 +10,23 @@ import { UploadEntityRepository } from '@files/persistence'
 
 import { ConfirmUploadCommand }   from '../commands/index.js'
 import { CreateUploadCommand }    from '../commands/index.js'
+import { FileStorage }            from './file-storage.js'
+
+const objectKey = (id: string, name: string) => format({ name: id, ext: extname(name) })
 
 @Injectable()
 export class UploadService {
   constructor(
     @Inject(UploadEntityRepository) private readonly uploadRepository: UploadEntityRepository,
     @Inject(FileEntityRepository) private readonly fileRepository: FileEntityRepository,
-    @Inject(SignedUrlSigner) private readonly signedUrlSigner: SignedUrlSigner
+    @Inject(FileStorage) private readonly storage: FileStorage
   ) {}
 
   async create(command: CreateUploadCommand) {
-    const filename = format({
-      name: command.id,
-      ext: extname(command.name),
-    })
-
-    const bucket = process.env.GCS_BUCKET
-    if (!bucket) throw new Error('GCS_BUCKET is required to sign uploads')
-    const { url, fields = [] } = await this.signedUrlSigner.generateWriteUrl(bucket, filename, {
-      contentType: command.type,
-    })
+    const { url, fields = [] } = await this.storage.createUpload(
+      objectKey(command.id, command.name),
+      command.type
+    )
 
     const upload = Upload.create(command.id, command.type, command.name, url, fields)
 
@@ -41,12 +37,14 @@ export class UploadService {
 
   async confirm(command: ConfirmUploadCommand) {
     const upload = await this.uploadRepository.getById(command.id)
-
+    const key = objectKey(upload.id, upload.name)
+    await this.storage.confirmUpload(key, upload.type)
     const file = upload.confirm()
+    file.url = this.storage.objectUrl(key)
 
     await this.uploadRepository.save(upload)
     await this.fileRepository.save(file)
-
+    file.url = await this.storage.readUrl(key, file.url)
     return file
   }
 }

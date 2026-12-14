@@ -41,12 +41,11 @@ it('adopts legacy file and upload rows and confirms uploads without storing sign
       DB_PORT: '5432',
       DB_NAME: database,
       DB_USERNAME: user,
-      GCS_BUCKET: 'fixture-bucket',
     })
     const { ApplicationModule, FileQueriesService, UploadService } =
       await import('../../src/index.js')
     const { UploadEntityRepository } = await import('@files/persistence')
-    const { SignedUrlSigner } = await import('@atls/nestjs-signed-url')
+    const { FileStorage } = await import('../../src/services/file-storage.js')
     const { MikroORM } = await import('@mikro-orm/core')
     const connection = ['-h', socket, '-U', user]
     const sql = async (query: string) =>
@@ -59,11 +58,11 @@ it('adopts legacy file and upload rows and confirms uploads without storing sign
       ).stdout.trim()
     const id = '11111111-1111-4111-8111-111111111111'
     const fields = [{ key: 'Content-Type', value: 'image/png' }]
-    const signer = {
-      generateWriteUrl: async (bucket: string) => {
-        assert.equal(bucket, 'fixture-bucket')
-        return { url: 'https://storage.example/file?sig=test' }
-      },
+    const storage = {
+      createUpload: async () => ({ url: 'https://storage.example/file?sig=test' }),
+      confirmUpload: async () => undefined,
+      objectUrl: () => 'https://storage.example/file',
+      readUrl: async (_key: string, url: string) => url,
     }
     const verifyStorage = async (existing: boolean) => {
       await run(join(bindir, 'createdb'), [...connection, database])
@@ -79,8 +78,8 @@ it('adopts legacy file and upload rows and confirms uploads without storing sign
             ('22222222-2222-4222-8222-222222222222',3,'old.png','https://storage.example/old','image/png')`)
       }
       const app = await Test.createTestingModule({ imports: [ApplicationModule] })
-        .overrideProvider(SignedUrlSigner)
-        .useValue(signer)
+        .overrideProvider(FileStorage)
+        .useValue(storage)
         .compile()
       try {
         await app.init()
