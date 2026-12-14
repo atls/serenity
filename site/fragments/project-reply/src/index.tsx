@@ -55,9 +55,7 @@ const ProjectReplyFragment = ({
   let endpoint: string | null = null
 
   if (typeof window !== 'undefined') {
-    endpoint = window.location.hostname.includes('atls.tech')
-      ? 'serenity.atls.tech'
-      : window.location.hostname
+    endpoint = window.location.hostname
   }
 
   const localAuthBaseUrl = resolveLocalAuthBaseUrl()
@@ -65,19 +63,16 @@ const ProjectReplyFragment = ({
   const authBaseUrl = localAuthBaseUrl || `https://accounts.${endpoint}`
 
   const onRegistration = useCallback(() => {
-    window.location.href = `${authBaseUrl}/signup`
+    window.location.href = `${authBaseUrl}/signup?continue=${encodeURIComponent(window.location.href)}`
   }, [authBaseUrl])
 
   const onLogin = useCallback(() => {
-    window.location.href = `${authBaseUrl}/signin`
+    window.location.href = `${authBaseUrl}/signin?continue=${encodeURIComponent(window.location.href)}`
   }, [authBaseUrl])
 
-  const onOpenSpecialist = useCallback(
-    (specialistId: string) => {
-      window.location.href = `https://${endpoint}/specialists/${specialistId}`
-    },
-    [endpoint]
-  )
+  const onOpenSpecialist = useCallback((specialistId: string) => {
+    window.location.href = `/specialists/${encodeURIComponent(specialistId)}`
+  }, [])
 
   const onFilterReplies = (filterName: string) => {
     setActiveFilter(filterName)

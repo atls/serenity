@@ -3,6 +3,8 @@ import type { IncomingHttpHeaders } from 'node:http'
 
 import LoginPage                    from '@identity/login-page'
 
+import { resolveReturnTo }          from '../../../providers/return-to.js'
+
 const getQueryValue = (value?: Array<string> | string) => {
   if (Array.isArray(value)) {
     return value[0]
@@ -50,21 +52,9 @@ const resolveDestination = (
 ) => {
   const returnToValue = getQueryValue(query.return_to)
   const continueValue = getQueryValue(query.continue)
-  const destination = returnToValue || continueValue || resolveDefaultReturnTo(headers)
-
-  try {
-    const parsed = new URL(destination)
-
-    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
-      return parsed.toString()
-    }
-  } catch {
-    if (destination.startsWith('/')) {
-      return destination
-    }
-  }
-
-  return resolveDefaultReturnTo(headers)
+  const siteUrl = process.env.SERENITY_SITE_URL || resolveDefaultReturnTo(headers)
+  const accountsUrl = process.env.SERENITY_ACCOUNTS_URL || siteUrl
+  return resolveReturnTo(returnToValue || continueValue, siteUrl, accountsUrl)
 }
 
 const hasSession = async (cookie: string) => {
@@ -79,6 +69,8 @@ const hasSession = async (cookie: string) => {
         accept: 'application/json',
         cookie,
       },
+      signal: AbortSignal.timeout(5000),
+      redirect: 'error',
     })
 
     return response.ok

@@ -13,6 +13,7 @@ const getHeader = (req: IncomingMessage, name: string): string | undefined => {
 }
 
 const resolveUserFromKratos = async (req: IncomingMessage, _res: unknown, next: () => void) => {
+  if (process.env.NODE_ENV === 'production') Reflect.deleteProperty(req.headers, 'x-user')
   if (getHeader(req, 'x-user')) {
     next()
     return
@@ -36,6 +37,8 @@ const resolveUserFromKratos = async (req: IncomingMessage, _res: unknown, next: 
         accept: 'application/json',
         cookie,
       },
+      signal: AbortSignal.timeout(5000),
+      redirect: 'error',
     })
 
     if (!response.ok) {

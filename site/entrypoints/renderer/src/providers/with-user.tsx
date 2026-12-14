@@ -22,6 +22,8 @@ const requestUser = async (url: string, cookie: string): Promise<string | null> 
         accept: 'application/json',
         cookie,
       },
+      signal: AbortSignal.timeout(5000),
+      redirect: 'error',
     })
 
     if (!response.ok) {
@@ -50,10 +52,7 @@ const requestUser = async (url: string, cookie: string): Promise<string | null> 
 
 const resolveUserFromKratos = async (cookie: string): Promise<string | null> => {
   const primary = new URL('/sessions/whoami', process.env.KRATOS_PUBLIC_URL || 'http://kratos:4433')
-  return (
-    (await requestUser(primary.href, cookie)) ??
-    requestUser('http://localhost:4433/sessions/whoami', cookie)
-  )
+  return requestUser(primary.href, cookie)
 }
 
 const SessionUserProvider = UserProvider as React.Provider<string | null | undefined>
@@ -79,7 +78,7 @@ export const withUser = () =>
         let user = null
 
         if (req) {
-          user = getHeader(req, 'x-user')
+          if (process.env.NODE_ENV !== 'production') user = getHeader(req, 'x-user')
 
           if (!user) {
             const cookie = getHeader(req, 'cookie')

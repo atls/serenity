@@ -29,7 +29,7 @@ export const withAuth = () =>
 
         let token = null
 
-        if (req?.headers.authorization) {
+        if (req?.headers.authorization && process.env.NODE_ENV !== 'production') {
           token = req.headers.authorization
         } else if (typeof window !== 'undefined') {
           const value: unknown = window.__NEXT_DATA__.props.token

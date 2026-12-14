@@ -39,8 +39,10 @@ class AccountsApp extends App {
     return {
       ...pageProps,
       pageProps,
-      accountUrl: `${protocol}://${host.replace('accounts.', 'cabinet.')}`,
-      siteUrl: `${protocol}://${host.replace('accounts.', '')}`,
+      accountUrl: process.env.SERENITY_ACCOUNTS_URL
+        ? new URL('/profile/settings', process.env.SERENITY_ACCOUNTS_URL).href
+        : `${protocol}://${host.replace('accounts.', 'cabinet.')}`,
+      siteUrl: process.env.SERENITY_SITE_URL || `${protocol}://${host.replace('accounts.', '')}`,
     }
   }
 

@@ -42,7 +42,7 @@ const oathkeeperApiUrl =
       introspection: true,
       graphiql: true,
       autoSchemaFile: join(__dirname, './schema.gql'),
-      path: '//',
+      path: process.env.GRAPHQL_PATH || '/',
       context: ({ req }: { req: IncomingMessage }) => {
         const user = req.headers['x-user']
 

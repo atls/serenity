@@ -28,7 +28,7 @@ const nextConfig = {
     return [
       {
         source: '/kratos/:path*',
-        destination: 'http://kratos:4433/:path*',
+        destination: `${(process.env.KRATOS_PUBLIC_URL || 'http://kratos:4433').replace(/\/$/, '')}/:path*`,
       },
     ]
   },

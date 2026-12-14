@@ -27,7 +27,7 @@ interface ApolloProps {
   token?: string | null
 }
 
-function createClient({ apolloUrl, apolloState, token }: ApolloProps) {
+function createClient({ apolloUrl, apolloState, token }: ApolloProps, cookie?: string) {
   const cache = new InMemoryCache()
   if (apolloState) cache.restore(apolloState)
   return new ApolloClient({
@@ -36,7 +36,7 @@ function createClient({ apolloUrl, apolloState, token }: ApolloProps) {
     link: new HttpLink({
       uri: apolloUrl,
       credentials: 'same-origin',
-      headers: token ? { authorization: token } : {},
+      headers: { ...(token ? { authorization: token } : {}), ...(cookie ? { cookie } : {}) },
     }),
   })
 }
@@ -98,11 +98,13 @@ SerenityApp.getInitialProps = async (context: AppContext) => {
   const apolloUrl =
     typeof browserUrl === 'string'
       ? browserUrl
-      : (process.env.PUBLIC_GATEWAY_URL ?? 'https://public-gateway.local.serenity.atls.tech')
+      : (process.env.PUBLIC_GATEWAY_URL ??
+        (process.env.NODE_ENV === 'production' ? '/graphql' : 'http://localhost:4000/'))
   const initial = { ...props, ...providers, apolloUrl }
   if (typeof window !== 'undefined' || context.ctx.res?.writableEnded) return initial
 
-  const client = createClient(initial)
+  const serverUrl = process.env.INTERNAL_GATEWAY_URL ?? apolloUrl
+  const client = createClient({ ...initial, apolloUrl: serverUrl }, context.ctx.req?.headers.cookie)
   await prerenderStatic({
     tree: <context.AppTree {...initial} apolloClient={client} />,
     context: { client },
