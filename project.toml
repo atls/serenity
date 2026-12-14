@@ -1,0 +1,17 @@
+[_]
+schema-version = "0.2"
+
+[io.buildpacks]
+exclude = [
+  "/.git",
+  "/.data/",
+  "/.tmp/",
+  "/config/",
+  "**/.env",
+  "**/.env.*",
+  "**/*.local.*",
+  "**/*.user.*",
+  "**/*.secret.*",
+  "/.yarn/install-state.gz",
+  "/.yarn/unplugged/",
+]
