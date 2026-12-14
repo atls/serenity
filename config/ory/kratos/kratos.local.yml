@@ -25,6 +25,10 @@ selfservice:
     registration:
       ui_url: http://localhost:3002/auth/registration
       style: unified
+      after:
+        password:
+          hooks:
+            - hook: session
     recovery:
       enabled: true
       ui_url: http://localhost:3002/auth/recovery
