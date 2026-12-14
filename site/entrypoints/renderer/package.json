@@ -29,6 +29,9 @@
     "next": "16.5.1",
     "next-compose-plugins": "^2.2.0",
     "next-images": "1.2.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-intl": "12.2.3",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2"
   },
@@ -48,9 +51,6 @@
     "@typescript/lib-dom": "npm:@types/web@0.0.369",
     "@ui/chat": "workspace:ui/chat",
     "@ui/theme": "workspace:ui/theme",
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "react-intl": "12.2.3",
     "typescript": "5.5.4",
     "universal-cookie": "^4.0.4"
   }

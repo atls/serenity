@@ -10,6 +10,7 @@
     "start": "yarn renderer start"
   },
   "dependencies": {
+    "@atls/next-config-with-extract-intl-messages": "^0.0.1",
     "@atls/next-config-with-pnp-workspaces": "^0.0.1",
     "@atls/next-identity-integration": "1.0.6",
     "@emotion/server": "^11.4.0",
@@ -38,10 +39,12 @@
     "original-url": "1.2.3",
     "passport": "0.4.0",
     "passport-oauth2": "1.5.0",
-    "passport-oauth2-refresh": "1.1.0"
+    "passport-oauth2-refresh": "1.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-intl": "12.2.3"
   },
   "devDependencies": {
-    "@atls/next-config-with-extract-intl-messages": "^0.0.1",
     "@atls/next-document-with-emotion": "^0.2.63",
     "@atls/react-locale": "^0.1.39",
     "@emotion/cache": "11.14.0",
@@ -61,9 +64,6 @@
     "@ui/theme": "0.0.5",
     "cookie": "^0.4.1",
     "events": "^3.3.0",
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "react-intl": "12.2.3",
     "redis": "^3.1.2",
     "typescript": "5.9.3",
     "universal-cookie": "4.0.4"
