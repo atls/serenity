@@ -1,12 +1,13 @@
-import { dirname }       from 'node:path'
-import { resolve }       from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { dirname }              from 'node:path'
+import { resolve }              from 'node:path'
+import { fileURLToPath }        from 'node:url'
 
-import express           from 'express'
-import nextApp           from 'next'
+import express                  from 'express'
+import nextApp                  from 'next'
 
-import { renderMail }    from './render-mail.js'
-import { getSending }    from './services.js'
+import { renderMail }           from './render-mail.js'
+import { getSending }           from './services.js'
+import { resolveWebVersionUrl } from './web-version-url.js'
 
 const bootstrap = async () => {
   const app = nextApp({
@@ -27,9 +28,7 @@ const bootstrap = async () => {
         res.sendStatus(400)
         return
       }
-      res.send(
-        renderMail(req.params.template, req.query, `${process.env.WEB_VERSION_URL}/${sendingId}`)
-      )
+      res.send(renderMail(req.params.template, req.query, resolveWebVersionUrl(sendingId)))
     } catch (error) {
       forwardError(error)
     }
@@ -38,7 +37,7 @@ const bootstrap = async () => {
   server.get('/s/:id', (req, res, forwardError) => {
     getSending(req.params.id)
       .then(({ id, template, payload }) => {
-        res.send(renderMail(template, JSON.parse(payload), `${process.env.WEB_VERSION_URL}/${id}`))
+        res.send(renderMail(template, JSON.parse(payload), resolveWebVersionUrl(id)))
       })
       .catch(forwardError)
   })
