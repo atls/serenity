@@ -3,7 +3,6 @@ import type { AppContext }            from 'next/app'
 import type { AppProps }              from 'next/app'
 
 import { ApolloClient }               from '@apollo/client'
-import { HttpLink }                   from '@apollo/client'
 import { InMemoryCache }              from '@apollo/client'
 import { ApolloProvider }             from '@apollo/client/react'
 import { prerenderStatic }            from '@apollo/client/react/ssr'
@@ -15,6 +14,7 @@ import { ChatProvider }               from '@ui/chat'
 import { ThemeProvider }              from '@ui/theme'
 import { injectGlobalStyles }         from '@ui/theme'
 
+import { createGatewayLink }          from '../providers/gateway-link.js'
 import { withAuth }                   from '../providers/index.js'
 import { withEmotion }                from '../providers/index.js'
 import { withIntl }                   from '../providers/index.js'
@@ -33,9 +33,8 @@ function createClient({ apolloUrl, apolloState, token }: ApolloProps, cookie?: s
   return new ApolloClient({
     cache,
     ssrMode: typeof window === 'undefined',
-    link: new HttpLink({
+    link: createGatewayLink({
       uri: apolloUrl,
-      credentials: 'same-origin',
       headers: { ...(token ? { authorization: token } : {}), ...(cookie ? { cookie } : {}) },
     }),
   })

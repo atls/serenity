@@ -5,6 +5,7 @@ import { NestFactory }                  from '@nestjs/core'
 
 import { ActivityMiddleware }           from './middleware/index.js'
 import { ApplicationModule }            from './module.js'
+import { configureGatewayCors }         from './gateway-cors.js'
 
 const getHeader = (req: IncomingMessage, name: string): string | undefined => {
   const value = req.headers[name]
@@ -76,7 +77,7 @@ const optionalOathkeeperAuth = (middleware: OathkeeperIdentityMiddleware) =>
 const bootstrap = async () => {
   const app = await NestFactory.create(ApplicationModule)
 
-  app.enableCors()
+  configureGatewayCors(app, process.env)
 
   if (process.env.NODE_ENV !== 'production') {
     app.use(optionalOathkeeperAuth(app.get(OathkeeperIdentityMiddleware)))
