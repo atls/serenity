@@ -2,21 +2,75 @@ name: Publish image
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - master
-    paths-ignore:
-      - '.github/**'
+    inputs:
+      releaseType:
+        description: Buildpacks release type
+        type: string
+        required: true
+        default: pre-alpha
+      releaseVersion:
+        description: Exact version matching the release type
+        type: string
+        required: true
+      base:
+        description: Exact comparison SHA for the initial image set
+        type: string
+        required: true
+      publish:
+        description: Publish verified candidates to GHCR
+        type: boolean
+        default: false
+      stableLatest:
+        description: Opt in to latest for a stable release
+        type: boolean
+        default: false
 
 jobs:
   publish:
-    if: github.ref == 'refs/heads/master'
     uses: atls/shared/.github/workflows/pack-image.yaml@master
-    permissions: write-all
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: read
+      packages: write
     with:
-      registryURL: 'ghcr.io'
+      registryURL: ghcr.io
       registryUser: ${{ github.repository_owner }}
       project: ${{ github.repository_owner }}
-      include: ${{ github.event_name == 'workflow_dispatch' && '**' || '' }}
+      base: ${{ inputs.base }}
+      releaseType: ${{ inputs.releaseType }}
+      releaseVersion: ${{ inputs.releaseVersion }}
+      stableLatest: ${{ inputs.stableLatest }}
+      publish: ${{ inputs.publish }}
+      targets: >-
+        [{"workspace":"@catalog/service","imageName":"serenity-catalog-service","pathsInclude":["catalog/**","protos/**","package.json","yarn.lock",".yarn/**",".yarnrc.yml",".pnp.*","tsconfig*.json","schema.gql","project.toml"],"pathsExclude":["**/*.md"]},
+        {"workspace":"@collaboration/service","imageName":"serenity-collaboration-service","pathsInclude":["collaboration/**","protos/**","package.json","yarn.lock",".yarn/**",".yarnrc.yml",".pnp.*","tsconfig*.json","schema.gql","project.toml"],"pathsExclude":["**/*.md"]},
+        {"workspace":"@email/renderer-entrypoint","imageName":"serenity-email-renderer-entrypoint","pathsInclude":["email/**","protos/**","ui/**","package.json","yarn.lock",".yarn/**",".yarnrc.yml",".pnp.*","tsconfig*.json","schema.gql","project.toml"],"pathsExclude":["**/*.md"]},
+        {"workspace":"@files/service","imageName":"serenity-files-service","pathsInclude":["files/**","protos/**","package.json","yarn.lock",".yarn/**",".yarnrc.yml",".pnp.*","tsconfig*.json","schema.gql","project.toml"],"pathsExclude":["**/*.md"]},
+        {"workspace":"@hits/app","imageName":"serenity-hits-app","pathsInclude":["hits/**","package.json","yarn.lock",".yarn/**",".yarnrc.yml",".pnp.*","tsconfig*.json","schema.gql","project.toml"],"pathsExclude":["**/*.md"]},
+        {"workspace":"@hits/service","imageName":"serenity-hits-service","pathsInclude":["hits/**","protos/**","package.json","yarn.lock",".yarn/**",".yarnrc.yml",".pnp.*","tsconfig*.json","schema.gql","project.toml"],"pathsExclude":["**/*.md"]},
+        {"workspace":"@identity/renderer-entrypoint","imageName":"serenity-identity-renderer-entrypoint","pathsInclude":["identity/**","protos/**","testing/**","ui/**","package.json","yarn.lock",".yarn/**",".yarnrc.yml",".pnp.*","tsconfig*.json","schema.gql","project.toml"],"pathsExclude":["**/*.md"]},
+        {"workspace":"@identity/service","imageName":"serenity-identity-service","pathsInclude":["identity/**","protos/**","package.json","yarn.lock",".yarn/**",".yarnrc.yml",".pnp.*","tsconfig*.json","schema.gql","project.toml"],"pathsExclude":["**/*.md"]},
+        {"workspace":"@mailer/service","imageName":"serenity-mailer-service","pathsInclude":["identity/**","mailer/**","protos/**","package.json","yarn.lock",".yarn/**",".yarnrc.yml",".pnp.*","tsconfig*.json","schema.gql","project.toml"],"pathsExclude":["**/*.md"]},
+        {"workspace":"@portfolio/service","imageName":"serenity-portfolio-service","pathsInclude":["portfolio/**","protos/**","package.json","yarn.lock",".yarn/**",".yarnrc.yml",".pnp.*","tsconfig*.json","schema.gql","project.toml"],"pathsExclude":["**/*.md"]},
+        {"workspace":"@private-gateway/app","imageName":"serenity-private-gateway-app","pathsInclude":["private-gateway/**","protos/**","package.json","yarn.lock",".yarn/**",".yarnrc.yml",".pnp.*","tsconfig*.json","schema.gql","project.toml"],"pathsExclude":["**/*.md"]},
+        {"workspace":"@public-gateway/app","imageName":"serenity-public-gateway-app","pathsInclude":["protos/**","public-gateway/**","package.json","yarn.lock",".yarn/**",".yarnrc.yml",".pnp.*","tsconfig*.json","schema.gql","project.toml"],"pathsExclude":["**/*.md"]},
+        {"workspace":"@search/service","imageName":"serenity-search-service","pathsInclude":["collaboration/**","protos/**","search/**","package.json","yarn.lock",".yarn/**",".yarnrc.yml",".pnp.*","tsconfig*.json","schema.gql","project.toml"],"pathsExclude":["**/*.md"]},
+        {"workspace":"@site/renderer-entrypoint","imageName":"serenity-site-renderer-entrypoint","pathsInclude":["fragments/**","site/**","testing/**","ui/**","package.json","yarn.lock",".yarn/**",".yarnrc.yml",".pnp.*","tsconfig*.json","schema.gql","project.toml"],"pathsExclude":["**/*.md"]}]
     secrets:
       registryKey: ${{ secrets.GITHUB_TOKEN }}
+
+  release:
+    needs: publish
+    if: needs.publish.outputs.releases != '' && needs.publish.outputs.releases != '[]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Record image release
+        uses: ncipollo/release-action@v1.21.0
+        with:
+          tag: images/${{ fromJSON(needs.publish.outputs.releases)[0].version }}
+          commit: ${{ github.sha }}
+          prerelease: ${{ fromJSON(needs.publish.outputs.releases)[0].type != 'stable' }}
+          body: ${{ needs.publish.outputs.releases }}
