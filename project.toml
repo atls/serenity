@@ -7,6 +7,7 @@ exclude = [
   "/.data/",
   "/.tmp/",
   "/config/",
+  "**/credentials.json",
   "**/.env",
   "**/.env.*",
   "**/*.local.*",
