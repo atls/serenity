@@ -7577,6 +7577,7 @@ __metadata:
     "@nestjs/core": "npm:11.1.27"
     "@nestjs/microservices": "npm:11.1.27"
     "@nestjs/platform-express": "npm:11.1.27"
+    "@protos/common": "workspace:^"
     "@sentry/browser": "npm:11.27.0"
     "@sentry/core": "npm:11.27.0"
     "@sentry/node": "npm:11.27.0"

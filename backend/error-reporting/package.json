@@ -9,6 +9,7 @@
     "./server": "./src/server.ts"
   },
   "dependencies": {
+    "@protos/common": "workspace:^",
     "@sentry/browser": "11.27.0",
     "@sentry/core": "11.27.0",
     "@sentry/node": "11.27.0"

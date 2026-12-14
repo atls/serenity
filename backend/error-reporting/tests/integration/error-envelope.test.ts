@@ -19,6 +19,8 @@ import { init }                      from '@sentry/node'
 import { firstValueFrom }            from 'rxjs'
 import { throwError }                from 'rxjs'
 
+import { InvalidGrpcFieldsError }    from '@protos/common/grpc-validation'
+
 import { ErrorReportingInterceptor } from '../../src/nest.js'
 import { FixtureController }         from './fixtures/fixture.controller.js'
 import { reportingDataCollection }   from '../../src/config.js'
@@ -72,8 +74,10 @@ it('preserves HTTP and RPC failure semantics while delivering only allowlisted e
     return firstValueFrom(interceptor.intercept(context, handler))
   }
   const invalid = new RpcException({ code: 3, message: privateMarker })
+  const invalidFields = new InvalidGrpcFieldsError({ id: privateMarker })
   const unexpected = new RpcException({ code: 13, message: privateMarker })
   await assert.rejects(rpc(invalid), (error) => error === invalid)
+  await assert.rejects(rpc(invalidFields), (error) => error === invalidFields)
   await assert.rejects(rpc(unexpected), (error) => error === unexpected)
 
   captureException(new Error(privateMarker), {
