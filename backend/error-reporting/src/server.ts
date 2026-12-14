@@ -1,11 +1,13 @@
-import { captureException }        from '@sentry/node'
-import { init }                    from '@sentry/node'
-import { isInitialized }           from '@sentry/node'
+import { captureException }                from '@sentry/node'
+import { init }                            from '@sentry/node'
+import { isInitialized }                   from '@sentry/node'
+import { onUncaughtExceptionIntegration }  from '@sentry/node'
+import { onUnhandledRejectionIntegration } from '@sentry/node'
 
-import { readReportingConfig }     from './config.js'
-import { reportingEnvironment }    from './config.js'
-import { reportingDataCollection } from './config.js'
-import { errorEventFilter }        from './event.js'
+import { readReportingConfig }             from './config.js'
+import { reportingEnvironment }            from './config.js'
+import { reportingDataCollection }         from './config.js'
+import { errorEventFilter }                from './event.js'
 
 export const initializeServerReporting = (component: string): void => {
   if (process.env.NODE_ENV !== 'production' || isInitialized()) return
@@ -17,6 +19,10 @@ export const initializeServerReporting = (component: string): void => {
     ...config,
     environment: reportingEnvironment,
     defaultIntegrations: false,
+    integrations: [
+      onUncaughtExceptionIntegration(),
+      onUnhandledRejectionIntegration({ mode: 'strict' }),
+    ],
     enableRuntimeChannelInjection: false,
     dataCollection: reportingDataCollection,
     sendClientReports: false,
