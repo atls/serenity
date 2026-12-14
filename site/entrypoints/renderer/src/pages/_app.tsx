@@ -15,6 +15,7 @@ import { ThemeProvider }              from '@ui/theme'
 import { injectGlobalStyles }         from '@ui/theme'
 
 import { createGatewayLink }          from '../providers/gateway-link.js'
+import { resolveServerGatewayUrl }    from '../providers/gateway-link.js'
 import { withAuth }                   from '../providers/index.js'
 import { withEmotion }                from '../providers/index.js'
 import { withIntl }                   from '../providers/index.js'
@@ -102,7 +103,7 @@ SerenityApp.getInitialProps = async (context: AppContext) => {
   const initial = { ...props, ...providers, apolloUrl }
   if (typeof window !== 'undefined' || context.ctx.res?.writableEnded) return initial
 
-  const serverUrl = process.env.INTERNAL_GATEWAY_URL ?? apolloUrl
+  const serverUrl = resolveServerGatewayUrl(apolloUrl, process.env.INTERNAL_GATEWAY_URL)
   const client = createClient({ ...initial, apolloUrl: serverUrl }, context.ctx.req?.headers.cookie)
   await prerenderStatic({
     tree: <context.AppTree {...initial} apolloClient={client} />,
