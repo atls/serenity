@@ -6,7 +6,7 @@ import mjml2html                from 'mjml'
 import Verify                   from '@email/email-verification-template'
 import Reset                    from '@email/reset-password-template'
 
-export function renderMail(template: string, payload: unknown, webVersionUrl: string) {
+export function renderMail(template: string, payload: unknown, webVersionUrl?: string) {
   if (!payload || typeof payload !== 'object') throw new Error('Missing email payload')
   let content: React.ReactElement
   if (

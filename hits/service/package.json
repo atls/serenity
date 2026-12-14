@@ -20,6 +20,7 @@
     "@nestjs/microservices": "11.1.27",
     "@protos/common": "workspace:^",
     "@protos/hits": "0.0.1",
+    "@serenity/error-reporting": "workspace:*",
     "class-transformer": "0.5.1",
     "class-validator": "0.15.1",
     "reflect-metadata": "0.2.2",

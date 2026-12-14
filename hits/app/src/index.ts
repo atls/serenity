@@ -1,18 +1,24 @@
-import type { Server }       from 'node:http'
+import type { Server }               from 'node:http'
 
-import { Logger }            from '@nestjs/common'
-import { NestFactory }       from '@nestjs/core'
-import { ExpressAdapter }    from '@nestjs/platform-express'
-import { RedisStore }        from 'connect-redis'
-import { createClient }      from 'redis'
-import cookieParser          from 'cookie-parser'
-import session               from 'express-session'
+import { Logger }                    from '@nestjs/common'
+import { NestFactory }               from '@nestjs/core'
+import { ExpressAdapter }            from '@nestjs/platform-express'
+import { RedisStore }                from 'connect-redis'
+import { createClient }              from 'redis'
+import cookieParser                  from 'cookie-parser'
+import session                       from 'express-session'
 
-import { ApplicationModule } from './module.js'
+import { ErrorReportingInterceptor } from '@serenity/error-reporting/nest'
+import { initializeServerReporting } from '@serenity/error-reporting/server'
+
+import { ApplicationModule }         from './module.js'
 
 const bootstrap = async () => {
+  initializeServerReporting('hits-web')
+
   const logger = new Logger('Hits')
   const app = await NestFactory.create(ApplicationModule, new ExpressAdapter())
+  app.useGlobalInterceptors(new ErrorReportingInterceptor())
   const redis = createClient({
     socket: { host: process.env.REDIS_HOST || 'redis' },
   })
