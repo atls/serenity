@@ -47,4 +47,4 @@ identity:
 
 courier:
   smtp:
-    connection_uri: smtp://mailslurper:1025/?disable_starttls=true
+    connection_uri: smtps://test:test@mailslurper:1025/?skip_ssl_verify=true
