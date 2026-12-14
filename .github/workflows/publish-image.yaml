@@ -3,30 +3,48 @@ name: Publish image
 on:
   workflow_dispatch:
     inputs:
-      releaseType:
-        description: Buildpacks release type
-        type: string
-        required: true
-        default: pre-alpha
-      releaseVersion:
-        description: Exact version matching the release type
-        type: string
-        required: true
-      base:
-        description: Exact comparison SHA for the initial image set
-        type: string
-        required: true
       publish:
-        description: Publish verified candidates to GHCR
-        type: boolean
-        default: false
-      stableLatest:
-        description: Opt in to latest for a stable release
+        description: Publish verified images and the GitHub beta release
         type: boolean
         default: false
 
+concurrency:
+  group: publish-serenity-beta
+  cancel-in-progress: false
+
 jobs:
+  plan:
+    if: github.ref == 'refs/heads/master'
+    uses: atls/shared/.github/workflows/publish-semantic.yaml@master
+    permissions:
+      contents: read
+    with:
+      mode: github
+      clientId: ${{ vars.ATLANTIS_SUPER_BOT_CLIENT_ID }}
+      dryRun: true
+    secrets:
+      appPrivateKey: ${{ secrets.ATLANTIS_SUPER_BOT_PRIVATE_KEY }}
+
+  verify-plan:
+    needs: plan
+    if: needs.plan.outputs.version != ''
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Verify the planned beta and its source
+        env:
+          RELEASE_VERSION: ${{ needs.plan.outputs.version }}
+          RELEASE_CHANNEL: ${{ needs.plan.outputs.channel }}
+          RELEASE_SHA: ${{ needs.plan.outputs.gitHead }}
+          RELEASE_BASE: ${{ needs.plan.outputs.lastReleaseGitHead }}
+        run: |
+          test "$RELEASE_SHA" = "$GITHUB_SHA"
+          test "$RELEASE_CHANNEL" = beta
+          [[ "$RELEASE_VERSION" =~ ^2\.[0-9]+\.[0-9]+-beta\.[0-9]+$ ]]
+          [[ "$RELEASE_BASE" =~ ^[0-9a-f]{40}$ ]]
+
   publish:
+    needs: [plan, verify-plan]
     uses: atls/shared/.github/workflows/pack-image.yaml@master
     permissions:
       contents: read
@@ -37,10 +55,9 @@ jobs:
       registryURL: ghcr.io
       registryUser: ${{ github.repository_owner }}
       project: ${{ github.repository_owner }}
-      base: ${{ inputs.base }}
-      releaseType: ${{ inputs.releaseType }}
-      releaseVersion: ${{ inputs.releaseVersion }}
-      stableLatest: ${{ inputs.stableLatest }}
+      base: ${{ needs.plan.outputs.lastReleaseGitHead }}
+      releaseType: beta
+      releaseVersion: ${{ needs.plan.outputs.version }}
       publish: ${{ inputs.publish }}
       targets: >-
         [{"workspace":"@catalog/service","imageName":"serenity-catalog-service","pathsInclude":["catalog/**","protos/**","package.json","yarn.lock",".yarn/**",".yarnrc.yml",".pnp.*","tsconfig*.json","schema.gql","project.toml"],"pathsExclude":["**/*.md"]},
@@ -61,16 +78,15 @@ jobs:
       registryKey: ${{ secrets.GITHUB_TOKEN }}
 
   release:
-    needs: publish
-    if: needs.publish.outputs.releases != '' && needs.publish.outputs.releases != '[]'
-    runs-on: ubuntu-latest
+    needs: [plan, publish]
+    if: inputs.publish && needs.publish.outputs.releases != '' && needs.publish.outputs.releases != '[]'
+    uses: atls/shared/.github/workflows/publish-semantic.yaml@master
     permissions:
-      contents: write
-    steps:
-      - name: Record image release
-        uses: ncipollo/release-action@v1.21.0
-        with:
-          tag: images/${{ fromJSON(needs.publish.outputs.releases)[0].version }}
-          commit: ${{ github.sha }}
-          prerelease: ${{ fromJSON(needs.publish.outputs.releases)[0].type != 'stable' }}
-          body: ${{ needs.publish.outputs.releases }}
+      contents: read
+    with:
+      mode: github
+      clientId: ${{ vars.ATLANTIS_SUPER_BOT_CLIENT_ID }}
+      expectedVersion: ${{ needs.plan.outputs.version }}
+      expectedGitHead: ${{ needs.plan.outputs.gitHead }}
+    secrets:
+      appPrivateKey: ${{ secrets.ATLANTIS_SUPER_BOT_PRIVATE_KEY }}
