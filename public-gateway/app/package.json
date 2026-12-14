@@ -31,6 +31,7 @@
     "@protos/interfaces": "0.1.1",
     "@protos/portfolio": "workspace:^",
     "@protos/search": "workspace:^",
+    "@serenity/error-reporting": "workspace:*",
     "class-transformer": "0.5.1",
     "class-validator": "0.15.1",
     "dataloader": "2.2.2",

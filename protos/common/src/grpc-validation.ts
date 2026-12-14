@@ -9,6 +9,8 @@ import { of }                      from 'rxjs'
 
 import { InvalidGrpcFieldsError }  from './errors/invalid-grpc-fields.error.js'
 
+export { InvalidGrpcFieldsError } from './errors/invalid-grpc-fields.error.js'
+
 const fieldErrors = (errors: Array<ValidationError>): FieldErrors =>
   Object.fromEntries(
     errors.map(({ property, constraints, children }) => [

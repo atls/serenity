@@ -23,6 +23,7 @@
     "@nestjs/platform-express": "11.1.27",
     "@protos/common": "workspace:^",
     "@protos/mailer": "workspace:^",
+    "@serenity/error-reporting": "workspace:*",
     "amqp-connection-manager": "5.0.1",
     "amqplib": "2.4.3",
     "class-transformer": "0.5.1",

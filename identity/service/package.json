@@ -18,6 +18,7 @@
     "@nestjs/microservices": "11.1.27",
     "@protos/common": "workspace:^",
     "@protos/identity": "workspace:^",
+    "@serenity/error-reporting": "workspace:*",
     "amqplib": "^0.8.0",
     "class-transformer": "0.5.1",
     "class-validator": "0.15.1",
