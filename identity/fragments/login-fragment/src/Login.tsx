@@ -35,7 +35,7 @@ export const Login = ({ intl }: { intl: IntlShape }) => (
           </Layout>
           <Layout flexBasis={[32, 32, 40]} />
           <Layout>
-            <FlowNode name='password_identifier'>
+            <FlowNode name='identifier'>
               {(field, value, onChange) => (
                 <Input
                   {...field.attributes}

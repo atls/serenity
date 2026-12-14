@@ -1,0 +1,50 @@
+version: v1.0.0
+
+serve:
+  public:
+    base_url: http://localhost:3002/kratos/
+  admin:
+    base_url: http://kratos:4434/
+
+selfservice:
+  default_browser_return_url: http://localhost:3002/profile/settings
+  allowed_return_urls:
+    - http://localhost:3000/
+    - http://127.0.0.1:3000/
+    - http://localhost:3002/
+  methods:
+    password:
+      enabled: true
+    link:
+      enabled: true
+  flows:
+    error:
+      ui_url: http://localhost:3002/auth/login
+    settings:
+      ui_url: http://localhost:3002/auth/settings
+    login:
+      ui_url: http://localhost:3002/auth/login
+    registration:
+      ui_url: http://localhost:3002/auth/registration
+      style: unified
+      after:
+        password:
+          hooks:
+            - hook: session
+    recovery:
+      enabled: true
+      use: link
+      ui_url: http://localhost:3002/auth/recovery
+    logout:
+      after:
+        default_browser_return_url: http://localhost:3000/
+
+identity:
+  default_schema_id: default
+  schemas:
+    - id: default
+      url: file:///config/kratos/identity.schema.json
+
+courier:
+  smtp:
+    connection_uri: smtps://test:test@mailslurper:1025/?skip_ssl_verify=true
