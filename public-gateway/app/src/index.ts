@@ -3,6 +3,9 @@ import type { IncomingMessage }         from 'node:http'
 import { OathkeeperIdentityMiddleware } from '@atls/nestjs-oathkeeper'
 import { NestFactory }                  from '@nestjs/core'
 
+import { ErrorReportingInterceptor }    from '@serenity/error-reporting/nest'
+import { initializeServerReporting }    from '@serenity/error-reporting/server'
+
 import { ActivityMiddleware }           from './middleware/index.js'
 import { ApplicationModule }            from './module.js'
 import { configureGatewayCors }         from './gateway-cors.js'
@@ -75,7 +78,10 @@ const optionalOathkeeperAuth = (middleware: OathkeeperIdentityMiddleware) =>
   }
 
 const bootstrap = async () => {
+  initializeServerReporting('public-gateway')
+
   const app = await NestFactory.create(ApplicationModule)
+  app.useGlobalInterceptors(new ErrorReportingInterceptor())
 
   configureGatewayCors(app, process.env)
 

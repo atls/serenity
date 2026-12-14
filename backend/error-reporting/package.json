@@ -1,0 +1,36 @@
+{
+  "name": "@serenity/error-reporting",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./browser": "./src/browser.ts",
+    "./nest": "./src/nest.ts",
+    "./public-config": "./src/public-config.ts",
+    "./server": "./src/server.ts"
+  },
+  "dependencies": {
+    "@sentry/browser": "11.27.0",
+    "@sentry/core": "11.27.0",
+    "@sentry/node": "11.27.0"
+  },
+  "devDependencies": {
+    "@nestjs/common": "11.1.27",
+    "@nestjs/core": "11.1.27",
+    "@nestjs/microservices": "11.1.27",
+    "@nestjs/platform-express": "11.1.27",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2"
+  },
+  "peerDependencies": {
+    "@nestjs/common": "^11.0.0",
+    "rxjs": "^7.8.0"
+  },
+  "peerDependenciesMeta": {
+    "@nestjs/common": {
+      "optional": true
+    },
+    "rxjs": {
+      "optional": true
+    }
+  }
+}

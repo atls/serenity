@@ -24,6 +24,7 @@
     "@protos/collaboration": "0.0.1",
     "@protos/interfaces": "0.1.1",
     "@protos/search": "0.0.0",
+    "@serenity/error-reporting": "workspace:*",
     "amqp-connection-manager": "5.0.1",
     "amqplib": "^0.9.1",
     "class-transformer": "0.5.1",
