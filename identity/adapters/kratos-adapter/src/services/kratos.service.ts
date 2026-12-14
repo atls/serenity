@@ -1,7 +1,10 @@
-import { Injectable }    from '@nestjs/common'
-import { Configuration } from '@ory/kratos-client'
-import { V0alpha2Api }   from '@ory/kratos-client'
-import { Identity }      from '@ory/kratos-client'
+import type { Identity }         from '@ory/kratos-client'
+
+import { Injectable }            from '@nestjs/common'
+import { UnauthorizedException } from '@nestjs/common'
+import { Configuration }         from '@ory/kratos-client'
+import { FrontendApi }           from '@ory/kratos-client'
+import { IdentityApi }           from '@ory/kratos-client'
 
 @Injectable()
 export class KratosService {
@@ -11,30 +14,30 @@ export class KratosService {
 
   constructor() {
     const publicUrl = process.env.KRATOS_PUBLIC_URL || 'http://kratos:4433'
-    const adminUrl =
-      process.env.KRATOS_ADMIN_URL || process.env.KRATOS_PUBLIC_URL || 'http://kratos:4434'
-    this.publicClient = new V0alpha2Api(new Configuration({ basePath: publicUrl }))
-    this.adminClient = new V0alpha2Api(new Configuration({ basePath: adminUrl }))
+    const adminUrl = process.env.KRATOS_ADMIN_URL || 'http://kratos:4434'
+    this.publicClient = new FrontendApi(new Configuration({ basePath: publicUrl }))
+    this.adminClient = new IdentityApi(new Configuration({ basePath: adminUrl }))
   }
 
   async getProfiles(perPage?: number, page?: number): Promise<Array<Identity>> {
-    const profiles = await this.adminClient.adminListIdentities(perPage, page)
+    const profiles = await this.adminClient.listIdentities({ perPage, page })
 
     return profiles.data
   }
 
   async deleteProfile(id: string): Promise<void> {
-    await this.adminClient.adminDeleteIdentity(id)
+    await this.adminClient.deleteIdentity({ id })
   }
 
   async whoami(session: string): Promise<Identity> {
-    const response = await this.publicClient.toSession(undefined, `ory_kratos_session=${session}`)
+    const { data } = await this.publicClient.toSession({ cookie: `ory_kratos_session=${session}` })
+    if (!data.identity) throw new UnauthorizedException('Kratos session has no identity')
 
-    return response.data.identity
+    return data.identity
   }
 
   async getProfile(id: string): Promise<Identity> {
-    const response = await this.adminClient.adminGetIdentity(id)
+    const response = await this.adminClient.getIdentity({ id })
 
     return response.data
   }

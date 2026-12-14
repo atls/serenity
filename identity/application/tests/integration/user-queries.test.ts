@@ -17,7 +17,7 @@ it('reads identities through the Kratos adapter and paginates requests with omit
     { id: 'second', traits: { email: 'customer@example.test' } },
   ]
   const api = createServer((request, response) => {
-    if (request.method !== 'GET' || request.url?.split('?')[0] !== '/identities') {
+    if (request.method !== 'GET' || request.url?.split('?')[0] !== '/admin/identities') {
       response.writeHead(404).end()
       return
     }
@@ -36,11 +36,11 @@ it('reads identities through the Kratos adapter and paginates requests with omit
   )
   const address = api.address()
   assert.ok(address && typeof address !== 'string')
-  const previous = process.env.KRATOS_PUBLIC_URL
-  process.env.KRATOS_PUBLIC_URL = `http://127.0.0.1:${address.port}`
+  const previous = process.env.KRATOS_ADMIN_URL
+  process.env.KRATOS_ADMIN_URL = `http://127.0.0.1:${address.port}`
   t.after(() => {
-    if (previous === undefined) delete process.env.KRATOS_PUBLIC_URL
-    else process.env.KRATOS_PUBLIC_URL = previous
+    if (previous === undefined) delete process.env.KRATOS_ADMIN_URL
+    else process.env.KRATOS_ADMIN_URL = previous
   })
   const service = new UserQueriesService(new KratosService())
   const first = await service.getUsers({ take: 1 }, undefined, undefined)
