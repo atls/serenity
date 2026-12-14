@@ -118,6 +118,7 @@ export const BaseGallery = ({ images, name = '', onClose }: GalleryContentProps)
   const [buttonLeftDisabled, setButtonLeftDisabled] = useState(true)
   const [buttonRightDisabled, setButtonRightDisabled] = useState(images.length <= 1)
   const [left, setLeft] = useState(0)
+  const swipeStartLeft = useRef(0)
   const containerNode = useRef<HTMLDivElement>(null)
   const screenNode = useRef<HTMLDivElement>(null)
   const { innerWidth: widthWindow } = useWindowSize()
@@ -143,23 +144,13 @@ export const BaseGallery = ({ images, name = '', onClose }: GalleryContentProps)
     if (innerWidth >= fullWidth) {
       return
     }
-    const movement = 'movementX' in data.event ? data.event.movementX : data.deltaX
-    const newLeft = movement * 2 + left
+    if (data.first) swipeStartLeft.current = left
 
-    if (newLeft >= -5) {
-      setButtonLeftDisabled(true)
-    } else {
-      setButtonLeftDisabled(false)
-    }
+    const minLeft = innerWidth - fullWidth
+    const newLeft = Math.min(0, Math.max(minLeft, swipeStartLeft.current + data.deltaX * 2))
 
-    if (fullWidth <= innerWidth - newLeft + 5) {
-      setButtonRightDisabled(true)
-    } else {
-      setButtonRightDisabled(false)
-    }
-
-    if (newLeft >= 2 || fullWidth <= innerWidth - newLeft - 2) return
-
+    setButtonLeftDisabled(newLeft >= -5)
+    setButtonRightDisabled(newLeft <= minLeft + 5)
     setLeft(newLeft)
     setEnableTransition(false)
   }
@@ -199,7 +190,7 @@ export const BaseGallery = ({ images, name = '', onClose }: GalleryContentProps)
     setLeft(newLeft)
   }
 
-  const handlers = useSwipeable({
+  const { ref: swipeRef, ...handlers } = useSwipeable({
     onSwiping: (data) => {
       if ((widthWindow ?? 0) < 640) {
         swiping(data)
@@ -226,7 +217,10 @@ export const BaseGallery = ({ images, name = '', onClose }: GalleryContentProps)
         <Screen ref={containerNode}>
           <StyledGallery
             {...handlers}
-            ref={screenNode}
+            ref={(node) => {
+              screenNode.current = node
+              swipeRef(node)
+            }}
             style={{ left }}
             transition={enableTransition}
           >
