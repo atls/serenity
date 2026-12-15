@@ -70,12 +70,15 @@ it('preserves existing categories, versions and links, and supports writes and f
           insert into category_group(id,name) values ('22222222-2222-4222-8222-222222222222','Legacy');
           insert into category(id,name,version,"groupId") values ('11111111-1111-4111-8111-111111111111','Existing',7,'22222222-2222-4222-8222-222222222222')`)
       }
-      const app = await Test.createTestingModule({ imports: [ApplicationModule] }).compile()
+      const createApp = async () =>
+        Test.createTestingModule({ imports: [ApplicationModule] }).compile()
+      const app = await createApp()
+      const replica = await createApp()
       try {
-        await app.init()
+        await Promise.all([app.init(), replica.init()])
         const categories = app.get(CategoryService)
         const groups = app.get(CategoryGroupService)
-        const read = app.get(CategoryQueriesService)
+        const read = replica.get(CategoryQueriesService)
         const readGroups = app.get(CategoryGroupQueriesService)
         if (existing) {
           const updated = await categories.update({ id: legacy, name: 'Updated legacy' })
@@ -109,7 +112,7 @@ it('preserves existing categories, versions and links, and supports writes and f
         })
         assert.equal(await sql('select count(*) from catalog_mikro_orm_migrations'), '1')
       } finally {
-        await app.close()
+        await Promise.all([app.close(), replica.close()])
       }
       await run(join(bindir, 'dropdb'), [...connection, database])
     }

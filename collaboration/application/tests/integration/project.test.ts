@@ -56,17 +56,32 @@ it('creates a project and a linked specialist reply with its discussion', async 
       ReplyQueriesService,
     } = await import('../../src/index.js')
     const events: Array<string> = []
-    const app = await Test.createTestingModule({ imports: [ApplicationModule] })
-      .overrideProvider('SEARCH_EVENTS_CLIENT')
-      .useValue({
-        emit: (topic: string) => {
-          events.push(topic)
-          return of(undefined)
-        },
-      })
-      .compile()
+    const createApp = async () =>
+      Test.createTestingModule({ imports: [ApplicationModule] })
+        .overrideProvider('SEARCH_EVENTS_CLIENT')
+        .useValue({
+          emit: (topic: string) => {
+            events.push(topic)
+            return of(undefined)
+          },
+        })
+        .compile()
+    const app = await createApp()
+    const replica = await createApp()
     try {
-      await app.init()
+      await Promise.all([app.init(), replica.init()])
+      const { stdout } = await run(join(bindir, 'psql'), [
+        '-XAt',
+        '-h',
+        socket,
+        '-U',
+        user,
+        '-d',
+        database,
+        '-c',
+        'select count(*) from collaboration_mikro_orm_migrations',
+      ])
+      assert.equal(stdout.trim(), '1')
       const customerId = randomUUID()
       const specialistId = randomUUID()
       await app.get(SpecialistService).update({
@@ -96,7 +111,7 @@ it('creates a project and a linked specialist reply with its discussion', async 
       const reply = await app
         .get(ProjectService)
         .addReply({ projectId: project.id, specialistId, message: 'Available' })
-      const result = await app
+      const result = await replica
         .get(ReplyQueriesService)
         .findAll({ offset: 0, take: 1 }, { projectId: [project.id], specialistId: [specialistId] })
       assert.equal(result.rows.length, 1)
@@ -108,7 +123,7 @@ it('creates a project and a linked specialist reply with its discussion', async 
         'collaboration/project-created',
       ])
     } finally {
-      await app.close()
+      await Promise.all([app.close(), replica.close()])
     }
   } finally {
     await run(join(bindir, 'pg_ctl'), ['-D', data, '-m', 'fast', '-w', 'stop'])

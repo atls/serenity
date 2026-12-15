@@ -66,12 +66,15 @@ it('preserves legacy image lists and combines portfolio and owner filters', asyn
           ('11111111-1111-4111-8111-111111111111',7,'22222222-2222-4222-8222-222222222222','Legacy','a,b'),
           ('33333333-3333-4333-8333-333333333333',0,'other','No images',null)`)
       }
-      const app = await Test.createTestingModule({ imports: [ApplicationModule] }).compile()
+      const createApp = async () =>
+        Test.createTestingModule({ imports: [ApplicationModule] }).compile()
+      const app = await createApp()
+      const replica = await createApp()
       try {
-        await app.init()
+        await Promise.all([app.init(), replica.init()])
         await app.get(MikroORM).migrator.up()
         const writes = app.get(PortfolioService)
-        const reads = app.get(PortfolioQueriesService)
+        const reads = replica.get(PortfolioQueriesService)
         if (!existing) {
           assert.deepEqual((await reads.findAll()).rows, [])
           await writes.create({ id, userId: owner, name: 'New', images: ['a', 'b'] })
@@ -106,7 +109,7 @@ it('preserves legacy image lists and combines portfolio and owner filters', asyn
         )
         assert.equal(await sql('select count(*) from portfolio_mikro_orm_migrations'), '1')
       } finally {
-        await app.close()
+        await Promise.all([app.close(), replica.close()])
       }
       await run(join(bindir, 'dropdb'), [...connection, database])
     }
