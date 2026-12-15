@@ -8,7 +8,7 @@
     "compile": "rxjs-grpc -o src/index.ts ../common/*.proto ../catalog/*.proto ../mailer/*.proto ../identity/*.proto"
   },
   "dependencies": {
-    "@grpc/grpc-js": "^1.5.3",
+    "@grpc/grpc-js": "1.5.3",
     "rxjs": "7.8.2"
   },
   "devDependencies": {

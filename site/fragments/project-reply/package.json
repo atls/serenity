@@ -5,13 +5,13 @@
   "type": "module",
   "main": "src/index.tsx",
   "dependencies": {
-    "graphql": "^16.3.0",
-    "graphql-tag": "^2.10.0",
+    "graphql": "16.14.2",
+    "graphql-tag": "2.12.6",
     "react": "19.3.1"
   },
   "devDependencies": {
     "@apollo/client": "4.3.9",
-    "@atls/react-user": "^0.1.40",
+    "@atls/react-user": "0.1.43",
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
     "@fragments/choose-specialist-modal": "0.0.1",

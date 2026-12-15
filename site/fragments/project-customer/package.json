@@ -5,7 +5,7 @@
   "type": "module",
   "main": "src/index.tsx",
   "dependencies": {
-    "graphql-tag": "^2.10.0",
+    "graphql-tag": "2.12.6",
     "react": "19.3.1"
   },
   "devDependencies": {

@@ -6,9 +6,9 @@
   "type": "module",
   "main": "src/index.ts",
   "dependencies": {
-    "@types/styled-system": "^5.1.0",
+    "@types/styled-system": "5.1.11",
     "react": "19.3.1",
-    "styled-system": "^5.1.0"
+    "styled-system": "5.1.5"
   },
   "devDependencies": {
     "@emotion/react": "11.14.0",

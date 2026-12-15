@@ -12,18 +12,18 @@
   "devDependencies": {
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
-    "@styled-system/should-forward-prop": "^5.1.0",
+    "@styled-system/should-forward-prop": "5.1.5",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",
     "@testing/fragment-dom": "workspace:*",
     "@types/react": "19.3.3",
-    "@types/styled-system": "^5.1.11",
+    "@types/styled-system": "5.1.11",
     "@types/styled-system__should-forward-prop": "5.1.4",
     "@ui/icons": "0.1.1",
     "@ui/theme": "workspace:^",
     "react-dom": "19.3.1",
-    "styled-system": "^5.1.0",
-    "styled-tools": "^1.7.0"
+    "styled-system": "5.1.5",
+    "styled-tools": "1.7.2"
   },
   "peerDependencies": {
     "@emotion/react": "*",
