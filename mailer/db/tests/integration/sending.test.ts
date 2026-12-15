@@ -65,14 +65,22 @@ it('adopts populated sending storage and initializes a fresh database without re
       DB_USERNAME: 'mailer_test',
       DB_NAME: database,
     })
-    const builder = Test.createTestingModule({ imports: [DbModule] })
-      .overrideModule(mailerDatabaseConfig)
-      .useModule(isolatedConfig)
-    const app = await builder.compile()
+    const createApp = async () =>
+      Test.createTestingModule({ imports: [DbModule] })
+        .overrideModule(mailerDatabaseConfig)
+        .useModule(isolatedConfig)
+        .compile()
+    const job = await createApp()
     try {
-      await app.init()
-      const orm = app.get(MikroORM)
-      await orm.migrator.up()
+      await job.get(MikroORM).migrator.up()
+      await job.get(MikroORM).migrator.up()
+    } finally {
+      await job.close()
+    }
+    const app = await createApp()
+    const replica = await createApp()
+    try {
+      await Promise.all([app.init(), replica.init()])
       const repo = app.get(SendingRepository)
       if (database === 'existing')
         assert.deepEqual((await repo.findOne('11111111-1111-4111-8111-111111111111')).payload, {
@@ -85,10 +93,10 @@ it('adopts populated sending storage and initializes a fresh database without re
         payload,
       })
       assert.match(saved.id, /^[0-9a-f-]{36}$/)
-      assert.deepEqual((await repo.findOne(saved.id)).payload, payload)
+      assert.deepEqual((await replica.get(SendingRepository).findOne(saved.id)).payload, payload)
       assert.equal(await sql('select count(*) from mailer_mikro_orm_migrations'), '1')
     } finally {
-      await app.close()
+      await Promise.all([app.close(), replica.close()])
     }
   }
   try {

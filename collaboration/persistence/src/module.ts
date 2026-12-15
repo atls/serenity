@@ -1,11 +1,9 @@
-import type { OnModuleInit }           from '@nestjs/common'
-
 import { MikroORMConfig }              from '@atls/nestjs-mikro-orm-config'
 import { MikroORM }                    from '@mikro-orm/core'
 import { MikroOrmModule }              from '@mikro-orm/nestjs'
 import { PostgreSqlDriver }            from '@mikro-orm/postgresql'
-import { Inject }                      from '@nestjs/common'
 import { Module }                      from '@nestjs/common'
+import { NestFactory }                 from '@nestjs/core'
 import { ClientsModule }               from '@nestjs/microservices'
 import { Transport }                   from '@nestjs/microservices'
 
@@ -37,6 +35,37 @@ import { specialistSchema }            from './entities/Specialist.js'
 const busUrl =
   process.env.BUS_URL || 'amqp://local:password@rabbitmq:5672/?heartbeat=30&frameMax=8192'
 
+const database = MikroOrmModule.forRootAsync({
+  driver: PostgreSqlDriver,
+  imports: [collaborationDatabaseConfig],
+  inject: [MikroORMConfig],
+  useFactory: (config: MikroORMConfig) => {
+    const options = config.createMikroOrmOptions()
+    return {
+      ...options,
+      ensureDatabase: false,
+      forceUndefined: false,
+      entities: [
+        customerSchema,
+        projectSchema,
+        messageSchema,
+        discussionSchema,
+        replySchema,
+        reviewSchema,
+        chatSchema,
+        projectIdSchema,
+        specialistSchema,
+        accountSchema,
+        addressSchema,
+        interactionSchema,
+        specialisationSchema,
+      ],
+      registerRequestContext: false,
+      migrations: { ...options.migrations, snapshot: false },
+    }
+  },
+})
+
 @Module({
   imports: [
     ClientsModule.register([
@@ -49,35 +78,7 @@ const busUrl =
         },
       },
     ]),
-    MikroOrmModule.forRootAsync({
-      driver: PostgreSqlDriver,
-      imports: [collaborationDatabaseConfig],
-      inject: [MikroORMConfig],
-      useFactory: (config: MikroORMConfig) => {
-        const options = config.createMikroOrmOptions()
-        return {
-          ...options,
-          forceUndefined: false,
-          entities: [
-            customerSchema,
-            projectSchema,
-            messageSchema,
-            discussionSchema,
-            replySchema,
-            reviewSchema,
-            chatSchema,
-            projectIdSchema,
-            specialistSchema,
-            accountSchema,
-            addressSchema,
-            interactionSchema,
-            specialisationSchema,
-          ],
-          registerRequestContext: false,
-          migrations: { ...options.migrations, snapshot: false },
-        }
-      },
-    }),
+    database,
   ],
   providers: [
     SpecialistEntityRepository,
@@ -101,10 +102,13 @@ const busUrl =
     ChatEntityRepository,
   ],
 })
-export class PersistenceModule implements OnModuleInit {
-  constructor(@Inject(MikroORM) private readonly orm: MikroORM) {}
-
-  async onModuleInit(): Promise<void> {
-    await this.orm.migrator.up()
+export class PersistenceModule {
+  static async migrate(): Promise<void> {
+    const context = await NestFactory.createApplicationContext(database, { abortOnError: false })
+    try {
+      await context.get(MikroORM).migrator.up()
+    } finally {
+      await context.close()
+    }
   }
 }

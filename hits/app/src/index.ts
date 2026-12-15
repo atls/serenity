@@ -8,6 +8,7 @@ import { createClient }              from 'redis'
 import cookieParser                  from 'cookie-parser'
 import session                       from 'express-session'
 
+import { PersistenceModule }         from '@hits/persistence'
 import { ErrorReportingInterceptor } from '@serenity/error-reporting/nest'
 import { initializeServerReporting } from '@serenity/error-reporting/server'
 
@@ -57,4 +58,10 @@ const bootstrap = async () => {
   }
 }
 
+const mode = process.env.SERENITY_PROCESS
+if (mode !== undefined && mode !== 'serve') {
+  throw new Error('Only hits-service can run Hits migrations')
+}
+
+if (mode === undefined && process.env.NODE_ENV !== 'production') await PersistenceModule.migrate()
 await bootstrap()

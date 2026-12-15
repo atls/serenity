@@ -2,6 +2,7 @@ import type { GrpcOptions }          from '@nestjs/microservices'
 
 import { NestFactory }               from '@nestjs/core'
 
+import { PersistenceModule }         from '@portfolio/persistence'
 import { ErrorReportingInterceptor } from '@serenity/error-reporting/nest'
 import { serverOptions }             from '@protos/portfolio'
 import { initializeServerReporting } from '@serenity/error-reporting/server'
@@ -19,4 +20,13 @@ const bootstrap = async () => {
   await app.listen()
 }
 
-await bootstrap()
+const mode = process.env.SERENITY_PROCESS
+if (mode !== undefined && mode !== 'serve' && mode !== 'migrate') {
+  throw new Error('SERENITY_PROCESS must be serve or migrate')
+}
+
+if (mode === 'migrate' || (mode === undefined && process.env.NODE_ENV !== 'production')) {
+  await PersistenceModule.migrate()
+}
+
+if (mode !== 'migrate') await bootstrap()

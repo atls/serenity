@@ -46,7 +46,7 @@ it('adopts legacy file and upload rows and confirms uploads without storing sign
       await import('../../src/index.js')
     const { UploadEntityRepository } = await import('@files/persistence')
     const { FileStorage } = await import('../../src/services/file-storage.js')
-    const { MikroORM } = await import('@mikro-orm/core')
+    const { PersistenceModule } = await import('@files/persistence')
     const connection = ['-h', socket, '-U', user]
     const sql = async (query: string) =>
       (
@@ -77,16 +77,20 @@ it('adopts legacy file and upload rows and confirms uploads without storing sign
           insert into file(id,version,name,url,type) values
             ('22222222-2222-4222-8222-222222222222',3,'old.png','https://storage.example/old','image/png')`)
       }
-      const app = await Test.createTestingModule({ imports: [ApplicationModule] })
-        .overrideProvider(FileStorage)
-        .useValue(storage)
-        .compile()
+      const createApp = async () =>
+        Test.createTestingModule({ imports: [ApplicationModule] })
+          .overrideProvider(FileStorage)
+          .useValue(storage)
+          .compile()
+      await PersistenceModule.migrate()
+      await PersistenceModule.migrate()
+      const app = await createApp()
+      const replica = await createApp()
       try {
-        await app.init()
-        await app.get(MikroORM).migrator.up()
+        await Promise.all([app.init(), replica.init()])
         const uploads = app.get(UploadService)
         const repository = app.get(UploadEntityRepository)
-        const read = app.get(FileQueriesService)
+        const read = replica.get(FileQueriesService)
         if (existing) {
           assert.equal((await repository.getById(id)).version, 7)
           const legacy = await read.findAll({ id: ['22222222-2222-4222-8222-222222222222'] })
@@ -109,7 +113,7 @@ it('adopts legacy file and upload rows and confirms uploads without storing sign
         })
         assert.equal(await sql('select count(*) from files_mikro_orm_migrations'), '1')
       } finally {
-        await app.close()
+        await Promise.all([app.close(), replica.close()])
       }
       await run(join(bindir, 'dropdb'), [...connection, database])
     }
