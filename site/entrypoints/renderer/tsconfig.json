@@ -16,6 +16,6 @@
     "jsx": "react-jsx",
     "rootDir": "../../.."
   },
-  "include": ["next-env.d.ts", "src/**/*.ts", "src/**/*.tsx"],
+  "include": ["lint-staged.config.mjs", "next-env.d.ts", "src/**/*.ts", "src/**/*.tsx"],
   "exclude": ["node_modules", "src/next-env.d.ts"]
 }
