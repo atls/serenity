@@ -6,7 +6,7 @@
   "type": "module",
   "main": "src/index.ts",
   "dependencies": {
-    "rc-trigger": "5.2.8",
+    "@rc-component/trigger": "3.10.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "styled-tools": "^1.7.0"
@@ -14,7 +14,11 @@
   "devDependencies": {
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@testing/fragment-dom": "workspace:*",
     "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "@ui/theme": "workspace:^"
   },
   "peerDependencies": {
