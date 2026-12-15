@@ -1,4 +1,5 @@
 import '@testing/fragment-dom'
+import '@testing/fragment-dom/hyperion'
 
 import assert             from 'node:assert/strict'
 import { it }             from 'node:test'
@@ -13,9 +14,10 @@ import React              from 'react'
 
 import { ThemeProvider }  from '@ui/theme'
 
-import { Main }           from '../Main.js'
 import { query }          from '../useData.js'
 import { useData }        from '../useData.js'
+
+const { Main } = await import('../Main.js')
 
 const categoryResponse = {
   request: { query },
@@ -53,13 +55,31 @@ it('searches after typing, submits free text and selects a suggested category', 
   )
   t.after(view.unmount)
   const input = view.getByRole('combobox')
+  fireEvent.change(input, { target: { value: 'монтаж пола' } })
+  assert.equal(view.getByDisplayValue('монтаж пола'), input)
+  assert.equal(view.queryByText('монтаж пола', { ignore: '[aria-live]' }), null)
   fireEvent.change(input, { target: { value: 'Rep' } })
   await waitFor(() => {
     assert.equal(search.mock.calls.at(-1)?.arguments[0], 'Rep')
   })
+  assert.ok(await view.findByText('Repair'))
+  fireEvent.change(input, { target: { value: 'Сварка & монтаж' } })
+  await waitFor(() => {
+    assert.equal(input.getAttribute('aria-expanded'), 'false')
+  })
   fireEvent.keyDown(input, { key: 'Enter', keyCode: 13 })
-  assert.equal(submit.mock.calls.at(-1)?.arguments[0], 'Rep')
+  assert.equal(submit.mock.calls.at(-1)?.arguments[0], 'Сварка & монтаж')
   fireEvent.change(input, { target: { value: 'Re' } })
-  fireEvent.click(await view.findByText('Repair', { selector: '.rc-select-item-option-content' }))
+  await waitFor(() => {
+    assert.equal(input.getAttribute('aria-expanded'), 'true')
+  })
+  fireEvent.click(await view.findByText('Repair'))
   assert.equal(select.mock.calls.at(-1)?.arguments[0], 'repairs')
+  assert.equal(submit.mock.callCount(), 1)
+  fireEvent.keyUp(input, { key: 'Enter', keyCode: 13, which: 13 })
+  fireEvent.change(input, { target: { value: 'Rep' } })
+  fireEvent.keyDown(input, { key: 'ArrowDown', keyCode: 40, which: 40 })
+  fireEvent.keyDown(input, { key: 'Enter', keyCode: 13, which: 13 })
+  assert.equal(submit.mock.callCount(), 1)
+  assert.equal(select.mock.callCount(), 2)
 })

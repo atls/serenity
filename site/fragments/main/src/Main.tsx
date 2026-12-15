@@ -47,9 +47,7 @@ export const Main = ({
           <Search
             placeholder={intl.formatMessage(messages.looking)}
             size='large'
-            showSearch={{ optionFilterProp: 'label' }}
             autoFocus
-            label={intl.formatMessage(messages.looking)}
             onSearch={onChangeSearch}
             onSelect={onSelectOption}
             onSelectValue={onSelectValue}

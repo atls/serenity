@@ -27,3 +27,4 @@ const FiltersFragment = ({
 }
 
 export default FiltersFragment
+export { useSearchFilters } from './useSearchFilters.js'

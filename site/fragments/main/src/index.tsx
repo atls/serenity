@@ -13,14 +13,14 @@ const MainFragment = () => {
 
   const onSelectOption = useCallback(
     (value: string) => {
-      router.push(value ? `/specialists?catId=${value}` : '/specialists')
+      router.push({ pathname: '/specialists', query: value ? { catId: value } : {} })
     },
     [router]
   )
 
   const onSelectValue = useCallback(
     (value: string) => {
-      router.push(value ? `/specialists?q=${value}` : '/specialists')
+      router.push({ pathname: '/specialists', query: value ? { q: value } : {} })
     },
     [router]
   )

@@ -15,7 +15,6 @@ import { Column }           from '@ui/layout'
 import { Layout }           from '@ui/layout'
 import { Row }              from '@ui/layout'
 import { NextLink as Link } from '@ui/link'
-import { Option }           from '@ui/search'
 import { Search }           from '@ui/search'
 import { Text }             from '@ui/text'
 
@@ -24,14 +23,12 @@ import messages             from './messages.js'
 export const Specialists = ({
   intl,
   specialists = [],
-  searchData = [],
   searchDefaultValue = '',
   onSearch,
   onContact,
 }: {
   intl: IntlShape
   specialists?: Array<Specialist>
-  searchData?: Array<{ id: string; name: string }>
   searchDefaultValue?: string
   onSearch?: (value: string) => void
   onContact?: (recipient: { id: string; name: string; photo: string | null }) => void
@@ -51,15 +48,8 @@ export const Specialists = ({
       <Search
         defaultValue={searchDefaultValue}
         placeholder={intl.formatMessage(messages.search)}
-        showArrow={false}
         onSearch={onSearch}
-      >
-        {searchData.map((item) => (
-          <Option key={item.id} value={item.name}>
-            {item.name}
-          </Option>
-        ))}
-      </Search>
+      />
     </Layout>
     <Layout flexBasis={7} />
     <Layout>

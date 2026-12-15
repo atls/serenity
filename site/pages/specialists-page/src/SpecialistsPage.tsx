@@ -16,9 +16,13 @@ export const SpecialistsPage = ({
   intl,
   activeCategory,
   selectCategory,
+  searchQuery,
+  onSearch,
 }: {
   intl: IntlShape
   activeCategory: string
+  searchQuery: string
+  onSearch: (text: string) => void
   selectCategory: (id: string) => void
 }) => (
   <>
@@ -27,7 +31,7 @@ export const SpecialistsPage = ({
     <Layout justifyContent='center'>
       <Row maxWidth={1200} px={[20, 20, 40]} pt={40} boxSizing='border-box'>
         <Layout flexGrow={1} overflow='hidden'>
-          <Specialists activeCategory={activeCategory} />
+          <Specialists activeCategory={activeCategory} query={searchQuery} onSearch={onSearch} />
         </Layout>
         <Layout flexBasis={[0, 23]} flexShrink={0} />
         <Layout flexBasis={[210, 210, 256]} display={['none', 'flex']} flexShrink={0}>

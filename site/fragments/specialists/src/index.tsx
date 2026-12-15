@@ -1,5 +1,3 @@
-import { useRouter }   from 'next/router.js'
-import { useState }    from 'react'
 import { useIntl }     from 'react-intl'
 import React           from 'react'
 
@@ -8,11 +6,15 @@ import { useChat }     from '@ui/chat'
 import { Specialists } from './Specialists.js'
 import { useData }     from './useData.js'
 
-const SpecialistsFragment = ({ activeCategory = '' }) => {
-  const router = useRouter()
-  const rawQuery = router.query.q
-  const searchDefaultValue = (Array.isArray(rawQuery) ? rawQuery[0] : rawQuery) ?? ''
-  const [query, setQuery] = useState(searchDefaultValue)
+const SpecialistsFragment = ({
+  activeCategory,
+  query,
+  onSearch,
+}: {
+  activeCategory: string
+  query: string
+  onSearch: (text: string) => void
+}) => {
   const intl = useIntl()
   const data = useData(query, activeCategory)
   const { openChat } = useChat('chat')
@@ -21,8 +23,8 @@ const SpecialistsFragment = ({ activeCategory = '' }) => {
     <Specialists
       intl={intl}
       specialists={data}
-      searchDefaultValue={searchDefaultValue}
-      onSearch={setQuery}
+      searchDefaultValue={query}
+      onSearch={onSearch}
       onContact={openChat}
     />
   )

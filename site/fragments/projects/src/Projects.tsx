@@ -5,7 +5,6 @@ import React              from 'react'
 import { Box }            from '@ui/layout'
 import { Column }         from '@ui/layout'
 import { Layout }         from '@ui/layout'
-import { Option }         from '@ui/search'
 import { Search }         from '@ui/search'
 import { Text }           from '@ui/text'
 import ProjectShort       from '@fragments/project-short'
@@ -17,12 +16,12 @@ export type ProjectRow = Omit<React.ComponentProps<typeof ProjectShort>, 'intl'>
 export const Projects = ({
   intl,
   projects = [],
-  searchData = [],
+  searchDefaultValue = '',
   onSearch,
 }: {
   intl: IntlShape
   projects?: Array<ProjectRow>
-  searchData?: Array<{ id: string; name: string }>
+  searchDefaultValue?: string
   onSearch?: (value: string) => void
 }) => (
   <Column>
@@ -39,15 +38,9 @@ export const Projects = ({
     <Layout>
       <Search
         placeholder={intl.formatMessage(messages.search)}
-        showArrow={false}
+        defaultValue={searchDefaultValue}
         onSearch={onSearch}
-      >
-        {searchData.map((item) => (
-          <Option key={item.id} value={item.name}>
-            {item.name}
-          </Option>
-        ))}
-      </Search>
+      />
     </Layout>
     <Layout flexBasis={7} />
     <Layout>

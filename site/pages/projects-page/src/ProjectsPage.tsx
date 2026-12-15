@@ -16,9 +16,13 @@ export const ProjectsPage = ({
   intl,
   activeCategory,
   selectCategory,
+  searchQuery,
+  onSearch,
 }: {
   intl: IntlShape
   activeCategory: string
+  searchQuery: string
+  onSearch: (text: string) => void
   selectCategory: (id: string) => void
 }) => (
   <>
@@ -27,7 +31,7 @@ export const ProjectsPage = ({
     <Layout justifyContent='center'>
       <Row maxWidth={1200} px={[20, 20, 40]} pt={40} boxSizing='border-box'>
         <Layout flexGrow={1}>
-          <Projects activeCategory={activeCategory} />
+          <Projects activeCategory={activeCategory} query={searchQuery} onSearch={onSearch} />
         </Layout>
         <Layout flexBasis={[0, 24]} />
         <Layout flexBasis={[200, 216, 256]} display={['none', 'flex']} flexShrink={0}>
