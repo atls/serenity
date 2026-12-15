@@ -26,7 +26,7 @@ Serenity 是一个可以用自有品牌搭建服务交易市场的平台。客�
 
 - 查看[网页源码](https://github.com/atls/serenity/tree/master/site/pages)和[方案交互逻辑](https://github.com/atls/serenity/blob/master/site/fragments/project-reply/src/useCreate.ts)
 - 探索[项目 API](https://github.com/atls/serenity/blob/master/public-gateway/collaboration/src/resolvers/ProjectMutations.ts)，了解[如何在提交方案时创建讨论](https://github.com/atls/serenity/blob/master/collaboration/application/tests/integration/project.test.ts)
-- 查看[本地环境配置](https://github.com/atls/serenity/blob/master/docker-compose.yml)和[示例项目](https://github.com/atls/serenity/blob/master/devops/seed/apply.local.seed.sh)
+- 查看[本地环境配置](https://github.com/atls/serenity/blob/master/docker-compose.yml)
 
 ## 开发工具
 

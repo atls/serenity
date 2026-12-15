@@ -21,9 +21,6 @@
     "backend/**/*",
     "testing/*"
   ],
-  "scripts": {
-    "seed:local": "bash ./devops/seed/apply.local.seed.sh"
-  },
   "lint-staged": {
     "*.{yml,yaml,json,graphql,gql,md}": "yarn format",
     "*.{js,mjs,cjs,jsx,ts,tsx}": [
