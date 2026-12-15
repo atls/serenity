@@ -15,6 +15,7 @@
     "fragments/**/*",
     "identity/**/*",
     "site/**/*",
+    "contexts/*/client",
     "shared/client/*",
     "email/**/*",
     "ui/**/*",

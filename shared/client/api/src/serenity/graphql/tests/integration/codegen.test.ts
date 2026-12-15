@@ -32,7 +32,7 @@ it('isolates private mutations and drops the operations of a disconnected module
   const directory = await mkdtemp(join(tmpdir(), 'serenity-graphql-'))
   t.after(async () => rm(directory, { recursive: true, force: true }))
   const catalog = join(directory, 'catalog')
-  const projects = join(directory, 'site/fragments/projects')
+  const projects = join(directory, 'contexts/collaboration/client')
   const write = async (workspace: string, operation: string, source: string) => {
     const folder = join(workspace, 'src/api', operation)
     await mkdir(folder, { recursive: true })

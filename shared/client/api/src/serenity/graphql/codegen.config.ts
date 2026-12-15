@@ -27,7 +27,11 @@ export function gatewayConfig(
   const documents = modules.flatMap((workspace) => {
     const source = join(workspace, 'src')
     const operations = join(source, '**/api/serenity', gateway, '**/*.{graphql,gql}')
-    const browser = matchesGlob(relative(sourceRoot, workspace), '{site,fragments,identity,ui}/**')
+    const path = relative(sourceRoot, workspace)
+    const browser =
+      matchesGlob(path, '{site,fragments,identity,ui}/**') ||
+      matchesGlob(path, 'contexts/*/client') ||
+      matchesGlob(path, 'shared/client/*')
     if (browser && gateway === 'public') {
       return [operations, join(source, '**/*.{ts,tsx}')]
     }
