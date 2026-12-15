@@ -18,6 +18,7 @@ const database = MikroOrmModule.forRootAsync({
     const options = config.createMikroOrmOptions()
     return {
       ...options,
+      ensureDatabase: false,
       entities: [activitySchema, counterSchema, viewSchema],
       registerRequestContext: false,
       migrations: { ...options.migrations, snapshot: false },

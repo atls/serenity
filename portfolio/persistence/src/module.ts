@@ -18,6 +18,7 @@ const database = MikroOrmModule.forRootAsync({
     const options = config.createMikroOrmOptions()
     return {
       ...options,
+      ensureDatabase: false,
       forceUndefined: false,
       entities: [portfolioSchema],
       registerRequestContext: false,
