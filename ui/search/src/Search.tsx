@@ -47,21 +47,32 @@ export const Search = ({
   onSelectValue,
 }: SearchProps) => {
   const [value, setValue] = useState(defaultValue)
+  const [submitted, setSubmitted] = useState(defaultValue)
   const [previous, setPrevious] = useState(defaultValue)
+
   if (previous !== defaultValue) {
     setPrevious(defaultValue)
-    setValue(defaultValue)
+    if (defaultValue !== submitted) {
+      setSubmitted(defaultValue)
+      setValue(defaultValue)
+    }
   }
 
-  const search = useEffectEvent((text: string) => onSearch?.(text))
-  useEffect(() => {
-    if (value === defaultValue) return undefined
+  const search = useEffectEvent((text: string) => {
+    setSubmitted(text)
+    onSearch?.(text)
+  })
 
-    const timer = setTimeout(() => search(value), searchDelay)
+  useEffect(() => {
+    if (value === submitted) return undefined
+
+    const timer = setTimeout(() => {
+      search(value)
+    }, searchDelay)
     return () => {
       clearTimeout(timer)
     }
-  }, [value, defaultValue])
+  }, [value, submitted])
 
   const inputProps = {
     'aria-label': placeholder,
