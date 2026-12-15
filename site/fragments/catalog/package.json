@@ -6,8 +6,8 @@
   "main": "src/index.tsx",
   "dependencies": {
     "@egjs/grid": "1.18.1",
-    "graphql": "^16.3.0",
-    "graphql-tag": "^2.10.0",
+    "graphql": "16.14.2",
+    "graphql-tag": "2.12.6",
     "react": "19.3.1"
   },
   "devDependencies": {

@@ -20,7 +20,7 @@
     "@nestjs/microservices": "11.1.27",
     "@nestjs/testing": "11.1.27",
     "amqp-connection-manager": "5.0.1",
-    "amqplib": "^0.9.1"
+    "amqplib": "0.9.1"
   },
   "peerDependencies": {
     "@nestjs/common": "11.1.27",

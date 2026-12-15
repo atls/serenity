@@ -10,7 +10,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-remove-scroll": "2.7.2",
-    "styled-tools": "^1.7.0"
+    "styled-tools": "1.7.2"
   },
   "devDependencies": {
     "@emotion/react": "11.14.0",

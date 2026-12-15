@@ -21,7 +21,7 @@
     "@protos/common": "workspace:^",
     "@serenity/error-reporting": "workspace:*",
     "amqp-connection-manager": "5.0.1",
-    "amqplib": "^0.9.1",
+    "amqplib": "0.9.1",
     "class-transformer": "0.5.1",
     "class-validator": "0.15.1",
     "reflect-metadata": "0.2.2",
