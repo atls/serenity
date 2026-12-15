@@ -1,13 +1,13 @@
-import { Loader }           from '@atls/nestjs-dataloader'
-import { Injectable }       from '@nestjs/common'
-import { ResolveField }     from '@nestjs/graphql'
-import { Resolver }         from '@nestjs/graphql'
-import { Root }             from '@nestjs/graphql'
+import type { collaboration } from '@protos/interfaces'
 
-import { collaboration }    from '@protos/interfaces'
+import { Loader }             from '@atls/nestjs-dataloader'
+import { Injectable }         from '@nestjs/common'
+import { ResolveField }       from '@nestjs/graphql'
+import { Resolver }           from '@nestjs/graphql'
+import { Root }               from '@nestjs/graphql'
 
-import { CategoriesLoader } from '../dataloaders/index.js'
-import { Specialisation }   from '../types/index.js'
+import { CategoriesLoader }   from '../dataloaders/index.js'
+import { Specialisation }     from '../types/index.js'
 
 @Injectable()
 @Resolver(() => Specialisation)

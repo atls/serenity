@@ -13,6 +13,7 @@
     "@protos/interfaces": "0.1.1",
     "@protos/search": "0.0.0",
     "@public-gateway/collaboration": "workspace:public-gateway/collaboration",
+    "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2"
   },
   "devDependencies": {

@@ -1,5 +1,18 @@
 # Public gateway
 
+## GraphQL contracts
+
+Browser clients use [the public schema](schema.gql). Catalog administration
+uses [the private schema](../../private-gateway/app/schema.gql). Both gateways
+build their schemas in memory on startup.
+
+After changing a resolver, run `yarn schema:public` or `yarn schema:private`
+from the repository root and review the corresponding SDL diff. Each command
+initializes only that gateway, without opening a listening port.
+`yarn check --verify` compares both schemas without updating either file.
+
+## Browser access
+
 Prefer routing browser GraphQL requests through the same HTTPS origin as Site.
 That deployment does not need CORS. For a separate, same-site gateway origin,
 set Site's `PUBLIC_GATEWAY_URL` to the browser-facing GraphQL URL and set

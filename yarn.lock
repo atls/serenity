@@ -7029,6 +7029,7 @@ __metadata:
     class-transformer: "npm:0.5.1"
     class-validator: "npm:0.15.1"
     graphql: "npm:16.14.2"
+    reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
     typescript: "npm:5.9.3"
   peerDependencies:
@@ -7355,6 +7356,7 @@ __metadata:
     "@protos/interfaces": "npm:0.1.1"
     "@types/node": "npm:22.13.10"
     graphql: "npm:16.14.2"
+    reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
     typescript: "npm:5.9.3"
   peerDependencies:
@@ -7415,6 +7417,7 @@ __metadata:
     "@protos/interfaces": "npm:0.1.1"
     "@types/node": "npm:22.13.10"
     graphql: "npm:16.14.2"
+    reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
     typescript: "npm:5.9.3"
   peerDependencies:
@@ -7443,6 +7446,7 @@ __metadata:
     "@public-gateway/portfolio": "npm:0.0.0"
     "@types/node": "npm:22.13.10"
     graphql: "npm:16.14.2"
+    reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
     typescript: "npm:5.9.3"
   peerDependencies:
@@ -7496,6 +7500,7 @@ __metadata:
     "@public-gateway/collaboration": "workspace:public-gateway/collaboration"
     "@types/node": "npm:22.13.10"
     graphql: "npm:16.14.2"
+    reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
     typescript: "npm:5.9.3"
   peerDependencies:

@@ -15,7 +15,7 @@ const playground = process.env.NODE_ENV !== 'production' || Boolean(process.env.
     GraphQLModule.forRoot<ApolloDriverConfig>({
       driver: ApolloDriver,
       introspection: playground,
-      autoSchemaFile: 'schema.gql',
+      autoSchemaFile: true,
       path: '//',
     }),
     CatalogModule,

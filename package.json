@@ -21,6 +21,10 @@
     "backend/**/*",
     "testing/*"
   ],
+  "scripts": {
+    "schema:private": "yarn node --loader @atls/raijin/typescript-loader --test-update-snapshots private-gateway/app/tests/integration/schema.test.ts",
+    "schema:public": "yarn node --loader @atls/raijin/typescript-loader --test-update-snapshots public-gateway/app/tests/integration/schema.test.ts"
+  },
   "lint-staged": {
     "*.{yml,yaml,json,graphql,gql,md}": "yarn format",
     "*.{js,mjs,cjs,jsx,ts,tsx}": [
@@ -28,7 +32,7 @@
       "yarn lint"
     ],
     "*.{ts,tsx}": "yarn typecheck",
-    "*.{test,spec}.{ts,tsx}": "yarn test unit"
+    "*.{test,spec}.{ts,tsx}": "yarn test"
   },
   "resolutions": {
     "@types/jest": "26.0.23",

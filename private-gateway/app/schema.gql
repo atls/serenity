@@ -1,0 +1,113 @@
+type Category {
+  id: String!
+  name: String!
+}
+
+type CategoryGroup {
+  children: [Category!]!
+  id: String!
+  name: String!
+}
+
+input CategoryGroupsFilter {
+  search: String
+}
+
+type CategoryGroupsList {
+  rows: [CategoryGroup!]!
+}
+
+type CreateCategoryErrors {
+  groupId: String
+  name: String
+}
+
+type CreateCategoryGroupErrors {
+  name: String
+}
+
+input CreateCategoryGroupInput {
+  name: String!
+}
+
+type CreateCategoryGroupResponse {
+  errors: CreateCategoryGroupErrors
+  result: CategoryGroup
+}
+
+input CreateCategoryInput {
+  groupId: String!
+  name: String!
+}
+
+type CreateCategoryResponse {
+  errors: CreateCategoryErrors
+  result: Category
+}
+
+type DeleteCategoryErrors {
+  id: String
+}
+
+type DeleteCategoryGroupErrors {
+  id: String
+}
+
+input DeleteCategoryGroupInput {
+  id: String!
+}
+
+type DeleteCategoryGroupResponse {
+  errors: DeleteCategoryGroupErrors
+}
+
+input DeleteCategoryInput {
+  id: String!
+}
+
+type DeleteCategoryResponse {
+  errors: DeleteCategoryErrors
+}
+
+type Mutation {
+  createCategory(input: CreateCategoryInput!): CreateCategoryResponse!
+  createCategoryGroup(input: CreateCategoryGroupInput!): CreateCategoryGroupResponse!
+  deleteCategory(input: DeleteCategoryInput!): DeleteCategoryResponse!
+  deleteCategoryGroup(input: DeleteCategoryGroupInput!): DeleteCategoryGroupResponse!
+  updateCategory(input: UpdateCategoryInput!): UpdateCategoryResponse!
+  updateCategoryGroup(input: UpdateCategoryGroupInput!): UpdateCategoryGroupResponse!
+}
+
+type Query {
+  categoryGroups(filters: CategoryGroupsFilter): CategoryGroupsList!
+}
+
+type UpdateCategoryErrors {
+  id: String
+  name: String
+}
+
+type UpdateCategoryGroupErrors {
+  id: String
+  name: String
+}
+
+input UpdateCategoryGroupInput {
+  id: String!
+  name: String!
+}
+
+type UpdateCategoryGroupResponse {
+  errors: UpdateCategoryGroupErrors
+  result: CategoryGroup
+}
+
+input UpdateCategoryInput {
+  id: String!
+  name: String!
+}
+
+type UpdateCategoryResponse {
+  errors: UpdateCategoryErrors
+  result: Category
+}
