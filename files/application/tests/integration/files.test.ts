@@ -46,7 +46,7 @@ it('adopts legacy file and upload rows and confirms uploads without storing sign
       await import('../../src/index.js')
     const { UploadEntityRepository } = await import('@files/persistence')
     const { FileStorage } = await import('../../src/services/file-storage.js')
-    const { MikroORM } = await import('@mikro-orm/core')
+    const { PersistenceModule } = await import('@files/persistence')
     const connection = ['-h', socket, '-U', user]
     const sql = async (query: string) =>
       (
@@ -82,11 +82,12 @@ it('adopts legacy file and upload rows and confirms uploads without storing sign
           .overrideProvider(FileStorage)
           .useValue(storage)
           .compile()
+      await PersistenceModule.migrate()
+      await PersistenceModule.migrate()
       const app = await createApp()
       const replica = await createApp()
       try {
         await Promise.all([app.init(), replica.init()])
-        await app.get(MikroORM).migrator.up()
         const uploads = app.get(UploadService)
         const repository = app.get(UploadEntityRepository)
         const read = replica.get(FileQueriesService)

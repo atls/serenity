@@ -44,7 +44,7 @@ it('preserves legacy image lists and combines portfolio and owner filters', asyn
     })
     const { ApplicationModule, PortfolioService, PortfolioQueriesService } =
       await import('../../src/index.js')
-    const { MikroORM } = await import('@mikro-orm/core')
+    const { PersistenceModule } = await import('@portfolio/persistence')
     const connection = ['-h', socket, '-U', user]
     const sql = async (query: string) =>
       (
@@ -68,11 +68,12 @@ it('preserves legacy image lists and combines portfolio and owner filters', asyn
       }
       const createApp = async () =>
         Test.createTestingModule({ imports: [ApplicationModule] }).compile()
+      await PersistenceModule.migrate()
+      await PersistenceModule.migrate()
       const app = await createApp()
       const replica = await createApp()
       try {
         await Promise.all([app.init(), replica.init()])
-        await app.get(MikroORM).migrator.up()
         const writes = app.get(PortfolioService)
         const reads = replica.get(PortfolioQueriesService)
         if (!existing) {

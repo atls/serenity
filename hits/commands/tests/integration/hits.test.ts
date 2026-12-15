@@ -44,6 +44,7 @@ it('counts distinct views under concurrency and adopts activity and counter hist
     const { CommandsModule, TrackService, TrackActivityService } =
       await import('../../src/index.js')
     const { MikroORM } = await import('@mikro-orm/core')
+    const { PersistenceModule } = await import('@hits/persistence')
     const connection = ['-h', socket, '-U', user]
     const sql = async (query: string) =>
       (
@@ -67,6 +68,8 @@ it('counts distinct views under concurrency and adopts activity and counter hist
           insert into counter (id,value,version) values ('portfolio',42,3);
           insert into activity (id,last) values ('existing','2022-01-02T03:04:05')`)
       }
+      await PersistenceModule.migrate()
+      await PersistenceModule.migrate()
       const app = await createApp()
       const replica = await createApp()
       try {
@@ -110,27 +113,27 @@ it('counts distinct views under concurrency and adopts activity and counter hist
     await verifyStorage(true)
     await run(join(bindir, 'createdb'), [...connection, database])
     await sql('create table counter (id integer primary key); insert into counter values (42)')
-    const broken = await createApp()
+    const unprepared = await createApp()
     try {
-      await assert.rejects(broken.init(), /Hits storage must use the final TypeORM primary keys/)
-      assert.equal(await sql('select id from counter'), '42')
-      assert.equal(
-        await sql("select to_regclass('activity') is null and to_regclass('view') is null"),
-        't'
-      )
-      assert.equal(await sql('select count(*) from hits_mikro_orm_migrations'), '0')
+      await unprepared.init()
+      assert.equal(await sql("select to_regclass('hits_mikro_orm_migrations') is null"), 't')
     } finally {
-      await broken.get(MikroORM).close(true)
+      await unprepared.close()
     }
+    await assert.rejects(
+      PersistenceModule.migrate(),
+      /Hits storage must use the final TypeORM primary keys/
+    )
+    assert.equal(await sql('select id from counter'), '42')
+    assert.equal(
+      await sql("select to_regclass('activity') is null and to_regclass('view') is null"),
+      't'
+    )
+    assert.equal(await sql('select count(*) from hits_mikro_orm_migrations'), '0')
     await sql('alter table counter rename to legacy_counter')
-    const retry = await createApp()
-    try {
-      await retry.init()
-      assert.equal(await sql('select count(*) from hits_mikro_orm_migrations'), '1')
-      assert.equal(await sql('select id from legacy_counter'), '42')
-    } finally {
-      await retry.close()
-    }
+    await PersistenceModule.migrate()
+    assert.equal(await sql('select count(*) from hits_mikro_orm_migrations'), '1')
+    assert.equal(await sql('select id from legacy_counter'), '42')
   } finally {
     await run(join(bindir, 'pg_ctl'), ['-D', data, '-m', 'fast', '-w', 'stop'])
   }

@@ -70,12 +70,17 @@ it('adopts populated sending storage and initializes a fresh database without re
         .overrideModule(mailerDatabaseConfig)
         .useModule(isolatedConfig)
         .compile()
+    const job = await createApp()
+    try {
+      await job.get(MikroORM).migrator.up()
+      await job.get(MikroORM).migrator.up()
+    } finally {
+      await job.close()
+    }
     const app = await createApp()
     const replica = await createApp()
     try {
       await Promise.all([app.init(), replica.init()])
-      const orm = app.get(MikroORM)
-      await orm.migrator.up()
       const repo = app.get(SendingRepository)
       if (database === 'existing')
         assert.deepEqual((await repo.findOne('11111111-1111-4111-8111-111111111111')).payload, {

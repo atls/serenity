@@ -2,6 +2,7 @@ import { NestFactory }               from '@nestjs/core'
 import { Transport }                 from '@nestjs/microservices'
 import { ExpressAdapter }            from '@nestjs/platform-express'
 
+import { DbModule }                  from '@mailer/db'
 import { ErrorReportingInterceptor } from '@serenity/error-reporting/nest'
 import { serverOptions }             from '@protos/mailer'
 import { initializeServerReporting } from '@serenity/error-reporting/server'
@@ -33,4 +34,13 @@ const bootstrap = async () => {
   await app.startAllMicroservices()
 }
 
-bootstrap()
+const mode = process.env.SERENITY_PROCESS
+if (mode !== undefined && mode !== 'serve' && mode !== 'migrate') {
+  throw new Error('SERENITY_PROCESS must be serve or migrate')
+}
+
+if (mode === 'migrate' || (mode === undefined && process.env.NODE_ENV !== 'production')) {
+  await DbModule.migrate()
+}
+
+if (mode !== 'migrate') await bootstrap()

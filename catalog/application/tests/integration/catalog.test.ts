@@ -49,6 +49,7 @@ it('preserves existing categories, versions and links, and supports writes and f
       CategoryQueriesService,
       CategoryGroupQueriesService,
     } = await import('../../src/index.js')
+    const { PersistenceModule } = await import('@catalog/persistence')
     const connection = ['-h', socket, '-U', user]
     const sql = async (query: string) =>
       (
@@ -72,6 +73,8 @@ it('preserves existing categories, versions and links, and supports writes and f
       }
       const createApp = async () =>
         Test.createTestingModule({ imports: [ApplicationModule] }).compile()
+      await PersistenceModule.migrate()
+      await PersistenceModule.migrate()
       const app = await createApp()
       const replica = await createApp()
       try {

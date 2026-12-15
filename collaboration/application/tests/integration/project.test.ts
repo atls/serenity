@@ -55,6 +55,7 @@ it('creates a project and a linked specialist reply with its discussion', async 
       SpecialistService,
       ReplyQueriesService,
     } = await import('../../src/index.js')
+    const { PersistenceModule } = await import('@collaboration/persistence')
     const events: Array<string> = []
     const createApp = async () =>
       Test.createTestingModule({ imports: [ApplicationModule] })
@@ -66,6 +67,8 @@ it('creates a project and a linked specialist reply with its discussion', async 
           },
         })
         .compile()
+    await PersistenceModule.migrate()
+    await PersistenceModule.migrate()
     const app = await createApp()
     const replica = await createApp()
     try {

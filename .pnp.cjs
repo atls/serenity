@@ -19,10 +19,6 @@ const RAW_RUNTIME_STATE =
       "reference": "workspace:backend/error-reporting"\
     },\
     {\
-      "name": "@serenity/postgres-migrations",\
-      "reference": "workspace:backend/postgres-migrations"\
-    },\
-    {\
       "name": "@catalog/application",\
       "reference": "workspace:catalog/application"\
     },\
@@ -606,7 +602,6 @@ const RAW_RUNTIME_STATE =
     ["@public-gateway/utils", ["virtual:1426fe38bd22291a24c26a0678225f0f300b82afa2f57db0b941ef0aa4d6e750ebf9771f27072932812c1bc1223ab3728479fde4a74652a45d370a923633c1fc#workspace:public-gateway/utils", "virtual:28bb86d15769d749365d43e1d87839a93a5f6567bb2a5f88d828310733f9f9c121c65bbb49a551846c7fd4e34cb2f2fd6e48c7b29c24d39b03166bad789975c6#workspace:public-gateway/utils", "virtual:d3bcb7c9140662c87a927364592608198770b259c80ac680355986faa1389d58e05c4840a45ef0f71a39e46075fe795f1aa05e8c3956438ee1c278b717584651#workspace:public-gateway/utils", "virtual:e7af606639d2b3d3462f1e75e2728f3e03e6b350fcdd18bfd807f42277d3288c72931678b3cd0e5626efc4e9b47ada0d1dc20acac0a07632309b0f6b29c154a7#workspace:public-gateway/utils", "workspace:public-gateway/utils"]],\
     ["@search/service", ["workspace:search/service"]],\
     ["@serenity/error-reporting", ["virtual:27e4f2215b0812a81e5ade907acd0473127807a716500e0320147576ba85deb7cdf13795fe12a39f387997d719981de32245be12b2a65a35c56574233702e86e#workspace:backend/error-reporting", "virtual:baf2beebd9150d0f5a8d531ee537d8496da8e4c81081a3e49588af74231ee8b90189240401fe95877b29ce15c5b148af99f78dd8e36dee0a42fa43da9651dacf#workspace:backend/error-reporting", "virtual:facf602d67d3a47a69fde649069c8ea8a55ca154f018eb70d1cffe46b142bea432e2bb2de4bc47d81d2900c54aade279ddb84c097b3372f591736a2cf077aeef#workspace:backend/error-reporting", "workspace:backend/error-reporting"]],\
-    ["@serenity/postgres-migrations", ["workspace:backend/postgres-migrations"]],\
     ["@site/catalog-fragment", ["virtual:94c4a01bebf2460edae5df77bb16641d97b7b3af8ec40e5360a30ce4055c239d9dbc60f3cde477f348a762efa46ea0e988399f968284b0d797c593bfa9c89e09#workspace:site/fragments/catalog", "virtual:c65031b4c3842d73978d29910763056136c5a4c39bf1324133a8301156524b279b1def7d009b4abe511d2d1d7ff05e6d68d40086ab422cafd7b6ba86c0774a4b#workspace:site/fragments/catalog", "virtual:fdd99aa723081aa6c94646de5997d145be3e36be4511688970cf773f3144497040a01c32fc04e73d6e766fd1e4f53d3f64a924098416d1b318cc1c9b4db95cae#workspace:site/fragments/catalog", "workspace:site/fragments/catalog"]],\
     ["@site/filters-fragment", ["virtual:7d3759aae60046ce6b2a4bc2c60bae0a05123032a9e823a3512c86eb7b1ef252aa33a952ac2c75d9c4a1ed9d83119d877d4ede5f47353100da85633546aff641#workspace:site/fragments/filters", "virtual:9b360a5c4ec307051f7450e102263f00e520e3bef7b0b9908e0b9c4745cca5246bc9b56d1aa58615aa510089895dfef01e1629f3e2ec9c9dd1bb5d507392dabf#workspace:site/fragments/filters", "workspace:site/fragments/filters"]],\
     ["@site/footer-fragment", ["virtual:0cb7184f8a460f2ac18220b1792b15f8eb11b7972750f319077685b54c649c0ae7bfb82f1d833610b91f879c886f92c88e9b23f038c81046c66f9e65270f3abf#workspace:site/fragments/footer", "virtual:9b360a5c4ec307051f7450e102263f00e520e3bef7b0b9908e0b9c4745cca5246bc9b56d1aa58615aa510089895dfef01e1629f3e2ec9c9dd1bb5d507392dabf#workspace:site/fragments/footer", "virtual:c65031b4c3842d73978d29910763056136c5a4c39bf1324133a8301156524b279b1def7d009b4abe511d2d1d7ff05e6d68d40086ab422cafd7b6ba86c0774a4b#workspace:site/fragments/footer", "workspace:site/fragments/footer"]],\
@@ -1577,7 +1572,7 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["@atls/logger", "npm:0.0.3"],\
           ["@atls/mikro-orm-logger", "virtual:f6ff8fe24cebee54748e74e7f899f8ca554577c7656a6922a8da2bfa8af7abf0420b3f7a480291e7480948e3aeea727b8807f664e862ac67871ac2dab3f7e3f2#npm:0.0.3"],\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@types/mikro-orm__core", null]\
         ],\
         "packagePeers": [\
@@ -1848,7 +1843,7 @@ const RAW_RUNTIME_STATE =
           ["@atls/logger", "npm:0.0.3"],\
           ["@atls/mikro-orm-logger", "virtual:f6ff8fe24cebee54748e74e7f899f8ca554577c7656a6922a8da2bfa8af7abf0420b3f7a480291e7480948e3aeea727b8807f664e862ac67871ac2dab3f7e3f2#npm:0.0.3"],\
           ["@atls/nestjs-mikro-orm-config", "virtual:0171653359003e55ae12cabe481a61ac0f03e4cb435801b7e5b8b8565250c856c53e7b96aaaf344d3920c5c6e52dbfaea774e00eae53119c5e4c8cfc44abb8ef#npm:1.0.0"],\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@mikro-orm/decorators", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/migrations", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/nestjs", "virtual:0171653359003e55ae12cabe481a61ac0f03e4cb435801b7e5b8b8565250c856c53e7b96aaaf344d3920c5c6e52dbfaea774e00eae53119c5e4c8cfc44abb8ef#npm:7.1.0"],\
@@ -1891,7 +1886,7 @@ const RAW_RUNTIME_STATE =
           ["@atls/logger", "npm:0.0.3"],\
           ["@atls/mikro-orm-logger", "virtual:f6ff8fe24cebee54748e74e7f899f8ca554577c7656a6922a8da2bfa8af7abf0420b3f7a480291e7480948e3aeea727b8807f664e862ac67871ac2dab3f7e3f2#npm:0.0.3"],\
           ["@atls/nestjs-mikro-orm-config", "virtual:8bbe6755d4ea59701197a8305be4c0e55d40263c567cf67124af9992151128a708fb67bafa0d8ee84aa8ee073126ca13a0d393c7b30efb6ca6b54417d0e501b7#npm:1.0.0"],\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@mikro-orm/decorators", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/migrations", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/nestjs", "virtual:8bbe6755d4ea59701197a8305be4c0e55d40263c567cf67124af9992151128a708fb67bafa0d8ee84aa8ee073126ca13a0d393c7b30efb6ca6b54417d0e501b7#npm:7.1.0"],\
@@ -1934,7 +1929,7 @@ const RAW_RUNTIME_STATE =
           ["@atls/logger", "npm:0.0.3"],\
           ["@atls/mikro-orm-logger", "virtual:f6ff8fe24cebee54748e74e7f899f8ca554577c7656a6922a8da2bfa8af7abf0420b3f7a480291e7480948e3aeea727b8807f664e862ac67871ac2dab3f7e3f2#npm:0.0.3"],\
           ["@atls/nestjs-mikro-orm-config", "virtual:dca7c14921d93eb80522464133521a1a8a99162f06fb3083c224a6e954ad112135d3ee25e090970f1e405f1924998797e22214b897ece4742675d61bd54e6eec#npm:1.0.0"],\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@mikro-orm/decorators", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/migrations", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/nestjs", "virtual:dca7c14921d93eb80522464133521a1a8a99162f06fb3083c224a6e954ad112135d3ee25e090970f1e405f1924998797e22214b897ece4742675d61bd54e6eec#npm:7.1.0"],\
@@ -1977,7 +1972,7 @@ const RAW_RUNTIME_STATE =
           ["@atls/logger", "npm:0.0.3"],\
           ["@atls/mikro-orm-logger", "virtual:f6ff8fe24cebee54748e74e7f899f8ca554577c7656a6922a8da2bfa8af7abf0420b3f7a480291e7480948e3aeea727b8807f664e862ac67871ac2dab3f7e3f2#npm:0.0.3"],\
           ["@atls/nestjs-mikro-orm-config", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:1.0.0"],\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@mikro-orm/decorators", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/migrations", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/nestjs", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.1.0"],\
@@ -2020,7 +2015,7 @@ const RAW_RUNTIME_STATE =
           ["@atls/logger", "npm:0.0.3"],\
           ["@atls/mikro-orm-logger", "virtual:f6ff8fe24cebee54748e74e7f899f8ca554577c7656a6922a8da2bfa8af7abf0420b3f7a480291e7480948e3aeea727b8807f664e862ac67871ac2dab3f7e3f2#npm:0.0.3"],\
           ["@atls/nestjs-mikro-orm-config", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:1.0.0"],\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@mikro-orm/decorators", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/migrations", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/nestjs", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:7.1.0"],\
@@ -4852,7 +4847,7 @@ const RAW_RUNTIME_STATE =
           ["@catalog/application", "workspace:catalog/application"],\
           ["@catalog/domain", "workspace:catalog/domain"],\
           ["@catalog/persistence", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#workspace:catalog/persistence"],\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@mikro-orm/postgresql", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@nestjs/common", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:11.1.27"],\
           ["@nestjs/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:11.1.27"],\
@@ -4881,14 +4876,13 @@ const RAW_RUNTIME_STATE =
           ["@atls/nestjs-mikro-orm-config", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:1.0.0"],\
           ["@catalog/domain", "workspace:catalog/domain"],\
           ["@catalog/persistence", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#workspace:catalog/persistence"],\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@mikro-orm/decorators", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/migrations", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/nestjs", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.1.0"],\
           ["@mikro-orm/postgresql", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@nestjs/common", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:11.1.27"],\
           ["@nestjs/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:11.1.27"],\
-          ["@serenity/postgres-migrations", "workspace:backend/postgres-migrations"],\
           ["@types/class-validator", null],\
           ["@types/node", "npm:24.19.4"],\
           ["class-validator", "npm:0.15.1"],\
@@ -4908,14 +4902,13 @@ const RAW_RUNTIME_STATE =
           ["@atls/nestjs-mikro-orm-config", "virtual:dca7c14921d93eb80522464133521a1a8a99162f06fb3083c224a6e954ad112135d3ee25e090970f1e405f1924998797e22214b897ece4742675d61bd54e6eec#npm:1.0.0"],\
           ["@catalog/domain", "workspace:catalog/domain"],\
           ["@catalog/persistence", "workspace:catalog/persistence"],\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@mikro-orm/decorators", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/migrations", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/nestjs", "virtual:dca7c14921d93eb80522464133521a1a8a99162f06fb3083c224a6e954ad112135d3ee25e090970f1e405f1924998797e22214b897ece4742675d61bd54e6eec#npm:7.1.0"],\
           ["@mikro-orm/postgresql", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@nestjs/common", "virtual:869314e8d05137b1c09f67bd7cea4e02221ab18462c4879f678bd1f7cec1d1cc731c780ab1fa09ee8eba43405170789477016a1eb240ac4721bd9425ea9dcf5b#npm:11.1.27"],\
           ["@nestjs/core", "virtual:dca7c14921d93eb80522464133521a1a8a99162f06fb3083c224a6e954ad112135d3ee25e090970f1e405f1924998797e22214b897ece4742675d61bd54e6eec#npm:11.1.27"],\
-          ["@serenity/postgres-migrations", "workspace:backend/postgres-migrations"],\
           ["@types/node", "npm:24.19.4"],\
           ["reflect-metadata", "npm:0.2.2"],\
           ["rxjs", "npm:7.8.2"],\
@@ -4972,7 +4965,7 @@ const RAW_RUNTIME_STATE =
           ["@collaboration/persistence", "virtual:0643f1f56d3caf61a7c371a126e2f5af1cce49e0630df0d8051dc72672c88f7465b17570acece60905df363908cf33e738e44796d48f4a98932a7b25a72392cb#workspace:collaboration/persistence"],\
           ["@grpc/grpc-js", "npm:1.14.7"],\
           ["@grpc/proto-loader", "npm:0.8.1"],\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@nestjs/common", "virtual:9f112c79619893bf2a49e1c33cff5373ffbb876859c2638b1a14dd3127def4f48637cee97263924db1db0cf98a69abe3320dbc8bff4dfafb55d5f5d242d3e350#npm:11.1.27"],\
           ["@nestjs/core", "virtual:0643f1f56d3caf61a7c371a126e2f5af1cce49e0630df0d8051dc72672c88f7465b17570acece60905df363908cf33e738e44796d48f4a98932a7b25a72392cb#npm:11.1.27"],\
           ["@nestjs/microservices", "virtual:0643f1f56d3caf61a7c371a126e2f5af1cce49e0630df0d8051dc72672c88f7465b17570acece60905df363908cf33e738e44796d48f4a98932a7b25a72392cb#npm:11.1.27"],\
@@ -5004,7 +4997,7 @@ const RAW_RUNTIME_STATE =
           ["@collaboration/persistence", "virtual:38e0748160cacd0d747758d9750598c79d4ac1e03602d24ed851973cdfa722702c9fe14791c1d6ef4ca53f875c19229da4df10c6aaa5b48c40d0b01515a48893#workspace:collaboration/persistence"],\
           ["@grpc/grpc-js", "npm:1.14.7"],\
           ["@grpc/proto-loader", "npm:0.8.1"],\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@nestjs/common", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:11.1.27"],\
           ["@nestjs/core", "virtual:38e0748160cacd0d747758d9750598c79d4ac1e03602d24ed851973cdfa722702c9fe14791c1d6ef4ca53f875c19229da4df10c6aaa5b48c40d0b01515a48893#npm:11.1.27"],\
           ["@nestjs/microservices", "virtual:38e0748160cacd0d747758d9750598c79d4ac1e03602d24ed851973cdfa722702c9fe14791c1d6ef4ca53f875c19229da4df10c6aaa5b48c40d0b01515a48893#npm:11.1.27"],\
@@ -5074,7 +5067,7 @@ const RAW_RUNTIME_STATE =
           ["@atls/nestjs-mikro-orm-config", "virtual:8bbe6755d4ea59701197a8305be4c0e55d40263c567cf67124af9992151128a708fb67bafa0d8ee84aa8ee073126ca13a0d393c7b30efb6ca6b54417d0e501b7#npm:1.0.0"],\
           ["@collaboration/domain", "virtual:0643f1f56d3caf61a7c371a126e2f5af1cce49e0630df0d8051dc72672c88f7465b17570acece60905df363908cf33e738e44796d48f4a98932a7b25a72392cb#workspace:collaboration/domain"],\
           ["@collaboration/persistence", "virtual:0643f1f56d3caf61a7c371a126e2f5af1cce49e0630df0d8051dc72672c88f7465b17570acece60905df363908cf33e738e44796d48f4a98932a7b25a72392cb#workspace:collaboration/persistence"],\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@mikro-orm/decorators", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/migrations", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/nestjs", "virtual:8bbe6755d4ea59701197a8305be4c0e55d40263c567cf67124af9992151128a708fb67bafa0d8ee84aa8ee073126ca13a0d393c7b30efb6ca6b54417d0e501b7#npm:7.1.0"],\
@@ -5082,7 +5075,6 @@ const RAW_RUNTIME_STATE =
           ["@nestjs/common", "virtual:9f112c79619893bf2a49e1c33cff5373ffbb876859c2638b1a14dd3127def4f48637cee97263924db1db0cf98a69abe3320dbc8bff4dfafb55d5f5d242d3e350#npm:11.1.27"],\
           ["@nestjs/core", "virtual:0643f1f56d3caf61a7c371a126e2f5af1cce49e0630df0d8051dc72672c88f7465b17570acece60905df363908cf33e738e44796d48f4a98932a7b25a72392cb#npm:11.1.27"],\
           ["@nestjs/microservices", "virtual:0643f1f56d3caf61a7c371a126e2f5af1cce49e0630df0d8051dc72672c88f7465b17570acece60905df363908cf33e738e44796d48f4a98932a7b25a72392cb#npm:11.1.27"],\
-          ["@serenity/postgres-migrations", "workspace:backend/postgres-migrations"],\
           ["@types/class-validator", null],\
           ["@types/nestjs__common", null],\
           ["@types/nestjs__core", null],\
@@ -5113,7 +5105,7 @@ const RAW_RUNTIME_STATE =
           ["@atls/nestjs-mikro-orm-config", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:1.0.0"],\
           ["@collaboration/domain", "virtual:38e0748160cacd0d747758d9750598c79d4ac1e03602d24ed851973cdfa722702c9fe14791c1d6ef4ca53f875c19229da4df10c6aaa5b48c40d0b01515a48893#workspace:collaboration/domain"],\
           ["@collaboration/persistence", "virtual:38e0748160cacd0d747758d9750598c79d4ac1e03602d24ed851973cdfa722702c9fe14791c1d6ef4ca53f875c19229da4df10c6aaa5b48c40d0b01515a48893#workspace:collaboration/persistence"],\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@mikro-orm/decorators", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/migrations", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/nestjs", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:7.1.0"],\
@@ -5121,7 +5113,6 @@ const RAW_RUNTIME_STATE =
           ["@nestjs/common", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:11.1.27"],\
           ["@nestjs/core", "virtual:38e0748160cacd0d747758d9750598c79d4ac1e03602d24ed851973cdfa722702c9fe14791c1d6ef4ca53f875c19229da4df10c6aaa5b48c40d0b01515a48893#npm:11.1.27"],\
           ["@nestjs/microservices", "virtual:38e0748160cacd0d747758d9750598c79d4ac1e03602d24ed851973cdfa722702c9fe14791c1d6ef4ca53f875c19229da4df10c6aaa5b48c40d0b01515a48893#npm:11.1.27"],\
-          ["@serenity/postgres-migrations", "workspace:backend/postgres-migrations"],\
           ["@types/class-validator", null],\
           ["@types/nestjs__common", null],\
           ["@types/nestjs__core", null],\
@@ -5152,7 +5143,7 @@ const RAW_RUNTIME_STATE =
           ["@atls/nestjs-mikro-orm-config", "virtual:0171653359003e55ae12cabe481a61ac0f03e4cb435801b7e5b8b8565250c856c53e7b96aaaf344d3920c5c6e52dbfaea774e00eae53119c5e4c8cfc44abb8ef#npm:1.0.0"],\
           ["@collaboration/domain", "virtual:0171653359003e55ae12cabe481a61ac0f03e4cb435801b7e5b8b8565250c856c53e7b96aaaf344d3920c5c6e52dbfaea774e00eae53119c5e4c8cfc44abb8ef#workspace:collaboration/domain"],\
           ["@collaboration/persistence", "workspace:collaboration/persistence"],\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@mikro-orm/decorators", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/migrations", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/nestjs", "virtual:0171653359003e55ae12cabe481a61ac0f03e4cb435801b7e5b8b8565250c856c53e7b96aaaf344d3920c5c6e52dbfaea774e00eae53119c5e4c8cfc44abb8ef#npm:7.1.0"],\
@@ -5160,7 +5151,6 @@ const RAW_RUNTIME_STATE =
           ["@nestjs/common", "virtual:869314e8d05137b1c09f67bd7cea4e02221ab18462c4879f678bd1f7cec1d1cc731c780ab1fa09ee8eba43405170789477016a1eb240ac4721bd9425ea9dcf5b#npm:11.1.27"],\
           ["@nestjs/core", "virtual:0171653359003e55ae12cabe481a61ac0f03e4cb435801b7e5b8b8565250c856c53e7b96aaaf344d3920c5c6e52dbfaea774e00eae53119c5e4c8cfc44abb8ef#npm:11.1.27"],\
           ["@nestjs/microservices", "virtual:0171653359003e55ae12cabe481a61ac0f03e4cb435801b7e5b8b8565250c856c53e7b96aaaf344d3920c5c6e52dbfaea774e00eae53119c5e4c8cfc44abb8ef#npm:11.1.27"],\
-          ["@serenity/postgres-migrations", "workspace:backend/postgres-migrations"],\
           ["@types/node", "npm:24.19.4"],\
           ["amqp-connection-manager", "virtual:38e0748160cacd0d747758d9750598c79d4ac1e03602d24ed851973cdfa722702c9fe14791c1d6ef4ca53f875c19229da4df10c6aaa5b48c40d0b01515a48893#npm:5.0.1"],\
           ["amqplib", "npm:0.9.1"],\
@@ -6135,7 +6125,7 @@ const RAW_RUNTIME_STATE =
           ["@files/application", "workspace:files/application"],\
           ["@files/domain", "workspace:files/domain"],\
           ["@files/persistence", "virtual:f9a67ca1ca045e3a9d47f4f7bac18688768f16b8f58ec891090f2db40b1c04ae5431982b316f35793f1058c15332f4ce381fac5a0770d6fbce60af3b3405f01b#workspace:files/persistence"],\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@nestjs/common", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:11.1.27"],\
           ["@nestjs/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:11.1.27"],\
           ["@nestjs/testing", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:11.1.27"],\
@@ -6163,14 +6153,13 @@ const RAW_RUNTIME_STATE =
           ["@atls/nestjs-mikro-orm-config", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:1.0.0"],\
           ["@files/domain", "workspace:files/domain"],\
           ["@files/persistence", "virtual:f9a67ca1ca045e3a9d47f4f7bac18688768f16b8f58ec891090f2db40b1c04ae5431982b316f35793f1058c15332f4ce381fac5a0770d6fbce60af3b3405f01b#workspace:files/persistence"],\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@mikro-orm/decorators", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/migrations", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/nestjs", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.1.0"],\
           ["@mikro-orm/postgresql", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@nestjs/common", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:11.1.27"],\
           ["@nestjs/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:11.1.27"],\
-          ["@serenity/postgres-migrations", "workspace:backend/postgres-migrations"],\
           ["@types/class-validator", null],\
           ["@types/node", "npm:24.19.4"],\
           ["class-validator", "npm:0.15.1"],\
@@ -6190,14 +6179,13 @@ const RAW_RUNTIME_STATE =
           ["@atls/nestjs-mikro-orm-config", "virtual:dca7c14921d93eb80522464133521a1a8a99162f06fb3083c224a6e954ad112135d3ee25e090970f1e405f1924998797e22214b897ece4742675d61bd54e6eec#npm:1.0.0"],\
           ["@files/domain", "workspace:files/domain"],\
           ["@files/persistence", "workspace:files/persistence"],\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@mikro-orm/decorators", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/migrations", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/nestjs", "virtual:dca7c14921d93eb80522464133521a1a8a99162f06fb3083c224a6e954ad112135d3ee25e090970f1e405f1924998797e22214b897ece4742675d61bd54e6eec#npm:7.1.0"],\
           ["@mikro-orm/postgresql", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@nestjs/common", "virtual:869314e8d05137b1c09f67bd7cea4e02221ab18462c4879f678bd1f7cec1d1cc731c780ab1fa09ee8eba43405170789477016a1eb240ac4721bd9425ea9dcf5b#npm:11.1.27"],\
           ["@nestjs/core", "virtual:dca7c14921d93eb80522464133521a1a8a99162f06fb3083c224a6e954ad112135d3ee25e090970f1e405f1924998797e22214b897ece4742675d61bd54e6eec#npm:11.1.27"],\
-          ["@serenity/postgres-migrations", "workspace:backend/postgres-migrations"],\
           ["@types/node", "npm:24.19.4"],\
           ["reflect-metadata", "npm:0.2.2"],\
           ["rxjs", "npm:7.8.2"],\
@@ -6854,7 +6842,7 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["@hits/commands", "workspace:hits/commands"],\
           ["@hits/persistence", "workspace:hits/persistence"],\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@mikro-orm/postgresql", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@nestjs/common", "virtual:869314e8d05137b1c09f67bd7cea4e02221ab18462c4879f678bd1f7cec1d1cc731c780ab1fa09ee8eba43405170789477016a1eb240ac4721bd9425ea9dcf5b#npm:11.1.27"],\
           ["@nestjs/core", "virtual:dca7c14921d93eb80522464133521a1a8a99162f06fb3083c224a6e954ad112135d3ee25e090970f1e405f1924998797e22214b897ece4742675d61bd54e6eec#npm:11.1.27"],\
@@ -6871,14 +6859,13 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["@atls/nestjs-mikro-orm-config", "virtual:dca7c14921d93eb80522464133521a1a8a99162f06fb3083c224a6e954ad112135d3ee25e090970f1e405f1924998797e22214b897ece4742675d61bd54e6eec#npm:1.0.0"],\
           ["@hits/persistence", "workspace:hits/persistence"],\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@mikro-orm/decorators", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/migrations", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/nestjs", "virtual:dca7c14921d93eb80522464133521a1a8a99162f06fb3083c224a6e954ad112135d3ee25e090970f1e405f1924998797e22214b897ece4742675d61bd54e6eec#npm:7.1.0"],\
           ["@mikro-orm/postgresql", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@nestjs/common", "virtual:869314e8d05137b1c09f67bd7cea4e02221ab18462c4879f678bd1f7cec1d1cc731c780ab1fa09ee8eba43405170789477016a1eb240ac4721bd9425ea9dcf5b#npm:11.1.27"],\
           ["@nestjs/core", "virtual:dca7c14921d93eb80522464133521a1a8a99162f06fb3083c224a6e954ad112135d3ee25e090970f1e405f1924998797e22214b897ece4742675d61bd54e6eec#npm:11.1.27"],\
-          ["@serenity/postgres-migrations", "workspace:backend/postgres-migrations"],\
           ["@types/node", "npm:24.19.4"],\
           ["reflect-metadata", "npm:0.2.2"],\
           ["rxjs", "npm:7.8.2"],\
@@ -6893,7 +6880,7 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["@hits/persistence", "workspace:hits/persistence"],\
           ["@hits/queries", "workspace:hits/queries"],\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@nestjs/common", "virtual:869314e8d05137b1c09f67bd7cea4e02221ab18462c4879f678bd1f7cec1d1cc731c780ab1fa09ee8eba43405170789477016a1eb240ac4721bd9425ea9dcf5b#npm:11.1.27"],\
           ["@nestjs/core", "virtual:dca7c14921d93eb80522464133521a1a8a99162f06fb3083c224a6e954ad112135d3ee25e090970f1e405f1924998797e22214b897ece4742675d61bd54e6eec#npm:11.1.27"],\
           ["reflect-metadata", "npm:0.2.2"],\
@@ -8796,7 +8783,7 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["@atls/nestjs-mikro-orm-config", "virtual:dca7c14921d93eb80522464133521a1a8a99162f06fb3083c224a6e954ad112135d3ee25e090970f1e405f1924998797e22214b897ece4742675d61bd54e6eec#npm:1.0.0"],\
           ["@mailer/db", "workspace:mailer/db"],\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@mikro-orm/decorators", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/migrations", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/nestjs", "virtual:dca7c14921d93eb80522464133521a1a8a99162f06fb3083c224a6e954ad112135d3ee25e090970f1e405f1924998797e22214b897ece4742675d61bd54e6eec#npm:7.1.0"],\
@@ -8804,7 +8791,6 @@ const RAW_RUNTIME_STATE =
           ["@nestjs/common", "virtual:869314e8d05137b1c09f67bd7cea4e02221ab18462c4879f678bd1f7cec1d1cc731c780ab1fa09ee8eba43405170789477016a1eb240ac4721bd9425ea9dcf5b#npm:11.1.27"],\
           ["@nestjs/core", "virtual:dca7c14921d93eb80522464133521a1a8a99162f06fb3083c224a6e954ad112135d3ee25e090970f1e405f1924998797e22214b897ece4742675d61bd54e6eec#npm:11.1.27"],\
           ["@nestjs/testing", "virtual:c881593b47cdb0049a4ebc4227e48879f29b48331b12dd194c80f3ef2cc35737063c4e829aff7b6f831c8c11f15dd829447fe76c6d26531e76614384740df7cf#npm:11.1.27"],\
-          ["@serenity/postgres-migrations", "workspace:backend/postgres-migrations"],\
           ["@types/node", "npm:24.19.4"],\
           ["reflect-metadata", "npm:0.2.2"],\
           ["rxjs", "npm:7.8.2"],\
@@ -8882,10 +8868,10 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13", {\
-        "packageLocation": "./.yarn/__virtual__/@mikro-orm-core-virtual-a2418b05f6/2/.yarn/berry/cache/@mikro-orm-core-npm-7.2.13-9ede5fa41b-10.zip/node_modules/@mikro-orm/core/",\
+      ["virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13", {\
+        "packageLocation": "./.yarn/__virtual__/@mikro-orm-core-virtual-f100f3637c/2/.yarn/berry/cache/@mikro-orm-core-npm-7.2.13-9ede5fa41b-10.zip/node_modules/@mikro-orm/core/",\
         "packageDependencies": [\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@types/dataloader", null],\
           ["dataloader", null],\
           ["tinyglobby", "npm:0.2.17"]\
@@ -8908,7 +8894,7 @@ const RAW_RUNTIME_STATE =
       ["virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13", {\
         "packageLocation": "./.yarn/__virtual__/@mikro-orm-decorators-virtual-73089aeabb/2/.yarn/berry/cache/@mikro-orm-decorators-npm-7.2.13-d56673d862-10.zip/node_modules/@mikro-orm/decorators/",\
         "packageDependencies": [\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@mikro-orm/decorators", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@types/mikro-orm__core", null],\
           ["@types/reflect-metadata", null],\
@@ -8934,7 +8920,7 @@ const RAW_RUNTIME_STATE =
       ["virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13", {\
         "packageLocation": "./.yarn/__virtual__/@mikro-orm-migrations-virtual-6c267e9db3/2/.yarn/berry/cache/@mikro-orm-migrations-npm-7.2.13-24c82db266-10.zip/node_modules/@mikro-orm/migrations/",\
         "packageDependencies": [\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@mikro-orm/migrations", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/sql", "virtual:6c267e9db3ed390fd18a0576a79b92b3b850389d79f9d4e9356769c96151ac496c216bf6da0585c42925fed9d59a6c5fe17f46e33ec08f4fd340ded368f2c26c#npm:7.2.13"],\
           ["@types/mikro-orm__core", null]\
@@ -8957,7 +8943,7 @@ const RAW_RUNTIME_STATE =
       ["virtual:0171653359003e55ae12cabe481a61ac0f03e4cb435801b7e5b8b8565250c856c53e7b96aaaf344d3920c5c6e52dbfaea774e00eae53119c5e4c8cfc44abb8ef#npm:7.1.0", {\
         "packageLocation": "./.yarn/__virtual__/@mikro-orm-nestjs-virtual-6bbfe4ae9d/2/.yarn/berry/cache/@mikro-orm-nestjs-npm-7.1.0-95063da050-10.zip/node_modules/@mikro-orm/nestjs/",\
         "packageDependencies": [\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@mikro-orm/nestjs", "virtual:0171653359003e55ae12cabe481a61ac0f03e4cb435801b7e5b8b8565250c856c53e7b96aaaf344d3920c5c6e52dbfaea774e00eae53119c5e4c8cfc44abb8ef#npm:7.1.0"],\
           ["@nestjs/common", "virtual:869314e8d05137b1c09f67bd7cea4e02221ab18462c4879f678bd1f7cec1d1cc731c780ab1fa09ee8eba43405170789477016a1eb240ac4721bd9425ea9dcf5b#npm:11.1.27"],\
           ["@nestjs/core", "virtual:0171653359003e55ae12cabe481a61ac0f03e4cb435801b7e5b8b8565250c856c53e7b96aaaf344d3920c5c6e52dbfaea774e00eae53119c5e4c8cfc44abb8ef#npm:11.1.27"],\
@@ -8982,7 +8968,7 @@ const RAW_RUNTIME_STATE =
       ["virtual:8bbe6755d4ea59701197a8305be4c0e55d40263c567cf67124af9992151128a708fb67bafa0d8ee84aa8ee073126ca13a0d393c7b30efb6ca6b54417d0e501b7#npm:7.1.0", {\
         "packageLocation": "./.yarn/__virtual__/@mikro-orm-nestjs-virtual-1f1d00b651/2/.yarn/berry/cache/@mikro-orm-nestjs-npm-7.1.0-95063da050-10.zip/node_modules/@mikro-orm/nestjs/",\
         "packageDependencies": [\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@mikro-orm/nestjs", "virtual:8bbe6755d4ea59701197a8305be4c0e55d40263c567cf67124af9992151128a708fb67bafa0d8ee84aa8ee073126ca13a0d393c7b30efb6ca6b54417d0e501b7#npm:7.1.0"],\
           ["@nestjs/common", "virtual:9f112c79619893bf2a49e1c33cff5373ffbb876859c2638b1a14dd3127def4f48637cee97263924db1db0cf98a69abe3320dbc8bff4dfafb55d5f5d242d3e350#npm:11.1.27"],\
           ["@nestjs/core", "virtual:0643f1f56d3caf61a7c371a126e2f5af1cce49e0630df0d8051dc72672c88f7465b17570acece60905df363908cf33e738e44796d48f4a98932a7b25a72392cb#npm:11.1.27"],\
@@ -9007,7 +8993,7 @@ const RAW_RUNTIME_STATE =
       ["virtual:dca7c14921d93eb80522464133521a1a8a99162f06fb3083c224a6e954ad112135d3ee25e090970f1e405f1924998797e22214b897ece4742675d61bd54e6eec#npm:7.1.0", {\
         "packageLocation": "./.yarn/__virtual__/@mikro-orm-nestjs-virtual-534838708e/2/.yarn/berry/cache/@mikro-orm-nestjs-npm-7.1.0-95063da050-10.zip/node_modules/@mikro-orm/nestjs/",\
         "packageDependencies": [\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@mikro-orm/nestjs", "virtual:dca7c14921d93eb80522464133521a1a8a99162f06fb3083c224a6e954ad112135d3ee25e090970f1e405f1924998797e22214b897ece4742675d61bd54e6eec#npm:7.1.0"],\
           ["@nestjs/common", "virtual:869314e8d05137b1c09f67bd7cea4e02221ab18462c4879f678bd1f7cec1d1cc731c780ab1fa09ee8eba43405170789477016a1eb240ac4721bd9425ea9dcf5b#npm:11.1.27"],\
           ["@nestjs/core", "virtual:dca7c14921d93eb80522464133521a1a8a99162f06fb3083c224a6e954ad112135d3ee25e090970f1e405f1924998797e22214b897ece4742675d61bd54e6eec#npm:11.1.27"],\
@@ -9032,7 +9018,7 @@ const RAW_RUNTIME_STATE =
       ["virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.1.0", {\
         "packageLocation": "./.yarn/__virtual__/@mikro-orm-nestjs-virtual-f8642537e4/2/.yarn/berry/cache/@mikro-orm-nestjs-npm-7.1.0-95063da050-10.zip/node_modules/@mikro-orm/nestjs/",\
         "packageDependencies": [\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@mikro-orm/nestjs", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.1.0"],\
           ["@nestjs/common", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:11.1.27"],\
           ["@nestjs/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:11.1.27"],\
@@ -9057,7 +9043,7 @@ const RAW_RUNTIME_STATE =
       ["virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:7.1.0", {\
         "packageLocation": "./.yarn/__virtual__/@mikro-orm-nestjs-virtual-dd8e4c0ed4/2/.yarn/berry/cache/@mikro-orm-nestjs-npm-7.1.0-95063da050-10.zip/node_modules/@mikro-orm/nestjs/",\
         "packageDependencies": [\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@mikro-orm/nestjs", "virtual:f6d44ed4cc5c255d0a98dc5972197217279a99f7a95c9342870b243a6e0a1c868757a03a59d62e718ab5ebd670d312a43c652149711e52469ebac5d5edd9e56a#npm:7.1.0"],\
           ["@nestjs/common", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:11.1.27"],\
           ["@nestjs/core", "virtual:38e0748160cacd0d747758d9750598c79d4ac1e03602d24ed851973cdfa722702c9fe14791c1d6ef4ca53f875c19229da4df10c6aaa5b48c40d0b01515a48893#npm:11.1.27"],\
@@ -9091,7 +9077,7 @@ const RAW_RUNTIME_STATE =
       ["virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13", {\
         "packageLocation": "./.yarn/__virtual__/@mikro-orm-postgresql-virtual-f51143649c/2/.yarn/berry/cache/@mikro-orm-postgresql-npm-7.2.13-046f77cdff-10.zip/node_modules/@mikro-orm/postgresql/",\
         "packageDependencies": [\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@mikro-orm/postgresql", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@mikro-orm/sql", "virtual:6c267e9db3ed390fd18a0576a79b92b3b850389d79f9d4e9356769c96151ac496c216bf6da0585c42925fed9d59a6c5fe17f46e33ec08f4fd340ded368f2c26c#npm:7.2.13"],\
           ["@types/mikro-orm__core", null],\
@@ -9122,7 +9108,7 @@ const RAW_RUNTIME_STATE =
       ["virtual:6c267e9db3ed390fd18a0576a79b92b3b850389d79f9d4e9356769c96151ac496c216bf6da0585c42925fed9d59a6c5fe17f46e33ec08f4fd340ded368f2c26c#npm:7.2.13", {\
         "packageLocation": "./.yarn/__virtual__/@mikro-orm-sql-virtual-f01a126032/2/.yarn/berry/cache/@mikro-orm-sql-npm-7.2.13-e603441e8f-10.zip/node_modules/@mikro-orm/sql/",\
         "packageDependencies": [\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@mikro-orm/sql", "virtual:6c267e9db3ed390fd18a0576a79b92b3b850389d79f9d4e9356769c96151ac496c216bf6da0585c42925fed9d59a6c5fe17f46e33ec08f4fd340ded368f2c26c#npm:7.2.13"],\
           ["@types/mikro-orm__core", null],\
           ["kysely", "npm:0.29.9"]\
@@ -15861,7 +15847,7 @@ const RAW_RUNTIME_STATE =
       ["workspace:portfolio/application", {\
         "packageLocation": "./portfolio/application/",\
         "packageDependencies": [\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@nestjs/common", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:11.1.27"],\
           ["@nestjs/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:11.1.27"],\
           ["@nestjs/testing", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:11.1.27"],\
@@ -15891,7 +15877,7 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "./.yarn/__virtual__/@portfolio-persistence-virtual-d8f5df64b8/1/portfolio/persistence/",\
         "packageDependencies": [\
           ["@atls/nestjs-mikro-orm-config", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:1.0.0"],\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@mikro-orm/decorators", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/migrations", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/nestjs", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.1.0"],\
@@ -15900,7 +15886,6 @@ const RAW_RUNTIME_STATE =
           ["@nestjs/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:11.1.27"],\
           ["@portfolio/domain", "workspace:portfolio/domain"],\
           ["@portfolio/persistence", "virtual:efa9898c2f5fdde5667f4c0220041ee0d00c2ea7f0491c7eab50dc53eba8a982f559441e7a33d423954cabec78a2c2a36c350f9222a0c3e78913605ebe661b48#workspace:portfolio/persistence"],\
-          ["@serenity/postgres-migrations", "workspace:backend/postgres-migrations"],\
           ["@types/class-validator", null],\
           ["@types/node", "npm:24.19.4"],\
           ["class-validator", "npm:0.15.1"],\
@@ -15918,7 +15903,7 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "./portfolio/persistence/",\
         "packageDependencies": [\
           ["@atls/nestjs-mikro-orm-config", "virtual:dca7c14921d93eb80522464133521a1a8a99162f06fb3083c224a6e954ad112135d3ee25e090970f1e405f1924998797e22214b897ece4742675d61bd54e6eec#npm:1.0.0"],\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
+          ["@mikro-orm/core", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:7.2.13"],\
           ["@mikro-orm/decorators", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/migrations", "virtual:eb79e9ee9f9f768ad974c46be57bf87615ee256365565cd70b6cbe3411f6273b52052dc8cd41da9c50d562fa7ce86198e201d419b6e40d81d1888ae46890525c#npm:7.2.13"],\
           ["@mikro-orm/nestjs", "virtual:dca7c14921d93eb80522464133521a1a8a99162f06fb3083c224a6e954ad112135d3ee25e090970f1e405f1924998797e22214b897ece4742675d61bd54e6eec#npm:7.1.0"],\
@@ -15927,7 +15912,6 @@ const RAW_RUNTIME_STATE =
           ["@nestjs/core", "virtual:dca7c14921d93eb80522464133521a1a8a99162f06fb3083c224a6e954ad112135d3ee25e090970f1e405f1924998797e22214b897ece4742675d61bd54e6eec#npm:11.1.27"],\
           ["@portfolio/domain", "workspace:portfolio/domain"],\
           ["@portfolio/persistence", "workspace:portfolio/persistence"],\
-          ["@serenity/postgres-migrations", "workspace:backend/postgres-migrations"],\
           ["@types/node", "npm:24.19.4"],\
           ["reflect-metadata", "npm:0.2.2"],\
           ["rxjs", "npm:7.8.2"],\
@@ -20562,16 +20546,6 @@ const RAW_RUNTIME_STATE =
           ["@serenity/error-reporting", "workspace:backend/error-reporting"],\
           ["reflect-metadata", "npm:0.2.2"],\
           ["rxjs", "npm:7.8.2"]\
-        ],\
-        "linkType": "SOFT"\
-      }]\
-    ]],\
-    ["@serenity/postgres-migrations", [\
-      ["workspace:backend/postgres-migrations", {\
-        "packageLocation": "./backend/postgres-migrations/",\
-        "packageDependencies": [\
-          ["@mikro-orm/core", "virtual:70741a7104a61140030a75366a2190640c5fef8707da3f0fc94e2ce5f1340843c73b0fbd0daedc7cf9d923cbe6aa3c78d626300a992d8f8c0c35d4a5393331d3#npm:7.2.13"],\
-          ["@serenity/postgres-migrations", "workspace:backend/postgres-migrations"]\
         ],\
         "linkType": "SOFT"\
       }]\

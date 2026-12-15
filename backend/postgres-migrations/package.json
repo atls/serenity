@@ -1,9 +1,0 @@
-{
-  "name": "@serenity/postgres-migrations",
-  "private": true,
-  "type": "module",
-  "exports": "./src/migrate.ts",
-  "devDependencies": {
-    "@mikro-orm/core": "7.2.13"
-  }
-}
