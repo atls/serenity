@@ -13,7 +13,7 @@ export interface CategoryGroup extends Category {
 }
 
 export const query: TypedDocumentNode<{ categoryGroups?: { rows: Array<CategoryGroup> } }> = gql`
-  query Categorys {
+  query FilterCategories {
     categoryGroups {
       rows {
         id

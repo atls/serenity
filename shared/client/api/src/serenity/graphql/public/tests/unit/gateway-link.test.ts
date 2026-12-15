@@ -5,8 +5,8 @@ import { ApolloClient }            from '@apollo/client'
 import { InMemoryCache }           from '@apollo/client'
 import { gql }                     from '@apollo/client'
 
-import { createGatewayLink }       from '../gateway-link.js'
-import { resolveServerGatewayUrl } from '../gateway-link.js'
+import { createGatewayLink }       from '../../gateway-link.js'
+import { resolveServerGatewayUrl } from '../../gateway-link.js'
 
 it('uses the internal gateway listener for relative public routes during SSR', () => {
   assert.equal(resolveServerGatewayUrl('/graphql'), 'http://public-gateway:3000/')

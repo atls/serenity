@@ -25,6 +25,7 @@
     "@formatjs/intl-relativetimeformat": "4.4.3",
     "@nestjs/common": "11.1.27",
     "@nestjs/core": "11.1.27",
+    "@serenity/api": "workspace:*",
     "@serenity/error-reporting": "workspace:*",
     "@site/index-page": "0.0.1",
     "@site/projects-detail-page": "0.0.1",

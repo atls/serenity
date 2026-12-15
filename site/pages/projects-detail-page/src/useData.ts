@@ -58,7 +58,7 @@ export const queryProjects: TypedDocumentNode<{ projects?: { rows: Array<Project
 `
 
 export const queryReplies: TypedDocumentNode<{ me?: ReplyDetails | null }> = gql`
-  query Me($projectId: ID) {
+  query ProjectReplies($projectId: ID) {
     me {
       profile {
         type

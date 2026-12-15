@@ -10,12 +10,90 @@ import { ApolloLink }             from '@apollo/client'
 import { InMemoryCache }          from '@apollo/client'
 import { Observable }             from '@apollo/client'
 import { ApolloProvider }         from '@apollo/client/react'
+import { gql }                    from '@apollo/client'
 import { act }                    from '@testing-library/react'
 import { renderHook }             from '@testing-library/react'
 import { waitFor }                from '@testing-library/react'
 import React                      from 'react'
 
 import { useCreate }              from '../useCreate.js'
+
+it('refreshes the active profile, discussions, replies and project after accepting an offer', async (t) => {
+  const requests: Array<string> = []
+  const client = new ApolloClient({
+    cache: new InMemoryCache(),
+    link: new ApolloLink(
+      (operation) =>
+        new Observable((observer) => {
+          requests.push(operation.operationName ?? '')
+          const data =
+            operation.operationName === 'ConfirmProjectReply'
+              ? { confirmProjectReply: { result: { id: 'reply-1', status: 'accepted' } } }
+              : { __typename: 'Query' }
+          observer.next({ data })
+          observer.complete()
+        })
+    ),
+  })
+  t.after(() => {
+    client.stop()
+  })
+  const queries = [
+    gql`
+      query Me {
+        __typename
+      }
+    `,
+    gql`
+      query ChatDiscussions {
+        __typename
+      }
+    `,
+    gql`
+      query ProjectReplies {
+        __typename
+      }
+    `,
+    gql`
+      query Projects {
+        __typename
+      }
+    `,
+    gql`
+      query Categories {
+        __typename
+      }
+    `,
+  ]
+  for (const query of queries) {
+    const subscription = client.watchQuery({ query, fetchPolicy: 'network-only' }).subscribe({})
+    t.after(() => {
+      subscription.unsubscribe()
+    })
+  }
+  await waitFor(() => {
+    assert.equal(requests.length, queries.length)
+  })
+  requests.length = 0
+  const { result, unmount } = renderHook(() => useCreate('project-1'), {
+    wrapper: ({ children }: PropsWithChildren) => (
+      <ApolloProvider client={client}>{children}</ApolloProvider>
+    ),
+  })
+  t.after(unmount)
+  await act(async () => {
+    await result.current.onAcceptProject()
+  })
+  await waitFor(() => {
+    assert.deepEqual(requests.toSorted(), [
+      'ChatDiscussions',
+      'ConfirmProjectReply',
+      'Me',
+      'ProjectReplies',
+      'Projects',
+    ])
+  })
+})
 
 it('reports a rejected status update and specialist selection with the selected reply id', async (t) => {
   const reportError = t.mock.fn()

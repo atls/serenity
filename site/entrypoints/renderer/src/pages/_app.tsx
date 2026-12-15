@@ -1,44 +1,27 @@
-import type { NormalizedCacheObject } from '@apollo/client'
-import type { AppContext }            from 'next/app'
-import type { AppProps }              from 'next/app'
+import type { ApolloClient }       from '@apollo/client'
+import type { ClientOptions }      from '@serenity/api/serenity/public/client'
+import type { AppContext }         from 'next/app'
+import type { AppProps }           from 'next/app'
 
-import { ApolloClient }               from '@apollo/client'
-import { InMemoryCache }              from '@apollo/client'
-import { ApolloProvider }             from '@apollo/client/react'
-import { prerenderStatic }            from '@apollo/client/react/ssr'
-import { renderToString }             from 'react-dom/server'
-import App                            from 'next/app'
-import React                          from 'react'
+import { ApolloProvider }          from '@apollo/client/react'
+import { prerenderStatic }         from '@apollo/client/react/ssr'
+import { renderToString }          from 'react-dom/server'
+import App                         from 'next/app'
+import React                       from 'react'
 
-import { ChatProvider }               from '@ui/chat'
-import { ThemeProvider }              from '@ui/theme'
-import { injectGlobalStyles }         from '@ui/theme'
+import { ChatProvider }            from '@ui/chat'
+import { ThemeProvider }           from '@ui/theme'
+import { createClient }            from '@serenity/api/serenity/public/client'
+import { resolveServerGatewayUrl } from '@serenity/api/serenity/public/client'
+import { injectGlobalStyles }      from '@ui/theme'
 
-import { createGatewayLink }          from '../providers/gateway-link.js'
-import { resolveServerGatewayUrl }    from '../providers/gateway-link.js'
-import { withAuth }                   from '../providers/index.js'
-import { withEmotion }                from '../providers/index.js'
-import { withIntl }                   from '../providers/index.js'
-import { withUser }                   from '../providers/index.js'
+import { withAuth }                from '../providers/index.js'
+import { withEmotion }             from '../providers/index.js'
+import { withIntl }                from '../providers/index.js'
+import { withUser }                from '../providers/index.js'
 
-interface ApolloProps {
-  apolloUrl: string
-  apolloState?: NormalizedCacheObject
+interface ApolloProps extends ClientOptions {
   apolloClient?: ApolloClient
-  token?: string | null
-}
-
-function createClient({ apolloUrl, apolloState, token }: ApolloProps, cookie?: string) {
-  const cache = new InMemoryCache()
-  if (apolloState) cache.restore(apolloState)
-  return new ApolloClient({
-    cache,
-    ssrMode: typeof window === 'undefined',
-    link: createGatewayLink({
-      uri: apolloUrl,
-      headers: { ...(token ? { authorization: token } : {}), ...(cookie ? { cookie } : {}) },
-    }),
-  })
 }
 
 function SiteApp({ Component, pageProps }: AppProps) {

@@ -5,8 +5,8 @@
   "type": "module",
   "main": "src/index.tsx",
   "dependencies": {
+    "@serenity/api": "workspace:*",
     "graphql": "16.14.2",
-    "graphql-tag": "2.12.6",
     "react": "19.3.1"
   },
   "devDependencies": {
@@ -14,6 +14,7 @@
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
     "@fragments/project-short": "0.0.1",
+    "@testing-library/dom": "10.4.2",
     "@testing/fragment-dom": "workspace:*",
     "@types/react": "19.3.3",
     "@ui/layout": "0.0.5",

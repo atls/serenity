@@ -14,6 +14,8 @@ import { useState }               from 'react'
 import { initialState }           from './reply.reducer.js'
 import { reducer }                from './reply.reducer.js'
 
+const memberQueries = ['Me', 'ChatDiscussions', 'ProjectReplies']
+
 const messageMutation: TypedDocumentNode<{
   addProjectReply?: { result?: Reply }
 }> = gql`
@@ -189,7 +191,7 @@ export const useCreate = (projectId: string, replies?: Array<Reply>) => {
         replyId: replyChooseData?.id,
       },
     },
-    refetchQueries: ['Me'],
+    refetchQueries: memberQueries,
   })
 
   const onChooseSpecialist = () => {
@@ -208,7 +210,7 @@ export const useCreate = (projectId: string, replies?: Array<Reply>) => {
         projectId,
       },
     },
-    refetchQueries: ['Me', 'Projects'],
+    refetchQueries: [...memberQueries, 'Projects'],
   })
 
   const [onRejectProject] = useMutation(rejectMutation, {
@@ -217,7 +219,7 @@ export const useCreate = (projectId: string, replies?: Array<Reply>) => {
         projectId,
       },
     },
-    refetchQueries: ['Me'],
+    refetchQueries: memberQueries,
   })
 
   const responseMessage = messageData?.addProjectReply

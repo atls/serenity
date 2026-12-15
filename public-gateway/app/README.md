@@ -11,6 +11,19 @@ from the repository root and review the corresponding SDL diff. Each command
 initializes only that gateway, without opening a listening port.
 `yarn check --verify` compares both schemas without updating either file.
 
+Run `yarn codegen` after changing an operation or schema. Use
+`yarn codegen:public` or `yarn codegen:private` to update just one output.
+Commit the regenerated documents with the source change. The integration
+tests compare both outputs with fresh generation without writing files.
+
+Keep GraphQL documents in the consuming workspace under
+`src/api/serenity/<public|private>/<operation>/`. The public generator also
+validates existing inline GraphQL tags in browser workspaces. Tests and
+generated files are not inputs. After removing a workspace, run `yarn install`
+before regenerating so that Yarn's workspace list reflects the removal.
+Site imports typed documents from `@serenity/api/serenity/public`; the
+private output is not exported to the browser.
+
 ## Browser access
 
 Prefer routing browser GraphQL requests through the same HTTPS origin as Site.
