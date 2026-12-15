@@ -49,7 +49,7 @@ it('preserves existing categories, versions and links, and supports writes and f
       CategoryQueriesService,
       CategoryGroupQueriesService,
     } = await import('../../src/index.js')
-    const { PersistenceModule } = await import('@catalog/persistence')
+    const { DatabaseStatus, PersistenceModule } = await import('@catalog/persistence')
     const connection = ['-h', socket, '-U', user]
     const sql = async (query: string) =>
       (
@@ -79,6 +79,8 @@ it('preserves existing categories, versions and links, and supports writes and f
       const replica = await createApp()
       try {
         await Promise.all([app.init(), replica.init()])
+        assert.equal(await app.get(DatabaseStatus).isConnected(), true)
+        assert.equal(await replica.get(DatabaseStatus).isConnected(), true)
         const categories = app.get(CategoryService)
         const groups = app.get(CategoryGroupService)
         const read = replica.get(CategoryQueriesService)
