@@ -607,9 +607,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@atls/raijin@npm:2.1.3":
-  version: 2.1.3
-  resolution: "@atls/raijin@npm:2.1.3"
+"@atls/raijin@npm:2.2.3":
+  version: 2.2.3
+  resolution: "@atls/raijin@npm:2.2.3"
   dependencies:
     "@angular-devkit/core": "npm:22.1.8"
     "@angular-devkit/schematics": "npm:22.1.8"
@@ -621,7 +621,7 @@ __metadata:
     "@yarnpkg/fslib": "npm:3.1.5"
     eslint: "npm:9.39.5"
     eslint-plugin-jsx-a11y: "npm:6.10.2"
-    eslint-plugin-n: "npm:18.3.0"
+    eslint-plugin-n: "npm:18.6.0"
     eslint-plugin-perfectionist: "npm:5.12.1"
     eslint-plugin-react: "npm:7.37.5"
     eslint-plugin-react-compiler: "npm:19.1.0-rc.2"
@@ -642,7 +642,7 @@ __metadata:
   bin:
     raijin: bin/raijin.js
     raijin-hooks: bin/raijin-hooks.js
-  checksum: 10/3979cfd2de40335bcdd9ea84e7a0da6b227d8003ebca6498751d2a65817e35adcfd0f84cab5040e17e9222577a29437d688f5b061e1e9623c4a32b772466f358
+  checksum: 10/9d207730f6ce02d684b7f1db70901d9dff20c6eaf6b8fad0c6cdd0ce5183406974667263c7745bb2e34251834ca560795beec6184bfb9edcd8fa6be8935b75ee
   languageName: node
   linkType: hard
 
@@ -11049,6 +11049,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"argparse@npm:^3.0.3":
+  version: 3.0.4
+  resolution: "argparse@npm:3.0.4"
+  checksum: 10/682c0e8ff7a17b86bc48f46b83977f3207f70bef1e1bbe8653db92bf9860388536ff1728709b805f8df8ff4b561cfaec4bf912614b4c152acd05036fa22eb267
+  languageName: node
+  linkType: hard
+
 "aria-query@npm:5.3.0":
   version: 5.3.0
   resolution: "aria-query@npm:5.3.0"
@@ -15033,9 +15040,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-n@npm:18.3.0":
-  version: 18.3.0
-  resolution: "eslint-plugin-n@npm:18.3.0"
+"eslint-plugin-n@npm:18.6.0":
+  version: 18.6.0
+  resolution: "eslint-plugin-n@npm:18.6.0"
   dependencies:
     "@eslint-community/eslint-utils": "npm:^4.5.0"
     enhanced-resolve: "npm:^5.17.1"
@@ -15044,6 +15051,7 @@ __metadata:
     globals: "npm:^15.11.0"
     globrex: "npm:^0.1.2"
     ignore: "npm:^5.3.2"
+    js-yaml: "npm:^5.4.1"
     semver: "npm:^7.6.3"
   peerDependencies:
     eslint: ">=8.57.1"
@@ -15054,7 +15062,7 @@ __metadata:
       optional: true
     typescript:
       optional: true
-  checksum: 10/59b7b243d895528b75ec1daa9b833620a0584bc0a2f56efe49ad823d609bc86bb5962258cb5f2e001c1422001feb6dcffd3aa3e7d2fd4943994ae387cd395a07
+  checksum: 10/81eb6a5e5709640a3b9faab74876eefc380e9c3d4b8ea5a23e54701a1bbef3b351a85b653d42cebe21bf6a94e08989e79b445376d0aa84e065046867fd5d1903
   languageName: node
   linkType: hard
 
@@ -18609,6 +18617,17 @@ __metadata:
   bin:
     js-yaml: bin/js-yaml.js
   checksum: 10/9ca248ec6f9ca5045a0bf5700945c317cc51c29d0a50fafa87ea2090603ca7203c08a7dfa625d78253d84aec3b5b6702ad1d3eea80a2442a75826c8405f2d150
+  languageName: node
+  linkType: hard
+
+"js-yaml@npm:^5.4.1":
+  version: 5.6.0
+  resolution: "js-yaml@npm:5.6.0"
+  dependencies:
+    argparse: "npm:^3.0.3"
+  bin:
+    js-yaml: bin/js-yaml.mjs
+  checksum: 10/0bbf8ba6010b3e9c0ab78ce13894487c5c8998d6ce3374e5e76d2d3a80f6f8cf994089eee57ba8646b266d093a0b09d0b6993538b3f0f08f8894c8c9b65319df
   languageName: node
   linkType: hard
 
@@ -23179,7 +23198,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "root-workspace-0b6124@workspace:."
   dependencies:
-    "@atls/raijin": "npm:2.1.3"
+    "@atls/raijin": "npm:2.2.3"
     "@jest/core": "npm:27.4.7"
     "@types/eslint": "npm:8.4.1"
     "@types/jest": "npm:26.0.23"
