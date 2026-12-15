@@ -7,6 +7,8 @@ import { PostgreSqlDriver }     from '@mikro-orm/postgresql'
 import { Inject }               from '@nestjs/common'
 import { Module }               from '@nestjs/common'
 
+import { migrate }              from '@serenity/postgres-migrations'
+
 import { SendingRepository }    from './sending.repository.js'
 import { mailerDatabaseConfig } from './config.js'
 import { sendingSchema }        from './entities/Sending.js'
@@ -35,6 +37,6 @@ export class DbModule implements OnModuleInit {
   constructor(@Inject(MikroORM) private readonly orm: MikroORM) {}
 
   async onModuleInit(): Promise<void> {
-    await this.orm.migrator.up()
+    await migrate(this.orm)
   }
 }

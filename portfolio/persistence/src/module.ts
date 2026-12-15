@@ -7,6 +7,8 @@ import { PostgreSqlDriver }          from '@mikro-orm/postgresql'
 import { Inject }                    from '@nestjs/common'
 import { Module }                    from '@nestjs/common'
 
+import { migrate }                   from '@serenity/postgres-migrations'
+
 import { DomainEventPublisher }      from './events/index.js'
 import { PortfolioEntityRepository } from './repositories/index.js'
 import { portfolioDatabaseConfig }   from './config.js'
@@ -37,6 +39,6 @@ export class PersistenceModule implements OnModuleInit {
   constructor(@Inject(MikroORM) private readonly orm: MikroORM) {}
 
   async onModuleInit(): Promise<void> {
-    await this.orm.migrator.up()
+    await migrate(this.orm)
   }
 }

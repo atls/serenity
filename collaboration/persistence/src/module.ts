@@ -9,6 +9,8 @@ import { Module }                      from '@nestjs/common'
 import { ClientsModule }               from '@nestjs/microservices'
 import { Transport }                   from '@nestjs/microservices'
 
+import { migrate }                     from '@serenity/postgres-migrations'
+
 import { SEARCH_EVENTS_CLIENT }        from './events/index.js'
 import { DomainEventPublisher }        from './events/index.js'
 import { SpecialistEntityRepository }  from './repositories/index.js'
@@ -105,6 +107,6 @@ export class PersistenceModule implements OnModuleInit {
   constructor(@Inject(MikroORM) private readonly orm: MikroORM) {}
 
   async onModuleInit(): Promise<void> {
-    await this.orm.migrator.up()
+    await migrate(this.orm)
   }
 }

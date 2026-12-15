@@ -12,6 +12,7 @@
     "@mikro-orm/migrations": "7.2.13",
     "@mikro-orm/nestjs": "7.1.0",
     "@mikro-orm/postgresql": "7.2.13",
+    "@serenity/postgres-migrations": "workspace:*",
     "amqp-connection-manager": "5.0.1",
     "amqplib": "^0.9.1",
     "reflect-metadata": "0.2.2",
