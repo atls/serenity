@@ -1,10 +1,16 @@
-import React                from 'react'
+import React                 from 'react'
 
-import { Listing }          from './fragments/listing/fragment.js'
-import { useSearchFilters } from '../../../listing/features/filters/index.js'
+import { Filters }           from './fragments/filters/fragment.js'
+import { Results }           from './fragments/results/fragment.js'
+import { useQueryParameter } from '../../../useQueryParameter.js'
 
 export function SpecialistsPage() {
-  const filters = useSearchFilters()
+  const [query, search] = useQueryParameter('q')
+  const [specialisation, select] = useQueryParameter('catId')
 
-  return <Listing {...filters} />
+  return (
+    <Results query={query} activeCategory={specialisation} onSearch={search}>
+      <Filters active={specialisation} onSelect={select} />
+    </Results>
+  )
 }
