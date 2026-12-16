@@ -1,1 +1,1 @@
-export * from './UserQueriesController.js'
+export { UsersController } from './users.js'

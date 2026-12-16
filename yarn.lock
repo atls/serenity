@@ -5396,11 +5396,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@identity/application@npm:0.3.1, @identity/application@workspace:identity/application":
+"@identity/application@npm:0.3.1, @identity/application@workspace:*, @identity/application@workspace:identity/application":
   version: 0.0.0-use.local
   resolution: "@identity/application@workspace:identity/application"
   dependencies:
-    "@identity/kratos-adapter": "workspace:0.0.1"
     "@nestjs/common": "npm:11.1.27"
     class-validator: "npm:0.15.1"
     reflect-metadata: "npm:0.2.2"
@@ -5418,14 +5417,12 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@identity/kratos-adapter@workspace:*, @identity/kratos-adapter@workspace:0.0.1, @identity/kratos-adapter@workspace:identity/adapters/kratos-adapter":
+"@identity/kratos@workspace:*, @identity/kratos@workspace:identity/infrastructure/kratos":
   version: 0.0.0-use.local
-  resolution: "@identity/kratos-adapter@workspace:identity/adapters/kratos-adapter"
+  resolution: "@identity/kratos@workspace:identity/infrastructure/kratos"
   dependencies:
-    "@nestjs/common": "npm:11.1.27"
+    "@identity/application": "workspace:*"
     "@ory/kratos-client": "npm:26.2.0"
-    reflect-metadata: "npm:0.2.2"
-    rxjs: "npm:7.8.2"
   languageName: unknown
   linkType: soft
 
@@ -5755,6 +5752,7 @@ __metadata:
     "@grpc/proto-loader": "npm:0.8.1"
     "@identity/application": "npm:0.3.1"
     "@identity/domain": "npm:0.3.1"
+    "@identity/kratos": "workspace:*"
     "@nestjs/common": "npm:11.1.27"
     "@nestjs/core": "npm:11.1.27"
     "@nestjs/microservices": "npm:11.1.27"
@@ -8466,7 +8464,7 @@ __metadata:
     "@atls/nestjs-oathkeeper": "npm:0.1.4"
     "@grpc/grpc-js": "npm:1.5.3"
     "@grpc/proto-loader": "npm:0.5.5"
-    "@identity/kratos-adapter": "workspace:*"
+    "@identity/kratos": "workspace:*"
     "@nestjs/apollo": "npm:13.4.5"
     "@nestjs/common": "npm:11.1.27"
     "@nestjs/core": "npm:11.1.27"
@@ -9519,7 +9517,7 @@ __metadata:
     "@emotion/server": "npm:11.4.0"
     "@emotion/styled": "npm:11.14.1"
     "@formatjs/intl-relativetimeformat": "npm:4.4.3"
-    "@identity/kratos-adapter": "workspace:*"
+    "@identity/kratos": "workspace:*"
     "@nestjs/common": "npm:11.1.27"
     "@nestjs/core": "npm:11.1.27"
     "@serenity/api": "workspace:*"

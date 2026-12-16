@@ -1,6 +1,6 @@
 import type { ClientGrpc }     from '@nestjs/microservices'
 
-import type { SessionRequest } from './session.middleware.js'
+import type { SessionRequest } from './session.js'
 
 import { Injectable }          from '@nestjs/common'
 import { Logger }              from '@nestjs/common'

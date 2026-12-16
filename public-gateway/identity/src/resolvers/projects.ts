@@ -1,44 +1,39 @@
 import type { ClientGrpc } from '@nestjs/microservices'
-import type { identity }   from '@protos/interfaces'
 
 import { Injectable }      from '@nestjs/common'
 import { OnModuleInit }    from '@nestjs/common'
+import { Args }            from '@nestjs/graphql'
 import { ResolveField }    from '@nestjs/graphql'
 import { Resolver }        from '@nestjs/graphql'
 import { Root }            from '@nestjs/graphql'
+import { ID }              from '@nestjs/graphql'
 import { Client }          from '@nestjs/microservices'
 import { map }             from 'rxjs'
 
-import { Discussion }      from '@public-gateway/collaboration'
+import { Project }         from '@public-gateway/collaboration'
 import { clientOptions }   from '@protos/collaboration'
 import { collaboration }   from '@protos/interfaces'
 
 import { User }            from '../types/index.js'
-import { ownerOnly }       from '../middleware/ownerOnly.js'
+import { ownerOnly }       from '../middleware/owner-only.js'
 
 @Injectable()
 @Resolver(() => User)
-export class DiscussionsResolver implements OnModuleInit {
+export class ProjectsResolver implements OnModuleInit {
   @Client(clientOptions)
   private readonly client: ClientGrpc
 
   private collaborationService: collaboration.CollaborationService
 
-  @ResolveField(() => [Discussion], { middleware: [ownerOnly] })
-  discussions(
+  @ResolveField(() => [Project], { middleware: [ownerOnly] })
+  projects(
     @Root()
-    user: identity.User & { id: string }
+    user: User,
+    @Args({ name: 'id', nullable: true, type: () => ID })
+    id: string
   ) {
-    const filters: collaboration.DiscussionsFilter = {}
-
-    if (user.profile?.type === 'specialist') {
-      filters.specialistId = [user.id]
-    } else {
-      filters.customerId = [user.id]
-    }
-
     return this.collaborationService
-      .getChatDiscussions({ filters })
+      .getProjects({ filters: { customerId: [user.id], id: id ? [id] : null } })
       .pipe(map((data) => data.rows ?? []))
   }
 

@@ -139,10 +139,6 @@ const RAW_RUNTIME_STATE =
       "reference": "workspace:hits/service"\
     },\
     {\
-      "name": "@identity/kratos-adapter",\
-      "reference": "workspace:identity/adapters/kratos-adapter"\
-    },\
-    {\
       "name": "@identity/application",\
       "reference": "workspace:identity/application"\
     },\
@@ -173,6 +169,10 @@ const RAW_RUNTIME_STATE =
     {\
       "name": "@identity/settings-fragment",\
       "reference": "workspace:identity/fragments/settings-fragment"\
+    },\
+    {\
+      "name": "@identity/kratos",\
+      "reference": "workspace:identity/infrastructure/kratos"\
     },\
     {\
       "name": "@identity/login-page",\
@@ -531,7 +531,7 @@ const RAW_RUNTIME_STATE =
     ["@hits/service", ["workspace:hits/service"]],\
     ["@identity/application", ["workspace:identity/application"]],\
     ["@identity/domain", ["workspace:identity/domain"]],\
-    ["@identity/kratos-adapter", ["workspace:identity/adapters/kratos-adapter"]],\
+    ["@identity/kratos", ["workspace:identity/infrastructure/kratos"]],\
     ["@identity/login-fragment", ["virtual:aca8c43116d59aca57d452eb705f72141a2db8ecc2e37b8694ee7575a2f88c48be997f2cf6003a35d343b1cccc3324bb6336820d96184414c8f1e7d8bca125b2#workspace:identity/fragments/login-fragment", "virtual:baf2beebd9150d0f5a8d531ee537d8496da8e4c81081a3e49588af74231ee8b90189240401fe95877b29ce15c5b148af99f78dd8e36dee0a42fa43da9651dacf#workspace:identity/fragments/login-fragment", "workspace:identity/fragments/login-fragment"]],\
     ["@identity/login-page", ["virtual:baf2beebd9150d0f5a8d531ee537d8496da8e4c81081a3e49588af74231ee8b90189240401fe95877b29ce15c5b148af99f78dd8e36dee0a42fa43da9651dacf#workspace:identity/pages/login-page", "workspace:identity/pages/login-page"]],\
     ["@identity/logout-page", ["virtual:baf2beebd9150d0f5a8d531ee537d8496da8e4c81081a3e49588af74231ee8b90189240401fe95877b29ce15c5b148af99f78dd8e36dee0a42fa43da9651dacf#workspace:identity/pages/logout-page", "workspace:identity/pages/logout-page"]],\
@@ -9106,7 +9106,6 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "./identity/application/",\
         "packageDependencies": [\
           ["@identity/application", "workspace:identity/application"],\
-          ["@identity/kratos-adapter", "workspace:identity/adapters/kratos-adapter"],\
           ["@nestjs/common", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:11.1.27"],\
           ["class-validator", "npm:0.15.1"],\
           ["reflect-metadata", "npm:0.2.2"],\
@@ -9127,15 +9126,13 @@ const RAW_RUNTIME_STATE =
         "linkType": "SOFT"\
       }]\
     ]],\
-    ["@identity/kratos-adapter", [\
-      ["workspace:identity/adapters/kratos-adapter", {\
-        "packageLocation": "./identity/adapters/kratos-adapter/",\
+    ["@identity/kratos", [\
+      ["workspace:identity/infrastructure/kratos", {\
+        "packageLocation": "./identity/infrastructure/kratos/",\
         "packageDependencies": [\
-          ["@identity/kratos-adapter", "workspace:identity/adapters/kratos-adapter"],\
-          ["@nestjs/common", "virtual:869314e8d05137b1c09f67bd7cea4e02221ab18462c4879f678bd1f7cec1d1cc731c780ab1fa09ee8eba43405170789477016a1eb240ac4721bd9425ea9dcf5b#npm:11.1.27"],\
-          ["@ory/kratos-client", "npm:26.2.0"],\
-          ["reflect-metadata", "npm:0.2.2"],\
-          ["rxjs", "npm:7.8.2"]\
+          ["@identity/application", "workspace:identity/application"],\
+          ["@identity/kratos", "workspace:identity/infrastructure/kratos"],\
+          ["@ory/kratos-client", "npm:26.2.0"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -9876,6 +9873,7 @@ const RAW_RUNTIME_STATE =
           ["@grpc/proto-loader", "npm:0.8.1"],\
           ["@identity/application", "workspace:identity/application"],\
           ["@identity/domain", "workspace:identity/domain"],\
+          ["@identity/kratos", "workspace:identity/infrastructure/kratos"],\
           ["@identity/service", "workspace:identity/service"],\
           ["@nestjs/common", "virtual:9f112c79619893bf2a49e1c33cff5373ffbb876859c2638b1a14dd3127def4f48637cee97263924db1db0cf98a69abe3320dbc8bff4dfafb55d5f5d242d3e350#npm:11.1.27"],\
           ["@nestjs/core", "virtual:8b76403dd9db4fe73d2ede9fe4383dd1384d2bf373823960c0ecbab64bb54ec19a5d901c9d6bc15edac48dec7e81d81464c5d567566a1b09f83edfd6bac4ddff#npm:11.1.27"],\
@@ -20145,7 +20143,7 @@ const RAW_RUNTIME_STATE =
           ["@atls/nestjs-oathkeeper", "virtual:99975dd2b96e7ab0816fe11fe8d2df0e4ade3c2217b90e31fe64cc832f56f88d0f1e1bc5e10bed50663a57e97fdeb298405dfbbdabe5ef5e180c218e27313372#npm:0.1.4"],\
           ["@grpc/grpc-js", "npm:1.5.3"],\
           ["@grpc/proto-loader", "npm:0.5.5"],\
-          ["@identity/kratos-adapter", "workspace:identity/adapters/kratos-adapter"],\
+          ["@identity/kratos", "workspace:identity/infrastructure/kratos"],\
           ["@nestjs/apollo", "virtual:99975dd2b96e7ab0816fe11fe8d2df0e4ade3c2217b90e31fe64cc832f56f88d0f1e1bc5e10bed50663a57e97fdeb298405dfbbdabe5ef5e180c218e27313372#npm:13.4.5"],\
           ["@nestjs/common", "virtual:9f112c79619893bf2a49e1c33cff5373ffbb876859c2638b1a14dd3127def4f48637cee97263924db1db0cf98a69abe3320dbc8bff4dfafb55d5f5d242d3e350#npm:11.1.27"],\
           ["@nestjs/core", "virtual:99975dd2b96e7ab0816fe11fe8d2df0e4ade3c2217b90e31fe64cc832f56f88d0f1e1bc5e10bed50663a57e97fdeb298405dfbbdabe5ef5e180c218e27313372#npm:11.1.27"],\
@@ -23058,7 +23056,7 @@ const RAW_RUNTIME_STATE =
           ["@emotion/server", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:11.4.0"],\
           ["@emotion/styled", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.1"],\
           ["@formatjs/intl-relativetimeformat", "npm:4.4.3"],\
-          ["@identity/kratos-adapter", "workspace:identity/adapters/kratos-adapter"],\
+          ["@identity/kratos", "workspace:identity/infrastructure/kratos"],\
           ["@nestjs/common", "virtual:869314e8d05137b1c09f67bd7cea4e02221ab18462c4879f678bd1f7cec1d1cc731c780ab1fa09ee8eba43405170789477016a1eb240ac4721bd9425ea9dcf5b#npm:11.1.27"],\
           ["@nestjs/core", "virtual:dca7c14921d93eb80522464133521a1a8a99162f06fb3083c224a6e954ad112135d3ee25e090970f1e405f1924998797e22214b897ece4742675d61bd54e6eec#npm:11.1.27"],\
           ["@serenity/api", "virtual:16e1615c0540fce48e3e657fdaa6ee6f268fbf634ac51c2d02220b62bef0d255a8ee98d293176de712fa2d21806e3ee75bce8ad9616ec26e25963d652763bce3#workspace:shared/client/api"],\

@@ -1,1 +1,1 @@
-export { ChatFragment } from './entry.js'
+export { Chat } from './entry.js'
