@@ -34,7 +34,7 @@ export const SignUpProfile = ({
     <Box width={400} mx={[32, 0]}>
       <Column>
         <Layout>
-          <Text color='white' fontWeight='bold' fontSize='giant'>
+          <Text color='title' fontWeight='bold' fontSize='giant'>
             {intl.formatMessage(messages.yourData)}
           </Text>
         </Layout>

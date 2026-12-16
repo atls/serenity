@@ -7,6 +7,7 @@
   "dependencies": {
     "@collaboration/client": "workspace:*",
     "@serenity/api": "workspace:*",
+    "@serenity/ui": "workspace:*",
     "graphql": "16.14.2",
     "react": "19.3.1"
   },
@@ -18,10 +19,8 @@
     "@testing/fragment-dom": "workspace:*",
     "@types/react": "19.3.3",
     "@ui/avatar": "0.0.1",
-    "@ui/button": "0.3.1",
     "@ui/drawer": "0.3.1",
     "@ui/dropdown": "0.0.1",
-    "@ui/hamburger": "0.0.1",
     "@ui/icons": "0.1.1",
     "@ui/layout": "0.0.5",
     "@ui/link": "0.0.5",

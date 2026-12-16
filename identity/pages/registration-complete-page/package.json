@@ -5,6 +5,7 @@
   "type": "module",
   "main": "src/index.tsx",
   "dependencies": {
+    "@serenity/ui": "workspace:*",
     "@ui/page-metadata": "workspace:*",
     "next": "16.5.1",
     "react": "19.3.1"

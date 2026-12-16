@@ -6,16 +6,16 @@ type FontFace = (typeof fontFaces)[number]
 
 const sources = {
   SemiBold: {
-    woff: new URL('../fonts/Inter-SemiBold.woff', import.meta.url),
-    woff2: new URL('../fonts/Inter-SemiBold.woff2', import.meta.url),
+    woff: new URL('./fonts/Inter-SemiBold.woff', import.meta.url),
+    woff2: new URL('./fonts/Inter-SemiBold.woff2', import.meta.url),
   },
   Medium: {
-    woff: new URL('../fonts/Inter-Medium.woff', import.meta.url),
-    woff2: new URL('../fonts/Inter-Medium.woff2', import.meta.url),
+    woff: new URL('./fonts/Inter-Medium.woff', import.meta.url),
+    woff2: new URL('./fonts/Inter-Medium.woff2', import.meta.url),
   },
   Regular: {
-    woff: new URL('../fonts/Inter-Regular.woff', import.meta.url),
-    woff2: new URL('../fonts/Inter-Regular.woff2', import.meta.url),
+    woff: new URL('./fonts/Inter-Regular.woff', import.meta.url),
+    woff2: new URL('./fonts/Inter-Regular.woff2', import.meta.url),
   },
 }
 

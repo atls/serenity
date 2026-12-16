@@ -4,14 +4,15 @@ import { FlowNode }       from '@atls/next-identity-integration'
 import { FlowSubmit }     from '@atls/next-identity-integration'
 import React              from 'react'
 
-import { Button }         from '@ui/button'
-import { Input }          from '@ui/input'
+import { Button }         from '@serenity/ui/button'
+import { Input }          from '@serenity/ui/input'
 import { Box }            from '@ui/layout'
 import { Column }         from '@ui/layout'
 import { Layout }         from '@ui/layout'
 import { Row }            from '@ui/layout'
 import { Link }           from '@ui/link'
 import { Text }           from '@ui/text'
+import { secondaryLink }  from '@serenity/ui/button'
 
 import messages           from './messages.js'
 
@@ -29,7 +30,7 @@ export const Login = ({ intl }: { intl: IntlShape }) => (
       >
         <Column>
           <Layout>
-            <Text color='white' fontWeight='bold' fontSize='giant'>
+            <Text color='title' fontWeight='bold' fontSize='giant'>
               {intl.formatMessage(messages.signin)}
             </Text>
           </Layout>
@@ -39,10 +40,13 @@ export const Login = ({ intl }: { intl: IntlShape }) => (
               {(field, value, onChange) => (
                 <Input
                   {...field.attributes}
+                  type='text'
                   autoComplete='username'
                   placeholder={intl.formatMessage(messages.login)}
                   value={value || ''}
-                  onChange={onChange}
+                  onChange={(event) => {
+                    onChange(event.currentTarget.value)
+                  }}
                 />
               )}
             </FlowNode>
@@ -53,37 +57,32 @@ export const Login = ({ intl }: { intl: IntlShape }) => (
               {(field, value, onChange) => (
                 <Input
                   {...field.attributes}
+                  type='password'
                   autoComplete='current-password'
                   value={value || ''}
-                  borderRight='0px !important'
                   placeholder={intl.formatMessage(messages.password)}
-                  addonAfter={
-                    <Link href='/auth/recovery' color='silver'>
-                      {intl.formatMessage(messages.restore)}
-                    </Link>
-                  }
-                  onChange={onChange}
+                  onChange={(event) => {
+                    onChange(event.currentTarget.value)
+                  }}
                 />
               )}
             </FlowNode>
           </Layout>
-          <Layout flexBasis={30} />
+          <Layout justifyContent='flex-end' mt={12}>
+            <Link href='/auth/recovery' color='link'>
+              {intl.formatMessage(messages.restore)}
+            </Link>
+          </Layout>
+          <Layout flexBasis={24} />
           <Layout>
             <Row justifyContent='space-between'>
               <Layout flexBasis={['auto', 190]}>
-                <Button
-                  fill
-                  size='large'
-                  color='chicagolite'
-                  fontWeight='bold'
-                  as={Link}
-                  href='/auth/registration'
-                >
+                <a className={secondaryLink} href='/auth/registration'>
                   {intl.formatMessage(messages.signup)}
-                </Button>
+                </a>
               </Layout>
               <Layout flexBasis={120}>
-                <Button fill size='large' color='chicago' fontWeight='bold' type='submit'>
+                <Button fullWidth type='submit'>
                   {intl.formatMessage(messages.signin)}
                 </Button>
               </Layout>

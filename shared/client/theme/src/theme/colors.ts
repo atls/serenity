@@ -1,4 +1,12 @@
+import { color } from './variables.js'
+
 export const colors = {
+  page: color.surface.page,
+  account: color.surface.account,
+  title: color.text.title,
+  link: color.text.link,
+  brand: color.text.brand,
+  onNav: color.text['on-nav'],
   white: 'rgb(255, 255, 255)',
   alabaster: 'rgb(252, 252, 252)',
   wildsand: 'rgb(250, 250, 250)',

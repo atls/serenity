@@ -7,6 +7,7 @@
     "./*": "./src/*/index.ts"
   },
   "dependencies": {
+    "@atls-ui-parts/button": "1.2.3",
     "@atls-ui-parts/input": "2.0.0",
     "@rc-component/select": "patch:@rc-component/select@npm%3A1.13.0#~/.yarn/patches/@rc-component-select-npm-1.13.0-2a65a2dd52.patch",
     "@ui/icons": "workspace:*",
@@ -17,7 +18,6 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@emotion/css": "11.9.0",
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
     "@testing-library/dom": "10.4.2",
@@ -26,7 +26,6 @@
     "@types/react": "19.3.3"
   },
   "peerDependencies": {
-    "@emotion/css": "*",
     "@emotion/react": "*",
     "@emotion/styled": "*"
   }

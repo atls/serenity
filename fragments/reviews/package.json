@@ -9,7 +9,7 @@
     "@ui/layout": "workspace:ui/layout",
     "@ui/rating": "workspace:ui/rating",
     "@ui/text": "workspace:ui/text",
-    "@ui/theme": "workspace:ui/theme",
+    "@ui/theme": "workspace:*",
     "react": "19.3.1"
   },
   "devDependencies": {

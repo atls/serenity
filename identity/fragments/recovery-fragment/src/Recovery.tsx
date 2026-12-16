@@ -4,8 +4,8 @@ import { FlowNode }       from '@atls/next-identity-integration'
 import { FlowSubmit }     from '@atls/next-identity-integration'
 import React              from 'react'
 
-import { Button }         from '@ui/button'
-import { Input }          from '@ui/input'
+import { Button }         from '@serenity/ui/button'
+import { Input }          from '@serenity/ui/input'
 import { Box }            from '@ui/layout'
 import { Column }         from '@ui/layout'
 import { Layout }         from '@ui/layout'
@@ -17,7 +17,7 @@ export const Recovery = ({ intl }: { intl: IntlShape }) => (
   <Box width={400} mx={[32, 0]}>
     <Column>
       <Layout>
-        <Text color='white' fontWeight='bold' fontSize='giant'>
+        <Text color='title' fontWeight='bold' fontSize='giant'>
           {intl.formatMessage(messages.resetPassword)}
         </Text>
       </Layout>
@@ -27,9 +27,12 @@ export const Recovery = ({ intl }: { intl: IntlShape }) => (
           {({ attributes }, value, onChange) => (
             <Input
               {...attributes}
+              type='email'
               placeholder={intl.formatMessage(messages.email)}
               value={value}
-              onChange={onChange}
+              onChange={(event) => {
+                onChange(event.currentTarget.value)
+              }}
             />
           )}
         </FlowNode>
@@ -39,10 +42,7 @@ export const Recovery = ({ intl }: { intl: IntlShape }) => (
         <FlowSubmit>
           {({ onSubmit }) => (
             <Button
-              fill
-              size='large'
-              color='chicago'
-              fontWeight='medium'
+              fullWidth
               onClick={() => {
                 onSubmit({ method: 'link' })
               }}

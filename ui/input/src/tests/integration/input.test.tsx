@@ -9,8 +9,8 @@ import React             from 'react'
 
 import { ThemeProvider } from '@ui/theme'
 
-import { Input }         from '../Input.js'
-import { PriceInput }    from '../PriceInput.js'
+import { Input }         from '../../Input.js'
+import { PriceInput }    from '../../PriceInput.js'
 
 it('handles Enter without forwarding the custom onEnter handler to the input element', (t) => {
   const onEnter = t.mock.fn()

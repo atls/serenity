@@ -7,9 +7,9 @@ import { useState }         from 'react'
 import React                from 'react'
 
 import { FieldMessages }    from '@identity/messages-fragment'
-import { Button }           from '@ui/button'
+import { Button }           from '@serenity/ui/button'
+import { Input }            from '@serenity/ui/input'
 import { Condition }        from '@ui/condition'
-import { Input }            from '@ui/input'
 import { Box }              from '@ui/layout'
 import { Column }           from '@ui/layout'
 import { Layout }           from '@ui/layout'
@@ -32,7 +32,7 @@ export const Registration = ({ intl }: { intl: IntlShape }) => {
     <Box width={400} mx={[32, 0]}>
       <Column>
         <Layout>
-          <Text color='white' fontWeight='bold' fontSize='giant'>
+          <Text color='title' fontWeight='bold' fontSize='giant'>
             {intl.formatMessage(messages.signup)}
           </Text>
         </Layout>
@@ -42,9 +42,12 @@ export const Registration = ({ intl }: { intl: IntlShape }) => {
             {({ attributes }, value, onChange) => (
               <Input
                 {...attributes}
+                type='email'
                 placeholder={intl.formatMessage(messages.email)}
                 value={value}
-                onChange={onChange}
+                onChange={(event) => {
+                  onChange(event.currentTarget.value)
+                }}
               />
             )}
           </FlowNode>
@@ -55,9 +58,11 @@ export const Registration = ({ intl }: { intl: IntlShape }) => {
             {({ attributes }, value, onChange) => (
               <Input
                 {...attributes}
+                type='password'
                 placeholder={intl.formatMessage(messages.enterPassword)}
                 value={value}
-                onChange={(newValue: string) => {
+                onChange={(event) => {
+                  const newValue = event.currentTarget.value
                   setPassword(newValue)
                   onChange(newValue)
                 }}
@@ -74,7 +79,9 @@ export const Registration = ({ intl }: { intl: IntlShape }) => {
             placeholder={intl.formatMessage(messages.confirmPassword)}
             value={confirmPassword}
             type='password'
-            onChange={setConfirmPassword}
+            onChange={(event) => {
+              setConfirmPassword(event.currentTarget.value)
+            }}
           />
         </Layout>
         <Condition match={Boolean(message)}>
@@ -86,10 +93,7 @@ export const Registration = ({ intl }: { intl: IntlShape }) => {
           <FlowSubmit>
             {({ onSubmit }) => (
               <Button
-                fill
-                size='large'
-                color='chicago'
-                fontWeight='medium'
+                fullWidth
                 onClick={() => {
                   if (!Object.is(password, confirmPassword)) {
                     setMessage({

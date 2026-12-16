@@ -1,4 +1,5 @@
 import '@testing/fragment-dom'
+import '@testing/fragment-dom/hyperion'
 
 import type { Flow }      from '@atls/next-identity-integration'
 
@@ -15,7 +16,7 @@ import React              from 'react'
 import { ThemeProvider }  from '@ui/theme'
 import { renderFragment } from '@testing/fragment-dom'
 
-import { Login }          from '../Login.js'
+const { Login } = await import('../../Login.js')
 
 const created = '2026-01-01T00:00:00Z'
 const flow: Flow = {

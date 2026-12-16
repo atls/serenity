@@ -14,7 +14,7 @@ export const NavLink = styled(Link)<{ active?: boolean }>(
       textDecoration: 'none',
       outline: 0,
       whiteSpace: 'nowrap',
-      color: (theme as typeof serenityTheme).colors.white,
+      color: (theme as typeof serenityTheme).color.text['on-nav'],
       '&::first-letter': {
         textTransform: 'uppercase',
       },

@@ -11,7 +11,8 @@ const base: styleFn = ({ theme }) => ({
   position: 'relative',
   display: 'flex',
   flexDirection: 'row',
-  backgroundColor: theme.colors.dimgray,
+  backgroundColor: theme.color.surface.navigation,
+  color: theme.color.text['on-nav'],
   zIndex: 10,
 })
 

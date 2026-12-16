@@ -4,9 +4,9 @@ import { join } from 'node:path'
 import { createRequire } from 'node:module'
 
 const require = createRequire(import.meta.url)
+const { createVanillaExtractPlugin } = require('@vanilla-extract/next-plugin')
 const { withExtractIntlMessages } = require('@atls/next-config-with-extract-intl-messages')
 const withPlugins = require('next-compose-plugins')
-const withImages = require('next-images')
 
 const withWorkspaces = (() => {
   try {
@@ -19,9 +19,17 @@ const withWorkspaces = (() => {
 })()
 
 const nextConfig = {
+  transpilePackages: [
+    '@atls-ui-parts/input',
+    '@atls-ui-parts/button',
+    '@atls-ui-parts/theme',
+    '@atls-ui-parts/icons',
+    '@atls-ui/theme',
+  ],
   outputFileTracingRoot: fileURLToPath(new URL('../../../', import.meta.url)),
   experimental: {
     externalDir: true,
+    optimizePackageImports: ['@atls-ui-parts/theme', '@atls-ui-parts/icons'],
     workerThreads: true,
   },
   async rewrites() {
@@ -50,4 +58,7 @@ const nextConfig = {
   },
 }
 
-export default withPlugins([withExtractIntlMessages, withWorkspaces, withImages], nextConfig)
+export default withPlugins(
+  [withWorkspaces, withExtractIntlMessages, createVanillaExtractPlugin()],
+  nextConfig
+)

@@ -2,8 +2,8 @@ import type { ProfileProps }      from './navigation.interfaces.js'
 
 import React                      from 'react'
 
+import { Button }                 from '@serenity/ui/button'
 import { Avatar }                 from '@ui/avatar'
-import { Button }                 from '@ui/button'
 import { Dropdown }               from '@ui/dropdown'
 import { DropdownItem }           from '@ui/dropdown'
 import { DropdownTrigger }        from '@ui/dropdown'
@@ -51,10 +51,6 @@ export const Profile = ({
         <Layout flexBasis={[0, 0, 32]} />
         <Layout alignItems='center' display={['none', 'none', 'flex']}>
           <Button
-            color='chicago'
-            size='small'
-            fontWeight='bold'
-            borderRadius={20}
             onClick={() => {
               onOpenNewMyProjects()
             }}
@@ -93,12 +89,12 @@ export const Profile = ({
             <Avatar width={36} height={36} color='alto' src={photo?.url} />
           </Layout>
           <Layout px={12} alignItems='center'>
-            <Text color='white' fontWeight='semiBold' fontSize='tiny'>
+            <Text color='onNav' fontWeight='semiBold' fontSize='tiny'>
               {name}
             </Text>
           </Layout>
           <Layout alignItems='center'>
-            <ArrowDownIcon color='#FFFFFF' width={12} />
+            <ArrowDownIcon color='onNav' width={12} />
           </Layout>
         </Row>
       </DropdownTrigger>

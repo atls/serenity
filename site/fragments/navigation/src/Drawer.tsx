@@ -7,10 +7,10 @@ import { WithUser as BaseWithUser }       from '@atls/react-user'
 import { WithoutUser as BaseWithoutUser } from '@atls/react-user'
 import React                              from 'react'
 
+import { Mark }                           from '@serenity/ui/brand'
 import { Item }                           from '@ui/drawer'
 import { Drawer as UIDrawer }             from '@ui/drawer'
 import { ArrowRightIcon }                 from '@ui/icons'
-import { LogoIcon }                       from '@ui/icons'
 import { Column }                         from '@ui/layout'
 import { Layout }                         from '@ui/layout'
 import { NextLink as Link }               from '@ui/link'
@@ -39,7 +39,7 @@ export const Drawer = ({
     <Column pt={20}>
       <Layout pl={20}>
         <Link href='/'>
-          <LogoIcon width={104} height={40} color='#686868' />
+          <Mark />
         </Link>
       </Layout>
       <Layout flexBasis={20} />

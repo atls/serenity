@@ -10,11 +10,11 @@ import React                                 from 'react'
 
 import { ArrowForwardIcon }                  from '@ui/icons'
 
-import { appearance }                        from './styles.js'
-import { container }                         from './styles.js'
-import { dropdownClassName }                 from './styles.js'
-import { shapes }                            from './styles.js'
-import { submitButton }                      from './styles.js'
+import { appearance }                        from '../input/appearance.js'
+import { container }                         from './styles.css.js'
+import { dropdownClassName }                 from './styles.css.js'
+import { shapes }                            from './styles.css.js'
+import { submitButton }                      from './styles.css.js'
 
 function resolveSelect(
   entry: ComponentType<RcSelectProps<string>> | { default: ComponentType<RcSelectProps<string>> }
@@ -108,7 +108,7 @@ export const Search = ({
               onSelectValue(value)
             }}
           >
-            <ArrowForwardIcon width={24} height={24} />
+            <ArrowForwardIcon color='currentColor' width={24} height={24} />
           </button>
         )
       }

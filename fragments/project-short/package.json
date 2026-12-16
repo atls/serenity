@@ -11,7 +11,7 @@
     "@ui/link": "workspace:ui/link",
     "@ui/relative-time": "workspace:ui/relative-time",
     "@ui/text": "workspace:ui/text",
-    "@ui/theme": "workspace:ui/theme",
+    "@ui/theme": "workspace:*",
     "react": "19.3.1",
     "react-intl": "12.2.3"
   },

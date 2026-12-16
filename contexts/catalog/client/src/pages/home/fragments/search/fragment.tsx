@@ -18,12 +18,12 @@ export function SearchFragment() {
   const data = useCategories()
   const { selectCategory, submitQuery } = useSpecialistSearch()
   return (
-    <Box justifyContent='center' bg='stardust' height='calc(100vh - 56px)'>
+    <Box justifyContent='center' bg='page' minHeight='calc(100vh - 56px)'>
       <Layout maxWidth={1200} px={[20, 20, 40]} boxSizing='border-box' width='100%'>
         <Column justifyContent='center'>
           <Layout maxWidth={760}>
             <Text
-              color='white'
+              color='title'
               fontSize={['massive', 'massive', 'biggest']}
               fontWeight='bold'
               lineHeight='extra'
