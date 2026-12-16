@@ -8,7 +8,7 @@ export class UserQueriesController {
   constructor(private readonly userQueriesService: UserQueriesService) {}
 
   @GrpcMethod('IdentityService', 'getUsers')
-  async getProducts({
+  async getUsers({
     pager,
     order,
     filters,
