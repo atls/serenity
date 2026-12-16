@@ -7,6 +7,7 @@
     "./*": "./src/*/index.ts"
   },
   "dependencies": {
+    "@atls-ui-parts/button": "1.2.3",
     "@atls-ui-parts/input": "2.0.0",
     "@rc-component/select": "patch:@rc-component/select@npm%3A1.13.0#~/.yarn/patches/@rc-component-select-npm-1.13.0-2a65a2dd52.patch",
     "@ui/icons": "workspace:*",

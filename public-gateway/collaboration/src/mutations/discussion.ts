@@ -40,7 +40,10 @@ export class DiscussionMutations implements OnModuleInit {
 
     const sender = rows?.[0]
 
-    if (!sender?.profile) {
+    if (
+      !sender?.profile ||
+      (sender.profile.type !== 'customer' && sender.profile.type !== 'specialist')
+    ) {
       return { errors: { authorId: 'Author profile not found' } }
     }
 

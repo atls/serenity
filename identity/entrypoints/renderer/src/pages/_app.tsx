@@ -1,3 +1,5 @@
+import '@ui/theme/styles'
+
 import type { AppContext }      from 'next/app'
 import type { AppInitialProps } from 'next/app'
 

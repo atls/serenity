@@ -1,1 +1,1 @@
-export { default } from '@identity/settings-page'
+export { default } from '@identity/client/account/settings'

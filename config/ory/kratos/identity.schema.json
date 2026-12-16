@@ -7,6 +7,11 @@
     "traits": {
       "type": "object",
       "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["specialist", "customer"],
+          "title": "Account role"
+        },
         "email": {
           "type": "string",
           "format": "email",

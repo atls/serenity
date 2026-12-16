@@ -1,7 +1,7 @@
 import type { GetServerSideProps }  from 'next'
 import type { IncomingHttpHeaders } from 'node:http'
 
-import LoginPage                    from '@identity/login-page'
+import LoginPage                    from '@identity/client/account/login'
 
 import { resolveReturnTo }          from '../../../providers/return-to.js'
 
