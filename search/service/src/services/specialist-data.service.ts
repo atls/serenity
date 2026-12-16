@@ -1,52 +1,51 @@
-import type { OnModuleInit }                           from '@nestjs/common'
-import type { ClientGrpc }                             from '@nestjs/microservices'
-import type { catalog }                                from '@protos/interfaces'
-import type { collaboration }                          from '@protos/interfaces'
+import type { ClientGrpc }           from '@nestjs/microservices'
+import type { catalog }              from '@protos/interfaces'
+import type { collaboration }        from '@protos/interfaces'
 
-import { Inject }                                      from '@nestjs/common'
-import { Injectable }                                  from '@nestjs/common'
-import { Client }                                      from '@nestjs/microservices'
-import { Client as TypesenseClient }                   from 'typesense'
-import { firstValueFrom }                              from 'rxjs'
+import { Inject }                    from '@nestjs/common'
+import { Injectable }                from '@nestjs/common'
+import { Client as TypesenseClient } from 'typesense'
 
-import { clientOptions as catalogClientOptions }       from '@protos/catalog'
-import { clientOptions as collaborationClientOptions } from '@protos/collaboration'
-
-import { SearchCollections }                           from '../config.js'
-import { IncompleteDocumentError }                     from './errors/incomplete-document.error.js'
-import { removeDocument }                              from './remove-document.js'
+import { SearchCollections }         from '../config.js'
+import { IncompleteDocumentError }   from './errors/incomplete-document.error.js'
+import { rebuild }                   from './rebuild.js'
+import { removeDocument }            from './remove-document.js'
+import { readSource }                from './sources.js'
+import { catalogClient }             from './sources.js'
+import { collaborationClient }       from './sources.js'
 
 @Injectable()
-export class SpecialistDataService implements OnModuleInit {
-  @Client(catalogClientOptions)
-  private readonly catalogClient: ClientGrpc
+export class SpecialistDataService {
+  private readonly catalogService: catalog.CatalogService
 
-  @Client(collaborationClientOptions)
-  private readonly collaborationClient: ClientGrpc
-
-  private catalogService: catalog.CatalogService
-
-  private collaborationService: collaboration.CollaborationService
+  private readonly collaborationService: collaboration.CollaborationService
 
   constructor(
     @Inject(TypesenseClient) private readonly client: TypesenseClient,
-    @Inject(SearchCollections) private readonly collections: SearchCollections
-  ) {}
-
-  onModuleInit() {
-    this.catalogService = this.catalogClient.getService<catalog.CatalogService>('CatalogService')
-
+    @Inject(SearchCollections) private readonly collections: SearchCollections,
+    @Inject(catalogClient) categories: ClientGrpc,
+    @Inject(collaborationClient) source: ClientGrpc
+  ) {
+    this.catalogService = categories.getService<catalog.CatalogService>('CatalogService')
     this.collaborationService =
-      this.collaborationClient.getService<collaboration.CollaborationService>(
-        'CollaborationService'
-      )
+      source.getService<collaboration.CollaborationService>('CollaborationService')
+  }
+
+  async rebuild() {
+    await rebuild(
+      this.client,
+      this.collections.specialists,
+      (pager) => this.collaborationService.getSpecialists({ pager }),
+      async (id) => this.handle(id)
+    )
   }
 
   async handle(specialistId: string): Promise<void> {
-    const specialists = await firstValueFrom(
+    const specialists = await readSource(
       this.collaborationService.getSpecialists({ filters: { id: [specialistId] } })
     )
-    const specialist = specialists.rows?.[0]
+    if (!specialists.rows || specialists.rows.length > 1) throw new IncompleteDocumentError()
+    const specialist = specialists.rows.at(0)
     const index = this.collections.specialists
     if (!specialist) {
       await removeDocument(this.client, index, specialistId)
@@ -58,8 +57,7 @@ export class SpecialistDataService implements OnModuleInit {
       ...(specialist.specialisation?.additional ?? []),
     ]
     const categories = ids.length
-      ? ((await firstValueFrom(this.catalogService.getCategories({ filters: { id: ids } }))).rows ??
-        [])
+      ? ((await readSource(this.catalogService.getCategories({ filters: { id: ids } }))).rows ?? [])
       : []
     if (ids.some((id) => !categories.some((category) => category.id === id && category.name)))
       throw new IncompleteDocumentError()

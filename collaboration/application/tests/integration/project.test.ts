@@ -475,6 +475,12 @@ it('creates a project and a linked specialist reply with its discussion', async 
       await first.refresh()
       assert.deepEqual(subjects('selected'), [specialistId])
       await app.get(ProjectService).rejectReply({ projectId: project.id, specialistId })
+      await t.test('notifies search only of committed selection and rejection', () => {
+        assert.deepEqual(events.slice(2), [
+          'collaboration/project-specialist-selected',
+          'collaboration/project-reply-rejected',
+        ])
+      })
       await assert.rejects(
         app.get(ProjectService).confirmReply({ projectId: project.id, specialistId })
       )
@@ -486,6 +492,20 @@ it('creates a project and a linked specialist reply with its discussion', async 
       await assert.rejects(first.refresh(), { name: 'IdentityPageError' })
       assert.deepEqual(subjects('participants'), [customerId, specialistId])
       incomplete = false
+      await t.test(
+        'returns each specialist once in stable pages without the lookahead row',
+        async () => {
+          await specialist.update({ ...settings, id: otherSpecialist })
+          const firstPage = await profiles.findAll({ offset: 0, take: 1 })
+          const lastPage = await profiles.findAll({ offset: 1, take: 1 })
+          assert.equal(firstPage.pageInfo.hasNext, true)
+          assert.equal(lastPage.pageInfo.hasNext, false)
+          assert.deepEqual(
+            [...firstPage.rows, ...lastPage.rows].map((row) => row.id),
+            [specialistId, otherSpecialist].sort()
+          )
+        }
+      )
       roles.delete(specialistId)
       await first.refresh()
       assert.deepEqual(subjects('participants'), [])

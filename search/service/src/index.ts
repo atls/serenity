@@ -11,6 +11,8 @@ import { serverOptions }             from '@protos/search'
 import { initializeServerReporting } from '@serenity/error-reporting/server'
 
 import { ServiceModule }             from './module.js'
+import { ProjectDataService }        from './services/index.js'
+import { SpecialistDataService }     from './services/index.js'
 import { options }                   from './config.js'
 
 const bootstrap = async () => {
@@ -21,6 +23,19 @@ const bootstrap = async () => {
     )
     try {
       await context.get(TypesenseCollections).ensure()
+    } finally {
+      await context.close()
+    }
+    return
+  }
+  if (process.env.SERENITY_PROCESS === 'reindex') {
+    const context = await NestFactory.createApplicationContext(ServiceModule, {
+      abortOnError: false,
+      logger: false,
+    })
+    try {
+      await context.get(ProjectDataService).rebuild()
+      await context.get(SpecialistDataService).rebuild()
     } finally {
       await context.close()
     }

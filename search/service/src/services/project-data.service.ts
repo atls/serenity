@@ -1,52 +1,51 @@
-import type { OnModuleInit }                           from '@nestjs/common'
-import type { ClientGrpc }                             from '@nestjs/microservices'
-import type { catalog }                                from '@protos/interfaces'
-import type { collaboration }                          from '@protos/interfaces'
+import type { ClientGrpc }           from '@nestjs/microservices'
+import type { catalog }              from '@protos/interfaces'
+import type { collaboration }        from '@protos/interfaces'
 
-import { Inject }                                      from '@nestjs/common'
-import { Injectable }                                  from '@nestjs/common'
-import { Client }                                      from '@nestjs/microservices'
-import { Client as TypesenseClient }                   from 'typesense'
-import { firstValueFrom }                              from 'rxjs'
+import { Inject }                    from '@nestjs/common'
+import { Injectable }                from '@nestjs/common'
+import { Client as TypesenseClient } from 'typesense'
 
-import { clientOptions as catalogClientOptions }       from '@protos/catalog'
-import { clientOptions as collaborationClientOptions } from '@protos/collaboration'
-
-import { SearchCollections }                           from '../config.js'
-import { IncompleteDocumentError }                     from './errors/incomplete-document.error.js'
-import { removeDocument }                              from './remove-document.js'
+import { SearchCollections }         from '../config.js'
+import { IncompleteDocumentError }   from './errors/incomplete-document.error.js'
+import { rebuild }                   from './rebuild.js'
+import { removeDocument }            from './remove-document.js'
+import { readSource }                from './sources.js'
+import { catalogClient }             from './sources.js'
+import { collaborationClient }       from './sources.js'
 
 @Injectable()
-export class ProjectDataService implements OnModuleInit {
-  @Client(catalogClientOptions)
-  private readonly catalogClient: ClientGrpc
+export class ProjectDataService {
+  private readonly catalogService: catalog.CatalogService
 
-  @Client(collaborationClientOptions)
-  private readonly collaborationClient: ClientGrpc
-
-  private catalogService: catalog.CatalogService
-
-  private collaborationService: collaboration.CollaborationService
+  private readonly collaborationService: collaboration.CollaborationService
 
   constructor(
     @Inject(TypesenseClient) private readonly client: TypesenseClient,
-    @Inject(SearchCollections) private readonly collections: SearchCollections
-  ) {}
-
-  onModuleInit() {
-    this.catalogService = this.catalogClient.getService<catalog.CatalogService>('CatalogService')
-
+    @Inject(SearchCollections) private readonly collections: SearchCollections,
+    @Inject(catalogClient) categories: ClientGrpc,
+    @Inject(collaborationClient) source: ClientGrpc
+  ) {
+    this.catalogService = categories.getService<catalog.CatalogService>('CatalogService')
     this.collaborationService =
-      this.collaborationClient.getService<collaboration.CollaborationService>(
-        'CollaborationService'
-      )
+      source.getService<collaboration.CollaborationService>('CollaborationService')
+  }
+
+  async rebuild() {
+    await rebuild(
+      this.client,
+      this.collections.projects,
+      (pager) => this.collaborationService.getProjects({ pager }),
+      async (id) => this.handle(id)
+    )
   }
 
   async handle(projectId: string): Promise<void> {
-    const projects = await firstValueFrom(
+    const projects = await readSource(
       this.collaborationService.getProjects({ filters: { id: [projectId] } })
     )
-    const project = projects.rows?.[0]
+    if (!projects.rows || projects.rows.length > 1) throw new IncompleteDocumentError()
+    const project = projects.rows.at(0)
     const index = this.collections.projects
     if (!project || project.status === 'draft') {
       await removeDocument(this.client, index, projectId)
@@ -54,7 +53,7 @@ export class ProjectDataService implements OnModuleInit {
     }
     if (project.id !== projectId || !project.categoryId || !project.name || !project.status)
       throw new IncompleteDocumentError()
-    const categories = await firstValueFrom(
+    const categories = await readSource(
       this.catalogService.getCategories({ filters: { id: [project.categoryId] } })
     )
     const category = categories.rows?.[0]

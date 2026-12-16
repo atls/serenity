@@ -1,19 +1,20 @@
-import type { ClientProxy }      from '@nestjs/microservices'
+import type { ClientProxy }          from '@nestjs/microservices'
 
-import { Inject }                from '@nestjs/common'
-import { Injectable }            from '@nestjs/common'
-import { timeout }               from 'rxjs'
-import { firstValueFrom }        from 'rxjs'
+import { Inject }                    from '@nestjs/common'
+import { Injectable }                from '@nestjs/common'
+import { timeout }                   from 'rxjs'
+import { firstValueFrom }            from 'rxjs'
 
-import { ProjectCompleted }      from '@collaboration/domain'
-import { ProjectCreated }        from '@collaboration/domain'
-import { ProjectPublished }      from '@collaboration/domain'
-import { ProjectReplyConfirmed } from '@collaboration/domain'
-import { ProjectReplyRejected }  from '@collaboration/domain'
-import { ProjectUpdated }        from '@collaboration/domain'
-import { SpecialistUpdated }     from '@collaboration/domain'
+import { ProjectCompleted }          from '@collaboration/domain'
+import { ProjectCreated }            from '@collaboration/domain'
+import { ProjectPublished }          from '@collaboration/domain'
+import { ProjectReplyConfirmed }     from '@collaboration/domain'
+import { ProjectReplyRejected }      from '@collaboration/domain'
+import { ProjectSpecialistSelected } from '@collaboration/domain'
+import { ProjectUpdated }            from '@collaboration/domain'
+import { SpecialistUpdated }         from '@collaboration/domain'
 
-import { SEARCH_EVENTS_CLIENT }  from './tokens.js'
+import { SEARCH_EVENTS_CLIENT }      from './tokens.js'
 
 type DomainEvent = {
   $name?: string
@@ -25,6 +26,7 @@ const searchEvents = new Set([
   ProjectPublished.NAME,
   ProjectReplyConfirmed.NAME,
   ProjectReplyRejected.NAME,
+  ProjectSpecialistSelected.NAME,
   ProjectUpdated.NAME,
   SpecialistUpdated.NAME,
 ])
