@@ -30,7 +30,6 @@ export const intro = style({
 })
 export const warning = style({ color: color.text.error, margin: 0 })
 export const theme = style({
-  display: 'flex',
   position: 'absolute',
   top: 24,
   right: 24,
@@ -43,4 +42,3 @@ export const theme = style({
   },
 })
 globalStyle(`${form} input, ${form} button`, { minHeight: 56, borderRadius: 10 })
-globalStyle(`${card} a`, { color: color.text.link })

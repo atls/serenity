@@ -8,6 +8,10 @@ import React               from 'react'
 
 import { Button }          from '@serenity/ui/button'
 import { Input }           from '@serenity/ui/input'
+import { Box }             from '@serenity/ui/layout'
+import { Link }            from '@serenity/ui/link'
+import { Paragraph }       from '@serenity/ui/text'
+import { Title }           from '@serenity/ui/text'
 
 import * as styles         from './password.css.js'
 import { refreshLocation } from './refresh.js'
@@ -30,9 +34,9 @@ export const PasswordForm = ({ intl }: { intl: IntlShape }) => {
   const csrfToken = csrf.attributes.value
   if (state === 'saved')
     return (
-      <p role='status'>
-        Пароль изменён. <a href='/signin'>Войти с новым паролем</a>
-      </p>
+      <Paragraph role='status'>
+        Пароль изменён. <Link href='/signin'>Войти с новым паролем</Link>
+      </Paragraph>
     )
   return (
     <form
@@ -75,10 +79,12 @@ export const PasswordForm = ({ intl }: { intl: IntlShape }) => {
           })
       }}
     >
-      <div>
-        <h2 className={styles.heading}>Новый пароль</h2>
-        <p className={styles.intro}>Придумайте новый пароль для входа в аккаунт.</p>
-      </div>
+      <Box display='block'>
+        <Title level={2} className={styles.heading}>
+          Новый пароль
+        </Title>
+        <Paragraph className={styles.intro}>Придумайте новый пароль для входа в аккаунт.</Paragraph>
+      </Box>
       <Input
         type='password'
         name='password'
@@ -94,15 +100,15 @@ export const PasswordForm = ({ intl }: { intl: IntlShape }) => {
         placeholder={intl.formatMessage(messages.confirmPassword)}
       />
       {state === 'mismatch' && (
-        <p className={styles.warning} role='alert'>
+        <Paragraph className={styles.warning} role='alert'>
           Пароли не совпадают
-        </p>
+        </Paragraph>
       )}
       {state === 'error' && (
-        <p className={styles.warning} role='alert'>
+        <Paragraph className={styles.warning} role='alert'>
           Не удалось изменить пароль. Проверьте пароль или{' '}
-          <a href='/auth/recovery'>запросите новую ссылку</a>.
-        </p>
+          <Link href='/auth/recovery'>запросите новую ссылку</Link>.
+        </Paragraph>
       )}
       <Button fullWidth type='submit' disabled={state === 'pending'}>
         Сохранить пароль
