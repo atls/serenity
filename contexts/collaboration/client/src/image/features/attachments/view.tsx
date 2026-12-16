@@ -1,14 +1,14 @@
-import type { Draft } from '../../model/editor.js'
+import type { Photo } from './upload.js'
 
+import { useId }      from 'react'
 import { useEffect }  from 'react'
 import { useState }   from 'react'
 import { useIntl }    from 'react-intl'
 import React          from 'react'
 
 import * as styles    from './styles.css.js'
-import { messages }   from '../../locales/messages.js'
+import { messages }   from './locales/messages.js'
 
-export type Photo = Draft['photos'][number] | File
 function Preview({ photo }: { photo: Photo }) {
   const [url, setUrl] = useState<string>()
   useEffect(() => {
@@ -31,31 +31,38 @@ export function Photos({
   photos,
   change,
   invalid,
+  label,
+  className,
 }: {
   photos: Array<Photo>
   change: (items: Array<Photo>) => void
+  label: string
+  className?: string
   invalid: () => void
 }) {
   const intl = useIntl()
+  const picker = useId()
   return (
-    <div className={styles.photos}>
+    <div className={[styles.photos, className].join(' ')}>
       {photos.map((photo, index) => (
         <button
-          key={'id' in photo ? photo.id : `${photo.name}:${photo.lastModified}:${index}`}
+          key={
+            'id' in photo ? `${photo.id}:${index}` : `${photo.name}:${photo.lastModified}:${index}`
+          }
           type='button'
           className={styles.thumbnail}
           aria-label={intl.formatMessage(messages.remove, { index: index + 1 })}
           onClick={() => {
-            change(photos.filter((item) => item !== photo))
+            change(photos.filter((_, position) => position !== index))
           }}
         >
           <Preview photo={photo} />
           <span aria-hidden>×</span>
         </button>
       ))}
-      <label className={styles.picker} htmlFor='draft-images'>
+      <label className={styles.picker} htmlFor={picker}>
         <input
-          id='draft-images'
+          id={picker}
           type='file'
           accept='image/jpeg,image/webp,image/png'
           multiple
@@ -71,7 +78,7 @@ export function Photos({
             change([...photos, ...files])
           }}
         />
-        {intl.formatMessage(messages.image)}
+        {label}
       </label>
     </div>
   )

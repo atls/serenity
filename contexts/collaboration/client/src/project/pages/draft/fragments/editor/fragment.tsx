@@ -3,8 +3,8 @@
 import type { CSSProperties } from 'react'
 import type { SubmitEvent }   from 'react'
 
+import type { Photo }         from '../../../../../image/features/attachments/index.js'
 import type { EditorProps }   from '../../model/editor.js'
-import type { Photo }         from './photos.js'
 
 import { useState }           from 'react'
 import { useRef }             from 'react'
@@ -15,8 +15,9 @@ import { Button }             from '@serenity/ui/button'
 import { Input }              from '@serenity/ui/input'
 
 import * as styles            from './styles.css.js'
-import { Photos }             from './photos.js'
+import { Photos }             from '../../../../../image/features/attachments/index.js'
 import { Questions }          from './questions.js'
+import { uploadImages }       from '../../../../../image/features/attachments/index.js'
 import { messages }           from '../../locales/messages.js'
 import { validBudget }        from '../../model/budget.js'
 import { maxBudget }          from '../../model/budget.js'
@@ -55,23 +56,6 @@ export function Editor({ draft, groups, actions, contact }: EditorProps) {
   const uploaded = useRef(new WeakMap<File, string>())
   const group = groups.find((item) => item.id === groupId)
 
-  const attach = async (photo: Photo) => {
-    if ('id' in photo) return photo.id
-    const cached = uploaded.current.get(photo)
-    if (cached) return cached
-    const { url, id } = await actions.upload(photo.name, photo.type)
-    const response = await fetch(url, {
-      method: 'PUT',
-      body: photo,
-      headers: { 'Content-Type': photo.type },
-      credentials: 'omit',
-      redirect: 'error',
-      signal: AbortSignal.timeout(60000),
-    })
-    if (!response.ok || !(await actions.confirm(id))) throw new Error('Upload failed')
-    uploaded.current.set(photo, id)
-    return id
-  }
   const submit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (pending) return
@@ -84,11 +68,7 @@ export function Editor({ draft, groups, actions, contact }: EditorProps) {
     }
     setStatus('pending')
     try {
-      const uploads = await Promise.allSettled(photos.map(attach))
-      const ids = uploads.map((result) => {
-        if (result.status === 'rejected') throw new Error('Upload failed')
-        return result.value
-      })
+      const ids = await uploadImages(photos, actions, uploaded.current)
       const id = await actions.save({
         name,
         address,
@@ -207,6 +187,8 @@ export function Editor({ draft, groups, actions, contact }: EditorProps) {
             />
           </label>
           <Photos
+            label={intl.formatMessage(messages.image)}
+            className={styles.attachments}
             photos={photos}
             change={(items) => {
               setPhotos(items)
