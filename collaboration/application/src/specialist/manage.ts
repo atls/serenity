@@ -1,48 +1,46 @@
-import { Inject }                   from '@nestjs/common'
-import { Injectable }               from '@nestjs/common'
+import type { OrderAccess }              from '../permissions/order-access.js'
+import type { Categories }               from '../ports/categories.js'
+import type { Specialists }              from '../ports/specialists.js'
+import type { ChangeAccountTypeCommand } from './commands/change-account-type.js'
+import type { UpdateSpecialistCommand }  from './commands/update.js'
 
-import { Company }                  from '@collaboration/domain'
-import { FormOfWork }               from '@collaboration/domain'
-import { PrivatePerson }            from '@collaboration/domain'
-import { Specialisation }           from '@collaboration/domain'
-import { SpecialistRepository }     from '@collaboration/persistence'
+import { Company }                       from '@collaboration/domain'
+import { FormOfWork }                    from '@collaboration/domain'
+import { InvalidSpecialisationError }    from '@collaboration/domain'
+import { PrivatePerson }                 from '@collaboration/domain'
+import { Specialisation }                from '@collaboration/domain'
 
-import { ChangeAccountTypeCommand } from './commands/change-account-type.js'
-import { UpdateSpecialistCommand }  from './commands/update.js'
+import { requireAccess }                 from '../permissions/order-access.js'
 
-@Injectable()
 export class ManageSpecialists {
   constructor(
-    @Inject(SpecialistRepository)
-    private readonly specialistRepository: SpecialistRepository
+    private readonly access: OrderAccess,
+    private readonly categories: Categories,
+    private readonly specialists: Specialists
   ) {}
 
   async update(command: UpdateSpecialistCommand) {
-    const specialist = await this.specialistRepository.getById(command.id)
-
+    const { id, mainSpecialisation: main, additionalSpecialisation: additional } = command
+    requireAccess(await this.access.role(id, 'specialist'))
+    if (!main.length || !(await this.categories.contains(main)))
+      throw new InvalidSpecialisationError('mainSpecialisation')
+    if (additional.length && !(await this.categories.contains(additional)))
+      throw new InvalidSpecialisationError('additionalSpecialisation')
     const interaction =
       command.formOfWork === FormOfWork.company
-        ? new Company(command.companyName, command.numberOfEmployees)
+        ? Company.register(command.companyName, command.numberOfEmployees)
         : new PrivatePerson()
-
-    specialist.update(
-      interaction,
-      new Specialisation(command.mainSpecialisation, command.additionalSpecialisation),
-      command.description
-    )
-
-    await this.specialistRepository.save(specialist)
-
+    const specialist = await this.specialists.getById(id)
+    specialist.update(interaction, new Specialisation(main, additional), command.description)
+    await this.specialists.save(specialist)
     return specialist
   }
 
-  async changeAccountType(command: ChangeAccountTypeCommand) {
-    const specialist = await this.specialistRepository.getById(command.specialistId)
-
-    specialist.changeAccountType(command.type)
-
-    await this.specialistRepository.save(specialist)
-
+  async changeAccountType({ specialistId, type }: ChangeAccountTypeCommand) {
+    requireAccess(await this.access.role(specialistId, 'specialist'))
+    const specialist = await this.specialists.getById(specialistId)
+    specialist.changeAccountType(type)
+    await this.specialists.save(specialist)
     return specialist
   }
 }

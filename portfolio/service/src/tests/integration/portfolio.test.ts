@@ -12,6 +12,7 @@ import { it }         from 'node:test'
 import { promisify }  from 'node:util'
 
 import { Test }       from '@nestjs/testing'
+import { of }         from 'rxjs'
 
 const run = promisify(execFile)
 
@@ -46,6 +47,7 @@ it('preserves legacy image lists and combines portfolio and owner filters', asyn
     const { ServiceModule } = await import('../../module.js')
     const { PersistenceModule } = await import('@portfolio/persistence')
     const { ImageOwnership } = await import('@protos/files/images')
+    const { identityClient } = await import('../../infrastructure/identity.js')
     const connection = ['-h', socket, '-U', user]
     const sql = async (query: string) =>
       (
@@ -67,8 +69,21 @@ it('preserves legacy image lists and combines portfolio and owner filters', asyn
           ('11111111-1111-4111-8111-111111111111',7,'22222222-2222-4222-8222-222222222222','Legacy','a,b'),
           ('33333333-3333-4333-8333-333333333333',0,'other','No images',null)`)
       }
+      let active = true
       const createApp = async () =>
         Test.createTestingModule({ imports: [ServiceModule] })
+          .overrideProvider(identityClient)
+          .useValue({
+            getService: () => ({
+              getUsers: ({ filters }: { filters: { id: Array<string> } }) =>
+                of({
+                  rows: filters.id.map((account) => ({
+                    id: account,
+                    profile: { type: account === 'buyer' || !active ? 'customer' : 'specialist' },
+                  })),
+                }),
+            }),
+          })
           .overrideProvider(ImageOwnership)
           .useValue({
             owns: async (account: string, ids: Array<string>) =>
@@ -82,6 +97,7 @@ it('preserves legacy image lists and combines portfolio and owner filters', asyn
       try {
         await Promise.all([app.init(), replica.init()])
         const writes = app.get(EditPortfolio)
+        await assert.rejects(writes.create({ id, userId: 'buyer', name: 'Buyer', images: [] }))
         const reads = replica.get(ReadPortfolio)
         if (!existing) {
           await assert.rejects(
@@ -102,6 +118,12 @@ it('preserves legacy image lists and combines portfolio and owner filters', asyn
         await assert.rejects(
           writes.update({ id, userId: owner, name: 'Other', images: ['foreign'] })
         )
+        active = false
+        await assert.rejects(writes.update({ id, userId: owner, name: 'Revoked', images: [] }), {
+          name: 'PortfolioAccessDeniedError',
+        })
+        assert.deepEqual((await reads.findAll({ id: [id] })).rows[0].images, ['a', 'b'])
+        active = true
         const updated = await writes.update({
           id,
           userId: owner,

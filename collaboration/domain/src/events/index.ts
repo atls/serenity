@@ -1,4 +1,4 @@
-export * from './SpecialistUpdated.js'
+export * from './specialist-updated.js'
 export * from './ProjectCreated.js'
 export * from './ProjectUpdated.js'
 export * from './DiscussionCreated.js'

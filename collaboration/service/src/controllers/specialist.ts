@@ -1,15 +1,17 @@
-import { Inject }                    from '@nestjs/common'
-import { Controller }                from '@nestjs/common'
-import { UseFilters }                from '@nestjs/common'
-import { UsePipes }                  from '@nestjs/common'
-import { GrpcMethod }                from '@nestjs/microservices'
+import { Inject }                     from '@nestjs/common'
+import { Controller }                 from '@nestjs/common'
+import { UseFilters }                 from '@nestjs/common'
+import { UsePipes }                   from '@nestjs/common'
+import { GrpcMethod }                 from '@nestjs/microservices'
 
-import { ReadSpecialists }           from '@collaboration/application'
-import { ChangeAccountTypeCommand }  from '@collaboration/application'
-import { ManageSpecialists }         from '@collaboration/application'
-import { UpdateSpecialistCommand }   from '@collaboration/application'
-import { GrpcFieldValidationFilter } from '@protos/common/grpc-validation'
-import { grpcFieldValidation }       from '@protos/common/grpc-validation'
+import { ReadSpecialists }            from '@collaboration/application'
+import { ChangeAccountTypeCommand }   from '@collaboration/application'
+import { ManageSpecialists }          from '@collaboration/application'
+import { UpdateSpecialistCommand }    from '@collaboration/application'
+import { InvalidCompanyError }        from '@collaboration/domain'
+import { InvalidSpecialisationError } from '@collaboration/domain'
+import { GrpcFieldValidationFilter }  from '@protos/common/grpc-validation'
+import { grpcFieldValidation }        from '@protos/common/grpc-validation'
 
 @Controller()
 @UseFilters(GrpcFieldValidationFilter)
@@ -22,10 +24,13 @@ export class SpecialistController {
   @GrpcMethod('CollaborationService', 'updateSpecialist')
   @UsePipes(grpcFieldValidation)
   async updateSpecialist(request: UpdateSpecialistCommand) {
-    const result = await this.specialists.update(request)
-
-    return {
-      result,
+    try {
+      return { result: await this.specialists.update(request) }
+    } catch (error) {
+      if (error instanceof InvalidSpecialisationError)
+        return { errors: { [error.field]: error.message } }
+      if (error instanceof InvalidCompanyError) return { errors: { formOfWork: error.message } }
+      throw error
     }
   }
 

@@ -2728,10 +2728,6 @@ __metadata:
 "@collaboration/domain@npm:0.0.1, @collaboration/domain@workspace:0.0.1, @collaboration/domain@workspace:collaboration/domain":
   version: 0.0.0-use.local
   resolution: "@collaboration/domain@workspace:collaboration/domain"
-  dependencies:
-    "@nestjs/common": "npm:11.1.27"
-  peerDependencies:
-    "@nestjs/common": "*"
   languageName: unknown
   linkType: soft
 
@@ -2801,6 +2797,7 @@ __metadata:
     "@nestjs/core": "npm:11.1.27"
     "@nestjs/microservices": "npm:11.1.27"
     "@nestjs/testing": "npm:11.1.27"
+    "@protos/catalog": "workspace:^"
     "@protos/collaboration": "npm:0.0.1"
     "@protos/common": "workspace:^"
     "@protos/files": "workspace:^"
@@ -7441,6 +7438,8 @@ __metadata:
     "@portfolio/persistence": "workspace:0.0.0"
     "@protos/common": "workspace:^"
     "@protos/files": "workspace:^"
+    "@protos/identity": "workspace:^"
+    "@protos/interfaces": "workspace:^"
     "@protos/portfolio": "workspace:0.0.0"
     "@serenity/error-reporting": "workspace:*"
     "@types/node": "npm:12.12.14"
