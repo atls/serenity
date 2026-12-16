@@ -3,9 +3,10 @@ import { useCallback } from 'react'
 import { useIntl }     from 'react-intl'
 import React           from 'react'
 
+import { Condition }   from '@ui/condition'
 import { useDrawer }   from '@ui/drawer'
 
-import { Navigation }  from './Navigation.js'
+import { Navigation }  from './view.js'
 import { useProfile }  from './hook/hook.js'
 
 const TRAEFIK_LOCAL_PORTS = ['18880', '18443']
@@ -114,10 +115,16 @@ const MemberNavigation = () => <NavigationContent profile={useProfile()} />
 
 const NavigationFragment = () => {
   const user: unknown = useUser()
-  return typeof user === 'string' && user.length > 0 ? (
-    <MemberNavigation />
-  ) : (
-    <NavigationContent profile={{}} />
+  const signedIn = typeof user === 'string' && user.length > 0
+  return (
+    <>
+      <Condition match={signedIn}>
+        <MemberNavigation />
+      </Condition>
+      <Condition match={!signedIn}>
+        <NavigationContent profile={{}} />
+      </Condition>
+    </>
   )
 }
 

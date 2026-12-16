@@ -1,7 +1,8 @@
 import type { ComponentType }             from 'react'
 import type { PropsWithChildren }         from 'react'
 
-import type { NavigationProps }           from './navigation.interfaces.js'
+import type { AccountActions }            from './actions.js'
+import type { NavigationProfile }         from './hook/hook.js'
 
 import { WithUser as BaseWithUser }       from '@atls/react-user'
 import { WithoutUser as BaseWithoutUser } from '@atls/react-user'
@@ -9,6 +10,7 @@ import React                              from 'react'
 
 import { Chat }                           from '@collaboration/client/discussion/chat'
 import { Button }                         from '@ui/button'
+import { Condition }                      from '@ui/condition'
 import { DrawerProvider }                 from '@ui/drawer'
 import { Hamburger }                      from '@ui/hamburger'
 import { ArrowDownIcon }                  from '@ui/icons'
@@ -20,12 +22,23 @@ import { NextLink as Link }               from '@ui/link'
 import { NextNavLink as NavLink }         from '@ui/link'
 import { Navigation as UINavigation }     from '@ui/navigation'
 
-import { Drawer }                         from './Drawer.js'
-import { Profile }                        from './Profile.js'
-import messages                           from './messages.js'
+import { Drawer }                         from './drawer.js'
+import { Profile }                        from './profile.js'
+import messages                           from './locales/messages.js'
 
 const WithUser = BaseWithUser as ComponentType<PropsWithChildren>
 const WithoutUser = BaseWithoutUser as ComponentType<PropsWithChildren>
+
+interface NavigationProps extends AccountActions {
+  profile: NavigationProfile
+  visibleMenu: boolean
+  visibleCatalog: boolean
+  openMenu: () => void
+  closeMenu: () => void
+  openCatalog: () => void
+  closeCatalog: () => void
+  onLogin: () => void
+}
 
 export const Navigation = ({
   intl,
@@ -49,7 +62,7 @@ export const Navigation = ({
     <UINavigation>
       <Layout flexBasis={32} />
       <Layout alignItems='center'>
-        <Link href='/' fontSize='2px'>
+        <Link href='/'>
           <LogoIcon width={52} height={20} />
         </Link>
       </Layout>
@@ -60,14 +73,14 @@ export const Navigation = ({
             <Button
               color={visibleCatalog ? 'whiteBlack' : 'chicago'}
               fontWeight='bold'
-              borderRadius={20}
+              borderRadius='large'
               onClick={() => {
                 if (visibleCatalog) closeCatalog()
                 else openCatalog()
               }}
             >
               {intl.formatMessage(messages.catalog)}
-              <ArrowDownIcon color={visibleCatalog ? '#000000' : '#FFFFFF'} />
+              <ArrowDownIcon color='currentColor' />
             </Button>
           </Layout>
           <Layout flexBasis={32} />
@@ -120,6 +133,8 @@ export const Navigation = ({
       onOpenNewMyProjects={onOpenNewMyProjects}
       onOpenMyReplies={onOpenMyReplies}
     />
-    {(profile.type === 'customer' || profile.account?.type === 'pro') && <Chat />}
+    <Condition match={profile.type === 'customer' || profile.account?.type === 'pro'}>
+      <Chat />
+    </Condition>
   </DrawerProvider>
 )
