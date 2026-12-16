@@ -1,19 +1,62 @@
-import type { Snapshot }  from '@collaboration/application'
-import type { Snapshots } from '@collaboration/application'
+import type { Snapshot }      from '@collaboration/application/permissions/ports'
+import type { Snapshots }     from '@collaboration/application/permissions/ports'
+import type { EntityManager } from '@mikro-orm/core'
 
-import { IsolationLevel } from '@mikro-orm/core'
-import { MikroORM }       from '@mikro-orm/core'
-import { Inject }         from '@nestjs/common'
-import { Injectable }     from '@nestjs/common'
+import { IsolationLevel }     from '@mikro-orm/core'
+import { MikroORM }           from '@mikro-orm/core'
+import { Inject }             from '@nestjs/common'
+import { Injectable }         from '@nestjs/common'
 
-import { Chat }           from '@collaboration/persistence'
-import { Discussion }     from '@collaboration/persistence'
-import { Project }        from '@collaboration/persistence'
-import { Reply }          from '@collaboration/persistence'
+import { Chat }               from '@collaboration/persistence'
+import { Discussion }         from '@collaboration/persistence'
+import { Project }            from '@collaboration/persistence'
+import { Reply }              from '@collaboration/persistence'
 
 @Injectable()
 export class PostgresSnapshot implements Snapshots {
   constructor(@Inject(MikroORM) private readonly orm: MikroORM) {}
+
+  async chat(id: string, apply: Parameters<Snapshots['chat']>[1]) {
+    return this.locked(async (em) => {
+      const chat = await em.findOne(Chat, { id })
+      if (!chat) return false
+      const discussion = await em.findOne(Discussion, { id: chat.discussionId })
+      if (!discussion) return false
+      return apply(chat, discussion)
+    })
+  }
+
+  async order(id: string, replyId: string | undefined, apply: Parameters<Snapshots['order']>[2]) {
+    return this.locked(async (em) => {
+      const project = await em.findOne(
+        Project,
+        { id },
+        { fields: ['id', 'customerId', 'selectedReplyId', 'status'] }
+      )
+      if (!project) return false
+      const target = replyId ?? project.selectedReplyId
+      if (!target) return apply({ projects: [project], replies: [], discussions: [] })
+      const reply = await em.findOne(
+        Reply,
+        { id: target, projectId: id },
+        { populate: ['discussion'] }
+      )
+      if (!reply) return false
+      return apply({
+        projects: [project],
+        replies: [
+          {
+            id: reply.id,
+            projectId: id,
+            specialistId: reply.specialistId,
+            status: reply.status,
+            discussionId: reply.discussion.id,
+          },
+        ],
+        discussions: [reply.discussion],
+      })
+    })
+  }
 
   async publish(apply: (state: Snapshot) => Promise<void>) {
     return this.orm.em.fork().transactional(
@@ -63,6 +106,24 @@ export class PostgresSnapshot implements Snapshots {
         return true
       },
       { isolationLevel: IsolationLevel.REPEATABLE_READ }
+    )
+  }
+
+  private async locked(apply: (em: EntityManager) => Promise<boolean>) {
+    return this.orm.em.fork().transactional(
+      async (em) => {
+        const connection = em.getConnection()
+        const transaction = em.getTransactionContext()
+        await connection.execute("set local lock_timeout = '3s'", [], 'run', transaction)
+        await connection.execute(
+          "select pg_advisory_xact_lock(hashtext('serenity:permissions'))",
+          [],
+          'get',
+          transaction
+        )
+        return apply(em)
+      },
+      { isolationLevel: IsolationLevel.READ_COMMITTED }
     )
   }
 }

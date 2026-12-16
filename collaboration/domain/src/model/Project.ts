@@ -145,20 +145,18 @@ export class Project extends AggregateRoot implements ProjectProperties {
     }
   }
 
-  rejectReply(reply: Reply) {
-    if (this.status === ProjectStatus.selected) {
-      reply.changeStatus(ReplyStatus.rejected)
-
-      this.when(new ProjectReplyRejected(this.id, reply.id))
-    }
+  rejectReply(reply: Reply, specialistId: string) {
+    if (!this.isSelected(reply, specialistId)) return false
+    reply.changeStatus(ReplyStatus.rejected)
+    this.when(new ProjectReplyRejected(this.id, reply.id))
+    return true
   }
 
-  confirmReply(reply: Reply) {
-    if (this.status === ProjectStatus.selected) {
-      reply.changeStatus(ReplyStatus.performed)
-
-      this.when(new ProjectReplyConfirmed(this.id, reply.id))
-    }
+  confirmReply(reply: Reply, specialistId: string) {
+    if (!this.isSelected(reply, specialistId)) return false
+    reply.changeStatus(ReplyStatus.performed)
+    this.when(new ProjectReplyConfirmed(this.id, reply.id))
+    return true
   }
 
   publish() {
@@ -224,5 +222,16 @@ export class Project extends AggregateRoot implements ProjectProperties {
 
   protected whenProjectReplyConfirmed(event: ProjectReplyConfirmed): void {
     this.status = ProjectStatus.performed
+  }
+
+  private isSelected(reply: Reply, specialistId: string) {
+    return (
+      this.status === ProjectStatus.selected &&
+      this.selectedReplyId === reply.id &&
+      reply.projectId === this.id &&
+      reply.status === ReplyStatus.chosen &&
+      Boolean(specialistId) &&
+      reply.specialistId === specialistId
+    )
   }
 }

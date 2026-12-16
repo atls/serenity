@@ -9,14 +9,14 @@ import { Transport }                   from '@nestjs/microservices'
 
 import { SEARCH_EVENTS_CLIENT }        from './events/index.js'
 import { DomainEventPublisher }        from './events/index.js'
-import { SpecialistEntityRepository }  from './repositories/index.js'
-import { CustomerEntityRepository }    from './repositories/index.js'
-import { ProjectEntityRepository }     from './repositories/index.js'
-import { MessageEntityRepository }     from './repositories/index.js'
-import { DiscussionEntityRepository }  from './repositories/index.js'
-import { ReplyEntityRepository }       from './repositories/index.js'
-import { ReviewEntityRepository }      from './repositories/index.js'
-import { ChatEntityRepository }        from './repositories/index.js'
+import { SpecialistRepository }        from './repositories/index.js'
+import { CustomerRepository }          from './repositories/index.js'
+import { ProjectRepository }           from './repositories/index.js'
+import { MessageRepository }           from './repositories/index.js'
+import { DiscussionRepository }        from './repositories/index.js'
+import { ReplyRepository }             from './repositories/index.js'
+import { ReviewRepository }            from './repositories/index.js'
+import { ChatRepository }              from './repositories/index.js'
 import { collaborationDatabaseConfig } from './config.js'
 import { accountSchema }               from './entities/Account.js'
 import { addressSchema }               from './entities/Address.js'
@@ -81,25 +81,25 @@ const database = MikroOrmModule.forRootAsync({
     database,
   ],
   providers: [
-    SpecialistEntityRepository,
-    CustomerEntityRepository,
-    ProjectEntityRepository,
-    MessageEntityRepository,
-    DiscussionEntityRepository,
-    ReplyEntityRepository,
-    ReviewEntityRepository,
-    ChatEntityRepository,
+    SpecialistRepository,
+    CustomerRepository,
+    ProjectRepository,
+    MessageRepository,
+    DiscussionRepository,
+    ReplyRepository,
+    ReviewRepository,
+    ChatRepository,
     DomainEventPublisher,
   ],
   exports: [
-    SpecialistEntityRepository,
-    CustomerEntityRepository,
-    ProjectEntityRepository,
-    MessageEntityRepository,
-    DiscussionEntityRepository,
-    ReplyEntityRepository,
-    ReviewEntityRepository,
-    ChatEntityRepository,
+    SpecialistRepository,
+    CustomerRepository,
+    ProjectRepository,
+    MessageRepository,
+    DiscussionRepository,
+    ReplyRepository,
+    ReviewRepository,
+    ChatRepository,
   ],
 })
 export class PersistenceModule {
