@@ -52,13 +52,21 @@ it('isolates private mutations and drops the operations of a disconnected module
   await write(projects, 'other/public/create', mutation)
   await write(projects, 'serenity/public/tests/create', mutation)
 
-  const modules = [catalog, projects]
+  const cabinet = join(directory, 'applications/cabinet/entrypoints/renderer')
+  await mkdir(join(cabinet, 'src'), { recursive: true })
+  await writeFile(
+    join(cabinet, 'src/operation.ts'),
+    "import { gql } from 'graphql-tag'; export const operation = gql`query Cabinet { me { id } }`"
+  )
+  const modules = [catalog, projects, cabinet]
   const admin = await compile('private', modules)
   assert.match(admin, /CreateCategoryDocument/)
   assert.doesNotMatch(admin, /CatalogDocument|ProjectsDocument/)
   const storefront = await compile('public', modules)
   assert.match(storefront, /CatalogDocument/)
   assert.match(storefront, /ProjectsDocument/)
+  assert.match(storefront, /CabinetDocument/)
+  assert.doesNotMatch(admin, /CabinetDocument/)
   assert.doesNotMatch(storefront, /CreateCategoryDocument/)
   const remaining = await compile('public', [projects])
   assert.doesNotMatch(remaining, /CatalogDocument/)

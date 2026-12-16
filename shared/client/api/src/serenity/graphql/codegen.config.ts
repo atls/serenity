@@ -30,6 +30,7 @@ export function gatewayConfig(
     const path = relative(sourceRoot, workspace)
     const browser =
       matchesGlob(path, '{site,fragments,identity,ui}/**') ||
+      matchesGlob(path, 'applications/*/entrypoints/renderer') ||
       matchesGlob(path, 'contexts/*/client') ||
       matchesGlob(path, 'shared/client/*')
     if (browser && gateway === 'public') {
