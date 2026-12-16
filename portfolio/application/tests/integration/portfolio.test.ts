@@ -12,6 +12,7 @@ import { it }         from 'node:test'
 import { promisify }  from 'node:util'
 
 import { Test }       from '@nestjs/testing'
+import { of }         from 'rxjs'
 
 const run = promisify(execFile)
 
@@ -46,6 +47,7 @@ it('preserves legacy image lists and combines portfolio and owner filters', asyn
       await import('../../src/index.js')
     const { PersistenceModule } = await import('@portfolio/persistence')
     const { ImageOwnership } = await import('@protos/files/images')
+    const { identityClient } = await import('../../src/services/SpecialistAccess.js')
     const connection = ['-h', socket, '-U', user]
     const sql = async (query: string) =>
       (
@@ -69,6 +71,18 @@ it('preserves legacy image lists and combines portfolio and owner filters', asyn
       }
       const createApp = async () =>
         Test.createTestingModule({ imports: [ApplicationModule] })
+          .overrideProvider(identityClient)
+          .useValue({
+            getService: () => ({
+              getUsers: ({ filters }: { filters: { id: Array<string> } }) =>
+                of({
+                  rows: filters.id.map((account) => ({
+                    id: account,
+                    profile: { type: account === 'buyer' ? 'customer' : 'specialist' },
+                  })),
+                }),
+            }),
+          })
           .overrideProvider(ImageOwnership)
           .useValue({
             owns: async (account: string, ids: Array<string>) =>
@@ -82,6 +96,7 @@ it('preserves legacy image lists and combines portfolio and owner filters', asyn
       try {
         await Promise.all([app.init(), replica.init()])
         const writes = app.get(PortfolioService)
+        await assert.rejects(writes.create({ id, userId: 'buyer', name: 'Buyer', images: [] }))
         const reads = replica.get(PortfolioQueriesService)
         if (!existing) {
           assert.deepEqual((await reads.findAll()).rows, [])

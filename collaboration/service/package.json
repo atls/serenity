@@ -17,6 +17,7 @@
     "@nestjs/common": "11.1.27",
     "@nestjs/core": "11.1.27",
     "@nestjs/microservices": "11.1.27",
+    "@protos/catalog": "workspace:^",
     "@protos/collaboration": "0.0.1",
     "@protos/common": "workspace:^",
     "@protos/files": "workspace:^",

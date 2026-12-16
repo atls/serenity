@@ -102,14 +102,15 @@ export const startGateway = async (t: TestContext) => {
       done(null, { result: { id: call.request.id, url: 'https://test.invalid/preview' } })
     },
   })
-  const denyPortfolio: grpc.handleUnaryCall<object, object> = (_, done) => {
+  const denyWrite: grpc.handleUnaryCall<object, object> = (_, done) => {
     done({ code: grpc.status.PERMISSION_DENIED, message: 'Permission denied' })
   }
   await add('portfolio', 'PortfolioService', {
-    createPortfolio: denyPortfolio,
-    updatePortfolio: denyPortfolio,
+    createPortfolio: denyWrite,
+    updatePortfolio: denyWrite,
   })
   await add('collaboration', 'CollaborationService', {
+    updateSpecialist: denyWrite,
     getProjects: unary(() => ({ rows: [{ id: 'project', customerId: 'alice' }] })),
     getReplies: (call: grpc.ServerUnaryCall<object, object>, done: grpc.sendUnaryData<object>) => {
       participants.push(call.metadata.get('serenity-participant'))

@@ -9,6 +9,7 @@
     "@portfolio/domain": "workspace:0.0.0",
     "@portfolio/persistence": "workspace:0.0.0",
     "@protos/files": "workspace:^",
+    "@protos/identity": "workspace:^",
     "class-validator": "0.15.1",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2"
@@ -19,7 +20,8 @@
     "@nestjs/common": "11.1.27",
     "@nestjs/core": "11.1.27",
     "@nestjs/microservices": "11.1.27",
-    "@nestjs/testing": "11.1.27"
+    "@nestjs/testing": "11.1.27",
+    "@protos/interfaces": "workspace:^"
   },
   "peerDependencies": {
     "@nestjs/common": "11.1.27",

@@ -59,6 +59,7 @@ it('creates a project and a linked specialist reply with its discussion', async 
       ReplyService,
       DiscussionQueriesService,
       SpecialistService,
+      SpecialistQueriesService,
       ReplyQueriesService,
     } = await import('../../src/index.js')
     const { PersistenceModule, ReplyEntityRepository } = await import('@collaboration/persistence')
@@ -67,6 +68,9 @@ it('creates a project and a linked specialist reply with its discussion', async 
     const { KetoRelations } = await import('../../src/permissions/keto-relations.js')
     const { identityClient } = await import('../../src/permissions/profile-roles.js')
     const { ImageOwnership } = await import('@protos/files/images')
+    const { catalogClient } = await import('../../src/services/CategoryLookup.js')
+    const main = randomUUID()
+    const additional = randomUUID()
     const customerId = randomUUID()
     const specialistId = randomUUID()
     const otherCustomer = randomUUID()
@@ -84,6 +88,17 @@ it('creates a project and a linked specialist reply with its discussion', async 
     const events: Array<string> = []
     const createApp = async () =>
       Test.createTestingModule({ imports: [ApplicationModule] })
+        .overrideProvider(catalogClient)
+        .useValue({
+          getService: () => ({
+            getCategories: ({ filters }: { filters: { id: Array<string> } }) =>
+              of({
+                rows: [main, additional]
+                  .filter((id) => filters.id.includes(id))
+                  .map((id) => ({ id })),
+              }),
+          }),
+        })
         .overrideProvider(ImageOwnership)
         .useValue({
           owns: async (id: string, ids: Array<string>) =>
@@ -146,15 +161,31 @@ it('creates a project and a linked specialist reply with its discussion', async 
         'select count(*) from collaboration_mikro_orm_migrations',
       ])
       assert.equal(stdout.trim(), '1')
-      await app.get(SpecialistService).update({
+      const settings = {
         id: specialistId,
         formOfWork: FormOfWork.company,
         companyName: 'Acme',
         numberOfEmployees: '4',
-        mainSpecialisation: ['tiles'],
-        additionalSpecialisation: [],
+        mainSpecialisation: [main],
+        additionalSpecialisation: [additional],
         description: 'Example',
-      })
+      }
+      const specialist = app.get(SpecialistService)
+      const profiles = replica.get(SpecialistQueriesService)
+      await assert.rejects(specialist.update({ ...settings, id: customerId }))
+      await assert.rejects(specialist.update({ ...settings, mainSpecialisation: [randomUUID()] }))
+      await assert.rejects(
+        specialist.update({ ...settings, additionalSpecialisation: [randomUUID()] })
+      )
+      await assert.rejects(specialist.update({ ...settings, companyName: '' }))
+      assert.deepEqual((await profiles.findAll()).rows, [])
+      await specialist.update(settings)
+      const saved = (await profiles.findAll(undefined, { id: [specialistId] })).rows[0]
+      assert.equal(saved.description, 'Example')
+      assert.equal(saved.interaction.name, 'Acme')
+      assert.equal(saved.interaction.numberOfEmployees, '4')
+      assert.deepEqual(saved.specialisation.main, [main])
+      assert.deepEqual(saved.specialisation.additional, [additional])
       await assert.rejects(
         app
           .get(CustomerService)

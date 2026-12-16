@@ -10,9 +10,9 @@ export class UpdateSpecialistCommand {
   @IsEnum(FormOfWork)
   formOfWork: FormOfWork
 
-  numberOfEmployees: string
+  numberOfEmployees?: string
 
-  companyName: string
+  companyName?: string
 
   description: string
 

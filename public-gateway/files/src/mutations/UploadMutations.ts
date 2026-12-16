@@ -1,14 +1,11 @@
 import type { ClientGrpc }       from '@nestjs/microservices'
 
 import { Injectable }            from '@nestjs/common'
-import { ForbiddenException }    from '@nestjs/common'
 import { OnModuleInit }          from '@nestjs/common'
 import { Args }                  from '@nestjs/graphql'
 import { Context }               from '@nestjs/graphql'
 import { Mutation }              from '@nestjs/graphql'
 import { Client }                from '@nestjs/microservices'
-import { status }                from '@grpc/grpc-js'
-import { firstValueFrom }        from 'rxjs'
 
 import { clientOptions }         from '@protos/files'
 import { files }                 from '@protos/interfaces'
@@ -31,14 +28,8 @@ export class UploadMutations implements OnModuleInit {
   }
 
   @Mutation((returns) => ConfirmUploadResponse)
-  async confirmUpload(@Args('input') input: ConfirmUploadInput, @Context('user') ownerId: string) {
-    try {
-      return await firstValueFrom(this.fileService.confirmUpload({ ...input, ownerId }))
-    } catch (error) {
-      if (error instanceof Error && 'code' in error && error.code === status.PERMISSION_DENIED)
-        throw new ForbiddenException()
-      throw error
-    }
+  confirmUpload(@Args('input') input: ConfirmUploadInput, @Context('user') ownerId: string) {
+    return this.fileService.confirmUpload({ ...input, ownerId })
   }
 
   onModuleInit() {

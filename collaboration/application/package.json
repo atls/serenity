@@ -8,6 +8,8 @@
     "@collaboration/domain": "0.0.1",
     "@collaboration/persistence": "0.0.1",
     "@mikro-orm/core": "7.2.13",
+    "@protos/catalog": "workspace:^",
+    "@protos/common": "workspace:^",
     "@protos/files": "workspace:^",
     "@protos/identity": "workspace:^",
     "class-validator": "0.15.1",
