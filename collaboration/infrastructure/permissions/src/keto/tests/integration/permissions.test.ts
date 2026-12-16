@@ -115,6 +115,23 @@ it(
       process.env = previous
     })
     const client = new KetoRelations()
+    const member = {
+      namespace: 'Marketplace' as const,
+      object: `${id}platform`,
+      relation: 'customers',
+      subject_id: `${id}buyer`,
+    }
+    await client.replace([member])
+    await client.replace([member])
+    assert.equal(
+      await client.allows('Marketplace', member.object, 'createProject', `${id}buyer`),
+      true
+    )
+    assert.equal(
+      await client.allows('Marketplace', member.object, 'offerService', `${id}buyer`),
+      false
+    )
+    await check('Marketplace', 'platform', 'offerService', 'first', true)
     await client.replace([
       { namespace: 'Project', object: `${id}job`, relation: 'owner', subject_id: `${id}buyer` },
     ])

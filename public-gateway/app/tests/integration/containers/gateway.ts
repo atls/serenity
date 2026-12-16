@@ -66,6 +66,7 @@ export const startGateway = async (t: TestContext) => {
     getCategories: unary(() => ({ rows: [{ id: 'design', name: 'Design' }] })),
   })
   await add('hits', 'HitsService', {
+    getActivities: unary(() => ({ rows: [{ id: 'alice', last: 1700000001000 }] })),
     trackActivity: unary<hits.TrackActivityRequest>(({ id }) => {
       if (id) activities.push(id)
       return {}
@@ -124,6 +125,7 @@ export const startGateway = async (t: TestContext) => {
     updatePortfolio: denyWrite,
   })
   await add('search', 'SearchService', {
+    searchProjects: unary(() => ({ rows: [{ id: 'project' }] })),
     searchSpecialists: unary(() => ({ rows: [{ id: 'bob' }] })),
   })
   await add('collaboration', 'CollaborationService', {
@@ -155,7 +157,9 @@ export const startGateway = async (t: TestContext) => {
     ) => {
       const customerIds = call.request.filters?.customerId
       if (!customerIds?.length) {
-        done(null, { rows: [{ id: 'project', customerId: 'alice' }] })
+        done(null, {
+          rows: [{ id: 'project', customerId: 'alice', publicationDate: 1700000000000 }],
+        })
         return
       }
       const [owner] = customerIds

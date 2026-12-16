@@ -3,7 +3,7 @@ import { ObjectType }     from '@nestjs/graphql'
 
 import { Profile }        from '@public-gateway/identity'
 
-import { Activity }       from './Activity.js'
+import { Activity }       from './activity.js'
 import { CustomerMember } from './CustomerMember.js'
 
 @ObjectType()

@@ -1,8 +1,10 @@
-import type { Relations } from './ports/relations.js'
-import type { Roles }     from './ports/roles.js'
-import type { Snapshots } from './ports/snapshot.js'
+import type { Relations }  from './ports/relations.js'
+import type { Roles }      from './ports/roles.js'
+import type { Snapshots }  from './ports/snapshot.js'
+import type { Role }       from './relations.js'
 
-import { orderRelations } from './relations.js'
+import { marketplaceRole } from './relations.js'
+import { orderRelations }  from './relations.js'
 
 export class PermissionSynchronizer {
   constructor(
@@ -10,6 +12,15 @@ export class PermissionSynchronizer {
     private readonly profiles: Roles,
     private readonly relations: Relations
   ) {}
+
+  async ensureRole(user: string, expected: Role) {
+    return this.snapshots.role(async () => {
+      const current = await this.profiles.read([user])
+      if (current.get(user) !== expected) return false
+      await this.relations.replace([marketplaceRole(user, expected)])
+      return true
+    })
+  }
 
   async orderChanged(id: string, replyId?: string) {
     return this.snapshots.order(id, replyId, async ({ projects, replies, discussions }) => {

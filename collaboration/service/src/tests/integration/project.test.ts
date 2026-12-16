@@ -129,16 +129,34 @@ it('creates a project and a linked specialist reply with its discussion', async 
         .useValue({
           configured: false,
           allows: async (namespace: string, object: string, action: string, subject: string) =>
-            !unavailable &&
-            (namespace !== 'Discussion' ||
-              action !== 'send' ||
-              snapshot.some(
-                (row) =>
-                  row.namespace === 'Discussion' &&
-                  row.object === object &&
-                  row.relation === 'participants' &&
-                  row.subject_id === subject
-              )),
+            unavailable
+              ? undefined
+              : (namespace !== 'Marketplace' ||
+                  snapshot.some(
+                    (row) =>
+                      row.namespace === namespace &&
+                      row.object === object &&
+                      row.subject_id === subject &&
+                      row.relation === (action === 'createProject' ? 'customers' : 'specialists')
+                  )) &&
+                (namespace !== 'Project' ||
+                  action !== 'edit' ||
+                  snapshot.some(
+                    (row) =>
+                      row.namespace === namespace &&
+                      row.object === object &&
+                      row.subject_id === subject &&
+                      row.relation === 'owner'
+                  )) &&
+                (namespace !== 'Discussion' ||
+                  action !== 'send' ||
+                  snapshot.some(
+                    (row) =>
+                      row.namespace === 'Discussion' &&
+                      row.object === object &&
+                      row.relation === 'participants' &&
+                      row.subject_id === subject
+                  )),
           include: async (relations: Array<Relation>) => {
             if (fail) throw new Error('Unavailable')
             snapshot.push(...relations)
@@ -149,7 +167,10 @@ it('creates a project and a linked specialist reply with its discussion', async 
               .filter(
                 (existing) =>
                   !relations.some(
-                    (row) => row.namespace === existing.namespace && row.object === existing.object
+                    (row) =>
+                      row.namespace === existing.namespace &&
+                      row.object === existing.object &&
+                      (row.namespace !== 'Marketplace' || row.subject_id === existing.subject_id)
                   )
               )
               .concat(relations)
@@ -206,7 +227,29 @@ it('creates a project and a linked specialist reply with its discussion', async 
       }
       const specialist = app.get(ManageSpecialists)
       const profiles = replica.get(ReadSpecialists)
-      await assert.rejects(specialist.update({ ...settings, id: customerId }))
+      await t.test(
+        'only grants a verified new profile access after Keto confirms its role',
+        async () => {
+          await assert.rejects(specialist.update({ ...settings, id: customerId }), {
+            name: 'AccessDeniedError',
+          })
+          assert.deepEqual(snapshot, [])
+          unavailable = true
+          try {
+            await assert.rejects(specialist.update(settings), { name: 'AccessDeniedError' })
+            assert.deepEqual(snapshot, [])
+          } finally {
+            unavailable = false
+          }
+          fail = true
+          try {
+            await assert.rejects(specialist.update(settings), { name: 'AccessDeniedError' })
+            assert.deepEqual(snapshot, [])
+          } finally {
+            fail = false
+          }
+        }
+      )
       await assert.rejects(specialist.update({ ...settings, mainSpecialisation: [randomUUID()] }))
       await assert.rejects(
         specialist.update({ ...settings, additionalSpecialisation: [randomUUID()] })
@@ -254,6 +297,8 @@ it('creates a project and a linked specialist reply with its discussion', async 
       const subjects = (relation: string) =>
         snapshot.filter((tuple) => tuple.relation === relation).map((tuple) => tuple.subject_id)
       assert.deepEqual(subjects('owner'), [customerId])
+      assert.deepEqual(subjects('specialists'), [specialistId])
+      assert.deepEqual(subjects('customers'), [customerId])
       assert.equal(project.id, 'P000001')
       roles.set(otherCustomer, 'customer')
       roles.set(otherSpecialist, 'specialist')
@@ -261,7 +306,22 @@ it('creates a project and a linked specialist reply with its discussion', async 
       const drafts = { customerId: [customerId] }
       assert.deepEqual((await queries.findAll(undefined, drafts)).rows, [])
       assert.deepEqual((await queries.findAll(undefined, drafts, otherCustomer)).rows, [])
-      assert.equal((await queries.findAll(undefined, drafts, customerId)).rows.length, 1)
+      await t.test(
+        'reads the new draft from another replica without waiting for a refresh',
+        async () => {
+          const owner = replica.get(ReadProjects)
+          assert.deepEqual(
+            (await owner.findAll(undefined, drafts, customerId)).rows.map((row) => row.id),
+            [project.id]
+          )
+          unavailable = true
+          try {
+            assert.deepEqual((await owner.findAll(undefined, drafts, customerId)).rows, [])
+          } finally {
+            unavailable = false
+          }
+        }
+      )
       const edit = {
         id: project.id,
         customerId,

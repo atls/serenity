@@ -46,6 +46,7 @@ export class ProjectOwnerResolver {
       return null
     }
 
-    return activityLoader.load(customerId)
+    const activity = await activityLoader.load(customerId)
+    return activity ? { last: activity.last == null ? null : new Date(activity.last) } : null
   }
 }

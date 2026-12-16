@@ -16,6 +16,13 @@ export interface Relation {
 export const prefix = 'serenity:'
 export const marketplace = `${prefix}platform`
 
+export const marketplaceRole = (id: string, role: Role): Relation => ({
+  namespace: 'Marketplace',
+  object: marketplace,
+  relation: role === 'customer' ? 'customers' : 'specialists',
+  subject_id: id,
+})
+
 export const orderRelations = (
   roles: ReadonlyMap<string, Role>,
   projects: Snapshot['projects'],
@@ -32,12 +39,7 @@ export const orderRelations = (
   const threads = new Map(discussions.map((discussion) => [discussion.id, discussion]))
 
   for (const [id, role] of roles) {
-    tuples.push({
-      namespace: 'Marketplace',
-      object: marketplace,
-      relation: role === 'customer' ? 'customers' : 'specialists',
-      subject_id: id,
-    })
+    tuples.push(marketplaceRole(id, role))
   }
   for (const project of owners.values()) {
     const object = prefix + project.id

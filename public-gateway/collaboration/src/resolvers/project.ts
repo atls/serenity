@@ -17,6 +17,11 @@ import { Project }            from '../types/index.js'
 @Resolver(() => Project)
 export class ProjectResolver {
   @ResolveField()
+  publicationDate(@Root() { publicationDate }: collaboration.Project) {
+    return publicationDate == null ? null : new Date(publicationDate)
+  }
+
+  @ResolveField()
   async category(
     @Root() { categoryId }: collaboration.Project,
     @Loader(CategoryLoader.name)
