@@ -8972,6 +8972,7 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "./identity/application/",\
         "packageDependencies": [\
           ["@identity/application", "workspace:identity/application"],\
+          ["@identity/domain", "workspace:identity/domain"],\
           ["@nestjs/common", "virtual:e3bc9cf00542caf5a0b57444e16164324cfdc3b002153ed398bdbf7dd652ae5b10b09a2a40f2e3c1cdaf577a9a363dafdefb54d63150c95b6fc966967c0c65d1#npm:11.1.27"],\
           ["class-validator", "npm:0.15.1"],\
           ["reflect-metadata", "npm:0.2.2"],\

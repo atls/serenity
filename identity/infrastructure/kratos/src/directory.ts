@@ -1,3 +1,4 @@
+import type { Profiles }      from '@identity/application'
 import type { Account }       from '@identity/application'
 import type { Directory }     from '@identity/application'
 import type { Identity }      from '@ory/kratos-client'
@@ -7,13 +8,29 @@ import { IdentityApi }        from '@ory/kratos-client'
 
 import { InvalidCursorError } from './errors/invalid-cursor.js'
 import { account }            from './mapper.js'
+import { patch }              from './patch.js'
 
 const pageSize = 50
 
-export class KratosDirectory implements Directory {
+export class KratosDirectory implements Directory, Profiles {
   private readonly endpoint = process.env.KRATOS_ADMIN_URL || 'http://kratos:4434'
 
   private readonly client = new IdentityApi(new Configuration({ basePath: this.endpoint }))
+
+  async load(id: string): ReturnType<Profiles['load']> {
+    const { data } = await this.client.getIdentity({ id })
+    const current = account(data)
+    return {
+      account: current,
+      save: async (changes) => {
+        const updated = await this.client.patchIdentity({
+          id,
+          jsonPatch: patch(data, changes, current.profile.type),
+        })
+        return account(updated.data)
+      },
+    }
+  }
 
   async *users(ids?: ReadonlyArray<string>): AsyncGenerator<Account> {
     const records = ids?.length ? this.byId([...new Set(ids.filter(Boolean))]) : this.pages()

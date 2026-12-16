@@ -461,6 +461,7 @@ type UpdatePortfolioResponse {
 type UpdateProfileErrors {
   address: String
   firstName: String
+  id: String
   lastName: String
   phone: String
   photoId: String
@@ -469,8 +470,8 @@ type UpdateProfileErrors {
 
 input UpdateProfileInput {
   address: String
-  firstName: String!
-  lastName: String!
+  firstName: String
+  lastName: String
   phone: String
   photoId: String
   website: String

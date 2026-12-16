@@ -11,16 +11,13 @@ import { firstValueFrom }      from 'rxjs'
 
 import { hits }                from '@protos/interfaces'
 
-const lastActivity: Map<string, number> = new Map()
-
-const needTrackActivity = (id: string) => {
-  const previous = lastActivity.get(id)
-  return previous === undefined || Date.now() - previous > 60 * 1000
-}
+const activityInterval = 60_000
 
 @Injectable()
 export class ActivityMiddleware implements NestMiddleware, OnModuleInit {
   private readonly logger = new Logger(ActivityMiddleware.name)
+
+  private readonly activity = new Set<string>()
 
   private hitsService: hits.HitsService
 
@@ -32,12 +29,15 @@ export class ActivityMiddleware implements NestMiddleware, OnModuleInit {
 
   async use(req: SessionRequest, _res: unknown, next: () => void) {
     const id = req.sessionUserId
-    if (id && needTrackActivity(id)) {
+    if (id && !this.activity.has(id)) {
+      this.activity.add(id)
       try {
         await firstValueFrom(this.hitsService.trackActivity({ id }))
-
-        lastActivity.set(id, Date.now())
+        setTimeout(() => {
+          this.activity.delete(id)
+        }, activityInterval).unref()
       } catch {
+        this.activity.delete(id)
         this.logger.warn('Could not track user activity')
       }
     }
