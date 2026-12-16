@@ -44,6 +44,7 @@ jobs:
         with:
           operation: build
           image: ${{ env.SITE_IMAGE }}
+          latestImage: ${{ env.SITE_IMAGE }}-runner
           workspace: '@site/renderer-entrypoint'
           builder: ghcr.io/atls/builder-base:24-2.1.1
           buildpack: ghcr.io/atls/buildpack-yarn-workspace:latest
