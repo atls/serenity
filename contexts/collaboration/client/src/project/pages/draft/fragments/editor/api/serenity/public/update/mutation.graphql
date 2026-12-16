@@ -1,0 +1,8 @@
+mutation UpdateCabinetDraft($input: UpdateProjectInput!) {
+  updateProject(input: $input) {
+    result {
+      id
+      status
+    }
+  }
+}

@@ -4,6 +4,7 @@
   "license": "BSD-3-Clause",
   "type": "module",
   "exports": {
+    "./project/draft": "./src/project/pages/draft/index.ts",
     "./project/detail": "./src/project/pages/detail/index.ts",
     "./specialist/detail": "./src/specialist/pages/detail/index.ts",
     "./discussion/chat": "./src/discussion/widgets/chat/index.ts",
@@ -41,6 +42,8 @@
     "@ui/relative-time": "workspace:*",
     "@ui/select": "workspace:*",
     "@ui/text": "workspace:*",
+    "@ui/theme": "workspace:*",
+    "@vanilla-extract/css": "1.21.3",
     "graphql": "16.14.2",
     "next": "16.5.1",
     "react": "19.3.1",
@@ -56,7 +59,6 @@
     "@testing/fragment-dom": "workspace:*",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "@ui/theme": "0.0.5",
     "next-router-mock": "1.0.5",
     "react-intl": "12.2.3",
     "rxjs": "7.8.2"

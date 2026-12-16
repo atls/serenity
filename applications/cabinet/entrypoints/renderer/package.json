@@ -13,6 +13,7 @@
   "dependencies": {
     "@apollo/client": "4.3.9",
     "@atls/next-config-with-pnp-workspaces": "0.0.1",
+    "@collaboration/client": "workspace:*",
     "@identity/client": "workspace:*",
     "@serenity/api": "workspace:*",
     "@serenity/error-reporting": "workspace:*",
