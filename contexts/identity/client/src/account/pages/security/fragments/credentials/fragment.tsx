@@ -22,6 +22,13 @@ export const Credentials = () => {
   const role = useRoleChoice()
   const intl = useIntl()
   const { flow } = useFlow()
+  const identity = flow && 'identity' in flow ? flow.identity : undefined
+  const address = identity?.traits?.email
+  const verified =
+    typeof address === 'string' &&
+    identity?.verifiable_addresses?.some(
+      (item) => item.via === 'email' && item.value === address && item.verified
+    )
   const passwordNode = useFlowNode('password')
   const recovering = flow?.ui.messages?.some((message) => message.id === 1060001)
   return (
@@ -49,6 +56,15 @@ export const Credentials = () => {
             >
               <h1 className={heading}>{intl.formatMessage(messages.profileSettings)}</h1>
               <RoleChoice {...role} />
+              {typeof address === 'string' && (
+                <p role='status'>
+                  {verified ? (
+                    'Почта подтверждена'
+                  ) : (
+                    <a href='/auth/verification'>Подтвердить почту</a>
+                  )}
+                </p>
+              )}
               <FlowNode name='traits.email'>
                 {({ attributes }, value, onChange) => (
                   <Input

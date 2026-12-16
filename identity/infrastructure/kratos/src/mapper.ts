@@ -21,8 +21,9 @@ export function account(identity: Identity): Account {
     email: {
       address,
       verified:
-        identity.verifiable_addresses?.some((item) => item.value === address && item.verified) ??
-        false,
+        identity.verifiable_addresses?.some(
+          (item) => item.via === 'email' && item.value === address && item.verified
+        ) ?? false,
     },
     profile: {
       type: role(field(profile, 'type')) || role(field(identity.traits, 'role')),
