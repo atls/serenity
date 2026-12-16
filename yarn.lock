@@ -3081,6 +3081,8 @@ __metadata:
     "@nestjs/core": "npm:11.1.27"
     "@nestjs/microservices": "npm:11.1.27"
     "@nestjs/testing": "npm:11.1.27"
+    "@protos/identity": "workspace:^"
+    "@protos/interfaces": "workspace:^"
     amqp-connection-manager: "npm:5.0.1"
     amqplib: "npm:0.9.1"
     class-validator: "npm:0.15.1"

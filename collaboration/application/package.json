@@ -8,6 +8,7 @@
     "@collaboration/domain": "0.0.1",
     "@collaboration/persistence": "0.0.1",
     "@mikro-orm/core": "7.2.13",
+    "@protos/identity": "workspace:^",
     "class-validator": "0.15.1",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2"
@@ -19,6 +20,7 @@
     "@nestjs/core": "11.1.27",
     "@nestjs/microservices": "11.1.27",
     "@nestjs/testing": "11.1.27",
+    "@protos/interfaces": "workspace:^",
     "amqp-connection-manager": "5.0.1",
     "amqplib": "0.9.1"
   },
