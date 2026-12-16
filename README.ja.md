@@ -26,7 +26,7 @@ Serenity では、提案ごとに施工会社とやり取りできます。依�
 
 - [Web アプリのページ](https://github.com/atls/serenity/tree/master/site/pages)と[提案を送信する処理](https://github.com/atls/serenity/blob/master/site/fragments/project-reply/src/useCreate.ts)
 - [案件を管理する API](https://github.com/atls/serenity/blob/master/public-gateway/collaboration/src/resolvers/ProjectMutations.ts)と[提案時にやり取りを開始する例](https://github.com/atls/serenity/blob/master/collaboration/application/tests/integration/project.test.ts)
-- [ローカル環境の設定](https://github.com/atls/serenity/blob/master/docker-compose.yml)と[サンプル案件](https://github.com/atls/serenity/blob/master/devops/seed/apply.local.seed.sh)
+- [ローカル環境の設定](https://github.com/atls/serenity/blob/master/docker-compose.yml)
 
 ## 開発ツール
 

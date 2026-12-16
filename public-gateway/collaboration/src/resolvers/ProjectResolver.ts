@@ -1,16 +1,16 @@
-import { Loader }         from '@atls/nestjs-dataloader'
-import { Injectable }     from '@nestjs/common'
-import { ResolveField }   from '@nestjs/graphql'
-import { Resolver }       from '@nestjs/graphql'
-import { Root }           from '@nestjs/graphql'
+import type { collaboration } from '@protos/interfaces'
 
-import { collaboration }  from '@protos/interfaces'
+import { Loader }             from '@atls/nestjs-dataloader'
+import { Injectable }         from '@nestjs/common'
+import { ResolveField }       from '@nestjs/graphql'
+import { Resolver }           from '@nestjs/graphql'
+import { Root }               from '@nestjs/graphql'
 
-import { CategoryLoader } from '../dataloaders/index.js'
-import { CounterLoader }  from '../dataloaders/index.js'
-import { FilesLoader }    from '../dataloaders/index.js'
-import { ReplyLoader }    from '../dataloaders/index.js'
-import { Project }        from '../types/index.js'
+import { CategoryLoader }     from '../dataloaders/index.js'
+import { CounterLoader }      from '../dataloaders/index.js'
+import { FilesLoader }        from '../dataloaders/index.js'
+import { ReplyLoader }        from '../dataloaders/index.js'
+import { Project }            from '../types/index.js'
 
 @Injectable()
 @Resolver(() => Project)

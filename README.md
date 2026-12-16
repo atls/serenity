@@ -26,7 +26,7 @@ Customers describe the job, set a budget and publish a project. Professionals sh
 
 - [Browse the web app source](https://github.com/atls/serenity/tree/master/site/pages) or [see how the app handles replies](https://github.com/atls/serenity/blob/master/site/fragments/project-reply/src/useCreate.ts)
 - [Explore the project API](https://github.com/atls/serenity/blob/master/public-gateway/collaboration/src/resolvers/ProjectMutations.ts) and [see how a reply starts a discussion](https://github.com/atls/serenity/blob/master/collaboration/application/tests/integration/project.test.ts)
-- [Inspect the local environment](https://github.com/atls/serenity/blob/master/docker-compose.yml) and [the sample projects](https://github.com/atls/serenity/blob/master/devops/seed/apply.local.seed.sh)
+- [Inspect the local environment](https://github.com/atls/serenity/blob/master/docker-compose.yml)
 
 ## Built with
 

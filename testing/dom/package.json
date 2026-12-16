@@ -2,13 +2,17 @@
   "name": "@testing/fragment-dom",
   "private": true,
   "type": "module",
-  "exports": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./hyperion": "./hyperion.ts"
+  },
   "dependencies": {
     "@emotion/jest": "11.14.2",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "@vanilla-extract/css": "1.21.3",
     "global-jsdom": "31.0.0",
     "jsdom": "31.0.1",
     "next": "16.5.1",

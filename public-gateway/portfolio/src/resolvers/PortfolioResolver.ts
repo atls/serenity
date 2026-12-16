@@ -1,13 +1,13 @@
-import { Loader }       from '@atls/nestjs-dataloader'
-import { Injectable }   from '@nestjs/common'
-import { ResolveField } from '@nestjs/graphql'
-import { Resolver }     from '@nestjs/graphql'
-import { Root }         from '@nestjs/graphql'
+import type { portfolio } from '@protos/interfaces'
 
-import { portfolio }    from '@protos/interfaces'
+import { Loader }         from '@atls/nestjs-dataloader'
+import { Injectable }     from '@nestjs/common'
+import { ResolveField }   from '@nestjs/graphql'
+import { Resolver }       from '@nestjs/graphql'
+import { Root }           from '@nestjs/graphql'
 
-import { ImageLoader }  from '../dataloaders/index.js'
-import { Portfolio }    from '../types/index.js'
+import { ImageLoader }    from '../dataloaders/index.js'
+import { Portfolio }      from '../types/index.js'
 
 @Injectable()
 @Resolver(() => Portfolio)

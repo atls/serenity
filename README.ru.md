@@ -26,7 +26,7 @@ Serenity — платформа для создания собственного
 
 - [Код страниц веб-приложения](https://github.com/atls/serenity/tree/master/site/pages) и [работа с откликами в интерфейсе](https://github.com/atls/serenity/blob/master/site/fragments/project-reply/src/useCreate.ts)
 - [API для работы с заказами](https://github.com/atls/serenity/blob/master/public-gateway/collaboration/src/resolvers/ProjectMutations.ts) и [пример создания отклика с обсуждением](https://github.com/atls/serenity/blob/master/collaboration/application/tests/integration/project.test.ts)
-- [Локальное окружение](https://github.com/atls/serenity/blob/master/docker-compose.yml) и [примеры заказов](https://github.com/atls/serenity/blob/master/devops/seed/apply.local.seed.sh)
+- [Локальное окружение](https://github.com/atls/serenity/blob/master/docker-compose.yml)
 
 ## Инструменты
 

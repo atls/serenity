@@ -1,4 +1,5 @@
 import type { ClientGrpc }   from '@nestjs/microservices'
+import type { Pager }        from '@public-gateway/utils'
 
 import { Injectable }        from '@nestjs/common'
 import { OnModuleInit }      from '@nestjs/common'
@@ -8,7 +9,6 @@ import { Int }               from '@nestjs/graphql'
 import { Client }            from '@nestjs/microservices'
 
 import { OffsetToPagerPipe } from '@public-gateway/utils'
-import { Pager }             from '@public-gateway/utils'
 import { clientOptions }     from '@protos/collaboration'
 import { collaboration }     from '@protos/interfaces'
 

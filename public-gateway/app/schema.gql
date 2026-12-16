@@ -1,0 +1,552 @@
+type Account {
+  replyLimited: Boolean!
+  type: String!
+}
+
+type Activity {
+  last: DateTime
+}
+
+type AddDiscussionMessageErrors {
+  message: String
+  recipientId: String
+}
+
+input AddDiscussionMessageInput {
+  message: String!
+  recipientId: ID!
+}
+
+type AddDiscussionMessageResponse {
+  errors: AddDiscussionMessageErrors
+  result: Message
+}
+
+type AddProjectReplyErrors {
+  message: String
+  projectId: String
+}
+
+input AddProjectReplyInput {
+  message: String!
+  projectId: String!
+}
+
+type AddProjectReplyResponse {
+  errors: AddProjectReplyErrors
+  result: Reply
+}
+
+type AddReplyMessageErrors {
+  message: String
+  replyId: String
+}
+
+input AddReplyMessageInput {
+  message: String!
+  replyId: ID!
+}
+
+type AddReplyMessageResponse {
+  errors: AddReplyMessageErrors
+  result: Message
+}
+
+type Address {
+  formatted: String
+}
+
+type CategoriesList {
+  rows: [Category!]!
+}
+
+type Category {
+  id: String!
+  name: String!
+}
+
+type CategoryGroup {
+  children: [Category!]!
+  id: String!
+  name: String!
+}
+
+type CategoryGroupsList {
+  rows: [CategoryGroup!]!
+}
+
+type ChangeAccountTypeErrors {
+  type: String
+}
+
+input ChangeAccountTypeInput {
+  type: String!
+}
+
+type ChangeAccountTypeResponse {
+  errors: ChangeAccountTypeErrors
+  result: SpecialistMember
+}
+
+type ChangeReplyStatusErrors {
+  replyId: String
+  status: String
+}
+
+input ChangeReplyStatusInput {
+  replyId: ID!
+  status: String!
+}
+
+type ChangeReplyStatusResponse {
+  errors: ChangeReplyStatusErrors
+  result: Reply
+}
+
+type ChooseSpecialistErrors {
+  replyId: String
+}
+
+input ChooseSpecialistInput {
+  replyId: ID!
+}
+
+type ChooseSpecialistResponse {
+  errors: ChooseSpecialistErrors
+  result: Project
+}
+
+type CompleteProjectErrors {
+  comment: String
+  projectId: String
+  rating: String
+}
+
+input CompleteProjectInput {
+  comment: String!
+  projectId: ID!
+  rating: Float!
+}
+
+type CompleteProjectResponse {
+  errors: CompleteProjectErrors
+  result: Review
+}
+
+type ConfirmProjectReplyErrors {
+  projectId: String
+}
+
+input ConfirmProjectReplyInput {
+  projectId: String!
+}
+
+type ConfirmProjectReplyResponse {
+  errors: ConfirmProjectReplyErrors
+  result: Reply
+}
+
+input ConfirmUploadInput {
+  id: ID!
+}
+
+type ConfirmUploadResponse {
+  result: File!
+}
+
+type ContactInformation {
+  phone: Phone
+}
+
+type CreatePortfolioErrors {
+  name: String
+}
+
+input CreatePortfolioInput {
+  images: [ID!]!
+  name: String!
+}
+
+type CreatePortfolioResponse {
+  errors: CreatePortfolioErrors
+  result: Portfolio
+}
+
+type CreateProjectErrors {
+  address: String
+  beginningOfWork: String
+  budget: String
+  category: String
+  description: String
+  legalEntitiesOnly: String
+  name: String
+  photos: String
+}
+
+input CreateProjectInput {
+  address: String!
+  beginningOfWork: String!
+  budget: Float!
+  categoryId: String!
+  description: String
+  legalEntitiesOnly: Boolean!
+  name: String!
+  photos: [ID!]!
+  worksheet: String!
+}
+
+type CreateProjectResponse {
+  errors: CreateProjectErrors
+  result: Project
+}
+
+input CreateUploadInput {
+  name: String!
+  type: String!
+}
+
+type CreateUploadResponse {
+  result: Upload!
+}
+
+type CustomerMember {
+  completedProjects: Float!
+  openProjects: Float!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Discussion {
+  id: String!
+  messages: [Message!]!
+  recipient: User!
+}
+
+type Email {
+  address: String!
+  verified: Boolean!
+}
+
+type File {
+  id: String!
+  url: String!
+}
+
+type Interaction {
+  formOfWork: String!
+  name: String
+  numberOfEmployees: String
+}
+
+type Message {
+  author: Profile!
+  content: String!
+  id: String!
+  member: SpecialistMember
+  read: Boolean!
+  sendDate: DateTime
+}
+
+type Mutation {
+  addDiscussionMessage(input: AddDiscussionMessageInput!): AddDiscussionMessageResponse!
+  addProjectReply(input: AddProjectReplyInput!): AddProjectReplyResponse!
+  addReplyMessage(input: AddReplyMessageInput!): AddReplyMessageResponse!
+  changeAccountType(input: ChangeAccountTypeInput!): ChangeAccountTypeResponse!
+  changeReplyStatus(input: ChangeReplyStatusInput!): ChangeReplyStatusResponse!
+  chooseSpecialist(input: ChooseSpecialistInput!): ChooseSpecialistResponse!
+  completeProject(input: CompleteProjectInput!): CompleteProjectResponse!
+  confirmProjectReply(input: ConfirmProjectReplyInput!): ConfirmProjectReplyResponse!
+  confirmUpload(input: ConfirmUploadInput!): ConfirmUploadResponse!
+  createPortfolio(input: CreatePortfolioInput!): CreatePortfolioResponse!
+  createProject(input: CreateProjectInput!): CreateProjectResponse!
+  createUpload(input: CreateUploadInput!): CreateUploadResponse!
+  publishProject(input: PublishProjectInput!): PublishProjectResponse!
+  rejectProjectReply(input: RejectProjectReplyInput!): RejectProjectReplyResponse!
+  updatePortfolio(input: UpdatePortfolioInput!): UpdatePortfolioResponse!
+  updateProfile(input: UpdateProfileInput!): UpdateProfileResponse!
+  updateProject(input: UpdateProjectInput!): UpdateProjectResponse!
+  updateSpecialist(input: UpdateSpecialistInput!): UpdateSpecialistResponse!
+}
+
+type PageInfo {
+  hasNext: Boolean!
+}
+
+type PersonalInformation {
+  firstName: String!
+  lastName: String!
+}
+
+type Phone {
+  number: String
+}
+
+type Photo {
+  id: String!
+  url: String!
+}
+
+type Portfolio {
+  id: ID!
+  images: [File!]!
+  name: String!
+}
+
+type Profile {
+  address: Address
+  contactInformation: ContactInformation
+  personalInformation: PersonalInformation!
+  photo: Photo
+  type: String!
+  website: String
+}
+
+type Project {
+  address: ProjectAddress!
+  beginningOfWork: String!
+  budget: Float!
+  category: Category!
+  description: String
+  id: String!
+  legalEntitiesOnly: Boolean!
+  name: String!
+  owner: ProjectOwner!
+  photos: [File!]!
+  publicationDate: DateTime
+  replies: [Reply!]!
+  replyCount: Float!
+  status: String!
+  views: Float!
+  worksheet: String!
+}
+
+type ProjectAddress {
+  formatted: String
+}
+
+type ProjectOwner {
+  activity: Activity
+  member: CustomerMember!
+  profile: Profile!
+}
+
+input ProjectsFilter {
+  id: [ID!]
+}
+
+type ProjectsList {
+  pageInfo: PageInfo!
+  rows: [Project!]!
+}
+
+type PublishProjectErrors {
+  projectId: String
+}
+
+input PublishProjectInput {
+  projectId: ID!
+}
+
+type PublishProjectResponse {
+  errors: PublishProjectErrors
+  result: Project
+}
+
+type Query {
+  categories: CategoriesList!
+  categoryGroups: CategoryGroupsList!
+  me: User!
+  projects(filters: ProjectsFilter, offset: Int): ProjectsList!
+  search: Search!
+  specialists(filters: SpecialistsFilter, offset: Int): SpecialistsList!
+}
+
+type RejectProjectReplyErrors {
+  projectId: String
+}
+
+input RejectProjectReplyInput {
+  projectId: String!
+}
+
+type RejectProjectReplyResponse {
+  errors: RejectProjectReplyErrors
+  result: Reply
+}
+
+type Reply {
+  discussion: Discussion!
+  id: String!
+  project: Project!
+  status: String!
+}
+
+type Review {
+  comment: String!
+  customer: Profile!
+  id: String!
+  rating: Float!
+}
+
+type Search {
+  projects(filters: SearchProjectsFilter, query: String!): ProjectsList!
+  specialists(filters: SearchSpecialistsFilter, query: String!): SpecialistsList!
+}
+
+input SearchProjectsFilter {
+  categoryId: ID
+  status: String
+}
+
+input SearchSpecialistsFilter {
+  specialisationId: ID
+}
+
+type Specialisation {
+  additional: [Category!]
+  main: [Category!]
+}
+
+type Specialist {
+  completedProjects: Float!
+  description: String
+  id: String!
+  interaction: Interaction
+  portfolio: [Portfolio!]!
+  profile: Profile!
+  rating: Float!
+  reviewCount: Float!
+  reviews: [Review!]!
+  specialisation: Specialisation
+}
+
+type SpecialistMember {
+  account: Account!
+  completedProjects: Float!
+  description: String
+  id: String!
+  interaction: Interaction
+  rating: Float!
+  reviewCount: Float!
+  specialisation: Specialisation
+}
+
+input SpecialistsFilter {
+  id: [ID!]
+}
+
+type SpecialistsList {
+  pageInfo: PageInfo!
+  rows: [Specialist!]!
+}
+
+type UpdatePortfolioErrors {
+  name: String
+}
+
+input UpdatePortfolioInput {
+  id: ID!
+  images: [ID!]!
+  name: String!
+}
+
+type UpdatePortfolioResponse {
+  errors: UpdatePortfolioErrors
+  result: Portfolio
+}
+
+type UpdateProfileErrors {
+  address: String
+  firstName: String
+  lastName: String
+  phone: String
+  photoId: String
+  website: String
+}
+
+input UpdateProfileInput {
+  address: String
+  firstName: String!
+  lastName: String!
+  phone: String
+  photoId: String
+  website: String
+}
+
+type UpdateProfileResponse {
+  errors: UpdateProfileErrors
+  result: Profile
+}
+
+type UpdateProjectErrors {
+  address: String
+  beginningOfWork: String
+  budget: String
+  description: String
+  legalEntitiesOnly: String
+  name: String
+  photos: String
+}
+
+input UpdateProjectInput {
+  address: String!
+  beginningOfWork: String!
+  budget: Float!
+  description: String
+  id: String!
+  legalEntitiesOnly: Boolean!
+  name: String!
+  photos: [ID!]!
+  worksheet: String!
+}
+
+type UpdateProjectResponse {
+  errors: UpdateProjectErrors
+  result: Project
+}
+
+type UpdateSpecialistErrors {
+  additionalSpecialisation: String
+  description: String
+  formOfWork: String
+  mainSpecialisation: String
+}
+
+input UpdateSpecialistInput {
+  additionalSpecialisation: [ID!]!
+  companyName: String
+  description: String
+  formOfWork: String!
+  mainSpecialisation: [ID!]!
+  numberOfEmployees: String
+}
+
+type UpdateSpecialistResponse {
+  errors: UpdateSpecialistErrors
+  result: SpecialistMember
+}
+
+type Upload {
+  fields: [UploadField!]!
+  id: String!
+  url: String!
+}
+
+type UploadField {
+  key: String!
+  value: String!
+}
+
+type User {
+  discussions: [Discussion!]!
+  email: Email!
+  id: String!
+  member: SpecialistMember
+  portfolio(id: ID): [Portfolio!]!
+  profile: Profile
+  projects(id: ID): [Project!]!
+  replies(id: ID, projectId: ID): [Reply!]!
+}
