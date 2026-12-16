@@ -9,6 +9,9 @@ export class ReadSpecialists {
   ) {
     const take = pager?.take || 25
     const rows = await this.profiles.find(filters?.id, pager?.offset, pager ? take + 1 : undefined)
-    return { rows, pageInfo: { hasNext: Boolean(pager && rows.length > take) } }
+    return {
+      rows: pager ? rows.slice(0, take) : rows,
+      pageInfo: { hasNext: Boolean(pager && rows.length > take) },
+    }
   }
 }

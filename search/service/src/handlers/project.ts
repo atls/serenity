@@ -1,15 +1,16 @@
-import { Controller }            from '@nestjs/common'
-import { Inject }                from '@nestjs/common'
-import { EventPattern }          from '@nestjs/microservices'
+import { Controller }                from '@nestjs/common'
+import { Inject }                    from '@nestjs/common'
+import { EventPattern }              from '@nestjs/microservices'
 
-import { ProjectCreated }        from '@collaboration/domain'
-import { ProjectCompleted }      from '@collaboration/domain'
-import { ProjectUpdated }        from '@collaboration/domain'
-import { ProjectPublished }      from '@collaboration/domain'
-import { ProjectReplyConfirmed } from '@collaboration/domain'
-import { ProjectReplyRejected }  from '@collaboration/domain'
+import { ProjectCreated }            from '@collaboration/domain'
+import { ProjectCompleted }          from '@collaboration/domain'
+import { ProjectUpdated }            from '@collaboration/domain'
+import { ProjectSpecialistSelected } from '@collaboration/domain'
+import { ProjectPublished }          from '@collaboration/domain'
+import { ProjectReplyConfirmed }     from '@collaboration/domain'
+import { ProjectReplyRejected }      from '@collaboration/domain'
 
-import { ProjectIndex }          from '../indexing/projects.js'
+import { ProjectIndex }              from '../indexing/projects.js'
 
 @Controller()
 export class ProjectHandler {
@@ -18,6 +19,7 @@ export class ProjectHandler {
   @EventPattern([
     ProjectCreated.NAME,
     ProjectPublished.NAME,
+    ProjectSpecialistSelected.NAME,
     ProjectUpdated.NAME,
     ProjectReplyConfirmed.NAME,
     ProjectReplyRejected.NAME,

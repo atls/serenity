@@ -147,5 +147,43 @@ it(
     await first.verify()
     assert.equal(await ready(), 200)
     assert.equal((await orders.searchProjects({ query: '*' })).rows.length, 2)
+    data.specialists = Array.from({ length: 51 }, (_, i) => ({
+      id: `s${i + 1}`,
+      description: 'Монтаж',
+      specialisation: { main: ['b'] },
+    }))
+    await client.collections(projects.name).delete()
+    await first.ensure()
+    await docs.upsert({ ...entry, id: 'obsolete' })
+    await ordersIndex.rebuild()
+    await peopleIndex.rebuild()
+    const published = async () =>
+      (await orders.searchProjects({ filters: { status: 'published' } })).rows.map((row) => row.id)
+    assert.deepEqual(await published(), ['P2'])
+    const category = async (id: string) =>
+      (
+        await people.searchSpecialists({ filters: { specialisationId: id }, pager: { take: 100 } })
+      ).rows.map((row) => row.id)
+    assert.deepEqual(new Set(await category('b')), new Set(data.specialists.map((row) => row.id)))
+    data.specialists[0].specialisation = { main: ['a'] }
+    await peopleIndex.handle('s1')
+    await peopleIndex.handle('s1')
+    assert.deepEqual(await category('a'), ['s1'])
+    assert.equal((await category('b')).length, 50)
+    await ordersIndex.rebuild()
+    await peopleIndex.rebuild()
+    assert.deepEqual(await category('a'), ['s1'])
+    assert.equal((await category('b')).length, 50)
+    assert.deepEqual(await published(), ['P2'])
+    assert.equal((await client.collections(projects.name).retrieve()).num_documents, 2)
+    data.projects[0].status = 'selected'
+    await ordersIndex.handle('P2')
+    assert.deepEqual(await published(), [])
+    data.projects[0].status = 'published'
+    await ordersIndex.handle('P2')
+    assert.deepEqual(await published(), ['P2'])
+    data.categories = []
+    await assert.rejects(ordersIndex.rebuild(), /incomplete/u)
+    assert.deepEqual(await published(), ['P2'])
   }
 )

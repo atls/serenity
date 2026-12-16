@@ -18,7 +18,12 @@ import { sources }                    from './sources.js'
   imports: [
     TerminusModule,
     sources,
-    TypesenseModule.registerAsync({ useFactory: () => options(process.env) }),
+    TypesenseModule.registerAsync({
+      useFactory: () => ({
+        ...options(process.env),
+        mode: process.env.SERENITY_PROCESS === 'reindex' ? 'ensure' : 'verify',
+      }),
+    }),
   ],
   providers: [{ provide: SearchCollections, useValue: collections }, ProjectIndex, SpecialistIndex],
   controllers: [
