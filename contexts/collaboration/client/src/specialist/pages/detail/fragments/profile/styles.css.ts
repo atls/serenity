@@ -139,6 +139,7 @@ globalStyle(`${note} >div`, { display: 'flex', gap: 10, alignItems: 'center' })
 globalStyle(`${note} strong`, { color: color.text.title, fontSize: 15 })
 globalStyle(`${note} p`, { marginTop: 20, lineHeight: '23px', fontSize: 15 })
 export const portfolio = style({
+  scrollMarginTop: 64,
   marginTop: 64,
   paddingTop: 32,
   borderTop: `1px solid ${color.border.default}`,

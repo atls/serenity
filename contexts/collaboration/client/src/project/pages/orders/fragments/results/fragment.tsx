@@ -78,15 +78,25 @@ export function Results({
                         {text(messages.budget, { budget: row.budget })}
                       </span>
                       <span className={styles.status}>
-                        {row.status === 'published' && row.replies.length > 0
-                          ? text(messages.replies, { count: row.replies.length })
-                          : label}
+                        {label}
                         {draft && ` · ${text(messages.edit)}`}
                       </span>
                       {row.description && (
                         <span className={styles.description}>{row.description}</span>
                       )}
                     </a>
+                    {!draft && (
+                      <a href={`/projects/${id}/replies`} className={styles.proposals}>
+                        {text(
+                          {
+                            id: 'cabinet.orders.incoming',
+                            defaultMessage:
+                              '{count, plural, =0 {Посмотреть отклики} one {# отклик} few {# отклика} many {# откликов} other {# отклика}}',
+                          },
+                          { count: row.replies.length }
+                        )}
+                      </a>
+                    )}
                   </li>
                 )
               })}

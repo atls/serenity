@@ -27,7 +27,7 @@ export function Portfolio({ works }: { works: PublicSpecialistFragment['portfoli
     else element.scrollBy({ left: element.firstElementChild?.clientWidth ?? element.clientWidth })
   }
   return (
-    <section className={styles.portfolio}>
+    <section id='portfolio' className={styles.portfolio}>
       <header className={styles.portfolioTitle}>
         <h2>{intl.formatMessage(messages.portfolio)}</h2>
         {works.length > 1 && (

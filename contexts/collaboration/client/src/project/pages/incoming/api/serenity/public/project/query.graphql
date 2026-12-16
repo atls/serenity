@@ -1,0 +1,41 @@
+query IncomingReplies($id: ID!) {
+  me {
+    id
+    projects(id: $id) {
+      id
+      name
+      status
+      replies {
+        id
+        status
+        discussion {
+          recipient {
+            id
+            profile {
+              type
+              personalInformation {
+                firstName
+                lastName
+              }
+              photo {
+                url
+              }
+            }
+            member {
+              interaction {
+                formOfWork
+                name
+              }
+            }
+            portfolio {
+              id
+            }
+          }
+          messages {
+            content
+          }
+        }
+      }
+    }
+  }
+}
