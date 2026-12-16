@@ -5,10 +5,13 @@
   "type": "module",
   "exports": {
     "./project/list": "./src/project/pages/list/index.ts",
-    "./specialist/list": "./src/specialist/pages/list/index.ts"
+    "./specialist/list": "./src/specialist/pages/list/index.ts",
+    "./project/replies": "./src/project/widgets/replies/index.ts"
   },
   "dependencies": {
+    "@atls/react-user": "0.1.43",
     "@catalog/client": "workspace:*",
+    "@fragments/choose-specialist-modal": "workspace:*",
     "@fragments/project-short": "workspace:*",
     "@serenity/api": "workspace:*",
     "@serenity/ui": "workspace:*",
@@ -16,10 +19,13 @@
     "@ui/button": "workspace:*",
     "@ui/carousel": "workspace:*",
     "@ui/chat": "workspace:*",
+    "@ui/divider": "workspace:*",
     "@ui/icons": "workspace:*",
     "@ui/image": "workspace:*",
+    "@ui/input": "workspace:*",
     "@ui/layout": "workspace:*",
     "@ui/link": "workspace:*",
+    "@ui/select": "workspace:*",
     "@ui/text": "workspace:*",
     "graphql": "16.14.2",
     "next": "16.5.1",

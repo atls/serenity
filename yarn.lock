@@ -3081,10 +3081,12 @@ __metadata:
   resolution: "@collaboration/client@workspace:contexts/collaboration/client"
   dependencies:
     "@apollo/client": "npm:4.3.9"
+    "@atls/react-user": "npm:0.1.43"
     "@catalog/client": "workspace:*"
     "@emotion/css": "npm:11.1.3"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
+    "@fragments/choose-specialist-modal": "workspace:*"
     "@fragments/project-short": "workspace:*"
     "@serenity/api": "workspace:*"
     "@serenity/ui": "workspace:*"
@@ -3097,10 +3099,13 @@ __metadata:
     "@ui/button": "workspace:*"
     "@ui/carousel": "workspace:*"
     "@ui/chat": "workspace:*"
+    "@ui/divider": "workspace:*"
     "@ui/icons": "workspace:*"
     "@ui/image": "workspace:*"
+    "@ui/input": "workspace:*"
     "@ui/layout": "workspace:*"
     "@ui/link": "workspace:*"
+    "@ui/select": "workspace:*"
     "@ui/text": "workspace:*"
     "@ui/theme": "npm:0.0.5"
     graphql: "npm:16.14.2"
@@ -4319,7 +4324,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@fragments/choose-specialist-modal@npm:0.0.1, @fragments/choose-specialist-modal@workspace:fragments/choose-specialist-modal":
+"@fragments/choose-specialist-modal@workspace:*, @fragments/choose-specialist-modal@workspace:fragments/choose-specialist-modal":
   version: 0.0.0-use.local
   resolution: "@fragments/choose-specialist-modal@workspace:fragments/choose-specialist-modal"
   dependencies:
@@ -9425,43 +9430,6 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@site/project-reply-fragment@npm:0.0.1, @site/project-reply-fragment@workspace:site/fragments/project-reply":
-  version: 0.0.0-use.local
-  resolution: "@site/project-reply-fragment@workspace:site/fragments/project-reply"
-  dependencies:
-    "@apollo/client": "npm:4.3.9"
-    "@atls/react-user": "npm:0.1.43"
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@fragments/choose-specialist-modal": "npm:0.0.1"
-    "@testing-library/dom": "npm:10.4.2"
-    "@testing-library/react": "npm:16.3.3"
-    "@testing/fragment-dom": "workspace:*"
-    "@types/react": "npm:19.3.3"
-    "@ui/avatar": "npm:0.0.1"
-    "@ui/button": "npm:0.3.1"
-    "@ui/divider": "npm:0.0.1"
-    "@ui/icons": "npm:0.1.1"
-    "@ui/input": "npm:0.0.1"
-    "@ui/layout": "npm:0.0.5"
-    "@ui/link": "npm:0.0.5"
-    "@ui/select": "npm:0.0.1"
-    "@ui/text": "npm:0.3.1"
-    "@ui/theme": "npm:0.0.5"
-    graphql: "npm:16.14.2"
-    graphql-tag: "npm:2.12.6"
-    react: "npm:19.3.1"
-    react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-    rxjs: "npm:7.8.2"
-  peerDependencies:
-    "@apollo/client": "*"
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
-    react-intl: "*"
-  languageName: unknown
-  linkType: soft
-
 "@site/projects-detail-fragment@npm:0.0.1, @site/projects-detail-fragment@workspace:site/fragments/projects-detail":
   version: 0.0.0-use.local
   resolution: "@site/projects-detail-fragment@workspace:site/fragments/projects-detail"
@@ -9504,14 +9472,14 @@ __metadata:
   resolution: "@site/projects-detail-page@workspace:site/pages/projects-detail-page"
   dependencies:
     "@apollo/client": "npm:4.3.9"
-    "@atls/react-user": "npm:0.1.43"
+    "@collaboration/client": "workspace:*"
+    "@emotion/css": "npm:11.1.3"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@site/catalog-fragment": "npm:0.0.1"
     "@site/footer-fragment": "npm:0.0.1"
     "@site/navigation-fragment": "npm:0.0.1"
     "@site/project-customer-fragment": "npm:0.0.1"
-    "@site/project-reply-fragment": "npm:0.0.1"
     "@site/projects-detail-fragment": "npm:0.0.1"
     "@types/react": "npm:19.3.3"
     "@ui/layout": "npm:0.0.5"
@@ -11488,7 +11456,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@ui/divider@npm:0.0.1, @ui/divider@workspace:0.0.1, @ui/divider@workspace:ui/divider":
+"@ui/divider@npm:0.0.1, @ui/divider@workspace:*, @ui/divider@workspace:0.0.1, @ui/divider@workspace:ui/divider":
   version: 0.0.0-use.local
   resolution: "@ui/divider@workspace:ui/divider"
   dependencies:
@@ -11629,7 +11597,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@ui/input@npm:0.0.1, @ui/input@workspace:0.0.1, @ui/input@workspace:ui/input":
+"@ui/input@npm:0.0.1, @ui/input@workspace:*, @ui/input@workspace:0.0.1, @ui/input@workspace:ui/input":
   version: 0.0.0-use.local
   resolution: "@ui/input@workspace:ui/input"
   dependencies:
@@ -11830,7 +11798,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@ui/select@npm:0.0.1, @ui/select@workspace:ui/select":
+"@ui/select@workspace:*, @ui/select@workspace:ui/select":
   version: 0.0.0-use.local
   resolution: "@ui/select@workspace:ui/select"
   dependencies:

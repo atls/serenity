@@ -16,7 +16,7 @@ import { renderHook }             from '@testing-library/react'
 import { waitFor }                from '@testing-library/react'
 import React                      from 'react'
 
-import { useCreate }              from '../../useCreate.js'
+import { useReplies }             from '../../useReplies.js'
 
 it('refreshes the active profile, discussions, replies and project after accepting an offer', async (t) => {
   const requests: Array<string> = []
@@ -75,7 +75,7 @@ it('refreshes the active profile, discussions, replies and project after accepti
     assert.equal(requests.length, queries.length)
   })
   requests.length = 0
-  const { result, unmount } = renderHook(() => useCreate('project-1'), {
+  const { result, unmount } = renderHook(() => useReplies('project-1'), {
     wrapper: ({ children }: PropsWithChildren) => (
       <ApolloProvider client={client}>{children}</ApolloProvider>
     ),
@@ -115,7 +115,7 @@ it('reports a rejected status update and specialist selection with the selected 
         })
     ),
   })
-  const { result, unmount } = renderHook(() => useCreate('project-1'), {
+  const { result, unmount } = renderHook(() => useReplies('project-1'), {
     wrapper: ({ children }: PropsWithChildren) => (
       <ApolloProvider client={client}>{children}</ApolloProvider>
     ),
@@ -124,7 +124,11 @@ it('reports a rejected status update and specialist selection with the selected 
   t.after(() => {
     client.stop()
   })
-  const reply = { id: 'reply-1', personalInformation: { firstName: 'A', lastName: 'B' } }
+  const reply = {
+    id: 'reply-1',
+    photo: null,
+    personalInformation: { firstName: 'A', lastName: 'B' },
+  }
 
   act(() => {
     result.current.onChangeStatus('declined', 'published', reply)

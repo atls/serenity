@@ -1,5 +1,5 @@
-import type { Reply }        from './reply.interfaces.js'
-import type { ReplyMessage } from './reply.interfaces.js'
+import type { Reply }        from './reply.js'
+import type { ReplyMessage } from './reply.js'
 
 interface ReplyState {
   comments: Record<string, string>

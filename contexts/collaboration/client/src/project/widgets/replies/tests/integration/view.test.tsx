@@ -5,6 +5,11 @@ import type { ComponentProps }    from 'react'
 import assert                     from 'node:assert/strict'
 import { it }                     from 'node:test'
 
+import { ApolloClient }           from '@apollo/client'
+import { ApolloLink }             from '@apollo/client'
+import { InMemoryCache }          from '@apollo/client'
+import { Observable }             from '@apollo/client'
+import { ApolloProvider }         from '@apollo/client/react'
 import { MockedProvider }         from '@apollo/client/testing/react'
 import { UserContext }            from '@atls/react-user'
 import { fireEvent }              from '@testing-library/react'
@@ -17,7 +22,48 @@ import { ThemeProvider }          from '@ui/theme'
 import { assertFragmentSnapshot } from '@testing/fragment-dom'
 import { renderFragment }         from '@testing/fragment-dom'
 
-import { ProjectReply }           from '../ProjectReply.js'
+import { ProjectReplies }         from '../../index.js'
+import { ProjectReply }           from '../../view.js'
+
+const SessionProvider = UserContext.Provider as React.Provider<string | null>
+
+it('requests replies for the open project only after sign-in', async (t) => {
+  const requests: Array<{ name: string | undefined; variables: unknown }> = []
+  const client = new ApolloClient({
+    cache: new InMemoryCache(),
+    link: new ApolloLink(
+      (operation) =>
+        new Observable((observer) => {
+          requests.push({ name: operation.operationName, variables: operation.variables })
+          observer.next({
+            data: { me: { profile: { type: 'specialist', photo: null }, replies: [] } },
+          })
+          observer.complete()
+        })
+    ),
+  })
+  t.after(() => {
+    client.stop()
+  })
+  const page = (user: string | null) => (
+    <ApolloProvider client={client}>
+      <SessionProvider value={user}>
+        <IntlProvider locale='ru' defaultLocale='ru'>
+          <ThemeProvider>
+            <ProjectReplies id='project-1' />
+          </ThemeProvider>
+        </IntlProvider>
+      </SessionProvider>
+    </ApolloProvider>
+  )
+  const view = render(page(null))
+  t.after(view.unmount)
+  assert.ok(view.getByRole('button', { name: 'Зарегистрировать аккаунт' }))
+  assert.deepEqual(requests, [])
+  view.rerender(page('test-user'))
+  assert.ok(await view.findByRole('button', { name: 'Откликнуться' }))
+  assert.deepEqual(requests, [{ name: 'ProjectReplies', variables: { projectId: 'project-1' } }])
+})
 
 const TestComponent = () => {
   const intl = useIntl()
@@ -37,7 +83,7 @@ it('renders the Project reply', async (t) => {
     </MockedProvider>
   )
 
-  await assertFragmentSnapshot(fragment, new URL('./ProjectReply.snapshot.txt', import.meta.url))
+  await assertFragmentSnapshot(fragment, new URL('../fixtures/view.snapshot.txt', import.meta.url))
 })
 
 it('invokes reply actions without passing the DOM click event to the mutation', (t) => {
@@ -56,13 +102,13 @@ it('invokes reply actions without passing the DOM click event to the mutation', 
       />
     )
     return (
-      <UserContext.Provider value={{} as unknown as null}>
+      <SessionProvider value='test-user'>
         <IntlProvider locale='ru' defaultLocale='ru'>
           <ThemeProvider>
             <Reply />
           </ThemeProvider>
         </IntlProvider>
-      </UserContext.Provider>
+      </SessionProvider>
     )
   }
   const view = render(showReply([{ id: 'reply', status: 'chosen', discussion: { messages: [] } }]))

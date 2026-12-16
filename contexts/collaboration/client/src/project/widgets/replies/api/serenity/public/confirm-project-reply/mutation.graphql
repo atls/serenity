@@ -1,0 +1,8 @@
+mutation ConfirmProjectReply($input: ConfirmProjectReplyInput!) {
+  confirmProjectReply(input: $input) {
+    result {
+      id
+      status
+    }
+  }
+}

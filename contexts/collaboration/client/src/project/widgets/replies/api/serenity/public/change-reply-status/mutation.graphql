@@ -1,0 +1,8 @@
+mutation ChangeReplyStatus($input: ChangeReplyStatusInput!) {
+  changeReplyStatus(input: $input) {
+    result {
+      id
+      status
+    }
+  }
+}

@@ -1,11 +1,11 @@
 import assert           from 'node:assert/strict'
 import { it }           from 'node:test'
 
-import { initialState } from '../reply.reducer.js'
-import { reducer }      from '../reply.reducer.js'
+import { initialState } from '../../reducer.js'
+import { reducer }      from '../../reducer.js'
 
 it('applies each saved comment to its reply without clearing newer drafts or mutating query data', () => {
-  const author = { personalInformation: { firstName: 'A', lastName: 'B' } }
+  const author = { photo: null, personalInformation: { firstName: 'A', lastName: 'B' } }
   const reply = { id: 'one', discussion: { messages: [] } }
   const second = { id: 'two', discussion: { messages: [] } }
   let state = reducer(initialState, { type: 'LOAD', replies: [reply, second] })

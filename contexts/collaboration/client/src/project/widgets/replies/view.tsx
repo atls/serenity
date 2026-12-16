@@ -1,9 +1,9 @@
+import type { ProjectRepliesQuery }       from '@serenity/api/serenity/public'
 import type { ComponentType }             from 'react'
 import type { PropsWithChildren }         from 'react'
 import type { IntlShape }                 from 'react-intl'
 
-import type { ReplyFragmentProps }        from './reply.interfaces.js'
-import type { useCreate }                 from './useCreate.js'
+import type { useReplies }                from './model/useReplies.js'
 
 import { WithUser as BaseWithUser }       from '@atls/react-user'
 import { WithoutUser as BaseWithoutUser } from '@atls/react-user'
@@ -27,20 +27,22 @@ import { Select }                         from '@ui/select'
 import { Text }                           from '@ui/text'
 import ChooseSpecialistModal              from '@fragments/choose-specialist-modal'
 
-import messages                           from './messages.js'
+import messages                           from './locales/messages.js'
 
 const WithUser = BaseWithUser as ComponentType<PropsWithChildren>
 const WithoutUser = BaseWithoutUser as ComponentType<PropsWithChildren>
 
-type ViewProps = Partial<ReturnType<typeof useCreate>> &
-  Pick<ReplyFragmentProps, 'ownerName' | 'profile' | 'status'> & {
-    intl: IntlShape
-    activeFilter?: string
-    onFilterReplies?: (key: string) => void
-    onOpenSpecialist?: (id: string) => void
-    onRegistration?: () => void
-    onLogin?: () => void
-  }
+type ViewProps = Partial<ReturnType<typeof useReplies>> & {
+  ownerName?: { firstName?: string; lastName?: string }
+  status?: string
+  profile?: Partial<NonNullable<ProjectRepliesQuery['me']['profile']>>
+  intl: IntlShape
+  activeFilter?: string
+  onFilterReplies?: (key: string) => void
+  onOpenSpecialist?: (id: string) => void
+  onRegistration?: () => void
+  onLogin?: () => void
+}
 
 export const ProjectReply = ({
   intl,
@@ -48,7 +50,7 @@ export const ProjectReply = ({
   profile = {},
   replies = [],
   loading,
-  errors = {},
+  errors,
   comments = {},
   visible,
   status = '',
@@ -167,7 +169,7 @@ export const ProjectReply = ({
                       <Layout flexBasis={22} />
                       <Layout flexGrow={1}>
                         <Column>
-                          {errors.message && (
+                          {errors?.message && (
                             <Layout pb='4px'>
                               <Text color='red'>{errors.message}</Text>
                             </Layout>
@@ -268,8 +270,8 @@ export const ProjectReply = ({
                                                 }
                                               }}
                                             >
-                                              {replyMessage.member?.interaction.formOfWork ===
-                                              'company'
+                                              {replyMessage.member?.interaction?.formOfWork ===
+                                                'company' && replyMessage.member.interaction.name
                                                 ? replyMessage.member.interaction.name
                                                 : `${replyMessage.author.personalInformation.firstName} ${replyMessage.author.personalInformation.lastName}`}
                                             </Text>
@@ -388,7 +390,7 @@ export const ProjectReply = ({
                       ))}
                       <Divider />
                       <Layout flexBasis={24} />
-                      {errors.message && (
+                      {errors?.message && (
                         <Layout pb='4px'>
                           <Text color='red'>{errors.message}</Text>
                         </Layout>

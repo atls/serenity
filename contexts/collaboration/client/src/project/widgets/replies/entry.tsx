@@ -1,10 +1,14 @@
-import { useCallback }             from 'react'
-import { useState }                from 'react'
-import { useIntl }                 from 'react-intl'
-import React                       from 'react'
+import { useQuery }               from '@apollo/client/react'
+import { useUser }                from '@atls/react-user'
+import { useCallback }            from 'react'
+import { useState }               from 'react'
+import { useIntl }                from 'react-intl'
+import React                      from 'react'
 
-import { ProjectReply }            from './ProjectReply.js'
-import { useCreate }               from './useCreate.js'
+import { ProjectRepliesDocument } from '@serenity/api/serenity/public'
+
+import { ProjectReply }           from './view.js'
+import { useReplies }             from './model/useReplies.js'
 
 const TRAEFIK_LOCAL_PORTS = ['18880', '18443']
 
@@ -36,18 +40,23 @@ const resolveLocalAuthBaseUrl = () => {
   return null
 }
 
-import type { ReplyFragmentProps } from './reply.interfaces.js'
+interface Props {
+  id: string
+  status?: string
+  ownerName?: { firstName?: string; lastName?: string }
+}
 
-const ProjectReplyFragment = ({
-  id,
-  replies,
-  profile,
-  status = '',
-  ownerName = {},
-}: ReplyFragmentProps) => {
+export const ProjectReplies = ({ id, status = '', ownerName = {} }: Props) => {
+  const user: unknown = useUser()
+  const enabled = typeof user === 'string' && user.length > 0
+  const { data: response } = useQuery(ProjectRepliesDocument, {
+    skip: !enabled,
+    variables: { projectId: id },
+  })
+  const me = enabled ? response?.me : undefined
   const intl = useIntl()
   const [activeFilter, setActiveFilter] = useState('')
-  const { replies: dataReplies, ...data } = useCreate(id, replies)
+  const { replies: dataReplies, ...data } = useReplies(id, me?.replies)
   const filteredReplies = activeFilter
     ? dataReplies.filter((reply) => reply.status === activeFilter)
     : dataReplies
@@ -82,7 +91,7 @@ const ProjectReplyFragment = ({
     <ProjectReply
       intl={intl}
       activeFilter={activeFilter}
-      profile={profile}
+      profile={me?.profile ?? undefined}
       status={status}
       replies={filteredReplies}
       ownerName={ownerName}
@@ -94,5 +103,3 @@ const ProjectReplyFragment = ({
     />
   )
 }
-
-export default ProjectReplyFragment
