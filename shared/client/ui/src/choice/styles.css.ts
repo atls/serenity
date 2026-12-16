@@ -12,7 +12,6 @@ const text = {
 }
 
 export const field = style({
-  display: 'flex',
   background: color.surface.field,
   border: `1px solid ${color.border.control}`,
   borderRadius: 10,

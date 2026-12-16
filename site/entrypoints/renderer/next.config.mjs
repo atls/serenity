@@ -22,6 +22,9 @@ const nextConfig = {
   transpilePackages: [
     '@atls-ui-parts/button',
     '@atls-ui-parts/input',
+    '@atls-ui-parts/layout',
+    '@atls-ui-parts/text',
+    '@atls-ui-parts/link',
     '@atls-ui-parts/theme',
     '@atls-ui-parts/icons',
     '@atls-ui/theme',
@@ -33,6 +36,11 @@ const nextConfig = {
     workerThreads: true,
   },
   webpack: (config, { webpack }) => {
+    config.module.rules.push({
+      test: /ScienceGothic-\d+\.ttf$/i,
+      type: 'asset',
+      parser: { dataUrlCondition: { maxSize: 256 * 1024 } },
+    })
     config.plugins.push(
       new webpack.NormalModuleReplacementPlugin(/^\.\.?\/.*\.js$/, (resource) => {
         const request = resource.request.slice(0, -3)
