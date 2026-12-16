@@ -393,6 +393,14 @@ services:
       - redis
       - db
 
+  keto:
+    image: oryd/keto@sha256:bfdb8b9e283aedbd9e1d005c44eb1bbefd2096b2cb5b5aa0b7360b6e39c178d2
+    command: serve -c /config/keto.yml --sqa-opt-out
+    volumes:
+      - ./config/ory/keto:/config:ro
+    networks:
+      - permissions
+
   collaboration:
     image: node:24-alpine
     init: true
@@ -410,10 +418,14 @@ services:
       - DB_NAME=${DB_NAME:-db}
       - DB_USERNAME=${DB_USERNAME:-postgres}
       - DB_PASSWORD=${DB_PASSWORD:-password}
+      - KETO_READ_URL=http://keto:4466
+      - KETO_WRITE_URL=http://keto:4467
     depends_on:
       - rabbitmq
       - db
+      - keto
     networks:
+      permissions:
       default:
         aliases:
           - collaboration-service
@@ -523,6 +535,8 @@ services:
       - 's3.serenity.local.atls.tech:172.16.101.99'
 
 networks:
+  permissions:
+    internal: true
   traefik:
     driver: bridge
     ipam:
