@@ -17,6 +17,7 @@ import { Test }            from '@nestjs/testing'
 import { of }              from 'rxjs'
 
 import { FormOfWork }      from '@collaboration/domain'
+import { ReplyStatus }     from '@collaboration/domain'
 import { BeginningOfWork } from '@collaboration/domain'
 
 const run = promisify(execFile)
@@ -52,21 +53,28 @@ it('creates a project and a linked specialist reply with its discussion', async 
     const {
       PermissionSynchronizer,
       CreateProjectCommand,
-      CustomerService,
-      ProjectService,
-      SpecialistService,
-      ReplyQueriesService,
+      CustomerOrders,
+      DirectMessages,
+      ManageProjects,
+      ReadProjects,
+      ManageReplies,
+      ReadDiscussions,
+      ManageSpecialists,
+      ReadReplies,
     } = await import('@collaboration/application')
-    const { PersistenceModule } = await import('@collaboration/persistence')
+    const { PersistenceModule, ReplyRepository } = await import('@collaboration/persistence')
     const { ServiceModule } = await import('../../module.js')
     const { KetoRelations, identityClient } = await import('@collaboration/permissions')
     const customerId = randomUUID()
     const specialistId = randomUUID()
+    const otherCustomer = randomUUID()
+    const otherSpecialist = randomUUID()
     const roles = new Map<string, string>([
       [customerId, 'customer'],
       [specialistId, 'specialist'],
     ])
     let incomplete = false
+    let unavailable = false
     let fail = false
     let snapshot: Array<Relation> = []
     let competing: Promise<boolean> | undefined
@@ -93,6 +101,21 @@ it('creates a project and a linked specialist reply with its discussion', async 
         .overrideProvider(KetoRelations)
         .useValue({
           configured: false,
+          allows: async (namespace: string, object: string, action: string, subject: string) =>
+            !unavailable &&
+            (namespace !== 'Discussion' ||
+              action !== 'send' ||
+              snapshot.some(
+                (row) =>
+                  row.namespace === 'Discussion' &&
+                  row.object === object &&
+                  row.relation === 'participants' &&
+                  row.subject_id === subject
+              )),
+          include: async (relations: Array<Relation>) => {
+            if (fail) throw new Error('Unavailable')
+            snapshot.push(...relations)
+          },
           synchronize: async (relations: Array<Relation>) => {
             if (fail) throw new Error('Unavailable')
             if (duringWrite) {
@@ -130,7 +153,7 @@ it('creates a project and a linked specialist reply with its discussion', async 
         'select count(*) from collaboration_mikro_orm_migrations',
       ])
       assert.equal(stdout.trim(), '1')
-      await app.get(SpecialistService).update({
+      await app.get(ManageSpecialists).update({
         id: specialistId,
         formOfWork: FormOfWork.company,
         companyName: 'Acme',
@@ -139,7 +162,7 @@ it('creates a project and a linked specialist reply with its discussion', async 
         additionalSpecialisation: [],
         description: 'Example',
       })
-      const project = await app.get(CustomerService).createProject(
+      const project = await app.get(CustomerOrders).createProject(
         Object.assign(new CreateProjectCommand(), {
           customerId,
           name: 'Home',
@@ -154,19 +177,39 @@ it('creates a project and a linked specialist reply with its discussion', async 
         })
       )
       assert.equal(project.id, 'P000001')
+      roles.set(otherCustomer, 'customer')
+      roles.set(otherSpecialist, 'specialist')
+      const queries = app.get(ReadProjects)
+      const drafts = { customerId: [customerId] }
+      assert.deepEqual((await queries.findAll(undefined, drafts)).rows, [])
+      assert.deepEqual((await queries.findAll(undefined, drafts, otherCustomer)).rows, [])
+      assert.equal((await queries.findAll(undefined, drafts, customerId)).rows.length, 1)
+      await assert.rejects(
+        app.get(CustomerOrders).publishProject({ projectId: project.id, customerId: otherCustomer })
+      )
+      await assert.rejects(
+        app
+          .get(ManageProjects)
+          .addReply({ projectId: project.id, specialistId, message: 'Too early' })
+      )
+      await app.get(CustomerOrders).publishProject({ projectId: project.id, customerId })
       const reply = await app
-        .get(ProjectService)
+        .get(ManageProjects)
         .addReply({ projectId: project.id, specialistId, message: 'Available' })
       const result = await replica
-        .get(ReplyQueriesService)
-        .findAll({ offset: 0, take: 1 }, { projectId: [project.id], specialistId: [specialistId] })
+        .get(ReadReplies)
+        .findAll(
+          { offset: 0, take: 1 },
+          { projectId: [project.id], specialistId: [specialistId] },
+          specialistId
+        )
       assert.equal(result.rows.length, 1)
       assert.equal(result.rows[0].id, reply.id)
       assert.equal(result.rows[0].discussion.messages[0].content, 'Available')
       assert.equal(result.pageInfo.hasNext, false)
       assert.deepEqual(events, [
         'collaboration/specialist-updated',
-        'collaboration/project-created',
+        'collaboration/project-published',
       ])
       const first = app.get(PermissionSynchronizer)
       const second = replica.get(PermissionSynchronizer)
@@ -178,9 +221,62 @@ it('creates a project and a linked specialist reply with its discussion', async 
       assert.deepEqual(subjects('owner'), [customerId])
       assert.deepEqual(subjects('author'), [specialistId])
       assert.deepEqual(subjects('participants'), [customerId, specialistId])
-      assert.deepEqual(subjects('marketplace'), [])
-      await app.get(CustomerService).publishProject({ projectId: project.id })
-      await app.get(ProjectService).chooseSpecialist({ replyId: reply.id })
+      assert.equal(subjects('marketplace').length, 1)
+      const replies = app.get(ReadReplies)
+      const messages = app.get(ReadDiscussions)
+      const filter = { id: [reply.id] }
+      assert.deepEqual((await replies.findAll(undefined, filter)).rows, [])
+      assert.deepEqual((await replies.findAll(undefined, filter, otherCustomer)).rows, [])
+      assert.deepEqual((await replies.findAll(undefined, filter, otherSpecialist)).rows, [])
+      assert.deepEqual((await messages.findAll(undefined, undefined, otherSpecialist)).rows, [])
+      assert.equal((await replies.findAll(undefined, filter, customerId)).rows.length, 1)
+      await assert.rejects(
+        app
+          .get(ManageReplies)
+          .addMessage({ authorId: otherSpecialist, replyId: reply.id, message: 'No' })
+      )
+      unavailable = true
+      assert.equal((await queries.findAll()).rows.length, 1)
+      assert.deepEqual((await replies.findAll(undefined, filter, customerId)).rows, [])
+      await assert.rejects(
+        app.get(ManageProjects).chooseSpecialist({ replyId: reply.id, customerId })
+      )
+      unavailable = false
+      await assert.rejects(
+        app.get(ManageProjects).chooseSpecialist({ replyId: reply.id, customerId: otherCustomer })
+      )
+      const repository = app.get(ReplyRepository)
+      const save = repository.save.bind(repository)
+      const failure = t.mock.method(repository, 'save', async (row: Parameters<typeof save>[0]) => {
+        await save(row)
+        throw new Error('Failure after reply write')
+      })
+      await assert.rejects(
+        app.get(ManageProjects).chooseSpecialist({ replyId: reply.id, customerId }),
+        /Failure after reply write/
+      )
+      failure.mock.restore()
+      assert.equal((await replica.get(ReplyRepository).getById(reply.id)).status, 'new')
+      const change = async (owner: string, status: ReplyStatus) =>
+        app.get(ManageReplies).changeStatus({ replyId: reply.id, customerId: owner, status })
+      await change(customerId, ReplyStatus.denied)
+      await assert.rejects(change(otherCustomer, ReplyStatus.candidate))
+      await assert.rejects(change(customerId, ReplyStatus.chosen))
+      await change(customerId, ReplyStatus.candidate)
+      assert.equal(
+        (await replica.get(ReplyRepository).getById(reply.id)).status,
+        ReplyStatus.candidate
+      )
+      const choices = await Promise.allSettled(
+        [app, replica].map(async (server) =>
+          server.get(ManageProjects).chooseSpecialist({ replyId: reply.id, customerId }))
+      )
+      assert.equal(choices.filter((choice) => choice.status === 'fulfilled').length, 1)
+      await assert.rejects(
+        app
+          .get(ManageProjects)
+          .confirmReply({ projectId: project.id, specialistId: otherSpecialist })
+      )
       fail = true
       await assert.rejects(first.refresh(), /Unavailable/)
       assert.deepEqual(subjects('selected'), [])
@@ -190,7 +286,10 @@ it('creates a project and a linked specialist reply with its discussion', async 
       snapshot = []
       await first.refresh()
       assert.deepEqual(subjects('selected'), [specialistId])
-      await app.get(ProjectService).rejectReply({ projectId: project.id, specialistId })
+      await app.get(ManageProjects).rejectReply({ projectId: project.id, specialistId })
+      await assert.rejects(
+        app.get(ManageProjects).confirmReply({ projectId: project.id, specialistId })
+      )
       await second.refresh()
       await first.refresh()
       assert.deepEqual(subjects('selected'), [])
@@ -199,6 +298,26 @@ it('creates a project and a linked specialist reply with its discussion', async 
       await assert.rejects(first.refresh(), { name: 'IdentityPageError' })
       assert.deepEqual(subjects('participants'), [customerId, specialistId])
       incomplete = false
+      const direct = { customerId, specialistId, authorId: customerId, message: 'First' }
+      const initial = await app.get(DirectMessages).addMessage(direct)
+      const next = await replica
+        .get(DirectMessages)
+        .addMessage({ ...direct, authorId: specialistId, message: 'Second' })
+      assert.equal(initial.discussionId, next.discussionId)
+      assert.deepEqual(
+        snapshot
+          .filter((tuple) => tuple.object === `serenity:${initial.discussionId}`)
+          .map((tuple) => tuple.subject_id),
+        [customerId, specialistId]
+      )
+      await assert.rejects(
+        replica.get(DirectMessages).addMessage({ ...direct, authorId: otherSpecialist }),
+        { name: 'AccessDeniedError' }
+      )
+      snapshot = snapshot.filter((tuple) => tuple.object !== `serenity:${initial.discussionId}`)
+      await assert.rejects(app.get(DirectMessages).addMessage(direct), {
+        name: 'AccessDeniedError',
+      })
       roles.delete(specialistId)
       await first.refresh()
       assert.deepEqual(subjects('participants'), [])

@@ -4,7 +4,7 @@ import { it }           from 'node:test'
 import { startGateway } from './containers/gateway.js'
 
 it('uses only a verified session for personal GraphQL operations', async (t) => {
-  const { request, reads, writes, activities } = await startGateway(t)
+  const { request, reads, writes, activities, participants } = await startGateway(t)
   const update =
     'mutation { edit: updateProfile(input: {firstName: "A", lastName: "B"}) { __typename } }'
   const projects = '{ projects { rows { id replies { id } } } }'
@@ -67,6 +67,7 @@ it('uses only a verified session for personal GraphQL operations', async (t) => 
       assert.deepEqual(reads, ['alice'])
       assert.deepEqual(writes, ['alice', 'alice'])
       assert.deepEqual(activities, ['alice'])
+      assert.deepEqual(participants, [['alice']])
     }
   )
   await t.test('chat participants can see the recipient but not read their account', async () => {
@@ -86,6 +87,7 @@ it('uses only a verified session for personal GraphQL operations', async (t) => 
       }
     )
     const fields = ['email { address }', 'discussions { id }', 'replies { id }', 'projects { id }']
+    assert.deepEqual(participants.at(-1), ['alice'])
     await Promise.all(
       fields.map(async (field) => {
         const response = await request(`{ me { discussions { recipient { ${field} } } } }`, session)

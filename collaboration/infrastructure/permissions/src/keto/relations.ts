@@ -39,18 +39,68 @@ export class KetoRelations implements Relations {
     return Boolean(this.readUrl && this.writeUrl)
   }
 
+  async allows(namespace: Relation['namespace'], object: string, relation: string, user: string) {
+    if (!this.configured || !user) return false
+    try {
+      const url = new URL('/relation-tuples/check', this.readUrl)
+      url.search = new URLSearchParams({ namespace, object, relation, subject_id: user }).toString()
+      const response = await fetch(url, { signal: AbortSignal.timeout(3000), redirect: 'error' })
+      if (response.status !== 200) return false
+      const result: unknown = await response.json()
+      return (
+        result !== null &&
+        typeof result === 'object' &&
+        'allowed' in result &&
+        result.allowed === true
+      )
+    } catch {
+      return false
+    }
+  }
+
+  async include(relations: Array<Relation>) {
+    if (!this.configured) throw new KetoWriteError()
+    const scopes = new Map(
+      relations.map((row) => [JSON.stringify([row.namespace, row.object]), row])
+    )
+    const scoped = async () => {
+      const pages = await Promise.all(Array.from(scopes.values(), async (row) => this.list(row)))
+      return new Map(pages.flatMap((page) => Array.from(page)))
+    }
+    await this.reconcile(relations, scoped)
+  }
+
   async synchronize(relations: Array<Relation>) {
+    await this.reconcile(relations)
+  }
+
+  private async reconcile(
+    relations: Array<Relation>,
+    scoped?: () => Promise<Map<string, Relation>>
+  ) {
+    const read = scoped ?? (async () => this.list())
     const expected = index(relations)
-    const actual = await this.list()
+    const actual = await read()
     const operations = []
     for (const [id, tuple] of actual) {
-      if (!expected.has(id)) operations.push({ action: 'delete', relation_tuple: tuple })
+      if (!scoped && !expected.has(id)) operations.push({ action: 'delete', relation_tuple: tuple })
     }
     for (const [id, tuple] of expected) {
       if (!actual.has(id)) operations.push({ action: 'insert', relation_tuple: tuple })
     }
     if (operations.length === 0) return
 
+    await this.patch(operations)
+    const confirmed = await read()
+    if (
+      (!scoped && confirmed.size !== expected.size) ||
+      Array.from(expected.keys()).some((id) => !confirmed.has(id))
+    ) {
+      throw new UnconfirmedRelationsError()
+    }
+  }
+
+  private async patch(operations: Array<{ action: string; relation_tuple: Relation }>) {
     const response = await fetch(new URL('/admin/relation-tuples', this.writeUrl), {
       method: 'PATCH',
       headers: { 'content-type': 'application/json' },
@@ -59,16 +109,9 @@ export class KetoRelations implements Relations {
       body: JSON.stringify(operations),
     })
     if (!response.ok) throw new KetoWriteError()
-    const confirmed = await this.list()
-    if (
-      confirmed.size !== expected.size ||
-      Array.from(expected.keys()).some((id) => !confirmed.has(id))
-    ) {
-      throw new UnconfirmedRelationsError()
-    }
   }
 
-  private async list() {
+  private async list(scope?: Relation) {
     const tuples = new Map<string, Relation>()
     const pages = new Set<string>()
     const load = async (token: string): Promise<void> => {
@@ -76,6 +119,10 @@ export class KetoRelations implements Relations {
       pages.add(token)
       const url = new URL('/relation-tuples', this.readUrl)
       url.searchParams.set('page_size', '100')
+      if (scope) {
+        url.searchParams.set('namespace', scope.namespace)
+        url.searchParams.set('object', scope.object)
+      }
       if (token) url.searchParams.set('page_token', token)
       const response = await fetch(url, { signal: AbortSignal.timeout(5000), redirect: 'error' })
       if (!response.ok) throw new KetoReadError()

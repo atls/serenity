@@ -13,6 +13,7 @@ import { map }             from 'rxjs'
 import { Project }         from '@public-gateway/collaboration'
 import { clientOptions }   from '@protos/collaboration'
 import { collaboration }   from '@protos/interfaces'
+import { participant }     from '@public-gateway/collaboration'
 
 import { User }            from '../types/index.js'
 import { ownerOnly }       from '../middleware/owner-only.js'
@@ -33,7 +34,10 @@ export class ProjectsResolver implements OnModuleInit {
     id: string
   ) {
     return this.collaborationService
-      .getProjects({ filters: { customerId: [user.id], id: id ? [id] : null } })
+      .getProjects(
+        { filters: { customerId: [user.id], id: id ? [id] : null } },
+        participant(user.id)
+      )
       .pipe(map((data) => data.rows ?? []))
   }
 

@@ -18,5 +18,13 @@ export interface Snapshot {
   chats: Array<{ customerId: string; specialistId: string; discussionId: string }>
 }
 export abstract class Snapshots {
+  abstract chat(
+    id: string,
+    apply: (
+      chat: Snapshot['chats'][number],
+      discussion: Snapshot['discussions'][number]
+    ) => Promise<boolean>
+  ): Promise<boolean>
+
   abstract publish(apply: (state: Snapshot) => Promise<void>): Promise<boolean>
 }

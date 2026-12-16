@@ -64,3 +64,39 @@ it('reconciles from the read side after a lost response and refuses incomplete s
   await assert.rejects(client.synchronize([]), { name: 'UnconfirmedRelationsError' })
   assert.equal(writes, 2)
 })
+
+it('confirms scoped participants without revoking other relations or duplicating writes', async (t) => {
+  const previous = process.env
+  process.env = {
+    ...previous,
+    KETO_READ_URL: 'http://read.invalid',
+    KETO_WRITE_URL: 'http://write.invalid',
+  }
+  t.after(() => {
+    process.env = previous
+  })
+  const client = new KetoRelations()
+  const first: Relation = {
+    namespace: 'Discussion',
+    object: 'serenity:room',
+    relation: 'participants',
+    subject_id: 'buyer',
+  }
+  const second: Relation = { ...first, subject_id: 'specialist' }
+  const current = [first]
+  let writes = 0
+  t.mock.method(globalThis, 'fetch', async (url: URL, init: RequestInit) => {
+    if (init.method === 'PATCH') {
+      writes += 1
+      assert.equal(init.body, JSON.stringify([{ action: 'insert', relation_tuple: second }]))
+      current.push(second)
+      return new Response(null, { status: 204 })
+    }
+    assert.equal(url.searchParams.get('namespace'), 'Discussion')
+    assert.equal(url.searchParams.get('object'), first.object)
+    return Response.json({ relation_tuples: current, next_page_token: '' })
+  })
+  await client.include([second])
+  await client.include([first, second])
+  assert.equal(writes, 1)
+})

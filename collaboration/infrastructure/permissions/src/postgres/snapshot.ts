@@ -15,6 +15,28 @@ import { Reply }          from '@collaboration/persistence'
 export class PostgresSnapshot implements Snapshots {
   constructor(@Inject(MikroORM) private readonly orm: MikroORM) {}
 
+  async chat(id: string, apply: Parameters<Snapshots['chat']>[1]) {
+    return this.orm.em.fork().transactional(
+      async (em) => {
+        const connection = em.getConnection()
+        const transaction = em.getTransactionContext()
+        await connection.execute("set local lock_timeout = '3s'", [], 'run', transaction)
+        await connection.execute(
+          "select pg_advisory_xact_lock(hashtext('serenity:permissions'))",
+          [],
+          'get',
+          transaction
+        )
+        const chat = await em.findOne(Chat, { id })
+        if (!chat) return false
+        const discussion = await em.findOne(Discussion, { id: chat.discussionId })
+        if (!discussion) return false
+        return apply(chat, discussion)
+      },
+      { isolationLevel: IsolationLevel.READ_COMMITTED }
+    )
+  }
+
   async publish(apply: (state: Snapshot) => Promise<void>) {
     return this.orm.em.fork().transactional(
       async (em) => {

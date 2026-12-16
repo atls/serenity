@@ -1,6 +1,8 @@
 import { Module }                         from '@nestjs/common'
+import { APP_FILTER }                     from '@nestjs/core'
 import { ClientsModule }                  from '@nestjs/microservices'
 
+import { OrderAccess }                    from '@collaboration/application'
 import { PermissionSynchronizer }         from '@collaboration/application'
 import { Roles }                          from '@collaboration/application'
 import { Relations }                      from '@collaboration/application'
@@ -8,18 +10,18 @@ import { Snapshots }                      from '@collaboration/application'
 import { SpecialistReviewCreatedHandler } from '@collaboration/application'
 import { ProjectReplyCountHandler }       from '@collaboration/application'
 import { RecalculateRatingHandler }       from '@collaboration/application'
-import { SpecialistQueriesService }       from '@collaboration/application'
-import { CustomerQueriesService }         from '@collaboration/application'
-import { SpecialistService }              from '@collaboration/application'
-import { CustomerService }                from '@collaboration/application'
-import { ProjectQueriesService }          from '@collaboration/application'
-import { ProjectService }                 from '@collaboration/application'
-import { ReplyQueriesService }            from '@collaboration/application'
-import { ReplyService }                   from '@collaboration/application'
-import { ReviewQueriesService }           from '@collaboration/application'
-import { DiscussionService }              from '@collaboration/application'
-import { DiscussionQueriesService }       from '@collaboration/application'
-import { ProjectIdService }               from '@collaboration/application'
+import { ReadSpecialists }                from '@collaboration/application'
+import { ReadCustomers }                  from '@collaboration/application'
+import { ManageSpecialists }              from '@collaboration/application'
+import { CustomerOrders }                 from '@collaboration/application'
+import { ReadProjects }                   from '@collaboration/application'
+import { ManageProjects }                 from '@collaboration/application'
+import { ReadReplies }                    from '@collaboration/application'
+import { ManageReplies }                  from '@collaboration/application'
+import { ReadReviews }                    from '@collaboration/application'
+import { DirectMessages }                 from '@collaboration/application'
+import { ReadDiscussions }                from '@collaboration/application'
+import { ProjectNumbers }                 from '@collaboration/application'
 import { KetoRelations }                  from '@collaboration/permissions'
 import { ProfileRoles }                   from '@collaboration/permissions'
 import { PostgresSnapshot }               from '@collaboration/permissions'
@@ -28,16 +30,12 @@ import { identityClient }                 from '@collaboration/permissions'
 import { clientOptions }                  from '@protos/identity'
 
 import { CustomerController }             from './controllers/index.js'
-import { CustomerQueriesController }      from './controllers/index.js'
 import { DiscussionController }           from './controllers/index.js'
-import { DiscussionQueriesController }    from './controllers/index.js'
 import { ProjectController }              from './controllers/index.js'
-import { ProjectQueriesController }       from './controllers/index.js'
 import { ReplyController }                from './controllers/index.js'
-import { ReplyQueriesController }         from './controllers/index.js'
-import { ReviewQueriesController }        from './controllers/index.js'
+import { ReviewController }               from './controllers/index.js'
 import { SpecialistController }           from './controllers/index.js'
-import { SpecialistQueriesController }    from './controllers/index.js'
+import { AccessDeniedFilter }             from './filters/access-denied.js'
 import { PermissionSchedule }             from './permissions/schedule.js'
 
 @Module({
@@ -46,6 +44,8 @@ import { PermissionSchedule }             from './permissions/schedule.js'
     ClientsModule.register([{ name: identityClient, ...clientOptions }]),
   ],
   providers: [
+    OrderAccess,
+    { provide: APP_FILTER, useClass: AccessDeniedFilter },
     ProfileRoles,
     KetoRelations,
     PostgresSnapshot,
@@ -62,32 +62,27 @@ import { PermissionSchedule }             from './permissions/schedule.js'
     SpecialistReviewCreatedHandler,
     ProjectReplyCountHandler,
     RecalculateRatingHandler,
-    SpecialistQueriesService,
-    CustomerQueriesService,
-    SpecialistService,
-    CustomerService,
-    ProjectQueriesService,
-    ProjectService,
-    ReplyQueriesService,
-    ReplyService,
-    ReviewQueriesService,
-    DiscussionService,
-    DiscussionQueriesService,
-    ProjectIdService,
+    ReadSpecialists,
+    ReadCustomers,
+    ManageSpecialists,
+    CustomerOrders,
+    ReadProjects,
+    ManageProjects,
+    ReadReplies,
+    ManageReplies,
+    ReadReviews,
+    DirectMessages,
+    ReadDiscussions,
+    ProjectNumbers,
   ],
 
   controllers: [
-    CustomerQueriesController,
-    SpecialistQueriesController,
     SpecialistController,
     CustomerController,
-    ProjectQueriesController,
     ProjectController,
-    ReplyQueriesController,
     ReplyController,
-    ReviewQueriesController,
+    ReviewController,
     DiscussionController,
-    DiscussionQueriesController,
   ],
 })
 export class ServiceModule {}

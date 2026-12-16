@@ -11,6 +11,13 @@ import DataLoader          from 'dataloader'
 import { clientOptions }   from '@protos/collaboration'
 import { collaboration }   from '@protos/interfaces'
 
+import { participant }     from '../participant.js'
+
+interface ReplyKey {
+  id: string
+  user: string
+}
+
 @Injectable()
 export class ReplyLoader implements NestDataLoader, OnModuleInit {
   @Client(clientOptions)
@@ -23,10 +30,13 @@ export class ReplyLoader implements NestDataLoader, OnModuleInit {
       this.client.getService<collaboration.CollaborationService>('CollaborationService')
   }
 
-  getReplies = async (projectId: Array<string>) => {
+  getReplies = async (keys: ReadonlyArray<ReplyKey>) => {
+    const user = keys[0]?.user
+    if (!user || keys.some((key) => key.user !== user)) return keys.map(() => [])
+    const projectId = keys.map((key) => key.id)
     const replies = await firstValueFrom(
       this.collaborationService
-        .getReplies({ filters: { projectId } })
+        .getReplies({ filters: { projectId } }, participant(user))
         .pipe(map((data) => data.rows))
     )
 
@@ -34,6 +44,6 @@ export class ReplyLoader implements NestDataLoader, OnModuleInit {
   }
 
   generateDataLoader() {
-    return new DataLoader(async (ids: ReadonlyArray<string>) => this.getReplies([...ids]))
+    return new DataLoader(this.getReplies)
   }
 }

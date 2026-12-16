@@ -13,6 +13,7 @@ import { map }             from 'rxjs'
 import { Reply }           from '@public-gateway/collaboration'
 import { clientOptions }   from '@protos/collaboration'
 import { collaboration }   from '@protos/interfaces'
+import { participant }     from '@public-gateway/collaboration'
 
 import { User }            from '../types/index.js'
 import { ownerOnly }       from '../middleware/owner-only.js'
@@ -35,13 +36,16 @@ export class RepliesResolver implements OnModuleInit {
     projectId: string
   ) {
     return this.collaborationService
-      .getReplies({
-        filters: {
-          id: id ? [id] : null,
-          specialistId: [user.id],
-          projectId: projectId ? [projectId] : null,
+      .getReplies(
+        {
+          filters: {
+            id: id ? [id] : null,
+            specialistId: [user.id],
+            projectId: projectId ? [projectId] : null,
+          },
         },
-      })
+        participant(user.id)
+      )
       .pipe(map((data) => data.rows ?? []))
   }
 
