@@ -24,6 +24,13 @@ export class ReplyEntityRepository {
     return this.toAggregate(row)
   }
 
+  async findByProjectAndSpecialist(projectId: string, specialistId: string) {
+    const row = await this.orm.em
+      .fork({ keepTransactionContext: true })
+      .findOne(Reply, { projectId, specialistId })
+    return row ? this.toAggregate(row) : null
+  }
+
   async save(root: Aggregate): Promise<void> {
     const em = this.orm.em.fork({ keepTransactionContext: true })
     if (root.isDeleted()) {

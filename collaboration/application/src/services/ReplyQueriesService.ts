@@ -43,6 +43,7 @@ export class ReplyQueriesService {
         {
           ...batch,
           orderBy: { id: 'asc' },
+          populateOrderBy: { discussion: { messages: { createdAt: 'asc', id: 'asc' } } },
           populate: ['discussion.messages'],
         }
       )

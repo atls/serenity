@@ -95,6 +95,18 @@ it(
     await client.ensure(owner)
     assert.equal(await client.allows('Project', owner.object, 'edit', owner.subject_id), true)
     assert.equal(await client.allows('Project', owner.object, 'edit', `${id}other`), false)
+    const link = {
+      namespace: 'Reply',
+      object: `serenity:${id}`,
+      relation: 'project',
+      subject_set: { namespace: 'Project', object: owner.object, relation: '' },
+    } as const
+    await client.include([link])
+    t.after(async () => apply('delete', [link]))
+    await client.include([link])
+    assert.equal(await client.allows('Reply', link.object, 'read', owner.subject_id), true)
+    assert.equal(await client.allows('Reply', link.object, 'read', `${id}other`), false)
+    assert.equal(await client.allows('Project', owner.object, 'edit', owner.subject_id), true)
     await apply('insert', relations)
     t.after(async () => apply('delete', relations))
     await Promise.all([

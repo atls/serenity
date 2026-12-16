@@ -6,7 +6,6 @@ import { ImageOwnershipModule }            from '@protos/files/images'
 import { clientOptions as catalogOptions } from '@protos/catalog'
 import { clientOptions }                   from '@protos/identity'
 
-import { ProjectReplyCountHandler }        from './handlers/index.js'
 import { RecalculateRatingHandler }        from './handlers/index.js'
 import { SpecialistReviewCreatedHandler }  from './handlers/index.js'
 import { KetoRelations }                   from './permissions/keto-relations.js'
@@ -45,7 +44,6 @@ import { catalogClient }                   from './services/CategoryLookup.js'
     OrderAccess,
     PermissionSynchronizer,
     SpecialistReviewCreatedHandler,
-    ProjectReplyCountHandler,
     RecalculateRatingHandler,
     SpecialistQueriesService,
     CustomerQueriesService,

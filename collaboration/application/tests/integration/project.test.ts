@@ -135,6 +135,38 @@ it('creates a project and a linked specialist reply with its discussion', async 
                   row.subject_id === subject &&
                   row.relation === (relation === 'createProject' ? 'customers' : 'specialists')
               )) &&
+            (namespace !== 'Discussion' ||
+              snapshot.some(
+                (row) =>
+                  row.namespace === 'Discussion' &&
+                  row.object === object &&
+                  row.subject_id === subject &&
+                  row.relation === 'participants'
+              )) &&
+            (namespace !== 'Reply' ||
+              snapshot.some(
+                (row) =>
+                  row.namespace === 'Reply' &&
+                  row.object === object &&
+                  row.relation === 'author' &&
+                  row.subject_id === subject
+              ) ||
+              snapshot.some(
+                (row) =>
+                  row.namespace === 'Reply' &&
+                  row.object === object &&
+                  row.relation === 'project' &&
+                  snapshot.some(
+                    (owner) =>
+                      owner.namespace === 'Project' &&
+                      owner.object === row.subject_set?.object &&
+                      owner.relation === 'owner' &&
+                      owner.subject_id === subject
+                  )
+              )) &&
+            (namespace !== 'Project' ||
+              relation !== 'reply' ||
+              snapshot.some((row) => row.object === object && row.relation === 'marketplace')) &&
             (namespace !== 'Project' ||
               relation !== 'edit' ||
               snapshot.some(
@@ -147,6 +179,10 @@ it('creates a project and a linked specialist reply with its discussion', async 
           ensure: async (owner: Relation) => {
             if (unavailable || fail) throw new Error('Unavailable')
             snapshot.push(owner)
+          },
+          include: async (relations: Array<Relation>) => {
+            if (unavailable || fail) throw new Error('Unavailable')
+            snapshot.push(...relations)
           },
           synchronize: async (relations: Array<Relation>) => {
             if (fail) throw new Error('Unavailable')
@@ -427,9 +463,76 @@ it('creates a project and a linked specialist reply with its discussion', async 
           assert.deepEqual(publications, [project.id])
         }
       )
-      const reply = await app
-        .get(ProjectService)
-        .addReply({ projectId: project.id, specialistId, message: 'Available' })
+      const offer = { projectId: project.id, specialistId, message: 'Available' }
+      await t.test('rejects a blank reply and the owner before writing anything', async () => {
+        await assert.rejects(commands.addReply({ ...offer, message: '   ' }))
+        await assert.rejects(commands.addReply({ ...offer, specialistId: customerId }))
+      })
+      const totals = async () =>
+        (
+          await sql(
+            'select (select count(*) from reply) + (select count(*) from discussion) + (select count(*) from message) as total'
+          )
+        ).stdout
+      const beforeReply = await totals()
+      await t.test(
+        'rolls back the discussion and its first message when saving the reply fails',
+        async () => {
+          const repo = app.get(ReplyEntityRepository)
+          const persist = repo.save.bind(repo)
+          const fault = t.mock.method(repo, 'save', async (row: Parameters<typeof persist>[0]) => {
+            await persist(row)
+            throw new Error('Reply storage failed')
+          })
+          try {
+            await assert.rejects(commands.addReply(offer), /Reply storage failed/)
+          } finally {
+            fault.mock.restore()
+          }
+          assert.equal(await totals(), beforeReply)
+          assert.equal((await read.findAll(undefined, ids)).rows[0].replyCount, 0)
+        }
+      )
+      const [reply, duplicate] = await Promise.all([
+        commands.addReply(offer),
+        replica.get(ProjectService).addReply(offer),
+      ])
+      assert.equal(reply.id, duplicate.id)
+      assert.equal(reply.discussion.id, duplicate.discussion.id)
+      assert.equal(reply.discussion.messages[0].id, duplicate.discussion.messages[0].id)
+      await t.test('reuses the committed reply after a failed permission update', async () => {
+        snapshot = snapshot.filter(
+          (row) => row.namespace !== 'Reply' && row.namespace !== 'Discussion'
+        )
+        fail = true
+        try {
+          await assert.rejects(commands.addReply(offer), { message: 'Reply is not yet available' })
+          assert.deepEqual(
+            (
+              await replica
+                .get(ReplyQueriesService)
+                .findAll(undefined, { projectId: [project.id] }, customerId)
+            ).rows,
+            []
+          )
+        } finally {
+          fail = false
+        }
+        const again = await commands.addReply(offer)
+        assert.equal(again.id, reply.id)
+        assert.equal(again.discussion.messages[0].id, reply.discussion.messages[0].id)
+        assert.equal(Number(await totals()), Number(beforeReply) + 3)
+      })
+      await assert.rejects(commands.addReply({ ...offer, message: 'Different text' }))
+      assert.equal((await read.findAll(undefined, ids)).rows[0].replyCount, 1)
+      assert.equal(
+        (
+          await replica
+            .get(ReplyQueriesService)
+            .findAll(undefined, { projectId: [project.id] }, customerId)
+        ).rows.length,
+        1
+      )
       const result = await replica
         .get(ReplyQueriesService)
         .findAll(
@@ -439,6 +542,7 @@ it('creates a project and a linked specialist reply with its discussion', async 
         )
       assert.equal(result.rows.length, 1)
       assert.equal(result.rows[0].id, reply.id)
+      assert.equal(result.rows[0].discussion.messages.length, 1)
       assert.equal(result.rows[0].discussion.messages[0].content, 'Available')
       assert.equal(result.pageInfo.hasNext, false)
       assert.deepEqual(events, [
@@ -506,6 +610,7 @@ it('creates a project and a linked specialist reply with its discussion', async 
           server.get(ProjectService).chooseSpecialist({ replyId: reply.id, customerId }))
       )
       assert.equal(choices.filter((choice) => choice.status === 'fulfilled').length, 1)
+      await assert.rejects(commands.addReply({ ...offer, specialistId: otherSpecialist }))
       await assert.rejects(
         app
           .get(ProjectService)
