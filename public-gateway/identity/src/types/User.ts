@@ -9,7 +9,7 @@ import { Portfolio }        from '@public-gateway/portfolio'
 
 import { Email }            from './Email.js'
 import { Profile }          from './Profile.js'
-import { ownerOnly }        from '../middleware/ownerOnly.js'
+import { ownerOnly }        from '../middleware/owner-only.js'
 
 @ObjectType()
 export class User {

@@ -15,7 +15,7 @@ import { clientOptions }   from '@protos/collaboration'
 import { collaboration }   from '@protos/interfaces'
 
 import { User }            from '../types/index.js'
-import { ownerOnly }       from '../middleware/ownerOnly.js'
+import { ownerOnly }       from '../middleware/owner-only.js'
 
 @Injectable()
 @Resolver(() => User)
