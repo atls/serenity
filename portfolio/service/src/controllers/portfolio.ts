@@ -6,6 +6,7 @@ import { RpcException }               from '@nestjs/microservices'
 import { GrpcMethod }                 from '@nestjs/microservices'
 import { status }                     from '@grpc/grpc-js'
 
+import { ReadPortfolio }              from '@portfolio/application'
 import { EditPortfolio }              from '@portfolio/application'
 import { PortfolioAccessDeniedError } from '@portfolio/domain'
 import { GrpcFieldValidationFilter }  from '@protos/common/grpc-validation'
@@ -17,7 +18,10 @@ import { UpdatePortfolio }            from '../requests/update.js'
 @Controller()
 @UseFilters(GrpcFieldValidationFilter)
 export class PortfolioController {
-  constructor(@Inject(EditPortfolio) private readonly portfolio: EditPortfolio) {}
+  constructor(
+    @Inject(EditPortfolio) private readonly portfolio: EditPortfolio,
+    @Inject(ReadPortfolio) private readonly reader: ReadPortfolio
+  ) {}
 
   @GrpcMethod('PortfolioService', 'createPortfolio')
   @UsePipes(grpcFieldValidation)
@@ -29,6 +33,11 @@ export class PortfolioController {
   @UsePipes(grpcFieldValidation)
   async updatePortfolio(request: UpdatePortfolio) {
     return this.write(this.portfolio.update(request))
+  }
+
+  @GrpcMethod('PortfolioService', 'getPortfolio')
+  async getPortfolio({ filters }: { filters?: { id?: Array<string>; userId?: Array<string> } }) {
+    return this.reader.findAll(filters)
   }
 
   private async write(operation: ReturnType<EditPortfolio['create']>) {

@@ -1,14 +1,13 @@
-import { Module }                     from '@nestjs/common'
+import { Module }               from '@nestjs/common'
 
-import { EditPortfolio }              from '@portfolio/application'
-import { ReadPortfolio }              from '@portfolio/application'
-import { PortfolioRepository }        from '@portfolio/persistence'
-import { PersistenceModule }          from '@portfolio/persistence'
-import { ImageOwnership }             from '@protos/files/images'
-import { ImageOwnershipModule }       from '@protos/files/images'
+import { EditPortfolio }        from '@portfolio/application'
+import { ReadPortfolio }        from '@portfolio/application'
+import { PortfolioRepository }  from '@portfolio/persistence'
+import { PersistenceModule }    from '@portfolio/persistence'
+import { ImageOwnership }       from '@protos/files/images'
+import { ImageOwnershipModule } from '@protos/files/images'
 
-import { PortfolioController }        from './controllers/index.js'
-import { PortfolioQueriesController } from './controllers/index.js'
+import { PortfolioController }  from './controllers/index.js'
 
 @Module({
   imports: [PersistenceModule, ImageOwnershipModule],
@@ -25,6 +24,6 @@ import { PortfolioQueriesController } from './controllers/index.js'
       useFactory: (entries: PortfolioRepository) => new ReadPortfolio(entries),
     },
   ],
-  controllers: [PortfolioController, PortfolioQueriesController],
+  controllers: [PortfolioController],
 })
 export class ServiceModule {}
