@@ -11,12 +11,14 @@
   },
   "dependencies": {
     "@files/application": "workspace:0.0.2",
+    "@files/domain": "workspace:0.0.2",
     "@files/persistence": "workspace:0.0.2",
     "@grpc/grpc-js": "1.14.7",
     "@grpc/proto-loader": "0.8.1",
-    "@nestjs/common": "11.1.27",
-    "@nestjs/core": "11.1.27",
-    "@nestjs/microservices": "11.1.27",
+    "@nestjs/common": "12.7.1",
+    "@nestjs/core": "12.7.1",
+    "@nestjs/microservices": "12.7.1",
+    "@nestjs/storage": "1.0.0",
     "@protos/common": "workspace:^",
     "@protos/files": "0.0.2",
     "@serenity/error-reporting": "workspace:*",
@@ -26,6 +28,7 @@
     "rxjs": "7.8.2"
   },
   "devDependencies": {
+    "@nestjs/testing": "12.7.1",
     "@types/node": "12.12.14",
     "typescript": "5.9.3"
   }

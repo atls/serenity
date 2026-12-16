@@ -67,6 +67,7 @@ it('creates a project and a linked specialist reply with its discussion', async 
     const { PersistenceModule, ReplyRepository } = await import('@collaboration/persistence')
     const { ServiceModule } = await import('../../module.js')
     const { KetoRelations, identityClient } = await import('@collaboration/permissions')
+    const { ImageOwnership } = await import('@protos/files/images')
     const customerId = randomUUID()
     const specialistId = randomUUID()
     const otherCustomer = randomUUID()
@@ -84,6 +85,11 @@ it('creates a project and a linked specialist reply with its discussion', async 
     const events: Array<string> = []
     const createApp = async () =>
       Test.createTestingModule({ imports: [ServiceModule] })
+        .overrideProvider(ImageOwnership)
+        .useValue({
+          owns: async (id: string, ids: Array<string>) =>
+            id === customerId && ids.every((value) => ['a', 'b'].includes(value)),
+        })
         .overrideProvider(identityClient)
         .useValue({
           getService: () => ({
@@ -175,6 +181,13 @@ it('creates a project and a linked specialist reply with its discussion', async 
         additionalSpecialisation: [],
         description: 'Example',
       })
+      await assert.rejects(
+        app
+          .get(CustomerOrders)
+          .createProject(
+            Object.assign(new CreateProjectCommand(), { customerId, photos: ['foreign'] })
+          )
+      )
       const project = await app.get(CustomerOrders).createProject(
         Object.assign(new CreateProjectCommand(), {
           customerId,

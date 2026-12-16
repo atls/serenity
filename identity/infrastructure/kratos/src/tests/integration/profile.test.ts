@@ -58,7 +58,9 @@ it('only patches selected fields of the session profile and keeps the original r
   })
   const directory = new KratosDirectory()
   const create = new CreateProfile(directory)
-  const update = new UpdateProfile(directory)
+  const update = new UpdateProfile(directory, {
+    owns: async (owner, ids) => owner === id && ids.length === 1 && ids[0] === 'confirmed',
+  })
   assert.ok((await create.execute({ id, type: 'specialist' })).errors)
   assert.ok((await update.execute({ id: '', firstName: 'Test' })).errors)
   assert.ok((await update.execute({ id, photoId: 'foreign' })).errors)
@@ -69,7 +71,7 @@ it('only patches selected fields of the session profile and keeps the original r
       .personalInformation.firstName,
     'A'
   )
-  assert.deepEqual(patches, [])
+  assert.equal(patches.length, 0)
   const response = await update.execute({ id, firstName: ' Updated ' })
   assert.deepEqual(patches, [
     [
@@ -84,4 +86,8 @@ it('only patches selected fields of the session profile and keeps the original r
   assert.equal(response.result.type, 'customer')
   assert.equal(response.result.website, 'https://example.test')
   assert.equal(response.result.photo?.id, 'original')
+  await update.execute({ id, photoId: 'confirmed' })
+  assert.deepEqual(patches[1], [
+    { op: 'add', path: '/metadata_public/profile/photo/id', value: 'confirmed' },
+  ])
 })

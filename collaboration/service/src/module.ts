@@ -2,6 +2,7 @@ import { Module }                         from '@nestjs/common'
 import { APP_FILTER }                     from '@nestjs/core'
 import { ClientsModule }                  from '@nestjs/microservices'
 
+import { Images }                         from '@collaboration/application'
 import { OrderAccess }                    from '@collaboration/application'
 import { PermissionSynchronizer }         from '@collaboration/application'
 import { Roles }                          from '@collaboration/application'
@@ -28,6 +29,8 @@ import { KetoRelations }                  from '@collaboration/permissions'
 import { ProfileRoles }                   from '@collaboration/permissions'
 import { PostgresSnapshot }               from '@collaboration/permissions'
 import { PersistenceModule }              from '@collaboration/persistence'
+import { ImageOwnership }                 from '@protos/files/images'
+import { ImageOwnershipModule }           from '@protos/files/images'
 import { identityClient }                 from '@collaboration/permissions'
 import { clientOptions }                  from '@protos/identity'
 
@@ -42,10 +45,12 @@ import { PermissionSchedule }             from './permissions/schedule.js'
 
 @Module({
   imports: [
+    ImageOwnershipModule,
     PersistenceModule,
     ClientsModule.register([{ name: identityClient, ...clientOptions }]),
   ],
   providers: [
+    { provide: Images, useExisting: ImageOwnership },
     OrderAccess,
     { provide: APP_FILTER, useClass: AccessDeniedFilter },
     ProfileRoles,

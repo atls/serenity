@@ -902,6 +902,20 @@ export namespace files {
       request: ConfirmUploadRequest,
       metadata?: grpc.Metadata
     ) => Observable<ConfirmUploadResponse>
+
+    ownsImages: (
+      request: OwnsImagesRequest,
+      metadata?: grpc.Metadata
+    ) => Observable<OwnsImagesResponse>
+  }
+
+  export interface OwnsImagesRequest {
+    ownerId: string
+    ids: Array<string>
+  }
+
+  export interface OwnsImagesResponse {
+    allowed?: boolean
   }
 
   /** Properties of a FilesFilter. */
@@ -942,6 +956,8 @@ export namespace files {
 
   /** Properties of a CreateUploadRequest. */
   export interface CreateUploadRequest {
+    ownerId: string
+
     /** CreateUploadRequest type */
     type?: string | null
 
@@ -957,6 +973,8 @@ export namespace files {
 
   /** Properties of a ConfirmUploadRequest. */
   export interface ConfirmUploadRequest {
+    ownerId: string
+
     /** ConfirmUploadRequest id */
     id?: string | null
   }

@@ -1,3 +1,4 @@
+export { Images }                 from './permissions/ports/images.js'
 export { ReadCustomers }          from './customer/read.js'
 export *                          from './discussion/commands/add-message.js'
 export { DirectMessages }         from './discussion/messages.js'

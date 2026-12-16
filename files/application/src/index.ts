@@ -1,3 +1,2 @@
-export * from './commands/index.js'
-export * from './services/index.js'
-export * from './module.js'
+export { Uploads }   from './upload/commands.js'
+export { ReadFiles } from './file/queries.js'

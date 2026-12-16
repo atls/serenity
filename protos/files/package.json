@@ -3,18 +3,25 @@
   "version": "0.0.2",
   "license": "BSD-3-Clause",
   "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./images": "./src/module.ts",
+    "./package.json": "./package.json"
+  },
   "main": "src/index.ts",
   "dependencies": {
-    "@protos/common": "0.3.1"
+    "@protos/common": "0.3.1",
+    "rxjs": "7.8.2"
   },
   "devDependencies": {
     "@nestjs/common": "11.1.27",
     "@nestjs/core": "11.1.27",
     "@nestjs/microservices": "11.1.27",
-    "reflect-metadata": "0.2.2",
-    "rxjs": "7.8.2"
+    "@protos/interfaces": "workspace:^",
+    "reflect-metadata": "0.2.2"
   },
   "peerDependencies": {
+    "@nestjs/common": "*",
     "@nestjs/core": "*",
     "@nestjs/microservices": "*"
   }

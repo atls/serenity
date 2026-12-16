@@ -1,2 +1,2 @@
-export * from './PortfolioMutations.js'
-export * from './PortfolioResolver.js'
+export * from './mutations.js'
+export * from './portfolio.js'

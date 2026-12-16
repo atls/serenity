@@ -31,11 +31,14 @@ it('keeps entered profile fields on failure and sends trimmed values when retrie
       }}
       actions={{
         save,
+        upload: async () => {
+          throw new Error('Unexpected upload')
+        },
       }}
     />
   )
   t.after(view.unmount)
-  assert.equal(view.container.querySelector('input[type=file]'), null)
+  assert.ok(view.container.querySelector('input[type=file]'))
   const name = view.getByRole('textbox', { name: 'Имя' })
   const city = view.getByRole('textbox', { name: 'Ваш город' })
   const submit = view.getByRole('button', { name: 'Сохранить изменения' })
@@ -54,6 +57,7 @@ it('keeps entered profile fields on failure and sends trimmed values when retrie
   assert.equal(save.mock.callCount(), 2)
   assert.deepEqual(save.mock.calls[1]?.arguments, [
     { firstName: 'Orion', lastName: 'Last', address: 'City', phone: '' },
+    undefined,
   ])
 })
 
@@ -61,6 +65,9 @@ it('does not reuse unsaved fields when the authenticated member changes', async 
   const { SettingsPage } = await import('../../../../page.js')
   const actions = {
     save: async () => true,
+    upload: async () => {
+      throw new Error('Unexpected upload')
+    },
   }
   const member = (id: string) => ({
     id,

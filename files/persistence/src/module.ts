@@ -1,16 +1,15 @@
-import { MikroORMConfig }         from '@atls/nestjs-mikro-orm-config'
-import { MikroORM }               from '@mikro-orm/core'
-import { MikroOrmModule }         from '@mikro-orm/nestjs'
-import { PostgreSqlDriver }       from '@mikro-orm/postgresql'
-import { Module }                 from '@nestjs/common'
-import { NestFactory }            from '@nestjs/core'
+import { MikroORMConfig }      from '@atls/nestjs-mikro-orm-config'
+import { MikroORM }            from '@mikro-orm/core'
+import { MikroOrmModule }      from '@mikro-orm/nestjs'
+import { PostgreSqlDriver }    from '@mikro-orm/postgresql'
+import { Module }              from '@nestjs/common'
+import { NestFactory }         from '@nestjs/core'
 
-import { DomainEventPublisher }   from './events/index.js'
-import { FileEntityRepository }   from './repositories/index.js'
-import { UploadEntityRepository } from './repositories/index.js'
-import { filesDatabaseConfig }    from './config.js'
-import { fileSchema }             from './entities/index.js'
-import { uploadSchema }           from './entities/index.js'
+import { FileRepository }      from './repositories/index.js'
+import { UploadRepository }    from './repositories/index.js'
+import { filesDatabaseConfig } from './config.js'
+import { fileSchema }          from './entities/index.js'
+import { uploadSchema }        from './entities/index.js'
 
 const database = MikroOrmModule.forRootAsync({
   driver: PostgreSqlDriver,
@@ -30,8 +29,8 @@ const database = MikroOrmModule.forRootAsync({
 
 @Module({
   imports: [database],
-  providers: [FileEntityRepository, UploadEntityRepository, DomainEventPublisher],
-  exports: [FileEntityRepository, UploadEntityRepository],
+  providers: [FileRepository, UploadRepository],
+  exports: [FileRepository, UploadRepository],
 })
 export class PersistenceModule {
   static async migrate(): Promise<void> {

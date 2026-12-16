@@ -1,2 +1,2 @@
-export * from './UploadEntityRepository.js'
-export * from './FileEntityRepository.js'
+export { FileRepository }   from './file.js'
+export { UploadRepository } from './upload.js'

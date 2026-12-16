@@ -1,15 +1,15 @@
 import type { RpcExceptionFilter } from '@nestjs/common'
 import type { ValidationError }    from '@nestjs/common'
 
-import type { FieldErrors }        from './errors/invalid-grpc-fields.error.js'
+import type { FieldErrors }        from './errors/invalid-grpc-fields.js'
 
 import { Catch }                   from '@nestjs/common'
 import { ValidationPipe }          from '@nestjs/common'
 import { of }                      from 'rxjs'
 
-import { InvalidGrpcFieldsError }  from './errors/invalid-grpc-fields.error.js'
+import { InvalidGrpcFieldsError }  from './errors/invalid-grpc-fields.js'
 
-export { InvalidGrpcFieldsError } from './errors/invalid-grpc-fields.error.js'
+export { InvalidGrpcFieldsError } from './errors/invalid-grpc-fields.js'
 
 const fieldErrors = (errors: Array<ValidationError>): FieldErrors =>
   Object.fromEntries(

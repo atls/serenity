@@ -1,2 +1,3 @@
-export * from './events/index.js'
-export * from './model/index.js'
+export { File }       from './file.js'
+export { imageTypes } from './media.js'
+export *              from './upload.js'

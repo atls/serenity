@@ -8,6 +8,7 @@ service FilesService {
   rpc getFiles (GetFilesRequest) returns (GetFilesResponse) {}
   rpc createUpload (CreateUploadRequest) returns (CreateUploadResponse) {}
   rpc confirmUpload (ConfirmUploadRequest) returns (ConfirmUploadResponse) {}
+  rpc ownsImages (OwnsImagesRequest) returns (OwnsImagesResponse) {}
 }
 
 message FilesFilter {
@@ -33,6 +34,7 @@ message Upload {
 message CreateUploadRequest {
   string type = 1;
   string name = 2;
+  string ownerId = 3;
 }
 
 message CreateUploadResponse {
@@ -41,6 +43,16 @@ message CreateUploadResponse {
 
 message ConfirmUploadRequest {
   string id = 1;
+  string ownerId = 2;
+}
+
+message OwnsImagesRequest {
+  string ownerId = 1;
+  repeated string ids = 2;
+}
+
+message OwnsImagesResponse {
+  bool allowed = 1;
 }
 
 message ConfirmUploadResponse {

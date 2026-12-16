@@ -1,2 +1,2 @@
-export * from './PortfolioQueriesController.js'
-export * from './PortfolioController.js'
+export * from './portfolio.queries.js'
+export * from './portfolio.js'
