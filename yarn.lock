@@ -470,6 +470,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@atls-ui-parts/condition@npm:1.2.2":
+  version: 1.2.2
+  resolution: "@atls-ui-parts/condition@npm:1.2.2"
+  peerDependencies:
+    framer-motion: "*"
+    react: "*"
+    react-dom: "*"
+  checksum: 10/40bba98de0d9bd02ca5c5f06651f64265f7e2e07cb5d27a61b76dd11cbd1863ae4ec2e779bf1a6acb15057cdbf6e6415db9f74a81aa39386e15c9ead6a0eaae8
+  languageName: node
+  linkType: hard
+
 "@atls-ui-parts/icons@npm:1.0.1":
   version: 1.0.1
   resolution: "@atls-ui-parts/icons@npm:1.0.1"
@@ -495,6 +506,58 @@ __metadata:
     react: "*"
     react-dom: "*"
   checksum: 10/4540ee397f6e98c81436498570c681c93c55bb850e8750e878569e2a7062d453e28fc8d179e47b729f8bbc1f0e0743ad33001d601bcaaf936a5a20101c08e613
+  languageName: node
+  linkType: hard
+
+"@atls-ui-parts/layout@npm:1.0.15":
+  version: 1.0.15
+  resolution: "@atls-ui-parts/layout@npm:1.0.15"
+  dependencies:
+    "@atls-ui-parts/theme": "npm:1.4.3"
+    clsx: "npm:2.1.1"
+    rainbow-sprinkles: "npm:1.0.0"
+  peerDependencies:
+    "@vanilla-extract/css": "*"
+    "@vanilla-extract/dynamic": "*"
+    react: "*"
+    react-dom: "*"
+  checksum: 10/1ffbab49b4266bdd8cbf086cb1fe7a7cb516c86b7b7584a65263c07943c6611b4e095f822ba473ef2e67b00a1d8d8fc16bc2de3a2aa7b1ace060f483cd1f7cfc
+  languageName: node
+  linkType: hard
+
+"@atls-ui-parts/link@npm:2.0.0":
+  version: 2.0.0
+  resolution: "@atls-ui-parts/link@npm:2.0.0"
+  dependencies:
+    "@atls-ui-parts/icons": "npm:1.0.1"
+    "@atls-ui-parts/theme": "npm:1.4.3"
+    "@atls-ui/theme": "npm:1.0.0"
+    clsx: "npm:2.1.1"
+  peerDependencies:
+    "@vanilla-extract/css": "*"
+    "@vanilla-extract/dynamic": "*"
+    next: ^15 || ^16
+    react: ^19
+    react-dom: ^19
+  checksum: 10/524eeca5c85facb1638e67bb6afda85a86d391116fe01da33f0f57880852e22b29924bbee7cccee90815635dfef837d14125f1d6face422c9c518b90f749f940
+  languageName: node
+  linkType: hard
+
+"@atls-ui-parts/text@npm:1.1.4":
+  version: 1.1.4
+  resolution: "@atls-ui-parts/text@npm:1.1.4"
+  dependencies:
+    "@atls-ui-parts/condition": "npm:1.2.2"
+    "@atls-ui-parts/theme": "npm:1.4.3"
+    clsx: "npm:2.1.1"
+    framer-motion: "npm:12.43.0"
+    rainbow-sprinkles: "npm:1.0.0"
+  peerDependencies:
+    "@vanilla-extract/css": "*"
+    "@vanilla-extract/dynamic": "*"
+    react: "*"
+    react-dom: "*"
+  checksum: 10/5542ee4a7c5f35fcdd8649c21ef15665446f889419c8f80be26cefbe9b61aa629d9716d1e5b0cc160976c7d36c306879961da0c2b7aaa21c3797e94408176b5a
   languageName: node
   linkType: hard
 
@@ -8905,6 +8968,9 @@ __metadata:
   dependencies:
     "@atls-ui-parts/button": "npm:1.2.3"
     "@atls-ui-parts/input": "npm:2.0.0"
+    "@atls-ui-parts/layout": "npm:1.0.15"
+    "@atls-ui-parts/link": "npm:2.0.0"
+    "@atls-ui-parts/text": "npm:1.1.4"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@rc-component/select": "patch:@rc-component/select@npm%3A1.13.0#~/.yarn/patches/@rc-component-select-npm-1.13.0-2a65a2dd52.patch"
@@ -8916,6 +8982,7 @@ __metadata:
     "@ui/theme": "workspace:*"
     "@vanilla-extract/css": "npm:1.21.3"
     "@vanilla-extract/dynamic": "npm:2.1.5"
+    next: "npm:16.5.1"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
   peerDependencies:
@@ -17862,6 +17929,28 @@ __metadata:
   languageName: node
   linkType: hard
 
+"framer-motion@npm:12.43.0":
+  version: 12.43.0
+  resolution: "framer-motion@npm:12.43.0"
+  dependencies:
+    motion-dom: "npm:^12.43.0"
+    motion-utils: "npm:^12.39.0"
+    tslib: "npm:^2.4.0"
+  peerDependencies:
+    "@emotion/is-prop-valid": "*"
+    react: ^18.0.0 || ^19.0.0
+    react-dom: ^18.0.0 || ^19.0.0
+  peerDependenciesMeta:
+    "@emotion/is-prop-valid":
+      optional: true
+    react:
+      optional: true
+    react-dom:
+      optional: true
+  checksum: 10/c8013cae9f1eec14af4fa769c6589a3af08ad7b4e7e0e9b67010d4a75ca12c347b8c735750ba798f6c5df09251e4c1f60c7650d24fb6fddc6328d022cdd7f11d
+  languageName: node
+  linkType: hard
+
 "framer-motion@npm:15.0.2":
   version: 15.0.2
   resolution: "framer-motion@npm:15.0.2"
@@ -22459,10 +22548,26 @@ __metadata:
   languageName: node
   linkType: hard
 
+"motion-dom@npm:^12.43.0":
+  version: 12.43.0
+  resolution: "motion-dom@npm:12.43.0"
+  dependencies:
+    motion-utils: "npm:^12.39.0"
+  checksum: 10/ac5f7164b77e317f265bf1382156e4a106a1091b442dc1c546f9b565c119baa9e139abec2c2c55ad710ad9d69c02c1c8b96a6932b1904726b64137e7c443f82d
+  languageName: node
+  linkType: hard
+
 "motion-utils@npm:15.0.0":
   version: 15.0.0
   resolution: "motion-utils@npm:15.0.0"
   checksum: 10/37039571c89a74a3108224cbb9e778ded806c0f6a862b54bb6698565be4cb044633e8456796339281927b9898b33c2d5b7c350e830f4a92534232a170177a6a2
+  languageName: node
+  linkType: hard
+
+"motion-utils@npm:^12.39.0":
+  version: 12.39.0
+  resolution: "motion-utils@npm:12.39.0"
+  checksum: 10/5aa2972bf38c44e44e0a39a70202ce69d585d88d28b37975ca0849756b8614e28d5ebd263ed806e94886b1fe684ce28ee630c4556c465581eaa6dca420249486
   languageName: node
   linkType: hard
 

@@ -6,6 +6,7 @@ import { Injectable }                 from '@nestjs/common'
 import { ProjectStatus }              from '@collaboration/domain'
 import { Project as Aggregate }       from '@collaboration/domain'
 
+import { ProjectId }                  from '../entities/index.js'
 import { Project }                    from '../entities/index.js'
 import { DomainEventPublisher }       from '../events/index.js'
 import { ProjectEntityNotFoundError } from './errors/project-not-found.js'
@@ -16,6 +17,12 @@ export class ProjectRepository {
     @Inject(MikroORM) private readonly orm: MikroORM,
     @Inject(DomainEventPublisher) private readonly publisher: DomainEventPublisher
   ) {}
+
+  async nextId() {
+    const row = new ProjectId()
+    await this.orm.em.fork().persist(row).flush()
+    return row.build()
+  }
 
   async getById(id: string): Promise<Aggregate> {
     const em = this.orm.em.fork()
