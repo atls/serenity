@@ -5400,6 +5400,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@identity/application@workspace:identity/application"
   dependencies:
+    "@identity/domain": "workspace:*"
     "@nestjs/common": "npm:11.1.27"
     class-validator: "npm:0.15.1"
     reflect-metadata: "npm:0.2.2"
@@ -5440,7 +5441,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@identity/domain@npm:0.3.1, @identity/domain@workspace:^, @identity/domain@workspace:identity/domain":
+"@identity/domain@npm:0.3.1, @identity/domain@workspace:*, @identity/domain@workspace:^, @identity/domain@workspace:identity/domain":
   version: 0.0.0-use.local
   resolution: "@identity/domain@workspace:identity/domain"
   dependencies:

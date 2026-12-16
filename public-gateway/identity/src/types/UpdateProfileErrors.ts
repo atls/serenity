@@ -4,6 +4,9 @@ import { ObjectType } from '@nestjs/graphql'
 @ObjectType()
 export class UpdateProfileErrors {
   @Field({ nullable: true })
+  id?: string
+
+  @Field({ nullable: true })
   firstName?: string
 
   @Field({ nullable: true })

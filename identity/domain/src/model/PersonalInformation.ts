@@ -1,10 +1,10 @@
 export class PersonalInformation {
-  firstName: string
+  readonly firstName: string
 
-  lastName: string
+  readonly lastName: string
 
   constructor(firstName: string, lastName: string) {
-    this.firstName = firstName
-    this.lastName = lastName
+    this.firstName = firstName.trim()
+    this.lastName = lastName.trim()
   }
 }
