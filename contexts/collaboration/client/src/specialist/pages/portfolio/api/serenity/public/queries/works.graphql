@@ -1,0 +1,13 @@
+query CabinetWorks($id: ID) {
+  me {
+    id
+    portfolio(id: $id) {
+      id
+      name
+      images {
+        id
+        url
+      }
+    }
+  }
+}

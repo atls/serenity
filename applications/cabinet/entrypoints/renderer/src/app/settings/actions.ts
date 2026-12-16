@@ -5,23 +5,16 @@ import type { ProfileActions }           from '@identity/client/account/settings
 import { revalidatePath }                from 'next/cache'
 
 import { SaveCabinetSpecialistDocument } from '@serenity/api/serenity/public'
-import { CabinetPhotoUploadDocument }    from '@serenity/api/serenity/public'
-import { ConfirmCabinetPhotoDocument }   from '@serenity/api/serenity/public'
 import { SaveCabinetProfileDocument }    from '@serenity/api/serenity/public'
 import { specialistSettings }            from '@collaboration/client/specialist/settings'
 
+import * as images                       from '../images/api/operations.js'
 import { session }                       from '../session.js'
 
 export async function upload(owner: string, name: string, type: string) {
   const { client, member } = await session()
-  if (member.id !== owner || !['image/png', 'image/jpeg', 'image/webp'].includes(type))
-    throw new Error('Invalid upload')
-  const { data } = await client.mutate({
-    mutation: CabinetPhotoUploadDocument,
-    variables: { input: { name, type } },
-  })
-  if (!data?.createUpload.result) throw new Error('Upload not available')
-  return data.createUpload.result
+  if (member.id !== owner) throw new Error('Access denied')
+  return images.upload(client, name, type)
 }
 
 type Details = Parameters<ProfileActions['save']>[0]
@@ -30,13 +23,7 @@ type Client = Awaited<ReturnType<typeof session>>['client']
 async function saveProfile(client: Client, details: Details, uploadId?: string) {
   const { firstName, lastName, address, phone, website } = details
   if (!firstName.trim() || !lastName.trim()) return false
-  if (uploadId) {
-    const { data } = await client.mutate({
-      mutation: ConfirmCabinetPhotoDocument,
-      variables: { input: { id: uploadId } },
-    })
-    if (data?.confirmUpload.result.id !== uploadId) return false
-  }
+  if (uploadId && !(await images.confirm(client, uploadId))) return false
   const result = await client.mutate({
     mutation: SaveCabinetProfileDocument,
     variables: {
