@@ -4,6 +4,7 @@ import type { ReplyAuthor }            from './reply.js'
 import { useMutation }                 from '@apollo/client/react'
 import { useCallback }                 from 'react'
 import { useEffect }                   from 'react'
+import { useRef }                      from 'react'
 import { useReducer }                  from 'react'
 import { useState }                    from 'react'
 
@@ -20,7 +21,9 @@ import { reducer }                     from './reducer.js'
 const memberQueries = ['Me', 'ChatDiscussions', 'ProjectReplies']
 
 export const useReplies = (projectId: string, replies?: Array<Reply>) => {
-  const [state, dispatch] = useReducer(reducer, initialState)
+  const [state, dispatch] = useReducer(reducer, { ...initialState, replies: replies ?? [] })
+  const submitting = useRef(false)
+  const [submissionFailed, setSubmissionFailed] = useState(false)
   const [visible, setVisible] = useState(false)
   const [replyChooseData, setReplyChooseData] = useState<
     (ReplyAuthor & { id: string }) | undefined
@@ -31,6 +34,7 @@ export const useReplies = (projectId: string, replies?: Array<Reply>) => {
   }, [replies])
 
   const onChangeMessage = useCallback((value: string) => {
+    setSubmissionFailed(false)
     dispatch({ type: 'MESSAGE', value })
   }, [])
 
@@ -38,14 +42,23 @@ export const useReplies = (projectId: string, replies?: Array<Reply>) => {
     dispatch({ type: 'COMMENT', id, value })
   }, [])
 
-  const [onSaveMessage, { data: messageData, loading }] = useMutation(AddProjectReplyDocument, {
-    variables: {
-      input: {
-        projectId,
-        message: state.message,
-      },
-    },
-  })
+  const [saveReply, { loading }] = useMutation(AddProjectReplyDocument)
+  const onSaveMessage = async () => {
+    const message = state.message.trim()
+    if (!message || submitting.current || state.replies.length) return
+    submitting.current = true
+    setSubmissionFailed(false)
+    try {
+      const { data } = await saveReply({ variables: { input: { projectId, message } } })
+      const reply = data?.addProjectReply.result
+      if (reply) dispatch({ type: 'LOAD', replies: [reply] })
+      else setSubmissionFailed(true)
+    } catch {
+      setSubmissionFailed(true)
+    } finally {
+      submitting.current = false
+    }
+  }
 
   const [saveComment, { data: commentData }] = useMutation(AddReplyMessageDocument)
 
@@ -123,7 +136,6 @@ export const useReplies = (projectId: string, replies?: Array<Reply>) => {
     refetchQueries: memberQueries,
   })
 
-  const responseMessage = messageData?.addProjectReply
   const responseComment = commentData?.addReplyMessage
   const responseChoose = chooseData?.chooseSpecialist
 
@@ -131,20 +143,12 @@ export const useReplies = (projectId: string, replies?: Array<Reply>) => {
     closeChooseSpecialist()
   }, [responseChoose])
 
-  useEffect(() => {
-    if (responseMessage?.result) {
-      dispatch({
-        type: 'LOAD',
-        replies: [responseMessage.result],
-      })
-    }
-  }, [responseMessage])
-
   const errors = responseComment?.errors
 
   return {
     ...state,
     errors,
+    submissionFailed,
     loading,
     onChangeMessage,
     onChangeComment,

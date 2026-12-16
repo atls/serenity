@@ -66,7 +66,7 @@ export class CustomerService {
 
   async publishProject(command: PublishProjectCommand) {
     requireAccess(await this.access.role(command.customerId, 'customer'))
-    return this.projectRepository.change(command.projectId, async (project) => {
+    const published = await this.projectRepository.change(command.projectId, async (project) => {
       requireAccess(await this.access.project(command.customerId, project, 'edit'))
       if (project.status === ProjectStatus.published) return project
       requireAccess(project.status === ProjectStatus.draft)
@@ -83,6 +83,8 @@ export class CustomerService {
       await this.customerRepository.save(customer)
       return project
     })
+    await this.permissions.published(published.id)
+    return published
   }
 
   async completeProject(command: CompleteProjectCommand) {

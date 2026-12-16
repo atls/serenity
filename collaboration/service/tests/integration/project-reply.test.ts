@@ -126,16 +126,18 @@ it('creates a project and its first reply over gRPC', async (t) => {
       assert.ok(left.result.publicationDate)
       assert.equal(right.result?.publicationDate, left.result.publicationDate)
       assert.equal(right.result.id, project.id)
-      const { result: reply } = await firstValueFrom(
-        service
-          .addProjectReply({
-            projectId: project.id,
-            specialistId: randomUUID(),
-            message: 'Available',
-          })
-          .pipe(timeout(5000))
+      const specialistId = randomUUID()
+      const input = { projectId: project.id, specialistId, message: 'Available' }
+      const submit = async () => firstValueFrom(service.addProjectReply(input).pipe(timeout(5000)))
+      const [{ result: reply }, { result: repeated }] = await Promise.all([submit(), submit()])
+      assert.equal(reply?.id, repeated?.id)
+      assert.equal(reply?.discussion?.messages?.length, 1)
+      assert.equal(reply.discussion.messages[0].id, repeated?.discussion?.messages?.[0]?.id)
+      const conflict = await firstValueFrom(
+        service.addProjectReply({ ...input, message: 'Another' })
       )
-      assert.ok(reply?.id)
+      assert.ok(conflict.errors?.message)
+      assert.ok(reply.id)
       assert.equal(reply.projectId, project.id)
       const anonymous = await firstValueFrom(service.getReplies({ filters: { id: [reply.id] } }))
       assert.deepEqual(anonymous.rows, [])

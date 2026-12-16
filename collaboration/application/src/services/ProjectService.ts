@@ -13,6 +13,7 @@ import { MessageEntityRepository }    from '@collaboration/persistence'
 import { ProjectEntityRepository }    from '@collaboration/persistence'
 import { ReplyEntityRepository }      from '@collaboration/persistence'
 import { SpecialistEntityRepository } from '@collaboration/persistence'
+import { InvalidGrpcFieldsError }     from '@protos/common/grpc-validation'
 import { ImageOwnership }             from '@protos/files/images'
 
 import { AddProjectReplyCommand }     from '../commands/index.js'
@@ -21,13 +22,18 @@ import { ConfirmProjectReplyCommand } from '../commands/index.js'
 import { RejectProjectReplyCommand }  from '../commands/index.js'
 import { UpdateProjectCommand }       from '../commands/index.js'
 import { OrderAccess }                from '../permissions/order-access.js'
+import { PermissionSynchronizer }     from '../permissions/permission-synchronizer.js'
 import { CategoryLookup }             from './CategoryLookup.js'
+import { ReplyUnavailableError }      from './errors/reply-unavailable.error.js'
+import { ReplyQueriesService }        from './ReplyQueriesService.js'
 import { requireAccess }              from '../permissions/order-access.js'
 import { worksheet }                  from './worksheet.js'
 
 @Injectable()
 export class ProjectService {
   constructor(
+    @Inject(PermissionSynchronizer) private readonly permissions: PermissionSynchronizer,
+    @Inject(ReplyQueriesService) private readonly replies: ReplyQueriesService,
     @Inject(CategoryLookup) private readonly categories: CategoryLookup,
     @Inject(ImageOwnership) private readonly images: ImageOwnership,
     @Inject(OrderAccess) private readonly access: OrderAccess,
@@ -71,7 +77,9 @@ export class ProjectService {
 
   async addReply(command: AddProjectReplyCommand) {
     requireAccess(await this.access.role(command.specialistId, 'specialist'))
-    return this.projectRepository.change(command.projectId, async (project) => {
+    const text = command.message.trim()
+    if (!text) throw new InvalidGrpcFieldsError({ message: 'Enter a reply' })
+    const id = await this.projectRepository.change(command.projectId, async (project) => {
       requireAccess(
         project.status === ProjectStatus.published &&
           (await this.access.project(command.specialistId, project, 'reply'))
@@ -82,30 +90,37 @@ export class ProjectService {
           specialistId: command.specialistId,
         })
       )
+      const existing = await this.replyRepository.findByProjectAndSpecialist(
+        project.id,
+        command.specialistId
+      )
+      if (existing) return existing.id
       const specialist = await this.specialistRepository.getById(command.specialistId)
       const customer = await this.customerRepository.getById(project.customerId)
 
       const discussion = Discussion.create(specialist.id, customer.id)
-      const message = discussion.message(specialist.id, command.message)
+      const message = discussion.message(specialist.id, text)
 
       const reply = Reply.create(project.id, specialist.id, discussion.id)
 
       await this.discussionRepository.save(discussion)
       await this.messageRepository.save(message)
       await this.replyRepository.save(reply)
-
-      return {
-        id: reply.id,
-        status: reply.status,
-        projectId: reply.projectId,
-        discussion: {
-          id: discussion.id,
-          customerId: customer.id,
-          specialistId: specialist.id,
-          messages: [message],
-        },
-      }
+      project.incrementReplyCount()
+      return reply.id
     })
+    await this.permissions.replyCreated(id)
+    const result = await this.replies.findAll(
+      undefined,
+      { id: [id], projectId: [command.projectId], specialistId: [command.specialistId] },
+      command.specialistId
+    )
+    const reply = result.rows.at(0)
+    if (!reply) throw new ReplyUnavailableError()
+    const first = reply.discussion.messages.at(0)
+    if (first?.authorId !== command.specialistId || first.content.trim() !== text)
+      throw new InvalidGrpcFieldsError({ message: 'A different reply already exists' })
+    return reply
   }
 
   async rejectReply(command: RejectProjectReplyCommand) {

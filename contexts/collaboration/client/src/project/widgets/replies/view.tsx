@@ -15,7 +15,6 @@ import { Divider }                        from '@ui/divider'
 import { StarIcon }                       from '@ui/icons'
 import { ThumbUpIcon }                    from '@ui/icons'
 import { Input }                          from '@ui/input'
-import { Textarea }                       from '@ui/input'
 import { Box }                            from '@ui/layout'
 import { Column }                         from '@ui/layout'
 import { Layout }                         from '@ui/layout'
@@ -27,6 +26,7 @@ import { Select }                         from '@ui/select'
 import { Text }                           from '@ui/text'
 import ChooseSpecialistModal              from '@fragments/choose-specialist-modal'
 
+import { ReplyForm }                      from './form.js'
 import messages                           from './locales/messages.js'
 
 const WithUser = BaseWithUser as ComponentType<PropsWithChildren>
@@ -50,6 +50,7 @@ export const ProjectReply = ({
   profile = {},
   replies = [],
   loading,
+  submissionFailed,
   errors,
   comments = {},
   visible,
@@ -160,48 +161,27 @@ export const ProjectReply = ({
                   </Box>
                 )}
                 <Layout flexBasis={28} />
-                {replies.length === 0 && profile.type !== 'owner' && (
-                  <Layout>
-                    <Row>
-                      <Layout>
-                        <Avatar src={profile.photo?.url} width={56} height={56} color='alto' />
-                      </Layout>
-                      <Layout flexBasis={22} />
-                      <Layout flexGrow={1}>
-                        <Column>
-                          {errors?.message && (
-                            <Layout pb='4px'>
-                              <Text color='red'>{errors.message}</Text>
-                            </Layout>
-                          )}
-                          <Layout>
-                            <Textarea
-                              boxShadow='black'
-                              rows={6}
-                              value={message}
-                              placeholder={intl.formatMessage(messages.messagePlaceholder)}
-                              onChange={onChangeMessage}
-                            />
-                          </Layout>
-                          <Layout flexBasis={22} />
-                          <Layout>
-                            <Button
-                              disabled={loading}
-                              color='chicago'
-                              onClick={() => {
-                                onSaveMessage?.().catch((error: unknown) => {
-                                  window.reportError(error)
-                                })
-                              }}
-                            >
-                              {intl.formatMessage(messages.respondButton)}
-                            </Button>
-                          </Layout>
-                        </Column>
-                      </Layout>
-                    </Row>
-                  </Layout>
-                )}
+                {status === 'published' &&
+                  replies.length === 0 &&
+                  profile.type === 'specialist' && (
+                    <Layout>
+                      <Row>
+                        <Layout>
+                          <Avatar src={profile.photo?.url} width={56} height={56} color='alto' />
+                        </Layout>
+                        <Layout flexBasis={22} />
+                        <Layout flexGrow={1}>
+                          <ReplyForm
+                            message={message}
+                            loading={loading}
+                            submissionFailed={submissionFailed}
+                            onChangeMessage={onChangeMessage}
+                            onSaveMessage={onSaveMessage}
+                          />
+                        </Layout>
+                      </Row>
+                    </Layout>
+                  )}
                 {replies.length > 0 &&
                   replies.map((reply) => (
                     <Box

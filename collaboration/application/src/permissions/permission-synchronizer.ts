@@ -72,6 +72,40 @@ export class PermissionSynchronizer implements OnApplicationBootstrap, OnModuleD
     })
   }
 
+  async published(id: string) {
+    await this.confirm(async (em) => {
+      const project = await em.findOne(Project, { id, status: ProjectStatus.published })
+      if (!project) return false
+      const roles = await this.profiles.read([project.customerId])
+      if (roles.get(project.customerId) !== 'customer') return false
+      const relations = orderRelations(roles, [project], [], [], [])
+      await this.keto.include(relations.filter((row) => row.namespace === 'Project'))
+      return true
+    })
+  }
+
+  async replyCreated(id: string) {
+    return this.confirm(async (em) => {
+      const reply = await em.findOne(Reply, { id }, { populate: ['discussion'] })
+      if (!reply) return false
+      const project = await em.findOne(Project, { id: reply.projectId })
+      const thread = reply.discussion
+      if (thread.customerId !== project?.customerId || thread.specialistId !== reply.specialistId)
+        return false
+      const roles = await this.profiles.read([project.customerId, reply.specialistId])
+      if (
+        roles.get(project.customerId) !== 'customer' ||
+        roles.get(reply.specialistId) !== 'specialist'
+      )
+        return false
+      const relations = orderRelations(roles, [project], [reply], [thread], [])
+      await this.keto.include(
+        relations.filter((row) => row.namespace === 'Discussion' || row.namespace === 'Reply')
+      )
+      return true
+    })
+  }
+
   async refresh() {
     return this.orm.em.fork().transactional(
       async (em) => {

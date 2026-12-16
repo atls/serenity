@@ -1,14 +1,27 @@
-import type { InputProps }        from '@atls-ui-parts/input'
+import type { TextareaProps }           from '@atls-ui-parts/input'
+import type { InputProps }              from '@atls-ui-parts/input'
 
-import { Input as HyperionInput } from '@atls-ui-parts/input'
-import React                      from 'react'
+import { Textarea as HyperionTextarea } from '@atls-ui-parts/input'
+import { Input as HyperionInput }       from '@atls-ui-parts/input'
+import React                            from 'react'
 
-import { appearance }             from './appearance.js'
-import { control }                from './styles.css.js'
-import { field }                  from './styles.css.js'
+import { appearance }                   from './appearance.js'
+import { control }                      from './styles.css.js'
+import { field }                        from './styles.css.js'
 
 export const Input = ({ placeholder, ...props }: InputProps) => (
   <HyperionInput
+    appearance={appearance}
+    className={field}
+    shape={{ className: control, elevation: 'md' }}
+    aria-label={placeholder}
+    placeholder={placeholder}
+    {...props}
+  />
+)
+
+export const Textarea = ({ placeholder, ...props }: TextareaProps) => (
+  <HyperionTextarea
     appearance={appearance}
     className={field}
     shape={{ className: control, elevation: 'md' }}

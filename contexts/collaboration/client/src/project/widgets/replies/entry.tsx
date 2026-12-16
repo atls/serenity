@@ -68,6 +68,6 @@ export const ProjectReplies = (props: Props) => {
     skip: !enabled,
     variables: { projectId: id },
   })
-  const me = enabled ? response?.me : null
+  const me = enabled && response?.me?.id === user ? response.me : null
   return <Replies key={`${id}:${me && enabled ? user : 'guest'}`} {...props} me={me} />
 }
