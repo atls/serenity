@@ -48,7 +48,7 @@
     "typescript": "5.9.3"
   },
   "dependencies": {
-    "@atls/raijin": "2.2.3"
+    "@atls/raijin": "2.3.0"
   },
   "devDependencies": {
     "@jest/core": "27.4.7",
