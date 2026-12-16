@@ -1,4 +1,4 @@
-import type { ClientOptions }         from '@nestjs/microservices'
+import type { GrpcOptions }           from '@nestjs/microservices'
 
 import { dirname }                    from 'node:path'
 
@@ -9,7 +9,7 @@ import { resolveProtoPath }           from '@protos/common'
 
 export const PROTO_PATH = resolveProtoPath('@protos/hits', 'hits.proto', import.meta.resolve)
 
-export const clientOptions: ClientOptions = {
+export const clientOptions = {
   transport: Transport.GRPC,
   options: {
     package: 'hits',
@@ -20,9 +20,9 @@ export const clientOptions: ClientOptions = {
       includeDirs: [dirname(COMMON_PROTO)],
     },
   },
-}
+} satisfies GrpcOptions
 
-export const serverOptions: ClientOptions = {
+export const serverOptions = {
   transport: Transport.GRPC,
   options: {
     package: 'hits',
@@ -33,4 +33,4 @@ export const serverOptions: ClientOptions = {
       includeDirs: [dirname(COMMON_PROTO)],
     },
   },
-}
+} satisfies GrpcOptions

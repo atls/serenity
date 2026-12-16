@@ -208,17 +208,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@apollo/server-plugin-landing-page-graphql-playground@npm:4.0.1":
-  version: 4.0.1
-  resolution: "@apollo/server-plugin-landing-page-graphql-playground@npm:4.0.1"
-  dependencies:
-    "@apollographql/graphql-playground-html": "npm:1.6.29"
-  peerDependencies:
-    "@apollo/server": ^4.0.0
-  checksum: 10/68005fca18bd41c25360f2f82c740e1f45b15a491acffb2ffb015647abae9ce953186898336d984331a2f7d94848bbf56e2050891838a0ece10625018555fe99
-  languageName: node
-  linkType: hard
-
 "@apollo/server@npm:5.5.4":
   version: 5.5.4
   resolution: "@apollo/server@npm:5.5.4"
@@ -412,15 +401,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@apollographql/graphql-playground-html@npm:1.6.29":
-  version: 1.6.29
-  resolution: "@apollographql/graphql-playground-html@npm:1.6.29"
-  dependencies:
-    xss: "npm:^1.0.8"
-  checksum: 10/5e45cdc122dbc18c71f89fd9be8c19d1e35417ea27d3915206438d351f7775894957cd5b8bb378921bb96a8f6e6a9d182ce3d674abaddefd36a3a7e9cf6f1e68
-  languageName: node
-  linkType: hard
-
 "@arcanis/slice-ansi@npm:^1.1.1":
   version: 1.1.1
   resolution: "@arcanis/slice-ansi@npm:1.1.1"
@@ -525,19 +505,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@atls/nestjs-dataloader@npm:0.0.14":
-  version: 0.0.14
-  resolution: "@atls/nestjs-dataloader@npm:0.0.14"
+"@atls/nestjs-dataloader@npm:0.1.0":
+  version: 0.1.0
+  resolution: "@atls/nestjs-dataloader@npm:0.1.0"
   dependencies:
     dataloader: "npm:2.2.2"
   peerDependencies:
-    "@nestjs/common": 10
-    "@nestjs/core": 10
-    "@nestjs/graphql": 12
+    "@nestjs/common": 10 || 12
+    "@nestjs/core": 10 || 12
+    "@nestjs/graphql": 12 || 14
     graphql: 16
     reflect-metadata: 0.2
     rxjs: 7
-  checksum: 10/ef5319d7c942bfdc6c3dbda185b96bcc8a4d849efe1193d250f45d362f35376df6aa3f16e3842cc1700893754fed6f0117bbac5f17adb1edbf2b9c372c6637c4
+  checksum: 10/7c5a54501c128249dab47029d64b95f7764ddad1b3d627faf7c9781d0e9cc93a6b0cbda85878d9fd4280c124b7d43cd672699c636bf3c7a63bc29350493e09e3
   languageName: node
   linkType: hard
 
@@ -560,17 +540,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@atls/nestjs-oathkeeper@npm:0.1.4":
-  version: 0.1.4
-  resolution: "@atls/nestjs-oathkeeper@npm:0.1.4"
+"@atls/nestjs-oathkeeper@npm:0.2.0":
+  version: 0.2.0
+  resolution: "@atls/nestjs-oathkeeper@npm:0.2.0"
   dependencies:
     "@ory/oathkeeper-client-fetch": "npm:26.2.0"
   peerDependencies:
-    "@nestjs/common": 11
-    "@nestjs/core": 11
+    "@nestjs/common": 11 || 12
+    "@nestjs/core": 11 || 12
     reflect-metadata: 0.2
     rxjs: 7
-  checksum: 10/1b1d9a890bf1af407837846dfe6fb3529079c3b9699930e7f220f56e22047b8190039eab40104c55b1c3e1d7a1bd3c67a867dab70c669d52f1a02675a521bb48
+  checksum: 10/0ec7585321c7e271fcfb610529c942db32ce9097aff58eb2da2eed47552ac2cd009a062519ea42df99262dafb929907ef008621a27ed2c199894ba7199ad1299
   languageName: node
   linkType: hard
 
@@ -2929,6 +2909,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@borewit/text-codec@npm:^0.2.3":
+  version: 0.2.3
+  resolution: "@borewit/text-codec@npm:0.2.3"
+  checksum: 10/256a7917bdf34d71c98fee43c0876f651856047ed914cff507d1fb169dd820d5988128d02434fdea0bb18b2168de0b9954158108f87819d19dc79a346ab24b3e
+  languageName: node
+  linkType: hard
+
 "@catalog/application@npm:0.1.1, @catalog/application@workspace:catalog/application":
   version: 0.0.0-use.local
   resolution: "@catalog/application@workspace:catalog/application"
@@ -4942,15 +4929,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@graphql-tools/merge@npm:9.2.3":
-  version: 9.2.3
-  resolution: "@graphql-tools/merge@npm:9.2.3"
+"@graphql-tools/merge@npm:9.2.8, @graphql-tools/merge@npm:^9.2.4, @graphql-tools/merge@npm:^9.2.8":
+  version: 9.2.8
+  resolution: "@graphql-tools/merge@npm:9.2.8"
   dependencies:
-    "@graphql-tools/utils": "npm:^12.0.0"
+    "@graphql-tools/utils": "npm:^12.1.0"
     tslib: "npm:^2.4.0"
   peerDependencies:
     graphql: ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
-  checksum: 10/cf3b5d0fa2a28abc59f5996dc45d84cb5a7a98e9fcde1ea87e9968a0bd5d6401ed037a3db52fdfb99f967b982448a2f4ad142b0e05c0119d78268f54e2e8fd6c
+  checksum: 10/f5f45f7c432b7e019c4d4fdf042da790f8833afbae7be17ea25d57de270d257453558b352e25d31916bff5bfd0e4d33f9608af8ad55433edf3c0e8039b3c5f5f
   languageName: node
   linkType: hard
 
@@ -4978,18 +4965,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@graphql-tools/merge@npm:^9.2.3, @graphql-tools/merge@npm:^9.2.4":
-  version: 9.2.8
-  resolution: "@graphql-tools/merge@npm:9.2.8"
-  dependencies:
-    "@graphql-tools/utils": "npm:^12.1.0"
-    tslib: "npm:^2.4.0"
-  peerDependencies:
-    graphql: ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
-  checksum: 10/f5f45f7c432b7e019c4d4fdf042da790f8833afbae7be17ea25d57de270d257453558b352e25d31916bff5bfd0e4d33f9608af8ad55433edf3c0e8039b3c5f5f
-  languageName: node
-  linkType: hard
-
 "@graphql-tools/optimize@npm:^3.0.0":
   version: 3.0.0
   resolution: "@graphql-tools/optimize@npm:3.0.0"
@@ -5014,16 +4989,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@graphql-tools/schema@npm:10.1.0":
-  version: 10.1.0
-  resolution: "@graphql-tools/schema@npm:10.1.0"
+"@graphql-tools/schema@npm:10.1.5":
+  version: 10.1.5
+  resolution: "@graphql-tools/schema@npm:10.1.5"
   dependencies:
-    "@graphql-tools/merge": "npm:^9.2.3"
-    "@graphql-tools/utils": "npm:^12.0.0"
+    "@graphql-tools/merge": "npm:^9.2.8"
+    "@graphql-tools/utils": "npm:^12.1.0"
     tslib: "npm:^2.4.0"
   peerDependencies:
     graphql: ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
-  checksum: 10/f98cd1d5e4cb556a1d9d98fe76e29753904e1940b25c7a90fce721a8c71b757e0332fbfe187efd3d99f2179d5d1e82a180912e4a2ccc31e2359f0ec4ee952f7d
+  checksum: 10/e1186178bfcc585a44d31e0293d58bbea8e3a1f4699f29a7d66bc554432d00f6fbc06be9f63496e9b42f31e2344176a8ff8135cd55405093cf0a58cc80985cd3
   languageName: node
   linkType: hard
 
@@ -5075,17 +5050,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@graphql-tools/utils@npm:12.0.0":
-  version: 12.0.0
-  resolution: "@graphql-tools/utils@npm:12.0.0"
+"@graphql-tools/utils@npm:12.1.0, @graphql-tools/utils@npm:^12.0.1, @graphql-tools/utils@npm:^12.1.0":
+  version: 12.1.0
+  resolution: "@graphql-tools/utils@npm:12.1.0"
   dependencies:
     "@graphql-typed-document-node/core": "npm:^3.1.1"
-    "@whatwg-node/promise-helpers": "npm:^1.0.0"
+    "@whatwg-node/promise-helpers": "npm:^2.0.0"
     cross-inspect: "npm:1.0.1"
     tslib: "npm:^2.4.0"
   peerDependencies:
     graphql: ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
-  checksum: 10/3cc10bc6f2719db4c77cba06ae9eb78ac0e36ca9088166d12ff272e6e2c4e687b8918e4661ab3378bd986e30b581f351c03ace211be9044bbb2f1a734a178534
+  checksum: 10/337225844f139312e364cef441372503ba0b6240d1a266873852daed83b11d721a809f0ac3b221e645ae67e22e9a8fdbec43a4b02aa8c141608770ba65913c82
   languageName: node
   linkType: hard
 
@@ -5100,20 +5075,6 @@ __metadata:
   peerDependencies:
     graphql: ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
   checksum: 10/05d73a1963522896d8f4824627a8a316cd2b2a2de258c43eff6b92e93ded150875c0b31b1c209b0b1452b29447083df74246015686dc3ab0924ac1b5c26c532c
-  languageName: node
-  linkType: hard
-
-"@graphql-tools/utils@npm:^12.0.0, @graphql-tools/utils@npm:^12.0.1, @graphql-tools/utils@npm:^12.1.0":
-  version: 12.1.0
-  resolution: "@graphql-tools/utils@npm:12.1.0"
-  dependencies:
-    "@graphql-typed-document-node/core": "npm:^3.1.1"
-    "@whatwg-node/promise-helpers": "npm:^2.0.0"
-    cross-inspect: "npm:1.0.1"
-    tslib: "npm:^2.4.0"
-  peerDependencies:
-    graphql: ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
-  checksum: 10/337225844f139312e364cef441372503ba0b6240d1a266873852daed83b11d721a809f0ac3b221e645ae67e22e9a8fdbec43a4b02aa8c141608770ba65913c82
   languageName: node
   linkType: hard
 
@@ -5384,10 +5345,12 @@ __metadata:
   resolution: "@identity/application@workspace:identity/application"
   dependencies:
     "@identity/kratos-adapter": "workspace:0.0.1"
-    "@nestjs/common": "npm:11.1.27"
+    "@nestjs/common": "npm:12.7.2"
     class-validator: "npm:0.15.1"
     reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
+  peerDependencies:
+    "@nestjs/common": ^12.0.0
   languageName: unknown
   linkType: soft
 
@@ -5395,7 +5358,6 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@identity/domain@workspace:identity/domain"
   dependencies:
-    "@nestjs/common": "npm:11.1.27"
     argon2: "npm:0.25.0"
     eventstore: "npm:1.15.2"
   languageName: unknown
@@ -5405,10 +5367,12 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@identity/kratos-adapter@workspace:identity/adapters/kratos-adapter"
   dependencies:
-    "@nestjs/common": "npm:11.1.27"
+    "@nestjs/common": "npm:12.7.2"
     "@ory/kratos-client": "npm:26.2.0"
     reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
+  peerDependencies:
+    "@nestjs/common": ^12.0.0
   languageName: unknown
   linkType: soft
 
@@ -5735,9 +5699,9 @@ __metadata:
     "@grpc/proto-loader": "npm:0.8.1"
     "@identity/application": "npm:0.3.1"
     "@identity/domain": "npm:0.3.1"
-    "@nestjs/common": "npm:11.1.27"
-    "@nestjs/core": "npm:11.1.27"
-    "@nestjs/microservices": "npm:11.1.27"
+    "@nestjs/common": "npm:12.7.2"
+    "@nestjs/core": "npm:12.7.2"
+    "@nestjs/microservices": "npm:12.7.2"
     "@protos/common": "workspace:^"
     "@protos/identity": "workspace:^"
     "@serenity/error-reporting": "workspace:*"
@@ -7038,11 +7002,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@nestjs/apollo@npm:13.4.5":
-  version: 13.4.5
-  resolution: "@nestjs/apollo@npm:13.4.5"
+"@nestjs/apollo@npm:14.2.2":
+  version: 14.2.2
+  resolution: "@nestjs/apollo@npm:14.2.2"
   dependencies:
-    "@apollo/server-plugin-landing-page-graphql-playground": "npm:4.0.1"
     iterall: "npm:1.3.0"
     lodash.omit: "npm:4.18.0"
     tslib: "npm:2.8.1"
@@ -7050,10 +7013,11 @@ __metadata:
     "@apollo/gateway": ^2.0.0
     "@apollo/server": ^5.0.0
     "@apollo/subgraph": ^2.0.0
-    "@as-integrations/fastify": ^2.1.1 || ^3.0.0
-    "@nestjs/common": ^11.0.1
-    "@nestjs/core": ^11.0.1
-    "@nestjs/graphql": ^13.0.0
+    "@as-integrations/express5": ^1.1.2
+    "@as-integrations/fastify": ^3.1.0
+    "@nestjs/common": ^12.0.0
+    "@nestjs/core": ^12.0.0
+    "@nestjs/graphql": ^14.0.0
     graphql: ^16.10.0 || ^17.0.0
   peerDependenciesMeta:
     "@apollo/gateway":
@@ -7064,7 +7028,7 @@ __metadata:
       optional: true
     "@as-integrations/fastify":
       optional: true
-  checksum: 10/f360c2776799af3aafb101cf1841b06e2b70d5be182955710588be29e727630e14a4801ec5521fe30c318acf9fb4eff2807ed20cd28a5a331c330dc91f25c80b
+  checksum: 10/e1610bf1628145e4624213b95ad1cc884d2a0a8238f3c479c76c5ab44b9faad4c235eb6821c6ddd11bce8cb8b30760ac713d2c805e7c9597173ad36e334649af
   languageName: node
   linkType: hard
 
@@ -7088,6 +7052,30 @@ __metadata:
     class-validator:
       optional: true
   checksum: 10/d6a1e7d44e77eb1ab9b08a62b330b04b755832168e8fd5d5747fddfa393074c03986bf591675e1bda27d4b0b9bf56b6d672de35d8806aa453b8980dfaf92c350
+  languageName: node
+  linkType: hard
+
+"@nestjs/common@npm:12.7.2":
+  version: 12.7.2
+  resolution: "@nestjs/common@npm:12.7.2"
+  dependencies:
+    "@standard-schema/spec": "npm:1.1.0"
+    file-type: "npm:22.3.0"
+    iterare: "npm:1.2.1"
+    load-esm: "npm:1.0.3"
+    tslib: "npm:2.9.1"
+    uid: "npm:2.0.2"
+  peerDependencies:
+    class-transformer: ">=0.4.1"
+    class-validator: ">=0.13.2"
+    reflect-metadata: ^0.1.12 || ^0.2.0
+    rxjs: ^7.1.0
+  peerDependenciesMeta:
+    class-transformer:
+      optional: true
+    class-validator:
+      optional: true
+  checksum: 10/35cdb7bc816b715ba61fd49ceff9bd621e1cc88a831644ef2ecb93bb0885ed270805bb6726c36da21827ba20ad3debf31312adc9b6db481f75e5bbea24e34b9e
   languageName: node
   linkType: hard
 
@@ -7118,6 +7106,34 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@nestjs/core@npm:12.7.2":
+  version: 12.7.2
+  resolution: "@nestjs/core@npm:12.7.2"
+  dependencies:
+    "@standard-schema/spec": "npm:1.1.0"
+    fast-safe-stringify: "npm:2.1.1"
+    iterare: "npm:1.2.1"
+    path-to-regexp: "npm:8.4.2"
+    tslib: "npm:2.9.1"
+    uid: "npm:2.0.2"
+  peerDependencies:
+    "@nestjs/common": ^12.0.0
+    "@nestjs/microservices": ^12.0.0
+    "@nestjs/platform-express": ^12.0.0
+    "@nestjs/websockets": ^12.0.0
+    reflect-metadata: ^0.1.12 || ^0.2.0
+    rxjs: ^7.1.0
+  peerDependenciesMeta:
+    "@nestjs/microservices":
+      optional: true
+    "@nestjs/platform-express":
+      optional: true
+    "@nestjs/websockets":
+      optional: true
+  checksum: 10/cafd77debc36f9aed9b4b127d50eb6c6a8ea3f895fea6c9bc6d1d21afabef8664151a6f53c119360aba5001bda954c4de7aadad5602ff8a831b5dd084e197ecd
+  languageName: node
+  linkType: hard
+
 "@nestjs/elasticsearch@npm:11.1.0":
   version: 11.1.0
   resolution: "@nestjs/elasticsearch@npm:11.1.0"
@@ -7129,32 +7145,32 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@nestjs/graphql@npm:13.4.5":
-  version: 13.4.5
-  resolution: "@nestjs/graphql@npm:13.4.5"
+"@nestjs/graphql@npm:14.2.2":
+  version: 14.2.2
+  resolution: "@nestjs/graphql@npm:14.2.2"
   dependencies:
-    "@graphql-tools/merge": "npm:9.2.3"
-    "@graphql-tools/schema": "npm:10.1.0"
-    "@graphql-tools/utils": "npm:12.0.0"
-    "@nestjs/mapped-types": "npm:2.1.1"
+    "@graphql-tools/merge": "npm:9.2.8"
+    "@graphql-tools/schema": "npm:10.1.5"
+    "@graphql-tools/utils": "npm:12.1.0"
+    "@nestjs/mapped-types": "npm:12.0.1"
     chokidar: "npm:4.0.3"
-    graphql-tag: "npm:2.12.6"
-    graphql-ws: "npm:6.2.1"
-    lodash: "npm:4.18.1"
+    es-toolkit: "npm:1.53.2"
+    graphql-tag: "npm:2.12.7"
+    graphql-ws: "npm:6.4.2"
     normalize-path: "npm:3.0.0"
-    subscriptions-transport-ws: "npm:0.11.0"
     tinyglobby: "npm:0.2.17"
     tslib: "npm:2.8.1"
-    ws: "npm:8.21.3"
+    ws: "npm:8.23.0"
   peerDependencies:
     "@apollo/subgraph": ^2.9.3
-    "@nestjs/common": ^11.0.1
-    "@nestjs/core": ^11.0.1
+    "@nestjs/common": ^12.0.0
+    "@nestjs/core": ^12.0.0
     class-transformer: "*"
     class-validator: "*"
     graphql: ^16.11.0 || ^17.0.0
     reflect-metadata: ^0.1.13 || ^0.2.0
     ts-morph: ^20.0.0 || ^21.0.0 || ^24.0.0 || ^25.0.0 || ^26.0.0 || ^27.0.0 || ^28.0.0
+    typescript: ^5.5.0 || ^6.0.0
   peerDependenciesMeta:
     "@apollo/subgraph":
       optional: true
@@ -7164,15 +7180,17 @@ __metadata:
       optional: true
     ts-morph:
       optional: true
-  checksum: 10/41fc8b8bcd8fdc3d6e28e6a2e071343093a9e23ab53569ed440764e27546e6f87f043f7714591e0e9f00248ac8c70137175ddb79ec71ff35221ada1e6e1ecfa5
+    typescript:
+      optional: true
+  checksum: 10/9f66b6cc67ab34b3764315d9fa660c7e24d57b6910c703cee902f658e582f773abc560e273845341253fe4dd40f9cb1f4e608a0814f52480e1cd8cfdec4b287d
   languageName: node
   linkType: hard
 
-"@nestjs/mapped-types@npm:2.1.1":
-  version: 2.1.1
-  resolution: "@nestjs/mapped-types@npm:2.1.1"
+"@nestjs/mapped-types@npm:12.0.1":
+  version: 12.0.1
+  resolution: "@nestjs/mapped-types@npm:12.0.1"
   peerDependencies:
-    "@nestjs/common": ^10.0.0 || ^11.0.0
+    "@nestjs/common": ^10.0.0 || ^11.0.0 || ^12.0.0
     class-transformer: ^0.4.0 || ^0.5.0
     class-validator: ^0.13.0 || ^0.14.0 || ^0.15.0
     reflect-metadata: ^0.1.12 || ^0.2.0
@@ -7181,7 +7199,7 @@ __metadata:
       optional: true
     class-validator:
       optional: true
-  checksum: 10/83e104a72a9eec62eabdb84338105acdca576556947d9eaafc4c1d892d46249b9875fa7fe072ed369526d0c30873cb8c32b7ed2710c09aa9713137dfb7c8d280
+  checksum: 10/fd8e22c68d06ec4513523cacbd2dc8dc6a922f134a0f6f1d5c1f7fdb93f1d84f58267277a5f09780d585a87a47c5b5099b8dd847d5b733ba669714c3d64bfc5d
   languageName: node
   linkType: hard
 
@@ -7228,6 +7246,49 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@nestjs/microservices@npm:12.7.2":
+  version: 12.7.2
+  resolution: "@nestjs/microservices@npm:12.7.2"
+  dependencies:
+    iterare: "npm:1.2.1"
+    tslib: "npm:2.9.1"
+  peerDependencies:
+    "@grpc/grpc-js": "*"
+    "@nats-io/transport-node": "*"
+    "@nestjs/common": ^12.0.0
+    "@nestjs/core": ^12.0.0
+    "@nestjs/websockets": ^12.0.0
+    amqp-connection-manager: "*"
+    amqplib: "*"
+    cache-manager: "*"
+    ioredis: "*"
+    kafkajs: "*"
+    mqtt: "*"
+    reflect-metadata: ^0.1.12 || ^0.2.0
+    rxjs: ^7.1.0
+  peerDependenciesMeta:
+    "@grpc/grpc-js":
+      optional: true
+    "@nats-io/transport-node":
+      optional: true
+    "@nestjs/websockets":
+      optional: true
+    amqp-connection-manager:
+      optional: true
+    amqplib:
+      optional: true
+    cache-manager:
+      optional: true
+    ioredis:
+      optional: true
+    kafkajs:
+      optional: true
+    mqtt:
+      optional: true
+  checksum: 10/ad7db5a0da85e3a2b2b35c04f9c984a6f20ba50656793b2cc3918fa2d78b5b6f6988d0e2e12661ceace375109eae5825cde519d249e8592e28446a56c48246ee
+  languageName: node
+  linkType: hard
+
 "@nestjs/platform-express@npm:11.1.27":
   version: 11.1.27
   resolution: "@nestjs/platform-express@npm:11.1.27"
@@ -7241,6 +7302,23 @@ __metadata:
     "@nestjs/common": ^11.0.0
     "@nestjs/core": ^11.0.0
   checksum: 10/844dc683c7f7a617b238f9390c92da9c067fe9de8155dc37319cf6a5c66053d39c17e7412db97cac31fd8b09538cddb54d7929729c9ad0eb58f2fd9f1ab4d425
+  languageName: node
+  linkType: hard
+
+"@nestjs/platform-express@npm:12.7.2":
+  version: 12.7.2
+  resolution: "@nestjs/platform-express@npm:12.7.2"
+  dependencies:
+    cors: "npm:2.8.6"
+    express: "npm:5.3.0"
+    multer: "npm:2.5.0"
+    path-to-regexp: "npm:8.4.2"
+    tslib: "npm:2.9.1"
+  peerDependencies:
+    "@nestjs/common": ^12.0.0
+    "@nestjs/core": ^12.0.0
+    rxjs: ^7.1.0
+  checksum: 10/51fdf94b40cec5199f8f93ea5a3104f98565d6d67c4558614ac1121aab977b23224dfa9303ed41ac204b1333aff87de37f5351884cc345cd10e4e51cc6d0509a
   languageName: node
   linkType: hard
 
@@ -8126,15 +8204,15 @@ __metadata:
   dependencies:
     "@apollo/server": "npm:5.5.4"
     "@as-integrations/express5": "npm:1.1.2"
-    "@atls/nestjs-dataloader": "npm:0.0.14"
+    "@atls/nestjs-dataloader": "npm:0.1.0"
     "@grpc/grpc-js": "npm:1.5.3"
     "@grpc/proto-loader": "npm:0.5.5"
-    "@nestjs/apollo": "npm:13.4.5"
-    "@nestjs/common": "npm:11.1.27"
-    "@nestjs/core": "npm:11.1.27"
-    "@nestjs/graphql": "npm:13.4.5"
-    "@nestjs/microservices": "npm:11.1.27"
-    "@nestjs/platform-express": "npm:11.1.27"
+    "@nestjs/apollo": "npm:14.2.2"
+    "@nestjs/common": "npm:12.7.2"
+    "@nestjs/core": "npm:12.7.2"
+    "@nestjs/graphql": "npm:14.2.2"
+    "@nestjs/microservices": "npm:12.7.2"
+    "@nestjs/platform-express": "npm:12.7.2"
     "@private-gateway/catalog": "npm:0.1.1"
     "@protos/catalog": "workspace:^"
     "@protos/common": "workspace:^"
@@ -8157,10 +8235,10 @@ __metadata:
   dependencies:
     "@grpc/grpc-js": "npm:1.5.3"
     "@grpc/proto-loader": "npm:0.5.5"
-    "@nestjs/common": "npm:11.1.27"
-    "@nestjs/core": "npm:11.1.27"
-    "@nestjs/graphql": "npm:13.4.5"
-    "@nestjs/microservices": "npm:11.1.27"
+    "@nestjs/common": "npm:12.7.2"
+    "@nestjs/core": "npm:12.7.2"
+    "@nestjs/graphql": "npm:14.2.2"
+    "@nestjs/microservices": "npm:12.7.2"
     "@protos/catalog": "npm:0.1.1"
     "@protos/interfaces": "npm:0.1.1"
     "@types/node": "npm:22.13.10"
@@ -8284,13 +8362,14 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@protos/catalog@workspace:protos/catalog"
   dependencies:
-    "@nestjs/common": "npm:11.1.27"
-    "@nestjs/core": "npm:11.1.27"
-    "@nestjs/microservices": "npm:11.1.27"
+    "@nestjs/common": "npm:12.7.2"
+    "@nestjs/core": "npm:12.7.2"
+    "@nestjs/microservices": "npm:12.7.2"
     "@protos/common": "npm:0.3.1"
     reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
   peerDependencies:
+    "@nestjs/common": ^11.0.0 || ^12.0.0
     "@nestjs/core": "*"
     "@nestjs/microservices": "*"
   languageName: unknown
@@ -8300,13 +8379,14 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@protos/collaboration@workspace:protos/collaboration"
   dependencies:
-    "@nestjs/common": "npm:11.1.27"
-    "@nestjs/core": "npm:11.1.27"
-    "@nestjs/microservices": "npm:11.1.27"
+    "@nestjs/common": "npm:12.7.2"
+    "@nestjs/core": "npm:12.7.2"
+    "@nestjs/microservices": "npm:12.7.2"
     "@protos/common": "npm:0.3.1"
     reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
   peerDependencies:
+    "@nestjs/common": ^11.0.0 || ^12.0.0
     "@nestjs/core": "*"
     "@nestjs/microservices": "*"
   languageName: unknown
@@ -8316,13 +8396,16 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@protos/common@workspace:protos/common"
   dependencies:
-    "@nestjs/common": "npm:11.1.27"
+    "@nestjs/common": "npm:12.7.2"
     class-transformer: "npm:0.5.1"
     class-validator: "npm:0.15.1"
     reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
   peerDependencies:
-    "@nestjs/core": "*"
+    "@nestjs/common": ^11.0.0 || ^12.0.0
+  peerDependenciesMeta:
+    "@nestjs/common":
+      optional: true
   languageName: unknown
   linkType: soft
 
@@ -8330,13 +8413,14 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@protos/files@workspace:protos/files"
   dependencies:
-    "@nestjs/common": "npm:11.1.27"
-    "@nestjs/core": "npm:11.1.27"
-    "@nestjs/microservices": "npm:11.1.27"
+    "@nestjs/common": "npm:12.7.2"
+    "@nestjs/core": "npm:12.7.2"
+    "@nestjs/microservices": "npm:12.7.2"
     "@protos/common": "npm:0.3.1"
     reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
   peerDependencies:
+    "@nestjs/common": ^11.0.0 || ^12.0.0
     "@nestjs/core": "*"
     "@nestjs/microservices": "*"
   languageName: unknown
@@ -8346,13 +8430,14 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@protos/hits@workspace:protos/hits"
   dependencies:
-    "@nestjs/common": "npm:11.1.27"
-    "@nestjs/core": "npm:11.1.27"
-    "@nestjs/microservices": "npm:11.1.27"
+    "@nestjs/common": "npm:12.7.2"
+    "@nestjs/core": "npm:12.7.2"
+    "@nestjs/microservices": "npm:12.7.2"
     "@protos/common": "npm:0.3.1"
     reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
   peerDependencies:
+    "@nestjs/common": ^11.0.0 || ^12.0.0
     "@nestjs/core": "*"
     "@nestjs/microservices": "*"
   languageName: unknown
@@ -8364,13 +8449,14 @@ __metadata:
   dependencies:
     "@grpc/grpc-js": "npm:1.5.3"
     "@grpc/proto-loader": "npm:0.5.5"
-    "@nestjs/common": "npm:11.1.27"
-    "@nestjs/core": "npm:11.1.27"
-    "@nestjs/microservices": "npm:11.1.27"
+    "@nestjs/common": "npm:12.7.2"
+    "@nestjs/core": "npm:12.7.2"
+    "@nestjs/microservices": "npm:12.7.2"
     "@protos/common": "npm:0.3.1"
     reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
   peerDependencies:
+    "@nestjs/common": ^11.0.0 || ^12.0.0
     "@nestjs/core": "*"
     "@nestjs/microservices": "*"
   languageName: unknown
@@ -8408,13 +8494,14 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@protos/portfolio@workspace:protos/portfolio"
   dependencies:
-    "@nestjs/common": "npm:11.1.27"
-    "@nestjs/core": "npm:11.1.27"
-    "@nestjs/microservices": "npm:11.1.27"
+    "@nestjs/common": "npm:12.7.2"
+    "@nestjs/core": "npm:12.7.2"
+    "@nestjs/microservices": "npm:12.7.2"
     "@protos/common": "npm:0.3.1"
     reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
   peerDependencies:
+    "@nestjs/common": ^11.0.0 || ^12.0.0
     "@nestjs/core": "*"
     "@nestjs/microservices": "*"
   languageName: unknown
@@ -8424,13 +8511,14 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@protos/search@workspace:protos/search"
   dependencies:
-    "@nestjs/common": "npm:11.1.27"
-    "@nestjs/core": "npm:11.1.27"
-    "@nestjs/microservices": "npm:11.1.27"
+    "@nestjs/common": "npm:12.7.2"
+    "@nestjs/core": "npm:12.7.2"
+    "@nestjs/microservices": "npm:12.7.2"
     "@protos/common": "npm:0.3.1"
     reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
   peerDependencies:
+    "@nestjs/common": ^11.0.0 || ^12.0.0
     "@nestjs/core": "*"
     "@nestjs/microservices": "*"
   languageName: unknown
@@ -8442,17 +8530,17 @@ __metadata:
   dependencies:
     "@apollo/server": "npm:5.5.4"
     "@as-integrations/express5": "npm:1.1.2"
-    "@atls/nestjs-dataloader": "npm:0.0.14"
-    "@atls/nestjs-oathkeeper": "npm:0.1.4"
+    "@atls/nestjs-dataloader": "npm:0.1.0"
+    "@atls/nestjs-oathkeeper": "npm:0.2.0"
     "@grpc/grpc-js": "npm:1.5.3"
     "@grpc/proto-loader": "npm:0.5.5"
     "@identity/kratos-adapter": "workspace:*"
-    "@nestjs/apollo": "npm:13.4.5"
-    "@nestjs/common": "npm:11.1.27"
-    "@nestjs/core": "npm:11.1.27"
-    "@nestjs/graphql": "npm:13.4.5"
-    "@nestjs/microservices": "npm:11.1.27"
-    "@nestjs/platform-express": "npm:11.1.27"
+    "@nestjs/apollo": "npm:14.2.2"
+    "@nestjs/common": "npm:12.7.2"
+    "@nestjs/core": "npm:12.7.2"
+    "@nestjs/graphql": "npm:14.2.2"
+    "@nestjs/microservices": "npm:12.7.2"
+    "@nestjs/platform-express": "npm:12.7.2"
     "@protos/catalog": "workspace:^"
     "@protos/collaboration": "workspace:^"
     "@protos/common": "workspace:^"
@@ -8487,10 +8575,10 @@ __metadata:
   dependencies:
     "@grpc/grpc-js": "npm:1.5.3"
     "@grpc/proto-loader": "npm:0.5.5"
-    "@nestjs/common": "npm:11.1.27"
-    "@nestjs/core": "npm:11.1.27"
-    "@nestjs/graphql": "npm:13.4.5"
-    "@nestjs/microservices": "npm:11.1.27"
+    "@nestjs/common": "npm:12.7.2"
+    "@nestjs/core": "npm:12.7.2"
+    "@nestjs/graphql": "npm:14.2.2"
+    "@nestjs/microservices": "npm:12.7.2"
     "@protos/catalog": "npm:0.1.1"
     "@protos/interfaces": "npm:0.1.1"
     "@types/node": "npm:22.13.10"
@@ -8499,8 +8587,10 @@ __metadata:
     rxjs: "npm:7.8.2"
     typescript: "npm:5.9.3"
   peerDependencies:
+    "@nestjs/common": ^12.0.0
     "@nestjs/core": "*"
     "@nestjs/graphql": "*"
+    "@nestjs/microservices": ^12.0.0
     graphql: "*"
   languageName: unknown
   linkType: soft
@@ -8509,13 +8599,13 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@public-gateway/collaboration@workspace:public-gateway/collaboration"
   dependencies:
-    "@atls/nestjs-dataloader": "npm:0.0.14"
+    "@atls/nestjs-dataloader": "npm:0.1.0"
     "@grpc/grpc-js": "npm:1.5.3"
     "@grpc/proto-loader": "npm:0.5.5"
-    "@nestjs/common": "npm:11.1.27"
-    "@nestjs/core": "npm:11.1.27"
-    "@nestjs/graphql": "npm:13.4.5"
-    "@nestjs/microservices": "npm:11.1.27"
+    "@nestjs/common": "npm:12.7.2"
+    "@nestjs/core": "npm:12.7.2"
+    "@nestjs/graphql": "npm:14.2.2"
+    "@nestjs/microservices": "npm:12.7.2"
     "@protos/catalog": "npm:0.1.1"
     "@protos/collaboration": "npm:0.0.1"
     "@protos/files": "npm:0.0.2"
@@ -8536,8 +8626,10 @@ __metadata:
     rxjs: "npm:7.8.2"
     typescript: "npm:5.9.3"
   peerDependencies:
+    "@nestjs/common": ^12.0.0
     "@nestjs/core": "*"
     "@nestjs/graphql": "*"
+    "@nestjs/microservices": ^12.0.0
     graphql: "*"
   languageName: unknown
   linkType: soft
@@ -8548,10 +8640,10 @@ __metadata:
   dependencies:
     "@grpc/grpc-js": "npm:1.5.3"
     "@grpc/proto-loader": "npm:0.5.5"
-    "@nestjs/common": "npm:11.1.27"
-    "@nestjs/core": "npm:11.1.27"
-    "@nestjs/graphql": "npm:13.4.5"
-    "@nestjs/microservices": "npm:11.1.27"
+    "@nestjs/common": "npm:12.7.2"
+    "@nestjs/core": "npm:12.7.2"
+    "@nestjs/graphql": "npm:14.2.2"
+    "@nestjs/microservices": "npm:12.7.2"
     "@protos/files": "npm:0.0.2"
     "@protos/interfaces": "npm:0.1.1"
     "@types/node": "npm:22.13.10"
@@ -8560,8 +8652,10 @@ __metadata:
     rxjs: "npm:7.8.2"
     typescript: "npm:5.9.3"
   peerDependencies:
+    "@nestjs/common": ^12.0.0
     "@nestjs/core": "*"
     "@nestjs/graphql": "*"
+    "@nestjs/microservices": ^12.0.0
     graphql: "*"
   languageName: unknown
   linkType: soft
@@ -8572,10 +8666,10 @@ __metadata:
   dependencies:
     "@grpc/grpc-js": "npm:1.5.3"
     "@grpc/proto-loader": "npm:0.5.5"
-    "@nestjs/common": "npm:11.1.27"
-    "@nestjs/core": "npm:11.1.27"
-    "@nestjs/graphql": "npm:13.4.5"
-    "@nestjs/microservices": "npm:11.1.27"
+    "@nestjs/common": "npm:12.7.2"
+    "@nestjs/core": "npm:12.7.2"
+    "@nestjs/graphql": "npm:14.2.2"
+    "@nestjs/microservices": "npm:12.7.2"
     "@protos/collaboration": "npm:0.0.1"
     "@protos/files": "npm:0.0.2"
     "@protos/identity": "npm:0.3.1"
@@ -8589,8 +8683,10 @@ __metadata:
     rxjs: "npm:7.8.2"
     typescript: "npm:5.9.3"
   peerDependencies:
+    "@nestjs/common": ^12.0.0
     "@nestjs/core": "*"
     "@nestjs/graphql": "*"
+    "@nestjs/microservices": ^12.0.0
     graphql: "*"
   languageName: unknown
   linkType: soft
@@ -8599,13 +8695,13 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@public-gateway/portfolio@workspace:public-gateway/portfolio"
   dependencies:
-    "@atls/nestjs-dataloader": "npm:0.0.14"
+    "@atls/nestjs-dataloader": "npm:0.1.0"
     "@grpc/grpc-js": "npm:1.5.3"
     "@grpc/proto-loader": "npm:0.5.5"
-    "@nestjs/common": "npm:11.1.27"
-    "@nestjs/core": "npm:11.1.27"
-    "@nestjs/graphql": "npm:13.4.5"
-    "@nestjs/microservices": "npm:11.1.27"
+    "@nestjs/common": "npm:12.7.2"
+    "@nestjs/core": "npm:12.7.2"
+    "@nestjs/graphql": "npm:14.2.2"
+    "@nestjs/microservices": "npm:12.7.2"
     "@protos/files": "npm:0.0.2"
     "@protos/interfaces": "npm:0.1.1"
     "@protos/portfolio": "npm:0.0.0"
@@ -8617,8 +8713,10 @@ __metadata:
     rxjs: "npm:7.8.2"
     typescript: "npm:5.9.3"
   peerDependencies:
+    "@nestjs/common": ^12.0.0
     "@nestjs/core": "*"
     "@nestjs/graphql": "*"
+    "@nestjs/microservices": ^12.0.0
     graphql: "*"
   languageName: unknown
   linkType: soft
@@ -8629,10 +8727,10 @@ __metadata:
   dependencies:
     "@grpc/grpc-js": "npm:1.5.3"
     "@grpc/proto-loader": "npm:0.5.5"
-    "@nestjs/common": "npm:11.1.27"
-    "@nestjs/core": "npm:11.1.27"
-    "@nestjs/graphql": "npm:13.4.5"
-    "@nestjs/microservices": "npm:11.1.27"
+    "@nestjs/common": "npm:12.7.2"
+    "@nestjs/core": "npm:12.7.2"
+    "@nestjs/graphql": "npm:14.2.2"
+    "@nestjs/microservices": "npm:12.7.2"
     "@protos/collaboration": "npm:0.0.1"
     "@protos/interfaces": "npm:0.1.1"
     "@protos/search": "npm:0.0.0"
@@ -8643,8 +8741,10 @@ __metadata:
     rxjs: "npm:7.8.2"
     typescript: "npm:5.9.3"
   peerDependencies:
+    "@nestjs/common": ^12.0.0
     "@nestjs/core": "*"
     "@nestjs/graphql": "*"
+    "@nestjs/microservices": ^12.0.0
     graphql: "*"
   languageName: unknown
   linkType: soft
@@ -8653,14 +8753,15 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@public-gateway/types@workspace:public-gateway/types"
   dependencies:
-    "@nestjs/common": "npm:11.1.27"
-    "@nestjs/core": "npm:11.1.27"
-    "@nestjs/graphql": "npm:13.4.5"
+    "@nestjs/common": "npm:12.7.2"
+    "@nestjs/core": "npm:12.7.2"
+    "@nestjs/graphql": "npm:14.2.2"
     "@types/node": "npm:22.13.10"
     graphql: "npm:16.14.2"
     reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
   peerDependencies:
+    "@nestjs/common": ^12.0.0
     "@nestjs/core": "*"
     "@nestjs/graphql": "*"
     graphql: "*"
@@ -8671,14 +8772,15 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@public-gateway/utils@workspace:public-gateway/utils"
   dependencies:
-    "@nestjs/common": "npm:11.1.27"
-    "@nestjs/core": "npm:11.1.27"
-    "@nestjs/graphql": "npm:13.4.5"
+    "@nestjs/common": "npm:12.7.2"
+    "@nestjs/core": "npm:12.7.2"
+    "@nestjs/graphql": "npm:14.2.2"
     "@types/node": "npm:22.13.10"
     graphql: "npm:16.14.2"
     reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
   peerDependencies:
+    "@nestjs/common": ^12.0.0
     "@nestjs/core": "*"
     "@nestjs/graphql": "*"
     graphql: "*"
@@ -9201,14 +9303,26 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@serenity/error-reporting-tests@workspace:backend/error-reporting/tests":
+  version: 0.0.0-use.local
+  resolution: "@serenity/error-reporting-tests@workspace:backend/error-reporting/tests"
+  dependencies:
+    "@nestjs/common": "npm:12.7.2"
+    "@nestjs/core": "npm:12.7.2"
+    "@nestjs/microservices": "npm:12.7.2"
+    "@nestjs/platform-express": "npm:12.7.2"
+    "@protos/common": "workspace:^"
+    "@sentry/node": "npm:11.27.0"
+    reflect-metadata: "npm:0.2.2"
+    rxjs: "npm:7.8.2"
+  languageName: unknown
+  linkType: soft
+
 "@serenity/error-reporting@workspace:*, @serenity/error-reporting@workspace:backend/error-reporting":
   version: 0.0.0-use.local
   resolution: "@serenity/error-reporting@workspace:backend/error-reporting"
   dependencies:
-    "@nestjs/common": "npm:11.1.27"
-    "@nestjs/core": "npm:11.1.27"
-    "@nestjs/microservices": "npm:11.1.27"
-    "@nestjs/platform-express": "npm:11.1.27"
+    "@nestjs/common": "npm:12.7.2"
     "@protos/common": "workspace:^"
     "@sentry/browser": "npm:11.27.0"
     "@sentry/core": "npm:11.27.0"
@@ -9216,7 +9330,7 @@ __metadata:
     reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
   peerDependencies:
-    "@nestjs/common": ^11.0.0
+    "@nestjs/common": ^11.0.0 || ^12.0.0
     rxjs: ^7.8.0
   peerDependenciesMeta:
     "@nestjs/common":
@@ -9494,7 +9608,7 @@ __metadata:
   resolution: "@site/renderer-entrypoint@workspace:site/entrypoints/renderer"
   dependencies:
     "@apollo/client": "npm:4.3.9"
-    "@atls/nestjs-oathkeeper": "npm:0.1.4"
+    "@atls/nestjs-oathkeeper": "npm:0.2.0"
     "@atls/next-config-with-extract-intl-messages": "npm:0.0.1"
     "@atls/next-config-with-pnp-workspaces": "npm:0.0.1"
     "@atls/react-auth": "npm:0.1.44"
@@ -9509,8 +9623,8 @@ __metadata:
     "@emotion/styled": "npm:11.14.1"
     "@formatjs/intl-relativetimeformat": "npm:4.4.3"
     "@identity/kratos-adapter": "workspace:*"
-    "@nestjs/common": "npm:11.1.27"
-    "@nestjs/core": "npm:11.1.27"
+    "@nestjs/common": "npm:12.7.2"
+    "@nestjs/core": "npm:12.7.2"
     "@serenity/api": "workspace:*"
     "@serenity/error-reporting": "workspace:*"
     "@site/catalog-fragment": "workspace:*"
@@ -9760,6 +9874,13 @@ __metadata:
     "@smithy/util-buffer-from": "npm:^2.2.0"
     tslib: "npm:^2.6.2"
   checksum: 10/c766ead8dac6bc6169f4cac1cc47ef7bd86928d06255148f9528228002f669c8cc49f78dc2b9ba5d7e214d40315024a9e32c5c9130b33e20f0fe4532acd0dff5
+  languageName: node
+  linkType: hard
+
+"@standard-schema/spec@npm:1.1.0":
+  version: 1.1.0
+  resolution: "@standard-schema/spec@npm:1.1.0"
+  checksum: 10/a209615c9e8b2ea535d7db0a5f6aa0f962fd4ab73ee86a46c100fb78116964af1f55a27c1794d4801e534a196794223daa25ff5135021e03c7828aa3d95e1763
   languageName: node
   linkType: hard
 
@@ -10258,6 +10379,17 @@ __metadata:
     debug: "npm:^4.4.3"
     token-types: "npm:^6.1.1"
   checksum: 10/27d58757e1a6c004e86f8a5f1a40fe47cb48aa6891864d03de6eab27d42fafc1456f396bc8bc300e16913b0a85f42034d011db0213d17e544ed201a7fc24244e
+  languageName: node
+  linkType: hard
+
+"@tokenizer/inflate@npm:^0.6.0":
+  version: 0.6.1
+  resolution: "@tokenizer/inflate@npm:0.6.1"
+  dependencies:
+    debug: "npm:^4.4.3"
+    strtok3: "npm:^10.8.0"
+    token-types: "npm:^6.2.0"
+  checksum: 10/61623eaa275071366b7b559caa8438702190e2222102c10b911dfc4329af4a3409229e7214899e27c9113a56463780a22dfcc7a6f6dfdb8bfc7f502f2a4c3014
   languageName: node
   linkType: hard
 
@@ -11037,15 +11169,6 @@ __metadata:
   version: 13.15.10
   resolution: "@types/validator@npm:13.15.10"
   checksum: 10/63117a776ced4d066d7fb63130d90ba487d38209dd45c25641ca1a6f5040e8394cc9a855750b919b72a923c5ffb51f8474f213b10b5aaa27d9db108bef07ad10
-  languageName: node
-  linkType: hard
-
-"@types/ws@npm:7.4.7":
-  version: 7.4.7
-  resolution: "@types/ws@npm:7.4.7"
-  dependencies:
-    "@types/node": "npm:*"
-  checksum: 10/5236b6c54817bdf17674337db5776bb34a876b77a90d885d0f70084c9d453cc2f21703207cc1147d33a9e49a4306773830fbade4729b01ffe33ef0c82cd4c701
   languageName: node
   linkType: hard
 
@@ -14239,13 +14362,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"backo2@npm:^1.0.2":
-  version: 1.0.2
-  resolution: "backo2@npm:1.0.2"
-  checksum: 10/fda8d0a0f4810068d23715f2f45153146d6ee8f62dd827ce1e0b6cc3c8328e84ad61e11399a83931705cef702fe7cbb457856bf99b9bd10c4ed57b0786252385
-  languageName: node
-  linkType: hard
-
 "balanced-match@npm:^1.0.0":
   version: 1.0.0
   resolution: "balanced-match@npm:1.0.0"
@@ -14420,7 +14536,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"body-parser@npm:^2.2.2":
+"body-parser@npm:^2.2.2, body-parser@npm:^2.3.0":
   version: 2.4.0
   resolution: "body-parser@npm:2.4.0"
   dependencies:
@@ -15306,7 +15422,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"commander@npm:^2.19.0, commander@npm:^2.20.0, commander@npm:^2.20.3, commander@npm:^2.5.0":
+"commander@npm:^2.19.0, commander@npm:^2.20.0, commander@npm:^2.5.0":
   version: 2.20.3
   resolution: "commander@npm:2.20.3"
   checksum: 10/90c5b6898610cd075984c58c4f88418a4fb44af08c1b1415e9854c03171bec31b336b7f3e4cefe33de994b3f12b03c5e2d638da4316df83593b9e82554e7e95b
@@ -15429,6 +15545,13 @@ __metadata:
   version: 1.1.0
   resolution: "content-disposition@npm:1.1.0"
   checksum: 10/c4f65e3c001a4a8eb87d0d24c0f112abb139836fb13b8ea67276715e7dce09570ef666ba7848ee8b660d467e6588d030c8ed7e8d0128db6ca78a0800dcd8c7a8
+  languageName: node
+  linkType: hard
+
+"content-disposition@npm:^2.0.1":
+  version: 2.0.1
+  resolution: "content-disposition@npm:2.0.1"
+  checksum: 10/d3981346fdcc5c72514c3b44e08137312f6969b55d151840222e0a75ecfe295e506cc1f4f4339eaad20c170634cbc673913a04d836089fbfe5a08cd4468f2e23
   languageName: node
   linkType: hard
 
@@ -15730,13 +15853,6 @@ __metadata:
   version: 6.2.2
   resolution: "css-what@npm:6.2.2"
   checksum: 10/3c5a53be94728089bd1716f915f7f96adde5dd8bf374610eb03982266f3d860bf1ebaf108cda30509d02ef748fe33eaa59aa75911e2c49ee05a85ef1f9fb5223
-  languageName: node
-  linkType: hard
-
-"cssfilter@npm:0.0.10":
-  version: 0.0.10
-  resolution: "cssfilter@npm:0.0.10"
-  checksum: 10/1e45182f42de848f092f50a313113c28a88e4ac98333bf1603ee1c3b200384a3bc83c12e35cd61135e3b0f218295f600d51120ca1f926b7958b2d3262d711214
   languageName: node
   linkType: hard
 
@@ -16881,7 +16997,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"es-toolkit@npm:^1.39.7":
+"es-toolkit@npm:1.53.2, es-toolkit@npm:^1.39.7":
   version: 1.53.2
   resolution: "es-toolkit@npm:1.53.2"
   dependenciesMeta:
@@ -17504,13 +17620,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eventemitter3@npm:^3.1.0":
-  version: 3.1.2
-  resolution: "eventemitter3@npm:3.1.2"
-  checksum: 10/e2886001beb52cd2fe47d2470fd6266b7c70bd3ac356c0041a7e64336ed57bb1fc9b07bc9043d34b39913488a8d81bfcde62d3af597974980aa01b50844d869b
-  languageName: node
-  linkType: hard
-
 "events@npm:3.3.0, events@npm:^3.2.0":
   version: 3.3.0
   resolution: "events@npm:3.3.0"
@@ -17711,6 +17820,42 @@ __metadata:
     type-is: "npm:^2.0.1"
     vary: "npm:^1.1.2"
   checksum: 10/4aa545d89702ac83f645c77abda1b57bcabe288f0b380fb5580fac4e323ea0eb533005c8e666b4e19152fb16d4abf11ba87b22aa9a10857a0485cd86b94639bd
+  languageName: node
+  linkType: hard
+
+"express@npm:5.3.0":
+  version: 5.3.0
+  resolution: "express@npm:5.3.0"
+  dependencies:
+    accepts: "npm:^2.0.0"
+    body-parser: "npm:^2.3.0"
+    content-disposition: "npm:^2.0.1"
+    content-type: "npm:^2.0.0"
+    cookie: "npm:^0.7.1"
+    cookie-signature: "npm:^1.2.1"
+    debug: "npm:^4.4.0"
+    depd: "npm:^2.0.0"
+    encodeurl: "npm:^2.0.0"
+    escape-html: "npm:^1.0.3"
+    etag: "npm:^1.8.1"
+    finalhandler: "npm:^2.1.0"
+    fresh: "npm:^2.0.0"
+    http-errors: "npm:^2.0.0"
+    merge-descriptors: "npm:^2.0.0"
+    mime-types: "npm:^3.0.0"
+    on-finished: "npm:^2.4.1"
+    once: "npm:^1.4.0"
+    parseurl: "npm:^1.3.3"
+    proxy-addr: "npm:^2.0.8"
+    qs: "npm:^6.16.0"
+    range-parser: "npm:^1.2.1"
+    router: "npm:^2.2.0"
+    send: "npm:^1.1.0"
+    serve-static: "npm:^2.2.0"
+    statuses: "npm:^2.0.1"
+    type-is: "npm:^2.1.0"
+    vary: "npm:^1.1.2"
+  checksum: 10/24f7a79211f3c11cf7c3a908a34f5a83f27105f9b84980e0a34246d5e81a30e27e0fe043c963a98a2f06350e49fc4e9ab6c2ff9baf494b2664968b92e24add7e
   languageName: node
   linkType: hard
 
@@ -17946,6 +18091,18 @@ __metadata:
     token-types: "npm:^6.1.1"
     uint8array-extras: "npm:^1.4.0"
   checksum: 10/42d5cf6aafb998fb2f0357e96ea7c48bcce5249f899523a3a5a4c297f4fe2346cc0aff9cf04243ada5c54b6457183550b2a04902b6533cd5e64aaa344d78e0eb
+  languageName: node
+  linkType: hard
+
+"file-type@npm:22.3.0":
+  version: 22.3.0
+  resolution: "file-type@npm:22.3.0"
+  dependencies:
+    "@tokenizer/inflate": "npm:^0.6.0"
+    strtok3: "npm:^10.6.3"
+    token-types: "npm:^6.1.2"
+    uint8array-extras: "npm:^1.6.0"
+  checksum: 10/c6ff42e6bbcc226a07830b6a036983081276530d38704c5d1dc95ee18646ce0fb7a18c0f0d6ef98ff31de2c5834fed2e3575efcdfab366d8a3f056d01f2dbac4
   languageName: node
   linkType: hard
 
@@ -18860,7 +19017,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"graphql-tag@npm:^2.12.6":
+"graphql-tag@npm:2.12.7, graphql-tag@npm:^2.12.6":
   version: 2.12.7
   resolution: "graphql-tag@npm:2.12.7"
   dependencies:
@@ -18882,12 +19039,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"graphql-ws@npm:6.2.1":
-  version: 6.2.1
-  resolution: "graphql-ws@npm:6.2.1"
+"graphql-ws@npm:6.4.2":
+  version: 6.4.2
+  resolution: "graphql-ws@npm:6.4.2"
   peerDependencies:
     "@fastify/websocket": ^10 || ^11
-    crossws: ~0.3
+    crossws: ~0.3 || ~0.4
     graphql: ^15.10.1 || ^16 || ^17
     ws: ^8
   peerDependenciesMeta:
@@ -18897,7 +19054,7 @@ __metadata:
       optional: true
     ws:
       optional: true
-  checksum: 10/ec73d011ca7e19ce24d27fe01e1be9efb5fca82ddbc25fa43325f8d8b13037a22aed1393d29aefb5a9a5fbef7fc2817f9a5102ccefab25e64e6774a938ffac56
+  checksum: 10/bfa2eefe4ac36d7df9021bc573173e143a0e7c220aae70f0c304429ab05aebd7306d9c21a5f4dd5459385cf96ae736f51eda2e11d038174abfdcb90f6c132010
   languageName: node
   linkType: hard
 
@@ -20303,7 +20460,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"iterall@npm:1.3.0, iterall@npm:^1.2.1":
+"iterall@npm:1.3.0":
   version: 1.3.0
   resolution: "iterall@npm:1.3.0"
   checksum: 10/700c3e9ae194a00b66dc8dcb449195f84add4e64afaf7ed624177e19565393f9bddd34d621ea70c8eceab87a8536fc0e45bb1c9d1ea7c710d41ed0c3d937b19f
@@ -21580,13 +21737,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lodash@npm:4.18.1":
-  version: 4.18.1
-  resolution: "lodash@npm:4.18.1"
-  checksum: 10/306fea53dfd39dad1f03d45ba654a2405aebd35797b673077f401edb7df2543623dc44b9effbb98f69b32152295fff725a4cec99c684098947430600c6af0c3f
-  languageName: node
-  linkType: hard
-
 "lodash@npm:^3.10.0, lodash@npm:^3.9.3":
   version: 3.10.1
   resolution: "lodash@npm:3.10.1"
@@ -22847,6 +22997,17 @@ __metadata:
     concat-stream: "npm:^2.0.0"
     type-is: "npm:^1.6.18"
   checksum: 10/fb22868caaed37d725715c14c60b740b81665265da3a026bb61954414f65b99f76b360128413b8a2a7cc1a95ecae28a42bf831fe172bb79682d19ec105b556bd
+  languageName: node
+  linkType: hard
+
+"multer@npm:2.5.0":
+  version: 2.5.0
+  resolution: "multer@npm:2.5.0"
+  dependencies:
+    append-field: "npm:^1.0.0"
+    busboy: "npm:^1.6.0"
+    type-is: "npm:^1.6.18"
+  checksum: 10/c5b968f51f69df631059bb01088c15d0e670853fcfed029af3cf8167ef50f798bb6344143eb1884708bd0de34317d1b4696d74aa93c482390e7d291172958ae9
   languageName: node
   linkType: hard
 
@@ -24791,6 +24952,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"proxy-addr@npm:^2.0.8":
+  version: 2.0.8
+  resolution: "proxy-addr@npm:2.0.8"
+  dependencies:
+    forwarded: "npm:0.2.0"
+    ipaddr.js: "npm:1.9.1"
+  checksum: 10/6922b732c5625a9ba174c053bf3a750a80c87f19b7c62919f88ff01834eb80e2467834cfa72fc48b3a7ed6b3d18daadf773f6efb21db1c5fcc76d784509fcf1f
+  languageName: node
+  linkType: hard
+
 "pseudomap@npm:^1.0.2":
   version: 1.0.2
   resolution: "pseudomap@npm:1.0.2"
@@ -24866,6 +25037,16 @@ __metadata:
   dependencies:
     side-channel: "npm:^1.1.0"
   checksum: 10/7a934b2dba40654cf9878dab7c1e7ad56c6186265509727fbece67dadc38fd5d67715b61b6ef938e5a0475faeee701d18ec0a7ce420ad64367caad7f1bdb66e2
+  languageName: node
+  linkType: hard
+
+"qs@npm:^6.16.0":
+  version: 6.17.2
+  resolution: "qs@npm:6.17.2"
+  dependencies:
+    es-define-property: "npm:^1.0.1"
+    side-channel: "npm:^1.1.1"
+  checksum: 10/69c1d895da8c85e7463fd49df2ab23f98a2f4efda19d91949d47e88e1b99be92336fcd1d268d1f771387ea7ce7a824767192519a2e9a486fdb69d7c58ea761c0
   languageName: node
   linkType: hard
 
@@ -27329,6 +27510,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"strtok3@npm:^10.6.3, strtok3@npm:^10.8.0":
+  version: 10.10.0
+  resolution: "strtok3@npm:10.10.0"
+  dependencies:
+    "@tokenizer/token": "npm:^0.3.0"
+  checksum: 10/a872004f6e25a5dd069bd4af7133503b6090e2c878ae3ab5539c4e60cfb2137d759fbe3371021e80f8a7764136a5a78d6ac9f66d67c704cdcc207394abfcd633
+  languageName: node
+  linkType: hard
+
 "styled-jsx@npm:5.1.6":
   version: 5.1.6
   resolution: "styled-jsx@npm:5.1.6"
@@ -27405,21 +27595,6 @@ __metadata:
   version: 4.0.10
   resolution: "stylis@npm:4.0.10"
   checksum: 10/9a0ba115650cb2bbab3e1a15c7cba46ffd9e916cd3306bdd3eff950d79fce7577df3b233970a6e3c5e15e5e5cab5b94c458e8489b6a4ffc652a1f164e37caa3c
-  languageName: node
-  linkType: hard
-
-"subscriptions-transport-ws@npm:0.11.0":
-  version: 0.11.0
-  resolution: "subscriptions-transport-ws@npm:0.11.0"
-  dependencies:
-    backo2: "npm:^1.0.2"
-    eventemitter3: "npm:^3.1.0"
-    iterall: "npm:^1.2.1"
-    symbol-observable: "npm:^1.0.4"
-    ws: "npm:^5.2.0 || ^6.0.0 || ^7.0.0"
-  peerDependencies:
-    graphql: ^15.7.2 || ^16.0.0
-  checksum: 10/3835ce81543e8d11909e4b03f17315104b5934a8a134f0d652f3e8a60d8dc3715ebc75eb5048af8f87082e14709cd7a07dae5a854d073d2965072abd632a1d1a
   languageName: node
   linkType: hard
 
@@ -27502,13 +27677,6 @@ __metadata:
   version: 3.0.3
   resolution: "swap-case@npm:3.0.3"
   checksum: 10/af210c61c9eecd8af539a214ba42c7f6ece7a9849dcd365bdd3e197200f909b134872b7ffa17f8227fed05215a1c46da343d08a8086f0b3400269ebd4676efe0
-  languageName: node
-  linkType: hard
-
-"symbol-observable@npm:^1.0.4":
-  version: 1.2.0
-  resolution: "symbol-observable@npm:1.2.0"
-  checksum: 10/4684327a2fef2453dcd4238b5bd8f69c460a4708fb8c024a824c6a707ca644b2b2a586e36e5197d0d1162ff48e288299a48844a8c46274ffcfd9260e03df7692
   languageName: node
   linkType: hard
 
@@ -27829,6 +27997,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"token-types@npm:^6.1.2, token-types@npm:^6.2.0":
+  version: 6.2.0
+  resolution: "token-types@npm:6.2.0"
+  dependencies:
+    "@borewit/text-codec": "npm:^0.2.3"
+    "@tokenizer/token": "npm:^0.3.0"
+    ieee754: "npm:^1.2.1"
+  checksum: 10/e7f4a5bca61b95f2a80e04a9e9850836b4391ad4b951b4bf4d194c69f5d14ea1ba17cd3a9c342df26fa696b3600816b53be7e9c360097c89cde3aeb1b4375b89
+  languageName: node
+  linkType: hard
+
 "tolerance@npm:1.0.0":
   version: 1.0.0
   resolution: "tolerance@npm:1.0.0"
@@ -27981,17 +28160,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"tslib@npm:2.9.1, tslib@npm:^2.0.0, tslib@npm:^2.0.3, tslib@npm:^2.5.0, tslib@npm:^2.9.1":
+  version: 2.9.1
+  resolution: "tslib@npm:2.9.1"
+  checksum: 10/20aa8c3282c88f8dd1bf0a62c5b1aa03b35998cbc6db4780f6e84d593ba4ffe232bd967916c6e0f96b9e5d719dade9e329d1b2cfede31043481d8fd13f10ca5f
+  languageName: node
+  linkType: hard
+
 "tslib@npm:^1.9.0":
   version: 1.14.1
   resolution: "tslib@npm:1.14.1"
   checksum: 10/7dbf34e6f55c6492637adb81b555af5e3b4f9cc6b998fb440dac82d3b42bdc91560a35a5fb75e20e24a076c651438234da6743d139e4feabf0783f3cdfe1dddb
-  languageName: node
-  linkType: hard
-
-"tslib@npm:^2.0.0, tslib@npm:^2.0.3, tslib@npm:^2.5.0, tslib@npm:^2.9.1":
-  version: 2.9.1
-  resolution: "tslib@npm:2.9.1"
-  checksum: 10/20aa8c3282c88f8dd1bf0a62c5b1aa03b35998cbc6db4780f6e84d593ba4ffe232bd967916c6e0f96b9e5d719dade9e329d1b2cfede31043481d8fd13f10ca5f
   languageName: node
   linkType: hard
 
@@ -28222,6 +28401,13 @@ __metadata:
   version: 1.5.0
   resolution: "uint8array-extras@npm:1.5.0"
   checksum: 10/94fd56a2dda6a7445f5176f301f491814c87757d38e4b3c932299ab54d69ec504830e5d5c18ffa20cf694a69a210315be8b4a2c9952c6334da817ea2d2e1dce0
+  languageName: node
+  linkType: hard
+
+"uint8array-extras@npm:^1.6.0":
+  version: 1.6.0
+  resolution: "uint8array-extras@npm:1.6.0"
+  checksum: 10/485927269f68809fb9b37f17effcf9094b2f4c332d8468c7488d259e662ec0ad5c5bba66ca5500e1f5d8de8cf29c83db9148600b3633d444f1a1bc6b734145da
   languageName: node
   linkType: hard
 
@@ -29059,9 +29245,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ws@npm:8.21.3":
-  version: 8.21.3
-  resolution: "ws@npm:8.21.3"
+"ws@npm:8.23.0":
+  version: 8.23.0
+  resolution: "ws@npm:8.23.0"
   peerDependencies:
     bufferutil: ^4.0.1
     utf-8-validate: ">=5.0.2"
@@ -29070,11 +29256,11 @@ __metadata:
       optional: true
     utf-8-validate:
       optional: true
-  checksum: 10/8856922c26fd2d106931c16310d9a0bc2d6d37ed8771352bfa0d2a36df0ab5cb1f6528c6db8213f3333cf4ce93925e56f13604df0454cb0d4289fef922bebcdd
+  checksum: 10/b9e8e16346288769bc945595e4dbb79e94f921e944e798ff7319e422efa05b10f670b2724b34729223689f4b9678e3089998392d236f10cbeccd5465a1b32c0a
   languageName: node
   linkType: hard
 
-"ws@npm:^5.2.0 || ^6.0.0 || ^7.0.0, ws@npm:^7.4.6":
+"ws@npm:^7.4.6":
   version: 7.5.6
   resolution: "ws@npm:7.5.6"
   peerDependencies:
@@ -29122,18 +29308,6 @@ __metadata:
   version: 2.2.0
   resolution: "xmlchars@npm:2.2.0"
   checksum: 10/4ad5924974efd004a47cce6acf5c0269aee0e62f9a805a426db3337af7bcbd331099df174b024ace4fb18971b8a56de386d2e73a1c4b020e3abd63a4a9b917f1
-  languageName: node
-  linkType: hard
-
-"xss@npm:^1.0.8":
-  version: 1.0.10
-  resolution: "xss@npm:1.0.10"
-  dependencies:
-    commander: "npm:^2.20.3"
-    cssfilter: "npm:0.0.10"
-  bin:
-    xss: bin/xss
-  checksum: 10/3b01ffcc26dc396611ef534dd3d07ed8d33838639d883dcdcac6f11061ecbdeeddd3a52de1d6966af39d06049c449a7dd44ad617551e8525a740a1a746f84248
   languageName: node
   linkType: hard
 

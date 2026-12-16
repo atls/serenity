@@ -6,9 +6,14 @@
   "main": "src/index.ts",
   "dependencies": {
     "@identity/kratos-adapter": "workspace:0.0.1",
-    "@nestjs/common": "11.1.27",
     "class-validator": "0.15.1",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2"
+  },
+  "devDependencies": {
+    "@nestjs/common": "12.7.2"
+  },
+  "peerDependencies": {
+    "@nestjs/common": "^12.0.0"
   }
 }
