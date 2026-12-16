@@ -16,6 +16,7 @@
     ]
   },
   "include": [
+    "lint-staged.config.mjs",
     "next-env.d.ts",
     "src/**/*.ts",
     "src/**/*.tsx",

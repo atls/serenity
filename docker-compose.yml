@@ -152,7 +152,7 @@ services:
   site:
     image: node:24-alpine
     init: true
-    working_dir: /workspace/site/entrypoints/renderer
+    working_dir: /workspace/applications/site/entrypoints/renderer
     volumes:
       - ./:/workspace
       - ../.yarn/berry/cache:/.yarn/berry/cache:ro
@@ -176,7 +176,7 @@ services:
   site-local:
     image: node:24-alpine
     init: true
-    working_dir: /workspace/site/entrypoints/renderer
+    working_dir: /workspace/applications/site/entrypoints/renderer
     volumes:
       - ./:/workspace
       - ../.yarn/berry/cache:/.yarn/berry/cache:ro
@@ -201,7 +201,7 @@ services:
   identity:
     image: node:24-alpine
     init: true
-    working_dir: /workspace/identity/entrypoints/renderer
+    working_dir: /workspace/applications/accounts/entrypoints/renderer
     volumes:
       - ./:/workspace
       - ../.yarn/berry/cache:/.yarn/berry/cache:ro
@@ -215,7 +215,9 @@ services:
       - KRATOS_BROWSER_URL=${KRATOS_BROWSER_URL:-http://localhost:4433/}
       - KRATOS_ADMIN_URL=http://kratos:4434/
       - BASE_URL=${ACCOUNTS_BASE_URL:-http://localhost:3002}
-      - SESSION_COOKIE_DOMAIN=${SESSION_COOKIE_DOMAIN:-localhost}
+      - SERENITY_SITE_URL=${SERENITY_SITE_URL:-http://localhost:3000/}
+      - SERENITY_ACCOUNTS_URL=${SERENITY_ACCOUNTS_URL:-http://localhost:3002/}
+      - SERENITY_CABINET_URL=${SERENITY_CABINET_URL:-http://localhost:3003/}
     labels:
       - 'traefik.frontend.rule=Host:accounts.serenity.local.atls.tech'
       - 'traefik.protocol=http'
@@ -223,7 +225,6 @@ services:
     depends_on:
       - traefik
       - kratos
-      - redis
     networks:
       - default
       - traefik
@@ -232,10 +233,33 @@ services:
     ports:
       - 3002:3000
 
+  cabinet:
+    image: node:24-alpine
+    init: true
+    working_dir: /workspace/applications/cabinet/entrypoints/renderer
+    volumes:
+      - ./:/workspace
+      - ../.yarn/berry/cache:/.yarn/berry/cache:ro
+    entrypoint:
+      - yarn
+      - renderer
+      - dev
+    environment:
+      - PORT=3000
+      - INTERNAL_GATEWAY_URL=http://public-gateway:3000/
+      - SERENITY_SITE_URL=${SERENITY_SITE_URL:-http://localhost:3000/}
+      - SERENITY_ACCOUNTS_URL=${SERENITY_ACCOUNTS_URL:-http://localhost:3002/}
+      - SERENITY_CABINET_URL=${SERENITY_CABINET_URL:-http://localhost:3003/}
+    depends_on:
+      - public-gateway
+      - kratos
+    ports:
+      - 3003:3000
+
   cookie-store:
     image: node:24-alpine
     init: true
-    working_dir: /workspace/identity/entrypoints/renderer
+    working_dir: /workspace/applications/accounts/entrypoints/renderer
     volumes:
       - ./:/workspace
       - ../.yarn/berry/cache:/.yarn/berry/cache:ro
