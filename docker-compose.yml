@@ -24,21 +24,42 @@ services:
     profiles:
       - tools
 
-  elastic:
-    image: elasticsearch:7.17.0
-    mem_limit: 512m
+  typesense:
+    image: typesense/typesense:30.2
     environment:
-      - xpack.security.transport.ssl.enabled=false
-      - xpack.security.enabled=false
-      - xpack.ml.enabled=false
-      - ingest.geoip.downloader.enabled=false
-      - discovery.type=single-node
-      - bootstrap.memory_lock=false
-      - node.store.allow_mmap=false
-      - ES_JAVA_OPTS=-Xms128m -Xmx128m
-    ports:
-      - 9200:9200
-      - 9300:9300
+      - TYPESENSE_DATA_DIR=/data
+      - TYPESENSE_API_KEY=${TYPESENSE_ADMIN_KEY:-}
+    volumes:
+      - search-data:/data
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -ec
+        - |
+          exec 3<>/dev/tcp/127.0.0.1/8108
+          printf 'GET /health HTTP/1.0\r\nHost: localhost\r\n\r\n' >&3
+          grep -q '"ok":true' <&3
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  search-prepare:
+    image: node:24-alpine
+    init: true
+    working_dir: /workspace
+    volumes:
+      - ./:/workspace:ro
+      - ../.yarn/berry/cache:/.yarn/berry/cache:ro
+    entrypoint:
+      [yarn, node, --loader, '@atls/raijin/typescript-loader', search/service/src/index.ts]
+    environment:
+      - SERENITY_PROCESS=prepare
+      - TYPESENSE_URL=http://typesense:8108
+      - TYPESENSE_API_KEY=${TYPESENSE_ADMIN_KEY:-}
+    depends_on:
+      typesense:
+        condition: service_healthy
 
   mailhog:
     image: mailhog/mailhog
@@ -524,15 +545,13 @@ services:
       - dev
     environment:
       - NODE_OPTIONS=--require=/workspace/.pnp.cjs --loader=file:///workspace/.pnp.loader.mjs
-      - DB_HOST=${DB_HOST:-db}
-      - DB_NAME=${DB_NAME:-db}
-      - DB_USERNAME=${DB_USERNAME:-postgres}
-      - DB_PASSWORD=${DB_PASSWORD:-password}
-      - ELASTICSEARCH_HOST=http://elastic:9200
+      - TYPESENSE_URL=http://typesense:8108
+      - TYPESENSE_API_KEY=${TYPESENSE_API_KEY:-${TYPESENSE_ADMIN_KEY:-}}
     depends_on:
-      - rabbitmq
-      - db
-      - elastic
+      rabbitmq:
+        condition: service_started
+      search-prepare:
+        condition: service_completed_successfully
 
   files-service:
     image: node:24-alpine
@@ -564,6 +583,9 @@ services:
       - db
     extra_hosts:
       - 's3.serenity.local.atls.tech:172.16.101.99'
+
+volumes:
+  search-data:
 
 networks:
   permissions:

@@ -1,2 +1,2 @@
-export * from './project-search.controller.js'
-export * from './specialist-search.controller.js'
+export * from './project.js'
+export * from './specialist.js'

@@ -1,7 +1,0 @@
-export * from './specialist-updated.handler.js'
-export * from './project-created.handler.js'
-export * from './project-updated.handler.js'
-export * from './project-published.handler.js'
-export * from './project-completed.handler.js'
-export * from './project-reply-rejected.handler.js'
-export * from './project-reply-confirmed.handler.js'
