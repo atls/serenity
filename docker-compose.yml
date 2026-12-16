@@ -424,6 +424,7 @@ services:
       - rabbitmq
       - db
       - keto
+      - identity-service
     networks:
       permissions:
       default:

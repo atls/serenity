@@ -3,6 +3,10 @@
   "version": "0.0.1",
   "license": "BSD-3-Clause",
   "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./permissions": "./src/permissions/relations.ts"
+  },
   "main": "src/index.ts",
   "dependencies": {
     "@collaboration/domain": "0.0.1",
@@ -19,6 +23,7 @@
     "@nestjs/core": "11.1.27",
     "@nestjs/microservices": "11.1.27",
     "@nestjs/testing": "11.1.27",
+    "@protos/interfaces": "workspace:^",
     "amqp-connection-manager": "5.0.1",
     "amqplib": "0.9.1"
   },

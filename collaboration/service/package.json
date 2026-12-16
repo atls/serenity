@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@collaboration/application": "workspace:0.0.1",
+    "@collaboration/permissions": "workspace:*",
     "@collaboration/persistence": "workspace:0.0.1",
     "@grpc/grpc-js": "1.14.7",
     "@grpc/proto-loader": "0.8.1",
@@ -19,6 +20,7 @@
     "@nestjs/microservices": "11.1.27",
     "@protos/collaboration": "0.0.1",
     "@protos/common": "workspace:^",
+    "@protos/identity": "workspace:^",
     "@serenity/error-reporting": "workspace:*",
     "amqp-connection-manager": "5.0.1",
     "amqplib": "0.9.1",
