@@ -1,46 +1,32 @@
-import { Module }                       from '@nestjs/common'
-import { ElasticsearchModule }          from '@nestjs/elasticsearch'
-import { TerminusModule }               from '@nestjs/terminus'
+import { TypesenseModule }            from '@atls/nestjs-typesense'
+import { Module }                     from '@nestjs/common'
+import { TerminusModule }             from '@nestjs/terminus'
 
-import { ProjectSearchController }      from './controllers/index.js'
-import { SpecialistSearchController }   from './controllers/index.js'
-import { ProjectCompletedHandler }      from './handlers/index.js'
-import { ProjectCreatedHandler }        from './handlers/index.js'
-import { ProjectPublishedHandler }      from './handlers/index.js'
-import { ProjectReplyConfirmedHandler } from './handlers/index.js'
-import { ProjectReplyRejectedHandler }  from './handlers/index.js'
-import { ProjectUpdatedHandler }        from './handlers/index.js'
-import { SpecialistUpdatedHandler }     from './handlers/index.js'
-import { HealthController }             from './health/health.controller.js'
-import { ProjectDataService }           from './services/index.js'
-import { ProjectIndexService }          from './services/index.js'
-import { SpecialistDataService }        from './services/index.js'
-import { SpecialistIndexService }       from './services/index.js'
+import { SearchCollections }          from './config.js'
+import { HealthController }           from './controllers/health.js'
+import { ProjectSearchController }    from './controllers/index.js'
+import { SpecialistSearchController } from './controllers/index.js'
+import { ProjectHandler }             from './handlers/project.js'
+import { SpecialistHandler }          from './handlers/specialist.js'
+import { ProjectIndex }               from './indexing/projects.js'
+import { SpecialistIndex }            from './indexing/specialists.js'
+import { options }                    from './config.js'
+import { collections }                from './config.js'
+import { sources }                    from './sources.js'
 
 @Module({
   imports: [
     TerminusModule,
-    ElasticsearchModule.register({
-      node: process.env.ELASTICSEARCH_HOST || 'http://elasticsearch-rest:9200',
-    }),
+    sources,
+    TypesenseModule.registerAsync({ useFactory: () => options(process.env) }),
   ],
-  providers: [
-    ProjectIndexService,
-    ProjectDataService,
-    SpecialistIndexService,
-    SpecialistDataService,
-  ],
+  providers: [{ provide: SearchCollections, useValue: collections }, ProjectIndex, SpecialistIndex],
   controllers: [
     HealthController,
     ProjectSearchController,
     SpecialistSearchController,
-    SpecialistUpdatedHandler,
-    ProjectUpdatedHandler,
-    ProjectCompletedHandler,
-    ProjectReplyConfirmedHandler,
-    ProjectReplyRejectedHandler,
-    ProjectCreatedHandler,
-    ProjectPublishedHandler,
+    SpecialistHandler,
+    ProjectHandler,
   ],
 })
 export class ServiceModule {}

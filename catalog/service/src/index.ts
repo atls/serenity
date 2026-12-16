@@ -15,7 +15,7 @@ const bootstrap = async () => {
 
   const app = await NestFactory.create(ServiceModule, new ExpressAdapter())
   app.useGlobalInterceptors(new ErrorReportingInterceptor())
-  app.connectMicroservice<GrpcOptions>(serverOptions as GrpcOptions, { inheritAppConfig: true })
+  app.connectMicroservice<GrpcOptions>(serverOptions, { inheritAppConfig: true })
   await app.init()
   await app.startAllMicroservices()
   await app.listen(Number(process.env.PORT || 3000))
