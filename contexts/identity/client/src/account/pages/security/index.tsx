@@ -1,12 +1,12 @@
 import React            from 'react'
 
 import { Seo }          from './metadata.js'
-import { SettingsPage } from './page.js'
+import { SecurityPage } from './page.js'
 
 const Page = () => (
   <>
     <Seo />
-    <SettingsPage />
+    <SecurityPage />
   </>
 )
 
