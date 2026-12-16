@@ -7,6 +7,7 @@ import { ProjectStatus }              from '@collaboration/domain'
 import { Project as Aggregate }       from '@collaboration/domain'
 
 import { Project }                    from '../entities/index.js'
+import { ProjectId }                  from '../entities/project-id.js'
 import { DomainEventPublisher }       from '../events/index.js'
 import { ProjectEntityNotFoundError } from './errors/project-not-found.js'
 
@@ -16,6 +17,29 @@ export class ProjectRepository {
     @Inject(MikroORM) private readonly orm: MikroORM,
     @Inject(DomainEventPublisher) private readonly publisher: DomainEventPublisher
   ) {}
+
+  async nextId() {
+    const row = new ProjectId()
+    await this.orm.em.fork().persist(row).flush()
+    return row.build()
+  }
+
+  async list(
+    filters: { id?: Array<string>; customerId?: Array<string> },
+    includeDrafts: boolean,
+    batch: { offset: number; limit: number }
+  ) {
+    const records = await this.orm.em.fork().find(
+      Project,
+      {
+        ...(includeDrafts ? {} : { status: { $ne: ProjectStatus.draft } }),
+        ...(filters.id?.length ? { id: { $in: filters.id } } : {}),
+        ...(filters.customerId?.length ? { customerId: { $in: filters.customerId } } : {}),
+      },
+      { ...batch, orderBy: { id: 'asc' } }
+    )
+    return records.map((row) => this.toAggregate(row))
+  }
 
   async getById(id: string): Promise<Aggregate> {
     const em = this.orm.em.fork()

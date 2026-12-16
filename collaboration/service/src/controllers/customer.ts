@@ -6,7 +6,6 @@ import { GrpcMethod }                from '@nestjs/microservices'
 
 import { ReadCustomers }             from '@collaboration/application'
 import { CompleteProjectCommand }    from '@collaboration/application'
-import { CreateProjectCommand }      from '@collaboration/application'
 import { CustomerOrders }            from '@collaboration/application'
 import { PublishProjectCommand }     from '@collaboration/application'
 import { GrpcFieldValidationFilter } from '@protos/common/grpc-validation'
@@ -19,16 +18,6 @@ export class CustomerController {
     @Inject(CustomerOrders) private readonly customers: CustomerOrders,
     @Inject(ReadCustomers) private readonly reader: ReadCustomers
   ) {}
-
-  @GrpcMethod('CollaborationService', 'createProject')
-  @UsePipes(grpcFieldValidation)
-  async createProject(request: CreateProjectCommand) {
-    const result = await this.customers.createProject(request)
-
-    return {
-      result,
-    }
-  }
 
   @GrpcMethod('CollaborationService', 'publishProject')
   @UsePipes(grpcFieldValidation)

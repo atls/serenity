@@ -3,7 +3,7 @@ import type { BeginningOfWork } from './BeginningOfWork.js'
 import type { Reply }           from './Reply.js'
 
 import { AggregateRoot }        from './AggregateRoot.js'
-import { Project }              from './Project.js'
+import { Project }              from './project.js'
 
 export class Customer extends AggregateRoot {
   openProjects: number

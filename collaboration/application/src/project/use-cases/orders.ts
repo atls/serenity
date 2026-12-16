@@ -3,7 +3,6 @@ import { Injectable }             from '@nestjs/common'
 
 import { ProjectStatus }          from '@collaboration/domain'
 import { ReplyStatus }            from '@collaboration/domain'
-import { Address }                from '@collaboration/domain'
 import { CustomerRepository }     from '@collaboration/persistence'
 import { ProjectRepository }      from '@collaboration/persistence'
 import { ReplyRepository }        from '@collaboration/persistence'
@@ -13,9 +12,7 @@ import { OrderAccess }            from '../../permissions/order-access.js'
 import { Images }                 from '../../permissions/ports/images.js'
 import { PermissionSynchronizer } from '../../permissions/synchronize.js'
 import { CompleteProjectCommand } from '../commands/complete.js'
-import { CreateProjectCommand }   from '../commands/create.js'
 import { PublishProjectCommand }  from '../commands/publish.js'
-import { ProjectNumbers }         from '../numbers.js'
 import { requireAccess }          from '../../permissions/order-access.js'
 
 @Injectable()
@@ -27,35 +24,8 @@ export class CustomerOrders {
     @Inject(CustomerRepository) private readonly customerRepository: CustomerRepository,
     @Inject(ProjectRepository) private readonly projectRepository: ProjectRepository,
     @Inject(ReplyRepository) private readonly replyRepository: ReplyRepository,
-    @Inject(ReviewRepository) private readonly reviewRepository: ReviewRepository,
-    @Inject(ProjectNumbers) private readonly numbers: ProjectNumbers
+    @Inject(ReviewRepository) private readonly reviewRepository: ReviewRepository
   ) {}
-
-  async createProject(command: CreateProjectCommand) {
-    requireAccess(await this.access.role(command.customerId, 'customer'))
-    if (command.photos.length)
-      requireAccess(await this.images.owns(command.customerId, command.photos))
-    const customer = await this.customerRepository.getById(command.customerId)
-    const projectId = await this.numbers.generate()
-
-    const project = customer.createProject(
-      projectId,
-      command.name,
-      command.categoryId,
-      command.photos,
-      new Address(command.address),
-      command.beginningOfWork,
-      command.budget,
-      command.legalEntitiesOnly,
-      command.worksheet,
-      command.description
-    )
-
-    await this.projectRepository.save(project)
-    requireAccess(await this.permissions.orderChanged(project.id))
-
-    return project
-  }
 
   async publishProject(command: PublishProjectCommand) {
     requireAccess(await this.access.role(command.customerId, 'customer'))

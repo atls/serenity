@@ -93,7 +93,11 @@ it('creates a project and its first reply over gRPC', async (t) => {
       const service = client.getService<
         Pick<
           Service,
-          'addProjectReply' | 'createProject' | 'publishProject' | 'updateSpecialist'
+          | 'addProjectReply'
+          | 'createProject'
+          | 'publishProject'
+          | 'updateProject'
+          | 'updateSpecialist'
         > & {
           getReplies: (
             request: collaboration.GetRepliesRequest,
@@ -117,22 +121,41 @@ it('creates a project and its first reply over gRPC', async (t) => {
       const updated = await firstValueFrom(service.updateSpecialist(details).pipe(timeout(5000)))
       assert.deepEqual(updated.result?.specialisation?.main, [categoryId])
       const customerId = randomUUID()
+      const draft = {
+        customerId,
+        categoryId,
+        name: 'Repair',
+        worksheet: '{}',
+        description: 'Repair',
+        photos: [],
+        address: 'Street',
+        beginningOfWork: 'soon',
+        budget: 10,
+        legalEntitiesOnly: false,
+      }
+      const unknown = await firstValueFrom(
+        service.createProject({ ...draft, categoryId: randomUUID() }).pipe(timeout(5000))
+      )
+      assert.equal(unknown.errors?.category, 'Choose a valid category')
+      assert.equal(unknown.result, undefined)
+      await assert.rejects(
+        firstValueFrom(service.createProject({ ...draft, worksheet: 'null' }).pipe(timeout(5000))),
+        { code: grpc.status.INVALID_ARGUMENT }
+      )
       const { result: project } = await firstValueFrom(
-        service
-          .createProject({
-            customerId,
-            categoryId,
-            name: 'Repair',
-            description: 'Repair',
-            photos: [],
-            address: 'Street',
-            beginningOfWork: 'soon',
-            budget: 10,
-            legalEntitiesOnly: false,
-          })
-          .pipe(timeout(5000))
+        service.createProject(draft).pipe(timeout(5000))
       )
       assert.equal(project?.id, 'P000001')
+      const change = { ...draft, id: project.id, worksheet: 'null' }
+      await assert.rejects(firstValueFrom(service.updateProject(change).pipe(timeout(5000))), {
+        code: grpc.status.INVALID_ARGUMENT,
+      })
+      await assert.rejects(
+        firstValueFrom(
+          service.updateProject({ ...change, customerId: randomUUID() }).pipe(timeout(5000))
+        ),
+        { code: grpc.status.PERMISSION_DENIED }
+      )
       await assert.rejects(
         firstValueFrom(service.publishProject({ projectId: project.id, customerId: randomUUID() })),
         { code: 7 }

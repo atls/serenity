@@ -1,3 +1,5 @@
+export { InvalidWorksheetError }      from './errors/invalid-worksheet.js'
+export { worksheet }                  from './model/worksheet.js'
 export { InvalidSpecialisationError } from './errors/invalid-specialisation.js'
 export { InvalidCompanyError }        from './errors/invalid-company.js'
 export *                              from './events/index.js'

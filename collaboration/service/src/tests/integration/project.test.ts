@@ -52,7 +52,7 @@ it('creates a project and a linked specialist reply with its discussion', async 
     await run(join(bindir, 'createdb'), ['-h', socket, '-U', user, database])
     const {
       PermissionSynchronizer,
-      CreateProjectCommand,
+      EditProjects,
       CustomerOrders,
       DirectMessages,
       ManageProjects,
@@ -71,6 +71,7 @@ it('creates a project and a linked specialist reply with its discussion', async 
     const { ImageOwnership } = await import('@protos/files/images')
     const { catalogClient } = await import('../../infrastructure/catalog.js')
     const main = randomUUID()
+    let listed = true
     const additional = randomUUID()
     const customerId = randomUUID()
     const specialistId = randomUUID()
@@ -94,7 +95,7 @@ it('creates a project and a linked specialist reply with its discussion', async 
           getService: () => ({
             getCategories: ({ filters }: { filters: { id: Array<string> } }) =>
               of({
-                rows: [main, additional]
+                rows: (listed ? [main, additional] : [additional])
                   .filter((id) => filters.id.includes(id))
                   .map((id) => ({ id })),
               }),
@@ -220,27 +221,29 @@ it('creates a project and a linked specialist reply with its discussion', async 
       assert.equal(saved.interaction.numberOfEmployees, '4')
       assert.deepEqual(saved.specialisation.main, [main])
       assert.deepEqual(saved.specialisation.additional, [additional])
-      await assert.rejects(
-        app
-          .get(CustomerOrders)
-          .createProject(
-            Object.assign(new CreateProjectCommand(), { customerId, photos: ['foreign'] })
-          )
-      )
-      const project = await app.get(CustomerOrders).createProject(
-        Object.assign(new CreateProjectCommand(), {
-          customerId,
-          name: 'Home',
-          categoryId: 'category',
-          photos: ['a', 'b'],
-          address: 'Street',
-          beginningOfWork: BeginningOfWork.soon,
-          budget: 50,
-          legalEntitiesOnly: false,
-          worksheet: '{}',
-          description: 'Example',
-        })
-      )
+      const commands = app.get(EditProjects)
+      const details = {
+        customerId,
+        name: 'Home',
+        categoryId: main,
+        photos: ['a', 'b'],
+        address: 'Street',
+        beginningOfWork: BeginningOfWork.soon,
+        budget: 50,
+        legalEntitiesOnly: false,
+        worksheet: '{}',
+        description: 'Example',
+      }
+      await assert.rejects(commands.create({ ...details, photos: ['foreign'] }), {
+        name: 'AccessDeniedError',
+      })
+      await assert.rejects(commands.create({ ...details, categoryId: randomUUID() }), {
+        name: 'UnknownCategoryError',
+      })
+      await assert.rejects(commands.create({ ...details, worksheet: '[' }), {
+        name: 'InvalidWorksheetError',
+      })
+      const project = await commands.create(details)
       const subjects = (relation: string) =>
         snapshot.filter((tuple) => tuple.relation === relation).map((tuple) => tuple.subject_id)
       assert.deepEqual(subjects('owner'), [customerId])
@@ -252,6 +255,54 @@ it('creates a project and a linked specialist reply with its discussion', async 
       assert.deepEqual((await queries.findAll(undefined, drafts)).rows, [])
       assert.deepEqual((await queries.findAll(undefined, drafts, otherCustomer)).rows, [])
       assert.equal((await queries.findAll(undefined, drafts, customerId)).rows.length, 1)
+      const edit = {
+        id: project.id,
+        customerId,
+        name: 'Updated',
+        address: 'Street',
+        beginningOfWork: BeginningOfWork.soon,
+        budget: 100,
+        legalEntitiesOnly: false,
+        description: 'Draft',
+        worksheet: JSON.stringify({ type: 'welding', task: { repair: true } }),
+        photos: ['a'],
+      }
+      await commands.update(edit)
+      await assert.rejects(commands.update({ ...edit, customerId: otherCustomer, name: 'Foreign' }))
+      await assert.rejects(commands.update({ ...edit, name: 'Broken', worksheet: 'null' }), {
+        name: 'InvalidWorksheetError',
+      })
+      await assert.rejects(commands.update({ ...edit, name: 'Foreign image', photos: ['foreign'] }))
+      listed = false
+      await assert.rejects(commands.update({ ...edit, name: 'Removed category' }), {
+        name: 'UnknownCategoryError',
+      })
+      listed = true
+      const ids = { id: [project.id] }
+      const read = replica.get(ReadProjects)
+      assert.deepEqual((await read.findAll(undefined, ids)).rows, [])
+      assert.deepEqual(
+        (await read.findAll(undefined, { ...ids, customerId: [customerId] }, otherCustomer)).rows,
+        []
+      )
+      const [draft] = (
+        await read.findAll(undefined, { ...ids, customerId: [customerId] }, customerId)
+      ).rows
+      assert.equal(draft.name, edit.name)
+      assert.deepEqual(draft.photos, ['a'])
+      assert.equal(draft.budget, 100)
+      assert.equal(
+        draft.worksheet,
+        JSON.stringify({
+          type: 'welding',
+          needToWeld: {},
+          whereToWeld: {},
+          task: { repair: true },
+          projectStage: {},
+          requireAdditionally: {},
+        })
+      )
+      assert.deepEqual(events, ['collaboration/specialist-updated'])
       await assert.rejects(
         app.get(CustomerOrders).publishProject({ projectId: project.id, customerId: otherCustomer })
       )
