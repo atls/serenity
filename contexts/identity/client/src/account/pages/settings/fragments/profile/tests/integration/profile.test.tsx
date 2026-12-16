@@ -23,6 +23,7 @@ it('keeps entered profile fields on failure and sends trimmed values when retrie
         id: 'user',
         profile: {
           type: 'customer',
+          website: null,
           personalInformation: { firstName: 'First', lastName: 'Last' },
           photo: null,
           address: null,
@@ -73,6 +74,7 @@ it('does not reuse unsaved fields when the authenticated member changes', async 
     id,
     profile: {
       type: 'customer',
+      website: null,
       personalInformation: { firstName: id, lastName: 'Test' },
       address: null,
       contactInformation: null,
@@ -85,4 +87,50 @@ it('does not reuse unsaved fields when the authenticated member changes', async 
   view.rerender(<SettingsPage member={member('Second')} actions={actions} />)
   assert.ok(!view.queryByDisplayValue('Unsaved'))
   assert.ok(view.getByDisplayValue('Second'))
+})
+
+it('keeps professional fields on partial failure and resubmits the current selection', async (t) => {
+  const original = globalThis.FormData
+  globalThis.FormData = window.FormData
+  t.after(() => {
+    globalThis.FormData = original
+  })
+  const attempts: Array<string> = []
+  const view = render(
+    <Profile
+      member={{
+        id: 'specialist',
+        profile: {
+          type: 'specialist',
+          personalInformation: { firstName: 'First', lastName: 'Last' },
+          photo: null,
+          address: null,
+          contactInformation: null,
+          website: 'https://profile.example.test/',
+        },
+      }}
+      actions={{
+        upload: async () => {
+          throw new Error('Unexpected upload')
+        },
+        save: async (details, _, form) => {
+          assert.equal(details.website, 'https://profile.example.test/')
+          const value = form?.get('mainSpecialisation')
+          assert.ok(typeof value === 'string')
+          attempts.push(value)
+          return attempts.length === 1 ? 'partial' : true
+        },
+      }}
+    >
+      <input name='mainSpecialisation' defaultValue='one' aria-label='service' />
+    </Profile>
+  )
+  t.after(view.unmount)
+  const submit = view.getByRole('button', { name: 'Сохранить изменения' })
+  fireEvent.click(submit)
+  await view.findByText(/Личные данные сохранены/)
+  fireEvent.change(view.getByDisplayValue('one'), { target: { value: 'two' } })
+  fireEvent.click(submit)
+  await view.findByText('Изменения сохранены')
+  assert.deepEqual(attempts, ['one', 'two'])
 })

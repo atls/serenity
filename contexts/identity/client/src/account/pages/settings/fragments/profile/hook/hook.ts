@@ -8,11 +8,13 @@ import { useRef }              from 'react'
 
 import { uploadPhoto }         from '../api/upload.js'
 
-export function useProfile(actions: ProfileActions) {
+export function useProfile(actions: ProfileActions, professional: boolean) {
   const [file, setFile] = useState<File>()
   const [preview, setPreview] = useState<string>()
   const [pending, setPending] = useState(false)
-  const [status, setStatus] = useState<'error' | 'invalid' | 'saved' | null>(null)
+  const [status, setStatus] = useState<
+    'error' | 'incomplete' | 'invalid' | 'partial' | 'saved' | null
+  >(null)
   const picker = useRef<HTMLInputElement>(null)
   const uploaded = useRef<{ file: File; id: string } | null>(null)
   useEffect(() => {
@@ -49,10 +51,15 @@ export function useProfile(actions: ProfileActions) {
         }
         uploaded.current = { file, id }
       }
-      const saved = await actions.save(
-        { firstName, lastName, phone: field('phone'), address: field('address') },
-        file ? uploaded.current?.id : undefined
-      )
+      const details = { firstName, lastName, phone: field('phone'), address: field('address') }
+      const uploadId = file ? uploaded.current?.id : undefined
+      const saved = professional
+        ? await actions.save({ ...details, website: field('website') }, uploadId, data)
+        : await actions.save(details, uploadId)
+      if (saved === 'incomplete') {
+        setStatus('incomplete')
+        return
+      }
       if (!saved) {
         setStatus('error')
         return
@@ -60,7 +67,7 @@ export function useProfile(actions: ProfileActions) {
       uploaded.current = null
       setFile(undefined)
       if (picker.current) picker.current.value = ''
-      setStatus('saved')
+      setStatus(saved === 'partial' ? 'partial' : 'saved')
     } finally {
       setPending(false)
     }

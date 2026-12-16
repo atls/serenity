@@ -1,5 +1,7 @@
 'use client'
 
+import type { ReactNode }      from 'react'
+
 import type { ProfileActions } from '../../model/actions.js'
 import type { Member }         from '../../model/member.js'
 
@@ -13,14 +15,28 @@ const feedback = {
   saved: 'Изменения сохранены',
   error: 'Не удалось сохранить. Повторите попытку.',
   invalid: 'Укажите имя и фамилию',
+  partial:
+    'Личные данные сохранены. Не удалось сохранить профессиональные данные. Повторите попытку.',
+  incomplete: 'Выберите основную специализацию и проверьте данные о работе.',
 }
 
-export function Profile({ member, actions }: { member: Member; actions: ProfileActions }) {
+export function Profile({
+  member,
+  actions,
+  children,
+}: {
+  member: Member
+  actions: ProfileActions
+  children?: ReactNode
+}) {
   const { profile } = member
-  const { picker, choose, preview, submit, status, pending, clear } = useProfile(actions)
+  const { picker, choose, preview, submit, status, pending, clear } = useProfile(
+    actions,
+    Boolean(children)
+  )
   const photo = preview || profile?.photo?.url
   return (
-    <form onChange={clear} onSubmit={submit}>
+    <form onChangeCapture={clear} onSubmit={submit}>
       <fieldset disabled={pending} className={styles.card}>
         <h2 className={styles.title}>Данные</h2>
         <div className={styles.fields}>
@@ -60,7 +76,21 @@ export function Profile({ member, actions }: { member: Member; actions: ProfileA
               defaultValue={profile?.contactInformation?.phone?.number ?? ''}
             />
           </div>
-          <div className={styles.label}>
+          {children && (
+            <div className={styles.label}>
+              <span id='label-website'>Сайт</span>
+              <Input
+                aria-labelledby='label-website'
+                type='url'
+                id='profile-website'
+                name='website'
+                autoComplete='url'
+                placeholder='https://'
+                defaultValue={profile?.website ?? ''}
+              />
+            </div>
+          )}
+          <div className={children ? styles.address : styles.label}>
             <span id='label-address'>Ваш город</span>
             <Input
               aria-labelledby='label-address'
@@ -73,6 +103,11 @@ export function Profile({ member, actions }: { member: Member; actions: ProfileA
           </div>
         </div>
       </fieldset>
+      {children && (
+        <fieldset className={styles.additional} disabled={pending}>
+          {children}
+        </fieldset>
+      )}
       <fieldset disabled={pending} className={styles.picture}>
         <h2 className={styles.title}>Ваше фото</h2>
         <div className={styles.row}>

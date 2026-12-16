@@ -36,6 +36,16 @@ export const label = style({
   minWidth: 0,
   '@media': { [mobile]: { gap: 8 } },
 })
+export const address = style([label, { gridColumn: '1 / -1' }])
+export const additional = style({
+  display: 'grid',
+  gap: 48,
+  margin: '48px 0 0',
+  padding: 0,
+  border: 0,
+  minWidth: 0,
+  '@media': { [mobile]: { gap: 20, marginTop: 20 } },
+})
 export const picture = style([
   card,
   { marginTop: 48, paddingBottom: 56, '@media': { [mobile]: { marginTop: 20 } } },
