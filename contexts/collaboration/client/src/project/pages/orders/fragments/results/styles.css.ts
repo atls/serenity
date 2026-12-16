@@ -31,12 +31,20 @@ export const card = style({
   '@media': { [mobile]: { padding: '4px 16px 14px' } },
 })
 export const items = style({ listStyle: 'none', margin: 0, padding: 0 })
+globalStyle(`${items} li`, { borderBottom: `1px solid ${color.border.default}` })
+export const proposals = style({
+  display: 'inline-flex',
+  alignItems: 'center',
+  minHeight: 44,
+  fontWeight: 600,
+  marginTop: -8,
+  paddingBottom: 8,
+})
 export const order = style({
   display: 'grid',
   gridTemplateColumns: 'minmax(0,1fr) auto',
   gap: '6px 16px',
   paddingBlock: 16,
-  borderBottom: `1px solid ${color.border.default}`,
   lineHeight: '22px',
   color: color.text.body,
   overflowWrap: 'anywhere',

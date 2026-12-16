@@ -36,6 +36,9 @@ it('keeps an unnamed specialist without photos or work visible without reviews o
   t.after(view.unmount)
   assert.ok(view.getByRole('heading', { name: 'Специалист' }))
   assert.ok(view.getByText('Пока нет примеров работ'))
+  assert.ok(
+    view.container.querySelector('#portfolio')?.contains(view.getByText('Пока нет примеров работ'))
+  )
   fireEvent.click(view.getByRole('button', { name: 'Связаться' }))
   assert.equal(login.mock.callCount(), 1)
   assert.doesNotMatch(
