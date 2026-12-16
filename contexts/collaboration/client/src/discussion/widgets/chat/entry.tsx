@@ -5,10 +5,10 @@ import React                    from 'react'
 
 import { useChat as useUiChat } from '@ui/chat'
 
-import { Chat }                 from './view.js'
+import { Chat as View }         from './view.js'
 import { useChat }              from './model/useChat.js'
 
-export const ChatFragment = () => {
+export const Chat = () => {
   const intl = useIntl()
   const { onAddChat, discussions, ...data } = useChat()
   const user: unknown = useUser()
@@ -26,7 +26,7 @@ export const ChatFragment = () => {
     discussion.messages.some((message) => !message.read))
 
   return (
-    <Chat
+    <View
       visible={visible}
       intl={intl}
       activeChat={activeChat}

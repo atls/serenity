@@ -1,0 +1,15 @@
+{
+  "name": "@identity/kratos",
+  "version": "0.0.1",
+  "license": "BSD-3-Clause",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./session": "./src/session.ts"
+  },
+  "main": "src/index.ts",
+  "dependencies": {
+    "@identity/application": "workspace:*",
+    "@ory/kratos-client": "26.2.0"
+  }
+}

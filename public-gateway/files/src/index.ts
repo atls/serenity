@@ -1,6 +1,6 @@
 import { Module }          from '@nestjs/common'
 
-import { UploadMutations } from './mutations/UploadMutations.js'
+import { UploadMutations } from './mutations/upload.js'
 
 export * from './types/index.js'
 

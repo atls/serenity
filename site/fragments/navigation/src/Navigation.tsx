@@ -7,7 +7,7 @@ import { WithUser as BaseWithUser }       from '@atls/react-user'
 import { WithoutUser as BaseWithoutUser } from '@atls/react-user'
 import React                              from 'react'
 
-import { ChatFragment as Chat }           from '@collaboration/client/discussion/chat'
+import { Chat }                           from '@collaboration/client/discussion/chat'
 import { Mark }                           from '@serenity/ui/brand'
 import { Button }                         from '@serenity/ui/button'
 import { MenuButton }                     from '@serenity/ui/menu-button'

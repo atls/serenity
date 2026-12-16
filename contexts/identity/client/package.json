@@ -4,11 +4,25 @@
   "license": "BSD-3-Clause",
   "type": "module",
   "exports": {
-    "./account/role": "./src/account/features/role/index.ts"
+    "./account/login": "./src/account/pages/login/index.tsx",
+    "./account/logout": "./src/account/pages/logout/index.tsx",
+    "./account/recovery-complete": "./src/account/pages/recovery-complete/index.tsx",
+    "./account/recovery": "./src/account/pages/recovery/index.tsx",
+    "./account/registration-complete": "./src/account/pages/registration-complete/index.tsx",
+    "./account/registration": "./src/account/pages/registration/index.tsx",
+    "./account/settings": "./src/account/pages/settings/index.tsx"
   },
   "dependencies": {
+    "@serenity/ui": "workspace:*",
+    "@ui/condition": "workspace:*",
+    "@ui/icons": "workspace:*",
+    "@ui/layout": "workspace:*",
+    "@ui/link": "workspace:*",
+    "@ui/page-metadata": "workspace:*",
+    "@ui/text": "workspace:*",
     "@ui/theme": "workspace:*",
     "@vanilla-extract/css": "1.21.3",
+    "next": "16.5.1",
     "react": "19.3.1"
   },
   "devDependencies": {
@@ -19,11 +33,14 @@
     "@testing-library/react": "16.3.3",
     "@testing/fragment-dom": "workspace:*",
     "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "react-dom": "19.3.1",
     "react-intl": "12.2.3"
   },
   "peerDependencies": {
     "@atls/next-identity-integration": "*",
+    "@emotion/react": "*",
+    "@emotion/styled": "*",
     "react-intl": "*"
   }
 }
