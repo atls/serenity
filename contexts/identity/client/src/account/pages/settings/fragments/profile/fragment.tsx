@@ -1,5 +1,6 @@
 'use client'
 
+import type { ReactNode }      from 'react'
 import type { SubmitEvent }    from 'react'
 
 import type { ProfileActions } from '../../model/actions.js'
@@ -18,14 +19,25 @@ const feedback = {
   saved: 'Изменения сохранены',
   error: 'Не удалось сохранить. Повторите попытку.',
   invalid: 'Укажите имя и фамилию',
+  partial:
+    'Личные данные сохранены. Не удалось сохранить профессиональные данные. Повторите попытку.',
+  incomplete: 'Выберите основную специализацию и проверьте данные о работе.',
 }
 
-export function ProfileFragment({ member, actions }: { member: Member; actions: ProfileActions }) {
+export function ProfileFragment({
+  member,
+  actions,
+  children,
+}: {
+  member: Member
+  actions: ProfileActions
+  children?: ReactNode
+}) {
   const { profile } = member
   const [file, setFile] = useState<File>()
   const [preview, setPreview] = useState<string>()
   const [pending, setPending] = useState(false)
-  const [status, setStatus] = useState<'error' | 'invalid' | 'saved' | null>(null)
+  const [status, setStatus] = useState<keyof typeof feedback | null>(null)
   const picker = useRef<HTMLInputElement>(null)
   const uploaded = useRef<{ file: File; id: string } | null>(null)
   useEffect(() => {
@@ -73,10 +85,15 @@ export function ProfileFragment({ member, actions }: { member: Member; actions: 
         }
         uploaded.current = { file, id }
       }
-      const saved = await actions.save(
-        { firstName, lastName, phone: field('phone'), address: field('address') },
-        file ? uploaded.current?.id : undefined
-      )
+      const details = { firstName, lastName, phone: field('phone'), address: field('address') }
+      const uploadId = file ? uploaded.current?.id : undefined
+      const saved = children
+        ? await actions.save({ ...details, website: field('website') }, uploadId, data)
+        : await actions.save(details, uploadId)
+      if (saved === 'incomplete') {
+        setStatus('incomplete')
+        return
+      }
       if (!saved) {
         setStatus('error')
         return
@@ -84,7 +101,7 @@ export function ProfileFragment({ member, actions }: { member: Member; actions: 
       uploaded.current = null
       setFile(undefined)
       if (picker.current) picker.current.value = ''
-      setStatus('saved')
+      setStatus(saved === 'partial' ? 'partial' : 'saved')
     } catch {
       setStatus('error')
     } finally {
@@ -94,7 +111,7 @@ export function ProfileFragment({ member, actions }: { member: Member; actions: 
   const photo = preview || profile?.photo?.url
   return (
     <form
-      onChange={() => {
+      onChangeCapture={() => {
         setStatus(null)
       }}
       onSubmit={(event) => {
@@ -142,7 +159,21 @@ export function ProfileFragment({ member, actions }: { member: Member; actions: 
               defaultValue={profile?.contactInformation?.phone?.number ?? ''}
             />
           </div>
-          <div className={styles.label}>
+          {children && (
+            <div className={styles.label}>
+              <span id='label-website'>Сайт</span>
+              <Input
+                aria-labelledby='label-website'
+                type='url'
+                id='profile-website'
+                name='website'
+                autoComplete='url'
+                placeholder='https://'
+                defaultValue={profile?.website ?? ''}
+              />
+            </div>
+          )}
+          <div className={children ? styles.address : styles.label}>
             <span id='label-address'>Ваш город</span>
             <Input
               aria-labelledby='label-address'
@@ -155,6 +186,11 @@ export function ProfileFragment({ member, actions }: { member: Member; actions: 
           </div>
         </div>
       </fieldset>
+      {children && (
+        <fieldset className={styles.additional} disabled={pending}>
+          {children}
+        </fieldset>
+      )}
       <fieldset disabled={pending} className={styles.picture}>
         <h2 className={styles.title}>Ваше фото</h2>
         <div className={styles.row}>

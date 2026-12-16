@@ -23,6 +23,7 @@ it('keeps entered profile fields on failure and sends trimmed values when retrie
         id: 'user',
         profile: {
           type: 'customer',
+          website: null,
           personalInformation: { firstName: 'First', lastName: 'Last' },
           photo: null,
           address: null,
