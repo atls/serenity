@@ -7,11 +7,11 @@
     "./*": "./src/*/index.ts"
   },
   "dependencies": {
-    "@atls-ui-parts/button": "1.2.3",
-    "@atls-ui-parts/input": "2.0.0",
-    "@atls-ui-parts/layout": "1.0.15",
-    "@atls-ui-parts/link": "2.0.0",
-    "@atls-ui-parts/text": "1.1.4",
+    "@atls-ui-parts/button": "1.2.4",
+    "@atls-ui-parts/input": "2.0.1",
+    "@atls-ui-parts/layout": "1.0.16",
+    "@atls-ui-parts/link": "2.0.1",
+    "@atls-ui-parts/text": "1.2.0",
     "@rc-component/select": "patch:@rc-component/select@npm%3A1.13.0#~/.yarn/patches/@rc-component-select-npm-1.13.0-2a65a2dd52.patch",
     "@ui/icons": "workspace:*",
     "@ui/theme": "workspace:*",

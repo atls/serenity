@@ -1,6 +1,7 @@
-import { style } from '@vanilla-extract/css'
+import { style }      from '@vanilla-extract/css'
 
-import { color } from '@ui/theme/tokens'
+import { typography } from '@ui/theme/tokens'
+import { color }      from '@ui/theme/tokens'
 
 export const screen = style({
   minHeight: '100vh',
@@ -26,8 +27,7 @@ export const fields = style({
   marginBlock: '5vh',
 })
 export const heading = style({
-  fontSize: 24,
-  lineHeight: '32px',
+  ...typography.heading.md,
   margin: 0,
   color: color.text.title,
 })

@@ -32,16 +32,11 @@ export const card = style({
   border: `1px solid ${color.border.default}`,
 })
 export const title = style({
-  fontSize: 32,
-  lineHeight: '40px',
-  fontWeight: 600,
   margin: '0 0 8px',
   color: color.text.title,
 })
 export const form = style({ display: 'grid', gap: 20 })
 export const notice = style({
-  fontSize: 15,
-  lineHeight: '22px',
   color: color.text.body,
   margin: 0,
   selectors: { "&[role='alert']": { color: color.text.error } },

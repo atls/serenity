@@ -12,6 +12,7 @@ import { Box }             from '@serenity/ui/layout'
 import { Link }            from '@serenity/ui/link'
 import { Paragraph }       from '@serenity/ui/text'
 import { Title }           from '@serenity/ui/text'
+import { typography }      from '@ui/theme/tokens'
 
 import * as styles         from './password.css.js'
 import { refreshLocation } from './refresh.js'
@@ -80,10 +81,12 @@ export const PasswordForm = ({ intl }: { intl: IntlShape }) => {
       }}
     >
       <Box display='block'>
-        <Title level={2} className={styles.heading}>
+        <Title level={2} style={typography.heading.lg}>
           Новый пароль
         </Title>
-        <Paragraph className={styles.intro}>Придумайте новый пароль для входа в аккаунт.</Paragraph>
+        <Paragraph className={styles.intro} style={typography.body.md}>
+          Придумайте новый пароль для входа в аккаунт.
+        </Paragraph>
       </Box>
       <Input
         type='password'

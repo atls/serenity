@@ -15,6 +15,7 @@ import { Link }        from '@serenity/ui/link'
 import { Paragraph }   from '@serenity/ui/text'
 import { Title }       from '@serenity/ui/text'
 import { ThemeSwitch } from '@serenity/ui/theme-switch'
+import { typography }  from '@ui/theme/tokens'
 
 import * as styles     from './styles.css.js'
 
@@ -34,16 +35,16 @@ export function Challenge() {
         </Box>
       </Header>
       <Section display='block' className={styles.card}>
-        <Title className={styles.title}>
+        <Title className={styles.title} style={typography.heading.lg}>
           {verified ? 'Почта подтверждена' : 'Подтвердите почту'}
         </Title>
         {loading && (
-          <Paragraph className={styles.notice} role='status'>
+          <Paragraph style={typography.body.md} className={styles.notice} role='status'>
             Проверяем ссылку…
           </Paragraph>
         )}
         {verified && (
-          <Paragraph className={styles.notice} role='status'>
+          <Paragraph style={typography.body.md} className={styles.notice} role='status'>
             Адрес подтверждён.{' '}
             <Link className={styles.action} href='/profile/settings'>
               Перейти в настройки
@@ -59,16 +60,16 @@ export function Challenge() {
             }}
           >
             {error && (
-              <Paragraph className={styles.notice} role='alert'>
+              <Paragraph style={typography.body.md} className={styles.notice} role='alert'>
                 Ссылка недействительна или устарела. Запросите новую.
               </Paragraph>
             )}
             {sent ? (
-              <Paragraph className={styles.notice} role='status'>
+              <Paragraph style={typography.body.md} className={styles.notice} role='status'>
                 Проверьте почту и перейдите по ссылке в письме.
               </Paragraph>
             ) : (
-              <Paragraph className={styles.notice}>
+              <Paragraph style={typography.body.md} className={styles.notice}>
                 Если письмо не пришло, укажите адрес ещё раз.
               </Paragraph>
             )}
@@ -88,7 +89,7 @@ export function Challenge() {
               )}
             </FlowNode>
             {email?.messages.some((notice) => notice.type === 'error') && (
-              <Paragraph className={styles.notice} role='alert'>
+              <Paragraph style={typography.body.md} className={styles.notice} role='alert'>
                 Проверьте адрес почты
               </Paragraph>
             )}

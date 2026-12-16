@@ -1,15 +1,7 @@
-import { style }       from '@vanilla-extract/css'
+import { style }      from '@vanilla-extract/css'
 
-import { color }       from '@ui/theme/tokens'
-import { fonts }       from '@ui/theme/tokens'
-import { fontWeights } from '@ui/theme/tokens'
-import { fontSizes }   from '@ui/theme/tokens'
-
-const text = {
-  fontFamily: fonts.primary,
-  fontSize: fontSizes.normal,
-  fontWeight: fontWeights.medium,
-}
+import { color }      from '@ui/theme/tokens'
+import { typography } from '@ui/theme/tokens'
 
 export const field = style({
   background: color.surface.field,
@@ -44,7 +36,7 @@ export const choice = style({
   cursor: 'pointer',
 })
 export const label = style({
-  ...text,
+  ...typography.label.md,
   color: color.text.body,
   borderRadius: 9,
   width: '100%',
@@ -60,7 +52,7 @@ export const label = style({
   },
 })
 export const error = style({
-  ...text,
+  ...typography.label.md,
   color: color.text.error,
   background: color.surface.error,
   borderRadius: 4,
