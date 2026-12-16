@@ -5,7 +5,24 @@ export const configureGatewayCors = (
   env: Readonly<Record<string, string | undefined>>
 ) => {
   if (env.NODE_ENV !== 'production') {
-    app.enableCors({ origin: ['http://localhost:3000'], credentials: true })
+    const hosts = [
+      'localhost',
+      'site.localhost',
+      'serenity.localhost',
+      'admin.localhost',
+      'cabinet.localhost',
+      'serenity.local.atls.tech',
+      'admin.serenity.local.atls.tech',
+      'cabinet.serenity.local.atls.tech',
+    ]
+    const origins = hosts.flatMap((host) => [
+      `http://${host}:${env.TRAEFIK_HTTP_PORT || '18880'}`,
+      `https://${host}:${env.TRAEFIK_HTTPS_PORT || '18443'}`,
+    ])
+    app.enableCors({
+      origin: ['http://localhost:3000', 'http://127.0.0.1:3000', ...origins],
+      credentials: true,
+    })
     return
   }
 

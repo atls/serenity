@@ -21,10 +21,19 @@ it('permits the local Site to send the session but not unrelated origins', async
   configureGatewayCors(app, { NODE_ENV: 'development' })
   await app.listen(0, '127.0.0.1')
   const endpoint = `${await app.getUrl()}/graphql`
-  const origin = 'http://localhost:3000'
-  const siteResponse = await fetch(endpoint, { method: 'OPTIONS', headers: { origin } })
-  assert.equal(siteResponse.headers.get('access-control-allow-origin'), origin)
-  assert.equal(siteResponse.headers.get('access-control-allow-credentials'), 'true')
+  const origins = [
+    'http://localhost:3000',
+    'http://localhost:18880',
+    'http://site.localhost:18880',
+    'https://serenity.local.atls.tech:18443',
+  ]
+  await Promise.all(
+    origins.map(async (origin) => {
+      const siteResponse = await fetch(endpoint, { method: 'OPTIONS', headers: { origin } })
+      assert.equal(siteResponse.headers.get('access-control-allow-origin'), origin)
+      assert.equal(siteResponse.headers.get('access-control-allow-credentials'), 'true')
+    })
+  )
   const other = await fetch(endpoint, {
     method: 'OPTIONS',
     headers: { origin: 'http://localhost:9999' },

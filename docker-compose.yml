@@ -295,6 +295,8 @@ services:
       - dev
     environment:
       - NODE_OPTIONS=--require=/workspace/.pnp.cjs --loader=file:///workspace/.pnp.loader.mjs
+      - TRAEFIK_HTTP_PORT=${TRAEFIK_HTTP_PORT:-18880}
+      - TRAEFIK_HTTPS_PORT=${TRAEFIK_HTTPS_PORT:-18443}
     depends_on:
       - oathkeeper
       - kratos
