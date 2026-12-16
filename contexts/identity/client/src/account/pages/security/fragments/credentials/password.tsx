@@ -10,6 +10,7 @@ import { Button }          from '@serenity/ui/button'
 import { Input }           from '@serenity/ui/input'
 
 import * as styles         from './password.css.js'
+import { refreshLocation } from './refresh.js'
 import messages            from './messages.js'
 
 export const PasswordForm = ({ intl }: { intl: IntlShape }) => {
@@ -63,7 +64,13 @@ export const PasswordForm = ({ intl }: { intl: IntlShape }) => {
             form.reset()
             setState('saved')
           })
-          .catch(() => {
+          .catch((error: unknown) => {
+            const location = refreshLocation(error, window.location.origin, flow.id)
+            if (location) {
+              form.reset()
+              window.location.assign(location)
+              return
+            }
             setState('error')
           })
       }}
