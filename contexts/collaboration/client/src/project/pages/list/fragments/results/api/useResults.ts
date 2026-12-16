@@ -1,14 +1,10 @@
-import { useQuery }               from '@apollo/client/react'
+import { useQuery } from '@apollo/client/react'
 
-import { SearchProjectsDocument } from '@serenity/api/serenity/public'
+import { search }   from './request.js'
 
 export const useResults = (searchQuery: string, searchCategory: string) => {
-  const { data } = useQuery(SearchProjectsDocument, {
-    variables: {
-      query: searchQuery,
-      filters: searchCategory ? { categoryId: searchCategory } : null,
-    },
-  })
+  const { query, variables } = search(searchQuery, searchCategory)
+  const { data } = useQuery(query, { variables })
 
   return data?.search.projects.rows ?? []
 }

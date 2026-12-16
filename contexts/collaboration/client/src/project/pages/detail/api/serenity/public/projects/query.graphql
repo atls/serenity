@@ -1,0 +1,48 @@
+query Projects($filters: ProjectsFilter) {
+  projects(filters: $filters) {
+    rows {
+      id
+      name
+      status
+      category {
+        name
+      }
+      description
+      address {
+        formatted
+      }
+      beginningOfWork
+      photos {
+        id
+        url
+      }
+      publicationDate
+      budget
+      worksheet
+      legalEntitiesOnly
+      views
+      replyCount
+      owner {
+        member {
+          openProjects
+          completedProjects
+        }
+        activity {
+          last
+        }
+        profile {
+          personalInformation {
+            firstName
+            lastName
+          }
+          photo {
+            url
+          }
+          address {
+            formatted
+          }
+        }
+      }
+    }
+  }
+}

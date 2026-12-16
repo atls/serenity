@@ -6,7 +6,7 @@ export default [
   ...eslintconfig,
   { settings: { n: { version: manifest.engines.node } } },
   {
-    files: ['testing/dom/hyperion.ts'],
+    files: ['testing/dom/hyperion.ts', 'testing/dom/navigation.ts'],
     rules: {
       'n/no-unsupported-features/node-builtins': ['error', { ignores: ['module.registerHooks'] }],
     },

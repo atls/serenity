@@ -5,9 +5,14 @@ import React                   from 'react'
 
 import { Text }                from '@ui/text'
 
-const Anchor = (
-  props: ComponentProps<typeof Text> & React.AnchorHTMLAttributes<HTMLAnchorElement>
-) => <Text {...props} as='a' />
+const Anchor = ({
+  component = 'a',
+  ...props
+}: ComponentProps<typeof Text> &
+  React.AnchorHTMLAttributes<HTMLAnchorElement> & {
+    component?: React.ElementType
+    prefetch?: boolean
+  }) => <Text {...props} as={component} />
 
 export const Link = styled(Anchor)({
   textDecoration: 'none',

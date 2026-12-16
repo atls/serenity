@@ -1,27 +1,27 @@
 import '@testing/fragment-dom'
 import '@testing/fragment-dom/hyperion'
 
-import assert                   from 'node:assert/strict'
-import { it }                   from 'node:test'
+import assert                from 'node:assert/strict'
+import { it }                from 'node:test'
 
-import { ApolloClient }         from '@apollo/client'
-import { ApolloLink }           from '@apollo/client'
-import { InMemoryCache }        from '@apollo/client'
-import { Observable }           from '@apollo/client'
-import { ApolloProvider }       from '@apollo/client/react'
-import { fireEvent }            from '@testing-library/react'
-import { render }               from '@testing-library/react'
-import { waitFor }              from '@testing-library/react'
-import { MemoryRouterProvider } from 'next-router-mock/MemoryRouterProvider/next-13.5'
-import { IntlProvider }         from 'react-intl'
-import React                    from 'react'
+import { ApolloClient }      from '@apollo/client'
+import { ApolloLink }        from '@apollo/client'
+import { InMemoryCache }     from '@apollo/client'
+import { Observable }        from '@apollo/client'
+import { ApolloProvider }    from '@apollo/client/react'
+import { fireEvent }         from '@testing-library/react'
+import { render }            from '@testing-library/react'
+import { waitFor }           from '@testing-library/react'
+import { IntlProvider }      from 'react-intl'
+import React                 from 'react'
 
-import { ThemeProvider }        from '@ui/theme'
+import { ThemeProvider }     from '@ui/theme'
+import { observeNavigation } from '@testing/fragment-dom/navigation'
 
 const { ProjectsPage } = await import('../../index.js')
 
 it('keeps the category and unrelated URL parameters when clearing the project search', async (t) => {
-  const routes: Array<string> = []
+  const routes = observeNavigation(t, '/projects?q=floor&catId=repairs&sort=new', 'replace')
   const searches: Array<unknown> = []
   const group = { id: 'group', name: 'Construction', children: [{ id: 'wood', name: 'Wood' }] }
   const client = new ApolloClient({
@@ -43,20 +43,13 @@ it('keeps the category and unrelated URL parameters when clearing the project se
     client.stop()
   })
   const view = render(
-    <MemoryRouterProvider
-      url='/projects?q=floor&catId=repairs&sort=new'
-      onReplace={(url) => {
-        routes.push(url)
-      }}
-    >
-      <ApolloProvider client={client}>
-        <IntlProvider locale='ru' defaultLocale='ru'>
-          <ThemeProvider>
-            <ProjectsPage />
-          </ThemeProvider>
-        </IntlProvider>
-      </ApolloProvider>
-    </MemoryRouterProvider>
+    <ApolloProvider client={client}>
+      <IntlProvider locale='ru' defaultLocale='ru'>
+        <ThemeProvider>
+          <ProjectsPage />
+        </ThemeProvider>
+      </IntlProvider>
+    </ApolloProvider>
   )
   t.after(view.unmount)
   const input = view.getByRole('searchbox')
