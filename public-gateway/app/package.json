@@ -16,7 +16,7 @@
     "@atls/nestjs-oathkeeper": "0.2.0",
     "@grpc/grpc-js": "1.5.3",
     "@grpc/proto-loader": "0.5.5",
-    "@identity/kratos-adapter": "workspace:*",
+    "@identity/kratos": "workspace:*",
     "@nestjs/apollo": "14.2.2",
     "@nestjs/common": "12.7.2",
     "@nestjs/core": "12.7.2",

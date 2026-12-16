@@ -5,7 +5,7 @@
   "type": "module",
   "main": "src/index.ts",
   "dependencies": {
-    "@atls/nestjs-mikro-orm-config": "1.0.0",
+    "@atls/nestjs-mikro-orm-config": "2.0.1",
     "@collaboration/domain": "0.0.1",
     "@mikro-orm/core": "7.2.13",
     "@mikro-orm/decorators": "7.2.13",
@@ -18,16 +18,16 @@
     "rxjs": "7.8.2"
   },
   "devDependencies": {
-    "@nestjs/common": "11.1.27",
-    "@nestjs/core": "11.1.27",
-    "@nestjs/microservices": "11.1.27",
+    "@nestjs/common": "12.7.2",
+    "@nestjs/core": "12.7.2",
+    "@nestjs/microservices": "12.7.2",
     "@types/node": "12.12.14",
     "typescript": "5.9.3"
   },
   "peerDependencies": {
-    "@nestjs/common": "^11.1.27",
-    "@nestjs/core": "^11.1.27",
-    "@nestjs/microservices": "^11.1.27",
+    "@nestjs/common": "^12.0.0",
+    "@nestjs/core": "^12.0.0",
+    "@nestjs/microservices": "^12.0.0",
     "class-validator": "0.15.1"
   },
   "peerDependenciesMeta": {

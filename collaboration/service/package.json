@@ -14,9 +14,9 @@
     "@collaboration/persistence": "workspace:0.0.1",
     "@grpc/grpc-js": "1.14.7",
     "@grpc/proto-loader": "0.8.1",
-    "@nestjs/common": "11.1.27",
-    "@nestjs/core": "11.1.27",
-    "@nestjs/microservices": "11.1.27",
+    "@nestjs/common": "12.7.2",
+    "@nestjs/core": "12.7.2",
+    "@nestjs/microservices": "12.7.2",
     "@protos/collaboration": "0.0.1",
     "@protos/common": "workspace:^",
     "@serenity/error-reporting": "workspace:*",
@@ -29,7 +29,7 @@
   },
   "devDependencies": {
     "@collaboration/domain": "workspace:0.0.1",
-    "@nestjs/testing": "11.1.27",
+    "@nestjs/testing": "12.7.2",
     "@protos/interfaces": "workspace:^",
     "@types/node": "12.12.14",
     "typescript": "5.9.3"

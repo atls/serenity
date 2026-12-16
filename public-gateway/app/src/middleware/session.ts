@@ -4,7 +4,7 @@ import type { IncomingMessage }      from 'node:http'
 import { OathkeeperDecisionService } from '@atls/nestjs-oathkeeper'
 import { Injectable }                from '@nestjs/common'
 
-import { resolveSessionUser }        from '@identity/kratos-adapter/session'
+import { resolveSessionUser }        from '@identity/kratos/session'
 
 export interface SessionRequest extends IncomingMessage {
   sessionUserId?: string | null

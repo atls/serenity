@@ -3,11 +3,5 @@
   "version": "0.0.1",
   "license": "BSD-3-Clause",
   "type": "module",
-  "main": "src/index.ts",
-  "dependencies": {
-    "@nestjs/common": "11.1.27"
-  },
-  "peerDependencies": {
-    "@nestjs/common": "*"
-  }
+  "main": "src/index.ts"
 }

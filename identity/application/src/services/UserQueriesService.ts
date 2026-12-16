@@ -1,8 +1,8 @@
-import { Injectable }    from '@nestjs/common'
+import { Injectable }   from '@nestjs/common'
 
-import { KratosService } from '@identity/kratos-adapter'
+import { KratosClient } from '@identity/kratos'
 
-type IdentityRecord = Awaited<ReturnType<KratosService['getProfiles']>>[number]
+type IdentityRecord = Awaited<ReturnType<KratosClient['getProfiles']>>[number]
 
 const readField = (value: unknown, key: string): unknown =>
   value !== null && typeof value === 'object' && key in value ? Reflect.get(value, key) : undefined
@@ -72,7 +72,7 @@ const mapIdentity = (identity: IdentityRecord) => ({
 
 @Injectable()
 export class UserQueriesService {
-  constructor(private readonly kratosService: KratosService) {}
+  constructor(private readonly kratos: KratosClient) {}
 
   async getUsers(
     pager?: { offset?: number; take?: number },
@@ -81,7 +81,7 @@ export class UserQueriesService {
   ) {
     const { offset = defaultPager.offset, take = defaultPager.take } = pager || defaultPager
 
-    const allIdentities = await this.kratosService.getProfiles()
+    const allIdentities = await this.kratos.getProfiles()
     const ids = filters?.id
     const identities = ids?.length
       ? allIdentities.filter((identity) => ids.includes(identity.id))

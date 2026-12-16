@@ -7,7 +7,7 @@ import { FrontendApi }           from '@ory/kratos-client'
 import { IdentityApi }           from '@ory/kratos-client'
 
 @Injectable()
-export class KratosService {
+export class KratosClient {
   private readonly publicClient
 
   private readonly adminClient

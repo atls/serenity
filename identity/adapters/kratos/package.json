@@ -1,5 +1,5 @@
 {
-  "name": "@identity/kratos-adapter",
+  "name": "@identity/kratos",
   "version": "0.0.1",
   "license": "BSD-3-Clause",
   "type": "module",

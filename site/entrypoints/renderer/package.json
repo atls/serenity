@@ -25,7 +25,7 @@
     "@emotion/server": "11.4.0",
     "@emotion/styled": "11.14.1",
     "@formatjs/intl-relativetimeformat": "4.4.3",
-    "@identity/kratos-adapter": "workspace:*",
+    "@identity/kratos": "workspace:*",
     "@nestjs/common": "12.7.2",
     "@nestjs/core": "12.7.2",
     "@serenity/api": "workspace:*",
