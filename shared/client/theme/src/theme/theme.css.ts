@@ -8,7 +8,7 @@ import { color }       from './variables.js'
 const light = { vars: assignVars(color, ice), colorScheme: 'light' }
 const dark = { vars: assignVars(color, depth), colorScheme: 'dark' }
 
-globalStyle(':root', {
+globalStyle(':root:not([data-theme="light"]):not([data-theme="dark"])', {
   ...light,
   '@media': { '(prefers-color-scheme: dark)': dark },
 })
