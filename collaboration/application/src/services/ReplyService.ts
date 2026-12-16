@@ -56,7 +56,11 @@ export class ReplyService {
       requireAccess(
         reply.projectId === project.id && (await this.access.reply(reply.id, command.customerId))
       )
-      requireAccess(reply.status === ReplyStatus.new || reply.status === ReplyStatus.candidate)
+      requireAccess(
+        reply.status === ReplyStatus.new ||
+          reply.status === ReplyStatus.candidate ||
+          reply.status === ReplyStatus.denied
+      )
       requireAccess(
         command.status === ReplyStatus.candidate || command.status === ReplyStatus.denied
       )

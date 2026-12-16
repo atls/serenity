@@ -17,6 +17,7 @@ import { Test }            from '@nestjs/testing'
 import { of }              from 'rxjs'
 
 import { FormOfWork }      from '@collaboration/domain'
+import { ReplyStatus }     from '@collaboration/domain'
 import { BeginningOfWork } from '@collaboration/domain'
 
 const run = promisify(execFile)
@@ -245,6 +246,16 @@ it('creates a project and a linked specialist reply with its discussion', async 
       )
       failure.mock.restore()
       assert.equal((await replica.get(ReplyEntityRepository).getById(reply.id)).status, 'new')
+      const change = async (owner: string, status: ReplyStatus) =>
+        app.get(ReplyService).changeStatus({ replyId: reply.id, customerId: owner, status })
+      await change(customerId, ReplyStatus.denied)
+      await assert.rejects(change(otherCustomer, ReplyStatus.candidate))
+      await assert.rejects(change(customerId, ReplyStatus.chosen))
+      await change(customerId, ReplyStatus.candidate)
+      assert.equal(
+        (await replica.get(ReplyEntityRepository).getById(reply.id)).status,
+        ReplyStatus.candidate
+      )
       const choices = await Promise.allSettled(
         [app, replica].map(async (server) =>
           server.get(ProjectService).chooseSpecialist({ replyId: reply.id, customerId }))
