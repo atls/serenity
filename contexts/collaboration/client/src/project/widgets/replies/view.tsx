@@ -3,7 +3,7 @@ import type { ComponentType }             from 'react'
 import type { PropsWithChildren }         from 'react'
 import type { IntlShape }                 from 'react-intl'
 
-import type { useReplies }                from './model/useReplies.js'
+import type { useReplies }                from './hook/hook.js'
 
 import { WithUser as BaseWithUser }       from '@atls/react-user'
 import { WithoutUser as BaseWithoutUser } from '@atls/react-user'

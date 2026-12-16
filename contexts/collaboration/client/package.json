@@ -4,6 +4,7 @@
   "license": "BSD-3-Clause",
   "type": "module",
   "exports": {
+    "./project/worksheet": "./src/project/widgets/worksheet/index.ts",
     "./discussion/chat": "./src/discussion/widgets/chat/index.ts",
     "./project/list": "./src/project/pages/list/index.ts",
     "./specialist/list": "./src/specialist/pages/list/index.ts",

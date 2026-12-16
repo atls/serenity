@@ -4,7 +4,7 @@ import React                                    from 'react'
 import { ProjectsDetailPage as ProjectsDetail } from './ProjectsDetailPage.js'
 import { Seo }                                  from './Seo.js'
 import { Track }                                from './Track.js'
-import { useDataProjects }                      from './useData.js'
+import { useDataProjects }                      from './hook/hook.js'
 
 const ProjectsDetailPage = () => {
   const router = useRouter()

@@ -16,7 +16,7 @@ import React                    from 'react'
 
 import { ThemeProvider }        from '@ui/theme'
 
-import { query }                from '../../api/useCategories.js'
+import { query }                from '../../hooks/categories.js'
 
 const { SearchFragment } = await import('../../fragment.js')
 

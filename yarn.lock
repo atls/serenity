@@ -4327,27 +4327,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fragments/ceilings-worksheet@npm:0.0.1, @fragments/ceilings-worksheet@workspace:fragments/ceilings-worksheet":
-  version: 0.0.0-use.local
-  resolution: "@fragments/ceilings-worksheet@workspace:fragments/ceilings-worksheet"
-  dependencies:
-    "@testing-library/dom": "npm:10.4.2"
-    "@testing-library/react": "npm:16.3.3"
-    "@testing/fragment-dom": "workspace:*"
-    "@types/react": "npm:19.3.3"
-    "@ui/button": "workspace:ui/button"
-    "@ui/divider": "workspace:ui/divider"
-    "@ui/input": "workspace:ui/input"
-    "@ui/layout": "workspace:ui/layout"
-    "@ui/select": "workspace:ui/select"
-    "@ui/text": "workspace:ui/text"
-    "@ui/theme": "workspace:*"
-    react: "npm:19.3.1"
-    react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-  languageName: unknown
-  linkType: soft
-
 "@fragments/choose-specialist-modal@workspace:*, @fragments/choose-specialist-modal@workspace:fragments/choose-specialist-modal":
   version: 0.0.0-use.local
   resolution: "@fragments/choose-specialist-modal@workspace:fragments/choose-specialist-modal"
@@ -4361,44 +4340,6 @@ __metadata:
     "@ui/text": "npm:0.3.1"
     "@ui/theme": "npm:0.0.5"
     react: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-  languageName: unknown
-  linkType: soft
-
-"@fragments/floors-worksheet@npm:0.0.1, @fragments/floors-worksheet@workspace:fragments/floors-worksheet":
-  version: 0.0.0-use.local
-  resolution: "@fragments/floors-worksheet@workspace:fragments/floors-worksheet"
-  dependencies:
-    "@testing/fragment-dom": "workspace:*"
-    "@types/react": "npm:19.3.3"
-    "@ui/button": "workspace:ui/button"
-    "@ui/divider": "workspace:ui/divider"
-    "@ui/input": "workspace:ui/input"
-    "@ui/layout": "workspace:ui/layout"
-    "@ui/text": "workspace:ui/text"
-    "@ui/theme": "workspace:*"
-    react: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-  languageName: unknown
-  linkType: soft
-
-"@fragments/home-building-worksheet@npm:0.0.1, @fragments/home-building-worksheet@workspace:fragments/home-building-worksheet":
-  version: 0.0.0-use.local
-  resolution: "@fragments/home-building-worksheet@workspace:fragments/home-building-worksheet"
-  dependencies:
-    "@testing-library/dom": "npm:10.4.2"
-    "@testing-library/react": "npm:16.3.3"
-    "@testing/fragment-dom": "workspace:*"
-    "@types/react": "npm:19.3.3"
-    "@ui/button": "workspace:ui/button"
-    "@ui/divider": "workspace:ui/divider"
-    "@ui/input": "workspace:ui/input"
-    "@ui/layout": "workspace:ui/layout"
-    "@ui/select": "workspace:ui/select"
-    "@ui/text": "workspace:ui/text"
-    "@ui/theme": "workspace:*"
-    react: "npm:19.3.1"
-    react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
   languageName: unknown
   linkType: soft
@@ -4433,39 +4374,6 @@ __metadata:
     "@ui/text": "workspace:ui/text"
     "@ui/theme": "workspace:*"
     react: "npm:19.3.1"
-  languageName: unknown
-  linkType: soft
-
-"@fragments/wallpapering-worksheet@npm:0.0.1, @fragments/wallpapering-worksheet@workspace:fragments/wallpapering-worksheet":
-  version: 0.0.0-use.local
-  resolution: "@fragments/wallpapering-worksheet@workspace:fragments/wallpapering-worksheet"
-  dependencies:
-    "@testing/fragment-dom": "workspace:*"
-    "@types/react": "npm:19.3.3"
-    "@ui/button": "workspace:ui/button"
-    "@ui/divider": "workspace:ui/divider"
-    "@ui/input": "workspace:ui/input"
-    "@ui/layout": "workspace:ui/layout"
-    "@ui/text": "workspace:ui/text"
-    "@ui/theme": "workspace:*"
-    react: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-  languageName: unknown
-  linkType: soft
-
-"@fragments/welding-worksheet@npm:0.0.1, @fragments/welding-worksheet@workspace:fragments/welding-worksheet":
-  version: 0.0.0-use.local
-  resolution: "@fragments/welding-worksheet@workspace:fragments/welding-worksheet"
-  dependencies:
-    "@testing/fragment-dom": "workspace:*"
-    "@types/react": "npm:19.3.3"
-    "@ui/button": "workspace:ui/button"
-    "@ui/divider": "workspace:ui/divider"
-    "@ui/layout": "workspace:ui/layout"
-    "@ui/text": "workspace:ui/text"
-    "@ui/theme": "workspace:*"
-    react: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
   languageName: unknown
   linkType: soft
 
@@ -8997,7 +8905,6 @@ __metadata:
   dependencies:
     "@atls-ui-parts/button": "npm:1.2.3"
     "@atls-ui-parts/input": "npm:2.0.0"
-    "@emotion/css": "npm:11.9.0"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@rc-component/select": "patch:@rc-component/select@npm%3A1.13.0#~/.yarn/patches/@rc-component-select-npm-1.13.0-2a65a2dd52.patch"
@@ -9012,7 +8919,6 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
   peerDependencies:
-    "@emotion/css": "*"
     "@emotion/react": "*"
     "@emotion/styled": "*"
   languageName: unknown
@@ -9127,19 +9033,19 @@ __metadata:
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
     "@serenity/api": "workspace:*"
+    "@serenity/ui": "workspace:*"
     "@testing/fragment-dom": "workspace:*"
     "@types/react": "npm:19.3.3"
     "@ui/avatar": "npm:0.0.1"
-    "@ui/button": "npm:0.3.1"
     "@ui/drawer": "npm:0.3.1"
     "@ui/dropdown": "npm:0.0.1"
-    "@ui/hamburger": "npm:0.0.1"
     "@ui/icons": "npm:0.1.1"
     "@ui/layout": "npm:0.0.5"
     "@ui/link": "npm:0.0.5"
     "@ui/navigation": "npm:0.0.1"
     "@ui/text": "npm:0.3.1"
     "@ui/theme": "npm:0.0.5"
+    "@vanilla-extract/css": "npm:1.21.3"
     graphql: "npm:16.14.2"
     react: "npm:19.3.1"
     react-intl: "npm:12.2.3"
@@ -9185,14 +9091,10 @@ __metadata:
   resolution: "@site/projects-detail-fragment@workspace:site/fragments/projects-detail"
   dependencies:
     "@apollo/client": "npm:4.3.9"
+    "@collaboration/client": "workspace:*"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
-    "@fragments/ceilings-worksheet": "npm:0.0.1"
-    "@fragments/floors-worksheet": "npm:0.0.1"
-    "@fragments/home-building-worksheet": "npm:0.0.1"
     "@fragments/project-short": "npm:0.0.1"
-    "@fragments/wallpapering-worksheet": "npm:0.0.1"
-    "@fragments/welding-worksheet": "npm:0.0.1"
     "@testing/fragment-dom": "workspace:*"
     "@types/react": "npm:19.3.3"
     "@ui/avatar": "npm:0.0.1"
@@ -9292,7 +9194,6 @@ __metadata:
     graphql: "npm:16.14.2"
     next: "npm:16.5.1"
     next-compose-plugins: "npm:2.2.1"
-    next-images: "npm:1.2.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"

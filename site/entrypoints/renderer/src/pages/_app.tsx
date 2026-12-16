@@ -1,3 +1,5 @@
+import '@ui/theme/styles'
+
 import type { ApolloClient }       from '@apollo/client'
 import type { ClientOptions }      from '@serenity/api/serenity/public/client'
 import type { AppContext }         from 'next/app'

@@ -1,4 +1,4 @@
-import type { useDataProjects } from './useData.js'
+import type { useDataProjects } from './hook/hook.js'
 
 import React                    from 'react'
 

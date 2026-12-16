@@ -16,7 +16,7 @@ import { renderHook }             from '@testing-library/react'
 import { waitFor }                from '@testing-library/react'
 import React                      from 'react'
 
-import { useReplies }             from '../../useReplies.js'
+import { useReplies }             from '../../../hook/hook.js'
 
 it('refreshes the active profile, discussions, replies and project after accepting an offer', async (t) => {
   const requests: Array<string> = []

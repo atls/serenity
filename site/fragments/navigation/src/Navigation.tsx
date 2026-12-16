@@ -8,20 +8,20 @@ import { WithoutUser as BaseWithoutUser } from '@atls/react-user'
 import React                              from 'react'
 
 import { Chat }                           from '@collaboration/client/discussion/chat'
-import { Button }                         from '@ui/button'
+import { Mark }                           from '@serenity/ui/brand'
+import { Button }                         from '@serenity/ui/button'
 import { DrawerProvider }                 from '@ui/drawer'
-import { Hamburger }                      from '@ui/hamburger'
 import { ArrowDownIcon }                  from '@ui/icons'
-import { LogoIcon }                       from '@ui/icons'
 import { Layout }                         from '@ui/layout'
 import { Row }                            from '@ui/layout'
-import { NavLink as BaseNavLink }         from '@ui/link'
 import { NextLink as Link }               from '@ui/link'
 import { NextNavLink as NavLink }         from '@ui/link'
 import { Navigation as UINavigation }     from '@ui/navigation'
 
 import { Drawer }                         from './Drawer.js'
 import { Profile }                        from './Profile.js'
+import { bars }                           from './styles.css.js'
+import { square }                         from './styles.css.js'
 import messages                           from './messages.js'
 
 const WithUser = BaseWithUser as ComponentType<PropsWithChildren>
@@ -50,7 +50,7 @@ export const Navigation = ({
       <Layout flexBasis={32} />
       <Layout alignItems='center'>
         <Link href='/' fontSize='2px'>
-          <LogoIcon width={52} height={20} />
+          <Mark />
         </Link>
       </Layout>
       <Layout flexGrow={1}>
@@ -58,16 +58,15 @@ export const Navigation = ({
           <Layout flexBasis={68} />
           <Layout alignItems='center'>
             <Button
-              color={visibleCatalog ? 'whiteBlack' : 'chicago'}
-              fontWeight='bold'
-              borderRadius={20}
+              selected={visibleCatalog}
+              aria-expanded={visibleCatalog}
+              trailingAddon={<ArrowDownIcon color='currentColor' />}
               onClick={() => {
                 if (visibleCatalog) closeCatalog()
                 else openCatalog()
               }}
             >
               {intl.formatMessage(messages.catalog)}
-              <ArrowDownIcon color={visibleCatalog ? '#000000' : '#FFFFFF'} />
             </Button>
           </Layout>
           <Layout flexBasis={32} />
@@ -95,14 +94,27 @@ export const Navigation = ({
           />
         </WithUser>
       </Layout>
-      <Layout>
+      <Layout alignItems='center'>
         <WithoutUser>
-          <BaseNavLink onClick={onLogin}>{intl.formatMessage(messages.login)}</BaseNavLink>
+          <Button selected onClick={onLogin}>
+            {intl.formatMessage(messages.login)}
+          </Button>
         </WithoutUser>
       </Layout>
       <Layout flexBasis={[24, 32, 32]} />
-      <Layout display={['flex', 'none']}>
-        <Hamburger active={visibleMenu} onOpen={openMenu} onClose={closeMenu} />
+      <Layout display={['flex', 'none']} alignItems='center'>
+        <Button
+          selected
+          shape={square}
+          aria-expanded={visibleMenu}
+          aria-label={intl.formatMessage({
+            id: '@site/navigation-fragment.menu',
+            defaultMessage: 'Меню',
+          })}
+          onClick={visibleMenu ? closeMenu : openMenu}
+        >
+          <span aria-hidden='true' className={bars} />
+        </Button>
       </Layout>
     </UINavigation>
     <Drawer

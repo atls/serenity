@@ -10,7 +10,7 @@ import React                        from 'react'
 import { ProjectRepliesDocument }   from '@serenity/api/serenity/public'
 
 import { ProjectReply }             from './view.js'
-import { useReplies }               from './model/useReplies.js'
+import { useReplies }               from './hook/hook.js'
 
 const TRAEFIK_LOCAL_PORTS = ['18880', '18443']
 

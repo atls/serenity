@@ -11,7 +11,7 @@ import React              from 'react'
 import { ThemeProvider }  from '@ui/theme'
 
 import { CategoryFilter } from '../../index.js'
-import { query }          from '../../api/useCategoryGroups.js'
+import { query }          from '../../hook/hook.js'
 
 it('reports the selected category id after loading the group', async (t) => {
   const selectCategory = t.mock.fn()

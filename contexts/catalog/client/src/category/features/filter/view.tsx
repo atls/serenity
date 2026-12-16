@@ -8,7 +8,7 @@ import { Layout }            from '@ui/layout'
 import { Row }               from '@ui/layout'
 import { Text }              from '@ui/text'
 
-import { useCategoryGroups } from './api/useCategoryGroups.js'
+import { useCategoryGroups } from './hook/hook.js'
 
 interface FiltersProps {
   check?: boolean

@@ -8,7 +8,7 @@ import { Row }            from '@ui/layout'
 import { useChat }        from '@ui/chat'
 
 import { Specialists }    from './view.js'
-import { useResults }     from './api/useResults.js'
+import { useResults }     from './hook/hook.js'
 
 interface Props {
   activeCategory: string

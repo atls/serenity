@@ -9,8 +9,8 @@ import { Column }              from '@ui/layout'
 import { Layout }              from '@ui/layout'
 import { Text }                from '@ui/text'
 
-import { useCategories }       from './api/useCategories.js'
-import { useSpecialistSearch } from './model/useSpecialistSearch.js'
+import { useCategories }       from './hooks/categories.js'
+import { useSpecialistSearch } from './hooks/specialist-search.js'
 import messages                from '../../locales/search.js'
 
 export function SearchFragment() {
@@ -18,12 +18,12 @@ export function SearchFragment() {
   const data = useCategories()
   const { selectCategory, submitQuery } = useSpecialistSearch()
   return (
-    <Box justifyContent='center' bg='stardust' height='calc(100vh - 56px)'>
+    <Box data-serenity-surface='' justifyContent='center' minHeight='calc(100vh - 56px)'>
       <Layout maxWidth={1200} px={[20, 20, 40]} boxSizing='border-box' width='100%'>
         <Column justifyContent='center'>
           <Layout maxWidth={760}>
             <Text
-              color='white'
+              color='title'
               fontSize={['massive', 'massive', 'biggest']}
               fontWeight='bold'
               lineHeight='extra'

@@ -44,7 +44,6 @@
     "graphql": "16.14.2",
     "next": "16.5.1",
     "next-compose-plugins": "2.2.1",
-    "next-images": "1.2.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-intl": "12.2.3",

@@ -5,7 +5,7 @@ import { useDrawer }     from '@ui/drawer'
 import { useWindowSize } from '@ui/utils'
 
 import { Desktop }       from './Desktop.js'
-import { useData }       from './useData.js'
+import { useData }       from './hook/hook.js'
 
 const CatalogFragment = () => {
   const { visible } = useDrawer('catalog')

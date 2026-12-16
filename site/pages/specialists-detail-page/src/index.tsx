@@ -3,7 +3,7 @@ import React                                          from 'react'
 
 import { Seo }                                        from './Seo.js'
 import { SpecialistsDetailPage as SpecialistsDetail } from './SpecialistsDetailPage.js'
-import { useData }                                    from './useData.js'
+import { useData }                                    from './hook/hook.js'
 
 const SpecialistsDetailPage = () => {
   const router = useRouter()

@@ -1,5 +1,6 @@
 import React         from 'react'
 
+import { Worksheet } from '@collaboration/client/project/worksheet'
 import { Carousel }  from '@ui/carousel'
 import { Divider }   from '@ui/divider'
 import { Image }     from '@ui/image'
@@ -8,7 +9,6 @@ import { Layout }    from '@ui/layout'
 import { Text }      from '@ui/text'
 import ProjectsShort from '@fragments/project-short'
 
-import Worksheet     from './worksheet/index.js'
 import messages      from './messages.js'
 
 type ProjectsDetailProps = React.ComponentProps<typeof ProjectsShort> & {
