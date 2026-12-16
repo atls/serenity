@@ -37,7 +37,7 @@
     "@site/specialists-detail-page": "0.0.1",
     "@ui/chat": "workspace:ui/chat",
     "@ui/page-metadata": "workspace:*",
-    "@ui/theme": "workspace:ui/theme",
+    "@ui/theme": "workspace:*",
     "@vanilla-extract/next-plugin": "2.5.2",
     "events": "3.3.0",
     "express": "4.17.2",

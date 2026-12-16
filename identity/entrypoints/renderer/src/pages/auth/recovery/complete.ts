@@ -1,1 +1,1 @@
-export { default } from '@identity/recovery-complete-page'
+export { default } from '@identity/client/account/recovery/complete'
