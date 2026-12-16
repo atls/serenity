@@ -186,6 +186,7 @@ export const ProjectReply = ({
                   replies.map((reply) => (
                     <Box
                       key={reply.id}
+                      id={`reply-${reply.id}`}
                       my='7px'
                       width='100%'
                       border='black'
