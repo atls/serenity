@@ -56,9 +56,13 @@ it('creates a project and its first reply over gRPC', async (t) => {
     await run(join(bindir, 'createdb'), ['-h', socket, '-U', user, database])
     const { ServiceModule } = await import('../../src/module.js')
     const { OrderAccess, PermissionSynchronizer } = await import('@collaboration/application')
+    const { catalogClient } = await import('../../src/infrastructure/catalog.js')
+    const categoryId = randomUUID()
     const { SEARCH_EVENTS_CLIENT, PersistenceModule } = await import('@collaboration/persistence')
     await PersistenceModule.migrate()
     const testing = await Test.createTestingModule({ imports: [ServiceModule] })
+      .overrideProvider(catalogClient)
+      .useValue({ getService: () => ({ getCategories: () => of({ rows: [{ id: categoryId }] }) }) })
       .overrideProvider(PermissionSynchronizer)
       .useValue({ orderChanged: async () => true })
       .overrideProvider(OrderAccess)
@@ -87,19 +91,37 @@ it('creates a project and its first reply over gRPC', async (t) => {
       const client: ClientGrpc = proxy
       type Service = collaboration.CollaborationService
       const service = client.getService<
-        Pick<Service, 'addProjectReply' | 'createProject' | 'publishProject'> & {
+        Pick<
+          Service,
+          'addProjectReply' | 'createProject' | 'publishProject' | 'updateSpecialist'
+        > & {
           getReplies: (
             request: collaboration.GetRepliesRequest,
             metadata?: grpc.Metadata
           ) => ReturnType<Service['getReplies']>
         }
       >('CollaborationService')
+      const specialistId = randomUUID()
+      const details = { id: specialistId, formOfWork: 'person', mainSpecialisation: [categoryId] }
+      const invalid = await firstValueFrom(
+        service
+          .updateSpecialist({ ...details, additionalSpecialisation: [randomUUID()] })
+          .pipe(timeout(5000))
+      )
+      assert.equal(invalid.errors?.additionalSpecialisation, 'Choose valid categories')
+      assert.equal(invalid.result, undefined)
+      const missing = await firstValueFrom(
+        service.updateSpecialist({ ...details, formOfWork: 'company' }).pipe(timeout(5000))
+      )
+      assert.equal(missing.errors?.formOfWork, 'Enter company name and team size')
+      const updated = await firstValueFrom(service.updateSpecialist(details).pipe(timeout(5000)))
+      assert.deepEqual(updated.result?.specialisation?.main, [categoryId])
       const customerId = randomUUID()
       const { result: project } = await firstValueFrom(
         service
           .createProject({
             customerId,
-            categoryId: randomUUID(),
+            categoryId,
             name: 'Repair',
             description: 'Repair',
             photos: [],
@@ -120,7 +142,7 @@ it('creates a project and its first reply over gRPC', async (t) => {
         service
           .addProjectReply({
             projectId: project.id,
-            specialistId: randomUUID(),
+            specialistId,
             message: 'Available',
           })
           .pipe(timeout(5000))

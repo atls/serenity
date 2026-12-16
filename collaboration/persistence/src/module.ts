@@ -30,7 +30,7 @@ import { projectIdSchema }             from './entities/ProjectId.js'
 import { replySchema }                 from './entities/Reply.js'
 import { reviewSchema }                from './entities/Review.js'
 import { specialisationSchema }        from './entities/Specialisation.js'
-import { specialistSchema }            from './entities/Specialist.js'
+import { specialistSchema }            from './entities/specialist.js'
 
 const busUrl =
   process.env.BUS_URL || 'amqp://local:password@rabbitmq:5672/?heartbeat=30&frameMax=8192'

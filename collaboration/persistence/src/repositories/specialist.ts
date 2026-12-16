@@ -4,6 +4,9 @@ import { MikroORM }                from '@mikro-orm/core'
 import { Inject }                  from '@nestjs/common'
 import { Injectable }              from '@nestjs/common'
 
+import { Company }                 from '@collaboration/domain'
+import { FormOfWork }              from '@collaboration/domain'
+import { PrivatePerson }           from '@collaboration/domain'
 import { Specialist as Aggregate } from '@collaboration/domain'
 
 import { Specialist }              from '../entities/index.js'
@@ -15,6 +18,12 @@ export class SpecialistRepository {
     @Inject(MikroORM) private readonly orm: MikroORM<PostgreSqlDriver>,
     @Inject(DomainEventPublisher) private readonly publisher: DomainEventPublisher
   ) {}
+
+  async find(ids?: Array<string>, offset?: number, limit?: number) {
+    return this.orm.em
+      .fork()
+      .find(Specialist, ids?.length ? { id: { $in: ids } } : {}, { offset, limit })
+  }
 
   async getById(id: string): Promise<Aggregate> {
     const em = this.orm.em.fork({ keepTransactionContext: true })
@@ -52,13 +61,18 @@ export class SpecialistRepository {
   }
 
   private toAggregate(row: Specialist): Aggregate {
+    const { formOfWork, name, numberOfEmployees } = row.interaction
+    const interaction =
+      formOfWork === FormOfWork.company && name != null && numberOfEmployees != null
+        ? new Company(name, numberOfEmployees)
+        : new PrivatePerson()
     return Object.assign(new Aggregate(row.id), {
       version: row.version,
       description: row.description,
       rating: row.rating,
       reviewCount: row.reviewCount,
       completedProjects: row.completedProjects,
-      _interaction: row.interaction,
+      interaction,
       specialisation: row.specialisation,
       account: row.account,
     })

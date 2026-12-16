@@ -20,6 +20,7 @@
     "@portfolio/persistence": "workspace:0.0.0",
     "@protos/common": "workspace:^",
     "@protos/files": "workspace:^",
+    "@protos/identity": "workspace:^",
     "@protos/portfolio": "workspace:0.0.0",
     "@serenity/error-reporting": "workspace:*",
     "class-transformer": "0.5.1",
@@ -29,6 +30,7 @@
   },
   "devDependencies": {
     "@nestjs/testing": "12.7.1",
+    "@protos/interfaces": "workspace:^",
     "@types/node": "12.12.14",
     "typescript": "5.9.3"
   }

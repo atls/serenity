@@ -1,53 +1,60 @@
-import { Module }                         from '@nestjs/common'
-import { APP_FILTER }                     from '@nestjs/core'
-import { ClientsModule }                  from '@nestjs/microservices'
+import { Module }                          from '@nestjs/common'
+import { APP_FILTER }                      from '@nestjs/core'
+import { ClientsModule }                   from '@nestjs/microservices'
 
-import { Images }                         from '@collaboration/application'
-import { OrderAccess }                    from '@collaboration/application'
-import { PermissionSynchronizer }         from '@collaboration/application'
-import { Roles }                          from '@collaboration/application'
-import { Relations }                      from '@collaboration/application'
-import { Snapshots }                      from '@collaboration/application'
-import { SpecialistReviewCreatedHandler } from '@collaboration/application'
-import { ProjectReplyCountHandler }       from '@collaboration/application'
-import { RecalculateRatingHandler }       from '@collaboration/application'
-import { ReadSpecialists }                from '@collaboration/application'
-import { ReadCustomers }                  from '@collaboration/application'
-import { ManageSpecialists }              from '@collaboration/application'
-import { CustomerOrders }                 from '@collaboration/application'
-import { ReadProjects }                   from '@collaboration/application'
-import { ManageProjects }                 from '@collaboration/application'
-import { ReadReplies }                    from '@collaboration/application'
-import { SubmitReply }                    from '@collaboration/application'
-import { ReplySelection }                 from '@collaboration/application'
-import { ReplyMessages }                  from '@collaboration/application'
-import { ReadReviews }                    from '@collaboration/application'
-import { DirectMessages }                 from '@collaboration/application'
-import { ReadDiscussions }                from '@collaboration/application'
-import { ProjectNumbers }                 from '@collaboration/application'
-import { KetoRelations }                  from '@collaboration/permissions'
-import { ProfileRoles }                   from '@collaboration/permissions'
-import { PostgresSnapshot }               from '@collaboration/permissions'
-import { PersistenceModule }              from '@collaboration/persistence'
-import { ImageOwnership }                 from '@protos/files/images'
-import { ImageOwnershipModule }           from '@protos/files/images'
-import { identityClient }                 from '@collaboration/permissions'
-import { clientOptions }                  from '@protos/identity'
+import { Images }                          from '@collaboration/application'
+import { OrderAccess }                     from '@collaboration/application'
+import { PermissionSynchronizer }          from '@collaboration/application'
+import { Roles }                           from '@collaboration/application'
+import { Relations }                       from '@collaboration/application'
+import { Snapshots }                       from '@collaboration/application'
+import { SpecialistReviewCreatedHandler }  from '@collaboration/application'
+import { ProjectReplyCountHandler }        from '@collaboration/application'
+import { RecalculateRatingHandler }        from '@collaboration/application'
+import { ReadSpecialists }                 from '@collaboration/application'
+import { ReadCustomers }                   from '@collaboration/application'
+import { ManageSpecialists }               from '@collaboration/application'
+import { CustomerOrders }                  from '@collaboration/application'
+import { ReadProjects }                    from '@collaboration/application'
+import { ManageProjects }                  from '@collaboration/application'
+import { ReadReplies }                     from '@collaboration/application'
+import { SubmitReply }                     from '@collaboration/application'
+import { ReplySelection }                  from '@collaboration/application'
+import { ReplyMessages }                   from '@collaboration/application'
+import { ReadReviews }                     from '@collaboration/application'
+import { DirectMessages }                  from '@collaboration/application'
+import { ReadDiscussions }                 from '@collaboration/application'
+import { ProjectNumbers }                  from '@collaboration/application'
+import { KetoRelations }                   from '@collaboration/permissions'
+import { ProfileRoles }                    from '@collaboration/permissions'
+import { PostgresSnapshot }                from '@collaboration/permissions'
+import { SpecialistRepository }            from '@collaboration/persistence'
+import { PersistenceModule }               from '@collaboration/persistence'
+import { ImageOwnership }                  from '@protos/files/images'
+import { ImageOwnershipModule }            from '@protos/files/images'
+import { identityClient }                  from '@collaboration/permissions'
+import { clientOptions as catalogOptions } from '@protos/catalog'
+import { clientOptions }                   from '@protos/identity'
 
-import { CustomerController }             from './controllers/index.js'
-import { DiscussionController }           from './controllers/index.js'
-import { ProjectController }              from './controllers/index.js'
-import { ReplyController }                from './controllers/index.js'
-import { ReviewController }               from './controllers/index.js'
-import { SpecialistController }           from './controllers/index.js'
-import { AccessDeniedFilter }             from './filters/access-denied.js'
-import { PermissionSchedule }             from './permissions/schedule.js'
+import { CustomerController }              from './controllers/index.js'
+import { DiscussionController }            from './controllers/index.js'
+import { ProjectController }               from './controllers/index.js'
+import { ReplyController }                 from './controllers/index.js'
+import { ReviewController }                from './controllers/index.js'
+import { SpecialistController }            from './controllers/index.js'
+import { AccessDeniedFilter }              from './filters/access-denied.js'
+import { CategoryLookup }                  from './infrastructure/catalog.js'
+import { PermissionSchedule }              from './permissions/schedule.js'
+import { catalogClient }                   from './infrastructure/catalog.js'
 
 @Module({
   imports: [
     ImageOwnershipModule,
     PersistenceModule,
-    ClientsModule.register([{ name: identityClient, ...clientOptions }]),
+    ClientsModule.register([
+      { name: catalogClient, ...catalogOptions },
+      { name: identityClient, ...clientOptions },
+    ]),
   ],
   providers: [
     { provide: Images, useExisting: ImageOwnership },
@@ -69,9 +76,22 @@ import { PermissionSchedule }             from './permissions/schedule.js'
     SpecialistReviewCreatedHandler,
     ProjectReplyCountHandler,
     RecalculateRatingHandler,
-    ReadSpecialists,
+    {
+      provide: ReadSpecialists,
+      inject: [SpecialistRepository],
+      useFactory: (profiles: SpecialistRepository) => new ReadSpecialists(profiles),
+    },
     ReadCustomers,
-    ManageSpecialists,
+    CategoryLookup,
+    {
+      provide: ManageSpecialists,
+      inject: [OrderAccess, CategoryLookup, SpecialistRepository],
+      useFactory: (
+        access: OrderAccess,
+        categories: CategoryLookup,
+        specialists: SpecialistRepository
+      ) => new ManageSpecialists(access, categories, specialists),
+    },
     CustomerOrders,
     ReadProjects,
     ManageProjects,

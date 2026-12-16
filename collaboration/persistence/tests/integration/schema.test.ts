@@ -19,7 +19,7 @@ import { Project }                 from '../../src/entities/Project.js'
 import { ProjectId }               from '../../src/entities/ProjectId.js'
 import { Reply }                   from '../../src/entities/Reply.js'
 import { Review }                  from '../../src/entities/Review.js'
-import { Specialist }              from '../../src/entities/Specialist.js'
+import { Specialist }              from '../../src/entities/specialist.js'
 import { Migration20261209000005 } from '../../src/migrations/Migration20261209000005.js'
 import { accountSchema }           from '../../src/entities/Account.js'
 import { addressSchema }           from '../../src/entities/Address.js'
@@ -33,7 +33,7 @@ import { projectIdSchema }         from '../../src/entities/ProjectId.js'
 import { replySchema }             from '../../src/entities/Reply.js'
 import { reviewSchema }            from '../../src/entities/Review.js'
 import { specialisationSchema }    from '../../src/entities/Specialisation.js'
-import { specialistSchema }        from '../../src/entities/Specialist.js'
+import { specialistSchema }        from '../../src/entities/specialist.js'
 
 const run = promisify(execFile)
 

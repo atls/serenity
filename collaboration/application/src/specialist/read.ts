@@ -1,25 +1,14 @@
-import { MikroORM }   from '@mikro-orm/core'
-import { Inject }     from '@nestjs/common'
-import { Injectable } from '@nestjs/common'
+import type { Profiles } from '../ports/profiles.js'
 
-import { Specialist } from '@collaboration/persistence'
-
-@Injectable()
 export class ReadSpecialists {
-  constructor(@Inject(MikroORM) private readonly orm: MikroORM) {}
+  constructor(private readonly profiles: Profiles) {}
 
   async findAll(
     pager?: { offset?: number; take?: number } | null,
     filters?: { id?: Array<string> }
   ) {
-    const records = await this.orm.em
-      .fork()
-      .find(
-        Specialist,
-        { ...(filters?.id?.length ? { id: { $in: filters.id } } : {}) },
-        { ...(pager ? { offset: pager.offset || 0, limit: (pager.take || 25) + 1 } : {}) }
-      )
-    const rows = records
-    return { rows, pageInfo: { hasNext: pager ? rows.length > (pager.take || 25) : false } }
+    const take = pager?.take || 25
+    const rows = await this.profiles.find(filters?.id, pager?.offset, pager ? take + 1 : undefined)
+    return { rows, pageInfo: { hasNext: Boolean(pager && rows.length > take) } }
   }
 }
