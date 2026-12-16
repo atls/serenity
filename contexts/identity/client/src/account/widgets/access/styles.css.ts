@@ -4,7 +4,6 @@ import { color } from '@ui/theme/tokens'
 
 export const screen = style({
   minHeight: '100vh',
-  display: 'grid',
   gridTemplateRows: 'auto 1fr',
   gap: 32,
   background: color.surface.account,
@@ -13,7 +12,6 @@ export const screen = style({
 })
 export const logo = style({ justifySelf: 'center', textDecoration: 'none' })
 export const content = style({
-  display: 'grid',
   gap: 32,
   justifyItems: 'center',
   alignSelf: 'start',

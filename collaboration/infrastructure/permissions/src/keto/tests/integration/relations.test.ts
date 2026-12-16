@@ -1,4 +1,4 @@
-import type { Relation } from '@collaboration/application'
+import type { Relation } from '@collaboration/application/permissions/ports'
 
 import assert            from 'node:assert/strict'
 import { it }            from 'node:test'

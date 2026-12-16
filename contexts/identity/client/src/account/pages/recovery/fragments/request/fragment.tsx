@@ -7,6 +7,8 @@ import React               from 'react'
 
 import { Button }          from '@serenity/ui/button'
 import { Input }           from '@serenity/ui/input'
+import { Paragraph }       from '@serenity/ui/text'
+import { Title }           from '@serenity/ui/text'
 
 import { AccessLayout }    from '../../../../widgets/access/index.js'
 import { fields }          from '../../../../widgets/access/index.js'
@@ -30,15 +32,19 @@ export const Request = () => {
               if (email && !submitting) onSubmit({ method: 'link' })
             }}
           >
-            <h1 className={heading}>{intl.formatMessage(messages.resetPassword)}</h1>
+            <Title className={heading}>{intl.formatMessage(messages.resetPassword)}</Title>
             {state === 'invalid' && (
-              <p role='alert'>Ссылка недействительна или устарела. Запросите новую.</p>
+              <Paragraph role='alert'>
+                Ссылка недействительна или устарела. Запросите новую.
+              </Paragraph>
             )}
             {state === 'error' && (
-              <p role='alert'>Не удалось запросить письмо. Повторите попытку.</p>
+              <Paragraph role='alert'>Не удалось запросить письмо. Повторите попытку.</Paragraph>
             )}
             {state === 'sent' && (
-              <p role='status'>Если адрес зарегистрирован, на него придёт письмо со ссылкой.</p>
+              <Paragraph role='status'>
+                Если адрес зарегистрирован, на него придёт письмо со ссылкой.
+              </Paragraph>
             )}
             <FlowNode name='email'>
               {({ attributes }, value, onChange) => (
@@ -54,7 +60,7 @@ export const Request = () => {
               )}
             </FlowNode>
             {email?.messages.some((notice) => notice.type === 'error') && (
-              <div role='alert'>Проверьте адрес почты</div>
+              <Paragraph role='alert'>Проверьте адрес почты</Paragraph>
             )}
             <Button type='submit' disabled={!email || submitting} fullWidth>
               {intl.formatMessage(messages.sendMail)}

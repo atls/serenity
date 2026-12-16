@@ -2,7 +2,7 @@ import { Inject }      from '@nestjs/common'
 import { Controller }  from '@nestjs/common'
 import { GrpcMethod }  from '@nestjs/microservices'
 
-import { ReadReviews } from '@collaboration/application'
+import { ReadReviews } from '@collaboration/application/review'
 
 @Controller()
 export class ReviewController {

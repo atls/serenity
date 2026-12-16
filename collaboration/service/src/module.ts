@@ -2,31 +2,35 @@ import { Module }                         from '@nestjs/common'
 import { APP_FILTER }                     from '@nestjs/core'
 import { ClientsModule }                  from '@nestjs/microservices'
 
-import { OrderAccess }                    from '@collaboration/application'
-import { PermissionSynchronizer }         from '@collaboration/application'
-import { Roles }                          from '@collaboration/application'
-import { Relations }                      from '@collaboration/application'
-import { Snapshots }                      from '@collaboration/application'
-import { SpecialistReviewCreatedHandler } from '@collaboration/application'
-import { ProjectReplyCountHandler }       from '@collaboration/application'
-import { RecalculateRatingHandler }       from '@collaboration/application'
-import { ReadSpecialists }                from '@collaboration/application'
-import { ReadCustomers }                  from '@collaboration/application'
-import { ManageSpecialists }              from '@collaboration/application'
-import { CustomerOrders }                 from '@collaboration/application'
-import { ReadProjects }                   from '@collaboration/application'
-import { ManageProjects }                 from '@collaboration/application'
-import { ReadReplies }                    from '@collaboration/application'
-import { SubmitReply }                    from '@collaboration/application'
-import { ReplySelection }                 from '@collaboration/application'
-import { ReplyMessages }                  from '@collaboration/application'
-import { ReadReviews }                    from '@collaboration/application'
-import { DirectMessages }                 from '@collaboration/application'
-import { ReadDiscussions }                from '@collaboration/application'
-import { ProjectNumbers }                 from '@collaboration/application'
+import { ReadCustomers }                  from '@collaboration/application/customer'
+import { DirectMessages }                 from '@collaboration/application/discussion'
+import { ReadDiscussions }                from '@collaboration/application/discussion'
+import { OrderAccess }                    from '@collaboration/application/permissions'
+import { PermissionSynchronizer }         from '@collaboration/application/permissions'
+import { Roles }                          from '@collaboration/application/permissions/ports'
+import { Relations }                      from '@collaboration/application/permissions/ports'
+import { Snapshots }                      from '@collaboration/application/permissions/ports'
+import { ProjectReplyCountHandler }       from '@collaboration/application/project'
+import { ProjectLifecycle }               from '@collaboration/application/project'
+import { ReadProjects }                   from '@collaboration/application/project'
+import { EditProjects }                   from '@collaboration/application/project'
+import { SelectSpecialist }               from '@collaboration/application/project'
+import { ReadReplies }                    from '@collaboration/application/reply'
+import { SubmitReply }                    from '@collaboration/application/reply'
+import { ReplySelection }                 from '@collaboration/application/reply'
+import { ReplyMessages }                  from '@collaboration/application/reply'
+import { ReadReviews }                    from '@collaboration/application/review'
+import { SpecialistReviewCreatedHandler } from '@collaboration/application/specialist'
+import { RecalculateRatingHandler }       from '@collaboration/application/specialist'
+import { ReadSpecialists }                from '@collaboration/application/specialist'
+import { ManageSpecialists }              from '@collaboration/application/specialist'
 import { KetoRelations }                  from '@collaboration/permissions'
 import { ProfileRoles }                   from '@collaboration/permissions'
 import { PostgresSnapshot }               from '@collaboration/permissions'
+import { ProjectRepository }              from '@collaboration/persistence'
+import { CustomerRepository }             from '@collaboration/persistence'
+import { ReplyRepository }                from '@collaboration/persistence'
+import { ReviewRepository }               from '@collaboration/persistence'
 import { PersistenceModule }              from '@collaboration/persistence'
 import { identityClient }                 from '@collaboration/permissions'
 import { clientOptions }                  from '@protos/identity'
@@ -67,9 +71,42 @@ import { PermissionSchedule }             from './permissions/schedule.js'
     ReadSpecialists,
     ReadCustomers,
     ManageSpecialists,
-    CustomerOrders,
+    {
+      provide: ProjectLifecycle,
+      inject: [
+        OrderAccess,
+        PermissionSynchronizer,
+        CustomerRepository,
+        ProjectRepository,
+        ReplyRepository,
+        ReviewRepository,
+      ],
+      useFactory: (
+        access: OrderAccess,
+        permissions: PermissionSynchronizer,
+        customers: CustomerRepository,
+        projects: ProjectRepository,
+        replies: ReplyRepository,
+        reviews: ReviewRepository
+      ) => new ProjectLifecycle(access, permissions, customers, projects, replies, reviews),
+    },
     ReadProjects,
-    ManageProjects,
+    {
+      provide: EditProjects,
+      inject: [OrderAccess, ProjectRepository],
+      useFactory: (access: OrderAccess, projects: ProjectRepository) =>
+        new EditProjects(access, projects),
+    },
+    {
+      provide: SelectSpecialist,
+      inject: [OrderAccess, PermissionSynchronizer, ProjectRepository, ReplyRepository],
+      useFactory: (
+        access: OrderAccess,
+        permissions: PermissionSynchronizer,
+        projects: ProjectRepository,
+        replies: ReplyRepository
+      ) => new SelectSpecialist(access, permissions, projects, replies),
+    },
     ReadReplies,
     SubmitReply,
     ReplyMessages,
@@ -77,7 +114,6 @@ import { PermissionSchedule }             from './permissions/schedule.js'
     ReadReviews,
     DirectMessages,
     ReadDiscussions,
-    ProjectNumbers,
   ],
 
   controllers: [

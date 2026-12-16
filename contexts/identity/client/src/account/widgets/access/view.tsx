@@ -3,14 +3,17 @@ import type { ReactNode } from 'react'
 import React              from 'react'
 
 import { Signature }      from '@serenity/ui/brand'
+import { Main }           from '@serenity/ui/layout'
+import { Grid }           from '@serenity/ui/layout'
+import { Link }           from '@serenity/ui/link'
 
 import * as styles        from './styles.css.js'
 
 export const AccessLayout = ({ children }: { children: ReactNode }) => (
-  <main className={styles.screen}>
-    <a href='/auth/login' className={styles.logo}>
+  <Main display='grid' className={styles.screen}>
+    <Link href='/auth/login' className={styles.logo}>
       <Signature />
-    </a>
-    <div className={styles.content}>{children}</div>
-  </main>
+    </Link>
+    <Grid className={styles.content}>{children}</Grid>
+  </Main>
 )

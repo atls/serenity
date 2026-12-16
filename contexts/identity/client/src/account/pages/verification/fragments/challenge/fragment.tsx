@@ -7,6 +7,13 @@ import React           from 'react'
 import { Signature }   from '@serenity/ui/brand'
 import { Button }      from '@serenity/ui/button'
 import { Input }       from '@serenity/ui/input'
+import { Box }         from '@serenity/ui/layout'
+import { Header }      from '@serenity/ui/layout'
+import { Main }        from '@serenity/ui/layout'
+import { Section }     from '@serenity/ui/layout'
+import { Link }        from '@serenity/ui/link'
+import { Paragraph }   from '@serenity/ui/text'
+import { Title }       from '@serenity/ui/text'
 import { ThemeSwitch } from '@serenity/ui/theme-switch'
 
 import * as styles     from './styles.css.js'
@@ -19,20 +26,29 @@ export function Challenge() {
   const error = flow?.ui.messages?.some((message) => message.type === 'error')
   const sent = flow?.state === 'sent_email'
   return (
-    <main className={styles.page} data-serenity-surface>
-      <header className={styles.header}>
+    <Main display='grid' className={styles.page} data-serenity-surface>
+      <Header className={styles.header}>
         <Signature />
-        <div className={styles.theme}>
+        <Box className={styles.theme}>
           <ThemeSwitch />
-        </div>
-      </header>
-      <section className={styles.card}>
-        <h1 className={styles.title}>{verified ? 'Почта подтверждена' : 'Подтвердите почту'}</h1>
-        {loading && <p role='status'>Проверяем ссылку…</p>}
+        </Box>
+      </Header>
+      <Section display='block' className={styles.card}>
+        <Title className={styles.title}>
+          {verified ? 'Почта подтверждена' : 'Подтвердите почту'}
+        </Title>
+        {loading && (
+          <Paragraph className={styles.notice} role='status'>
+            Проверяем ссылку…
+          </Paragraph>
+        )}
         {verified && (
-          <p role='status'>
-            Адрес подтверждён. <a href='/profile/settings'>Перейти в настройки</a>
-          </p>
+          <Paragraph className={styles.notice} role='status'>
+            Адрес подтверждён.{' '}
+            <Link className={styles.action} href='/profile/settings'>
+              Перейти в настройки
+            </Link>
+          </Paragraph>
         )}
         {!loading && !verified && (
           <form
@@ -42,11 +58,19 @@ export function Challenge() {
               if (!submitting && flow && email) onSubmit({ method: 'link' })
             }}
           >
-            {error && <p role='alert'>Ссылка недействительна или устарела. Запросите новую.</p>}
+            {error && (
+              <Paragraph className={styles.notice} role='alert'>
+                Ссылка недействительна или устарела. Запросите новую.
+              </Paragraph>
+            )}
             {sent ? (
-              <p role='status'>Проверьте почту и перейдите по ссылке в письме.</p>
+              <Paragraph className={styles.notice} role='status'>
+                Проверьте почту и перейдите по ссылке в письме.
+              </Paragraph>
             ) : (
-              <p>Если письмо не пришло, укажите адрес ещё раз.</p>
+              <Paragraph className={styles.notice}>
+                Если письмо не пришло, укажите адрес ещё раз.
+              </Paragraph>
             )}
             <FlowNode name='email'>
               {({ attributes }, value, change) => (
@@ -64,15 +88,19 @@ export function Challenge() {
               )}
             </FlowNode>
             {email?.messages.some((notice) => notice.type === 'error') && (
-              <div role='alert'>Проверьте адрес почты</div>
+              <Paragraph className={styles.notice} role='alert'>
+                Проверьте адрес почты
+              </Paragraph>
             )}
             <Button fullWidth type='submit' disabled={!flow || !email || submitting}>
               Отправить письмо ещё раз
             </Button>
-            <a href='/profile/settings'>Вернуться в настройки</a>
+            <Link className={styles.action} href='/profile/settings'>
+              Вернуться в настройки
+            </Link>
           </form>
         )}
-      </section>
-    </main>
+      </Section>
+    </Main>
   )
 }
