@@ -1,5 +1,5 @@
-import { SignedOut } from '../layout/signed-out.js'
-import { links }     from '../session.js'
+import { SignedOut } from './view.js'
+import { links }     from '../navigation.js'
 
 export const dynamic = 'force-dynamic'
 

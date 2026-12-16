@@ -48,17 +48,9 @@ export const row = style({
   '@media': { [mobile]: { marginTop: 24, gap: 16, flexWrap: 'wrap' } },
 })
 export const avatar = style({
-  width: 136,
-  height: 136,
-  borderRadius: '50%',
-  display: 'grid',
-  placeItems: 'center',
-  background: color.surface.avatar,
-  backgroundSize: 'cover',
-  backgroundPosition: 'center',
+  vars: { '--profile-photo-size': '136px' },
   fontSize: 42,
-  color: color.text.body,
-  '@media': { [mobile]: { width: 80, height: 80, fontSize: 30 } },
+  '@media': { [mobile]: { vars: { '--profile-photo-size': '80px' }, fontSize: 30 } },
 })
 export const actions = style({
   display: 'flex',

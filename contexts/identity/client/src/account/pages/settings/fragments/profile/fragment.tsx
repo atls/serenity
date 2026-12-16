@@ -3,8 +3,13 @@
 import type { ProfileActions } from '../../model/actions.js'
 import type { Member }         from '../../model/member.js'
 
+import { Avatar }              from '@serenity/ui/avatar'
 import { Button }              from '@serenity/ui/button'
 import { Input }               from '@serenity/ui/input'
+import { Box }                 from '@serenity/ui/layout'
+import { Grid }                from '@serenity/ui/layout'
+import { Text }                from '@serenity/ui/text'
+import { Title }               from '@serenity/ui/text'
 
 import * as styles             from './styles.css.js'
 import { useProfile }          from './hook/hook.js'
@@ -22,10 +27,12 @@ export function Profile({ member, actions }: { member: Member; actions: ProfileA
   return (
     <form onChange={clear} onSubmit={submit}>
       <fieldset disabled={pending} className={styles.card}>
-        <h2 className={styles.title}>Данные</h2>
-        <div className={styles.fields}>
-          <div className={styles.label}>
-            <span id='label-firstName'>Имя</span>
+        <Title level={2} className={styles.title}>
+          Данные
+        </Title>
+        <Grid className={styles.fields}>
+          <Grid className={styles.label}>
+            <Text id='label-firstName'>Имя</Text>
             <Input
               aria-labelledby='label-firstName'
               id='profile-firstName'
@@ -35,9 +42,9 @@ export function Profile({ member, actions }: { member: Member; actions: ProfileA
               placeholder='Введите'
               defaultValue={profile?.personalInformation.firstName}
             />
-          </div>
-          <div className={styles.label}>
-            <span id='label-lastName'>Фамилия</span>
+          </Grid>
+          <Grid className={styles.label}>
+            <Text id='label-lastName'>Фамилия</Text>
             <Input
               aria-labelledby='label-lastName'
               id='profile-lastName'
@@ -47,9 +54,9 @@ export function Profile({ member, actions }: { member: Member; actions: ProfileA
               placeholder='Введите'
               defaultValue={profile?.personalInformation.lastName}
             />
-          </div>
-          <div className={styles.label}>
-            <span id='label-phone'>Номер телефона</span>
+          </Grid>
+          <Grid className={styles.label}>
+            <Text id='label-phone'>Номер телефона</Text>
             <Input
               aria-labelledby='label-phone'
               id='profile-phone'
@@ -59,9 +66,9 @@ export function Profile({ member, actions }: { member: Member; actions: ProfileA
               placeholder='+7 (___) ___-__-__'
               defaultValue={profile?.contactInformation?.phone?.number ?? ''}
             />
-          </div>
-          <div className={styles.label}>
-            <span id='label-address'>Ваш город</span>
+          </Grid>
+          <Grid className={styles.label}>
+            <Text id='label-address'>Ваш город</Text>
             <Input
               aria-labelledby='label-address'
               id='profile-address'
@@ -70,30 +77,31 @@ export function Profile({ member, actions }: { member: Member; actions: ProfileA
               placeholder='Введите'
               defaultValue={profile?.address?.formatted ?? ''}
             />
-          </div>
-        </div>
+          </Grid>
+        </Grid>
       </fieldset>
       <fieldset disabled={pending} className={styles.picture}>
-        <h2 className={styles.title}>Ваше фото</h2>
-        <div className={styles.row}>
-          <span
-            role='img'
-            aria-label='Фотография профиля'
+        <Title level={2} className={styles.title}>
+          Ваше фото
+        </Title>
+        <Box className={styles.row}>
+          <Avatar
+            alt='Фотография профиля'
+            src={photo ?? undefined}
+            name={profile?.personalInformation.firstName}
+            size='var(--profile-photo-size)'
             className={styles.avatar}
-            style={photo ? { backgroundImage: `url("${photo}")` } : undefined}
-          >
-            {!photo && profile?.personalInformation.firstName.slice(0, 1)}
-          </span>
-        </div>
+          />
+        </Box>
       </fieldset>
-      <div className={styles.actions}>
+      <Box className={styles.actions}>
         <Button type='submit' disabled={pending}>
           {pending ? 'Сохраняем…' : 'Сохранить изменения'}
         </Button>
-        <span role='status' className={status === 'saved' ? styles.success : styles.error}>
+        <Text role='status' className={status === 'saved' ? styles.success : styles.error}>
           {status && feedback[status]}
-        </span>
-      </div>
+        </Text>
+      </Box>
     </form>
   )
 }
