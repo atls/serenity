@@ -4,7 +4,7 @@ import { Catch }                   from '@nestjs/common'
 import { status }                  from '@grpc/grpc-js'
 import { throwError }              from 'rxjs'
 
-import { AccessDeniedError }       from '@collaboration/application'
+import { AccessDeniedError }       from '@collaboration/application/permissions'
 
 @Catch(AccessDeniedError)
 export class AccessDeniedFilter implements RpcExceptionFilter<AccessDeniedError> {

@@ -1,6 +1,6 @@
 import 'reflect-metadata'
 
-import type { Relation }   from '@collaboration/application'
+import type { Relation }   from '@collaboration/application/permissions/ports'
 
 import assert              from 'node:assert/strict'
 import { execFile }        from 'node:child_process'
@@ -50,20 +50,14 @@ it('creates a project and a linked specialist reply with its discussion', async 
       DB_USERNAME: user,
     })
     await run(join(bindir, 'createdb'), ['-h', socket, '-U', user, database])
-    const {
-      PermissionSynchronizer,
-      CreateProjectCommand,
-      CustomerOrders,
-      DirectMessages,
-      ManageProjects,
-      ReadProjects,
-      SubmitReply,
-      ReplySelection,
-      ReplyMessages,
-      ReadDiscussions,
-      ManageSpecialists,
-      ReadReplies,
-    } = await import('@collaboration/application')
+    const { PermissionSynchronizer } = await import('@collaboration/application/permissions')
+    const { CreateProjectCommand, ProjectLifecycle, SelectSpecialist, ReadProjects } =
+      await import('@collaboration/application/project')
+    const { DirectMessages, ReadDiscussions } =
+      await import('@collaboration/application/discussion')
+    const { SubmitReply, ReplySelection, ReplyMessages, ReadReplies } =
+      await import('@collaboration/application/reply')
+    const { ManageSpecialists } = await import('@collaboration/application/specialist')
     const { PersistenceModule, ReplyRepository } = await import('@collaboration/persistence')
     const { ServiceModule } = await import('../../module.js')
     const { KetoRelations, identityClient } = await import('@collaboration/permissions')
@@ -175,7 +169,7 @@ it('creates a project and a linked specialist reply with its discussion', async 
         additionalSpecialisation: [],
         description: 'Example',
       })
-      const project = await app.get(CustomerOrders).createProject(
+      const project = await app.get(ProjectLifecycle).create(
         Object.assign(new CreateProjectCommand(), {
           customerId,
           name: 'Home',
@@ -201,12 +195,12 @@ it('creates a project and a linked specialist reply with its discussion', async 
       assert.deepEqual((await queries.findAll(undefined, drafts, otherCustomer)).rows, [])
       assert.equal((await queries.findAll(undefined, drafts, customerId)).rows.length, 1)
       await assert.rejects(
-        app.get(CustomerOrders).publishProject({ projectId: project.id, customerId: otherCustomer })
+        app.get(ProjectLifecycle).publish({ projectId: project.id, customerId: otherCustomer })
       )
       await assert.rejects(
         app.get(SubmitReply).submit({ projectId: project.id, specialistId, message: 'Too early' })
       )
-      await app.get(CustomerOrders).publishProject({ projectId: project.id, customerId })
+      await app.get(ProjectLifecycle).publish({ projectId: project.id, customerId })
       assert.equal(subjects('marketplace').length, 1)
       const reply = await app
         .get(SubmitReply)
@@ -253,12 +247,10 @@ it('creates a project and a linked specialist reply with its discussion', async 
       unavailable = true
       assert.equal((await queries.findAll()).rows.length, 1)
       assert.deepEqual((await replies.findAll(undefined, filter, customerId)).rows, [])
-      await assert.rejects(
-        app.get(ManageProjects).chooseSpecialist({ replyId: reply.id, customerId })
-      )
+      await assert.rejects(app.get(SelectSpecialist).choose({ replyId: reply.id, customerId }))
       unavailable = false
       await assert.rejects(
-        app.get(ManageProjects).chooseSpecialist({ replyId: reply.id, customerId: otherCustomer })
+        app.get(SelectSpecialist).choose({ replyId: reply.id, customerId: otherCustomer })
       )
       const repository = app.get(ReplyRepository)
       const save = repository.save.bind(repository)
@@ -267,7 +259,7 @@ it('creates a project and a linked specialist reply with its discussion', async 
         throw new Error('Failure after reply write')
       })
       await assert.rejects(
-        app.get(ManageProjects).chooseSpecialist({ replyId: reply.id, customerId }),
+        app.get(SelectSpecialist).choose({ replyId: reply.id, customerId }),
         /Failure after reply write/
       )
       failure.mock.restore()
@@ -284,7 +276,7 @@ it('creates a project and a linked specialist reply with its discussion', async 
       )
       const choices = await Promise.allSettled(
         [app, replica].map(async (server) =>
-          server.get(ManageProjects).chooseSpecialist({ replyId: reply.id, customerId }))
+          server.get(SelectSpecialist).choose({ replyId: reply.id, customerId }))
       )
       assert.equal(choices.filter((choice) => choice.status === 'fulfilled').length, 1)
       await assert.rejects(

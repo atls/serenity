@@ -6,9 +6,9 @@ import { UseFilters }                  from '@nestjs/common'
 import { UsePipes }                    from '@nestjs/common'
 import { GrpcMethod }                  from '@nestjs/microservices'
 
-import { ReadDiscussions }             from '@collaboration/application'
-import { AddDiscussionMessageCommand } from '@collaboration/application'
-import { DirectMessages }              from '@collaboration/application'
+import { ReadDiscussions }             from '@collaboration/application/discussion'
+import { AddDiscussionMessageCommand } from '@collaboration/application/discussion'
+import { DirectMessages }              from '@collaboration/application/discussion'
 import { GrpcFieldValidationFilter }   from '@protos/common/grpc-validation'
 import { grpcFieldValidation }         from '@protos/common/grpc-validation'
 

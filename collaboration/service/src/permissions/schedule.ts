@@ -5,8 +5,8 @@ import { Inject }                      from '@nestjs/common'
 import { Injectable }                  from '@nestjs/common'
 import { Logger }                      from '@nestjs/common'
 
-import { Relations }                   from '@collaboration/application'
-import { PermissionSynchronizer }      from '@collaboration/application'
+import { PermissionSynchronizer }      from '@collaboration/application/permissions'
+import { Relations }                   from '@collaboration/application/permissions/ports'
 
 @Injectable()
 export class PermissionSchedule implements OnApplicationBootstrap, OnModuleDestroy {
