@@ -5741,6 +5741,7 @@ __metadata:
     "@emotion/server": "npm:11.4.0"
     "@emotion/styled": "npm:11.14.1"
     "@grpc/proto-loader": "npm:0.5.5"
+    "@identity/client": "workspace:*"
     "@identity/login-fragment": "workspace:identity/fragments/login-fragment"
     "@identity/login-page": "workspace:identity/pages/login-page"
     "@identity/logout-page": "workspace:0.0.0"

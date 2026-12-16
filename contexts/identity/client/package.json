@@ -4,6 +4,7 @@
   "license": "BSD-3-Clause",
   "type": "module",
   "exports": {
+    "./account/verification": "./src/account/pages/verification/index.ts",
     "./account/settings": "./src/account/pages/settings/index.ts",
     "./account/role": "./src/account/features/role/index.ts"
   },

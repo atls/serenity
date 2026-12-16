@@ -22,6 +22,13 @@ import messages           from './messages.js'
 export const Settings = ({ intl }: { intl: IntlShape }) => {
   const role = useRoleChoice()
   const { flow } = useFlow()
+  const identity = flow && 'identity' in flow ? flow.identity : undefined
+  const address = identity?.traits?.email
+  const verified =
+    typeof address === 'string' &&
+    identity?.verifiable_addresses?.some(
+      (item) => item.via === 'email' && item.value === address && item.verified
+    )
   if (flow?.ui.messages?.some((message) => message.id === 1060001)) {
     return (
       <>
@@ -46,6 +53,11 @@ export const Settings = ({ intl }: { intl: IntlShape }) => {
         </Layout>
         <Layout flexBasis={[32, 32, 32]} />
         <RoleChoice {...role} />
+        {typeof address === 'string' && (
+          <p role='status'>
+            {verified ? 'Почта подтверждена' : <a href='/auth/verification'>Подтвердить почту</a>}
+          </p>
+        )}
         <Layout>
           <FlowNode name='traits.email'>
             {({ attributes }, value, onChange) => (
