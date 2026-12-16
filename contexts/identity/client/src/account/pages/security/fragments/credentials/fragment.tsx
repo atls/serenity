@@ -7,6 +7,10 @@ import React             from 'react'
 
 import { Button }        from '@serenity/ui/button'
 import { Input }         from '@serenity/ui/input'
+import { Box }           from '@serenity/ui/layout'
+import { Link }          from '@serenity/ui/link'
+import { Paragraph }     from '@serenity/ui/text'
+import { Title }         from '@serenity/ui/text'
 import { ThemeSwitch }   from '@serenity/ui/theme-switch'
 
 import * as password     from './password.css.js'
@@ -34,15 +38,15 @@ export const Credentials = () => {
   return (
     <AccessLayout>
       {recovering && (
-        <div className={password.theme}>
+        <Box className={password.theme}>
           <ThemeSwitch />
-        </div>
+        </Box>
       )}
 
       {flow && passwordNode && (
-        <div className={password.card}>
+        <Box display='block' className={password.card}>
           <PasswordForm key={flow.id} intl={intl} />
-        </div>
+        </Box>
       )}
       {!recovering && (
         <FlowSubmit>
@@ -54,16 +58,16 @@ export const Credentials = () => {
                 if (!submitting && role.validate()) onSubmit({ method: 'profile' })
               }}
             >
-              <h1 className={heading}>{intl.formatMessage(messages.profileSettings)}</h1>
+              <Title className={heading}>{intl.formatMessage(messages.profileSettings)}</Title>
               <RoleChoice {...role} />
               {typeof address === 'string' && (
-                <p role='status'>
+                <Paragraph role='status'>
                   {verified ? (
                     'Почта подтверждена'
                   ) : (
-                    <a href='/auth/verification'>Подтвердить почту</a>
+                    <Link href='/auth/verification'>Подтвердить почту</Link>
                   )}
-                </p>
+                </Paragraph>
               )}
               <FlowNode name='traits.email'>
                 {({ attributes }, value, onChange) => (

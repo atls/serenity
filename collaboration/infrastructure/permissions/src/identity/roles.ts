@@ -1,5 +1,5 @@
-import type { Role }         from '@collaboration/application'
-import type { Roles }        from '@collaboration/application'
+import type { Role }         from '@collaboration/application/permissions/ports'
+import type { Roles }        from '@collaboration/application/permissions/ports'
 import type { ClientGrpc }   from '@nestjs/microservices'
 import type { identity }     from '@protos/interfaces'
 

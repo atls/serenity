@@ -1,5 +1,5 @@
-import type { Snapshot }      from '@collaboration/application'
-import type { Snapshots }     from '@collaboration/application'
+import type { Snapshot }      from '@collaboration/application/permissions/ports'
+import type { Snapshots }     from '@collaboration/application/permissions/ports'
 import type { EntityManager } from '@mikro-orm/core'
 
 import { IsolationLevel }     from '@mikro-orm/core'

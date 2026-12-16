@@ -6,7 +6,6 @@ import { fonts }       from '@ui/theme/tokens'
 
 export const page = style({
   minHeight: '100vh',
-  display: 'grid',
   gridTemplateRows: 'auto 1fr',
   fontFamily: fonts.primary,
   padding: '32px 16px 88px',
@@ -14,7 +13,6 @@ export const page = style({
   background: `linear-gradient(170deg, ${color.surface.selection} 0, ${color.surface.page} 140px)`,
 })
 export const header = style({
-  display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
   gap: 12,
@@ -34,14 +32,14 @@ export const card = style({
   border: `1px solid ${color.border.default}`,
 })
 export const title = style({
-  fontSize: 32,
-  lineHeight: '40px',
-  fontWeight: 600,
   margin: '0 0 8px',
   color: color.text.title,
 })
 export const form = style({ display: 'grid', gap: 20 })
-globalStyle(`${card} p`, { fontSize: 15, lineHeight: '22px', color: color.text.body, margin: 0 })
-globalStyle(`${card} a`, { color: color.text.action, fontSize: 14 })
+export const notice = style({
+  color: color.text.body,
+  margin: 0,
+  selectors: { "&[role='alert']": { color: color.text.error } },
+})
+export const action = style({ color: color.text.action, fontSize: 14 })
 globalStyle(`${card} button`, { borderRadius: 10, minHeight: 56 })
-globalStyle(`${card} [role=alert]`, { color: color.text.error })

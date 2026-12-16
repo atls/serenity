@@ -21,16 +21,12 @@ export const form = style({
   fontFamily: fonts.primary,
   color: color.text.primary,
 })
-export const heading = style({ fontSize: 32, lineHeight: '40px', fontWeight: 600, margin: 0 })
 export const intro = style({
   margin: '8px 0',
   color: color.text.body,
-  fontSize: 15,
-  lineHeight: '22px',
 })
 export const warning = style({ color: color.text.error, margin: 0 })
 export const theme = style({
-  display: 'flex',
   position: 'absolute',
   top: 24,
   right: 24,
@@ -43,4 +39,3 @@ export const theme = style({
   },
 })
 globalStyle(`${form} input, ${form} button`, { minHeight: 56, borderRadius: 10 })
-globalStyle(`${card} a`, { color: color.text.link })

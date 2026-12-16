@@ -29,3 +29,7 @@ const appearance = (idle: ButtonColors, hover: ButtonColors): ButtonAppearanceSt
 
 export const primary = appearance(base, highlighted)
 export const secondary = appearance(muted, base)
+export const quiet = appearance(
+  { ...muted, background: 'transparent' },
+  { ...muted, background: color.surface.selection }
+)
