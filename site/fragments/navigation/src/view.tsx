@@ -1,8 +1,9 @@
 import type { ComponentType }             from 'react'
 import type { PropsWithChildren }         from 'react'
+import type { IntlShape }                 from 'react-intl'
 
-import type { AccountActions }            from './actions.js'
 import type { NavigationProfile }         from './hook/hook.js'
+import type { NavigationLinks }           from './links.js'
 
 import { WithUser as BaseWithUser }       from '@atls/react-user'
 import { WithoutUser as BaseWithoutUser } from '@atls/react-user'
@@ -29,7 +30,9 @@ import messages                           from './locales/messages.js'
 const WithUser = BaseWithUser as ComponentType<PropsWithChildren>
 const WithoutUser = BaseWithoutUser as ComponentType<PropsWithChildren>
 
-interface NavigationProps extends AccountActions {
+interface NavigationProps {
+  intl: IntlShape
+  links: NavigationLinks
   profile: NavigationProfile
   visibleMenu: boolean
   visibleCatalog: boolean
@@ -37,7 +40,6 @@ interface NavigationProps extends AccountActions {
   closeMenu: () => void
   openCatalog: () => void
   closeCatalog: () => void
-  onLogin: () => void
 }
 
 export const Navigation = ({
@@ -49,14 +51,7 @@ export const Navigation = ({
   visibleCatalog,
   openCatalog,
   closeCatalog,
-  onLogin,
-  onLogout,
-  onOpenSettings,
-  onOpenPortfolio,
-  onOpenSubscription,
-  onOpenMyProjects,
-  onOpenNewMyProjects,
-  onOpenMyReplies,
+  links,
 }: NavigationProps) => (
   <DrawerProvider>
     <UINavigation>
@@ -95,22 +90,12 @@ export const Navigation = ({
       </Layout>
       <Layout display={['none', 'flex']} flexGrow={[0, 1]}>
         <WithUser>
-          <Profile
-            {...profile}
-            intl={intl}
-            onLogout={onLogout}
-            onOpenSettings={onOpenSettings}
-            onOpenPortfolio={onOpenPortfolio}
-            onOpenSubscription={onOpenSubscription}
-            onOpenMyProjects={onOpenMyProjects}
-            onOpenNewMyProjects={onOpenNewMyProjects}
-            onOpenMyReplies={onOpenMyReplies}
-          />
+          <Profile {...profile} intl={intl} links={links} />
         </WithUser>
       </Layout>
       <Layout>
         <WithoutUser>
-          <BaseNavLink onClick={onLogin}>{intl.formatMessage(messages.login)}</BaseNavLink>
+          <BaseNavLink onClick={links.onLogin}>{intl.formatMessage(messages.login)}</BaseNavLink>
         </WithoutUser>
       </Layout>
       <Layout flexBasis={[24, 32, 32]} />
@@ -122,16 +107,9 @@ export const Navigation = ({
       {...profile}
       intl={intl}
       visible={visibleMenu}
+      links={links}
       onClose={closeMenu}
       onOpenCatalog={openCatalog}
-      onLogout={onLogout}
-      onLogin={onLogin}
-      onOpenSettings={onOpenSettings}
-      onOpenPortfolio={onOpenPortfolio}
-      onOpenSubscription={onOpenSubscription}
-      onOpenMyProjects={onOpenMyProjects}
-      onOpenNewMyProjects={onOpenNewMyProjects}
-      onOpenMyReplies={onOpenMyReplies}
     />
     <Condition match={profile.type === 'customer' || profile.account?.type === 'pro'}>
       <Chat />

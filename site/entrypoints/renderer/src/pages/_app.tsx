@@ -15,6 +15,8 @@ import { createClient }            from '@serenity/api/serenity/public/client'
 import { resolveServerGatewayUrl } from '@serenity/api/serenity/public/client'
 import { injectGlobalStyles }      from '@ui/theme'
 
+import { navigation }              from '../navigation/handlers.js'
+import { destinations }            from '../navigation/links.js'
 import { withAuth }                from '../providers/index.js'
 import { withEmotion }             from '../providers/index.js'
 import { withIntl }                from '../providers/index.js'
@@ -22,6 +24,7 @@ import { withUser }                from '../providers/index.js'
 
 interface ApolloProps extends ClientOptions {
   apolloClient?: ApolloClient
+  links: ReturnType<typeof destinations>
 }
 
 function SiteApp({ Component, pageProps }: AppProps) {
@@ -44,6 +47,7 @@ function SerenityApp({
   apolloClient,
   apolloUrl,
   apolloState,
+  links,
   token,
   ...props
 }: ApolloProps & React.ComponentProps<typeof Page>) {
@@ -59,31 +63,31 @@ function SerenityApp({
   }
   return (
     <ApolloProvider client={client ?? createClient(apolloProps)}>
-      <Page {...props} token={token ?? undefined} />
+      <Page
+        {...props}
+        pageProps={{ ...props.pageProps, navigation: navigation(links) }}
+        token={token ?? undefined}
+      />
     </ApolloProvider>
   )
+}
+
+function browserConfig(): Pick<ApolloProps, 'apolloUrl' | 'links'> {
+  const { apolloUrl, links } = Reflect.get(window, '__NEXT_DATA__').props
+  return { apolloUrl, links }
 }
 
 SerenityApp.getInitialProps = async (context: AppContext) => {
   const props = await App.getInitialProps(context)
   const providers = await Page.getInitialProps(context)
-  const nextData: unknown =
-    typeof window === 'undefined' ? undefined : Reflect.get(window, '__NEXT_DATA__')
-  const browserUrl =
-    nextData &&
-    typeof nextData === 'object' &&
-    'props' in nextData &&
-    nextData.props &&
-    typeof nextData.props === 'object' &&
-    'apolloUrl' in nextData.props
-      ? nextData.props.apolloUrl
-      : undefined
-  const apolloUrl =
-    typeof browserUrl === 'string'
-      ? browserUrl
-      : (process.env.PUBLIC_GATEWAY_URL ??
-        (process.env.NODE_ENV === 'production' ? '/graphql' : 'http://localhost:4000/'))
-  const initial = { ...props, ...providers, apolloUrl }
+  const { apolloUrl, links } =
+    typeof window === 'undefined'
+      ? {
+          apolloUrl: process.env.PUBLIC_GATEWAY_URL || '/graphql',
+          links: destinations(process.env),
+        }
+      : browserConfig()
+  const initial = { ...props, ...providers, apolloUrl, links }
   if (typeof window !== 'undefined' || context.ctx.res?.writableEnded) return initial
 
   const serverUrl = resolveServerGatewayUrl(apolloUrl, process.env.INTERNAL_GATEWAY_URL)

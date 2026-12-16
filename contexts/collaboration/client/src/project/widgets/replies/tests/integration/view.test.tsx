@@ -45,12 +45,19 @@ it('requests replies for the open project only after sign-in', async (t) => {
   t.after(() => {
     client.stop()
   })
+  const login = t.mock.fn()
+  const register = t.mock.fn()
   const page = (user: string | null) => (
     <ApolloProvider client={client}>
       <SessionProvider value={user}>
         <IntlProvider locale='ru' defaultLocale='ru'>
           <ThemeProvider>
-            <ProjectReplies id='project-1' />
+            <ProjectReplies
+              id='project-1'
+              onLogin={login}
+              onRegistration={register}
+              onOpenSpecialist={t.mock.fn()}
+            />
           </ThemeProvider>
         </IntlProvider>
       </SessionProvider>
@@ -58,7 +65,10 @@ it('requests replies for the open project only after sign-in', async (t) => {
   )
   const view = render(page(null))
   t.after(view.unmount)
-  assert.ok(view.getByRole('button', { name: 'Зарегистрировать аккаунт' }))
+  fireEvent.click(view.getByRole('button', { name: 'Зарегистрировать аккаунт' }))
+  assert.equal(register.mock.callCount(), 1)
+  fireEvent.click(view.getByRole('button', { name: 'Войти' }))
+  assert.equal(login.mock.callCount(), 1)
   assert.deepEqual(requests, [])
   view.rerender(page('test-user'))
   assert.ok(await view.findByRole('button', { name: 'Откликнуться' }))

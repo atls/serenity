@@ -1,3 +1,5 @@
+import type { NavigationLinks } from '@site/navigation-fragment'
+
 import type { useDataProjects } from './useData.js'
 
 import React                    from 'react'
@@ -13,14 +15,18 @@ import ProjectCustomer          from '@site/project-customer-fragment'
 import ProjectsDetail           from '@site/projects-detail-fragment'
 
 export const ProjectsDetailPage = ({
+  navigation,
+  onOpenSpecialist,
   project,
   id,
 }: {
+  onOpenSpecialist: (id: string) => void
+  navigation: NavigationLinks & { onRegistration: () => void }
   project: ReturnType<typeof useDataProjects>
   id: string | null
 }) => (
   <>
-    <Navigation />
+    <Navigation links={navigation} />
     <Catalog />
     <Layout justifyContent='center'>
       <Layout maxWidth={1200} px={[20, 20, 40]} pt={40} boxSizing='border-box' width='100%'>
@@ -42,7 +48,14 @@ export const ProjectsDetailPage = ({
     <Column>
       <Layout flexBasis={[0, 50]} />
       {id && (
-        <ProjectReplies key={id} id={id} ownerName={project.owner?.profile?.personalInformation} />
+        <ProjectReplies
+          key={id}
+          id={id}
+          ownerName={project.owner?.profile?.personalInformation}
+          onOpenSpecialist={onOpenSpecialist}
+          onLogin={navigation.onLogin}
+          onRegistration={navigation.onRegistration}
+        />
       )}
     </Column>
     <Footer />

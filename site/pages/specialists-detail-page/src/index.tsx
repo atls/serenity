@@ -1,3 +1,5 @@
+import type { ComponentProps }                        from 'react'
+
 import { useRouter }                                  from 'next/router.js'
 import React                                          from 'react'
 
@@ -5,7 +7,9 @@ import { Seo }                                        from './Seo.js'
 import { SpecialistsDetailPage as SpecialistsDetail } from './SpecialistsDetailPage.js'
 import { useData }                                    from './useData.js'
 
-const SpecialistsDetailPage = () => {
+const SpecialistsDetailPage = ({
+  navigation,
+}: Pick<ComponentProps<typeof SpecialistsDetail>, 'navigation'>) => {
   const router = useRouter()
   const param = router.query.id
   const id = (Array.isArray(param) ? param[0] : param) ?? null
@@ -14,7 +18,7 @@ const SpecialistsDetailPage = () => {
   return (
     <>
       <Seo />
-      <SpecialistsDetail specialist={specialist} />
+      <SpecialistsDetail navigation={navigation} specialist={specialist} />
     </>
   )
 }

@@ -162,7 +162,11 @@ services:
       - dev
     environment:
       - NODE_TLS_REJECT_UNAUTHORIZED=0
-      - PUBLIC_GATEWAY_URL=${PUBLIC_GATEWAY_URL}
+      - PUBLIC_GATEWAY_URL=${PUBLIC_GATEWAY_URL:-/graphql}
+      - INTERNAL_GATEWAY_URL=${INTERNAL_GATEWAY_URL:-http://public-gateway:3000/}
+      - SERENITY_SITE_URL=${SERENITY_SITE_URL:-https://serenity.local.atls.tech/}
+      - SERENITY_ACCOUNTS_URL=${SERENITY_ACCOUNTS_URL:-https://accounts.serenity.local.atls.tech/}
+      - SERENITY_CABINET_URL
     depends_on:
       - oathkeeper
     profiles:
@@ -186,8 +190,11 @@ services:
       - dev
     environment:
       - NODE_TLS_REJECT_UNAUTHORIZED=0
-      - PUBLIC_GATEWAY_URL=http://localhost:4000/
-      - INTERNAL_GATEWAY_URL=http://public-gateway:3000/
+      - PUBLIC_GATEWAY_URL=${PUBLIC_GATEWAY_URL:-http://localhost:4000/}
+      - INTERNAL_GATEWAY_URL=${INTERNAL_GATEWAY_URL:-http://public-gateway:3000/}
+      - SERENITY_SITE_URL=${SERENITY_SITE_URL:-http://localhost:3000/}
+      - SERENITY_ACCOUNTS_URL=${SERENITY_ACCOUNTS_URL:-http://localhost:3002/}
+      - SERENITY_CABINET_URL
       - DEV_AUTH_TOKEN=${DEV_AUTH_TOKEN}
       - DEV_AUTH_USER=${DEV_AUTH_USER}
       - redis

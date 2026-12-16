@@ -47,6 +47,7 @@ it('keeps the catalog public and hides the cached profile after logout', async (
   t.after(() => {
     client.stop()
   })
+  const links = { onLogin: t.mock.fn(), onLogout: t.mock.fn(), onOpenSettings: t.mock.fn() }
   const menu = (user: string | null) => (
     <ApolloProvider client={client}>
       <SessionProvider value={user}>
@@ -56,7 +57,7 @@ it('keeps the catalog public and hides the cached profile after logout', async (
           messages={{ '@site/navigation-fragment.login': 'Вход' }}
         >
           <ThemeProvider>
-            <Navigation />
+            <Navigation links={links} />
           </ThemeProvider>
         </IntlProvider>
       </SessionProvider>
@@ -75,6 +76,7 @@ it('keeps the catalog public and hides the cached profile after logout', async (
   view.rerender(menu('member'))
   assert.ok(await view.findByText('Алиса'))
   assert.equal(view.queryByText('Вход'), null)
+  assert.equal(view.queryByText('Мои отклики'), null)
   assert.deepEqual(requests, ['Me'])
 
   view.rerender(menu(null))

@@ -1,4 +1,5 @@
 import { useQuery }   from '@apollo/client/react'
+import { useUser }    from '@atls/react-user'
 
 import { MeDocument } from '@serenity/api/serenity/public'
 
@@ -10,8 +11,10 @@ export interface NavigationProfile {
 }
 
 export const useProfile = (): NavigationProfile => {
-  const { data } = useQuery(MeDocument)
-  const me = data?.me
+  const user: unknown = useUser()
+  const signedIn = typeof user === 'string' && user.length > 0
+  const { data } = useQuery(MeDocument, { skip: !signedIn })
+  const me = signedIn ? data?.me : null
   if (!me?.profile) return {}
   return {
     name:

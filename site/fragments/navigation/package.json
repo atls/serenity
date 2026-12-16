@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "license": "BSD-3-Clause",
   "type": "module",
-  "main": "src/index.tsx",
+  "main": "src/index.ts",
   "dependencies": {
     "@collaboration/client": "workspace:*",
     "@serenity/api": "workspace:*",

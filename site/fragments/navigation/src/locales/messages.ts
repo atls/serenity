@@ -27,10 +27,6 @@ export default defineMessages({
     id: `${metadata.name}.portfolio`,
     defaultMessage: 'Портфолио',
   },
-  subscription: {
-    id: `${metadata.name}.subscription`,
-    defaultMessage: 'Подписка',
-  },
   settings: {
     id: `${metadata.name}.settings`,
     defaultMessage: 'Настройки',

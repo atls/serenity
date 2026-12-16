@@ -1,5 +1,7 @@
-import type { AccountActions }    from './actions.js'
+import type { IntlShape }         from 'react-intl'
+
 import type { NavigationProfile } from './hook/hook.js'
+import type { AccountLinks }      from './links.js'
 
 import React                      from 'react'
 
@@ -17,38 +19,31 @@ import { Text }                   from '@ui/text'
 
 import messages                   from './locales/messages.js'
 
-type ProfileProps = AccountActions & NavigationProfile
+interface ProfileProps extends NavigationProfile {
+  intl: IntlShape
+  links: AccountLinks
+}
 
-export const Profile = ({
-  intl,
-  type,
-  photo,
-  name,
-  onLogout,
-  onOpenSettings,
-  onOpenPortfolio,
-  onOpenSubscription,
-  onOpenMyProjects,
-  onOpenNewMyProjects,
-  onOpenMyReplies,
-}: ProfileProps) => (
+export const Profile = ({ intl, type, photo, name, links }: ProfileProps) => (
   <Row justifyContent='flex-end'>
-    <Condition match={type === 'specialist'}>
+    <Condition match={type === 'specialist' && Boolean(links.onOpenMyReplies)}>
       <Layout flexBasis={20} />
       <Layout display={['none', 'none', 'flex']}>
-        <BaseNavLink onClick={onOpenMyReplies}>
+        <BaseNavLink onClick={links.onOpenMyReplies}>
           {intl.formatMessage(messages.myReplies)}
         </BaseNavLink>
       </Layout>
       <Layout flexBasis={[0, 0, 24]} />
     </Condition>
-    <Condition match={type === 'customer'}>
+    <Condition match={type === 'customer' && Boolean(links.onOpenMyProjects)}>
       <Layout flexBasis={20} />
       <Layout display={['none', 'none', 'flex']}>
-        <BaseNavLink onClick={onOpenMyProjects}>
+        <BaseNavLink onClick={links.onOpenMyProjects}>
           {intl.formatMessage(messages.myProjects)}
         </BaseNavLink>
       </Layout>
+    </Condition>
+    <Condition match={type === 'customer' && Boolean(links.onOpenNewMyProjects)}>
       <Layout flexBasis={[0, 0, 32]} />
       <Layout alignItems='center' display={['none', 'none', 'flex']}>
         <Button
@@ -56,7 +51,7 @@ export const Profile = ({
           size='small'
           fontWeight='bold'
           borderRadius='large'
-          onClick={onOpenNewMyProjects}
+          onClick={links.onOpenNewMyProjects}
         >
           {intl.formatMessage(messages.newMyProjects)}
         </Button>
@@ -67,18 +62,15 @@ export const Profile = ({
       <DropdownTrigger
         menu={
           <Dropdown>
-            <Condition match={type === 'specialist'}>
-              <DropdownItem onClick={onOpenPortfolio}>
+            <Condition match={type === 'specialist' && Boolean(links.onOpenPortfolio)}>
+              <DropdownItem onClick={links.onOpenPortfolio}>
                 <Text>{intl.formatMessage(messages.portfolio)}</Text>
               </DropdownItem>
-              <DropdownItem onClick={onOpenSubscription}>
-                <Text>{intl.formatMessage(messages.subscription)}</Text>
-              </DropdownItem>
             </Condition>
-            <DropdownItem onClick={onOpenSettings}>
+            <DropdownItem onClick={links.onOpenSettings}>
               <Text>{intl.formatMessage(messages.settings)}</Text>
             </DropdownItem>
-            <DropdownItem onClick={onLogout}>
+            <DropdownItem onClick={links.onLogout}>
               <Text>{intl.formatMessage(messages.logout)}</Text>
             </DropdownItem>
           </Dropdown>
