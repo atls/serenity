@@ -1,2 +1,2 @@
-export * from './activity.middleware.js'
-export * from './session.middleware.js'
+export * from './activity.js'
+export * from './session.js'

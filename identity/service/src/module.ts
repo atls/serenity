@@ -1,12 +1,32 @@
-import { Module }                    from '@nestjs/common'
+import { Module }            from '@nestjs/common'
 
-import { ApplicationModule }         from '@identity/application'
+import { ReadUsers }         from '@identity/application'
+import { CreateProfile }     from '@identity/application'
+import { UpdateProfile }     from '@identity/application'
+import { KratosDirectory }   from '@identity/kratos'
 
-import { UserQueriesController }     from './controllers/index.js'
-import { ProfileCommandsController } from './controllers/index.js'
+import { UsersController }   from './controllers/index.js'
+import { ProfileController } from './controllers/index.js'
 
 @Module({
-  imports: [ApplicationModule],
-  controllers: [UserQueriesController, ProfileCommandsController],
+  providers: [
+    KratosDirectory,
+    {
+      provide: ReadUsers,
+      inject: [KratosDirectory],
+      useFactory: (directory: KratosDirectory) => new ReadUsers(directory),
+    },
+    {
+      provide: CreateProfile,
+      inject: [KratosDirectory],
+      useFactory: (directory: KratosDirectory) => new CreateProfile(directory),
+    },
+    {
+      provide: UpdateProfile,
+      inject: [KratosDirectory],
+      useFactory: (directory: KratosDirectory) => new UpdateProfile(directory),
+    },
+  ],
+  controllers: [UsersController, ProfileController],
 })
 export class ServiceModule {}

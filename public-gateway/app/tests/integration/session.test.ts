@@ -32,14 +32,15 @@ it('uses only a verified session for personal GraphQL operations', async (t) => 
   await t.test(
     'a member can change just one field but cannot specify an owner or role',
     async () => {
-      for (const input of ['id: "bob"', 'type: "specialist"']) {
-        // eslint-disable-next-line no-await-in-loop -- Keep each validation failure separate from the following writes.
-        const response = await request(
-          `mutation {updateProfile(input: {firstName: "A", lastName: "B", ${input}}) { __typename }}`,
-          'session=valid'
-        )
-        assert.equal(response.errors?.[0]?.extensions.code, 'GRAPHQL_VALIDATION_FAILED')
-      }
+      await Promise.all(
+        ['id: "bob"', 'type: "specialist"'].map(async (input) => {
+          const response = await request(
+            `mutation {updateProfile(input: {firstName: "A", lastName: "B", ${input}}) { __typename }}`,
+            'session=valid'
+          )
+          assert.equal(response.errors?.[0]?.extensions.code, 'GRAPHQL_VALIDATION_FAILED')
+        })
+      )
       assert.deepEqual(writes, [])
       assert.deepEqual(
         await request(
