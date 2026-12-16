@@ -12,7 +12,12 @@ export const metadata = list
 
 export default async function Page({ searchParams }: { searchParams: SearchParams }) {
   const [{ q, catId }, { client, context, props }] = await Promise.all([searchParams, storefront()])
-  await client.query({ ...search(first(q), first(catId)), context })
+  const { error } = await client.query({
+    ...search(first(q), first(catId)),
+    context,
+    errorPolicy: 'all',
+  })
+  if (error) client.cache.evict({ fieldName: 'search' })
   return (
     <Storefront {...props()}>
       <SpecialistsPage />

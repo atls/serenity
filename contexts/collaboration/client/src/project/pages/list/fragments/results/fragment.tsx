@@ -3,11 +3,11 @@ import type { ReactNode } from 'react'
 import { useIntl }        from 'react-intl'
 import React              from 'react'
 
-import { Layout }         from '@ui/layout'
-import { Row }            from '@ui/layout'
+import { SearchResults }  from '@serenity/ui/search'
 
 import { Projects }       from './view.js'
 import { useResults }     from './hook/hook.js'
+import messages           from '../../locales/results.js'
 
 interface Props {
   activeCategory: string
@@ -18,19 +18,37 @@ interface Props {
 
 export function Results({ activeCategory, query, onSearch, children }: Props) {
   const intl = useIntl()
-  const data = useResults(query, activeCategory)
-
+  const { data, loading, error, refetch } = useResults(query, activeCategory)
+  const rows = data?.search.projects.rows ?? []
   return (
-    <Layout justifyContent='center'>
-      <Row maxWidth={1200} px={[20, 20, 40]} pt={40} boxSizing='border-box'>
-        <Layout flexGrow={1}>
-          <Projects intl={intl} projects={data} searchDefaultValue={query} onSearch={onSearch} />
-        </Layout>
-        <Layout flexBasis={[0, 24]} />
-        <Layout flexBasis={[200, 216, 256]} display={['none', 'flex']} flexShrink={0}>
-          {children}
-        </Layout>
-      </Row>
-    </Layout>
+    <SearchResults
+      title={intl.formatMessage(messages.orders)}
+      count={intl.formatNumber(rows.length)}
+      placeholder={intl.formatMessage(messages.search)}
+      query={query}
+      failed={Boolean(error)}
+      loading={loading}
+      empty={!rows.length}
+      filters={children}
+      labels={{
+        loading: intl.formatMessage({ id: 'projects.loading', defaultMessage: 'Ищем заказы…' }),
+        failed: intl.formatMessage({
+          id: 'projects.failed',
+          defaultMessage: 'Не удалось загрузить заказы',
+        }),
+        retry: intl.formatMessage({ id: 'projects.retry', defaultMessage: 'Повторить' }),
+        empty: intl.formatMessage({
+          id: 'projects.empty',
+          defaultMessage: 'Заказы не найдены. Измените запрос или выберите другую категорию.',
+        }),
+        clear: intl.formatMessage({ id: 'projects.clear', defaultMessage: 'Очистить запрос' }),
+      }}
+      onSearch={onSearch}
+      onRetry={() => {
+        refetch().catch(() => undefined)
+      }}
+    >
+      <Projects intl={intl} projects={rows} />
+    </SearchResults>
   )
 }
