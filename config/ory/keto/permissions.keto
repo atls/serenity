@@ -1,0 +1,56 @@
+import { Context, Namespace } from '@ory/keto-namespace-types'
+
+class User implements Namespace {}
+
+class Marketplace implements Namespace {
+  related: {
+    customers: User[]
+    specialists: User[]
+  }
+
+  permits = {
+    createProject: (ctx: Context) => this.related.customers.includes(ctx.subject),
+    offerService: (ctx: Context) => this.related.specialists.includes(ctx.subject),
+  }
+}
+
+class Project implements Namespace {
+  related: {
+    marketplace: Marketplace[]
+    owner: User[]
+    selected: User[]
+  }
+
+  permits = {
+    edit: (ctx: Context) => this.related.owner.includes(ctx.subject),
+    choose: (ctx: Context) => this.related.owner.includes(ctx.subject),
+    reply: (ctx: Context) =>
+      this.related.marketplace.traverse((market) => market.permits.offerService(ctx)) &&
+      !this.related.owner.includes(ctx.subject),
+    respond: (ctx: Context) => this.related.selected.includes(ctx.subject),
+  }
+}
+
+class Reply implements Namespace {
+  related: {
+    project: Project[]
+    author: User[]
+  }
+
+  permits = {
+    read: (ctx: Context) =>
+      this.related.author.includes(ctx.subject) ||
+      this.related.project.traverse((project) => project.permits.choose(ctx)),
+  }
+}
+
+class Discussion implements Namespace {
+  related: {
+    participants: User[]
+  }
+
+  permits = {
+    read: (ctx: Context) => this.related.participants.includes(ctx.subject),
+    send: (ctx: Context) => this.related.participants.includes(ctx.subject),
+  }
+}
