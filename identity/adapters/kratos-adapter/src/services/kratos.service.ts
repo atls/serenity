@@ -6,23 +6,51 @@ import { Configuration }         from '@ory/kratos-client'
 import { FrontendApi }           from '@ory/kratos-client'
 import { IdentityApi }           from '@ory/kratos-client'
 
+const pageSize = 50
+
 @Injectable()
 export class KratosService {
   private readonly publicClient
 
   private readonly adminClient
 
+  private readonly adminUrl = process.env.KRATOS_ADMIN_URL || 'http://kratos:4434'
+
   constructor() {
     const publicUrl = process.env.KRATOS_PUBLIC_URL || 'http://kratos:4433'
-    const adminUrl = process.env.KRATOS_ADMIN_URL || 'http://kratos:4434'
     this.publicClient = new FrontendApi(new Configuration({ basePath: publicUrl }))
-    this.adminClient = new IdentityApi(new Configuration({ basePath: adminUrl }))
+    this.adminClient = new IdentityApi(new Configuration({ basePath: this.adminUrl }))
   }
 
-  async getProfiles(perPage?: number, page?: number): Promise<Array<Identity>> {
-    const profiles = await this.adminClient.listIdentities({ perPage, page })
+  async *getProfiles(ids?: ReadonlyArray<string>): AsyncGenerator<Identity> {
+    if (ids?.length) {
+      const unique = [...new Set(ids.filter(Boolean))]
+      for (let start = 0; start < unique.length; start += pageSize) {
+        const batch = unique.slice(start, start + pageSize)
+        // eslint-disable-next-line no-await-in-loop -- Stop fetching batches when the caller has enough rows.
+        const { data } = await this.adminClient.listIdentities({ ids: batch })
+        const byId = new Map(data.map((profile) => [profile.id, profile]))
+        for (const id of batch) {
+          const profile = byId.get(id)
+          if (profile) yield profile
+        }
+      }
+      return
+    }
 
-    return profiles.data
+    const seen = new Set<string>()
+    let pageToken: string | undefined
+    do {
+      // eslint-disable-next-line no-await-in-loop -- Kratos provides the next cursor in the preceding response.
+      const response = await this.adminClient.listIdentities({ pageSize, pageToken })
+      yield* response.data
+      const { link } = response.headers
+      const next = typeof link === 'string' ? /<([^>]+)>;\s*rel="next"/u.exec(link)?.[1] : undefined
+      if (!next) return
+      pageToken = new URL(next, this.adminUrl).searchParams.get('page_token') ?? undefined
+      if (!pageToken || seen.has(pageToken)) throw new Error('Invalid Kratos identity page token')
+      seen.add(pageToken)
+    } while (pageToken)
   }
 
   async deleteProfile(id: string): Promise<void> {

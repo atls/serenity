@@ -2,7 +2,7 @@ import { Injectable }    from '@nestjs/common'
 
 import { KratosService } from '@identity/kratos-adapter'
 
-type IdentityRecord = Awaited<ReturnType<KratosService['getProfiles']>>[number]
+type IdentityRecord = Awaited<ReturnType<KratosService['getProfile']>>
 
 const readField = (value: unknown, key: string): unknown =>
   value !== null && typeof value === 'object' && key in value ? Reflect.get(value, key) : undefined
@@ -79,22 +79,17 @@ export class UserQueriesService {
     _order?: { by?: string; direction?: string },
     filters?: { id?: Array<string> }
   ) {
-    const { offset = defaultPager.offset, take = defaultPager.take } = pager || defaultPager
-
-    const allIdentities = await this.kratosService.getProfiles()
     const ids = filters?.id
-    const identities = ids?.length
-      ? allIdentities.filter((identity) => ids.includes(identity.id))
-      : allIdentities
-
-    const total = identities.length
-    const rows = identities.slice(offset, offset + take).map(mapIdentity)
-
-    return {
-      rows,
-      pageInfo: {
-        hasNext: total > take + offset,
-      },
+    const offset = pager?.offset ?? defaultPager.offset
+    const take = pager?.take ?? (ids?.length || defaultPager.take)
+    const rows = []
+    let index = 0
+    for await (const profile of this.kratosService.getProfiles(ids)) {
+      index += 1
+      if (index <= offset) continue
+      if (rows.length >= take) return { rows, pageInfo: { hasNext: true } }
+      rows.push(mapIdentity(profile))
     }
+    return { rows, pageInfo: { hasNext: false } }
   }
 }
