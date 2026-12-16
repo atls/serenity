@@ -9027,7 +9027,6 @@ __metadata:
     "@ui/layout": "npm:0.0.5"
     "@ui/link": "npm:0.0.5"
     "@ui/navigation": "npm:0.0.1"
-    "@ui/text": "npm:0.3.1"
     "@ui/theme": "npm:0.0.5"
     "@vanilla-extract/css": "npm:1.21.3"
     graphql: "npm:16.14.2"

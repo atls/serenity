@@ -5,99 +5,77 @@ import type { DrawerProps }               from './navigation.interfaces.js'
 
 import { WithUser as BaseWithUser }       from '@atls/react-user'
 import { WithoutUser as BaseWithoutUser } from '@atls/react-user'
+import { useQuery }                       from '@apollo/client/react'
 import React                              from 'react'
 
+import { CatalogCategoriesDocument }      from '@serenity/api/serenity/public'
 import { Mark }                           from '@serenity/ui/brand'
-import { Item }                           from '@ui/drawer'
+import { Button }                         from '@serenity/ui/button'
 import { Drawer as UIDrawer }             from '@ui/drawer'
-import { ArrowRightIcon }                 from '@ui/icons'
-import { Column }                         from '@ui/layout'
 import { Layout }                         from '@ui/layout'
 import { NextLink as Link }               from '@ui/link'
 
+import { panel }                          from './drawer.css.js'
 import messages                           from './messages.js'
 
 const WithUser = BaseWithUser as ComponentType<PropsWithChildren>
 const WithoutUser = BaseWithoutUser as ComponentType<PropsWithChildren>
 
-export const Drawer = ({
-  intl,
-  type,
-  visible,
-  onClose,
-  onOpenCatalog,
-  onLogout,
-  onLogin,
-  onOpenSettings,
-  onOpenPortfolio,
-  onOpenSubscription,
-  onOpenMyProjects,
-  onOpenNewMyProjects,
-  onOpenMyReplies,
-}: DrawerProps) => (
+function Categories({ intl }: { intl: DrawerProps['intl'] }) {
+  const { data } = useQuery(CatalogCategoriesDocument)
+  const groups = data?.categoryGroups.rows.filter((group) => group.children.length)
+  if (!groups?.length) return null
+  return (
+    <details>
+      <summary>{intl.formatMessage(messages.catalog)}</summary>
+      {groups.map((group) => (
+        <details key={group.id}>
+          <summary>{group.name}</summary>
+          {group.children.map((category) => (
+            <a key={category.id} href={`/specialists?catId=${encodeURIComponent(category.id)}`}>
+              {category.name}
+            </a>
+          ))}
+        </details>
+      ))}
+    </details>
+  )
+}
+
+export const Drawer = ({ intl, visible, onClose, onLogin, settings, logout }: DrawerProps) => (
   <UIDrawer visible={visible} onClose={onClose}>
-    <Column pt={20}>
-      <Layout pl={20}>
+    <nav className={panel}>
+      <Layout px={20} alignItems='center' justifyContent='space-between'>
         <Link href='/'>
           <Mark />
         </Link>
+        <Button
+          selected
+          type='button'
+          aria-label={intl.formatMessage({
+            id: '@site/navigation-fragment.close',
+            defaultMessage: 'Закрыть меню',
+          })}
+          onClick={onClose}
+        >
+          ×
+        </Button>
       </Layout>
       <Layout flexBasis={20} />
-      <Layout>
-        <Item
-          icon={<ArrowRightIcon color='rgb(102,102,102)' />}
-          onClick={() => {
-            onClose()
-            onOpenCatalog()
-          }}
-        >
-          {intl.formatMessage(messages.catalog)}
-        </Item>
-      </Layout>
-      <Layout>
-        <Item href='/specialists'>{intl.formatMessage(messages.specialists)}</Item>
-      </Layout>
-      <Layout>
-        <Item href='/projects'>{intl.formatMessage(messages.orders)}</Item>
-      </Layout>
+      {visible && <Categories intl={intl} />}
+      <a href='/specialists'>{intl.formatMessage(messages.specialists)}</a>
+      <a href='/projects'>{intl.formatMessage(messages.orders)}</a>
       <WithUser>
-        {type === 'specialist' && (
-          <>
-            <Layout>
-              <Item onClick={onOpenMyReplies}>{intl.formatMessage(messages.myReplies)}</Item>
-            </Layout>
-            <Layout>
-              <Item onClick={onOpenPortfolio}>{intl.formatMessage(messages.portfolio)}</Item>
-            </Layout>
-            <Layout>
-              <Item onClick={onOpenSubscription}>{intl.formatMessage(messages.subscription)}</Item>
-            </Layout>
-          </>
-        )}
-        {type === 'customer' && (
-          <>
-            <Layout>
-              <Item onClick={onOpenMyProjects}>{intl.formatMessage(messages.myProjects)}</Item>
-            </Layout>
-            <Layout>
-              <Item onClick={onOpenNewMyProjects}>
-                {intl.formatMessage(messages.newMyProjects)}
-              </Item>
-            </Layout>
-          </>
-        )}
-        <Layout>
-          <Item onClick={onOpenSettings}>{intl.formatMessage(messages.settings)}</Item>
-        </Layout>
+        <a href={settings}>{intl.formatMessage(messages.settings)}</a>
+        <a href={logout}>{intl.formatMessage(messages.logout)}</a>
       </WithUser>
-      <Layout>
-        <WithUser>
-          <Item onClick={onLogout}>{intl.formatMessage(messages.logout)}</Item>
-        </WithUser>
-        <WithoutUser>
-          <Item onClick={onLogin}>{intl.formatMessage(messages.login)}</Item>
-        </WithoutUser>
-      </Layout>
-    </Column>
+      <WithoutUser>
+        <Layout p={20}>
+          <Button fullWidth type='button' onClick={onLogin}>
+            {intl.formatMessage(messages.login)}
+          </Button>
+        </Layout>
+      </WithoutUser>
+    </nav>
   </UIDrawer>
 )

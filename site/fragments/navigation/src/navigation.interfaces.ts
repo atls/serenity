@@ -7,18 +7,18 @@ export interface NavigationProfile {
   account?: { type: string } | null
 }
 
-interface AccountActions {
+export interface AccountLinks {
+  settings: string
+  logout: string
+}
+export interface NavigationActions extends AccountLinks {
+  onLogin: () => void
+}
+interface AccountActions extends NavigationActions {
   intl: IntlShape
-  onLogout: () => void
-  onOpenSettings: () => void
-  onOpenPortfolio: () => void
-  onOpenSubscription: () => void
-  onOpenMyProjects: () => void
-  onOpenNewMyProjects: () => void
-  onOpenMyReplies: () => void
 }
 
-export type ProfileProps = AccountActions & NavigationProfile
+export type ProfileProps = AccountLinks & NavigationProfile & { intl: IntlShape }
 
 export interface NavigationProps extends AccountActions {
   profile: NavigationProfile
@@ -28,13 +28,9 @@ export interface NavigationProps extends AccountActions {
   closeMenu: () => void
   openCatalog: () => void
   closeCatalog: () => void
-  onLogin: () => void
 }
 
 export interface DrawerProps extends AccountActions {
-  type?: string
   visible: boolean
   onClose: () => void
-  onOpenCatalog: () => void
-  onLogin: () => void
 }

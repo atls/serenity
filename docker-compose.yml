@@ -163,6 +163,9 @@ services:
     environment:
       - NODE_TLS_REJECT_UNAUTHORIZED=0
       - PUBLIC_GATEWAY_URL=${PUBLIC_GATEWAY_URL}
+      - SERENITY_SITE_URL=${SERENITY_SITE_URL:-https://serenity.local.atls.tech/}
+      - SERENITY_ACCOUNTS_URL=${SERENITY_ACCOUNTS_URL:-https://accounts.serenity.local.atls.tech/}
+      - SERENITY_CABINET_URL=${SERENITY_CABINET_URL:-https://cabinet.serenity.local.atls.tech/}
     depends_on:
       - oathkeeper
     profiles:
@@ -187,6 +190,9 @@ services:
     environment:
       - NODE_TLS_REJECT_UNAUTHORIZED=0
       - PUBLIC_GATEWAY_URL=http://localhost:4000/
+      - SERENITY_SITE_URL=${SERENITY_SITE_URL:-http://localhost:3000/}
+      - SERENITY_ACCOUNTS_URL=${SERENITY_ACCOUNTS_URL:-http://localhost:3002/}
+      - SERENITY_CABINET_URL=${SERENITY_CABINET_URL:-http://localhost:3003/}
       - INTERNAL_GATEWAY_URL=http://public-gateway:3000/
       - DEV_AUTH_TOKEN=${DEV_AUTH_TOKEN}
       - DEV_AUTH_USER=${DEV_AUTH_USER}
@@ -215,8 +221,8 @@ services:
       - KRATOS_BROWSER_URL=${KRATOS_BROWSER_URL:-http://localhost:4433/}
       - KRATOS_ADMIN_URL=http://kratos:4434/
       - BASE_URL=${ACCOUNTS_BASE_URL:-http://localhost:3002}
-      - SERENITY_SITE_URL=${SERENITY_SITE_URL:-http://localhost:3000/}
-      - SERENITY_ACCOUNTS_URL=${SERENITY_ACCOUNTS_URL:-http://localhost:3002/}
+      - SERENITY_SITE_URL=${SERENITY_SITE_URL:-}
+      - SERENITY_ACCOUNTS_URL=${SERENITY_ACCOUNTS_URL:-}
       - SERENITY_CABINET_URL=${SERENITY_CABINET_URL:-http://localhost:3003/}
     labels:
       - 'traefik.frontend.rule=Host:accounts.serenity.local.atls.tech'
