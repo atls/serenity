@@ -8,6 +8,8 @@ import React             from 'react'
 import { Button }        from '@serenity/ui/button'
 import { Input }         from '@serenity/ui/input'
 import { Box }           from '@serenity/ui/layout'
+import { Link }          from '@serenity/ui/link'
+import { Paragraph }     from '@serenity/ui/text'
 import { Title }         from '@serenity/ui/text'
 import { ThemeSwitch }   from '@serenity/ui/theme-switch'
 
@@ -24,6 +26,13 @@ export const Credentials = () => {
   const role = useRoleChoice()
   const intl = useIntl()
   const { flow } = useFlow()
+  const identity = flow && 'identity' in flow ? flow.identity : undefined
+  const address = identity?.traits?.email
+  const verified =
+    typeof address === 'string' &&
+    identity?.verifiable_addresses?.some(
+      (item) => item.via === 'email' && item.value === address && item.verified
+    )
   const passwordNode = useFlowNode('password')
   const recovering = flow?.ui.messages?.some((message) => message.id === 1060001)
   return (
@@ -51,6 +60,15 @@ export const Credentials = () => {
             >
               <Title className={heading}>{intl.formatMessage(messages.profileSettings)}</Title>
               <RoleChoice {...role} />
+              {typeof address === 'string' && (
+                <Paragraph role='status'>
+                  {verified ? (
+                    'Почта подтверждена'
+                  ) : (
+                    <Link href='/auth/verification'>Подтвердить почту</Link>
+                  )}
+                </Paragraph>
+              )}
               <FlowNode name='traits.email'>
                 {({ attributes }, value, onChange) => (
                   <Input

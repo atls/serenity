@@ -12,9 +12,19 @@ it('reads requested identities in order and follows Kratos cursors for unfiltere
     {
       id: 'first',
       traits: { email: 'ada.specialist@example.test' },
-      verifiable_addresses: [{ value: 'ada.specialist@example.test', verified: true }],
+      verifiable_addresses: [
+        { via: 'email', value: 'ada.specialist@example.test', verified: true },
+      ],
     },
-    { id: 'second', traits: { email: 'customer@example.test' } },
+    {
+      id: 'second',
+      traits: { email: 'customer@example.test' },
+      verifiable_addresses: [
+        { via: 'email', value: 'previous@example.test', verified: true },
+        { via: 'sms', value: 'customer@example.test', verified: true },
+        { via: 'email', value: 'customer@example.test', verified: false },
+      ],
+    },
   ]
   let repeat = false
   const requests: Array<URL> = []
@@ -77,6 +87,7 @@ it('reads requested identities in order and follows Kratos cursors for unfiltere
   assert.equal(first.rows[0].profile.type, '')
 
   const second = await service.execute({ offset: 1 })
+  assert.deepEqual(second.rows[0].email, { address: 'customer@example.test', verified: false })
   assert.deepEqual(
     second.rows.map((user) => user.id),
     ['second']
@@ -91,6 +102,7 @@ it('reads requested identities in order and follows Kratos cursors for unfiltere
     ...Array.from({ length: 58 }, (_, i) => ({
       id: `user-${i + 3}`,
       traits: { email: `user-${i + 3}@example.invalid` },
+      verifiable_addresses: [],
     }))
   )
   const ids = identities.map(({ id }) => id)

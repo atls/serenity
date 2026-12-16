@@ -1,1 +1,1 @@
-export { Box, Grid, Header, Main, Nav } from '@atls-ui-parts/layout'
+export { Box, Grid, Header, Main, Nav, Section } from '@atls-ui-parts/layout'

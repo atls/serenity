@@ -35,6 +35,10 @@ selfservice:
       enabled: true
       use: link
       ui_url: http://localhost:3002/auth/recovery
+    verification:
+      enabled: true
+      use: link
+      ui_url: http://localhost:3002/auth/verification
     logout:
       after:
         default_browser_return_url: http://localhost:3000/

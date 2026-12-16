@@ -10,7 +10,8 @@
     "./account/recovery": "./src/account/pages/recovery/index.tsx",
     "./account/registration/complete": "./src/account/pages/registration/complete.tsx",
     "./account/registration": "./src/account/pages/registration/index.tsx",
-    "./account/security": "./src/account/pages/security/index.tsx"
+    "./account/security": "./src/account/pages/security/index.tsx",
+    "./account/verification": "./src/account/pages/verification/index.ts"
   },
   "dependencies": {
     "@serenity/ui": "workspace:*",
