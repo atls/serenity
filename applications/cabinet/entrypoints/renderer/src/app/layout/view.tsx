@@ -16,12 +16,14 @@ export function CabinetLayout({
   links: nav,
   editor,
   portfolio,
+  orders,
 }: {
   children: ReactNode
   member: Member
   links: ReturnType<typeof links>
   editor?: 'create' | 'edit'
   portfolio?: boolean
+  orders?: 'active' | 'all' | 'completed'
 }) {
   const { firstName, lastName } = member.profile?.personalInformation ?? {}
   const photo = member.profile?.photo?.url
@@ -46,16 +48,23 @@ export function CabinetLayout({
           <a href={`${nav.site}/projects`}>Заказы</a>
         </nav>
         <ThemeSwitch />
-        {member.profile?.type === 'customer' && !editor && (
-          <a href='/projects/new'>Создать проект</a>
+        {member.profile?.type === 'customer' && (
+          <a href='/projects' className={styles.myProjects}>
+            Мои проекты
+          </a>
         )}
-        <a className={styles.member} href='/settings'>
+        {member.profile?.type === 'customer' && !editor && (
+          <a className={styles.create} href='/projects/new'>
+            Создать проект
+          </a>
+        )}
+        <a className={styles.member} href='/settings' aria-label='Настройки профиля'>
           {avatar}
           <span>{firstName}</span>
         </a>
       </header>
       <main className={styles.container}>
-        {!portfolio && (
+        {!portfolio && !orders && (
           <h1 className={styles.heading}>{editor ? editorTitles[editor] : 'Настройки'}</h1>
         )}
         {editor || portfolio ? (
@@ -77,7 +86,28 @@ export function CabinetLayout({
               </div>
               <nav className={styles.menu} aria-label='Кабинет'>
                 {member.profile?.type === 'specialist' && <a href='/portfolio'>Портфолио</a>}
-                <a aria-current='page' href='/settings'>
+                {member.profile?.type === 'customer' && (
+                  <a aria-current={orders === 'all' ? 'page' : undefined} href='/projects'>
+                    Мои проекты
+                  </a>
+                )}
+                {orders && (
+                  <>
+                    <a
+                      aria-current={orders === 'active' ? 'page' : undefined}
+                      href='/projects?status=active'
+                    >
+                      В работе
+                    </a>
+                    <a
+                      aria-current={orders === 'completed' ? 'page' : undefined}
+                      href='/projects?status=completed'
+                    >
+                      Завершённые
+                    </a>
+                  </>
+                )}
+                <a aria-current={orders ? undefined : 'page'} href='/settings'>
                   Настройки
                 </a>
                 <a href={nav.security}>Пароль и вход</a>

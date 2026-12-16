@@ -228,4 +228,24 @@ it('uses only a verified session for personal GraphQL operations', async (t) => 
       })
     }
   )
+  await t.test(
+    'limits the cabinet list and its draft to the current session on every request',
+    async () => {
+      const query = '{ me { id projects { id name status budget replies { id } } } }'
+      assert.deepEqual(await request(query), { data: { me: null } })
+      assert.deepEqual(await request(query, 'session=valid'), {
+        data: {
+          me: {
+            id: 'alice',
+            projects: [
+              { id: 'own', name: 'Private draft', status: 'draft', budget: 10, replies: [] },
+            ],
+          },
+        },
+      })
+      assert.deepEqual(await request(query, 'session=other'), {
+        data: { me: { id: 'bob', projects: [] } },
+      })
+    }
+  )
 })
