@@ -1,43 +1,33 @@
-import type { estypes }         from '@elastic/elasticsearch'
-import { Inject }               from '@nestjs/common'
-/* eslint-disable no-underscore-dangle */
-import { Controller }           from '@nestjs/common'
-import { ElasticsearchService } from '@nestjs/elasticsearch'
-import { GrpcMethod }           from '@nestjs/microservices'
+import type { search }       from '@protos/interfaces'
+
+import { Controller }        from '@nestjs/common'
+import { Inject }            from '@nestjs/common'
+import { GrpcMethod }        from '@nestjs/microservices'
+import { Client }            from 'typesense'
+
+import { SearchCollections } from '../config.js'
+import { filterValue }       from './search.js'
+import { searchDocuments }   from './search.js'
 
 @Controller()
 export class ProjectSearchController {
   constructor(
-    @Inject(ElasticsearchService) private readonly elasticsearchService: ElasticsearchService
+    @Inject(Client) private readonly client: Client,
+    @Inject(SearchCollections) private readonly collections: SearchCollections
   ) {}
 
   @GrpcMethod('SearchService', 'searchProjects')
-  async searchProjects({
-    query,
-    filters,
-  }: {
-    query?: string
-    filters?: { categoryId?: string; status?: string }
-  }) {
-    const filter: Array<estypes.QueryDslQueryContainer> = []
-    if (filters?.categoryId) filter.push({ term: { categoryId: filters.categoryId } })
-    if (filters?.status) filter.push({ term: { status: filters.status } })
-    const { body } = await this.elasticsearchService.search<estypes.SearchResponse>({
-      index: 'projects',
-      body: {
-        query: {
-          bool: {
-            must: query
-              ? [{ multi_match: { query, fields: ['name', 'description', 'category'] } }]
-              : [],
-            filter,
-          },
-        },
-      },
-    })
-    const rows = body.hits.hits.map((hit) => ({ id: hit._id, score: hit._score ?? 0 }))
-    return {
-      rows,
-    }
+  async searchProjects(request: search.SearchProjectsRequest) {
+    const { filters } = request
+    const conditions: Array<string> = ['status:!=draft']
+    if (filters?.categoryId) conditions.push(`categoryId:=${filterValue(filters.categoryId)}`)
+    if (filters?.status) conditions.push(`status:=${filterValue(filters.status)}`)
+    return searchDocuments(
+      this.client,
+      this.collections.projects,
+      'name,description,category',
+      conditions,
+      request
+    )
   }
 }

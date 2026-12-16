@@ -1,138 +1,117 @@
 import 'reflect-metadata'
 
-import type { IncomingMessage }       from 'node:http'
-import type { ServerResponse }        from 'node:http'
-
 import assert                         from 'node:assert/strict'
 import { once }                       from 'node:events'
 import { createServer }               from 'node:http'
 import { it }                         from 'node:test'
 
+import { TypesenseModule }            from '@atls/nestjs-typesense'
 import { Module }                     from '@nestjs/common'
 import { NestFactory }                from '@nestjs/core'
-import { ElasticsearchModule }        from '@nestjs/elasticsearch'
 import { ExpressAdapter }             from '@nestjs/platform-express'
 import { TerminusModule }             from '@nestjs/terminus'
 
-import { ProjectSearchController }    from '../../src/controllers/project-search.controller.js'
-import { SpecialistSearchController } from '../../src/controllers/specialist-search.controller.js'
-import { HealthController }           from '../../src/health/health.controller.js'
-import { ProjectIndexService }        from '../../src/services/project-index.service.js'
-import { SpecialistIndexService }     from '../../src/services/specialist-index.service.js'
+import { ErrorReportingInterceptor }  from '@serenity/error-reporting/nest'
 
-it('creates typeless mappings, reads Elasticsearch scores and separates readiness from liveness', async (t) => {
-  const mappings = new Map<string, unknown>()
-  const existing = new Set(['/specialists'])
-  const searches = new Map<string, unknown>()
-  let reachable = true
-  const handleElastic = async (req: IncomingMessage, res: ServerResponse) => {
+import { SearchCollections }          from '../../src/config.js'
+import { ProjectSearchController }    from '../../src/controllers/index.js'
+import { SpecialistSearchController } from '../../src/controllers/index.js'
+import { HealthController }           from '../../src/health/health.controller.js'
+import { collections }                from '../../src/config.js'
+import { options }                    from '../../src/config.js'
+
+it('requires credentials, probes both collections and keeps gRPC filters separate from text', async (t) => {
+  assert.throws(() => options({}), /TYPESENSE_API_KEY/u)
+  const queries = new Map<string, URLSearchParams>()
+  let denied = true
+  let unreachable = false
+  const server = createServer()
+  server.listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  t.after(() => server.close())
+  const address = server.address()
+  assert.ok(address && typeof address !== 'string')
+  const config = options({
+    TYPESENSE_URL: `http://127.0.0.1:${address.port}`,
+    TYPESENSE_API_KEY: 'test',
+  })
+  server.on('request', (req, res) => {
+    const { pathname, searchParams } = new URL(req.url ?? '/', 'http://localhost')
     res.setHeader('content-type', 'application/json')
-    res.setHeader('x-elastic-product', 'Elasticsearch')
-    const path = req.url?.split('?')[0] ?? ''
-    if (path === '/') {
-      res.statusCode = reachable ? 200 : 503
+    if (unreachable || req.headers['x-typesense-api-key'] !== 'test') {
+      res.statusCode = unreachable ? 503 : 401
+      res.end('{}')
+      return
+    }
+    const schema = config.collections.find((item) => pathname === `/collections/${item.name}`)
+    if (schema) {
+      res.end(JSON.stringify(schema))
+      return
+    }
+    if (pathname.endsWith('/documents/search')) {
+      queries.set(pathname, searchParams)
+      if (denied && pathname.includes('/specialists/')) {
+        res.statusCode = 403
+        res.end('{}')
+        return
+      }
       res.end(
-        JSON.stringify({
-          version: { number: '7.17.0', build_flavor: 'default' },
-          tagline: 'You Know, for Search',
-        })
+        JSON.stringify({ found: 4, hits: [{ document: { id: 'fixture' }, text_match: 100 }] })
       )
       return
     }
-    const chunks: Array<Buffer> = []
-    for await (const chunk of req) {
-      if (!Buffer.isBuffer(chunk)) throw new TypeError('Expected a binary HTTP body')
-      chunks.push(chunk)
-    }
-    const raw = Buffer.concat(chunks).toString()
-    if (req.method === 'HEAD') {
-      res.statusCode = existing.has(path) ? 200 : 404
-      res.end()
-      return
-    }
-    if (req.method === 'PUT' && path.endsWith('/_mapping')) {
-      mappings.set(path, JSON.parse(raw))
-      res.end('{"acknowledged":true}')
-      return
-    }
-    if (req.method === 'PUT' && !existing.has(path)) {
-      existing.add(path)
-      res.end('{"acknowledged":true}')
-      return
-    }
-    if (req.method === 'POST' && path.endsWith('/_search')) {
-      searches.set(path, JSON.parse(raw))
-      res.end('{"hits":{"hits":[{"_id":"fixture","_score":2.5}]}}')
-      return
-    }
-    res.statusCode = 400
-    res.end('{"error":"unexpected request"}')
-  }
-  const elastic = createServer((req, res) => {
-    handleElastic(req, res).catch((error: unknown) => {
-      res.destroy(error instanceof Error ? error : undefined)
-    })
+    res.statusCode = 404
+    res.end('{}')
   })
-  elastic.listen(0, '127.0.0.1')
-  await once(elastic, 'listening')
-  t.after(
-    async () =>
-      new Promise<void>((resolve, reject) => {
-        elastic.close((error) => {
-          if (error) reject(error)
-          else resolve()
-        })
-      })
-  )
-  const address = elastic.address()
-  assert.ok(address && typeof address !== 'string')
   @Module({
-    imports: [
-      TerminusModule,
-      ElasticsearchModule.register({ node: `http://127.0.0.1:${address.port}` }),
-    ],
+    imports: [TerminusModule, TypesenseModule.register(config)],
+    providers: [{ provide: SearchCollections, useValue: collections }],
     controllers: [HealthController, ProjectSearchController, SpecialistSearchController],
-    providers: [ProjectIndexService, SpecialistIndexService],
   })
   class SearchTestModule {}
   const app = await NestFactory.create(SearchTestModule, new ExpressAdapter(), {
     logger: false,
     abortOnError: false,
   })
-  try {
-    await app.listen(0, '127.0.0.1')
-    const base = await app.getUrl()
-    assert.deepEqual([...existing].sort(), ['/projects', '/specialists'])
-    assert.deepEqual([...mappings.keys()].sort(), ['/projects/_mapping', '/specialists/_mapping'])
-    assert.equal((await fetch(`${base}/health/ready`)).status, 200)
-    const hits = { rows: [{ id: 'fixture', score: 2.5 }] }
-    assert.deepEqual(
-      await app.get(ProjectSearchController).searchProjects({
-        query: 'repair',
-        filters: { categoryId: 'category', status: 'published' },
-      }),
-      hits
-    )
-    assert.deepEqual(
-      await app
-        .get(SpecialistSearchController)
-        .searchSpecialists({ filters: { specialisationId: 'category' } }),
-      hits
-    )
-    assert.deepEqual(searches.get('/projects/_search'), {
-      query: {
-        bool: {
-          must: [{ multi_match: { query: 'repair', fields: ['name', 'description', 'category'] } }],
-          filter: [{ term: { categoryId: 'category' } }, { term: { status: 'published' } }],
-        },
-      },
-    })
-    reachable = false
-    const down = await fetch(`${base}/health/ready`)
-    assert.equal(down.status, 503)
-    assert.equal((await down.json()).error.elasticsearch.status, 'down')
-    assert.equal((await fetch(`${base}/health/alive`)).status, 200)
-  } finally {
-    await app.close()
-  }
+  t.after(async () => app.close())
+  app.useGlobalInterceptors(new ErrorReportingInterceptor())
+  await app.listen(0, '127.0.0.1')
+  const base = await app.getUrl()
+  const ready = async () => fetch(`${base}/health/ready`)
+  assert.equal((await ready()).status, 503)
+  denied = false
+  assert.equal((await ready()).status, 200)
+  const projects = app.get(ProjectSearchController)
+  const page = await projects.searchProjects({
+    query: 'repair',
+    filters: { categoryId: 'category', status: 'published' },
+    pager: { offset: 1, take: 1 },
+  })
+  assert.deepEqual(page, { rows: [{ id: 'fixture', score: 100 }], pageInfo: { hasNext: true } })
+  const params = queries.get('/collections/projects/documents/search')
+  assert.ok(params)
+  assert.equal(params.get('q'), 'repair')
+  assert.equal(
+    params.get('filter_by'),
+    'status:!=draft && categoryId:=category && status:=published'
+  )
+  assert.equal(params.get('offset'), '1')
+  assert.equal(params.get('limit'), '1')
+  await assert.rejects(
+    projects.searchProjects({ filters: { categoryId: 'one || id:!=two' } }),
+    /Invalid search filter/u
+  )
+  const specialists = app.get(SpecialistSearchController)
+  await specialists.searchSpecialists({ filters: { specialisationId: 'category' } })
+  const people = queries.get('/collections/specialists/documents/search')
+  assert.ok(people)
+  assert.equal(people.get('q'), '*')
+  assert.equal(people.get('filter_by'), 'specialisationId:=category')
+  unreachable = true
+  const down = await ready()
+  assert.equal(down.status, 503)
+  assert.equal((await down.json()).error.typesense.status, 'down')
+  assert.equal((await fetch(`${base}/health/alive`)).status, 200)
+  unreachable = false
+  assert.equal((await ready()).status, 200)
 })

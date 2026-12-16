@@ -5,12 +5,16 @@ import type { collaboration }                          from '@protos/interfaces'
 
 import { Inject }                                      from '@nestjs/common'
 import { Injectable }                                  from '@nestjs/common'
-import { ElasticsearchService }                        from '@nestjs/elasticsearch'
 import { Client }                                      from '@nestjs/microservices'
+import { Client as TypesenseClient }                   from 'typesense'
 import { firstValueFrom }                              from 'rxjs'
 
 import { clientOptions as catalogClientOptions }       from '@protos/catalog'
 import { clientOptions as collaborationClientOptions } from '@protos/collaboration'
+
+import { SearchCollections }                           from '../config.js'
+import { IncompleteDocumentError }                     from './errors/incomplete-document.error.js'
+import { removeDocument }                              from './remove-document.js'
 
 @Injectable()
 export class ProjectDataService implements OnModuleInit {
@@ -25,7 +29,8 @@ export class ProjectDataService implements OnModuleInit {
   private collaborationService: collaboration.CollaborationService
 
   constructor(
-    @Inject(ElasticsearchService) private readonly elasticsearchService: ElasticsearchService
+    @Inject(TypesenseClient) private readonly client: TypesenseClient,
+    @Inject(SearchCollections) private readonly collections: SearchCollections
   ) {}
 
   onModuleInit() {
@@ -42,25 +47,29 @@ export class ProjectDataService implements OnModuleInit {
       this.collaborationService.getProjects({ filters: { id: [projectId] } })
     )
     const project = projects.rows?.[0]
-    if (!project?.id || !project.categoryId) throw new Error('Project or category ID is missing')
+    const index = this.collections.projects
+    if (!project || project.status === 'draft') {
+      await removeDocument(this.client, index, projectId)
+      return
+    }
+    if (project.id !== projectId || !project.categoryId || !project.name || !project.status)
+      throw new IncompleteDocumentError()
     const categories = await firstValueFrom(
       this.catalogService.getCategories({ filters: { id: [project.categoryId] } })
     )
     const category = categories.rows?.[0]
-    if (!category) throw new Error('Project category was not found')
+    if (!category?.name || category.id !== project.categoryId) throw new IncompleteDocumentError()
     const body = {
       name: project.name,
-      description: project.description,
+      description: project.description ?? '',
       status: project.status,
       category: category.name,
       categoryId: category.id,
     }
 
-    await this.elasticsearchService.index({
-      index: 'projects',
-
-      id: project.id,
-      body,
-    })
+    await this.client
+      .collections(index)
+      .documents()
+      .upsert({ id: projectId, ...body })
   }
 }

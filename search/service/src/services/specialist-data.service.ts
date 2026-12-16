@@ -5,12 +5,16 @@ import type { collaboration }                          from '@protos/interfaces'
 
 import { Inject }                                      from '@nestjs/common'
 import { Injectable }                                  from '@nestjs/common'
-import { ElasticsearchService }                        from '@nestjs/elasticsearch'
 import { Client }                                      from '@nestjs/microservices'
+import { Client as TypesenseClient }                   from 'typesense'
 import { firstValueFrom }                              from 'rxjs'
 
 import { clientOptions as catalogClientOptions }       from '@protos/catalog'
 import { clientOptions as collaborationClientOptions } from '@protos/collaboration'
+
+import { SearchCollections }                           from '../config.js'
+import { IncompleteDocumentError }                     from './errors/incomplete-document.error.js'
+import { removeDocument }                              from './remove-document.js'
 
 @Injectable()
 export class SpecialistDataService implements OnModuleInit {
@@ -25,7 +29,8 @@ export class SpecialistDataService implements OnModuleInit {
   private collaborationService: collaboration.CollaborationService
 
   constructor(
-    @Inject(ElasticsearchService) private readonly elasticsearchService: ElasticsearchService
+    @Inject(TypesenseClient) private readonly client: TypesenseClient,
+    @Inject(SearchCollections) private readonly collections: SearchCollections
   ) {}
 
   onModuleInit() {
@@ -42,7 +47,12 @@ export class SpecialistDataService implements OnModuleInit {
       this.collaborationService.getSpecialists({ filters: { id: [specialistId] } })
     )
     const specialist = specialists.rows?.[0]
-    if (!specialist?.id) throw new Error('Specialist was not found')
+    const index = this.collections.specialists
+    if (!specialist) {
+      await removeDocument(this.client, index, specialistId)
+      return
+    }
+    if (specialist.id !== specialistId) throw new IncompleteDocumentError()
     const ids = [
       ...(specialist.specialisation?.main ?? []),
       ...(specialist.specialisation?.additional ?? []),
@@ -51,16 +61,16 @@ export class SpecialistDataService implements OnModuleInit {
       ? ((await firstValueFrom(this.catalogService.getCategories({ filters: { id: ids } }))).rows ??
         [])
       : []
+    if (ids.some((id) => !categories.some((category) => category.id === id && category.name)))
+      throw new IncompleteDocumentError()
     const body = {
-      description: specialist.description,
-      specialisation: categories.map((category) => category.name),
-      specialisationId: categories.map((category) => category.id),
+      description: specialist.description ?? '',
+      specialisation: categories.flatMap((category) => (category.name ? [category.name] : [])),
+      specialisationId: ids,
     }
-    await this.elasticsearchService.index({
-      index: 'specialists',
-
-      id: specialist.id,
-      body,
-    })
+    await this.client
+      .collections(index)
+      .documents()
+      .upsert({ id: specialistId, ...body })
   }
 }

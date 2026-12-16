@@ -1,43 +1,34 @@
-import type { estypes }         from '@elastic/elasticsearch'
-import { Inject }               from '@nestjs/common'
-/* eslint-disable no-underscore-dangle */
-import { Controller }           from '@nestjs/common'
-import { ElasticsearchService } from '@nestjs/elasticsearch'
-import { GrpcMethod }           from '@nestjs/microservices'
+import type { search }       from '@protos/interfaces'
+
+import { Controller }        from '@nestjs/common'
+import { Inject }            from '@nestjs/common'
+import { GrpcMethod }        from '@nestjs/microservices'
+import { Client }            from 'typesense'
+
+import { SearchCollections } from '../config.js'
+import { filterValue }       from './search.js'
+import { searchDocuments }   from './search.js'
 
 @Controller()
 export class SpecialistSearchController {
   constructor(
-    @Inject(ElasticsearchService) private readonly elasticsearchService: ElasticsearchService
+    @Inject(Client) private readonly client: Client,
+    @Inject(SearchCollections) private readonly collections: SearchCollections
   ) {}
 
   @GrpcMethod('SearchService', 'searchSpecialists')
-  async searchSpecialists({
-    query,
-    filters,
-  }: {
-    query?: string
-    filters?: { specialisationId?: string }
-  }) {
-    const filter: Array<estypes.QueryDslQueryContainer> = []
+  async searchSpecialists(request: search.SearchSpecialistsRequest) {
+    const { filters } = request
+    const conditions: Array<string> = []
     if (filters?.specialisationId)
-      filter.push({ term: { specialisationId: filters.specialisationId } })
-    const { body } = await this.elasticsearchService.search<estypes.SearchResponse>({
-      index: 'specialists',
-      body: {
-        query: {
-          bool: {
-            must: query
-              ? [{ multi_match: { query, fields: ['description', 'specialisation'] } }]
-              : [],
-            filter,
-          },
-        },
-      },
-    })
-    const rows = body.hits.hits.map((hit) => ({ id: hit._id, score: hit._score ?? 0 }))
-    return {
-      rows,
-    }
+      conditions.push(`specialisationId:=${filterValue(filters.specialisationId)}`)
+
+    return searchDocuments(
+      this.client,
+      this.collections.specialists,
+      'description,specialisation',
+      conditions,
+      request
+    )
   }
 }
