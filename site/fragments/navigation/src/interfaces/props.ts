@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-export interface MenuProps {
+export interface Props {
   chat?: ReactNode
   onLogin: () => void
   onLogout: () => void

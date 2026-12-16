@@ -1,14 +1,14 @@
-import type { MenuProps } from './props.js'
+import type { Props } from './interfaces/props.js'
 
-import { useIntl }        from 'react-intl'
-import React              from 'react'
+import { useIntl }    from 'react-intl'
+import React          from 'react'
 
-import { useDrawer }      from '@ui/drawer'
+import { useDrawer }  from '@ui/drawer'
 
-import { Navigation }     from './view.js'
-import { useProfile }     from './hook/hook.js'
+import { Navigation } from './view.js'
+import { useProfile } from './hook/hook.js'
 
-export function Menu(props: MenuProps) {
+export function Menu(props: Props) {
   const menu = useDrawer('menu')
   const catalog = useDrawer('catalog')
   const intl = useIntl()

@@ -1,9 +1,7 @@
 import type { ComponentType }             from 'react'
 import type { PropsWithChildren }         from 'react'
-import type { IntlShape }                 from 'react-intl'
 
-import type { MenuProps }                 from './props.js'
-import type { useProfile }                from './hook/hook.js'
+import type { View as Props }             from './interfaces/view.js'
 
 import { WithUser as BaseWithUser }       from '@atls/react-user'
 import { WithoutUser as BaseWithoutUser } from '@atls/react-user'
@@ -29,18 +27,6 @@ import messages                           from './locales/messages.js'
 const WithUser = BaseWithUser as ComponentType<PropsWithChildren>
 const WithoutUser = BaseWithoutUser as ComponentType<PropsWithChildren>
 
-interface NavigationProps {
-  intl: IntlShape
-  menu: MenuProps
-  profile: ReturnType<typeof useProfile>
-  visibleMenu: boolean
-  visibleCatalog: boolean
-  openMenu: () => void
-  closeMenu: () => void
-  openCatalog: () => void
-  closeCatalog: () => void
-}
-
 export const Navigation = ({
   intl,
   profile,
@@ -51,7 +37,7 @@ export const Navigation = ({
   openCatalog,
   closeCatalog,
   menu,
-}: NavigationProps) => (
+}: Props) => (
   <DrawerProvider>
     <UINavigation>
       <Layout flexBasis={32} />

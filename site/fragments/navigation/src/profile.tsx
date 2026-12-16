@@ -1,7 +1,4 @@
-import type { IntlShape }         from 'react-intl'
-
-import type { MenuProps }         from './props.js'
-import type { useProfile }        from './hook/hook.js'
+import type { Profile as Props }  from './interfaces/profile.js'
 
 import React                      from 'react'
 
@@ -19,12 +16,7 @@ import { Text }                   from '@ui/text'
 
 import messages                   from './locales/messages.js'
 
-type ProfileProps = ReturnType<typeof useProfile> & {
-  intl: IntlShape
-  menu: MenuProps
-}
-
-export const Profile = ({ intl, type, photo, name, menu }: ProfileProps) => (
+export const Profile = ({ intl, type, photo, name, menu }: Props) => (
   <Row justifyContent='flex-end'>
     <Condition match={type === 'specialist' && Boolean(menu.onOpenMyReplies)}>
       <Layout flexBasis={20} />
