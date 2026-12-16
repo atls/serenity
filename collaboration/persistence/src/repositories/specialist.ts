@@ -20,13 +20,11 @@ export class SpecialistRepository {
   ) {}
 
   async find(ids?: Array<string>, offset?: number, limit?: number) {
-    return this.orm.em
-      .fork()
-      .find(Specialist, ids?.length ? { id: { $in: ids } } : {}, {
-        offset,
-        limit,
-        orderBy: { id: 'asc' },
-      })
+    return this.orm.em.fork().find(Specialist, ids?.length ? { id: { $in: ids } } : {}, {
+      offset,
+      limit,
+      orderBy: { id: 'asc' },
+    })
   }
 
   async getById(id: string): Promise<Aggregate> {
