@@ -5,6 +5,7 @@
   "type": "module",
   "main": "src/index.tsx",
   "dependencies": {
+    "@identity/client": "workspace:*",
     "@serenity/ui": "workspace:*",
     "react": "19.3.1"
   },

@@ -33,8 +33,10 @@ export class DiscussionsResolver implements OnModuleInit {
 
     if (user.profile?.type === 'specialist') {
       filters.specialistId = [user.id]
-    } else {
+    } else if (user.profile?.type === 'customer') {
       filters.customerId = [user.id]
+    } else {
+      return []
     }
 
     return this.collaborationService

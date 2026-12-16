@@ -6,6 +6,7 @@ import { FlowNodeMessages } from '@atls/next-identity-integration'
 import { useState }         from 'react'
 import React                from 'react'
 
+import { RoleChoice }       from '@identity/client/account/role'
 import { FieldMessages }    from '@identity/messages-fragment'
 import { Button }           from '@serenity/ui/button'
 import { Input }            from '@serenity/ui/input'
@@ -14,6 +15,7 @@ import { Box }              from '@ui/layout'
 import { Column }           from '@ui/layout'
 import { Layout }           from '@ui/layout'
 import { Text }             from '@ui/text'
+import { useRoleChoice }    from '@identity/client/account/role'
 
 import messages             from './messages.js'
 
@@ -24,6 +26,7 @@ interface Message {
 }
 
 export const Registration = ({ intl }: { intl: IntlShape }) => {
+  const role = useRoleChoice()
   const [password, setPassword] = useState<string>('')
   const [confirmPassword, setConfirmPassword] = useState<string>('')
   const [message, setMessage] = useState<Message | null>(null)
@@ -37,6 +40,7 @@ export const Registration = ({ intl }: { intl: IntlShape }) => {
           </Text>
         </Layout>
         <Layout flexBasis={[32, 32, 32]} />
+        <RoleChoice {...role} />
         <Layout>
           <FlowNode name='traits.email'>
             {({ attributes }, value, onChange) => (
@@ -91,10 +95,12 @@ export const Registration = ({ intl }: { intl: IntlShape }) => {
         <Layout flexBasis={!message ? 30 : 12} />
         <Layout>
           <FlowSubmit>
-            {({ onSubmit }) => (
+            {({ onSubmit, submitting }) => (
               <Button
                 fullWidth
+                disabled={submitting}
                 onClick={() => {
+                  if (!role.validate()) return
                   if (!Object.is(password, confirmPassword)) {
                     setMessage({
                       id: 'confirm',

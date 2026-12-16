@@ -27,7 +27,6 @@
     "@identity/recovery-page": "workspace:identity/pages/recovery-page",
     "@identity/registration-complete-page": "workspace:identity/pages/registration-complete-page",
     "@identity/registration-page": "workspace:identity/pages/registration-page",
-    "@identity/registration-profile-page": "workspace:identity/pages/registration-profile-page",
     "@identity/settings-page": "workspace:^",
     "@protos/common": "0.3.1",
     "@protos/identity": "0.3.1",
