@@ -11,6 +11,7 @@ import { IncompleteDocumentError }   from './errors/incomplete-document.js'
 import { readSource }                from '../sources.js'
 import { catalogClient }             from '../sources.js'
 import { collaborationClient }       from '../sources.js'
+import { rebuild }                   from './rebuild.js'
 import { removeDocument }            from './remove.js'
 
 @Injectable()
@@ -28,6 +29,15 @@ export class SpecialistIndex {
     this.catalogService = categories.getService<catalog.CatalogService>('CatalogService')
     this.collaborationService =
       source.getService<collaboration.CollaborationService>('CollaborationService')
+  }
+
+  async rebuild() {
+    await rebuild(
+      this.client,
+      this.collections.specialists,
+      (pager) => this.collaborationService.getSpecialists({ pager }),
+      async (id) => this.handle(id)
+    )
   }
 
   async handle(specialistId: string): Promise<void> {

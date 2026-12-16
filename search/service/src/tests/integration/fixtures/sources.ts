@@ -38,10 +38,18 @@ export const sources = async (t: TestContext) => {
   }
   const lookup = (
       key: keyof typeof data
-    ): grpc.handleUnaryCall<{ filters?: { id?: Array<string> } }, object> =>
+    ): grpc.handleUnaryCall<
+      { filters?: { id?: Array<string> }; pager?: { take: number; offset?: number } },
+      object
+    > =>
     ({ request }, done) => {
       const ids = request.filters?.id
-      done(null, { rows: data[key].filter((row) => row.id && ids?.includes(row.id)) })
+      const rows = ids?.length
+        ? data[key].filter((row) => row.id && ids.includes(row.id))
+        : data[key]
+      const offset = request.pager?.offset ?? 0
+      const end = offset + (request.pager?.take ?? rows.length)
+      done(null, { rows: rows.slice(offset, end), pageInfo: { hasNext: end < rows.length } })
     }
   await add('catalog', 'CatalogService', { getCategories: lookup('categories') })
   await add('collaboration', 'CollaborationService', {

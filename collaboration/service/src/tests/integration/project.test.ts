@@ -510,6 +510,12 @@ it('creates a project and a linked specialist reply with its discussion', async 
       await first.refresh()
       assert.deepEqual(subjects('selected'), [specialistId])
       await app.get(ReplySelection).reject({ projectId: project.id, specialistId })
+      await t.test('notifies search only of committed selection and rejection', () => {
+        assert.deepEqual(events.slice(2), [
+          'collaboration/project-specialist-selected',
+          'collaboration/project-reply-rejected',
+        ])
+      })
       assert.deepEqual(subjects('selected'), [])
       assert.equal(subjects('marketplace').length, 1)
       await assert.rejects(app.get(ReplySelection).confirm({ projectId: project.id, specialistId }))
@@ -541,6 +547,20 @@ it('creates a project and a linked specialist reply with its discussion', async 
       await assert.rejects(app.get(DirectMessages).addMessage(direct), {
         name: 'AccessDeniedError',
       })
+      await t.test(
+        'returns each specialist once in stable pages without the lookahead row',
+        async () => {
+          await specialist.update({ ...settings, id: otherSpecialist })
+          const firstPage = await profiles.findAll({ offset: 0, take: 1 })
+          const lastPage = await profiles.findAll({ offset: 1, take: 1 })
+          assert.equal(firstPage.pageInfo.hasNext, true)
+          assert.equal(lastPage.pageInfo.hasNext, false)
+          assert.deepEqual(
+            [...firstPage.rows, ...lastPage.rows].map((row) => row.id),
+            [specialistId, otherSpecialist].sort()
+          )
+        }
+      )
       roles.delete(specialistId)
       await first.refresh()
       assert.deepEqual(subjects('participants'), [])
