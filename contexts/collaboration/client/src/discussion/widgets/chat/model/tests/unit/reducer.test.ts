@@ -3,8 +3,8 @@ import type { Discussion } from '@ui/chat'
 import assert              from 'node:assert/strict'
 import { it }              from 'node:test'
 
-import { initialState }    from '../chat.reducer.js'
-import { reducer }         from '../chat.reducer.js'
+import { initialState }    from '../../reducer.js'
+import { reducer }         from '../../reducer.js'
 
 const openWithDraft = () => {
   const state = reducer(initialState, { type: 'ADD', chat: { id: 'alice', name: 'Alice' } })

@@ -4,6 +4,7 @@
   "license": "BSD-3-Clause",
   "type": "module",
   "exports": {
+    "./discussion/chat": "./src/discussion/widgets/chat/index.ts",
     "./project/list": "./src/project/pages/list/index.ts",
     "./specialist/list": "./src/specialist/pages/list/index.ts",
     "./project/replies": "./src/project/widgets/replies/index.ts"
@@ -20,6 +21,7 @@
     "@ui/carousel": "workspace:*",
     "@ui/chat": "workspace:*",
     "@ui/divider": "workspace:*",
+    "@ui/drawer": "workspace:*",
     "@ui/icons": "workspace:*",
     "@ui/image": "workspace:*",
     "@ui/input": "workspace:*",

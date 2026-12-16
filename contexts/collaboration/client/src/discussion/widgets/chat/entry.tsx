@@ -5,10 +5,10 @@ import React                    from 'react'
 
 import { useChat as useUiChat } from '@ui/chat'
 
-import { Chat }                 from './Chat.js'
-import { useChat }              from './useChat.js'
+import { Chat }                 from './view.js'
+import { useChat }              from './model/useChat.js'
 
-const ChatFragment = () => {
+export const ChatFragment = () => {
   const intl = useIntl()
   const { onAddChat, discussions, ...data } = useChat()
   const user: unknown = useUser()
@@ -40,5 +40,3 @@ const ChatFragment = () => {
     />
   )
 }
-
-export default ChatFragment

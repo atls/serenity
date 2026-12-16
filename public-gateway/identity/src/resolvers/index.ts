@@ -1,5 +1,4 @@
 export * from './PortfolioResolver.js'
-export * from './ProfileMutations.js'
 export * from './ProfilePhotoResolver.js'
 export * from './MemberResolver.js'
 export * from './ProjectsResolver.js'

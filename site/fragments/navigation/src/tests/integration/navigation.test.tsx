@@ -9,7 +9,7 @@ import { ThemeProvider }          from '@ui/theme'
 import { assertFragmentSnapshot } from '@testing/fragment-dom'
 import { renderFragment }         from '@testing/fragment-dom'
 
-import Navigation                 from '../index.js'
+import Navigation                 from '../../index.js'
 
 it('renders the Navigation fragment', async (t) => {
   const fragment = renderFragment(
@@ -21,5 +21,8 @@ it('renders the Navigation fragment', async (t) => {
     </IntlProvider>
   )
 
-  await assertFragmentSnapshot(fragment, new URL('./Navigation.snapshot.txt', import.meta.url))
+  await assertFragmentSnapshot(
+    fragment,
+    new URL('./fixtures/navigation.snapshot.txt', import.meta.url)
+  )
 })

@@ -3100,6 +3100,7 @@ __metadata:
     "@ui/carousel": "workspace:*"
     "@ui/chat": "workspace:*"
     "@ui/divider": "workspace:*"
+    "@ui/drawer": "workspace:*"
     "@ui/icons": "workspace:*"
     "@ui/image": "workspace:*"
     "@ui/input": "workspace:*"
@@ -4303,24 +4304,6 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
-  languageName: unknown
-  linkType: soft
-
-"@fragments/chat@npm:0.0.1, @fragments/chat@workspace:fragments/chat":
-  version: 0.0.0-use.local
-  resolution: "@fragments/chat@workspace:fragments/chat"
-  dependencies:
-    "@apollo/client": "npm:4.3.9"
-    "@atls/react-user": "npm:0.1.43"
-    "@types/react": "npm:19.3.3"
-    "@ui/chat": "npm:0.0.1"
-    "@ui/drawer": "npm:0.3.1"
-    "@ui/theme": "npm:0.0.5"
-    graphql: "npm:16.14.2"
-    graphql-tag: "npm:2.12.6"
-    react: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-    rxjs: "npm:7.8.2"
   languageName: unknown
   linkType: soft
 
@@ -9374,9 +9357,10 @@ __metadata:
   dependencies:
     "@apollo/client": "npm:4.3.9"
     "@atls/react-user": "npm:0.1.43"
+    "@collaboration/client": "workspace:*"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
-    "@fragments/chat": "npm:0.0.1"
+    "@serenity/api": "workspace:*"
     "@testing/fragment-dom": "workspace:*"
     "@types/react": "npm:19.3.3"
     "@ui/avatar": "npm:0.0.1"
@@ -9391,7 +9375,6 @@ __metadata:
     "@ui/text": "npm:0.3.1"
     "@ui/theme": "npm:0.0.5"
     graphql: "npm:16.14.2"
-    graphql-tag: "npm:2.12.6"
     react: "npm:19.3.1"
     react-intl: "npm:12.2.3"
     rxjs: "npm:7.8.2"
@@ -11474,7 +11457,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@ui/drawer@npm:0.3.1, @ui/drawer@workspace:0.3.1, @ui/drawer@workspace:ui/drawer":
+"@ui/drawer@npm:0.3.1, @ui/drawer@workspace:*, @ui/drawer@workspace:0.3.1, @ui/drawer@workspace:ui/drawer":
   version: 0.0.0-use.local
   resolution: "@ui/drawer@workspace:ui/drawer"
   dependencies:

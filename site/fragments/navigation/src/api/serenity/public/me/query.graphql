@@ -1,0 +1,22 @@
+query Me {
+  me {
+    profile {
+      type
+      photo {
+        url
+      }
+      personalInformation {
+        firstName
+      }
+    }
+    member {
+      interaction {
+        formOfWork
+        name
+      }
+      account {
+        type
+      }
+    }
+  }
+}
