@@ -18,14 +18,14 @@ export class ReplyEntityRepository {
 
   async getById(id: string | null | undefined): Promise<Aggregate> {
     if (!id) throw new ReplyEntityNotFoundError(id ?? '')
-    const em = this.orm.em.fork()
+    const em = this.orm.em.fork({ keepTransactionContext: true })
     const row = await em.findOne(Reply, { id })
     if (!row) throw new ReplyEntityNotFoundError(id)
     return this.toAggregate(row)
   }
 
   async save(root: Aggregate): Promise<void> {
-    const em = this.orm.em.fork()
+    const em = this.orm.em.fork({ keepTransactionContext: true })
     if (root.isDeleted()) {
       await em.nativeDelete(Reply, { id: root.id })
     } else {

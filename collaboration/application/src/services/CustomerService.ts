@@ -1,6 +1,8 @@
 import { Inject }                   from '@nestjs/common'
 import { Injectable }               from '@nestjs/common'
 
+import { ProjectStatus }            from '@collaboration/domain'
+import { ReplyStatus }              from '@collaboration/domain'
 import { Address }                  from '@collaboration/domain'
 import { CustomerEntityRepository } from '@collaboration/persistence'
 import { ProjectEntityRepository }  from '@collaboration/persistence'
@@ -10,11 +12,14 @@ import { ReviewEntityRepository }   from '@collaboration/persistence'
 import { CompleteProjectCommand }   from '../commands/index.js'
 import { CreateProjectCommand }     from '../commands/index.js'
 import { PublishProjectCommand }    from '../commands/index.js'
+import { OrderAccess }              from '../permissions/order-access.js'
 import { ProjectIdService }         from './ProjectIdService.js'
+import { requireAccess }            from '../permissions/order-access.js'
 
 @Injectable()
 export class CustomerService {
   constructor(
+    @Inject(OrderAccess) private readonly access: OrderAccess,
     @Inject(CustomerEntityRepository) private readonly customerRepository: CustomerEntityRepository,
     @Inject(ProjectEntityRepository) private readonly projectRepository: ProjectEntityRepository,
     @Inject(ReplyEntityRepository) private readonly replyRepository: ReplyEntityRepository,
@@ -23,6 +28,7 @@ export class CustomerService {
   ) {}
 
   async createProject(command: CreateProjectCommand) {
+    requireAccess(await this.access.role(command.customerId, 'customer'))
     const customer = await this.customerRepository.getById(command.customerId)
     const projectId = await this.projectIdService.generate()
 
@@ -45,29 +51,38 @@ export class CustomerService {
   }
 
   async publishProject(command: PublishProjectCommand) {
-    const project = await this.projectRepository.getById(command.projectId)
-    const customer = await this.customerRepository.getById(project.customerId)
-
-    customer.publishProject(project)
-
-    await this.customerRepository.save(customer)
-    await this.projectRepository.save(project)
-
-    return project
+    requireAccess(await this.access.role(command.customerId, 'customer'))
+    return this.projectRepository.change(command.projectId, async (project) => {
+      requireAccess(
+        project.status === ProjectStatus.draft &&
+          (await this.access.project(command.customerId, project, 'edit'))
+      )
+      const customer = await this.customerRepository.getById(project.customerId)
+      customer.publishProject(project)
+      await this.customerRepository.save(customer)
+      return project
+    })
   }
 
   async completeProject(command: CompleteProjectCommand) {
-    const project = await this.projectRepository.getById(command.projectId)
-    const customer = await this.customerRepository.getById(project.customerId)
-    const reply = await this.replyRepository.getById(project.selectedReplyId)
-
-    const review = customer.completeProject(project, reply, command.rating, command.comment)
-
-    await this.customerRepository.save(customer)
-    await this.reviewRepository.save(review)
-    await this.projectRepository.save(project)
-    await this.replyRepository.save(reply)
-
-    return review
+    requireAccess(await this.access.role(command.customerId, 'customer'))
+    return this.projectRepository.change(command.projectId, async (project) => {
+      requireAccess(
+        project.status === ProjectStatus.performed &&
+          (await this.access.project(command.customerId, project, 'edit'))
+      )
+      const reply = await this.replyRepository.getById(project.selectedReplyId)
+      requireAccess(
+        reply.projectId === project.id &&
+          reply.status === ReplyStatus.performed &&
+          (await this.access.reply(reply.id, command.customerId))
+      )
+      const customer = await this.customerRepository.getById(project.customerId)
+      const review = customer.completeProject(project, reply, command.rating, command.comment)
+      await this.customerRepository.save(customer)
+      await this.reviewRepository.save(review)
+      await this.replyRepository.save(reply)
+      return review
+    })
   }
 }

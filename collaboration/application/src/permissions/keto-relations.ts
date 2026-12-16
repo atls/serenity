@@ -37,6 +37,25 @@ export class KetoRelations {
     return Boolean(this.readUrl && this.writeUrl)
   }
 
+  async allows(namespace: Relation['namespace'], object: string, relation: string, user: string) {
+    if (!this.configured || !user) return false
+    try {
+      const url = new URL('/relation-tuples/check', this.readUrl)
+      url.search = new URLSearchParams({ namespace, object, relation, subject_id: user }).toString()
+      const response = await fetch(url, { signal: AbortSignal.timeout(3000), redirect: 'error' })
+      if (response.status !== 200) return false
+      const result: unknown = await response.json()
+      return (
+        result !== null &&
+        typeof result === 'object' &&
+        'allowed' in result &&
+        result.allowed === true
+      )
+    } catch {
+      return false
+    }
+  }
+
   async synchronize(relations: Array<Relation>) {
     const expected = index(relations)
     const actual = await this.list()

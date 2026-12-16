@@ -1,9 +1,13 @@
+import { IsUUID }     from 'class-validator'
 import { IsInt }      from 'class-validator'
 import { IsNotEmpty } from 'class-validator'
 import { Max }        from 'class-validator'
 import { Min }        from 'class-validator'
 
 export class CompleteProjectCommand {
+  @IsUUID('4')
+  customerId: string
+
   @IsNotEmpty()
   projectId: string
 

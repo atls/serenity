@@ -17,14 +17,14 @@ export class MessageEntityRepository {
   ) {}
 
   async getById(id: string): Promise<Aggregate> {
-    const em = this.orm.em.fork()
+    const em = this.orm.em.fork({ keepTransactionContext: true })
     const row = await em.findOne(Message, { id })
     if (!row) throw new MessageEntityNotFoundError(id)
     return this.toAggregate(row)
   }
 
   async save(root: Aggregate): Promise<void> {
-    const em = this.orm.em.fork()
+    const em = this.orm.em.fork({ keepTransactionContext: true })
     if (root.isDeleted()) {
       await em.nativeDelete(Message, { id: root.id })
     } else {

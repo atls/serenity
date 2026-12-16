@@ -9,10 +9,8 @@ export class ProjectReplyCountHandler {
   ) {}
 
   async handle(event: ReplyCreated): Promise<void> {
-    const project = await this.projectRepository.getById(event.projectId)
-
-    project.incrementReplyCount()
-
-    await this.projectRepository.save(project)
+    await this.projectRepository.change(event.projectId, async (project) => {
+      project.incrementReplyCount()
+    })
   }
 }

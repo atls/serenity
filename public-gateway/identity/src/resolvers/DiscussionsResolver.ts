@@ -12,6 +12,7 @@ import { map }             from 'rxjs'
 import { Discussion }      from '@public-gateway/collaboration'
 import { clientOptions }   from '@protos/collaboration'
 import { collaboration }   from '@protos/interfaces'
+import { participant }     from '@public-gateway/collaboration'
 
 import { User }            from '../types/index.js'
 import { ownerOnly }       from '../middleware/ownerOnly.js'
@@ -40,7 +41,7 @@ export class DiscussionsResolver implements OnModuleInit {
     }
 
     return this.collaborationService
-      .getChatDiscussions({ filters })
+      .getChatDiscussions({ filters }, participant(user.id))
       .pipe(map((data) => data.rows ?? []))
   }
 

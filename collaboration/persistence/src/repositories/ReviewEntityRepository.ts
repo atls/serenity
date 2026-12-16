@@ -16,14 +16,14 @@ export class ReviewEntityRepository {
   ) {}
 
   async getById(id: string): Promise<Aggregate> {
-    const em = this.orm.em.fork()
+    const em = this.orm.em.fork({ keepTransactionContext: true })
     const row = await em.findOne(Review, { id })
     if (!row) throw new ReviewEntityNotFoundError(id)
     return this.toAggregate(row)
   }
 
   async save(root: Aggregate): Promise<void> {
-    const em = this.orm.em.fork()
+    const em = this.orm.em.fork({ keepTransactionContext: true })
     if (root.isDeleted()) {
       await em.nativeDelete(Review, { id: root.id })
     } else {

@@ -9,7 +9,6 @@ import { ChooseSpecialistCommand }    from '@collaboration/application'
 import { ConfirmProjectReplyCommand } from '@collaboration/application'
 import { ProjectService }             from '@collaboration/application'
 import { RejectProjectReplyCommand }  from '@collaboration/application'
-import { ReplyQueriesService }        from '@collaboration/application'
 import { UpdateProjectCommand }       from '@collaboration/application'
 import { GrpcFieldValidationFilter }  from '@protos/common/grpc-validation'
 import { grpcFieldValidation }        from '@protos/common/grpc-validation'
@@ -17,10 +16,7 @@ import { grpcFieldValidation }        from '@protos/common/grpc-validation'
 @Controller()
 @UseFilters(GrpcFieldValidationFilter)
 export class ProjectController {
-  constructor(
-    @Inject(ProjectService) private readonly projectService: ProjectService,
-    @Inject(ReplyQueriesService) private readonly replyService: ReplyQueriesService
-  ) {}
+  constructor(@Inject(ProjectService) private readonly projectService: ProjectService) {}
 
   @GrpcMethod('CollaborationService', 'updateProject')
   @UsePipes(grpcFieldValidation)
@@ -35,8 +31,7 @@ export class ProjectController {
   @GrpcMethod('CollaborationService', 'addProjectReply')
   @UsePipes(grpcFieldValidation)
   async addProjectReply(request: AddProjectReplyCommand) {
-    const { id } = await this.projectService.addReply(request)
-    const result = await this.replyService.findOne(id)
+    const result = await this.projectService.addReply(request)
 
     return {
       result,

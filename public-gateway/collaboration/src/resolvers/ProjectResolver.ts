@@ -54,7 +54,7 @@ export class ProjectResolver {
     @Loader(ReplyLoader.name)
     replyLoader: ReturnType<ReplyLoader['generateDataLoader']>
   ) {
-    return id && user && customerId === user ? replyLoader.load(id) : []
+    return id && user && customerId === user ? replyLoader.load({ id, user }) : []
   }
 
   @ResolveField()

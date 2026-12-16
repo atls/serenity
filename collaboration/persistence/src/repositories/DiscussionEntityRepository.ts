@@ -16,19 +16,21 @@ export class DiscussionEntityRepository {
   ) {}
 
   async getById(id: string): Promise<Aggregate> {
-    const em = this.orm.em.fork()
+    const em = this.orm.em.fork({ keepTransactionContext: true })
     const row = await em.findOne(Discussion, { id })
     if (!row) throw new DiscussionEntityNotFoundError(id)
     return this.toAggregate(row)
   }
 
   async getByParticipants(customerId: string, specialistId: string): Promise<Aggregate | null> {
-    const row = await this.orm.em.fork().findOne(Discussion, { customerId, specialistId })
+    const row = await this.orm.em
+      .fork({ keepTransactionContext: true })
+      .findOne(Discussion, { customerId, specialistId })
     return row ? this.toAggregate(row) : null
   }
 
   async save(root: Aggregate): Promise<void> {
-    const em = this.orm.em.fork()
+    const em = this.orm.em.fork({ keepTransactionContext: true })
     if (root.isDeleted()) {
       await em.nativeDelete(Discussion, { id: root.id })
     } else {

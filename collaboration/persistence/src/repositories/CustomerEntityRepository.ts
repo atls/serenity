@@ -17,7 +17,7 @@ export class CustomerEntityRepository {
   ) {}
 
   async getById(id: string): Promise<Aggregate> {
-    const em = this.orm.em.fork()
+    const em = this.orm.em.fork({ keepTransactionContext: true })
     let row = await em.findOne(Customer, { id })
     if (!row) {
       await em.execute('insert into customer (id) values (?) on conflict (id) do nothing', [id])
@@ -27,7 +27,7 @@ export class CustomerEntityRepository {
   }
 
   async save(root: Aggregate): Promise<void> {
-    const em = this.orm.em.fork()
+    const em = this.orm.em.fork({ keepTransactionContext: true })
     if (root.isDeleted()) {
       await em.nativeDelete(Customer, { id: root.id })
     } else {

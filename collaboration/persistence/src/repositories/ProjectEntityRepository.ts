@@ -1,7 +1,9 @@
 import { MikroORM }                   from '@mikro-orm/core'
+import { LockMode }                   from '@mikro-orm/core'
 import { Inject }                     from '@nestjs/common'
 import { Injectable }                 from '@nestjs/common'
 
+import { ProjectStatus }              from '@collaboration/domain'
 import { Project as Aggregate }       from '@collaboration/domain'
 
 import { Project }                    from '../entities/index.js'
@@ -22,8 +24,27 @@ export class ProjectEntityRepository {
     return this.toAggregate(row)
   }
 
+  async change<T>(id: string, apply: (project: Aggregate) => Promise<T>): Promise<T> {
+    const { root, result } = await this.orm.em.fork().transactional(async (em) => {
+      const row = await em.findOne(Project, { id }, { lockMode: LockMode.PESSIMISTIC_WRITE })
+      if (!row) throw new ProjectEntityNotFoundError(id)
+      const project = this.toAggregate(row)
+      const value = await apply(project)
+      if (project.version !== row.version || project.replyCount !== row.replyCount)
+        await this.persist(project)
+      return { root: project, result: value }
+    })
+    await this.publish(root)
+    return result
+  }
+
   async save(root: Aggregate): Promise<void> {
-    const em = this.orm.em.fork()
+    await this.persist(root)
+    await this.publish(root)
+  }
+
+  private async persist(root: Aggregate) {
+    const em = this.orm.em.fork({ keepTransactionContext: true })
     if (root.isDeleted()) {
       await em.nativeDelete(Project, { id: root.id })
     } else {
@@ -48,7 +69,12 @@ export class ProjectEntityRepository {
       })
       await em.persist(row).flush()
     }
-    await root.pullDomainEvents().reduce(async (previous, event) => {
+  }
+
+  private async publish(root: Aggregate) {
+    const events = root.pullDomainEvents()
+    if (root.status === ProjectStatus.draft) return
+    await events.reduce(async (previous, event) => {
       await previous
       await this.publisher.publish(event)
     }, Promise.resolve())

@@ -16,14 +16,16 @@ export const identityClient = Symbol('IdentityService')
 export class ProfileRoles {
   constructor(@Inject(identityClient) private readonly client: ClientGrpc) {}
 
-  async read(): Promise<Map<string, Role>> {
+  async read(ids?: Array<string>): Promise<Map<string, Role>> {
     const identityService = this.client.getService<identity.IdentityService>('IdentityService')
     const roles = new Map<string, Role>()
     const seen = new Set<string>()
     const take = 100
     const load = async (offset: number): Promise<void> => {
       const { rows, pageInfo } = await firstValueFrom(
-        identityService.getUsers({ pager: { offset, take } }).pipe(timeout(5000))
+        identityService
+          .getUsers({ pager: { offset, take }, ...(ids ? { filters: { id: ids } } : {}) })
+          .pipe(timeout(5000))
       )
       if (!rows || !pageInfo || (pageInfo.hasNext && !rows.length)) {
         throw new IdentityPageError()

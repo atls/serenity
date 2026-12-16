@@ -20,6 +20,7 @@ export const startGateway = async (t: TestContext) => {
   const reads: Array<string> = []
   const writes: Array<string> = []
   const activities: Array<string> = []
+  const participants: Array<Array<Buffer | string>> = []
   const kratos = createServer((req, res) => {
     const { cookie } = req.headers
     if (req.url !== '/sessions/whoami' || cookie === 'session=expired') {
@@ -87,10 +88,17 @@ export const startGateway = async (t: TestContext) => {
   })
   await add('collaboration', 'CollaborationService', {
     getProjects: unary(() => ({ rows: [{ id: 'project', customerId: 'alice' }] })),
-    getReplies: unary(() => ({ rows: [{ id: 'reply', projectId: 'project' }] })),
-    getChatDiscussions: unary(() => ({
-      rows: [{ id: 'chat', customerId: 'alice', specialistId: 'bob' }],
-    })),
+    getReplies: (call: grpc.ServerUnaryCall<object, object>, done: grpc.sendUnaryData<object>) => {
+      participants.push(call.metadata.get('serenity-participant'))
+      done(null, { rows: [{ id: 'reply', projectId: 'project' }] })
+    },
+    getChatDiscussions: (
+      call: grpc.ServerUnaryCall<object, object>,
+      done: grpc.sendUnaryData<object>
+    ) => {
+      participants.push(call.metadata.get('serenity-participant'))
+      done(null, { rows: [{ id: 'chat', customerId: 'alice', specialistId: 'bob' }] })
+    },
   })
   const port = await new Promise<number>((resolve, reject) => {
     server.bindAsync('127.0.0.1:0', grpc.ServerCredentials.createInsecure(), (error, bound) => {
@@ -133,5 +141,5 @@ export const startGateway = async (t: TestContext) => {
       errors?: Array<{ extensions: { code: string } }>
     }>
   }
-  return { request, reads, writes, activities }
+  return { request, reads, writes, activities, participants }
 }

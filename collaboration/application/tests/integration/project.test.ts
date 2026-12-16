@@ -54,21 +54,27 @@ it('creates a project and a linked specialist reply with its discussion', async 
       CreateProjectCommand,
       CustomerService,
       ProjectService,
+      ProjectQueriesService,
+      ReplyService,
+      DiscussionQueriesService,
       SpecialistService,
       ReplyQueriesService,
     } = await import('../../src/index.js')
-    const { PersistenceModule } = await import('@collaboration/persistence')
+    const { PersistenceModule, ReplyEntityRepository } = await import('@collaboration/persistence')
     const { PermissionSynchronizer } =
       await import('../../src/permissions/permission-synchronizer.js')
     const { KetoRelations } = await import('../../src/permissions/keto-relations.js')
     const { identityClient } = await import('../../src/permissions/profile-roles.js')
     const customerId = randomUUID()
     const specialistId = randomUUID()
+    const otherCustomer = randomUUID()
+    const otherSpecialist = randomUUID()
     const roles = new Map<string, string>([
       [customerId, 'customer'],
       [specialistId, 'specialist'],
     ])
     let incomplete = false
+    let unavailable = false
     let fail = false
     let snapshot: Array<Relation> = []
     let competing: Promise<boolean> | undefined
@@ -95,6 +101,7 @@ it('creates a project and a linked specialist reply with its discussion', async 
         .overrideProvider(KetoRelations)
         .useValue({
           configured: false,
+          allows: async () => !unavailable,
           synchronize: async (relations: Array<Relation>) => {
             if (fail) throw new Error('Unavailable')
             if (duringWrite) {
@@ -156,19 +163,41 @@ it('creates a project and a linked specialist reply with its discussion', async 
         })
       )
       assert.equal(project.id, 'P000001')
+      roles.set(otherCustomer, 'customer')
+      roles.set(otherSpecialist, 'specialist')
+      const queries = app.get(ProjectQueriesService)
+      const drafts = { customerId: [customerId] }
+      assert.deepEqual((await queries.findAll(undefined, drafts)).rows, [])
+      assert.deepEqual((await queries.findAll(undefined, drafts, otherCustomer)).rows, [])
+      assert.equal((await queries.findAll(undefined, drafts, customerId)).rows.length, 1)
+      await assert.rejects(
+        app
+          .get(CustomerService)
+          .publishProject({ projectId: project.id, customerId: otherCustomer })
+      )
+      await assert.rejects(
+        app
+          .get(ProjectService)
+          .addReply({ projectId: project.id, specialistId, message: 'Too early' })
+      )
+      await app.get(CustomerService).publishProject({ projectId: project.id, customerId })
       const reply = await app
         .get(ProjectService)
         .addReply({ projectId: project.id, specialistId, message: 'Available' })
       const result = await replica
         .get(ReplyQueriesService)
-        .findAll({ offset: 0, take: 1 }, { projectId: [project.id], specialistId: [specialistId] })
+        .findAll(
+          { offset: 0, take: 1 },
+          { projectId: [project.id], specialistId: [specialistId] },
+          specialistId
+        )
       assert.equal(result.rows.length, 1)
       assert.equal(result.rows[0].id, reply.id)
       assert.equal(result.rows[0].discussion.messages[0].content, 'Available')
       assert.equal(result.pageInfo.hasNext, false)
       assert.deepEqual(events, [
         'collaboration/specialist-updated',
-        'collaboration/project-created',
+        'collaboration/project-published',
       ])
       const first = app.get(PermissionSynchronizer)
       const second = replica.get(PermissionSynchronizer)
@@ -180,9 +209,52 @@ it('creates a project and a linked specialist reply with its discussion', async 
       assert.deepEqual(subjects('owner'), [customerId])
       assert.deepEqual(subjects('author'), [specialistId])
       assert.deepEqual(subjects('participants'), [customerId, specialistId])
-      assert.deepEqual(subjects('marketplace'), [])
-      await app.get(CustomerService).publishProject({ projectId: project.id })
-      await app.get(ProjectService).chooseSpecialist({ replyId: reply.id })
+      assert.equal(subjects('marketplace').length, 1)
+      const replies = app.get(ReplyQueriesService)
+      const messages = app.get(DiscussionQueriesService)
+      const filter = { id: [reply.id] }
+      assert.deepEqual((await replies.findAll(undefined, filter)).rows, [])
+      assert.deepEqual((await replies.findAll(undefined, filter, otherCustomer)).rows, [])
+      assert.deepEqual((await replies.findAll(undefined, filter, otherSpecialist)).rows, [])
+      assert.deepEqual((await messages.findAll(undefined, undefined, otherSpecialist)).rows, [])
+      assert.equal((await replies.findAll(undefined, filter, customerId)).rows.length, 1)
+      await assert.rejects(
+        app
+          .get(ReplyService)
+          .addMessage({ authorId: otherSpecialist, replyId: reply.id, message: 'No' })
+      )
+      unavailable = true
+      assert.equal((await queries.findAll()).rows.length, 1)
+      assert.deepEqual((await replies.findAll(undefined, filter, customerId)).rows, [])
+      await assert.rejects(
+        app.get(ProjectService).chooseSpecialist({ replyId: reply.id, customerId })
+      )
+      unavailable = false
+      await assert.rejects(
+        app.get(ProjectService).chooseSpecialist({ replyId: reply.id, customerId: otherCustomer })
+      )
+      const repository = app.get(ReplyEntityRepository)
+      const save = repository.save.bind(repository)
+      const failure = t.mock.method(repository, 'save', async (row: Parameters<typeof save>[0]) => {
+        await save(row)
+        throw new Error('Failure after reply write')
+      })
+      await assert.rejects(
+        app.get(ProjectService).chooseSpecialist({ replyId: reply.id, customerId }),
+        /Failure after reply write/
+      )
+      failure.mock.restore()
+      assert.equal((await replica.get(ReplyEntityRepository).getById(reply.id)).status, 'new')
+      const choices = await Promise.allSettled(
+        [app, replica].map(async (server) =>
+          server.get(ProjectService).chooseSpecialist({ replyId: reply.id, customerId }))
+      )
+      assert.equal(choices.filter((choice) => choice.status === 'fulfilled').length, 1)
+      await assert.rejects(
+        app
+          .get(ProjectService)
+          .confirmReply({ projectId: project.id, specialistId: otherSpecialist })
+      )
       fail = true
       await assert.rejects(first.refresh(), /Unavailable/)
       assert.deepEqual(subjects('selected'), [])
@@ -193,6 +265,9 @@ it('creates a project and a linked specialist reply with its discussion', async 
       await first.refresh()
       assert.deepEqual(subjects('selected'), [specialistId])
       await app.get(ProjectService).rejectReply({ projectId: project.id, specialistId })
+      await assert.rejects(
+        app.get(ProjectService).confirmReply({ projectId: project.id, specialistId })
+      )
       await second.refresh()
       await first.refresh()
       assert.deepEqual(subjects('selected'), [])

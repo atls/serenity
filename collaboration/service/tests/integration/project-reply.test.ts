@@ -16,6 +16,7 @@ import { promisify }          from 'node:util'
 
 import { ClientProxyFactory } from '@nestjs/microservices'
 import { Test }               from '@nestjs/testing'
+import grpc                   from '@grpc/grpc-js'
 import { firstValueFrom }     from 'rxjs'
 import { of }                 from 'rxjs'
 import { timeout }            from 'rxjs'
@@ -54,9 +55,19 @@ it('creates a project and its first reply over gRPC', async (t) => {
     })
     await run(join(bindir, 'createdb'), ['-h', socket, '-U', user, database])
     const { ServiceModule } = await import('../../src/module.js')
+    const { OrderAccess } = await import('@collaboration/application')
     const { SEARCH_EVENTS_CLIENT, PersistenceModule } = await import('@collaboration/persistence')
     await PersistenceModule.migrate()
     const testing = await Test.createTestingModule({ imports: [ServiceModule] })
+      .overrideProvider(OrderAccess)
+      .useValue({
+        role: async () => true,
+        project: async (id: string, project: { customerId: string }, action: string) =>
+          action === 'reply' ? id !== project.customerId : id === project.customerId,
+        participants: async () => true,
+        reply: async () => true,
+        discussion: async () => true,
+      })
       .overrideProvider(SEARCH_EVENTS_CLIENT)
       .useValue({ emit: () => of(undefined) })
       .compile()
@@ -72,11 +83,20 @@ it('creates a project and its first reply over gRPC', async (t) => {
     try {
       await app.listen()
       const client: ClientGrpc = proxy
-      const service = client.getService<collaboration.CollaborationService>('CollaborationService')
+      type Service = collaboration.CollaborationService
+      const service = client.getService<
+        Pick<Service, 'addProjectReply' | 'createProject' | 'publishProject'> & {
+          getReplies: (
+            request: collaboration.GetRepliesRequest,
+            metadata?: grpc.Metadata
+          ) => ReturnType<Service['getReplies']>
+        }
+      >('CollaborationService')
+      const customerId = randomUUID()
       const { result: project } = await firstValueFrom(
         service
           .createProject({
-            customerId: randomUUID(),
+            customerId,
             categoryId: randomUUID(),
             name: 'Repair',
             description: 'Repair',
@@ -89,6 +109,11 @@ it('creates a project and its first reply over gRPC', async (t) => {
           .pipe(timeout(5000))
       )
       assert.equal(project?.id, 'P000001')
+      await assert.rejects(
+        firstValueFrom(service.publishProject({ projectId: project.id, customerId: randomUUID() })),
+        { code: 7 }
+      )
+      await firstValueFrom(service.publishProject({ projectId: project.id, customerId }))
       const { result: reply } = await firstValueFrom(
         service
           .addProjectReply({
@@ -100,6 +125,19 @@ it('creates a project and its first reply over gRPC', async (t) => {
       )
       assert.ok(reply?.id)
       assert.equal(reply.projectId, project.id)
+      const anonymous = await firstValueFrom(service.getReplies({ filters: { id: [reply.id] } }))
+      assert.deepEqual(anonymous.rows, [])
+      const metadata = new grpc.Metadata()
+      metadata.set('serenity-participant', customerId)
+      const owned = await firstValueFrom(
+        service.getReplies({ filters: { id: [reply.id] } }, metadata)
+      )
+      assert.equal(owned.rows?.[0]?.discussion?.messages?.[0]?.content, 'Available')
+      metadata.add('serenity-participant', randomUUID())
+      const ambiguous = await firstValueFrom(
+        service.getReplies({ filters: { id: [reply.id] } }, metadata)
+      )
+      assert.deepEqual(ambiguous.rows, [])
     } finally {
       proxy.close()
       await app.close()
