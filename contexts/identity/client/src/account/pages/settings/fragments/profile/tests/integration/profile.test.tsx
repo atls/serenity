@@ -1,0 +1,61 @@
+import '@testing/fragment-dom'
+import '@testing/fragment-dom/hyperion'
+
+import assert        from 'node:assert/strict'
+import { it }        from 'node:test'
+
+import { fireEvent } from '@testing-library/react'
+import { render }    from '@testing-library/react'
+import React         from 'react'
+
+const { ProfileFragment } = await import('../../fragment.js')
+
+it('keeps entered profile fields on failure and sends trimmed values when retried', async (t) => {
+  const original = globalThis.FormData
+  globalThis.FormData = window.FormData
+  t.after(() => {
+    globalThis.FormData = original
+  })
+  const save = t.mock.fn(async () => false)
+  const view = render(
+    <ProfileFragment
+      member={{
+        id: 'user',
+        profile: {
+          type: 'customer',
+          personalInformation: { firstName: 'First', lastName: 'Last' },
+          photo: null,
+          address: null,
+          contactInformation: null,
+        },
+      }}
+      actions={{
+        save,
+        upload: async () => {
+          throw new Error('Unexpected upload')
+        },
+      }}
+    />
+  )
+  t.after(view.unmount)
+  const name = view.getByRole('textbox', { name: 'Имя' })
+  const city = view.getByRole('textbox', { name: 'Ваш город' })
+  const submit = view.getByRole('button', { name: 'Сохранить изменения' })
+  fireEvent.change(name, { target: { value: '   ' } })
+  fireEvent.click(submit)
+  await view.findByText('Укажите имя и фамилию')
+  assert.equal(save.mock.callCount(), 0)
+  fireEvent.change(name, { target: { value: '  Orion  ' } })
+  fireEvent.change(city, { target: { value: 'City' } })
+  fireEvent.click(submit)
+  await view.findByText('Не удалось сохранить. Повторите попытку.')
+  assert.equal(view.getByDisplayValue('City'), city)
+  save.mock.mockImplementation(async () => true)
+  fireEvent.click(submit)
+  await view.findByText('Изменения сохранены')
+  assert.equal(save.mock.callCount(), 2)
+  assert.deepEqual(save.mock.calls[1]?.arguments, [
+    { firstName: 'Orion', lastName: 'Last', address: 'City', phone: '' },
+    undefined,
+  ])
+})

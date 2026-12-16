@@ -1,0 +1,76 @@
+import type { Member }    from '@identity/client/account/settings'
+import type { ReactNode } from 'react'
+
+import type { links }     from '../session.js'
+
+import { Mark }           from '@serenity/ui/brand'
+
+import * as styles        from './styles.css.js'
+import { ThemeSwitch }    from './theme.js'
+
+export function CabinetLayout({
+  children,
+  member,
+  links: nav,
+}: {
+  children: ReactNode
+  member: Member
+  links: ReturnType<typeof links>
+}) {
+  const { firstName, lastName } = member.profile?.personalInformation ?? {}
+  const photo = member.profile?.photo?.url
+  const avatar = (
+    <span
+      aria-hidden
+      className={styles.avatar}
+      style={photo ? { backgroundImage: `url("${photo}")` } : undefined}
+    >
+      {!photo && firstName?.slice(0, 1)}
+    </span>
+  )
+  return (
+    <>
+      <header className={styles.header}>
+        <a href={nav.site} aria-label='Serenity'>
+          <Mark />
+        </a>
+        <nav className={styles.site}>
+          <a href={nav.site}>Каталог услуг</a>
+          <a href={`${nav.site}/specialists`}>Специалисты</a>
+          <a href={`${nav.site}/projects`}>Заказы</a>
+        </nav>
+        <ThemeSwitch />
+        <a className={styles.member} href='/settings'>
+          {avatar}
+          <span>{firstName}</span>
+        </a>
+      </header>
+      <main className={styles.container}>
+        <h1 className={styles.heading}>Настройки</h1>
+        <div className={styles.grid}>
+          <div className={styles.body}>{children}</div>
+          <aside className={styles.panel}>
+            <div className={styles.account}>
+              {avatar}
+              <div className={styles.body}>
+                <strong>
+                  {firstName} {lastName}
+                </strong>
+                <div className={styles.role}>
+                  {member.profile?.type === 'customer' ? 'Заказчик' : 'Исполнитель'}
+                </div>
+              </div>
+            </div>
+            <nav className={styles.menu} aria-label='Кабинет'>
+              <a aria-current='page' href='/settings'>
+                Настройки
+              </a>
+              <a href={nav.security}>Пароль и вход</a>
+              <a href={nav.logout}>Выйти</a>
+            </nav>
+          </aside>
+        </div>
+      </main>
+    </>
+  )
+}

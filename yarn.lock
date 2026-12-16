@@ -2946,6 +2946,32 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@cabinet/renderer-entrypoint@workspace:applications/cabinet/entrypoints/renderer":
+  version: 0.0.0-use.local
+  resolution: "@cabinet/renderer-entrypoint@workspace:applications/cabinet/entrypoints/renderer"
+  dependencies:
+    "@apollo/client": "npm:4.3.9"
+    "@atls/next-config-with-pnp-workspaces": "npm:0.0.1"
+    "@identity/client": "workspace:*"
+    "@serenity/api": "workspace:*"
+    "@serenity/ui": "workspace:*"
+    "@types/node": "npm:24.19.4"
+    "@types/react": "npm:19.3.3"
+    "@types/react-dom": "npm:19.3.0"
+    "@typescript/lib-dom": "npm:@types/web@0.0.369"
+    "@ui/theme": "workspace:*"
+    "@vanilla-extract/css": "npm:1.21.3"
+    "@vanilla-extract/next-plugin": "npm:2.5.2"
+    graphql: "npm:16.14.2"
+    next: "npm:16.5.1"
+    react: "npm:19.3.1"
+    react-dom: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
+    rxjs: "npm:7.8.2"
+    typescript: "npm:5.9.3"
+  languageName: unknown
+  linkType: soft
+
 "@catalog/application@npm:0.1.1, @catalog/application@workspace:catalog/application":
   version: 0.0.0-use.local
   resolution: "@catalog/application@workspace:catalog/application"
@@ -5431,6 +5457,8 @@ __metadata:
     "@atls/next-identity-integration": "npm:1.0.6"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
+    "@serenity/api": "workspace:*"
+    "@serenity/ui": "workspace:*"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
     "@testing/fragment-dom": "workspace:*"

@@ -1,10 +1,22 @@
 import assert              from 'node:assert/strict'
 import { it }              from 'node:test'
 
-import { resolveReturnTo } from '../return-to.js'
+import { resolveReturnTo } from '../../return-to.js'
 
 const site = 'https://serenity.demo.atls.tech/'
 const accounts = 'https://accounts.serenity.demo.atls.tech/'
+
+it('allows only the configured Cabinet origin', () => {
+  const cabinet = 'https://cabinet.serenity.demo.atls.tech'
+  const settings = `${cabinet}/settings`
+  assert.equal(resolveReturnTo(settings, site, accounts, cabinet), settings)
+  assert.equal(resolveReturnTo(settings, site, accounts, ''), site)
+  assert.equal(resolveReturnTo(`${cabinet}.example.test/`, site, accounts, cabinet), site)
+  assert.equal(
+    resolveReturnTo('https://user@cabinet.serenity.demo.atls.tech/', site, accounts, cabinet),
+    site
+  )
+})
 
 it('preserves return paths on the configured Site and Accounts origins', () => {
   assert.equal(

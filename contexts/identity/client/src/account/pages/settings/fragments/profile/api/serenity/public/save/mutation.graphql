@@ -1,0 +1,15 @@
+mutation SaveCabinetProfile($input: UpdateProfileInput!) {
+  updateProfile(input: $input) {
+    result {
+      type
+    }
+    errors {
+      id
+      firstName
+      lastName
+      phone
+      address
+      photoId
+    }
+  }
+}

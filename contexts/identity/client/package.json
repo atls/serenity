@@ -4,9 +4,12 @@
   "license": "BSD-3-Clause",
   "type": "module",
   "exports": {
+    "./account/settings": "./src/account/pages/settings/index.ts",
     "./account/role": "./src/account/features/role/index.ts"
   },
   "dependencies": {
+    "@serenity/api": "workspace:*",
+    "@serenity/ui": "workspace:*",
     "@ui/theme": "workspace:*",
     "@vanilla-extract/css": "1.21.3",
     "react": "19.3.1"
