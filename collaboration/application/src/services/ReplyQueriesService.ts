@@ -7,6 +7,7 @@ import { Reply }            from '@collaboration/persistence'
 
 import { OrderAccess }      from '../permissions/order-access.js'
 import { discussionResult } from './discussion-result.js'
+import { visiblePage }      from './visible-page.js'
 
 @Injectable()
 export class ReplyQueriesService {
@@ -30,48 +31,51 @@ export class ReplyQueriesService {
       },
       { fields: ['id', 'customerId'] }
     )
-    const records = await em.find(
-      Reply,
-      {
-        $or: [{ specialistId: user }, { projectId: { $in: owned.map((project) => project.id) } }],
-        ...(filters?.id?.length ? { id: { $in: filters.id } } : {}),
-        ...(filters?.projectId?.length ? { projectId: { $in: filters.projectId } } : {}),
-        ...(filters?.specialistId?.length ? { specialistId: { $in: filters.specialistId } } : {}),
-      },
-      {
-        ...(pager ? { offset: pager.offset || 0, limit: (pager.take || 25) + 1 } : {}),
-        populate: ['discussion.messages'],
-      }
-    )
-    const projectIds = [...new Set(records.map((row) => row.projectId))]
-    const projects = await em.find(
-      Project,
-      { id: { $in: projectIds } },
-      { fields: ['id', 'customerId'] }
-    )
-    const byId = new Map(projects.map((row) => [row.id, row]))
-    const allowed = await Promise.all(
-      records.map(async (row) => {
-        const project = byId.get(row.projectId)
-        const thread = row.discussion
-        return (
-          !!project &&
-          (project.customerId === user || row.specialistId === user) &&
-          project.customerId === thread.customerId &&
-          row.specialistId === thread.specialistId &&
-          (await this.access.participants(thread)) &&
-          (await this.access.reply(row.id, user)) &&
-          this.access.discussion(thread, user, 'read')
-        )
-      })
-    )
-    const rows = records
-      .filter((_, index) => allowed[index])
-      .map((row) => ({
-        ...row,
-        discussionId: row.discussionId,
-        discussion: discussionResult(row.discussion),
-      }))
-    return { rows, pageInfo: { hasNext: pager ? rows.length > (pager.take || 25) : false } }
+    return visiblePage(pager, async (batch) => {
+      const records = await em.find(
+        Reply,
+        {
+          $or: [{ specialistId: user }, { projectId: { $in: owned.map((project) => project.id) } }],
+          ...(filters?.id?.length ? { id: { $in: filters.id } } : {}),
+          ...(filters?.projectId?.length ? { projectId: { $in: filters.projectId } } : {}),
+          ...(filters?.specialistId?.length ? { specialistId: { $in: filters.specialistId } } : {}),
+        },
+        {
+          ...batch,
+          orderBy: { id: 'asc' },
+          populate: ['discussion.messages'],
+        }
+      )
+      const projectIds = [...new Set(records.map((row) => row.projectId))]
+      const projects = await em.find(
+        Project,
+        { id: { $in: projectIds } },
+        { fields: ['id', 'customerId'] }
+      )
+      const byId = new Map(projects.map((row) => [row.id, row]))
+      const allowed = await Promise.all(
+        records.map(async (row) => {
+          const project = byId.get(row.projectId)
+          const thread = row.discussion
+          return (
+            !!project &&
+            (project.customerId === user || row.specialistId === user) &&
+            project.customerId === thread.customerId &&
+            row.specialistId === thread.specialistId &&
+            (await this.access.participants(thread)) &&
+            (await this.access.reply(row.id, user)) &&
+            this.access.discussion(thread, user, 'read')
+          )
+        })
+      )
+      const rows = records
+        .filter((_, index) => allowed[index])
+        .map((row) => ({
+          ...row,
+          discussionId: row.discussionId,
+          discussion: discussionResult(row.discussion),
+        }))
+      return { visible: rows, scanned: records.length }
+    })
   }
 }

@@ -6,6 +6,7 @@ import { ProjectStatus } from '@collaboration/domain'
 import { Project }       from '@collaboration/persistence'
 
 import { OrderAccess }   from '../permissions/order-access.js'
+import { visiblePage }   from './visible-page.js'
 
 @Injectable()
 export class ProjectQueriesService {
@@ -22,32 +23,34 @@ export class ProjectQueriesService {
     const privateList = Boolean(
       user && filters?.customerId?.length === 1 && filters.customerId[0] === user
     )
-    const records = await this.orm.em.fork().find(
-      Project,
-      {
-        ...(privateList ? {} : { status: { $ne: ProjectStatus.draft } }),
-        ...(filters?.id?.length ? { id: { $in: filters.id } } : {}),
-        ...(filters?.customerId?.length ? { customerId: { $in: filters.customerId } } : {}),
-      },
-      { ...(pager ? { offset: pager.offset || 0, limit: (pager.take || 25) + 1 } : {}) }
-    )
-    const allowed = await Promise.all(
-      records.map(
-        async (row) =>
-          row.status !== ProjectStatus.draft ||
-          Boolean(
-            user &&
-            (await this.access.role(user, 'customer')) &&
-            (await this.access.project(user, row, 'edit'))
-          )
+    return visiblePage(pager, async (batch) => {
+      const records = await this.orm.em.fork().find(
+        Project,
+        {
+          ...(privateList ? {} : { status: { $ne: ProjectStatus.draft } }),
+          ...(filters?.id?.length ? { id: { $in: filters.id } } : {}),
+          ...(filters?.customerId?.length ? { customerId: { $in: filters.customerId } } : {}),
+        },
+        { ...batch, orderBy: { id: 'asc' } }
       )
-    )
-    const rows = records
-      .filter((_, index) => allowed[index])
-      .map((row) => ({
-        ...row,
-        publicationDate: row.publicationDate?.getTime() ?? null,
-      }))
-    return { rows, pageInfo: { hasNext: pager ? rows.length > (pager.take || 25) : false } }
+      const allowed = await Promise.all(
+        records.map(
+          async (row) =>
+            row.status !== ProjectStatus.draft ||
+            Boolean(
+              user &&
+              (await this.access.role(user, 'customer')) &&
+              (await this.access.project(user, row, 'edit'))
+            )
+        )
+      )
+      const rows = records
+        .filter((_, index) => allowed[index])
+        .map((row) => ({
+          ...row,
+          publicationDate: row.publicationDate?.getTime() ?? null,
+        }))
+      return { visible: rows, scanned: records.length }
+    })
   }
 }

@@ -7,6 +7,7 @@ import { Chat }             from '@collaboration/persistence'
 
 import { OrderAccess }      from '../permissions/order-access.js'
 import { discussionResult } from './discussion-result.js'
+import { visiblePage }      from './visible-page.js'
 
 @Injectable()
 export class DiscussionQueriesService {
@@ -21,21 +22,24 @@ export class DiscussionQueriesService {
     user?: string
   ) {
     if (!user) return { rows: [], pageInfo: { hasNext: false } }
-    const records = await this.orm.em.fork().find(
-      Discussion,
-      {
-        $or: [{ customerId: user }, { specialistId: user }],
-        ...(filters?.id?.length ? { id: { $in: filters.id } } : {}),
-        ...(filters?.customerId?.length ? { customerId: { $in: filters.customerId } } : {}),
-        ...(filters?.specialistId?.length ? { specialistId: { $in: filters.specialistId } } : {}),
-      },
-      {
-        ...(pager ? { offset: pager.offset || 0, limit: (pager.take || 25) + 1 } : {}),
-        populate: ['messages'],
-      }
-    )
-    const rows = await this.visible(records, user)
-    return { rows, pageInfo: { hasNext: pager ? rows.length > (pager.take || 25) : false } }
+    return visiblePage(pager, async (batch) => {
+      const records = await this.orm.em.fork().find(
+        Discussion,
+        {
+          $or: [{ customerId: user }, { specialistId: user }],
+          ...(filters?.id?.length ? { id: { $in: filters.id } } : {}),
+          ...(filters?.customerId?.length ? { customerId: { $in: filters.customerId } } : {}),
+          ...(filters?.specialistId?.length ? { specialistId: { $in: filters.specialistId } } : {}),
+        },
+        {
+          ...batch,
+          orderBy: { id: 'asc' },
+          populate: ['messages'],
+        }
+      )
+      const rows = await this.visible(records, user)
+      return { visible: rows, scanned: records.length }
+    })
   }
 
   async findChatAll(
@@ -45,34 +49,36 @@ export class DiscussionQueriesService {
   ) {
     if (!user) return { rows: [], pageInfo: { hasNext: false } }
     const em = this.orm.em.fork()
-    const chats = await em.find(
-      Chat,
-      {
-        $or: [{ customerId: user }, { specialistId: user }],
-        ...(filters?.id?.length ? { id: { $in: filters.id } } : {}),
-        ...(filters?.customerId?.length ? { customerId: { $in: filters.customerId } } : {}),
-        ...(filters?.specialistId?.length ? { specialistId: { $in: filters.specialistId } } : {}),
-      },
-      { ...(pager ? { offset: pager.offset || 0, limit: (pager.take || 25) + 1 } : {}) }
-    )
-    const threads = chats.length
-      ? await em.find(
-          Discussion,
-          { id: { $in: chats.map((chat) => chat.discussionId) } },
-          { populate: ['messages'] }
-        )
-      : []
-    const rows = await this.visible(
-      threads.filter((thread) =>
-        chats.some(
-          (chat) =>
-            chat.discussionId === thread.id &&
-            chat.customerId === thread.customerId &&
-            chat.specialistId === thread.specialistId
-        )),
-      user
-    )
-    return { rows, pageInfo: { hasNext: pager ? rows.length > (pager.take || 25) : false } }
+    return visiblePage(pager, async (batch) => {
+      const chats = await em.find(
+        Chat,
+        {
+          $or: [{ customerId: user }, { specialistId: user }],
+          ...(filters?.id?.length ? { id: { $in: filters.id } } : {}),
+          ...(filters?.customerId?.length ? { customerId: { $in: filters.customerId } } : {}),
+          ...(filters?.specialistId?.length ? { specialistId: { $in: filters.specialistId } } : {}),
+        },
+        { ...batch, orderBy: { id: 'asc' } }
+      )
+      const threads = chats.length
+        ? await em.find(
+            Discussion,
+            { id: { $in: chats.map((chat) => chat.discussionId) } },
+            { populate: ['messages'] }
+          )
+        : []
+      const rows = await this.visible(
+        chats.flatMap((chat) =>
+          threads.filter(
+            (thread) =>
+              chat.discussionId === thread.id &&
+              chat.customerId === thread.customerId &&
+              chat.specialistId === thread.specialistId
+          )),
+        user
+      )
+      return { visible: rows, scanned: chats.length }
+    })
   }
 
   private async visible(threads: Array<Discussion>, user: string) {
