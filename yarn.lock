@@ -3068,7 +3068,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@collaboration/application@workspace:0.0.1, @collaboration/application@workspace:collaboration/application":
+"@collaboration/application@workspace:*, @collaboration/application@workspace:0.0.1, @collaboration/application@workspace:collaboration/application":
   version: 0.0.0-use.local
   resolution: "@collaboration/application@workspace:collaboration/application"
   dependencies:
@@ -3081,6 +3081,7 @@ __metadata:
     "@nestjs/core": "npm:11.1.27"
     "@nestjs/microservices": "npm:11.1.27"
     "@nestjs/testing": "npm:11.1.27"
+    "@protos/interfaces": "workspace:^"
     amqp-connection-manager: "npm:5.0.1"
     amqplib: "npm:0.9.1"
     class-validator: "npm:0.15.1"
@@ -3152,7 +3153,28 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@collaboration/persistence@npm:0.0.1, @collaboration/persistence@workspace:0.0.1, @collaboration/persistence@workspace:collaboration/persistence":
+"@collaboration/permissions@workspace:*, @collaboration/permissions@workspace:collaboration/infrastructure/permissions":
+  version: 0.0.0-use.local
+  resolution: "@collaboration/permissions@workspace:collaboration/infrastructure/permissions"
+  dependencies:
+    "@collaboration/application": "workspace:*"
+    "@collaboration/persistence": "workspace:*"
+    "@mikro-orm/core": "npm:7.2.13"
+    "@nestjs/common": "npm:11.1.27"
+    "@nestjs/core": "npm:11.1.27"
+    "@nestjs/microservices": "npm:11.1.27"
+    "@protos/interfaces": "workspace:*"
+    "@types/node": "npm:24.19.4"
+    reflect-metadata: "npm:0.2.2"
+    rxjs: "npm:7.8.2"
+  peerDependencies:
+    "@nestjs/common": 11.1.27
+    "@nestjs/core": 11.1.27
+    "@nestjs/microservices": 11.1.27
+  languageName: unknown
+  linkType: soft
+
+"@collaboration/persistence@npm:0.0.1, @collaboration/persistence@workspace:*, @collaboration/persistence@workspace:0.0.1, @collaboration/persistence@workspace:collaboration/persistence":
   version: 0.0.0-use.local
   resolution: "@collaboration/persistence@workspace:collaboration/persistence"
   dependencies:
@@ -3189,6 +3211,7 @@ __metadata:
   dependencies:
     "@collaboration/application": "workspace:0.0.1"
     "@collaboration/domain": "workspace:0.0.1"
+    "@collaboration/permissions": "workspace:*"
     "@collaboration/persistence": "workspace:0.0.1"
     "@grpc/grpc-js": "npm:1.14.7"
     "@grpc/proto-loader": "npm:0.8.1"
@@ -3198,6 +3221,7 @@ __metadata:
     "@nestjs/testing": "npm:11.1.27"
     "@protos/collaboration": "npm:0.0.1"
     "@protos/common": "workspace:^"
+    "@protos/identity": "workspace:^"
     "@protos/interfaces": "workspace:^"
     "@serenity/error-reporting": "workspace:*"
     "@types/node": "npm:12.12.14"
@@ -8117,7 +8141,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@protos/interfaces@npm:0.1.1, @protos/interfaces@workspace:^, @protos/interfaces@workspace:protos/interfaces":
+"@protos/interfaces@npm:0.1.1, @protos/interfaces@workspace:*, @protos/interfaces@workspace:^, @protos/interfaces@workspace:protos/interfaces":
   version: 0.0.0-use.local
   resolution: "@protos/interfaces@workspace:protos/interfaces"
   dependencies:

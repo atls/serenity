@@ -1,5 +1,7 @@
 import 'reflect-metadata'
 
+import type { Relation }   from '@collaboration/application'
+
 import assert              from 'node:assert/strict'
 import { execFile }        from 'node:child_process'
 import { randomUUID }      from 'node:crypto'
@@ -48,17 +50,60 @@ it('creates a project and a linked specialist reply with its discussion', async 
     })
     await run(join(bindir, 'createdb'), ['-h', socket, '-U', user, database])
     const {
-      ApplicationModule,
+      PermissionSynchronizer,
       CreateProjectCommand,
       CustomerService,
       ProjectService,
       SpecialistService,
       ReplyQueriesService,
-    } = await import('../../src/index.js')
+    } = await import('@collaboration/application')
     const { PersistenceModule } = await import('@collaboration/persistence')
+    const { ServiceModule } = await import('../../module.js')
+    const { KetoRelations, identityClient } = await import('@collaboration/permissions')
+    const customerId = randomUUID()
+    const specialistId = randomUUID()
+    const roles = new Map<string, string>([
+      [customerId, 'customer'],
+      [specialistId, 'specialist'],
+    ])
+    let incomplete = false
+    let fail = false
+    let snapshot: Array<Relation> = []
+    let competing: Promise<boolean> | undefined
+    let duringWrite: (() => Promise<boolean>) | undefined
     const events: Array<string> = []
     const createApp = async () =>
-      Test.createTestingModule({ imports: [ApplicationModule] })
+      Test.createTestingModule({ imports: [ServiceModule] })
+        .overrideProvider(identityClient)
+        .useValue({
+          getService: () => ({
+            getUsers: ({ pager }: { pager: { offset: number } }) => {
+              const rows = Array.from(roles, ([id, type]) => ({ id, profile: { type } }))
+              return of(
+                incomplete
+                  ? { rows: [], pageInfo: { hasNext: true } }
+                  : {
+                      rows: rows.slice(pager.offset, pager.offset + 1),
+                      pageInfo: { hasNext: pager.offset + 1 < rows.length },
+                    }
+              )
+            },
+          }),
+        })
+        .overrideProvider(KetoRelations)
+        .useValue({
+          configured: false,
+          synchronize: async (relations: Array<Relation>) => {
+            if (fail) throw new Error('Unavailable')
+            if (duringWrite) {
+              const attempt = duringWrite
+              duringWrite = undefined
+              competing = attempt()
+              await competing
+            }
+            snapshot = relations
+          },
+        })
         .overrideProvider('SEARCH_EVENTS_CLIENT')
         .useValue({
           emit: (topic: string) => {
@@ -85,8 +130,6 @@ it('creates a project and a linked specialist reply with its discussion', async 
         'select count(*) from collaboration_mikro_orm_migrations',
       ])
       assert.equal(stdout.trim(), '1')
-      const customerId = randomUUID()
-      const specialistId = randomUUID()
       await app.get(SpecialistService).update({
         id: specialistId,
         formOfWork: FormOfWork.company,
@@ -125,6 +168,42 @@ it('creates a project and a linked specialist reply with its discussion', async 
         'collaboration/specialist-updated',
         'collaboration/project-created',
       ])
+      const first = app.get(PermissionSynchronizer)
+      const second = replica.get(PermissionSynchronizer)
+      duringWrite = async () => second.refresh()
+      assert.equal(await first.refresh(), true)
+      assert.equal(await competing, false)
+      const subjects = (relation: string) =>
+        snapshot.filter((tuple) => tuple.relation === relation).map((tuple) => tuple.subject_id)
+      assert.deepEqual(subjects('owner'), [customerId])
+      assert.deepEqual(subjects('author'), [specialistId])
+      assert.deepEqual(subjects('participants'), [customerId, specialistId])
+      assert.deepEqual(subjects('marketplace'), [])
+      await app.get(CustomerService).publishProject({ projectId: project.id })
+      await app.get(ProjectService).chooseSpecialist({ replyId: reply.id })
+      fail = true
+      await assert.rejects(first.refresh(), /Unavailable/)
+      assert.deepEqual(subjects('selected'), [])
+      fail = false
+      await second.refresh()
+      assert.deepEqual(subjects('selected'), [specialistId])
+      snapshot = []
+      await first.refresh()
+      assert.deepEqual(subjects('selected'), [specialistId])
+      await app.get(ProjectService).rejectReply({ projectId: project.id, specialistId })
+      await second.refresh()
+      await first.refresh()
+      assert.deepEqual(subjects('selected'), [])
+      assert.equal(subjects('marketplace').length, 1)
+      incomplete = true
+      await assert.rejects(first.refresh(), { name: 'IdentityPageError' })
+      assert.deepEqual(subjects('participants'), [customerId, specialistId])
+      incomplete = false
+      roles.delete(specialistId)
+      await first.refresh()
+      assert.deepEqual(subjects('participants'), [])
+      assert.deepEqual(subjects('author'), [])
+      assert.deepEqual(subjects('owner'), [customerId])
     } finally {
       await Promise.all([app.close(), replica.close()])
     }
