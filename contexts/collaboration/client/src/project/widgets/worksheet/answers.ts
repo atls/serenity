@@ -1,12 +1,10 @@
 import type { MessageDescriptor } from 'react-intl'
 
+import { isWorksheet }            from './fields.js'
 import { forms }                  from './fields.js'
 
 const record = (data: unknown): data is Record<string, unknown> =>
   data !== null && typeof data === 'object' && !Array.isArray(data)
-
-const known = (type: unknown): type is keyof typeof forms =>
-  typeof type === 'string' && Object.hasOwn(forms, type)
 
 function answer(
   key: string,
@@ -57,7 +55,7 @@ export function answers(
   } catch {
     return []
   }
-  if (!record(data) || !known(data.type)) return []
+  if (!record(data) || !isWorksheet(data.type)) return []
   const { messages, fields } = forms[data.type]
   const labels: Record<string, MessageDescriptor> = messages
   const label = (id: string) => format(labels[id])

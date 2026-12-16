@@ -1,0 +1,12 @@
+query DraftServices {
+  categoryGroups {
+    rows {
+      id
+      name
+      children {
+        id
+        name
+      }
+    }
+  }
+}
