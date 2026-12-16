@@ -1,6 +1,6 @@
 import type { GetServerSideProps } from 'next'
 
-import RegistrationPage            from '@identity/registration-page'
+import RegistrationPage            from '@identity/client/account/registration'
 
 const buildSearch = (query: Record<string, Array<string> | string>) => {
   const search = new URLSearchParams()

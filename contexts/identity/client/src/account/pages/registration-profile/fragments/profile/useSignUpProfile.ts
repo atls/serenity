@@ -1,0 +1,88 @@
+import { useCallback } from 'react'
+import { useReducer }  from 'react'
+
+interface ProfileForm {
+  type: string
+  firstName: string
+  lastName: string
+  errors: Partial<Record<'firstName' | 'lastName' | 'type', string>>
+}
+type Action =
+
+    | { type: 'CHANGE'; field: 'firstName' | 'lastName' | 'type'; value: string }
+    | { type: 'RESET' }
+    | { type: 'SET_ERRORS'; errors: ProfileForm['errors'] }
+
+const initialState: ProfileForm = {
+  type: 'specialist',
+  firstName: '',
+  lastName: '',
+  errors: {},
+}
+
+const reducer = (state: ProfileForm, action: Action) => {
+  if (action.type === 'CHANGE') {
+    return {
+      ...state,
+      [action.field]: action.value,
+    }
+  }
+  if (action.type === 'SET_ERRORS') {
+    return {
+      ...state,
+      errors: action.errors,
+    }
+  }
+
+  return initialState
+}
+
+export const useSignUpProfile = () => {
+  const [state, dispatch] = useReducer(reducer, initialState)
+
+  const onChangeType = useCallback((value: string) => {
+    dispatch({ type: 'CHANGE', field: 'type', value })
+  }, [])
+
+  const onChangeFirstName = useCallback((value: string) => {
+    dispatch({ type: 'CHANGE', field: 'firstName', value })
+  }, [])
+
+  const onChangeLastName = useCallback((value: string) => {
+    dispatch({ type: 'CHANGE', field: 'lastName', value })
+  }, [])
+
+  const onCreate = useCallback(async () => {
+    const url = window.location.href.replace(window.location.origin, '')
+
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        type: state.type,
+        firstName: state.firstName,
+        lastName: state.lastName,
+      }),
+    })
+
+    const body = await response.json()
+
+    if (body.errors) {
+      dispatch({ type: 'SET_ERRORS', errors: body.errors })
+    } else {
+      const { redirect_to: redirectTo } = body
+
+      window.location.href = redirectTo
+    }
+  }, [state])
+
+  return {
+    ...state,
+    onChangeType,
+    onChangeFirstName,
+    onChangeLastName,
+    onCreate,
+  }
+}
