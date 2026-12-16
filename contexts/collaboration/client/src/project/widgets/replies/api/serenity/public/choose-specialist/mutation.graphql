@@ -1,0 +1,8 @@
+mutation ChooseSpecialist($input: ChooseSpecialistInput!) {
+  chooseSpecialist(input: $input) {
+    result {
+      id
+      status
+    }
+  }
+}

@@ -6,7 +6,7 @@ import { useQuery }               from '@apollo/client/react'
 import { gql }                    from 'graphql-tag'
 
 export const query: TypedDocumentNode<{ categoryGroups?: { rows: Array<Category> } }> = gql`
-  query Categorys {
+  query CatalogCategories {
     categoryGroups {
       rows {
         id

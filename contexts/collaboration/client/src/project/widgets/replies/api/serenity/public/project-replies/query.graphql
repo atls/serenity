@@ -1,0 +1,46 @@
+query ProjectReplies($projectId: ID) {
+  me {
+    profile {
+      type
+      photo {
+        url
+      }
+    }
+    replies(projectId: $projectId) {
+      id
+      status
+      discussion {
+        id
+        messages {
+          id
+          content
+          author {
+            photo {
+              url
+            }
+            personalInformation {
+              firstName
+              lastName
+            }
+          }
+          member {
+            id
+            rating
+            interaction {
+              formOfWork
+              name
+            }
+            specialisation {
+              main {
+                name
+              }
+              additional {
+                name
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

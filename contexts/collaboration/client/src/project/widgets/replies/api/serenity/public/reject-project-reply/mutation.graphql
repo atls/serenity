@@ -1,0 +1,8 @@
+mutation RejectProjectReply($input: RejectProjectReplyInput!) {
+  rejectProjectReply(input: $input) {
+    result {
+      id
+      status
+    }
+  }
+}

@@ -1,18 +1,17 @@
 import '@testing/fragment-dom'
 import '@testing/fragment-dom/hyperion'
 
-import assert                   from 'node:assert/strict'
-import { it }                   from 'node:test'
+import assert                              from 'node:assert/strict'
+import { it }                              from 'node:test'
 
-import { MockedProvider }       from '@apollo/client/testing/react'
-import { render }               from '@testing-library/react'
-import { MemoryRouterProvider } from 'next-router-mock/MemoryRouterProvider/next-13.5'
-import { IntlProvider }         from 'react-intl'
-import React                    from 'react'
+import { MockedProvider }                  from '@apollo/client/testing/react'
+import { render }                          from '@testing-library/react'
+import { MemoryRouterProvider }            from 'next-router-mock/MemoryRouterProvider/next-13.5'
+import { IntlProvider }                    from 'react-intl'
+import React                               from 'react'
 
-import { ThemeProvider }        from '@ui/theme'
-
-import { query }                from '../../api/useResults.js'
+import { ThemeProvider }                   from '@ui/theme'
+import { SearchProjectsDocument as query } from '@serenity/api/serenity/public'
 
 const { Results } = await import('../../fragment.js')
 
@@ -21,7 +20,7 @@ it('renders a project from the category search and keeps the query visible', asy
     id: 'order',
     name: 'Repair the floor',
     category: { id: 'repairs', name: 'Repairs' },
-    description: 'Floor repair',
+    description: null,
     budget: 1200,
     legalEntitiesOnly: false,
     views: 2,

@@ -1,0 +1,20 @@
+query SearchProjects($filters: SearchProjectsFilter, $query: String!) {
+  search {
+    projects(filters: $filters, query: $query) {
+      rows {
+        id
+        name
+        category {
+          id
+          name
+        }
+        description
+        budget
+        legalEntitiesOnly
+        views
+        replyCount
+        publicationDate
+      }
+    }
+  }
+}

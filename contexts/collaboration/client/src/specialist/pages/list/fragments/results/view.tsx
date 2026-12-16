@@ -1,24 +1,32 @@
-import type { IntlShape }   from 'react-intl'
+import type { SearchSpecialistsQuery } from '@serenity/api/serenity/public'
+import type { IntlShape }              from 'react-intl'
 
-import type { Specialist }  from './specialist.js'
+import React                           from 'react'
 
-import React                from 'react'
+import { Search }                      from '@serenity/ui/search'
+import { Avatar }                      from '@ui/avatar'
+import { Button }                      from '@ui/button'
+import { Carousel }                    from '@ui/carousel'
+import { ChatIcon }                    from '@ui/icons'
+import { StarIcon }                    from '@ui/icons'
+import { Image }                       from '@ui/image'
+import { Box }                         from '@ui/layout'
+import { Column }                      from '@ui/layout'
+import { Layout }                      from '@ui/layout'
+import { Row }                         from '@ui/layout'
+import { NextLink as Link }            from '@ui/link'
+import { Text }                        from '@ui/text'
 
-import { Search }           from '@serenity/ui/search'
-import { Avatar }           from '@ui/avatar'
-import { Button }           from '@ui/button'
-import { Carousel }         from '@ui/carousel'
-import { ChatIcon }         from '@ui/icons'
-import { StarIcon }         from '@ui/icons'
-import { Image }            from '@ui/image'
-import { Box }              from '@ui/layout'
-import { Column }           from '@ui/layout'
-import { Layout }           from '@ui/layout'
-import { Row }              from '@ui/layout'
-import { NextLink as Link } from '@ui/link'
-import { Text }             from '@ui/text'
+import messages                        from '../../locales/results.js'
 
-import messages             from '../../locales/results.js'
+type SearchResults = SearchSpecialistsQuery['search']['specialists']['rows']
+
+function displayName({ interaction, profile }: SearchResults[number]) {
+  if (interaction?.formOfWork === 'company' && interaction.name) return interaction.name
+
+  const { firstName, lastName } = profile.personalInformation
+  return `${firstName} ${lastName}`
+}
 
 export const Specialists = ({
   intl,
@@ -28,7 +36,7 @@ export const Specialists = ({
   onContact,
 }: {
   intl: IntlShape
-  specialists?: Array<Specialist>
+  specialists?: SearchResults
   searchDefaultValue?: string
   onSearch?: (value: string) => void
   onContact?: (recipient: { id: string; name: string; photo: string | null }) => void
@@ -105,22 +113,20 @@ export const Specialists = ({
                                   lineHeight='medium'
                                   color='black'
                                 >
-                                  {specialist.interaction.formOfWork === 'company'
-                                    ? specialist.interaction.name
-                                    : `${specialist.profile.personalInformation.firstName} ${specialist.profile.personalInformation.lastName}`}
+                                  {displayName(specialist)}
                                 </Text>
                               </Link>
                             </Layout>
                             <Layout alignItems='center'>
                               <Layout>
                                 <Text color='silver' lineHeight='medium' wordBreak='break-word'>
-                                  {specialist.specialisation.main
-                                    .map((item) => item.name)
+                                  {specialist.specialisation?.main
+                                    ?.map((item) => item.name)
                                     .join(', ')}
                                 </Text>
                               </Layout>
                               <Layout>
-                                {specialist.specialisation.additional[0] && (
+                                {specialist.specialisation?.additional?.[0] && (
                                   <Box
                                     bg='alto'
                                     ml='12px'
@@ -147,10 +153,7 @@ export const Specialists = ({
                               onContact?.({
                                 id: specialist.id,
                                 photo: specialist.profile.photo?.url || null,
-                                name:
-                                  specialist.interaction.formOfWork === 'company'
-                                    ? specialist.interaction.name
-                                    : `${specialist.profile.personalInformation.firstName} ${specialist.profile.personalInformation.lastName}`,
+                                name: displayName(specialist),
                               })
                             }
                           >

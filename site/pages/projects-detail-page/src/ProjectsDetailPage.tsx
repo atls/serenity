@@ -1,8 +1,8 @@
 import type { useDataProjects } from './useData.js'
-import type { useDataReplies }  from './useData.js'
 
 import React                    from 'react'
 
+import { ProjectReplies }       from '@collaboration/client/project/replies'
 import { Box }                  from '@ui/layout'
 import { Column }               from '@ui/layout'
 import { Layout }               from '@ui/layout'
@@ -10,17 +10,14 @@ import Catalog                  from '@site/catalog-fragment'
 import Footer                   from '@site/footer-fragment'
 import Navigation               from '@site/navigation-fragment'
 import ProjectCustomer          from '@site/project-customer-fragment'
-import ProjectReply             from '@site/project-reply-fragment'
 import ProjectsDetail           from '@site/projects-detail-fragment'
 
 export const ProjectsDetailPage = ({
   project,
   id,
-  replies,
 }: {
   project: ReturnType<typeof useDataProjects>
   id: string | null
-  replies: ReturnType<typeof useDataReplies>
 }) => (
   <>
     <Navigation />
@@ -45,11 +42,7 @@ export const ProjectsDetailPage = ({
     <Column>
       <Layout flexBasis={[0, 50]} />
       {id && (
-        <ProjectReply
-          id={id}
-          {...replies}
-          ownerName={project.owner?.profile?.personalInformation}
-        />
+        <ProjectReplies key={id} id={id} ownerName={project.owner?.profile?.personalInformation} />
       )}
     </Column>
     <Footer />

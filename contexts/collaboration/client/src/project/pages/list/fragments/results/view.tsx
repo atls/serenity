@@ -1,17 +1,16 @@
-import type { IntlShape } from 'react-intl'
+import type { SearchProjectsQuery } from '@serenity/api/serenity/public'
+import type { IntlShape }           from 'react-intl'
 
-import React              from 'react'
+import React                        from 'react'
 
-import { Search }         from '@serenity/ui/search'
-import { Box }            from '@ui/layout'
-import { Column }         from '@ui/layout'
-import { Layout }         from '@ui/layout'
-import { Text }           from '@ui/text'
-import ProjectShort       from '@fragments/project-short'
+import { Search }                   from '@serenity/ui/search'
+import { Box }                      from '@ui/layout'
+import { Column }                   from '@ui/layout'
+import { Layout }                   from '@ui/layout'
+import { Text }                     from '@ui/text'
+import ProjectShort                 from '@fragments/project-short'
 
-import messages           from '../../locales/results.js'
-
-export type ProjectRow = Omit<React.ComponentProps<typeof ProjectShort>, 'intl'> & { id: string }
+import messages                     from '../../locales/results.js'
 
 export const Projects = ({
   intl,
@@ -20,7 +19,7 @@ export const Projects = ({
   onSearch,
 }: {
   intl: IntlShape
-  projects?: Array<ProjectRow>
+  projects?: SearchProjectsQuery['search']['projects']['rows']
   searchDefaultValue?: string
   onSearch?: (value: string) => void
 }) => (
@@ -56,7 +55,12 @@ export const Projects = ({
             border='black'
             borderRadius='extra'
           >
-            <ProjectShort intl={intl} {...project} />
+            <ProjectShort
+              intl={intl}
+              {...project}
+              description={project.description ?? undefined}
+              publicationDate={project.publicationDate ?? undefined}
+            />
           </Box>
         ))}
       </Column>

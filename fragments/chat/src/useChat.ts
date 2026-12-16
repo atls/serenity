@@ -13,7 +13,7 @@ import { initialState }           from './chat.reducer.js'
 import { reducer }                from './chat.reducer.js'
 
 export const query: TypedDocumentNode<{ me?: { discussions: Array<Discussion> } }> = gql`
-  query Me {
+  query ChatDiscussions {
     me {
       discussions {
         id
@@ -94,7 +94,7 @@ export const useChat = () => {
 
     saveMessage({
       variables: { input: { recipientId, message } },
-      refetchQueries: ['Me'],
+      refetchQueries: ['Me', 'ChatDiscussions', 'ProjectReplies'],
       onCompleted: (response) => {
         if (response.addDiscussionMessage?.result?.id) {
           dispatch({ type: 'MESSAGE_SENT', id: recipientId, value: message })

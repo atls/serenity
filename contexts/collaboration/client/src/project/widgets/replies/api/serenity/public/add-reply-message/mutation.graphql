@@ -1,0 +1,20 @@
+mutation AddReplyMessage($input: AddReplyMessageInput!) {
+  addReplyMessage(input: $input) {
+    result {
+      id
+      content
+      author {
+        photo {
+          url
+        }
+        personalInformation {
+          firstName
+          lastName
+        }
+      }
+    }
+    errors {
+      message
+    }
+  }
+}

@@ -1,0 +1,23 @@
+mutation AddProjectReply($input: AddProjectReplyInput!) {
+  addProjectReply(input: $input) {
+    result {
+      id
+      discussion {
+        id
+        messages {
+          id
+          content
+          author {
+            photo {
+              url
+            }
+            personalInformation {
+              firstName
+              lastName
+            }
+          }
+        }
+      }
+    }
+  }
+}

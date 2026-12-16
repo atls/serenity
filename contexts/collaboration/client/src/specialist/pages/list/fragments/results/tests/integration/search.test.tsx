@@ -1,28 +1,27 @@
 import '@testing/fragment-dom'
 import '@testing/fragment-dom/hyperion'
 
-import assert                   from 'node:assert/strict'
-import { it }                   from 'node:test'
+import assert                                 from 'node:assert/strict'
+import { it }                                 from 'node:test'
 
-import { MockedProvider }       from '@apollo/client/testing/react'
-import { render }               from '@testing-library/react'
-import { MemoryRouterProvider } from 'next-router-mock/MemoryRouterProvider/next-13.5'
-import { IntlProvider }         from 'react-intl'
-import React                    from 'react'
+import { MockedProvider }                     from '@apollo/client/testing/react'
+import { render }                             from '@testing-library/react'
+import { MemoryRouterProvider }               from 'next-router-mock/MemoryRouterProvider/next-13.5'
+import { IntlProvider }                       from 'react-intl'
+import React                                  from 'react'
 
-import { ThemeProvider }        from '@ui/theme'
-
-import { query }                from '../../api/useResults.js'
+import { ThemeProvider }                      from '@ui/theme'
+import { SearchSpecialistsDocument as query } from '@serenity/api/serenity/public'
 
 const { Results } = await import('../../fragment.js')
 
 it('renders a specialist from the specialisation search and keeps the query visible', async (t) => {
   const row = {
     id: 'specialist',
-    interaction: { formOfWork: 'individual', name: null },
-    specialisation: { main: [{ name: 'Repairs' }], additional: [] },
+    interaction: null,
+    specialisation: null,
     profile: { photo: null, personalInformation: { firstName: 'Test', lastName: 'Specialist' } },
-    description: 'Floor repair',
+    description: null,
     portfolio: [],
     rating: 0,
   }
