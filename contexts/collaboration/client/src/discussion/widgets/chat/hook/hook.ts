@@ -4,14 +4,19 @@ import { useMutation }                  from '@apollo/client/react'
 import { useQuery }                     from '@apollo/client/react'
 import { useCallback }                  from 'react'
 import { useEffect }                    from 'react'
-import { useReducer }                   from 'react'
+import { useState }                     from 'react'
 
+import { MeDocument }                   from '@serenity/api/serenity/public'
+import { ProjectRepliesDocument }       from '@serenity/api/serenity/public'
 import { ChatDiscussionsDocument }      from '@serenity/api/serenity/public'
 import { AddDiscussionMessageDocument } from '@serenity/api/serenity/public'
 
 import { toDiscussion }                 from '../model/discussion.js'
-import { initialState }                 from '../model/reducer.js'
-import { reducer }                      from '../model/reducer.js'
+import { initialState }                 from '../model/state.js'
+import { openConversation }             from '../model/state.js'
+import { refreshConversations }         from '../model/state.js'
+import { clearSentDraft }               from '../model/state.js'
+import { editDraft }                    from '../model/state.js'
 
 const REFETCH_TIMEOUT = 10 * 1000
 
@@ -20,22 +25,21 @@ export const useChat = () => {
     pollInterval: REFETCH_TIMEOUT,
   })
 
-  const [state, dispatch] = useReducer(reducer, initialState)
+  const [state, setState] = useState(initialState)
 
   useEffect(() => {
-    if (data?.me === null) {
-      dispatch({ type: 'SIGN_OUT' })
-    } else if (data?.me) {
-      dispatch({ type: 'LOAD', discussions: data.me.discussions.map(toDiscussion) })
-    }
+    const me = data?.me
+    if (me === undefined) return
+    const conversations = me === null ? null : me.discussions.map(toDiscussion)
+    setState((current) => refreshConversations(current, conversations))
   }, [data?.me])
 
   const onChangeMessage = useCallback((value: string, id: string) => {
-    dispatch({ type: 'CHANGE_MESSAGES', id, value })
+    setState((current) => editDraft(current, id, value))
   }, [])
 
   const onAddChat = useCallback((chat: ActiveChat) => {
-    if (chat.id) dispatch({ type: 'ADD', chat: { ...chat, id: chat.id } })
+    setState((current) => openConversation(current, chat))
   }, [])
 
   const [saveMessage, { loading }] = useMutation(AddDiscussionMessageDocument)
@@ -48,10 +52,10 @@ export const useChat = () => {
 
     saveMessage({
       variables: { input: { recipientId, message } },
-      refetchQueries: ['Me', 'ChatDiscussions', 'ProjectReplies'],
+      refetchQueries: [MeDocument, ChatDiscussionsDocument, ProjectRepliesDocument],
       onCompleted: (response) => {
         if (response.addDiscussionMessage.result?.id) {
-          dispatch({ type: 'MESSAGE_SENT', id: recipientId, value: message })
+          setState((current) => clearSentDraft(current, recipientId, message))
         }
       },
     }).catch((error: unknown) => {
