@@ -10,6 +10,7 @@ import { ReplyRepository }        from '@collaboration/persistence'
 import { ReviewRepository }       from '@collaboration/persistence'
 
 import { OrderAccess }            from '../../permissions/order-access.js'
+import { PermissionSynchronizer } from '../../permissions/synchronize.js'
 import { CompleteProjectCommand } from '../commands/complete.js'
 import { CreateProjectCommand }   from '../commands/create.js'
 import { PublishProjectCommand }  from '../commands/publish.js'
@@ -19,6 +20,7 @@ import { requireAccess }          from '../../permissions/order-access.js'
 @Injectable()
 export class CustomerOrders {
   constructor(
+    @Inject(PermissionSynchronizer) private readonly permissions: PermissionSynchronizer,
     @Inject(OrderAccess) private readonly access: OrderAccess,
     @Inject(CustomerRepository) private readonly customerRepository: CustomerRepository,
     @Inject(ProjectRepository) private readonly projectRepository: ProjectRepository,
@@ -46,13 +48,14 @@ export class CustomerOrders {
     )
 
     await this.projectRepository.save(project)
+    requireAccess(await this.permissions.orderChanged(project.id))
 
     return project
   }
 
   async publishProject(command: PublishProjectCommand) {
     requireAccess(await this.access.role(command.customerId, 'customer'))
-    return this.projectRepository.change(command.projectId, async (project) => {
+    const result = await this.projectRepository.change(command.projectId, async (project) => {
       requireAccess(
         project.status === ProjectStatus.draft &&
           (await this.access.project(command.customerId, project, 'edit'))
@@ -62,6 +65,8 @@ export class CustomerOrders {
       await this.customerRepository.save(customer)
       return project
     })
+    requireAccess(await this.permissions.orderChanged(command.projectId))
+    return result
   }
 
   async completeProject(command: CompleteProjectCommand) {

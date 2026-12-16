@@ -59,6 +59,18 @@ export class KetoRelations implements Relations {
   }
 
   async include(relations: Array<Relation>) {
+    await this.scoped(relations, false)
+  }
+
+  async replace(relations: Array<Relation>) {
+    await this.scoped(relations, true)
+  }
+
+  async synchronize(relations: Array<Relation>) {
+    await this.reconcile(relations, async () => this.list(), true)
+  }
+
+  private async scoped(relations: Array<Relation>, replace: boolean) {
     if (!this.configured) throw new KetoWriteError()
     const scopes = new Map(
       relations.map((row) => [JSON.stringify([row.namespace, row.object]), row])
@@ -67,23 +79,19 @@ export class KetoRelations implements Relations {
       const pages = await Promise.all(Array.from(scopes.values(), async (row) => this.list(row)))
       return new Map(pages.flatMap((page) => Array.from(page)))
     }
-    await this.reconcile(relations, scoped)
-  }
-
-  async synchronize(relations: Array<Relation>) {
-    await this.reconcile(relations)
+    await this.reconcile(relations, scoped, replace)
   }
 
   private async reconcile(
     relations: Array<Relation>,
-    scoped?: () => Promise<Map<string, Relation>>
+    read: () => Promise<Map<string, Relation>>,
+    replace: boolean
   ) {
-    const read = scoped ?? (async () => this.list())
     const expected = index(relations)
     const actual = await read()
     const operations = []
     for (const [id, tuple] of actual) {
-      if (!scoped && !expected.has(id)) operations.push({ action: 'delete', relation_tuple: tuple })
+      if (replace && !expected.has(id)) operations.push({ action: 'delete', relation_tuple: tuple })
     }
     for (const [id, tuple] of expected) {
       if (!actual.has(id)) operations.push({ action: 'insert', relation_tuple: tuple })
@@ -93,7 +101,7 @@ export class KetoRelations implements Relations {
     await this.patch(operations)
     const confirmed = await read()
     if (
-      (!scoped && confirmed.size !== expected.size) ||
+      (replace && confirmed.size !== expected.size) ||
       Array.from(expected.keys()).some((id) => !confirmed.has(id))
     ) {
       throw new UnconfirmedRelationsError()
@@ -131,6 +139,8 @@ export class KetoRelations implements Relations {
         throw new KetoReadError()
       }
       for (const tuple of page.relation_tuples) {
+        if (scope && (tuple.namespace !== scope.namespace || tuple.object !== scope.object))
+          throw new KetoReadError()
         if (namespaces.has(tuple.namespace) && tuple.object.startsWith(prefix))
           tuples.set(key(tuple), tuple)
       }

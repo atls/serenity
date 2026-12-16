@@ -1,6 +1,8 @@
-import assert         from 'node:assert/strict'
-import { randomUUID } from 'node:crypto'
-import { it }         from 'node:test'
+import assert            from 'node:assert/strict'
+import { randomUUID }    from 'node:crypto'
+import { it }            from 'node:test'
+
+import { KetoRelations } from '../../relations.js'
 
 const read = process.env.KETO_TEST_READ_URL
 const write = process.env.KETO_TEST_WRITE_URL
@@ -19,7 +21,7 @@ it(
       assert.equal(url.pathname, '/')
       assert.equal(url.username + url.password + url.search + url.hash, '')
     }
-    const id = randomUUID()
+    const id = `serenity:${randomUUID()}:`
     const check = async (
       namespace: string,
       object: string,
@@ -107,7 +109,18 @@ it(
       check('Discussion', 'first', 'read', 'second', false),
       check('Discussion', 'first', 'read', 'other', false),
     ])
-    await apply('delete', [chosen])
+    const previous = process.env
+    process.env = { ...previous, KETO_READ_URL: read, KETO_WRITE_URL: write }
+    t.after(() => {
+      process.env = previous
+    })
+    const client = new KetoRelations()
+    await client.replace([
+      { namespace: 'Project', object: `${id}job`, relation: 'owner', subject_id: `${id}buyer` },
+    ])
+    await check('Project', 'job', 'reply', 'first', false)
+    await check('Reply', 'second', 'read', 'buyer', true)
+    await check('Discussion', 'first', 'send', 'first', true)
     await check('Project', 'job', 'respond', 'first', false)
   }
 )

@@ -18,6 +18,12 @@ export interface Snapshot {
   chats: Array<{ customerId: string; specialistId: string; discussionId: string }>
 }
 export abstract class Snapshots {
+  abstract order(
+    id: string,
+    replyId: string | undefined,
+    apply: (state: Pick<Snapshot, 'discussions' | 'projects' | 'replies'>) => Promise<boolean>
+  ): Promise<boolean>
+
   abstract chat(
     id: string,
     apply: (

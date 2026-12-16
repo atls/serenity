@@ -116,6 +116,17 @@ it('creates a project and a linked specialist reply with its discussion', async 
             if (fail) throw new Error('Unavailable')
             snapshot.push(...relations)
           },
+          replace: async (relations: Array<Relation>) => {
+            if (fail) throw new Error('Unavailable')
+            snapshot = snapshot
+              .filter(
+                (existing) =>
+                  !relations.some(
+                    (row) => row.namespace === existing.namespace && row.object === existing.object
+                  )
+              )
+              .concat(relations)
+          },
           synchronize: async (relations: Array<Relation>) => {
             if (fail) throw new Error('Unavailable')
             if (duringWrite) {
@@ -176,6 +187,9 @@ it('creates a project and a linked specialist reply with its discussion', async 
           description: 'Example',
         })
       )
+      const subjects = (relation: string) =>
+        snapshot.filter((tuple) => tuple.relation === relation).map((tuple) => tuple.subject_id)
+      assert.deepEqual(subjects('owner'), [customerId])
       assert.equal(project.id, 'P000001')
       roles.set(otherCustomer, 'customer')
       roles.set(otherSpecialist, 'specialist')
@@ -193,9 +207,12 @@ it('creates a project and a linked specialist reply with its discussion', async 
           .addReply({ projectId: project.id, specialistId, message: 'Too early' })
       )
       await app.get(CustomerOrders).publishProject({ projectId: project.id, customerId })
+      assert.equal(subjects('marketplace').length, 1)
       const reply = await app
         .get(ManageProjects)
         .addReply({ projectId: project.id, specialistId, message: 'Available' })
+      assert.deepEqual(subjects('author'), [specialistId])
+      assert.deepEqual(subjects('participants'), [customerId, specialistId])
       const result = await replica
         .get(ReadReplies)
         .findAll(
@@ -216,8 +233,6 @@ it('creates a project and a linked specialist reply with its discussion', async 
       duringWrite = async () => second.refresh()
       assert.equal(await first.refresh(), true)
       assert.equal(await competing, false)
-      const subjects = (relation: string) =>
-        snapshot.filter((tuple) => tuple.relation === relation).map((tuple) => tuple.subject_id)
       assert.deepEqual(subjects('owner'), [customerId])
       assert.deepEqual(subjects('author'), [specialistId])
       assert.deepEqual(subjects('participants'), [customerId, specialistId])
@@ -277,9 +292,13 @@ it('creates a project and a linked specialist reply with its discussion', async 
           .get(ManageProjects)
           .confirmReply({ projectId: project.id, specialistId: otherSpecialist })
       )
+      assert.deepEqual(subjects('selected'), [specialistId])
+      assert.equal(await first.orderChanged(project.id, reply.id), true)
+      assert.deepEqual(subjects('selected'), [specialistId])
+      assert.deepEqual(subjects('marketplace'), [])
       fail = true
       await assert.rejects(first.refresh(), /Unavailable/)
-      assert.deepEqual(subjects('selected'), [])
+      assert.deepEqual(subjects('selected'), [specialistId])
       fail = false
       await second.refresh()
       assert.deepEqual(subjects('selected'), [specialistId])
@@ -287,6 +306,8 @@ it('creates a project and a linked specialist reply with its discussion', async 
       await first.refresh()
       assert.deepEqual(subjects('selected'), [specialistId])
       await app.get(ManageProjects).rejectReply({ projectId: project.id, specialistId })
+      assert.deepEqual(subjects('selected'), [])
+      assert.equal(subjects('marketplace').length, 1)
       await assert.rejects(
         app.get(ManageProjects).confirmReply({ projectId: project.id, specialistId })
       )

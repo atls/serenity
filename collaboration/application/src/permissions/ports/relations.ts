@@ -11,5 +11,7 @@ export abstract class Relations {
 
   abstract include(relations: Array<Relation>): Promise<void>
 
+  abstract replace(relations: Array<Relation>): Promise<void>
+
   abstract synchronize(relations: Array<Relation>): Promise<void>
 }

@@ -14,6 +14,7 @@ import { ReplyRepository }            from '@collaboration/persistence'
 import { SpecialistRepository }       from '@collaboration/persistence'
 
 import { OrderAccess }                from '../../permissions/order-access.js'
+import { PermissionSynchronizer }     from '../../permissions/synchronize.js'
 import { AddProjectReplyCommand }     from '../commands/add-reply.js'
 import { ChooseSpecialistCommand }    from '../commands/choose-specialist.js'
 import { ConfirmProjectReplyCommand } from '../commands/confirm-reply.js'
@@ -24,6 +25,7 @@ import { requireAccess }              from '../../permissions/order-access.js'
 @Injectable()
 export class ManageProjects {
   constructor(
+    @Inject(PermissionSynchronizer) private readonly permissions: PermissionSynchronizer,
     @Inject(OrderAccess) private readonly access: OrderAccess,
     @Inject(ProjectRepository) private readonly projectRepository: ProjectRepository,
     @Inject(SpecialistRepository)
@@ -60,7 +62,7 @@ export class ManageProjects {
 
   async addReply(command: AddProjectReplyCommand) {
     requireAccess(await this.access.role(command.specialistId, 'specialist'))
-    return this.projectRepository.change(command.projectId, async (project) => {
+    const result = await this.projectRepository.change(command.projectId, async (project) => {
       requireAccess(
         project.status === ProjectStatus.published &&
           (await this.access.project(command.specialistId, project, 'reply'))
@@ -95,6 +97,8 @@ export class ManageProjects {
         },
       }
     })
+    requireAccess(await this.permissions.orderChanged(command.projectId, result.id))
+    return result
   }
 
   async rejectReply(command: RejectProjectReplyCommand) {
@@ -108,7 +112,7 @@ export class ManageProjects {
   async chooseSpecialist(command: ChooseSpecialistCommand) {
     requireAccess(await this.access.role(command.customerId, 'customer'))
     const { projectId } = await this.replyRepository.getById(command.replyId)
-    return this.projectRepository.change(projectId, async (project) => {
+    const result = await this.projectRepository.change(projectId, async (project) => {
       requireAccess(
         project.status === ProjectStatus.published &&
           (await this.access.project(command.customerId, project, 'choose'))
@@ -126,6 +130,8 @@ export class ManageProjects {
       await this.replyRepository.save(reply)
       return project
     })
+    requireAccess(await this.permissions.orderChanged(projectId))
+    return result
   }
 
   private async respond(
@@ -133,7 +139,7 @@ export class ManageProjects {
     confirm: boolean
   ) {
     requireAccess(await this.access.role(command.specialistId, 'specialist'))
-    return this.projectRepository.change(command.projectId, async (project) => {
+    const result = await this.projectRepository.change(command.projectId, async (project) => {
       requireAccess(
         project.status === ProjectStatus.selected &&
           (await this.access.project(command.specialistId, project, 'respond'))
@@ -150,5 +156,7 @@ export class ManageProjects {
       await this.replyRepository.save(reply)
       return reply
     })
+    requireAccess(await this.permissions.orderChanged(command.projectId))
+    return result
   }
 }
