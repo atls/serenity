@@ -40,21 +40,19 @@ export class KetoRelations implements Relations {
   }
 
   async allows(namespace: Relation['namespace'], object: string, relation: string, user: string) {
-    if (!this.configured || !user) return false
+    if (!this.configured || !user) return undefined
     try {
       const url = new URL('/relation-tuples/check', this.readUrl)
       url.search = new URLSearchParams({ namespace, object, relation, subject_id: user }).toString()
       const response = await fetch(url, { signal: AbortSignal.timeout(3000), redirect: 'error' })
-      if (response.status !== 200) return false
+      if (response.status !== 200 && response.status !== 403) return undefined
       const result: unknown = await response.json()
-      return (
-        result !== null &&
-        typeof result === 'object' &&
-        'allowed' in result &&
-        result.allowed === true
-      )
+      if (!result || typeof result !== 'object' || !('allowed' in result)) return undefined
+      if (response.status === 200 && result.allowed === true) return true
+      if (response.status === 403 && result.allowed === false) return false
+      return undefined
     } catch {
-      return false
+      return undefined
     }
   }
 
@@ -73,7 +71,14 @@ export class KetoRelations implements Relations {
   private async scoped(relations: Array<Relation>, replace: boolean) {
     if (!this.configured) throw new KetoWriteError()
     const scopes = new Map(
-      relations.map((row) => [JSON.stringify([row.namespace, row.object]), row])
+      relations.map((row) => [
+        JSON.stringify([
+          row.namespace,
+          row.object,
+          row.namespace === 'Marketplace' ? row.subject_id : null,
+        ]),
+        row,
+      ])
     )
     const scoped = async () => {
       const pages = await Promise.all(Array.from(scopes.values(), async (row) => this.list(row)))
@@ -130,6 +135,10 @@ export class KetoRelations implements Relations {
       if (scope) {
         url.searchParams.set('namespace', scope.namespace)
         url.searchParams.set('object', scope.object)
+        if (scope.namespace === 'Marketplace') {
+          if (!scope.subject_id) throw new KetoReadError()
+          url.searchParams.set('subject_id', scope.subject_id)
+        }
       }
       if (token) url.searchParams.set('page_token', token)
       const response = await fetch(url, { signal: AbortSignal.timeout(5000), redirect: 'error' })
@@ -139,7 +148,12 @@ export class KetoRelations implements Relations {
         throw new KetoReadError()
       }
       for (const tuple of page.relation_tuples) {
-        if (scope && (tuple.namespace !== scope.namespace || tuple.object !== scope.object))
+        if (
+          scope &&
+          (tuple.namespace !== scope.namespace ||
+            tuple.object !== scope.object ||
+            (scope.namespace === 'Marketplace' && tuple.subject_id !== scope.subject_id))
+        )
           throw new KetoReadError()
         if (namespaces.has(tuple.namespace) && tuple.object.startsWith(prefix))
           tuples.set(key(tuple), tuple)

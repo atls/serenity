@@ -1,7 +1,7 @@
 import { Field }               from '@nestjs/graphql'
 import { ObjectType }          from '@nestjs/graphql'
 
-import { Project }             from './Project.js'
+import { Project }             from './project.js'
 import { UpdateProjectErrors } from './UpdateProjectErrors.js'
 
 @ObjectType()

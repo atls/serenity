@@ -1,6 +1,6 @@
 export * from './SpecialisationResolver.js'
 export * from './project.js'
-export * from './ProjectOwnerResolver.js'
+export * from './project-owner.js'
 export * from './SpecialistResolver.js'
 export * from './MessageResolver.js'
 export * from './ReplyResolver.js'

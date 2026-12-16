@@ -2,7 +2,7 @@ import { Field }                  from '@nestjs/graphql'
 import { ObjectType }             from '@nestjs/graphql'
 
 import { ChooseSpecialistErrors } from './ChooseSpecialistErrors.js'
-import { Project }                from './Project.js'
+import { Project }                from './project.js'
 
 @ObjectType()
 export class ChooseSpecialistResponse {

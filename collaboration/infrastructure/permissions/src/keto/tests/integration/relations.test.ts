@@ -5,6 +5,33 @@ import { it }            from 'node:test'
 
 import { KetoRelations } from '../../relations.js'
 
+it('distinguishes a denied permission from a failed or inconsistent permission check', async (t) => {
+  const previous = process.env
+  process.env = {
+    ...previous,
+    KETO_READ_URL: 'http://read.invalid',
+    KETO_WRITE_URL: 'http://write.invalid',
+  }
+  t.after(() => {
+    process.env = previous
+  })
+  const client = new KetoRelations()
+  const check = async () =>
+    client.allows('Marketplace', 'serenity:platform', 'offerService', 'first')
+  let status = 403
+  let allowed = false
+  t.mock.method(globalThis, 'fetch', async () => Response.json({ allowed }, { status }))
+  assert.equal(await check(), false)
+  status = 503
+  assert.equal(await check(), undefined)
+  status = 200
+  assert.equal(await check(), undefined)
+  allowed = true
+  assert.equal(await check(), true)
+  status = 403
+  assert.equal(await check(), undefined)
+})
+
 it('reconciles from the read side after a lost response and refuses incomplete snapshots', async (t) => {
   const previous = process.env
   process.env = {

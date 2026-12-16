@@ -3,7 +3,7 @@ import { ObjectType } from '@nestjs/graphql'
 
 import { PageInfo }   from '@public-gateway/types'
 
-import { Project }    from './Project.js'
+import { Project }    from './project.js'
 
 @ObjectType()
 export class ProjectsList {

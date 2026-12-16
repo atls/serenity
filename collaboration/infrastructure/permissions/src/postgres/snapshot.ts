@@ -16,6 +16,10 @@ import { Reply }              from '@collaboration/persistence'
 export class PostgresSnapshot implements Snapshots {
   constructor(@Inject(MikroORM) private readonly orm: MikroORM) {}
 
+  async role(apply: () => Promise<boolean>) {
+    return this.locked(apply)
+  }
+
   async chat(id: string, apply: Parameters<Snapshots['chat']>[1]) {
     return this.locked(async (em) => {
       const chat = await em.findOne(Chat, { id })

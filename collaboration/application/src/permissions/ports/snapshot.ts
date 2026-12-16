@@ -18,6 +18,8 @@ export interface Snapshot {
   chats: Array<{ customerId: string; specialistId: string; discussionId: string }>
 }
 export abstract class Snapshots {
+  abstract role(apply: () => Promise<boolean>): Promise<boolean>
+
   abstract order(
     id: string,
     replyId: string | undefined,

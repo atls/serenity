@@ -24,6 +24,22 @@ it('uses only a verified session for personal GraphQL operations', async (t) => 
     assert.equal(response.errors?.[0]?.extensions.code, 'UNAUTHENTICATED')
     assert.deepEqual(writes, [])
   })
+  await t.test(
+    'serializes numeric publication and activity times on project pages and in search',
+    async () => {
+      const fields = 'publicationDate owner {activity {last}}'
+      const rows = [
+        {
+          publicationDate: '2023-11-14T22:13:20.000Z',
+          owner: { activity: { last: '2023-11-14T22:13:21.000Z' } },
+        },
+      ]
+      const response = await request(
+        `{projects{rows{${fields}}} search{projects(query:""){rows{${fields}}}}}`
+      )
+      assert.deepEqual(response, { data: { projects: { rows }, search: { projects: { rows } } } })
+    }
+  )
   await t.test('project replies are not public', async () => {
     assert.deepEqual(await request(projects), {
       data: { projects: { rows: [{ id: 'project', replies: [] }] } },
@@ -232,14 +248,22 @@ it('uses only a verified session for personal GraphQL operations', async (t) => 
   await t.test(
     'limits the cabinet list and its draft to the current session on every request',
     async () => {
-      const query = '{ me { id projects { id name status budget replies { id } } } }'
+      const query =
+        '{ me { id projects { id name status budget publicationDate replies { id } } } }'
       assert.deepEqual(await request(query), { data: { me: null } })
       assert.deepEqual(await request(query, 'session=valid'), {
         data: {
           me: {
             id: 'alice',
             projects: [
-              { id: 'own', name: 'Private draft', status: 'draft', budget: 10, replies: [] },
+              {
+                id: 'own',
+                name: 'Private draft',
+                status: 'draft',
+                budget: 10,
+                publicationDate: null,
+                replies: [],
+              },
             ],
           },
         },
