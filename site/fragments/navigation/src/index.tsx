@@ -6,7 +6,7 @@ import React           from 'react'
 import { useDrawer }   from '@ui/drawer'
 
 import { Navigation }  from './Navigation.js'
-import { useProfile }  from './model/useProfile.js'
+import { useProfile }  from './hook/hook.js'
 
 const TRAEFIK_LOCAL_PORTS = ['18880', '18443']
 

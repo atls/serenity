@@ -1,5 +1,5 @@
-import type { Reply }                  from './reply.js'
-import type { ReplyAuthor }            from './reply.js'
+import type { Reply }                  from '../model/reply.js'
+import type { ReplyAuthor }            from '../model/reply.js'
 
 import { useMutation }                 from '@apollo/client/react'
 import { useCallback }                 from 'react'
@@ -14,8 +14,8 @@ import { ChooseSpecialistDocument }    from '@serenity/api/serenity/public'
 import { ConfirmProjectReplyDocument } from '@serenity/api/serenity/public'
 import { RejectProjectReplyDocument }  from '@serenity/api/serenity/public'
 
-import { initialState }                from './reducer.js'
-import { reducer }                     from './reducer.js'
+import { initialState }                from '../model/reducer.js'
+import { reducer }                     from '../model/reducer.js'
 
 const memberQueries = ['Me', 'ChatDiscussions', 'ProjectReplies']
 

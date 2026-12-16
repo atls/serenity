@@ -9,9 +9,9 @@ import { useReducer }                   from 'react'
 import { ChatDiscussionsDocument }      from '@serenity/api/serenity/public'
 import { AddDiscussionMessageDocument } from '@serenity/api/serenity/public'
 
-import { toDiscussion }                 from './discussion.js'
-import { initialState }                 from './reducer.js'
-import { reducer }                      from './reducer.js'
+import { toDiscussion }                 from '../model/discussion.js'
+import { initialState }                 from '../model/reducer.js'
+import { reducer }                      from '../model/reducer.js'
 
 const REFETCH_TIMEOUT = 10 * 1000
 
