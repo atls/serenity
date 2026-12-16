@@ -17,11 +17,22 @@ export const typography = createTypography({
   families,
   defaultFamily: 'primary',
   roles: {
+    display: {
+      md: role(fontSizes.massive, fontWeights.semiBold, lineHeights.display),
+      sm: role(fontSizes.heading, fontWeights.semiBold, lineHeights.display),
+    },
     heading: {
       lg: role(fontSizes.massive, fontWeights.semiBold, lineHeights.heading),
       md: role(fontSizes.huge, fontWeights.bold, lineHeights.title),
     },
-    body: { md: role(fontSizes.regular, fontWeights.normal, lineHeights.body) },
-    label: { md: role(fontSizes.normal, fontWeights.medium, lineHeights.label) },
+    title: { lg: role(fontSizes.huge, fontWeights.medium, lineHeights.title) },
+    body: {
+      md: role(fontSizes.regular, fontWeights.normal, lineHeights.body),
+      sm: role(fontSizes.compact, fontWeights.normal, lineHeights.label),
+    },
+    label: {
+      lg: role(fontSizes.compact, fontWeights.medium, lineHeights.label),
+      md: role(fontSizes.normal, fontWeights.medium, lineHeights.label),
+    },
   },
 })
