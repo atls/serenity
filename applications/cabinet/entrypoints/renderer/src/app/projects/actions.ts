@@ -1,20 +1,33 @@
 'use server'
 
-import type { CreateProjectInput }    from '@serenity/api/serenity/public'
+import type { CreateProjectInput }       from '@serenity/api/serenity/public'
 
-import { revalidatePath }             from 'next/cache'
+import { revalidatePath }                from 'next/cache'
 
-import { CreateCabinetDraftDocument } from '@serenity/api/serenity/public'
-import { UpdateCabinetDraftDocument } from '@serenity/api/serenity/public'
-import { validBudget }                from '@collaboration/client/project/draft'
+import { PublishCabinetProjectDocument } from '@serenity/api/serenity/public'
+import { CreateCabinetDraftDocument }    from '@serenity/api/serenity/public'
+import { UpdateCabinetDraftDocument }    from '@serenity/api/serenity/public'
+import { validBudget }                   from '@collaboration/client/project/draft'
 
-import { session }                    from '../session.js'
-import { ownedDraft }                 from './owned-draft.js'
+import { links }                         from '../session.js'
+import { session }                       from '../session.js'
+import { ownedDraft }                    from './owned-draft.js'
 
 async function customer(owner: string) {
   const { client, member } = await session()
   if (member.id !== owner || member.profile?.type !== 'customer') throw new Error('Access denied')
   return client
+}
+
+export async function publish(owner: string, id: string) {
+  const client = await customer(owner)
+  const { data } = await client.mutate({
+    mutation: PublishCabinetProjectDocument,
+    variables: { input: { projectId: id } },
+  })
+  const project = data?.publishProject.result
+  if (project?.id !== id || project.status !== 'published') return null
+  return new URL(`/projects/${encodeURIComponent(id)}`, links().site).href
 }
 
 export async function save(owner: string, id: string | null, input: CreateProjectInput) {

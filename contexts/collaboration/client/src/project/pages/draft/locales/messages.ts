@@ -13,6 +13,19 @@ export const messages = {
     defaultMessage:
       'Заполните данные о проекте, чтобы специалисты могли предложить подходящие условия.',
   },
+  publish: { id: 'cabinet.draft.publish', defaultMessage: 'Опубликовать заказ' },
+  publishing: { id: 'cabinet.draft.publishing', defaultMessage: 'Публикуем…' },
+  published: { id: 'cabinet.draft.published', defaultMessage: 'Заказ опубликован' },
+  open: { id: 'cabinet.draft.open', defaultMessage: 'Открыть заказ' },
+  unsaved: {
+    id: 'cabinet.draft.unsaved',
+    defaultMessage: 'Перед публикацией сохраните изменения.',
+  },
+  publishError: {
+    id: 'cabinet.draft.publishError',
+    defaultMessage:
+      'Не удалось подтвердить публикацию. Проверьте данные заказа и повторите попытку.',
+  },
   save: { id: 'cabinet.draft.save', defaultMessage: 'Сохранить черновик' },
   saved: { id: 'cabinet.draft.saved', defaultMessage: 'Черновик сохранён' },
   pending: { id: 'cabinet.draft.pending', defaultMessage: 'Сохраняем…' },

@@ -1,16 +1,20 @@
 import { Inject }                 from '@nestjs/common'
 import { Injectable }             from '@nestjs/common'
 
+import { IncompleteProjectError } from '@collaboration/domain'
 import { ProjectStatus }          from '@collaboration/domain'
 import { ReplyStatus }            from '@collaboration/domain'
 import { CustomerRepository }     from '@collaboration/persistence'
 import { ProjectRepository }      from '@collaboration/persistence'
 import { ReplyRepository }        from '@collaboration/persistence'
 import { ReviewRepository }       from '@collaboration/persistence'
+import { worksheet }              from '@collaboration/domain'
 
+import { UnknownCategoryError }   from '../../errors/unknown-category.js'
 import { OrderAccess }            from '../../permissions/order-access.js'
 import { Images }                 from '../../permissions/ports/images.js'
 import { PermissionSynchronizer } from '../../permissions/synchronize.js'
+import { Categories }             from '../../ports/categories.js'
 import { CompleteProjectCommand } from '../commands/complete.js'
 import { PublishProjectCommand }  from '../commands/publish.js'
 import { requireAccess }          from '../../permissions/order-access.js'
@@ -19,6 +23,7 @@ import { requireAccess }          from '../../permissions/order-access.js'
 export class CustomerOrders {
   constructor(
     @Inject(PermissionSynchronizer) private readonly permissions: PermissionSynchronizer,
+    @Inject(Categories) private readonly categories: Categories,
     @Inject(Images) private readonly images: Images,
     @Inject(OrderAccess) private readonly access: OrderAccess,
     @Inject(CustomerRepository) private readonly customerRepository: CustomerRepository,
@@ -30,14 +35,15 @@ export class CustomerOrders {
   async publishProject(command: PublishProjectCommand) {
     requireAccess(await this.access.role(command.customerId, 'customer'))
     const result = await this.projectRepository.change(command.projectId, async (project) => {
-      requireAccess(
-        project.status === ProjectStatus.draft &&
-          (await this.access.project(command.customerId, project, 'edit'))
-      )
-      const customer = await this.customerRepository.getById(project.customerId)
+      requireAccess(await this.access.project(command.customerId, project, 'edit'))
+      if (project.status === ProjectStatus.published) return project
+      requireAccess(project.status === ProjectStatus.draft)
+      worksheet(project.worksheet)
+      if (!(await this.categories.contains([project.categoryId]))) throw new UnknownCategoryError()
       if (project.photos.length)
         requireAccess(await this.images.owns(command.customerId, project.photos))
-      customer.publishProject(project)
+      const customer = await this.customerRepository.getForUpdate(project.customerId)
+      if (!customer.publishProject(project)) throw new IncompleteProjectError()
       await this.customerRepository.save(customer)
       return project
     })
@@ -58,7 +64,7 @@ export class CustomerOrders {
           reply.status === ReplyStatus.performed &&
           (await this.access.reply(reply.id, command.customerId))
       )
-      const customer = await this.customerRepository.getById(project.customerId)
+      const customer = await this.customerRepository.getForUpdate(project.customerId)
       const review = customer.completeProject(project, reply, command.rating, command.comment)
       await this.customerRepository.save(customer)
       await this.reviewRepository.save(review)

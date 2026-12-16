@@ -38,9 +38,9 @@ export class Customer extends AggregateRoot {
   }
 
   publishProject(project: Project) {
-    project.publish()
-
+    if (project.customerId !== this.id || !project.publish()) return false
     this.openProjects += 1
+    return true
   }
 
   completeProject(project: Project, reply: Reply, rating: number, comment: string) {

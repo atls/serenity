@@ -8,6 +8,7 @@ import { ClientsModule }               from '@nestjs/microservices'
 import { Transport }                   from '@nestjs/microservices'
 
 import { SEARCH_EVENTS_CLIENT }        from './events/index.js'
+import { ProjectPublication }          from './events/index.js'
 import { DomainEventPublisher }        from './events/index.js'
 import { SpecialistRepository }        from './repositories/index.js'
 import { CustomerRepository }          from './repositories/index.js'
@@ -90,6 +91,7 @@ const database = MikroOrmModule.forRootAsync({
     ReviewRepository,
     ChatRepository,
     DomainEventPublisher,
+    ProjectPublication,
   ],
   exports: [
     SpecialistRepository,

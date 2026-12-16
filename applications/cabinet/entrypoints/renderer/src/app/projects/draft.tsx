@@ -8,6 +8,7 @@ import { confirm }               from '../images/actions.js'
 import { upload }                from '../images/actions.js'
 import { session }               from '../session.js'
 import { links }                 from '../session.js'
+import { publish }               from './actions.js'
 import { save }                  from './actions.js'
 import { ownedDraft }            from './owned-draft.js'
 
@@ -36,6 +37,7 @@ export async function Editor({ id }: { id?: string }) {
           upload: upload.bind(null, member.id, 'customer'),
           confirm: confirm.bind(null, member.id, 'customer'),
           save: save.bind(null, member.id, id ?? null),
+          publish: draft ? publish.bind(null, member.id, draft.id) : undefined,
         }}
       />
     </CabinetLayout>

@@ -1,3 +1,4 @@
+export { Categories }             from './ports/categories.js'
 export { EditProjects }           from './project/use-cases/edit.js'
 export { UnknownCategoryError }   from './errors/unknown-category.js'
 export { Images }                 from './permissions/ports/images.js'

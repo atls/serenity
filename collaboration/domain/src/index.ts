@@ -1,3 +1,4 @@
+export { IncompleteProjectError }     from './errors/incomplete-project.js'
 export { InvalidWorksheetError }      from './errors/invalid-worksheet.js'
 export { worksheet }                  from './model/worksheet.js'
 export { InvalidSpecialisationError } from './errors/invalid-specialisation.js'

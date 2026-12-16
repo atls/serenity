@@ -1,5 +1,5 @@
 export class Address {
-  formatted: string
+  formatted: string | null
 
   constructor(formatted: string) {
     this.formatted = formatted
