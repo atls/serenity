@@ -3200,6 +3200,7 @@ __metadata:
     "@nestjs/testing": "npm:11.1.27"
     "@protos/collaboration": "npm:0.0.1"
     "@protos/common": "workspace:^"
+    "@protos/identity": "workspace:^"
     "@protos/interfaces": "workspace:^"
     "@serenity/error-reporting": "workspace:*"
     "@types/node": "npm:12.12.14"
