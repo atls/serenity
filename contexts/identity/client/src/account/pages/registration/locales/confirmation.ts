@@ -1,18 +1,16 @@
-import { defineMessages } from 'react-intl'
-
-const metadata = { name: '@identity/registration-complete-page' }
+import { defineMessages } from 'react-intl/server'
 
 export default defineMessages({
   welcome: {
-    id: `${metadata.name}.welcome`,
+    id: `@identity/registration-complete-page.welcome`,
     defaultMessage: 'Добро пожаловать!',
   },
   openProfile: {
-    id: `${metadata.name}.open_profile`,
+    id: `@identity/registration-complete-page.open_profile`,
     defaultMessage: 'Открыть профиль',
   },
   backToMain: {
-    id: `${metadata.name}.back_to_main`,
+    id: `@identity/registration-complete-page.back_to_main`,
     defaultMessage: 'Вернуться на главную',
   },
 })

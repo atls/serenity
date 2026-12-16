@@ -10,13 +10,12 @@ import { FlowProvider }   from '@atls/next-identity-integration'
 import { SubmitProvider } from '@atls/next-identity-integration'
 import { ValuesProvider } from '@atls/next-identity-integration'
 import { ValuesStore }    from '@atls/next-identity-integration'
-import { createIntl }     from 'react-intl'
+import { IntlProvider }   from 'react-intl'
 import React              from 'react'
 
-import { ThemeProvider }  from '@ui/theme'
 import { renderFragment } from '@testing/fragment-dom'
 
-const { Login } = await import('../../view.js')
+const { LoginFragment } = await import('../../fragment.js')
 
 const created = '2026-01-01T00:00:00Z'
 const flow: Flow = {
@@ -89,18 +88,17 @@ const flow: Flow = {
 it('renders the identifier and current-password fields from a Kratos browser login flow', (t) => {
   const values = new ValuesStore()
   values.setFromFlow(flow)
-  const intl = createIntl({ locale: 'ru', defaultLocale: 'ru' })
   const fragment = renderFragment(
     t,
-    <ThemeProvider>
+    <IntlProvider locale='ru' defaultLocale='ru'>
       <FlowProvider value={{ flow, loading: false }}>
         <ValuesProvider value={values}>
           <SubmitProvider value={{ submitting: false, onSubmit: () => undefined }}>
-            <Login intl={intl} />
+            <LoginFragment back='/' registration='/auth/registration' />
           </SubmitProvider>
         </ValuesProvider>
       </FlowProvider>
-    </ThemeProvider>
+    </IntlProvider>
   )
 
   const identifier = fragment.querySelector('input[name="identifier"]')

@@ -1,10 +1,13 @@
-import { RecoveryFlow } from '@atls/next-identity-integration/page-router'
-import React            from 'react'
+'use client'
 
-import { Request }      from './fragments/request/fragment.js'
+import { RecoveryFlow }     from '@atls/next-identity-integration/app-router'
 
-export const RecoveryPage = () => (
-  <RecoveryFlow>
-    <Request />
-  </RecoveryFlow>
-)
+import { RecoveryFragment } from './fragments/request/fragment.js'
+
+export function RecoveryPage() {
+  return (
+    <RecoveryFlow>
+      <RecoveryFragment />
+    </RecoveryFlow>
+  )
+}

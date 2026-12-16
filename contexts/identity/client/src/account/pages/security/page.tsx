@@ -1,10 +1,13 @@
-import { SettingsFlow } from '@atls/next-identity-integration/page-router'
-import React            from 'react'
+'use client'
 
-import { Credentials }  from './fragments/credentials/fragment.js'
+import { SettingsFlow }     from '@atls/next-identity-integration/app-router'
 
-export const SecurityPage = () => (
-  <SettingsFlow>
-    <Credentials />
-  </SettingsFlow>
-)
+import { SecurityFragment } from './fragments/credentials/fragment.js'
+
+export function SecurityPage() {
+  return (
+    <SettingsFlow>
+      <SecurityFragment />
+    </SettingsFlow>
+  )
+}

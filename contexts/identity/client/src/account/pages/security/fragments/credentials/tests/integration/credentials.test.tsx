@@ -15,7 +15,7 @@ import { render }         from '@testing-library/react'
 import { IntlProvider }   from 'react-intl'
 import React              from 'react'
 
-const { Credentials } = await import('../../fragment.js')
+const { SecurityFragment } = await import('../../fragment.js')
 
 it('keeps account email and role changes on the Kratos form, separate from the Cabinet profile', (t) => {
   const values = new ValuesStore()
@@ -54,14 +54,14 @@ it('keeps account email and role changes on the Kratos form, separate from the C
       <FlowProvider value={{ flow, loading: false }}>
         <ValuesProvider value={values}>
           <SubmitProvider value={{ submitting: false, onSubmit: submit }}>
-            <Credentials />
+            <SecurityFragment />
           </SubmitProvider>
         </ValuesProvider>
       </FlowProvider>
     </IntlProvider>
   )
   t.after(view.unmount)
-  assert.equal(view.getByRole('link', { name: 'Serenity' }).getAttribute('href'), '/auth/login')
+  assert.equal(view.getByRole('link', { name: 'Назад' }).getAttribute('href'), '/auth/login')
   const save = view.getByRole('button', { name: 'Сохранить' })
   fireEvent.click(save)
   assert.equal(submit.mock.callCount(), 0)

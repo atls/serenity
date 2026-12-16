@@ -1,5 +1,12 @@
-import React         from 'react'
+'use client'
 
-import { Challenge } from './fragments/challenge/fragment.js'
+import { VerificationFlow }     from '@atls/next-identity-integration/app-router'
+import React                    from 'react'
 
-export const VerificationPage = () => <Challenge />
+import { VerificationFragment } from './fragments/challenge/fragment.js'
+
+export const VerificationPage = () => (
+  <VerificationFlow>
+    <VerificationFragment />
+  </VerificationFlow>
+)

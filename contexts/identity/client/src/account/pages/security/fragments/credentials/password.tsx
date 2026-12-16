@@ -9,9 +9,8 @@ import React               from 'react'
 import { Button }          from '@serenity/ui/button'
 import { Input }           from '@serenity/ui/input'
 
-import * as styles         from './password.css.js'
 import { refreshLocation } from './refresh.js'
-import messages            from './messages.js'
+import messages            from '../../locales/messages.js'
 
 export const PasswordForm = ({ intl }: { intl: IntlShape }) => {
   const { flow } = useFlow()
@@ -36,7 +35,6 @@ export const PasswordForm = ({ intl }: { intl: IntlShape }) => {
     )
   return (
     <form
-      className={styles.form}
       onSubmit={(event) => {
         event.preventDefault()
         if (state === 'pending') return
@@ -76,8 +74,8 @@ export const PasswordForm = ({ intl }: { intl: IntlShape }) => {
       }}
     >
       <div>
-        <h2 className={styles.heading}>Новый пароль</h2>
-        <p className={styles.intro}>Придумайте новый пароль для входа в аккаунт.</p>
+        <h2>Новый пароль</h2>
+        <p>Придумайте новый пароль для входа в аккаунт.</p>
       </div>
       <Input
         type='password'
@@ -93,13 +91,9 @@ export const PasswordForm = ({ intl }: { intl: IntlShape }) => {
         required
         placeholder={intl.formatMessage(messages.confirmPassword)}
       />
-      {state === 'mismatch' && (
-        <p className={styles.warning} role='alert'>
-          Пароли не совпадают
-        </p>
-      )}
+      {state === 'mismatch' && <p role='alert'>Пароли не совпадают</p>}
       {state === 'error' && (
-        <p className={styles.warning} role='alert'>
+        <p role='alert'>
           Не удалось изменить пароль. Проверьте пароль или{' '}
           <a href='/auth/recovery'>запросите новую ссылку</a>.
         </p>
