@@ -1,0 +1,11 @@
+query Specialists($filters: SpecialistsFilter) {
+  specialists(filters: $filters) {
+    rows {
+      ...PublicSpecialist
+      completedProjects
+      interaction {
+        numberOfEmployees
+      }
+    }
+  }
+}

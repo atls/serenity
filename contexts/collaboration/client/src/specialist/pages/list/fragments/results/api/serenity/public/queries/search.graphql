@@ -1,0 +1,9 @@
+query SearchSpecialists($filters: SearchSpecialistsFilter, $query: String!) {
+  search {
+    specialists(filters: $filters, query: $query) {
+      rows {
+        ...PublicSpecialist
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+fragment PublicSpecialist on Specialist {
+  id
+  description
+  interaction {
+    formOfWork
+    name
+  }
+  profile {
+    photo {
+      url
+    }
+    personalInformation {
+      firstName
+      lastName
+    }
+  }
+  specialisation {
+    main {
+      name
+    }
+    additional {
+      name
+    }
+  }
+  portfolio {
+    id
+    name
+    images {
+      id
+      url
+    }
+  }
+}

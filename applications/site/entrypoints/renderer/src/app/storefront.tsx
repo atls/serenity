@@ -11,6 +11,7 @@ import { UserProvider }               from '@atls/react-user'
 import { IntlProvider }               from 'react-intl'
 import { useMemo }                    from 'react'
 
+import { ChatLogin }                  from '@collaboration/client/discussion/chat'
 import { ReplyAccess }                from '@collaboration/client/project/replies'
 import { ChatProvider }               from '@ui/chat'
 import { ThemeProvider }              from '@ui/theme'
@@ -51,6 +52,7 @@ export function Storefront({
     }),
     [navigation]
   )
+  const login = access.onLogin
   const client = useMemo(() => createClient({ apolloUrl, apolloState }), [apolloUrl, apolloState])
   return (
     <ApolloProvider client={client}>
@@ -65,7 +67,9 @@ export function Storefront({
               />
               <Catalog />
               <ReplyAccess.Provider value={access}>
-                <main>{children}</main>
+                <ChatLogin.Provider value={login}>
+                  <main>{children}</main>
+                </ChatLogin.Provider>
               </ReplyAccess.Provider>
               {footer && <Footer />}
             </ChatProvider>

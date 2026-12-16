@@ -8,7 +8,6 @@ import { CustomerLoader }         from './dataloaders/index.js'
 import { FilesLoader }            from './dataloaders/index.js'
 import { MemberLoader }           from './dataloaders/index.js'
 import { PortfolioLoader }        from './dataloaders/index.js'
-import { ProfileLoader }          from './dataloaders/index.js'
 import { ProjectLoader }          from './dataloaders/index.js'
 import { ReplyLoader }            from './dataloaders/index.js'
 import { ReviewLoader }           from './dataloaders/index.js'
@@ -35,7 +34,6 @@ const loaderProviders = [
   CategoriesLoader,
   CategoryLoader,
   FilesLoader,
-  ProfileLoader,
   PortfolioLoader,
   ReplyLoader,
   ProjectLoader,
