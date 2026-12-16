@@ -22,6 +22,7 @@ import { ThemeProvider }          from '@ui/theme'
 import { assertFragmentSnapshot } from '@testing/fragment-dom'
 import { renderFragment }         from '@testing/fragment-dom'
 
+import { ReplyAccess }            from '../../index.js'
 import { ProjectReplies }         from '../../index.js'
 import { ProjectReply }           from '../../view.js'
 
@@ -45,12 +46,16 @@ it('requests replies for the open project only after sign-in', async (t) => {
   t.after(() => {
     client.stop()
   })
+  const login = t.mock.fn()
+  const register = t.mock.fn()
   const page = (user: string | null) => (
     <ApolloProvider client={client}>
       <SessionProvider value={user}>
         <IntlProvider locale='ru' defaultLocale='ru'>
           <ThemeProvider>
-            <ProjectReplies id='project-1' />
+            <ReplyAccess.Provider value={{ onLogin: login, onRegistration: register }}>
+              <ProjectReplies id='project-1' />
+            </ReplyAccess.Provider>
           </ThemeProvider>
         </IntlProvider>
       </SessionProvider>
@@ -58,7 +63,10 @@ it('requests replies for the open project only after sign-in', async (t) => {
   )
   const view = render(page(null))
   t.after(view.unmount)
-  assert.ok(view.getByRole('button', { name: 'Зарегистрировать аккаунт' }))
+  fireEvent.click(view.getByRole('button', { name: 'Зарегистрировать аккаунт' }))
+  assert.equal(register.mock.callCount(), 1)
+  fireEvent.click(view.getByRole('button', { name: 'Войти' }))
+  assert.equal(login.mock.callCount(), 1)
   assert.deepEqual(requests, [])
   view.rerender(page('test-user'))
   assert.ok(await view.findByRole('button', { name: 'Откликнуться' }))

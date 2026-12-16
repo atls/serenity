@@ -8,6 +8,8 @@ import { resolveSessionUser }         from '@identity/kratos-adapter/session'
 import { createClient }               from '@serenity/api/serenity/public/client'
 import { resolveServerGatewayUrl }    from '@serenity/api/serenity/public/client'
 
+import { links }                      from './links.js'
+
 export async function storefront() {
   const cookie = (await headers()).get('cookie') ?? undefined
   const apolloUrl =
@@ -23,7 +25,12 @@ export async function storefront() {
     client.query({ query: CatalogCategoriesDocument, context }),
   ])
   if (user) await client.query({ query: MeDocument, context })
-  const props = () => ({ user, apolloUrl, apolloState: client.extract() as NormalizedCacheObject })
+  const props = () => ({
+    navigation: links(),
+    user,
+    apolloUrl,
+    apolloState: client.extract() as NormalizedCacheObject,
+  })
   return { client, context, props, user }
 }
 

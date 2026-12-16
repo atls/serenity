@@ -36,13 +36,8 @@ export const Navigation = ({
   openCatalog,
   closeCatalog,
   onLogin,
-  onLogout,
-  onOpenSettings,
-  onOpenPortfolio,
-  onOpenSubscription,
-  onOpenMyProjects,
-  onOpenNewMyProjects,
-  onOpenMyReplies,
+  settings,
+  logout,
 }: NavigationProps) => (
   <DrawerProvider>
     <UINavigation>
@@ -80,17 +75,7 @@ export const Navigation = ({
       </Layout>
       <Layout display={['none', 'flex']} flexGrow={[0, 1]}>
         <WithUser>
-          <Profile
-            {...profile}
-            intl={intl}
-            onLogout={onLogout}
-            onOpenSettings={onOpenSettings}
-            onOpenPortfolio={onOpenPortfolio}
-            onOpenSubscription={onOpenSubscription}
-            onOpenMyProjects={onOpenMyProjects}
-            onOpenNewMyProjects={onOpenNewMyProjects}
-            onOpenMyReplies={onOpenMyReplies}
-          />
+          <Profile {...profile} intl={intl} settings={settings} logout={logout} />
         </WithUser>
       </Layout>
       <Layout alignItems='center'>
@@ -113,19 +98,12 @@ export const Navigation = ({
       </Layout>
     </UINavigation>
     <Drawer
-      {...profile}
       intl={intl}
       visible={visibleMenu}
+      settings={settings}
+      logout={logout}
       onClose={closeMenu}
-      onOpenCatalog={openCatalog}
-      onLogout={onLogout}
       onLogin={onLogin}
-      onOpenSettings={onOpenSettings}
-      onOpenPortfolio={onOpenPortfolio}
-      onOpenSubscription={onOpenSubscription}
-      onOpenMyProjects={onOpenMyProjects}
-      onOpenNewMyProjects={onOpenNewMyProjects}
-      onOpenMyReplies={onOpenMyReplies}
     />
     {(profile.type === 'customer' || profile.account?.type === 'pro') && <Chat />}
   </DrawerProvider>

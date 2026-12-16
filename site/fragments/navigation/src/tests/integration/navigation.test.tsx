@@ -4,7 +4,9 @@ import '@testing/fragment-dom/hyperion'
 import assert             from 'node:assert/strict'
 import { it }             from 'node:test'
 
+import { UserContext }    from '@atls/react-user'
 import { IntlProvider }   from 'react-intl'
+import { createIntl }     from 'react-intl'
 import React              from 'react'
 
 import { ThemeProvider }  from '@ui/theme'
@@ -17,7 +19,11 @@ it('renders the Navigation fragment', async (t) => {
     t,
     <IntlProvider locale='ru' defaultLocale='ru' messages={{}}>
       <ThemeProvider>
-        <Navigation />
+        <Navigation
+          settings='https://office.example.test/settings'
+          logout='https://id.example.test/signout'
+          onLogin={() => undefined}
+        />
       </ThemeProvider>
     </IntlProvider>
   )
@@ -27,4 +33,32 @@ it('renders the Navigation fragment', async (t) => {
   assert.ok(fragment.querySelector('a[href="/projects"]'))
   assert.ok(fragment.querySelector('button[aria-label="Меню"][aria-expanded="false"]'))
   assert.ok(fragment.querySelector('button:not([aria-label])[aria-expanded="false"]'))
+})
+const { Profile } = await import('../../Profile.js')
+
+const SessionProvider = UserContext.Provider as React.Provider<string | null>
+
+it('does not link customers or specialists to unavailable sections', (t) => {
+  const intl = createIntl({ locale: 'ru', defaultLocale: 'ru' })
+  for (const type of ['specialist', 'customer']) {
+    const fragment = renderFragment(
+      t,
+      <SessionProvider value='member'>
+        <ThemeProvider>
+          <Profile
+            intl={intl}
+            type={type}
+            name='Member'
+            settings='https://office.example.test/settings'
+            logout='https://id.example.test/signout'
+          />
+        </ThemeProvider>
+      </SessionProvider>
+    )
+    assert.doesNotMatch(
+      fragment.textContent,
+      /Подписка|Портфолио|Мои проекты|Мои отклики|Создать проект/
+    )
+    assert.ok(fragment.querySelector('button'))
+  }
 })

@@ -22569,8 +22569,8 @@ const RAW_RUNTIME_STATE =
           ["@ui/layout", "virtual:3579c31ff2a3ea792ba1531be4fd4ee94d6291384e1e55c69fa008858c78d6ebd73c18f8dc84d2070100dc4bfed36a7f45cd3c3150eb02508fbfcd1ebf074eda#workspace:ui/layout"],\
           ["@ui/link", "virtual:acde8995c32799855767cdec9376b1cdd73b44907076bfd3ced10813a5724fbdaaa78b7618a47aaa8a5de8a2ef22ab0e66c39127b5218b3ccc43d6b5ee5e0ead#workspace:ui/link"],\
           ["@ui/navigation", "virtual:5f2c651e230afabe085142655c7bfa21f474bd74555ecba6bb4c0e90b8a81ba978cd4c98517359a84fa8c21f63b197d08c3ad5ad75b1cd98021ab2ba8b29d1c9#workspace:ui/navigation"],\
-          ["@ui/text", "virtual:3579c31ff2a3ea792ba1531be4fd4ee94d6291384e1e55c69fa008858c78d6ebd73c18f8dc84d2070100dc4bfed36a7f45cd3c3150eb02508fbfcd1ebf074eda#workspace:ui/text"],\
           ["@ui/theme", "virtual:82abd0337a089a51469a1716e4719fe2964347bf0fd15250a1472718d2eb8c62882be63027c5c61231ad1fbc9da9588c998f485947519f7452ef31a6c1773cd9#workspace:shared/client/theme"],\
+          ["@vanilla-extract/css", "npm:1.21.3"],\
           ["graphql", "npm:16.14.2"],\
           ["react", "npm:19.3.1"],\
           ["react-intl", "virtual:b411600e3c74a385414d52ad9d08c2e816a601920259184979c15c21e3c64a39bd3385a8ccc01b58e0df85d41b0108668bdd243ab65c980de797c06579442dbb#npm:12.2.3"],\
@@ -22608,8 +22608,8 @@ const RAW_RUNTIME_STATE =
           ["@ui/layout", "virtual:3579c31ff2a3ea792ba1531be4fd4ee94d6291384e1e55c69fa008858c78d6ebd73c18f8dc84d2070100dc4bfed36a7f45cd3c3150eb02508fbfcd1ebf074eda#workspace:ui/layout"],\
           ["@ui/link", "virtual:acde8995c32799855767cdec9376b1cdd73b44907076bfd3ced10813a5724fbdaaa78b7618a47aaa8a5de8a2ef22ab0e66c39127b5218b3ccc43d6b5ee5e0ead#workspace:ui/link"],\
           ["@ui/navigation", "virtual:5f2c651e230afabe085142655c7bfa21f474bd74555ecba6bb4c0e90b8a81ba978cd4c98517359a84fa8c21f63b197d08c3ad5ad75b1cd98021ab2ba8b29d1c9#workspace:ui/navigation"],\
-          ["@ui/text", "virtual:3579c31ff2a3ea792ba1531be4fd4ee94d6291384e1e55c69fa008858c78d6ebd73c18f8dc84d2070100dc4bfed36a7f45cd3c3150eb02508fbfcd1ebf074eda#workspace:ui/text"],\
           ["@ui/theme", "virtual:82abd0337a089a51469a1716e4719fe2964347bf0fd15250a1472718d2eb8c62882be63027c5c61231ad1fbc9da9588c998f485947519f7452ef31a6c1773cd9#workspace:shared/client/theme"],\
+          ["@vanilla-extract/css", "npm:1.21.3"],\
           ["graphql", "npm:16.14.2"],\
           ["react", "npm:19.3.1"],\
           ["react-intl", "virtual:b411600e3c74a385414d52ad9d08c2e816a601920259184979c15c21e3c64a39bd3385a8ccc01b58e0df85d41b0108668bdd243ab65c980de797c06579442dbb#npm:12.2.3"],\
