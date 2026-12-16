@@ -2943,6 +2943,7 @@ __metadata:
     "@atls/next-config-with-pnp-workspaces": "npm:0.0.1"
     "@identity/client": "workspace:*"
     "@serenity/api": "workspace:*"
+    "@serenity/error-reporting": "workspace:*"
     "@serenity/ui": "workspace:*"
     "@types/node": "npm:24.19.4"
     "@types/react": "npm:19.3.3"
@@ -5403,9 +5404,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@identity/renderer-entrypoint@workspace:identity/entrypoints/renderer":
+"@identity/renderer-entrypoint@workspace:applications/accounts/entrypoints/renderer":
   version: 0.0.0-use.local
-  resolution: "@identity/renderer-entrypoint@workspace:identity/entrypoints/renderer"
+  resolution: "@identity/renderer-entrypoint@workspace:applications/accounts/entrypoints/renderer"
   dependencies:
     "@atls/next-config-with-extract-intl-messages": "npm:0.0.1"
     "@atls/next-config-with-pnp-workspaces": "npm:0.0.1"
@@ -9041,9 +9042,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@site/renderer-entrypoint@workspace:site/entrypoints/renderer":
+"@site/renderer-entrypoint@workspace:applications/site/entrypoints/renderer":
   version: 0.0.0-use.local
-  resolution: "@site/renderer-entrypoint@workspace:site/entrypoints/renderer"
+  resolution: "@site/renderer-entrypoint@workspace:applications/site/entrypoints/renderer"
   dependencies:
     "@apollo/client": "npm:4.3.9"
     "@atls/nestjs-oathkeeper": "npm:0.1.4"

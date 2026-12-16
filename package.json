@@ -2,7 +2,7 @@
   "private": true,
   "type": "module",
   "workspaces": [
-    "applications/cabinet/entrypoints/renderer",
+    "applications/*/entrypoints/renderer",
     "catalog/**/*",
     "collaboration/**/*",
     "files/**/*",
@@ -73,8 +73,9 @@
   },
   "formatterIgnorePatterns": [
     "email/entrypoints/renderer/next-env.d.ts",
-    "identity/entrypoints/renderer/next-env.d.ts",
-    "site/entrypoints/renderer/next-env.d.ts",
+    "applications/accounts/entrypoints/renderer/next-env.d.ts",
+    "applications/cabinet/entrypoints/renderer/next-env.d.ts",
+    "applications/site/entrypoints/renderer/next-env.d.ts",
     "shared/client/api/src/serenity/graphql/*/generated/sdk.ts"
   ],
   "linterIgnorePatterns": [

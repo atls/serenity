@@ -26,7 +26,7 @@ const nextConfig = {
     '@atls-ui-parts/icons',
     '@atls-ui/theme',
   ],
-  outputFileTracingRoot: fileURLToPath(new URL('../../../', import.meta.url)),
+  outputFileTracingRoot: fileURLToPath(new URL('../../../../', import.meta.url)),
   experimental: {
     externalDir: true,
     optimizePackageImports: ['@atls-ui-parts/theme', '@atls-ui-parts/icons'],

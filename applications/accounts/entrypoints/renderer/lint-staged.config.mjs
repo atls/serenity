@@ -1,4 +1,4 @@
-import project from '../../../lint-staged.config.ts'
+import project from '../../../../lint-staged.config.ts'
 
 export default {
   ...project,

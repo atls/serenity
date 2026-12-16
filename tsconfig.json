@@ -24,8 +24,7 @@
   ],
   "exclude": [
     "./**/**/src/stories",
-    "site/entrypoints/renderer",
-    "identity/entrypoints/renderer",
+    "applications/*/entrypoints/renderer",
     "email/entrypoints/renderer"
   ],
   "compilerOptions": {
