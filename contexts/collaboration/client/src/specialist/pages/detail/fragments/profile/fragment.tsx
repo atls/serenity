@@ -1,41 +1,29 @@
-import type { PortfolioImage }   from './props.js'
-import type { SpecialistDetail } from './props.js'
+'use client'
 
-import { useState }              from 'react'
+import type { SpecialistsQuery } from '@serenity/api/serenity/public'
+
 import { useIntl }               from 'react-intl'
 import React                     from 'react'
 
-import { useChat }               from '@ui/chat'
-
 import { SpecialistsDetail }     from './view.js'
+import { useContact }            from '../../../../../discussion/widgets/chat/index.js'
+import { displayName }           from '../../../../entities/profile/index.js'
+import messages                  from './messages.js'
 
-const SpecialistsDetailFragment = (data: SpecialistDetail) => {
+export function Profile({
+  specialist,
+}: {
+  specialist: SpecialistsQuery['specialists']['rows'][number]
+}) {
   const intl = useIntl()
-  const [visible, setVisible] = useState(false)
-  const [name, setName] = useState('')
-  const [images, setImages] = useState<Array<PortfolioImage>>([])
-  const { openChat } = useChat('chat')
-
-  const openGallery = (activeImages: Array<PortfolioImage>, activeName: string) => {
-    setImages(activeImages)
-    setName(activeName)
-    setVisible(true)
-  }
-
-  return (
-    <SpecialistsDetail
-      intl={intl}
-      {...data}
-      visible={visible}
-      name={name}
-      images={images}
-      openGallery={openGallery}
-      closeGallery={() => {
-        setVisible(false)
-      }}
-      onContact={openChat}
-    />
-  )
+  const { contact, owner } = useContact()
+  const name = displayName(specialist) || intl.formatMessage(messages.fallback)
+  const photo = specialist.profile.photo?.url
+  const onContact =
+    contact && owner !== specialist.id
+      ? () => {
+          contact({ name, id: specialist.id, photo: photo ?? null })
+        }
+      : undefined
+  return <SpecialistsDetail specialist={specialist} name={name} onContact={onContact} />
 }
-
-export default SpecialistsDetailFragment

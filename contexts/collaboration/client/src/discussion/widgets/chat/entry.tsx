@@ -6,7 +6,7 @@ import React                    from 'react'
 import { useChat as useUiChat } from '@ui/chat'
 
 import { Chat as View }         from './view.js'
-import { useChat }              from './hook/hook.js'
+import { useChat }              from './hooks/conversation.js'
 
 export const Chat = () => {
   const intl = useIntl()

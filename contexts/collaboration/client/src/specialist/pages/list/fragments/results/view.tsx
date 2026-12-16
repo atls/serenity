@@ -1,203 +1,108 @@
-import type { SearchSpecialistsQuery } from '@serenity/api/serenity/public'
-import type { IntlShape }              from 'react-intl'
+import type { PublicSpecialistFragment } from '@serenity/api/serenity/public'
+import type { ActiveChat }               from '@ui/chat'
+import type { IntlShape }                from 'react-intl'
 
-import React                           from 'react'
+import React                             from 'react'
 
-import { Search }                      from '@serenity/ui/search'
-import { Avatar }                      from '@ui/avatar'
-import { Button }                      from '@ui/button'
-import { Carousel }                    from '@ui/carousel'
-import { ChatIcon }                    from '@ui/icons'
-import { StarIcon }                    from '@ui/icons'
-import { Image }                       from '@ui/image'
-import { Box }                         from '@ui/layout'
-import { Column }                      from '@ui/layout'
-import { Layout }                      from '@ui/layout'
-import { Row }                         from '@ui/layout'
-import { NextLink as Link }            from '@ui/link'
-import { Text }                        from '@ui/text'
+import { Button }                        from '@serenity/ui/button'
+import { Search }                        from '@serenity/ui/search'
 
-import messages                        from '../../locales/results.js'
+import * as styles                       from './styles.css.js'
+import { Avatar }                        from '../../../../entities/profile/index.js'
+import { displayName }                   from '../../../../entities/profile/index.js'
+import messages                          from '../../locales/results.js'
 
-type SearchResults = SearchSpecialistsQuery['search']['specialists']['rows']
-
-function displayName({ interaction, profile }: SearchResults[number]) {
-  if (interaction?.formOfWork === 'company' && interaction.name) return interaction.name
-
-  const { firstName, lastName } = profile.personalInformation
-  return `${firstName} ${lastName}`
+interface Props {
+  intl: IntlShape
+  specialists: Array<PublicSpecialistFragment>
+  owner: string | null
+  searchDefaultValue: string
+  failed: boolean
+  loading: boolean
+  onSearch: (value: string) => void
+  onContact: ((person: ActiveChat) => void) | null
+  onRetry: () => void
 }
 
-export const Specialists = ({
+export function Specialists({
   intl,
-  specialists = [],
-  searchDefaultValue = '',
+  specialists,
+  searchDefaultValue,
+  loading,
+  failed,
+  owner,
   onSearch,
   onContact,
-}: {
-  intl: IntlShape
-  specialists?: SearchResults
-  searchDefaultValue?: string
-  onSearch?: (value: string) => void
-  onContact?: (recipient: { id: string; name: string; photo: string | null }) => void
-}) => (
-  <Column>
-    <Layout flexBasis={48} alignItems='baseline'>
-      <Text fontSize='massive' fontWeight='semiBold'>
+  onRetry,
+}: Props) {
+  return (
+    <section className={styles.results}>
+      <h1 className={styles.heading}>
         {intl.formatMessage(messages.specialists)}
-      </Text>
-      <Layout flexBasis={32} />
-      <Text fontSize='huge' color='silver' fontWeight='medium'>
-        {specialists.length}
-      </Text>
-    </Layout>
-    <Layout flexBasis={20} />
-    <Layout>
+        {!failed && !loading && <span>{intl.formatNumber(specialists.length)}</span>}
+      </h1>
       <Search
         defaultValue={searchDefaultValue}
         placeholder={intl.formatMessage(messages.search)}
         onSearch={onSearch}
       />
-    </Layout>
-    <Layout flexBasis={7} />
-    <Layout>
-      <Column>
-        {specialists.map((specialist) => (
-          <Box
-            key={specialist.id}
-            my='7px'
-            p='16px 25px 25px 16px'
-            pr={['16px', '25px']}
-            width='100%'
-            border='black'
-            borderRadius='extra'
-            flexDirection='column'
-            overflow='hidden'
-          >
-            <Layout>
-              <Row>
-                <Layout>
-                  <Column>
-                    <Layout>
-                      <Avatar
-                        width={56}
-                        height={56}
-                        color='alto'
-                        src={specialist.profile.photo?.url}
-                      />
-                    </Layout>
-                    <Layout flexBasis={13} />
-                    <Layout alignItems='center' justifyContent='center'>
-                      <Layout>
-                        <Text lineHeight='medium'>{specialist.rating}</Text>
-                      </Layout>
-                      <Layout pl='4px'>
-                        <StarIcon width={16} height={16} />
-                      </Layout>
-                    </Layout>
-                  </Column>
-                </Layout>
-                <Layout flexBasis={16} flexShrink={0} />
-                <Layout flexGrow={1} overflow='hidden'>
-                  <Column>
-                    <Layout flexBasis='7px' />
-                    <Layout>
-                      <Row justifyContent='space-between'>
-                        <Layout>
-                          <Column>
-                            <Layout>
-                              <Link href={`/specialists/${specialist.id}`}>
-                                <Text
-                                  fontWeight='medium'
-                                  fontSize='regular'
-                                  lineHeight='medium'
-                                  color='black'
-                                >
-                                  {displayName(specialist)}
-                                </Text>
-                              </Link>
-                            </Layout>
-                            <Layout alignItems='center'>
-                              <Layout>
-                                <Text color='silver' lineHeight='medium' wordBreak='break-word'>
-                                  {specialist.specialisation?.main
-                                    ?.map((item) => item.name)
-                                    .join(', ')}
-                                </Text>
-                              </Layout>
-                              <Layout>
-                                {specialist.specialisation?.additional?.[0] && (
-                                  <Box
-                                    bg='alto'
-                                    ml='12px'
-                                    px='4px'
-                                    height={20}
-                                    alignItems='center'
-                                    display='inline-block'
-                                  >
-                                    <Text
-                                      color='silver'
-                                      fontWeight='medium'
-                                    >{`+${specialist.specialisation.additional.length}`}</Text>
-                                  </Box>
-                                )}
-                              </Layout>
-                            </Layout>
-                          </Column>
-                        </Layout>
-                        <Layout flexBasis={[0, 20]} flexShrink={0} />
-                        <Layout alignItems='center' display={['none', 'none', 'flex']}>
-                          <Button
-                            borderRadius={20}
-                            onClick={() =>
-                              onContact?.({
-                                id: specialist.id,
-                                photo: specialist.profile.photo?.url || null,
-                                name: displayName(specialist),
-                              })
-                            }
-                          >
-                            <ChatIcon width={20} height={20} color='rgb(153, 153, 153)' />
-                            {intl.formatMessage(messages.contact)}
-                          </Button>
-                        </Layout>
-                      </Row>
-                    </Layout>
-                    <Layout flexBasis={18} />
-                    <Layout>
-                      <Text lineHeight='medium'>
-                        {(specialist.description || '').slice(0, 450)}
-                      </Text>
-                    </Layout>
-                    <Layout flexBasis={specialist.portfolio[0] ? 20 : 0} />
-                  </Column>
-                </Layout>
-              </Row>
-            </Layout>
-            <Layout flexBasis='5px' />
-            <Layout ml={72} mr={-25} overflow='hidden'>
-              <Layout ml={-16} width='100%'>
-                <Carousel disableButton>
-                  {specialist.portfolio.map(
-                    (item) =>
-                      item.images[0] && (
-                        <Image
-                          key={item.images[0].id}
-                          width='auto'
-                          height={120}
-                          draggable='false'
-                          mx={16}
-                          src={item.images[0].url}
-                        />
-                      )
-                  )}
-                </Carousel>
-              </Layout>
-            </Layout>
-          </Box>
-        ))}
-      </Column>
-    </Layout>
-    <Layout flexBasis={[40, 60, 80]} />
-  </Column>
-)
+      {loading && <p role='status'>{intl.formatMessage(messages.loading)}</p>}
+      {failed && (
+        <div role='alert'>
+          <p>{intl.formatMessage(messages.failed)}</p>
+          <Button type='button' onClick={onRetry}>
+            {intl.formatMessage(messages.retry)}
+          </Button>
+        </div>
+      )}
+      {!loading && !failed && !specialists.length && (
+        <p role='status'>{intl.formatMessage(messages.empty)}</p>
+      )}
+      <ul className={styles.list}>
+        {specialists.map((item) => {
+          const name = displayName(item) || intl.formatMessage(messages.fallback)
+          const photo = item.profile.photo?.url
+          const works = item.portfolio.filter((work) => work.images[0]?.url).slice(0, 3)
+          const href = `/specialists/${encodeURIComponent(item.id)}`
+          return (
+            <li key={item.id} className={styles.card}>
+              <div className={styles.header}>
+                <Avatar url={photo} name={name} />
+                <div className={styles.summary}>
+                  <a href={href} className={styles.link}>
+                    {name}
+                  </a>
+                  {item.specialisation?.main?.length ? (
+                    <div>{item.specialisation.main.map((service) => service.name).join(', ')}</div>
+                  ) : null}
+                </div>
+                {onContact && item.id !== owner && (
+                  <Button
+                    type='button'
+                    onClick={() => {
+                      onContact({ id: item.id, name, photo: photo ?? null })
+                    }}
+                  >
+                    {intl.formatMessage(messages.contact)}
+                  </Button>
+                )}
+              </div>
+              {item.description && <p className={styles.description}>{item.description}</p>}
+              {works.length > 0 && (
+                <div className={styles.works}>
+                  {works.map((work) => (
+                    <a key={work.id} href={href} aria-label={work.name}>
+                      <picture>
+                        <img loading='lazy' src={work.images[0].url} alt={work.name} />
+                      </picture>
+                    </a>
+                  ))}
+                </div>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  )
+}

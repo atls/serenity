@@ -3,6 +3,7 @@ import { cache }               from 'react'
 
 import { SpecialistPage }      from '@collaboration/client/specialist/detail'
 import { SpecialistsDocument } from '@serenity/api/serenity/public'
+import { displayName }         from '@collaboration/client/specialist/detail'
 import { metadata as detail }  from '@collaboration/client/specialist/detail'
 
 import { Storefront }          from '../../storefront.js'
@@ -29,15 +30,7 @@ const loadSpecialist = cache(async (id: string) => {
 export async function generateMetadata({ params }: Params) {
   const { id } = await params
   const { specialist } = await loadSpecialist(id)
-  const {
-    interaction,
-    profile: { personalInformation },
-  } = specialist
-  return detail(
-    interaction?.formOfWork === 'company' && interaction.name
-      ? interaction.name
-      : `${personalInformation.firstName} ${personalInformation.lastName}`.trim()
-  )
+  return detail(displayName(specialist))
 }
 
 export default async function Page({ params }: Params) {

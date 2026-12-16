@@ -3,11 +3,9 @@ import type { ReactNode } from 'react'
 import { useIntl }        from 'react-intl'
 import React              from 'react'
 
-import { Layout }         from '@ui/layout'
-import { Row }            from '@ui/layout'
-import { useChat }        from '@ui/chat'
-
+import * as styles        from './styles.css.js'
 import { Specialists }    from './view.js'
+import { useContact }     from '../../../../../discussion/widgets/chat/index.js'
 import { useResults }     from './hook/hook.js'
 
 interface Props {
@@ -19,26 +17,24 @@ interface Props {
 
 export function Results({ activeCategory, query, onSearch, children }: Props) {
   const intl = useIntl()
-  const data = useResults(query, activeCategory)
-  const { openChat } = useChat('chat')
-
+  const { data, loading, error, refetch } = useResults(query, activeCategory)
+  const { owner, contact } = useContact()
   return (
-    <Layout justifyContent='center'>
-      <Row maxWidth={1200} px={[20, 20, 40]} pt={40} boxSizing='border-box'>
-        <Layout flexGrow={1} overflow='hidden'>
-          <Specialists
-            intl={intl}
-            specialists={data}
-            searchDefaultValue={query}
-            onSearch={onSearch}
-            onContact={openChat}
-          />
-        </Layout>
-        <Layout flexBasis={[0, 23]} flexShrink={0} />
-        <Layout flexBasis={[210, 210, 256]} display={['none', 'flex']} flexShrink={0}>
-          {children}
-        </Layout>
-      </Row>
-    </Layout>
+    <div className={styles.layout}>
+      <Specialists
+        intl={intl}
+        specialists={data?.search.specialists.rows ?? []}
+        loading={loading}
+        failed={Boolean(error)}
+        searchDefaultValue={query}
+        owner={owner}
+        onSearch={onSearch}
+        onContact={contact}
+        onRetry={() => {
+          refetch().catch(() => undefined)
+        }}
+      />
+      <aside className={styles.sidebar}>{children}</aside>
+    </div>
   )
 }

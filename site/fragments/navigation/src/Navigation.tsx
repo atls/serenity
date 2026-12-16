@@ -17,6 +17,7 @@ import { Row }                            from '@ui/layout'
 import { NextLink as Link }               from '@ui/link'
 import { NextNavLink as NavLink }         from '@ui/link'
 import { Navigation as UINavigation }     from '@ui/navigation'
+import { canChat }                        from '@collaboration/client/discussion/chat'
 
 import { Drawer }                         from './Drawer.js'
 import { Profile }                        from './Profile.js'
@@ -110,6 +111,6 @@ export const Navigation = ({
       onClose={closeMenu}
       onLogin={onLogin}
     />
-    {(profile.type === 'customer' || profile.account?.type === 'pro') && <Chat />}
+    {canChat(profile.type, profile.account?.type) && <Chat />}
   </DrawerProvider>
 )

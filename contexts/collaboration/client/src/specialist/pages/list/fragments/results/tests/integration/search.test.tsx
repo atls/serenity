@@ -17,13 +17,13 @@ const { Results } = await import('../../fragment.js')
 
 it('renders a specialist from the specialisation search and keeps the query visible', async (t) => {
   const row = {
+    __typename: 'Specialist',
     id: 'specialist',
     interaction: null,
     specialisation: null,
     profile: { photo: null, personalInformation: { firstName: 'Test', lastName: 'Specialist' } },
     description: null,
     portfolio: [],
-    rating: 0,
   }
   const request = { query, variables: { query: 'floor', filters: { specialisationId: 'repairs' } } }
   const result = { data: { search: { specialists: { rows: [row] } } } }
@@ -41,5 +41,6 @@ it('renders a specialist from the specialisation search and keeps the query visi
   t.after(view.unmount)
   assert.equal(view.getByDisplayValue('floor'), view.getByRole('searchbox'))
   const link = await view.findByRole('link', { name: 'Test Specialist' })
+  assert.doesNotMatch(view.container.textContent, /Рейтинг|Отзыв|Specialist0/)
   assert.equal(link.getAttribute('href'), `/specialists/${row.id}`)
 })

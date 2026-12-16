@@ -1,26 +1,18 @@
 import { defineMessages } from 'react-intl'
 
 export default defineMessages({
-  pro: {
-    id: `@site/specialists-detail-fragment.pro`,
-    defaultMessage: 'PRO',
+  fallback: { id: 'specialist.fallback', defaultMessage: 'Специалист' },
+  role: { id: 'specialist.role', defaultMessage: 'Исполнитель' },
+  note: {
+    id: 'specialist.note',
+    defaultMessage: 'Вы можете уточнить стоимость и сроки в обсуждении заказа.',
   },
-  specializes: {
-    id: `@site/specialists-detail-fragment.specializes`,
-    defaultMessage: 'Специализируется: ',
-  },
-  and: {
-    id: `@site/specialists-detail-fragment.and`,
-    defaultMessage: 'и',
-  },
-  rating: {
-    id: `@site/specialists-detail-fragment.rating`,
-    defaultMessage: 'Рейтинг',
-  },
-  reviewCount: {
-    id: `@site/specialists-detail-fragment.review_count`,
-    defaultMessage: 'Отзывов',
-  },
+  empty: { id: 'specialist.empty', defaultMessage: 'Пока нет примеров работ' },
+  less: { id: 'specialist.less', defaultMessage: 'Свернуть' },
+  previous: { id: 'specialist.previous', defaultMessage: 'Предыдущее изображение' },
+  next: { id: 'specialist.next', defaultMessage: 'Следующее изображение' },
+  close: { id: 'specialist.close', defaultMessage: 'Закрыть' },
+  noPhoto: { id: 'specialist.noPhoto', defaultMessage: 'Нет изображения' },
   completedProjects: {
     id: `@site/specialists-detail-fragment.completed_projects`,
     defaultMessage: 'Выполнено проектов',
@@ -29,33 +21,9 @@ export default defineMessages({
     id: `@site/specialists-detail-fragment.employees`,
     defaultMessage: 'Сотрудников',
   },
-  subscribe: {
-    id: `@site/specialists-detail-fragment.subscribe`,
-    defaultMessage: 'Подписаться',
-  },
   contact: {
     id: `@site/specialists-detail-fragment.contact`,
     defaultMessage: 'Связаться',
-  },
-  contacts: {
-    id: `@site/specialists-detail-fragment.contacts`,
-    defaultMessage: 'Контакты',
-  },
-  phone: {
-    id: `@site/specialists-detail-fragment.phone`,
-    defaultMessage: 'Телефон:',
-  },
-  website: {
-    id: `@site/specialists-detail-fragment.website`,
-    defaultMessage: 'Сайт:',
-  },
-  address: {
-    id: `@site/specialists-detail-fragment.address`,
-    defaultMessage: 'Адрес:',
-  },
-  geography: {
-    id: `@site/specialists-detail-fragment.geography`,
-    defaultMessage: 'География работ',
   },
   additional: {
     id: `@site/specialists-detail-fragment.additional`,
@@ -65,14 +33,6 @@ export default defineMessages({
     id: `@site/specialists-detail-fragment.short_info`,
     defaultMessage: 'Краткая информация',
   },
-  readMore: {
-    id: `@site/specialists-detail-fragment.read_more`,
-    defaultMessage: 'Читать полностью',
-  },
-  hide: {
-    id: `@site/specialists-detail-fragment.hide`,
-    defaultMessage: 'Скрыть',
-  },
   portfolio: {
     id: `@site/specialists-detail-fragment.portfolio`,
     defaultMessage: 'Портфолио',
@@ -80,9 +40,5 @@ export default defineMessages({
   allWorks: {
     id: `@site/specialists-detail-fragment.all_works`,
     defaultMessage: 'Все работы',
-  },
-  reviews: {
-    id: `@site/specialists-detail-fragment.reviews`,
-    defaultMessage: 'Отзывы',
   },
 })

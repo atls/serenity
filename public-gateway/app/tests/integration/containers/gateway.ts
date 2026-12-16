@@ -78,7 +78,13 @@ export const startGateway = async (t: TestContext) => {
         rows: ids.map((id) => ({
           id,
           email: { address: 'test@example.invalid' },
-          profile: { type: 'customer', address: { formatted: 'private' } },
+          profile: {
+            type: id === 'bob' ? 'specialist' : 'customer',
+            personalInformation: { firstName: 'Alice', lastName: 'Viewer' },
+            address: { formatted: 'private' },
+            contactInformation: { phone: { number: 'private' } },
+            website: 'https://example.test',
+          },
         })),
       }
     }),
@@ -88,6 +94,7 @@ export const startGateway = async (t: TestContext) => {
     }),
   })
   await add('files', 'FilesService', {
+    getFiles: unary(() => ({ rows: [{ id: 'photo', url: 'https://example.test/work' }] })),
     createUpload: unary<files.CreateUploadRequest>(({ ownerId }) => ({
       result: { id: ownerId, url: 'https://test.invalid/upload', fields: [] },
     })),
@@ -106,10 +113,22 @@ export const startGateway = async (t: TestContext) => {
     done({ code: grpc.status.PERMISSION_DENIED, message: 'Permission denied' })
   }
   await add('portfolio', 'PortfolioService', {
+    getPortfolio: unary(() => ({
+      rows: [
+        { id: 'one', name: 'Kitchen', images: ['photo'], userId: 'bob' },
+        { id: 'other', name: 'Do not include', images: [], userId: 'other' },
+      ],
+    })),
     createPortfolio: denyWrite,
     updatePortfolio: denyWrite,
   })
+  await add('search', 'SearchService', {
+    searchSpecialists: unary(() => ({ rows: [{ id: 'bob' }] })),
+  })
   await add('collaboration', 'CollaborationService', {
+    getSpecialists: unary(() => ({
+      rows: [{ id: 'bob', description: 'My work', specialisation: { main: ['design'] } }],
+    })),
     createProject: (_: grpc.ServerUnaryCall<object, object>, done: grpc.sendUnaryData<object>) => {
       done({ code: grpc.status.INVALID_ARGUMENT, message: 'Invalid worksheet' })
     },
@@ -147,6 +166,7 @@ export const startGateway = async (t: TestContext) => {
     FILES_SERVICE_URL: url,
     PORTFOLIO_SERVICE_URL: url,
     CATALOG_SERVICE_URL: url,
+    SEARCH_SERVICE_URL: url,
     COLLABORATION_SERVICE_URL: url,
     KRATOS_PUBLIC_URL: `http://127.0.0.1:${(kratos.address() as AddressInfo).port}`,
   }
