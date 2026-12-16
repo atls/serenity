@@ -1,11 +1,11 @@
-import assert                 from 'node:assert/strict'
-import { once }               from 'node:events'
-import { createServer }       from 'node:http'
-import { it }                 from 'node:test'
+import assert              from 'node:assert/strict'
+import { once }            from 'node:events'
+import { createServer }    from 'node:http'
+import { it }              from 'node:test'
 
-import { KratosService }      from '@identity/kratos-adapter'
+import { ReadUsers }       from '@identity/application'
 
-import { UserQueriesService } from '../../UserQueriesService.js'
+import { KratosDirectory } from '../../directory.js'
 
 it('reads requested identities in order and follows Kratos cursors for unfiltered pages', async (t) => {
   const identities = [
@@ -16,6 +16,7 @@ it('reads requested identities in order and follows Kratos cursors for unfiltere
     },
     { id: 'second', traits: { email: 'customer@example.test' } },
   ]
+  let repeat = false
   const requests: Array<URL> = []
   const api = createServer((request, response) => {
     const url = new URL(request.url || '/', 'http://localhost')
@@ -24,6 +25,11 @@ it('reads requested identities in order and follows Kratos cursors for unfiltere
       return
     }
     requests.push(url)
+    if (repeat) {
+      response.setHeader('link', '</admin/identities?page_token=stale>; rel="next"')
+      response.writeHead(200, { 'content-type': 'application/json' }).end('[]')
+      return
+    }
     const ids = url.searchParams.getAll('ids')
     if (ids.length) {
       response.end(JSON.stringify(identities.filter(({ id }) => ids.includes(id))))
@@ -60,20 +66,22 @@ it('reads requested identities in order and follows Kratos cursors for unfiltere
     if (previous === undefined) delete process.env.KRATOS_ADMIN_URL
     else process.env.KRATOS_ADMIN_URL = previous
   })
-  const service = new UserQueriesService(new KratosService())
-  const first = await service.getUsers({ take: 1 }, undefined, undefined)
+  const service = new ReadUsers(new KratosDirectory())
+  const first = await service.execute({ take: 1 })
   assert.deepEqual(
     first.rows.map((user) => user.id),
     ['first']
   )
   assert.deepEqual(first.rows[0].email, { address: 'ada.specialist@example.test', verified: true })
   assert.equal(first.pageInfo.hasNext, true)
-  const second = await service.getUsers({ offset: 1 }, undefined, undefined)
+  assert.equal(first.rows[0].profile.type, '')
+
+  const second = await service.execute({ offset: 1 })
   assert.deepEqual(
     second.rows.map((user) => user.id),
     ['second']
   )
-  const filtered = await service.getUsers(undefined, undefined, { id: ['second'] })
+  const filtered = await service.execute(undefined, { id: ['second'] })
   assert.deepEqual(
     filtered.rows.map((user) => user.id),
     ['second']
@@ -87,13 +95,13 @@ it('reads requested identities in order and follows Kratos cursors for unfiltere
   )
   const ids = identities.map(({ id }) => id)
   requests.length = 0
-  const last = await service.getUsers(undefined, undefined, { id: ['user-60'] })
+  const last = await service.execute(undefined, { id: ['user-60'] })
   assert.deepEqual(
     last.rows.map(({ id }) => id),
     ['user-60']
   )
   assert.deepEqual(requests[0].searchParams.getAll('ids'), ['user-60'])
-  const batch = await service.getUsers(undefined, undefined, {
+  const batch = await service.execute(undefined, {
     id: ['unknown', ...ids.toReversed(), 'first'],
   })
   assert.deepEqual(
@@ -105,26 +113,31 @@ it('reads requested identities in order and follows Kratos cursors for unfiltere
     requests.slice(1).map((url) => url.searchParams.getAll('ids').length),
     [50, 11]
   )
-  const missing = await service.getUsers(undefined, undefined, { id: ['unknown'] })
+  const missing = await service.execute(undefined, { id: ['unknown'] })
   assert.deepEqual(missing.rows, [])
-  const page = await service.getUsers({ offset: 1, take: 1 }, undefined, {
-    id: ['first', 'unknown', 'second', 'user-60'],
-  })
+  const page = await service.execute(
+    { offset: 1, take: 1 },
+    {
+      id: ['first', 'unknown', 'second', 'user-60'],
+    }
+  )
   assert.deepEqual(
     page.rows.map(({ id }) => id),
     ['second']
   )
   assert.equal(page.pageInfo.hasNext, true)
   requests.length = 0
-  const firstPage = await service.getUsers()
+  const firstPage = await service.execute()
   assert.equal(firstPage.pageInfo.hasNext, true)
   assert.equal(requests.length, 2)
-  const secondPage = await service.getUsers({ offset: 24 })
-  const thirdPage = await service.getUsers({ offset: 48 })
+  const secondPage = await service.execute({ offset: 24 })
+  const thirdPage = await service.execute({ offset: 48 })
   assert.deepEqual(
     [...firstPage.rows, ...secondPage.rows, ...thirdPage.rows].map(({ id }) => id),
     ids
   )
   assert.equal(secondPage.pageInfo.hasNext, true)
   assert.equal(thirdPage.pageInfo.hasNext, false)
+  repeat = true
+  await assert.rejects(service.execute(), /Invalid Kratos identity page token/)
 })

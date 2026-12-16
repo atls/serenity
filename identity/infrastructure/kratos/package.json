@@ -1,5 +1,5 @@
 {
-  "name": "@identity/kratos-adapter",
+  "name": "@identity/kratos",
   "version": "0.0.1",
   "license": "BSD-3-Clause",
   "type": "module",
@@ -9,9 +9,7 @@
   },
   "main": "src/index.ts",
   "dependencies": {
-    "@nestjs/common": "11.1.27",
-    "@ory/kratos-client": "26.2.0",
-    "reflect-metadata": "0.2.2",
-    "rxjs": "7.8.2"
+    "@identity/application": "workspace:*",
+    "@ory/kratos-client": "26.2.0"
   }
 }

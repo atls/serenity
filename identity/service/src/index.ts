@@ -1,13 +1,13 @@
-import type { GrpcOptions }          from '@nestjs/microservices'
+import type { GrpcOptions }                    from '@nestjs/microservices'
 
-import { NestFactory }               from '@nestjs/core'
-import { useContainer }              from 'class-validator'
+import { NestFactory }                         from '@nestjs/core'
+import { useContainer as configureValidation } from 'class-validator'
 
-import { ErrorReportingInterceptor } from '@serenity/error-reporting/nest'
-import { serverOptions }             from '@protos/identity'
-import { initializeServerReporting } from '@serenity/error-reporting/server'
+import { ErrorReportingInterceptor }           from '@serenity/error-reporting/nest'
+import { serverOptions }                       from '@protos/identity'
+import { initializeServerReporting }           from '@serenity/error-reporting/server'
 
-import { ServiceModule }             from './module.js'
+import { ServiceModule }                       from './module.js'
 
 const bootstrap = async () => {
   initializeServerReporting('identity-service')
@@ -15,8 +15,7 @@ const bootstrap = async () => {
   const app = await NestFactory.createMicroservice<GrpcOptions>(ServiceModule, serverOptions)
   app.useGlobalInterceptors(new ErrorReportingInterceptor())
 
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  useContainer(app.select(ServiceModule), {
+  configureValidation(app.select(ServiceModule), {
     fallback: true,
     fallbackOnErrors: true,
   })
