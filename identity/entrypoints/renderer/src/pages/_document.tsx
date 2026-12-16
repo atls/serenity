@@ -29,7 +29,7 @@ export default class SerenityDocument extends Document {
     return (
       <Html lang={this.props.locale ?? 'ru'}>
         <Head />
-        <body>
+        <body data-serenity-surface=''>
           <Main />
           <NextScript />
         </body>

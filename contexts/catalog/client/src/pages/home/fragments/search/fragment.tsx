@@ -18,7 +18,7 @@ export function SearchFragment() {
   const data = useCategories()
   const { selectCategory, submitQuery } = useSpecialistSearch()
   return (
-    <Box justifyContent='center' bg='page' minHeight='calc(100vh - 56px)'>
+    <Box data-serenity-surface='' justifyContent='center' minHeight='calc(100vh - 56px)'>
       <Layout maxWidth={1200} px={[20, 20, 40]} boxSizing='border-box' width='100%'>
         <Column justifyContent='center'>
           <Layout maxWidth={760}>

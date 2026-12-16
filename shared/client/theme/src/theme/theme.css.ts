@@ -5,8 +5,8 @@ import { ice }         from './config.js'
 import { depth }       from './config.js'
 import { color }       from './variables.js'
 
-const light = { vars: assignVars(color, ice), colorScheme: 'light' }
-const dark = { vars: assignVars(color, depth), colorScheme: 'dark' }
+const light = { vars: assignVars(color, ice) }
+const dark = { vars: assignVars(color, depth) }
 
 globalStyle(':root:not([data-theme="light"]):not([data-theme="dark"])', {
   ...light,
@@ -16,5 +16,8 @@ globalStyle(':root:not([data-theme="light"]):not([data-theme="dark"])', {
 globalStyle('[data-theme="light"]', light)
 globalStyle('[data-theme="dark"]', dark)
 
-globalStyle('body', { backgroundColor: color.surface.page, color: color.text.primary })
+globalStyle('[data-serenity-surface]', {
+  backgroundColor: color.surface.page,
+  color: color.text.primary,
+})
 globalStyle(':focus-visible', { outline: `2px solid ${color.border.active}`, outlineOffset: 3 })
