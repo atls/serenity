@@ -13,7 +13,7 @@ export const Worksheet = ({ intl, value }: { intl: IntlShape; value?: string }) 
   const rows = answers(value, (message) => intl.formatMessage(message))
   if (!rows.length) return null
   return (
-    <Grid className={styles.list}>
+    <Grid data-serenity-surface='' className={styles.list}>
       {rows.map(({ key, title, text }) => (
         <Grid key={key} className={styles.row}>
           <Text className={styles.title} style={typography.label.md}>
