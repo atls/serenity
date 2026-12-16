@@ -1,11 +1,14 @@
 import type { ClientGrpc }         from '@nestjs/microservices'
 
 import { Injectable }              from '@nestjs/common'
+import { BadRequestException }     from '@nestjs/common'
 import { OnModuleInit }            from '@nestjs/common'
 import { Args }                    from '@nestjs/graphql'
 import { Context }                 from '@nestjs/graphql'
 import { Mutation }                from '@nestjs/graphql'
 import { Client }                  from '@nestjs/microservices'
+import { status }                  from '@grpc/grpc-js'
+import { catchError }              from 'rxjs'
 
 import { clientOptions }           from '@protos/collaboration'
 import { collaboration }           from '@protos/interfaces'
@@ -18,6 +21,12 @@ import { CompleteProjectResponse } from '../types/index.js'
 import { CreateProjectResponse }   from '../types/index.js'
 import { PublishProjectResponse }  from '../types/index.js'
 import { UpdateProjectResponse }   from '../types/index.js'
+
+const invalidDraft = (error: unknown): never => {
+  if (error instanceof Error && 'code' in error && error.code === status.INVALID_ARGUMENT)
+    throw new BadRequestException('Invalid project details')
+  throw error
+}
 
 @Injectable()
 export class ProjectMutations implements OnModuleInit {
@@ -32,7 +41,9 @@ export class ProjectMutations implements OnModuleInit {
     input: CreateProjectInput,
     @Context('user') customerId: string
   ) {
-    return this.collaborationService.createProject({ ...input, customerId })
+    return this.collaborationService
+      .createProject({ ...input, customerId })
+      .pipe(catchError(invalidDraft))
   }
 
   @Mutation((returns) => UpdateProjectResponse)
@@ -41,7 +52,9 @@ export class ProjectMutations implements OnModuleInit {
     input: UpdateProjectInput,
     @Context('user') customerId: string
   ) {
-    return this.collaborationService.updateProject({ ...input, customerId })
+    return this.collaborationService
+      .updateProject({ ...input, customerId })
+      .pipe(catchError(invalidDraft))
   }
 
   @Mutation((returns) => PublishProjectResponse)

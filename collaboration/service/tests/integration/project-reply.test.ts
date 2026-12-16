@@ -55,10 +55,12 @@ it('creates a project and its first reply over gRPC', async (t) => {
     })
     await run(join(bindir, 'createdb'), ['-h', socket, '-U', user, database])
     const { ServiceModule } = await import('../../src/module.js')
-    const { OrderAccess } = await import('@collaboration/application')
+    const { OrderAccess, CategoryLookup } = await import('@collaboration/application')
     const { SEARCH_EVENTS_CLIENT, PersistenceModule } = await import('@collaboration/persistence')
     await PersistenceModule.migrate()
     const testing = await Test.createTestingModule({ imports: [ServiceModule] })
+      .overrideProvider(CategoryLookup)
+      .useValue({ contains: async () => true })
       .overrideProvider(OrderAccess)
       .useValue({
         role: async () => true,
@@ -99,6 +101,7 @@ it('creates a project and its first reply over gRPC', async (t) => {
             customerId,
             categoryId: randomUUID(),
             name: 'Repair',
+            worksheet: '{}',
             description: 'Repair',
             photos: [],
             address: 'Street',

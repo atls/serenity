@@ -125,6 +125,14 @@ it('uses only a verified session for personal GraphQL operations', async (t) => 
       )
     }
   )
+  await t.test('reports a malformed project worksheet as a client error', async () => {
+    const query =
+      'mutation {createProject(input:{name:"Test",categoryId:"design",budget:10,address:"Street",legalEntitiesOnly:false,photos:[],beginningOfWork:"soon",worksheet:"null"}){result{id}}}'
+    assert.equal(
+      (await request(query, 'session=valid')).errors?.[0]?.extensions.code,
+      'BAD_REQUEST'
+    )
+  })
   await t.test('maps portfolio ownership denials without exposing a server error', async () => {
     const create =
       'mutation {createPortfolio(input:{name:"Test",images:["foreign"]}) { __typename }}'

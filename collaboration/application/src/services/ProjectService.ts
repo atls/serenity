@@ -1,5 +1,6 @@
 import { Inject }                     from '@nestjs/common'
 import { Injectable }                 from '@nestjs/common'
+import { RpcException }               from '@nestjs/microservices'
 
 import { ProjectStatus }              from '@collaboration/domain'
 import { ReplyStatus }                from '@collaboration/domain'
@@ -20,11 +21,14 @@ import { ConfirmProjectReplyCommand } from '../commands/index.js'
 import { RejectProjectReplyCommand }  from '../commands/index.js'
 import { UpdateProjectCommand }       from '../commands/index.js'
 import { OrderAccess }                from '../permissions/order-access.js'
+import { CategoryLookup }             from './CategoryLookup.js'
 import { requireAccess }              from '../permissions/order-access.js'
+import { worksheet }                  from './worksheet.js'
 
 @Injectable()
 export class ProjectService {
   constructor(
+    @Inject(CategoryLookup) private readonly categories: CategoryLookup,
     @Inject(ImageOwnership) private readonly images: ImageOwnership,
     @Inject(OrderAccess) private readonly access: OrderAccess,
     @Inject(ProjectEntityRepository) private readonly projectRepository: ProjectEntityRepository,
@@ -45,6 +49,9 @@ export class ProjectService {
           (await this.access.project(command.customerId, project, 'edit'))
       )
 
+      const answers = worksheet(command.worksheet)
+      if (!(await this.categories.contains([project.categoryId])))
+        throw new RpcException({ code: 3, message: 'Unknown project category' })
       if (command.photos.length)
         requireAccess(await this.images.owns(command.customerId, command.photos))
       project.update(
@@ -54,7 +61,7 @@ export class ProjectService {
         command.beginningOfWork,
         command.budget,
         command.legalEntitiesOnly,
-        command.worksheet,
+        answers,
         command.description
       )
 

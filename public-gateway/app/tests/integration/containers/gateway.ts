@@ -110,6 +110,9 @@ export const startGateway = async (t: TestContext) => {
     updatePortfolio: denyWrite,
   })
   await add('collaboration', 'CollaborationService', {
+    createProject: (_: grpc.ServerUnaryCall<object, object>, done: grpc.sendUnaryData<object>) => {
+      done({ code: grpc.status.INVALID_ARGUMENT, message: 'Invalid worksheet' })
+    },
     updateSpecialist: denyWrite,
     getProjects: unary(() => ({ rows: [{ id: 'project', customerId: 'alice' }] })),
     getReplies: (call: grpc.ServerUnaryCall<object, object>, done: grpc.sendUnaryData<object>) => {

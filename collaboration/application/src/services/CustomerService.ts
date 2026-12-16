@@ -8,18 +8,22 @@ import { CustomerEntityRepository } from '@collaboration/persistence'
 import { ProjectEntityRepository }  from '@collaboration/persistence'
 import { ReplyEntityRepository }    from '@collaboration/persistence'
 import { ReviewEntityRepository }   from '@collaboration/persistence'
+import { InvalidGrpcFieldsError }   from '@protos/common/grpc-validation'
 import { ImageOwnership }           from '@protos/files/images'
 
 import { CompleteProjectCommand }   from '../commands/index.js'
 import { CreateProjectCommand }     from '../commands/index.js'
 import { PublishProjectCommand }    from '../commands/index.js'
 import { OrderAccess }              from '../permissions/order-access.js'
+import { CategoryLookup }           from './CategoryLookup.js'
 import { ProjectIdService }         from './ProjectIdService.js'
 import { requireAccess }            from '../permissions/order-access.js'
+import { worksheet }                from './worksheet.js'
 
 @Injectable()
 export class CustomerService {
   constructor(
+    @Inject(CategoryLookup) private readonly categories: CategoryLookup,
     @Inject(ImageOwnership) private readonly images: ImageOwnership,
     @Inject(OrderAccess) private readonly access: OrderAccess,
     @Inject(CustomerEntityRepository) private readonly customerRepository: CustomerEntityRepository,
@@ -31,6 +35,9 @@ export class CustomerService {
 
   async createProject(command: CreateProjectCommand) {
     requireAccess(await this.access.role(command.customerId, 'customer'))
+    const answers = worksheet(command.worksheet)
+    if (!(await this.categories.contains([command.categoryId])))
+      throw new InvalidGrpcFieldsError({ category: 'Choose a valid category' })
     if (command.photos.length)
       requireAccess(await this.images.owns(command.customerId, command.photos))
     const customer = await this.customerRepository.getById(command.customerId)
@@ -45,7 +52,7 @@ export class CustomerService {
       command.beginningOfWork,
       command.budget,
       command.legalEntitiesOnly,
-      command.worksheet,
+      answers,
       command.description
     )
 

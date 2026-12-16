@@ -187,17 +187,31 @@ it('creates a project and a linked specialist reply with its discussion', async 
       assert.deepEqual(saved.specialisation.main, [main])
       assert.deepEqual(saved.specialisation.additional, [additional])
       await assert.rejects(
-        app
-          .get(CustomerService)
-          .createProject(
-            Object.assign(new CreateProjectCommand(), { customerId, photos: ['foreign'] })
-          )
+        app.get(CustomerService).createProject(
+          Object.assign(new CreateProjectCommand(), {
+            customerId,
+            categoryId: main,
+            worksheet: '{}',
+            photos: ['foreign'],
+          })
+        )
+      )
+      await assert.rejects(
+        app.get(CustomerService).createProject(
+          Object.assign(new CreateProjectCommand(), {
+            customerId,
+            categoryId: randomUUID(),
+            worksheet: '{}',
+            photos: [],
+          })
+        ),
+        /validation failed/
       )
       const project = await app.get(CustomerService).createProject(
         Object.assign(new CreateProjectCommand(), {
           customerId,
           name: 'Home',
-          categoryId: 'category',
+          categoryId: main,
           photos: ['a', 'b'],
           address: 'Street',
           beginningOfWork: BeginningOfWork.soon,
@@ -215,6 +229,48 @@ it('creates a project and a linked specialist reply with its discussion', async 
       assert.deepEqual((await queries.findAll(undefined, drafts)).rows, [])
       assert.deepEqual((await queries.findAll(undefined, drafts, otherCustomer)).rows, [])
       assert.equal((await queries.findAll(undefined, drafts, customerId)).rows.length, 1)
+      const edit = {
+        id: project.id,
+        customerId,
+        name: 'Updated',
+        address: 'Street',
+        beginningOfWork: BeginningOfWork.soon,
+        budget: 100,
+        legalEntitiesOnly: false,
+        description: 'Draft',
+        worksheet: JSON.stringify({ type: 'welding', task: { repair: true } }),
+        photos: ['a'],
+      }
+      const commands = app.get(ProjectService)
+      await commands.update(edit)
+      await assert.rejects(commands.update({ ...edit, customerId: otherCustomer, name: 'Foreign' }))
+      await assert.rejects(commands.update({ ...edit, name: 'Broken', worksheet: 'null' }))
+      await assert.rejects(commands.update({ ...edit, name: 'Foreign image', photos: ['foreign'] }))
+      const ids = { id: [project.id] }
+      const read = replica.get(ProjectQueriesService)
+      assert.deepEqual((await read.findAll(undefined, ids)).rows, [])
+      assert.deepEqual(
+        (await read.findAll(undefined, { ...ids, customerId: [customerId] }, otherCustomer)).rows,
+        []
+      )
+      const [draft] = (
+        await read.findAll(undefined, { ...ids, customerId: [customerId] }, customerId)
+      ).rows
+      assert.equal(draft.name, edit.name)
+      assert.deepEqual(draft.photos, ['a'])
+      assert.equal(draft.budget, 100)
+      assert.equal(
+        draft.worksheet,
+        JSON.stringify({
+          type: 'welding',
+          needToWeld: {},
+          whereToWeld: {},
+          task: { repair: true },
+          projectStage: {},
+          requireAdditionally: {},
+        })
+      )
+      assert.deepEqual(events, ['collaboration/specialist-updated'])
       await assert.rejects(
         app
           .get(CustomerService)
