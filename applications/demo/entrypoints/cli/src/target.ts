@@ -1,7 +1,9 @@
+import { TargetError } from './errors/target.js'
+
 export const demoTarget = (env: Readonly<Record<string, string | undefined>>) => {
   const address = env.PRIVATE_GATEWAY_URL
   if (env.SERENITY_ENVIRONMENT !== 'demo' || !address || !URL.canParse(address)) {
-    throw new Error('Set SERENITY_ENVIRONMENT=demo and PRIVATE_GATEWAY_URL')
+    throw new TargetError('Set SERENITY_ENVIRONMENT=demo and PRIVATE_GATEWAY_URL')
   }
   const target = new URL(address)
   if (
@@ -13,7 +15,7 @@ export const demoTarget = (env: Readonly<Record<string, string | undefined>>) =>
     target.hash ||
     target.pathname !== '/'
   ) {
-    throw new Error('Only the internal demo gateway or a loopback tunnel is allowed')
+    throw new TargetError('Only the internal demo gateway or a loopback tunnel is allowed')
   }
   return target
 }

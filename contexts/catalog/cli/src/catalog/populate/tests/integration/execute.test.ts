@@ -4,7 +4,7 @@ import { createServer } from 'node:http'
 import { it }           from 'node:test'
 
 import { categories }   from '../../categories.js'
-import { populate }     from '../../populate.js'
+import { populate }     from '../../execute.js'
 
 it('resumes after a committed write without replacing unrelated data', async (t) => {
   const groups = [

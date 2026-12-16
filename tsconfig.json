@@ -17,6 +17,7 @@
     "fragments/**/*",
     "site/**/*",
     "contexts/*/client/**/*",
+    "contexts/*/cli/src/**/*",
     "shared/client/**/*",
     "email/**/*",
     "types/**/*",
