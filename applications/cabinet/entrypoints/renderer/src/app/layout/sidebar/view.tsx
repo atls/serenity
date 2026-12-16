@@ -9,8 +9,11 @@ import { Link }            from '@serenity/ui/link'
 import { Text }            from '@serenity/ui/text'
 
 import * as styles         from './styles.css.js'
+import { getIntl }         from '../../intl.js'
+import { messages }        from '../locales/messages.js'
 
 export function Sidebar({ member, links }: { member: Member; links: Navigation }) {
+  const intl = getIntl()
   const { firstName, lastName } = member.profile?.personalInformation ?? {}
   return (
     <Box role='complementary' flexDirection='column' className={styles.panel}>
@@ -27,16 +30,18 @@ export function Sidebar({ member, links }: { member: Member; links: Navigation }
             {firstName} {lastName}
           </Text>
           <Text className={styles.role}>
-            {member.profile?.type === 'customer' ? 'Заказчик' : 'Исполнитель'}
+            {intl.formatMessage(
+              member.profile?.type === 'customer' ? messages.customer : messages.specialist
+            )}
           </Text>
         </Box>
       </Box>
-      <Nav aria-label='Кабинет' className={styles.menu}>
+      <Nav aria-label={intl.formatMessage(messages.cabinet)} className={styles.menu}>
         <Link aria-current='page' href='/settings'>
-          Настройки
+          {intl.formatMessage(messages.settings)}
         </Link>
-        <Link href={links.security}>Пароль и вход</Link>
-        <Link href={links.logout}>Выйти</Link>
+        <Link href={links.security}>{intl.formatMessage(messages.security)}</Link>
+        <Link href={links.logout}>{intl.formatMessage(messages.signOut)}</Link>
       </Nav>
     </Box>
   )

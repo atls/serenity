@@ -22034,19 +22034,23 @@ const RAW_RUNTIME_STATE =
           ["@types/emotion__react", null],\
           ["@types/emotion__styled", null],\
           ["@types/react", "npm:19.3.3"],\
+          ["@types/react-intl", null],\
           ["@ui/icons", "virtual:a73f87ad433c5a255934439b4525866397390fe9319092c3b8bb0ced77632c35eb09cc07b072e4834bc6e542d1519b2d4b525e19e72551535e33a1fdfd1945ad#workspace:ui/icons"],\
           ["@ui/theme", "virtual:a73f87ad433c5a255934439b4525866397390fe9319092c3b8bb0ced77632c35eb09cc07b072e4834bc6e542d1519b2d4b525e19e72551535e33a1fdfd1945ad#workspace:shared/client/theme"],\
           ["@vanilla-extract/css", "npm:1.21.3"],\
           ["@vanilla-extract/dynamic", "npm:2.1.5"],\
           ["next", "virtual:c76a4a49a1e7759ded10bca14df996630530ecd4897b254ac9bd587a2493b06504561641f6b334efd6317eb166e4f56b54204ed12a4da69653def331da58d9ba#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=0223e7"],\
           ["react", "npm:19.3.1"],\
-          ["react-dom", "virtual:bdebc8ca95e64e066beb67b8639608a6e59e34a7869959462cbaa9e87d316ae89bc13d82dc7a899296039505f0ed8a1d67fefa8344f999cc5bc002c6bd4c76cf#npm:19.3.1"]\
+          ["react-dom", "virtual:bdebc8ca95e64e066beb67b8639608a6e59e34a7869959462cbaa9e87d316ae89bc13d82dc7a899296039505f0ed8a1d67fefa8344f999cc5bc002c6bd4c76cf#npm:19.3.1"],\
+          ["react-intl", "virtual:bdebc8ca95e64e066beb67b8639608a6e59e34a7869959462cbaa9e87d316ae89bc13d82dc7a899296039505f0ed8a1d67fefa8344f999cc5bc002c6bd4c76cf#npm:12.2.3"]\
         ],\
         "packagePeers": [\
           "@emotion/react",\
           "@emotion/styled",\
           "@types/emotion__react",\
-          "@types/emotion__styled"\
+          "@types/emotion__styled",\
+          "@types/react-intl",\
+          "react-intl"\
         ],\
         "linkType": "SOFT"\
       }],\
@@ -22069,17 +22073,21 @@ const RAW_RUNTIME_STATE =
           ["@types/emotion__react", null],\
           ["@types/emotion__styled", null],\
           ["@types/react", "npm:19.3.3"],\
+          ["@types/react-intl", null],\
           ["@ui/icons", "virtual:a73f87ad433c5a255934439b4525866397390fe9319092c3b8bb0ced77632c35eb09cc07b072e4834bc6e542d1519b2d4b525e19e72551535e33a1fdfd1945ad#workspace:ui/icons"],\
           ["@ui/theme", "virtual:a73f87ad433c5a255934439b4525866397390fe9319092c3b8bb0ced77632c35eb09cc07b072e4834bc6e542d1519b2d4b525e19e72551535e33a1fdfd1945ad#workspace:shared/client/theme"],\
           ["@vanilla-extract/css", "npm:1.21.3"],\
           ["@vanilla-extract/dynamic", "npm:2.1.5"],\
           ["next", "virtual:c76a4a49a1e7759ded10bca14df996630530ecd4897b254ac9bd587a2493b06504561641f6b334efd6317eb166e4f56b54204ed12a4da69653def331da58d9ba#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=0223e7"],\
           ["react", "npm:19.3.1"],\
-          ["react-dom", "virtual:bdebc8ca95e64e066beb67b8639608a6e59e34a7869959462cbaa9e87d316ae89bc13d82dc7a899296039505f0ed8a1d67fefa8344f999cc5bc002c6bd4c76cf#npm:19.3.1"]\
+          ["react-dom", "virtual:bdebc8ca95e64e066beb67b8639608a6e59e34a7869959462cbaa9e87d316ae89bc13d82dc7a899296039505f0ed8a1d67fefa8344f999cc5bc002c6bd4c76cf#npm:19.3.1"],\
+          ["react-intl", "virtual:bdebc8ca95e64e066beb67b8639608a6e59e34a7869959462cbaa9e87d316ae89bc13d82dc7a899296039505f0ed8a1d67fefa8344f999cc5bc002c6bd4c76cf#npm:12.2.3"]\
         ],\
         "packagePeers": [\
           "@types/emotion__react",\
-          "@types/emotion__styled"\
+          "@types/emotion__styled",\
+          "@types/react-intl",\
+          "react-intl"\
         ],\
         "linkType": "SOFT"\
       }],\
@@ -22106,7 +22114,8 @@ const RAW_RUNTIME_STATE =
           ["@vanilla-extract/dynamic", "npm:2.1.5"],\
           ["next", "virtual:c76a4a49a1e7759ded10bca14df996630530ecd4897b254ac9bd587a2493b06504561641f6b334efd6317eb166e4f56b54204ed12a4da69653def331da58d9ba#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=0223e7"],\
           ["react", "npm:19.3.1"],\
-          ["react-dom", "virtual:bdebc8ca95e64e066beb67b8639608a6e59e34a7869959462cbaa9e87d316ae89bc13d82dc7a899296039505f0ed8a1d67fefa8344f999cc5bc002c6bd4c76cf#npm:19.3.1"]\
+          ["react-dom", "virtual:bdebc8ca95e64e066beb67b8639608a6e59e34a7869959462cbaa9e87d316ae89bc13d82dc7a899296039505f0ed8a1d67fefa8344f999cc5bc002c6bd4c76cf#npm:19.3.1"],\
+          ["react-intl", "virtual:bdebc8ca95e64e066beb67b8639608a6e59e34a7869959462cbaa9e87d316ae89bc13d82dc7a899296039505f0ed8a1d67fefa8344f999cc5bc002c6bd4c76cf#npm:12.2.3"]\
         ],\
         "linkType": "SOFT"\
       }]\

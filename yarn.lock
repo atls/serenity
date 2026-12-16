@@ -9173,9 +9173,11 @@ __metadata:
     next: "npm:16.5.1"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   peerDependencies:
     "@emotion/react": "*"
     "@emotion/styled": "*"
+    react-intl: "*"
   languageName: unknown
   linkType: soft
 

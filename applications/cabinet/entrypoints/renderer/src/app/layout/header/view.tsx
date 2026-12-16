@@ -11,8 +11,11 @@ import { Text }            from '@serenity/ui/text'
 import { ThemeSwitch }     from '@serenity/ui/theme-switch'
 
 import * as styles         from './styles.css.js'
+import { getIntl }         from '../../intl.js'
+import { messages }        from '../locales/messages.js'
 
 export function TopBar({ member, links }: { member: Member; links: Navigation }) {
+  const intl = getIntl()
   const firstName = member.profile?.personalInformation.firstName
   return (
     <Header className={styles.bar}>
@@ -21,17 +24,21 @@ export function TopBar({ member, links }: { member: Member; links: Navigation })
       </Link>
       <Nav className={styles.navigation} aria-label='Serenity'>
         <Link className={styles.destination} href={links.site}>
-          Каталог услуг
+          {intl.formatMessage(messages.catalog)}
         </Link>
         <Link className={styles.destination} href={links.specialists}>
-          Специалисты
+          {intl.formatMessage(messages.specialists)}
         </Link>
         <Link className={styles.destination} href={links.projects}>
-          Заказы
+          {intl.formatMessage(messages.projects)}
         </Link>
       </Nav>
       <ThemeSwitch />
-      <Link href='/settings' aria-label='Настройки профиля' className={styles.member}>
+      <Link
+        href='/settings'
+        aria-label={intl.formatMessage(messages.profile)}
+        className={styles.member}
+      >
         <Avatar
           aria-hidden
           alt=''
