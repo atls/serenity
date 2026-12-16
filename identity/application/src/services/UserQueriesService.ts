@@ -2,8 +2,6 @@ import { Injectable }    from '@nestjs/common'
 
 import { KratosService } from '@identity/kratos-adapter'
 
-import { profileRole }   from './profile-role.js'
-
 type IdentityRecord = Awaited<ReturnType<KratosService['getProfiles']>>[number]
 
 const readField = (value: unknown, key: string): unknown =>
@@ -15,6 +13,15 @@ const defaultPager = { offset: 0, take: 24 }
 
 const toCapitalized = (value: string) =>
   value ? `${value.slice(0, 1).toUpperCase()}${value.slice(1).toLowerCase()}` : ''
+
+const role = (value: unknown) => (value === 'customer' || value === 'specialist' ? value : '')
+
+const profileRole = (profile: unknown, traits: unknown) => {
+  const saved =
+    profile && typeof profile === 'object' && 'type' in profile ? role(profile.type) : ''
+  if (saved) return saved
+  return traits && typeof traits === 'object' && 'role' in traits ? role(traits.role) : ''
+}
 
 const resolvePersonalInformation = (profile: unknown, email: string) => {
   const [localPart = 'user'] = email.split('@')
