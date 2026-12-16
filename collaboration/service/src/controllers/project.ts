@@ -1,22 +1,19 @@
-import type { Metadata }              from '@grpc/grpc-js'
+import type { Metadata }             from '@grpc/grpc-js'
 
-import { Inject }                     from '@nestjs/common'
-import { Controller }                 from '@nestjs/common'
-import { UseFilters }                 from '@nestjs/common'
-import { UsePipes }                   from '@nestjs/common'
-import { GrpcMethod }                 from '@nestjs/microservices'
+import { Inject }                    from '@nestjs/common'
+import { Controller }                from '@nestjs/common'
+import { UseFilters }                from '@nestjs/common'
+import { UsePipes }                  from '@nestjs/common'
+import { GrpcMethod }                from '@nestjs/microservices'
 
-import { ReadProjects }               from '@collaboration/application'
-import { AddProjectReplyCommand }     from '@collaboration/application'
-import { ChooseSpecialistCommand }    from '@collaboration/application'
-import { ConfirmProjectReplyCommand } from '@collaboration/application'
-import { ManageProjects }             from '@collaboration/application'
-import { RejectProjectReplyCommand }  from '@collaboration/application'
-import { UpdateProjectCommand }       from '@collaboration/application'
-import { GrpcFieldValidationFilter }  from '@protos/common/grpc-validation'
-import { grpcFieldValidation }        from '@protos/common/grpc-validation'
+import { ReadProjects }              from '@collaboration/application'
+import { ChooseSpecialistCommand }   from '@collaboration/application'
+import { ManageProjects }            from '@collaboration/application'
+import { UpdateProjectCommand }      from '@collaboration/application'
+import { GrpcFieldValidationFilter } from '@protos/common/grpc-validation'
+import { grpcFieldValidation }       from '@protos/common/grpc-validation'
 
-import { participant }                from './participant.js'
+import { participant }               from './participant.js'
 
 @Controller()
 @UseFilters(GrpcFieldValidationFilter)
@@ -30,36 +27,6 @@ export class ProjectController {
   @UsePipes(grpcFieldValidation)
   async updateProject(request: UpdateProjectCommand) {
     const result = await this.projects.update(request)
-
-    return {
-      result,
-    }
-  }
-
-  @GrpcMethod('CollaborationService', 'addProjectReply')
-  @UsePipes(grpcFieldValidation)
-  async addProjectReply(request: AddProjectReplyCommand) {
-    const result = await this.projects.addReply(request)
-
-    return {
-      result,
-    }
-  }
-
-  @GrpcMethod('CollaborationService', 'rejectProjectReply')
-  @UsePipes(grpcFieldValidation)
-  async rejectProjectReply(request: RejectProjectReplyCommand) {
-    const result = await this.projects.rejectReply(request)
-
-    return {
-      result,
-    }
-  }
-
-  @GrpcMethod('CollaborationService', 'confirmProjectReply')
-  @UsePipes(grpcFieldValidation)
-  async confirmProjectReply(request: ConfirmProjectReplyCommand) {
-    const result = await this.projects.confirmReply(request)
 
     return {
       result,

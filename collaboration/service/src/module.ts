@@ -17,7 +17,9 @@ import { CustomerOrders }                 from '@collaboration/application'
 import { ReadProjects }                   from '@collaboration/application'
 import { ManageProjects }                 from '@collaboration/application'
 import { ReadReplies }                    from '@collaboration/application'
-import { ManageReplies }                  from '@collaboration/application'
+import { SubmitReply }                    from '@collaboration/application'
+import { ReplySelection }                 from '@collaboration/application'
+import { ReplyMessages }                  from '@collaboration/application'
 import { ReadReviews }                    from '@collaboration/application'
 import { DirectMessages }                 from '@collaboration/application'
 import { ReadDiscussions }                from '@collaboration/application'
@@ -69,7 +71,9 @@ import { PermissionSchedule }             from './permissions/schedule.js'
     ReadProjects,
     ManageProjects,
     ReadReplies,
-    ManageReplies,
+    SubmitReply,
+    ReplyMessages,
+    ReplySelection,
     ReadReviews,
     DirectMessages,
     ReadDiscussions,

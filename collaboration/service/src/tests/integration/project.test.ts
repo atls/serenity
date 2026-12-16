@@ -57,7 +57,9 @@ it('creates a project and a linked specialist reply with its discussion', async 
       DirectMessages,
       ManageProjects,
       ReadProjects,
-      ManageReplies,
+      SubmitReply,
+      ReplySelection,
+      ReplyMessages,
       ReadDiscussions,
       ManageSpecialists,
       ReadReplies,
@@ -202,15 +204,13 @@ it('creates a project and a linked specialist reply with its discussion', async 
         app.get(CustomerOrders).publishProject({ projectId: project.id, customerId: otherCustomer })
       )
       await assert.rejects(
-        app
-          .get(ManageProjects)
-          .addReply({ projectId: project.id, specialistId, message: 'Too early' })
+        app.get(SubmitReply).submit({ projectId: project.id, specialistId, message: 'Too early' })
       )
       await app.get(CustomerOrders).publishProject({ projectId: project.id, customerId })
       assert.equal(subjects('marketplace').length, 1)
       const reply = await app
-        .get(ManageProjects)
-        .addReply({ projectId: project.id, specialistId, message: 'Available' })
+        .get(SubmitReply)
+        .submit({ projectId: project.id, specialistId, message: 'Available' })
       assert.deepEqual(subjects('author'), [specialistId])
       assert.deepEqual(subjects('participants'), [customerId, specialistId])
       const result = await replica
@@ -247,7 +247,7 @@ it('creates a project and a linked specialist reply with its discussion', async 
       assert.equal((await replies.findAll(undefined, filter, customerId)).rows.length, 1)
       await assert.rejects(
         app
-          .get(ManageReplies)
+          .get(ReplyMessages)
           .addMessage({ authorId: otherSpecialist, replyId: reply.id, message: 'No' })
       )
       unavailable = true
@@ -273,7 +273,7 @@ it('creates a project and a linked specialist reply with its discussion', async 
       failure.mock.restore()
       assert.equal((await replica.get(ReplyRepository).getById(reply.id)).status, 'new')
       const change = async (owner: string, status: ReplyStatus) =>
-        app.get(ManageReplies).changeStatus({ replyId: reply.id, customerId: owner, status })
+        app.get(ReplySelection).changeStatus({ replyId: reply.id, customerId: owner, status })
       await change(customerId, ReplyStatus.denied)
       await assert.rejects(change(otherCustomer, ReplyStatus.candidate))
       await assert.rejects(change(customerId, ReplyStatus.chosen))
@@ -288,9 +288,7 @@ it('creates a project and a linked specialist reply with its discussion', async 
       )
       assert.equal(choices.filter((choice) => choice.status === 'fulfilled').length, 1)
       await assert.rejects(
-        app
-          .get(ManageProjects)
-          .confirmReply({ projectId: project.id, specialistId: otherSpecialist })
+        app.get(ReplySelection).confirm({ projectId: project.id, specialistId: otherSpecialist })
       )
       assert.deepEqual(subjects('selected'), [specialistId])
       assert.equal(await first.orderChanged(project.id, reply.id), true)
@@ -305,12 +303,10 @@ it('creates a project and a linked specialist reply with its discussion', async 
       snapshot = []
       await first.refresh()
       assert.deepEqual(subjects('selected'), [specialistId])
-      await app.get(ManageProjects).rejectReply({ projectId: project.id, specialistId })
+      await app.get(ReplySelection).reject({ projectId: project.id, specialistId })
       assert.deepEqual(subjects('selected'), [])
       assert.equal(subjects('marketplace').length, 1)
-      await assert.rejects(
-        app.get(ManageProjects).confirmReply({ projectId: project.id, specialistId })
-      )
+      await assert.rejects(app.get(ReplySelection).confirm({ projectId: project.id, specialistId }))
       await second.refresh()
       await first.refresh()
       assert.deepEqual(subjects('selected'), [])
