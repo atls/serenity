@@ -5,7 +5,7 @@ import type { Provider }      from 'react'
 import { UserProvider }       from '@atls/react-user'
 import React                  from 'react'
 
-import { resolveSessionUser } from '@identity/kratos-adapter/session'
+import { resolveSessionUser } from '@identity/kratos/session'
 
 type Props = {
   user?: string | null

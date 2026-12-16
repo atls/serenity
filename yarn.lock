@@ -5396,11 +5396,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@identity/application@npm:0.3.1, @identity/application@workspace:identity/application":
+"@identity/application@npm:0.3.1, @identity/application@workspace:*, @identity/application@workspace:identity/application":
   version: 0.0.0-use.local
   resolution: "@identity/application@workspace:identity/application"
   dependencies:
-    "@identity/kratos-adapter": "workspace:0.0.1"
+    "@identity/domain": "workspace:*"
     "@nestjs/common": "npm:11.1.27"
     class-validator: "npm:0.15.1"
     reflect-metadata: "npm:0.2.2"
@@ -5415,22 +5415,33 @@ __metadata:
     "@atls/next-identity-integration": "npm:1.0.6"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
+    "@serenity/ui": "workspace:*"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
     "@testing/fragment-dom": "workspace:*"
     "@types/react": "npm:19.3.3"
+    "@types/react-dom": "npm:19.3.0"
+    "@ui/condition": "workspace:*"
+    "@ui/icons": "workspace:*"
+    "@ui/layout": "workspace:*"
+    "@ui/link": "workspace:*"
+    "@ui/page-metadata": "workspace:*"
+    "@ui/text": "workspace:*"
     "@ui/theme": "workspace:*"
     "@vanilla-extract/css": "npm:1.21.3"
+    next: "npm:16.5.1"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
   peerDependencies:
     "@atls/next-identity-integration": "*"
+    "@emotion/react": "*"
+    "@emotion/styled": "*"
     react-intl: "*"
   languageName: unknown
   linkType: soft
 
-"@identity/domain@npm:0.3.1, @identity/domain@workspace:^, @identity/domain@workspace:identity/domain":
+"@identity/domain@npm:0.3.1, @identity/domain@workspace:*, @identity/domain@workspace:^, @identity/domain@workspace:identity/domain":
   version: 0.0.0-use.local
   resolution: "@identity/domain@workspace:identity/domain"
   dependencies:
@@ -5440,245 +5451,12 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@identity/kratos-adapter@workspace:*, @identity/kratos-adapter@workspace:0.0.1, @identity/kratos-adapter@workspace:identity/adapters/kratos-adapter":
+"@identity/kratos@workspace:*, @identity/kratos@workspace:identity/infrastructure/kratos":
   version: 0.0.0-use.local
-  resolution: "@identity/kratos-adapter@workspace:identity/adapters/kratos-adapter"
+  resolution: "@identity/kratos@workspace:identity/infrastructure/kratos"
   dependencies:
-    "@nestjs/common": "npm:11.1.27"
+    "@identity/application": "workspace:*"
     "@ory/kratos-client": "npm:26.2.0"
-    reflect-metadata: "npm:0.2.2"
-    rxjs: "npm:7.8.2"
-  languageName: unknown
-  linkType: soft
-
-"@identity/login-fragment@npm:0.0.0, @identity/login-fragment@workspace:identity/fragments/login-fragment":
-  version: 0.0.0-use.local
-  resolution: "@identity/login-fragment@workspace:identity/fragments/login-fragment"
-  dependencies:
-    "@atls/next-identity-integration": "npm:1.0.6"
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@serenity/ui": "workspace:*"
-    "@testing/fragment-dom": "workspace:*"
-    "@types/react": "npm:19.3.3"
-    "@ui/layout": "workspace:ui/layout"
-    "@ui/link": "workspace:ui/link"
-    "@ui/text": "workspace:ui/text"
-    "@ui/theme": "workspace:^"
-    react: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-  peerDependencies:
-    "@atls/next-identity-integration": "*"
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
-    react-intl: "*"
-  languageName: unknown
-  linkType: soft
-
-"@identity/login-page@workspace:identity/pages/login-page":
-  version: 0.0.0-use.local
-  resolution: "@identity/login-page@workspace:identity/pages/login-page"
-  dependencies:
-    "@atls/next-identity-integration": "npm:1.0.6"
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@identity/login-fragment": "npm:0.0.0"
-    "@serenity/ui": "workspace:*"
-    "@types/react": "npm:19.3.3"
-    "@ui/icons": "workspace:ui/icons"
-    "@ui/layout": "workspace:ui/layout"
-    "@ui/page-metadata": "workspace:*"
-    next: "npm:16.5.1"
-    react: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-  peerDependencies:
-    "@atls/next-identity-integration": "*"
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
-    react-intl: "*"
-  languageName: unknown
-  linkType: soft
-
-"@identity/logout-page@workspace:0.0.0, @identity/logout-page@workspace:identity/pages/logout-page":
-  version: 0.0.0-use.local
-  resolution: "@identity/logout-page@workspace:identity/pages/logout-page"
-  dependencies:
-    "@atls/next-identity-integration": "npm:1.0.6"
-    "@types/react": "npm:19.3.3"
-    react-helmet: "npm:6.1.0"
-    react-intl: "npm:12.2.3"
-  peerDependencies:
-    react: 19.2.7
-    react-helmet: ^6.1.0
-    react-intl: ^5.24.4
-  languageName: unknown
-  linkType: soft
-
-"@identity/messages-fragment@workspace:0.0.0, @identity/messages-fragment@workspace:identity/fragments/messages":
-  version: 0.0.0-use.local
-  resolution: "@identity/messages-fragment@workspace:identity/fragments/messages"
-  dependencies:
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@types/react": "npm:19.3.3"
-    "@types/styled-system": "npm:5.1.15"
-    "@ui/layout": "workspace:0.0.5"
-    "@ui/text": "workspace:0.3.1"
-    "@ui/theme": "workspace:0.0.5"
-    next: "npm:16.5.1"
-    react: "npm:19.3.1"
-    react-dom: "npm:19.3.1"
-    styled-system: "npm:5.1.5"
-    styled-tools: "npm:1.7.2"
-  peerDependencies:
-    next: "*"
-    react: 19.2.7
-    react-dom: 19.2.7
-  languageName: unknown
-  linkType: soft
-
-"@identity/recovery-complete-page@workspace:identity/pages/recovery-complete-page":
-  version: 0.0.0-use.local
-  resolution: "@identity/recovery-complete-page@workspace:identity/pages/recovery-complete-page"
-  dependencies:
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@serenity/ui": "workspace:*"
-    "@types/react": "npm:19.3.3"
-    "@ui/button": "workspace:ui/button"
-    "@ui/icons": "workspace:ui/icons"
-    "@ui/input": "workspace:ui/input"
-    "@ui/layout": "workspace:ui/layout"
-    "@ui/link": "workspace:ui/link"
-    "@ui/page-metadata": "workspace:*"
-    "@ui/text": "workspace:ui/text"
-    next: "npm:16.5.1"
-    react: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-  peerDependencies:
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
-    react-intl: "*"
-  languageName: unknown
-  linkType: soft
-
-"@identity/recovery-fragment@workspace:identity/fragments/recovery-fragment":
-  version: 0.0.0-use.local
-  resolution: "@identity/recovery-fragment@workspace:identity/fragments/recovery-fragment"
-  dependencies:
-    "@atls/next-identity-integration": "npm:1.0.6"
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@serenity/ui": "workspace:*"
-    "@types/react": "npm:19.3.3"
-    "@ui/layout": "workspace:ui/layout"
-    "@ui/text": "workspace:ui/text"
-    react: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-  peerDependencies:
-    "@atls/next-identity-integration": "*"
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
-    react-intl: "*"
-  languageName: unknown
-  linkType: soft
-
-"@identity/recovery-page@workspace:identity/pages/recovery-page":
-  version: 0.0.0-use.local
-  resolution: "@identity/recovery-page@workspace:identity/pages/recovery-page"
-  dependencies:
-    "@atls/next-identity-integration": "npm:1.0.6"
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@identity/recovery-fragment": "workspace:identity/fragments/recovery-fragment"
-    "@serenity/ui": "workspace:*"
-    "@types/react": "npm:19.3.3"
-    "@ui/icons": "workspace:ui/icons"
-    "@ui/layout": "workspace:ui/layout"
-    "@ui/link": "workspace:ui/link"
-    "@ui/page-metadata": "workspace:*"
-    next: "npm:16.5.1"
-    react: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-  peerDependencies:
-    "@atls/next-identity-integration": "*"
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
-    react-intl: "*"
-  languageName: unknown
-  linkType: soft
-
-"@identity/registration-complete-page@workspace:identity/pages/registration-complete-page":
-  version: 0.0.0-use.local
-  resolution: "@identity/registration-complete-page@workspace:identity/pages/registration-complete-page"
-  dependencies:
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@serenity/ui": "workspace:*"
-    "@types/react": "npm:19.3.3"
-    "@ui/button": "workspace:ui/button"
-    "@ui/icons": "workspace:ui/icons"
-    "@ui/input": "workspace:ui/input"
-    "@ui/layout": "workspace:ui/layout"
-    "@ui/link": "workspace:ui/link"
-    "@ui/page-metadata": "workspace:*"
-    "@ui/text": "workspace:ui/text"
-    next: "npm:16.5.1"
-    react: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-  peerDependencies:
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
-    react-intl: "*"
-  languageName: unknown
-  linkType: soft
-
-"@identity/registration-fragment@workspace:identity/fragments/registration-fragment":
-  version: 0.0.0-use.local
-  resolution: "@identity/registration-fragment@workspace:identity/fragments/registration-fragment"
-  dependencies:
-    "@atls/next-identity-integration": "npm:1.0.6"
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@identity/client": "workspace:*"
-    "@identity/messages-fragment": "workspace:0.0.0"
-    "@serenity/ui": "workspace:*"
-    "@types/react": "npm:19.3.3"
-    "@ui/condition": "workspace:0.0.0"
-    "@ui/layout": "workspace:0.0.5"
-    "@ui/text": "workspace:0.3.1"
-    react: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-  peerDependencies:
-    "@atls/next-identity-integration": "*"
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
-    react-intl: "*"
-  languageName: unknown
-  linkType: soft
-
-"@identity/registration-page@workspace:identity/pages/registration-page":
-  version: 0.0.0-use.local
-  resolution: "@identity/registration-page@workspace:identity/pages/registration-page"
-  dependencies:
-    "@atls/next-identity-integration": "npm:1.0.6"
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@identity/registration-fragment": "workspace:identity/fragments/registration-fragment"
-    "@serenity/ui": "workspace:*"
-    "@types/react": "npm:19.3.3"
-    "@ui/icons": "workspace:ui/icons"
-    "@ui/layout": "workspace:ui/layout"
-    "@ui/link": "workspace:ui/link"
-    "@ui/page-metadata": "workspace:*"
-    next: "npm:16.5.1"
-    react: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-  peerDependencies:
-    "@atls/next-identity-integration": "*"
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
-    react-intl: "*"
   languageName: unknown
   linkType: soft
 
@@ -5697,14 +5475,7 @@ __metadata:
     "@emotion/server": "npm:11.4.0"
     "@emotion/styled": "npm:11.14.1"
     "@grpc/proto-loader": "npm:0.5.5"
-    "@identity/login-fragment": "workspace:identity/fragments/login-fragment"
-    "@identity/login-page": "workspace:identity/pages/login-page"
-    "@identity/logout-page": "workspace:0.0.0"
-    "@identity/recovery-complete-page": "workspace:identity/pages/recovery-complete-page"
-    "@identity/recovery-page": "workspace:identity/pages/recovery-page"
-    "@identity/registration-complete-page": "workspace:identity/pages/registration-complete-page"
-    "@identity/registration-page": "workspace:identity/pages/registration-page"
-    "@identity/settings-page": "workspace:^"
+    "@identity/client": "workspace:*"
     "@protos/common": "npm:0.3.1"
     "@protos/identity": "npm:0.3.1"
     "@serenity/error-reporting": "workspace:*"
@@ -5752,6 +5523,7 @@ __metadata:
     "@grpc/proto-loader": "npm:0.8.1"
     "@identity/application": "npm:0.3.1"
     "@identity/domain": "npm:0.3.1"
+    "@identity/kratos": "workspace:*"
     "@nestjs/common": "npm:11.1.27"
     "@nestjs/core": "npm:11.1.27"
     "@nestjs/microservices": "npm:11.1.27"
@@ -5766,55 +5538,6 @@ __metadata:
     reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
     typescript: "npm:5.9.3"
-  languageName: unknown
-  linkType: soft
-
-"@identity/settings-fragment@workspace:identity/fragments/settings-fragment":
-  version: 0.0.0-use.local
-  resolution: "@identity/settings-fragment@workspace:identity/fragments/settings-fragment"
-  dependencies:
-    "@atls/next-identity-integration": "npm:1.0.6"
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@identity/client": "workspace:*"
-    "@serenity/ui": "workspace:*"
-    "@types/react": "npm:19.3.3"
-    "@ui/layout": "workspace:ui/layout"
-    "@ui/text": "workspace:ui/text"
-    react: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-  peerDependencies:
-    "@atls/next-identity-integration": "*"
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
-    react: 19.2.7
-    react-intl: "*"
-  languageName: unknown
-  linkType: soft
-
-"@identity/settings-page@workspace:^, @identity/settings-page@workspace:identity/pages/settings-page":
-  version: 0.0.0-use.local
-  resolution: "@identity/settings-page@workspace:identity/pages/settings-page"
-  dependencies:
-    "@atls/next-identity-integration": "npm:1.0.6"
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@identity/settings-fragment": "workspace:identity/fragments/settings-fragment"
-    "@serenity/ui": "workspace:*"
-    "@types/react": "npm:19.3.3"
-    "@ui/icons": "workspace:ui/icons"
-    "@ui/layout": "workspace:ui/layout"
-    "@ui/link": "workspace:ui/link"
-    "@ui/page-metadata": "workspace:*"
-    next: "npm:16.5.1"
-    react: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-  peerDependencies:
-    "@atls/next-identity-integration": "*"
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
-    react: 19.2.7
-    react-intl: "*"
   languageName: unknown
   linkType: soft
 
@@ -8464,7 +8187,7 @@ __metadata:
     "@atls/nestjs-oathkeeper": "npm:0.1.4"
     "@grpc/grpc-js": "npm:1.5.3"
     "@grpc/proto-loader": "npm:0.5.5"
-    "@identity/kratos-adapter": "workspace:*"
+    "@identity/kratos": "workspace:*"
     "@nestjs/apollo": "npm:13.4.5"
     "@nestjs/common": "npm:11.1.27"
     "@nestjs/core": "npm:11.1.27"
@@ -9528,7 +9251,7 @@ __metadata:
     "@emotion/server": "npm:11.4.0"
     "@emotion/styled": "npm:11.14.1"
     "@formatjs/intl-relativetimeformat": "npm:4.4.3"
-    "@identity/kratos-adapter": "workspace:*"
+    "@identity/kratos": "workspace:*"
     "@nestjs/common": "npm:11.1.27"
     "@nestjs/core": "npm:11.1.27"
     "@serenity/api": "workspace:*"
@@ -11454,7 +11177,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@ui/condition@workspace:0.0.0, @ui/condition@workspace:ui/condition":
+"@ui/condition@workspace:*, @ui/condition@workspace:0.0.0, @ui/condition@workspace:ui/condition":
   version: 0.0.0-use.local
   resolution: "@ui/condition@workspace:ui/condition"
   dependencies:
@@ -11839,7 +11562,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@ui/theme@npm:0.0.5, @ui/theme@workspace:*, @ui/theme@workspace:0.0.5, @ui/theme@workspace:^, @ui/theme@workspace:shared/client/theme":
+"@ui/theme@npm:0.0.5, @ui/theme@workspace:*, @ui/theme@workspace:^, @ui/theme@workspace:shared/client/theme":
   version: 0.0.0-use.local
   resolution: "@ui/theme@workspace:shared/client/theme"
   dependencies:
@@ -24685,7 +24408,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"prop-types@npm:^15.6.2, prop-types@npm:^15.7.2":
+"prop-types@npm:^15.6.2":
   version: 15.7.2
   resolution: "prop-types@npm:15.7.2"
   dependencies:
@@ -24996,13 +24719,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-fast-compare@npm:^3.1.1":
-  version: 3.2.0
-  resolution: "react-fast-compare@npm:3.2.0"
-  checksum: 10/26ed35d425f197f04c85d572eac943d901a2713335b79483d4f3f94ee5caf97f20678f89bedd385ace9b1637890c88fc5442d732bad0871135643d9703312cd7
-  languageName: node
-  linkType: hard
-
 "react-helmet@npm:5.2.1":
   version: 5.2.1
   resolution: "react-helmet@npm:5.2.1"
@@ -25014,20 +24730,6 @@ __metadata:
   peerDependencies:
     react: ">=15.0.0"
   checksum: 10/3638fc0e5af0cf73055d899cf85853a0542946a65224d88805d61ccc657e07f98b2508c69d4d3c1389a9a4eb0f85d5a17c48e6bd8ced3464e5ce6473dafaed32
-  languageName: node
-  linkType: hard
-
-"react-helmet@npm:6.1.0":
-  version: 6.1.0
-  resolution: "react-helmet@npm:6.1.0"
-  dependencies:
-    object-assign: "npm:^4.1.1"
-    prop-types: "npm:^15.7.2"
-    react-fast-compare: "npm:^3.1.1"
-    react-side-effect: "npm:^2.1.0"
-  peerDependencies:
-    react: ">=16.3.0"
-  checksum: 10/eff25231384bb0a229870a0552839953a59af17f0ff5e8bca1b8c8fdf19a329e4c00c7fa2fcedc8be5d73f5c7bebb30cf9a32ea58efc7c8f726a10dba51f48a2
   languageName: node
   linkType: hard
 
@@ -25126,15 +24828,6 @@ __metadata:
   peerDependencies:
     react: ^0.13.0 || ^0.14.0 || ^15.0.0 || ^16.0.0
   checksum: 10/0f327aed121a8295d0078e099cad870119f9316807dcabb42663d792211c79ff870912e7bc6c5be55b3f3a7c23e67e87130a71bc3fbce57aa929d93f5a9bfd1a
-  languageName: node
-  linkType: hard
-
-"react-side-effect@npm:^2.1.0":
-  version: 2.1.1
-  resolution: "react-side-effect@npm:2.1.1"
-  peerDependencies:
-    react: ^16.3.0 || ^17.0.0
-  checksum: 10/8db82e6d6fc8807bf2c7deb729936e580c9b069e81fba6f4d2090bd86639dab6b2f9512ccde0cf38f7fc59085de943e81fc4c9cdda13d250d1fcaee204ad4f49
   languageName: node
   linkType: hard
 

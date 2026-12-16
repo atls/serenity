@@ -21,7 +21,7 @@ import { PortfolioModule }         from '@public-gateway/portfolio'
 import { SearchModule }            from '@public-gateway/search'
 import { clientOptions }           from '@protos/hits'
 
-import { SessionGuard }            from './guards/session.guard.js'
+import { SessionGuard }            from './guards/session.js'
 import { ActivityMiddleware }      from './middleware/index.js'
 import { SessionMiddleware }       from './middleware/index.js'
 

@@ -5,7 +5,7 @@
   "type": "module",
   "main": "src/index.ts",
   "dependencies": {
-    "@identity/kratos-adapter": "workspace:0.0.1",
+    "@identity/domain": "workspace:*",
     "@nestjs/common": "11.1.27",
     "class-validator": "0.15.1",
     "reflect-metadata": "0.2.2",
