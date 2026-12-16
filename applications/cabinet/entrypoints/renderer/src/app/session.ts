@@ -16,7 +16,9 @@ export const links = (path = '/settings') => {
   const cabinet = origin('SERENITY_CABINET_URL', 3003)
   const accounts = origin('SERENITY_ACCOUNTS_URL', 3002)
   const settings = new URL(cabinet)
-  settings.pathname = path
+  const [pathname, query] = path.split('?')
+  settings.pathname = pathname
+  if (query) settings.search = query
   const login = new URL('/signin', accounts)
   login.searchParams.set('return_to', settings.href)
   const logout = new URL('/signout', accounts)

@@ -149,7 +149,27 @@ export const startGateway = async (t: TestContext) => {
       }
     },
     updateSpecialist: denyWrite,
-    getProjects: unary(() => ({ rows: [{ id: 'project', customerId: 'alice' }] })),
+    getProjects: (
+      call: grpc.ServerUnaryCall<collaboration.GetProjectsRequest, object>,
+      done: grpc.sendUnaryData<object>
+    ) => {
+      const customerIds = call.request.filters?.customerId
+      if (!customerIds?.length) {
+        done(null, { rows: [{ id: 'project', customerId: 'alice' }] })
+        return
+      }
+      const [owner] = customerIds
+      if (customerIds.length !== 1 || call.metadata.get('serenity-participant')[0] !== owner) {
+        done({ code: grpc.status.PERMISSION_DENIED, message: 'Access denied' })
+        return
+      }
+      done(null, {
+        rows:
+          owner === 'alice'
+            ? [{ id: 'own', customerId: owner, name: 'Private draft', status: 'draft', budget: 10 }]
+            : [],
+      })
+    },
     getReplies: (call: grpc.ServerUnaryCall<object, object>, done: grpc.sendUnaryData<object>) => {
       participants.push(call.metadata.get('serenity-participant'))
       done(null, { rows: [{ id: 'reply', projectId: 'project' }] })

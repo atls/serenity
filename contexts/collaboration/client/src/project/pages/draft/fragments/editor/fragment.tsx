@@ -110,6 +110,7 @@ export function Editor({ draft, groups, actions, contact }: EditorProps) {
       <section className={styles.card}>
         <h2 role='status'>{intl.formatMessage(messages.published)}</h2>
         <a href={published}>{intl.formatMessage(messages.open)}</a>
+        <a href='/projects'>{intl.formatMessage(messages.myOrders)}</a>
       </section>
     )
   return (

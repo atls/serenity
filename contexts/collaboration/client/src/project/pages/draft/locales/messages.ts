@@ -16,6 +16,7 @@ export const messages = {
   publish: { id: 'cabinet.draft.publish', defaultMessage: 'Опубликовать заказ' },
   publishing: { id: 'cabinet.draft.publishing', defaultMessage: 'Публикуем…' },
   published: { id: 'cabinet.draft.published', defaultMessage: 'Заказ опубликован' },
+  myOrders: { id: 'cabinet.draft.myOrders', defaultMessage: 'Мои проекты' },
   open: { id: 'cabinet.draft.open', defaultMessage: 'Открыть заказ' },
   unsaved: {
     id: 'cabinet.draft.unsaved',
