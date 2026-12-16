@@ -21,7 +21,6 @@ export default withStyles(
       '@atls-ui/theme',
     ],
     webpack(config) {
-      // Keep Hyperion font URLs intact when Vanilla Extract restores cached styles.
       config.module.rules.push({
         test: /ScienceGothic-\d+\.ttf$/i,
         type: 'asset',
