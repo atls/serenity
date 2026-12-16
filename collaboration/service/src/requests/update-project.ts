@@ -5,7 +5,7 @@ import { Min }             from 'class-validator'
 
 import { BeginningOfWork } from '@collaboration/domain'
 
-export class UpdateProjectCommand {
+export class UpdateProject {
   @IsNotEmpty()
   id: string
 

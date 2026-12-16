@@ -9,28 +9,43 @@ import { GrpcMethod }                from '@nestjs/microservices'
 import { ReadProjects }              from '@collaboration/application'
 import { ChooseSpecialistCommand }   from '@collaboration/application'
 import { ManageProjects }            from '@collaboration/application'
-import { UpdateProjectCommand }      from '@collaboration/application'
+import { EditProjects }              from '@collaboration/application'
+import { UnknownCategoryError }      from '@collaboration/application'
 import { GrpcFieldValidationFilter } from '@protos/common/grpc-validation'
 import { grpcFieldValidation }       from '@protos/common/grpc-validation'
 
+import { InvalidDetailsFilter }      from '../filters/invalid-details.js'
+import { CreateProject }             from '../requests/create-project.js'
+import { UpdateProject }             from '../requests/update-project.js'
 import { participant }               from './participant.js'
 
 @Controller()
 @UseFilters(GrpcFieldValidationFilter)
 export class ProjectController {
   constructor(
+    @Inject(EditProjects) private readonly editor: EditProjects,
     @Inject(ManageProjects) private readonly projects: ManageProjects,
     @Inject(ReadProjects) private readonly reader: ReadProjects
   ) {}
 
-  @GrpcMethod('CollaborationService', 'updateProject')
+  @GrpcMethod('CollaborationService', 'createProject')
+  @UseFilters(InvalidDetailsFilter)
   @UsePipes(grpcFieldValidation)
-  async updateProject(request: UpdateProjectCommand) {
-    const result = await this.projects.update(request)
-
-    return {
-      result,
+  async createProject(request: CreateProject) {
+    try {
+      return { result: await this.editor.create(request) }
+    } catch (error) {
+      if (error instanceof UnknownCategoryError)
+        return { errors: { category: 'Choose a valid category' } }
+      throw error
     }
+  }
+
+  @GrpcMethod('CollaborationService', 'updateProject')
+  @UseFilters(InvalidDetailsFilter)
+  @UsePipes(grpcFieldValidation)
+  async updateProject(request: UpdateProject) {
+    return { result: await this.editor.update(request) }
   }
 
   @GrpcMethod('CollaborationService', 'chooseSpecialist')

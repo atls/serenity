@@ -5,7 +5,7 @@ import { Min }             from 'class-validator'
 
 import { BeginningOfWork } from '@collaboration/domain'
 
-export class CreateProjectCommand {
+export class CreateProject {
   @IsUUID('4')
   customerId: string
 

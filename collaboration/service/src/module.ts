@@ -24,10 +24,12 @@ import { ReplyMessages }                   from '@collaboration/application'
 import { ReadReviews }                     from '@collaboration/application'
 import { DirectMessages }                  from '@collaboration/application'
 import { ReadDiscussions }                 from '@collaboration/application'
-import { ProjectNumbers }                  from '@collaboration/application'
+import { EditProjects }                    from '@collaboration/application'
 import { KetoRelations }                   from '@collaboration/permissions'
 import { ProfileRoles }                    from '@collaboration/permissions'
 import { PostgresSnapshot }                from '@collaboration/permissions'
+import { CustomerRepository }              from '@collaboration/persistence'
+import { ProjectRepository }               from '@collaboration/persistence'
 import { SpecialistRepository }            from '@collaboration/persistence'
 import { PersistenceModule }               from '@collaboration/persistence'
 import { ImageOwnership }                  from '@protos/files/images'
@@ -93,7 +95,12 @@ import { catalogClient }                   from './infrastructure/catalog.js'
       ) => new ManageSpecialists(access, categories, specialists),
     },
     CustomerOrders,
-    ReadProjects,
+    {
+      provide: ReadProjects,
+      inject: [ProjectRepository, OrderAccess],
+      useFactory: (projects: ProjectRepository, access: OrderAccess) =>
+        new ReadProjects(projects, access),
+    },
     ManageProjects,
     ReadReplies,
     SubmitReply,
@@ -102,7 +109,25 @@ import { catalogClient }                   from './infrastructure/catalog.js'
     ReadReviews,
     DirectMessages,
     ReadDiscussions,
-    ProjectNumbers,
+    {
+      provide: EditProjects,
+      inject: [
+        OrderAccess,
+        CategoryLookup,
+        Images,
+        CustomerRepository,
+        ProjectRepository,
+        PermissionSynchronizer,
+      ],
+      useFactory: (
+        access: OrderAccess,
+        categories: CategoryLookup,
+        images: Images,
+        customers: CustomerRepository,
+        projects: ProjectRepository,
+        permissions: PermissionSynchronizer
+      ) => new EditProjects(access, categories, images, customers, projects, permissions),
+    },
   ],
 
   controllers: [
