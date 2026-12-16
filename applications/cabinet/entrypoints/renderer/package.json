@@ -1,0 +1,36 @@
+{
+  "name": "@cabinet/renderer-entrypoint",
+  "version": "0.0.1",
+  "private": true,
+  "license": "BSD-3-Clause",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "build": "yarn renderer build",
+    "dev": "yarn renderer dev",
+    "start": "yarn renderer start"
+  },
+  "dependencies": {
+    "@apollo/client": "4.3.9",
+    "@atls/next-config-with-pnp-workspaces": "0.0.1",
+    "@identity/client": "workspace:*",
+    "@serenity/api": "workspace:*",
+    "@serenity/ui": "workspace:*",
+    "@ui/theme": "workspace:*",
+    "@vanilla-extract/css": "1.21.3",
+    "@vanilla-extract/next-plugin": "2.5.2",
+    "graphql": "16.14.2",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-intl": "12.2.3",
+    "rxjs": "7.8.2"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@typescript/lib-dom": "npm:@types/web@0.0.369",
+    "typescript": "5.9.3"
+  }
+}

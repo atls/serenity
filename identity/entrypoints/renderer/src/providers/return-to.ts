@@ -1,7 +1,8 @@
 export const resolveReturnTo = (
   requested: string | undefined,
   siteUrl: string,
-  accountsUrl: string
+  accountsUrl: string,
+  cabinetUrl = process.env.SERENITY_CABINET_URL
 ): string => {
   if (!requested) return siteUrl
 
@@ -13,7 +14,9 @@ export const resolveReturnTo = (
       (target.protocol === 'https:' || target.protocol === 'http:') &&
       !target.username &&
       !target.password &&
-      (target.origin === siteOrigin || target.origin === accountsOrigin)
+      (target.origin === siteOrigin ||
+        target.origin === accountsOrigin ||
+        (cabinetUrl && target.origin === new URL(cabinetUrl).origin))
     ) {
       return target.href
     }

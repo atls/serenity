@@ -2,16 +2,19 @@
 
 import { useEffect } from 'react'
 import { useState }  from 'react'
+import { useIntl }   from 'react-intl'
 import React         from 'react'
 
 import { Button }    from '../button/view.js'
 import { Box }       from '../layout/index.js'
 import { primary }   from '../button/appearance.js'
 import { quiet }     from '../button/appearance.js'
+import { messages }  from './locales/messages.js'
 import { action }    from './styles.css.js'
 import { switcher }  from './styles.css.js'
 
 export function ThemeSwitch() {
+  const intl = useIntl()
   const [dark, setDark] = useState(false)
   useEffect(() => {
     const root = document.documentElement
@@ -36,11 +39,11 @@ export function ThemeSwitch() {
     setDark(value === 'dark')
   }
   return (
-    <Box className={switcher} role='group' aria-label='Тема'>
+    <Box className={switcher} role='group' aria-label={intl.formatMessage(messages.label)}>
       <Button
         shape={action}
         type='button'
-        aria-label='Лёд'
+        aria-label={intl.formatMessage(messages.light)}
         appearance={dark ? quiet : primary}
         aria-pressed={!dark}
         onClick={() => {
@@ -63,7 +66,7 @@ export function ThemeSwitch() {
       <Button
         shape={action}
         type='button'
-        aria-label='Глубина'
+        aria-label={intl.formatMessage(messages.dark)}
         appearance={dark ? primary : quiet}
         aria-pressed={dark}
         onClick={() => {

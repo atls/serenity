@@ -7,6 +7,7 @@
     "./*": "./src/*/index.ts"
   },
   "dependencies": {
+    "@atls-ui-parts/avatar": "2.0.1",
     "@atls-ui-parts/button": "1.2.4",
     "@atls-ui-parts/input": "2.0.1",
     "@atls-ui-parts/layout": "1.0.16",
@@ -27,10 +28,12 @@
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",
     "@testing/fragment-dom": "workspace:*",
-    "@types/react": "19.3.3"
+    "@types/react": "19.3.3",
+    "react-intl": "12.2.3"
   },
   "peerDependencies": {
     "@emotion/react": "*",
-    "@emotion/styled": "*"
+    "@emotion/styled": "*",
+    "react-intl": "*"
   }
 }

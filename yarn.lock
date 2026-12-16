@@ -453,6 +453,24 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@atls-ui-parts/avatar@npm:2.0.1":
+  version: 2.0.1
+  resolution: "@atls-ui-parts/avatar@npm:2.0.1"
+  dependencies:
+    "@atls-ui-parts/progress": "npm:2.0.1"
+    "@atls-ui-parts/theme": "npm:1.4.4"
+    "@atls-ui/theme": "npm:1.1.0"
+    "@radix-ui/react-avatar": "npm:1.1.7"
+    clsx: "npm:2.1.1"
+  peerDependencies:
+    "@vanilla-extract/css": "*"
+    "@vanilla-extract/dynamic": "*"
+    react: "*"
+    react-dom: "*"
+  checksum: 10/a55dda0347b807764df8576418945b5a78b56c323d2e17c205c1720ad3f053703c3a30205fc9f90b0ba08eb552a05f4f8a5905d7ded3815eb3fa63fbe74e5d17
+  languageName: node
+  linkType: hard
+
 "@atls-ui-parts/button@npm:1.2.4":
   version: 1.2.4
   resolution: "@atls-ui-parts/button@npm:1.2.4"
@@ -540,6 +558,23 @@ __metadata:
     react: ^19
     react-dom: ^19
   checksum: 10/4ac9234fa0b23f8ea5724197c9affd943171395a3c3c2f0049ee14096b54653cc9d41593db84bf4e469fc7464d8ed08b42b8008fc102a8d2339d5def11c12e7d
+  languageName: node
+  linkType: hard
+
+"@atls-ui-parts/progress@npm:2.0.1":
+  version: 2.0.1
+  resolution: "@atls-ui-parts/progress@npm:2.0.1"
+  dependencies:
+    "@atls-ui-parts/theme": "npm:1.4.4"
+    "@atls-ui/theme": "npm:1.1.0"
+    clsx: "npm:2.1.1"
+    rainbow-sprinkles: "npm:1.0.0"
+  peerDependencies:
+    "@vanilla-extract/css": "*"
+    "@vanilla-extract/dynamic": "*"
+    react: "*"
+    react-dom: "*"
+  checksum: 10/277ee671506ee09763065d3cacb4d05627e1032db8692495d544fc397b88dc27e181ed08bee0b6a860e45f8d9e3996efe3fd4b7620051a29c0c1a682acb050b4
   languageName: node
   linkType: hard
 
@@ -3009,6 +3044,32 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@cabinet/renderer-entrypoint@workspace:applications/cabinet/entrypoints/renderer":
+  version: 0.0.0-use.local
+  resolution: "@cabinet/renderer-entrypoint@workspace:applications/cabinet/entrypoints/renderer"
+  dependencies:
+    "@apollo/client": "npm:4.3.9"
+    "@atls/next-config-with-pnp-workspaces": "npm:0.0.1"
+    "@identity/client": "workspace:*"
+    "@serenity/api": "workspace:*"
+    "@serenity/ui": "workspace:*"
+    "@types/node": "npm:24.19.4"
+    "@types/react": "npm:19.3.3"
+    "@types/react-dom": "npm:19.3.0"
+    "@typescript/lib-dom": "npm:@types/web@0.0.369"
+    "@ui/theme": "workspace:*"
+    "@vanilla-extract/css": "npm:1.21.3"
+    "@vanilla-extract/next-plugin": "npm:2.5.2"
+    graphql: "npm:16.14.2"
+    next: "npm:16.5.1"
+    react: "npm:19.3.1"
+    react-dom: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
+    rxjs: "npm:7.8.2"
+    typescript: "npm:5.9.3"
+  languageName: unknown
+  linkType: soft
+
 "@catalog/application@npm:0.1.1, @catalog/application@workspace:catalog/application":
   version: 0.0.0-use.local
   resolution: "@catalog/application@workspace:catalog/application"
@@ -5411,6 +5472,7 @@ __metadata:
     "@atls/next-identity-integration": "npm:1.0.6"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.1"
+    "@serenity/api": "workspace:*"
     "@serenity/ui": "workspace:*"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -8422,6 +8484,130 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@radix-ui/react-avatar@npm:1.1.7":
+  version: 1.1.7
+  resolution: "@radix-ui/react-avatar@npm:1.1.7"
+  dependencies:
+    "@radix-ui/react-context": "npm:1.1.2"
+    "@radix-ui/react-primitive": "npm:2.1.0"
+    "@radix-ui/react-use-callback-ref": "npm:1.1.1"
+    "@radix-ui/react-use-is-hydrated": "npm:0.1.0"
+    "@radix-ui/react-use-layout-effect": "npm:1.1.1"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10/74c5ba34409007ea333e663f26c5adbccab38a5568898a3ad91962255eacc5d34de92680f4704c98ead9a53f563be7f5b0ae6cf38b3b32d6b99bae5de3cc3615
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-compose-refs@npm:1.1.2":
+  version: 1.1.2
+  resolution: "@radix-ui/react-compose-refs@npm:1.1.2"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10/9a91f0213014ffa40c5b8aae4debb993be5654217e504e35aa7422887eb2d114486d37e53c482d0fffb00cd44f51b5269fcdf397b280c71666fa11b7f32f165d
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-context@npm:1.1.2":
+  version: 1.1.2
+  resolution: "@radix-ui/react-context@npm:1.1.2"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10/156088367de42afa3c7e3acf5f0ba7cad6b359f3d17485585e80c2418434a6ed7cac2602eb73bca265d0091a1ad380f9405c069f103983e53497097ff35ba8f2
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-primitive@npm:2.1.0":
+  version: 2.1.0
+  resolution: "@radix-ui/react-primitive@npm:2.1.0"
+  dependencies:
+    "@radix-ui/react-slot": "npm:1.2.0"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10/6026b8ff94455ea01883943a0f185feae4e7ba109b5ce05597db5e98b4608e77458f330327a63f821f8351fa607a15e8cc1957d15faacbea578dd6cb3b2ca766
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-slot@npm:1.2.0":
+  version: 1.2.0
+  resolution: "@radix-ui/react-slot@npm:1.2.0"
+  dependencies:
+    "@radix-ui/react-compose-refs": "npm:1.1.2"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10/6ce4fcf416de56928e9df8b8a6f30536b24c29e9d39db16873a065d62e5f009d47eee33b936cbe1da51dd39644bbd65b8c6ba05f6b6bbdc4070f5d94b8cd6c44
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-use-callback-ref@npm:1.1.1":
+  version: 1.1.1
+  resolution: "@radix-ui/react-use-callback-ref@npm:1.1.1"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10/cde8c40f1d4e79e6e71470218163a746858304bad03758ac84dc1f94247a046478e8e397518350c8d6609c84b7e78565441d7505bb3ed573afce82cfdcd19faf
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-use-is-hydrated@npm:0.1.0":
+  version: 0.1.0
+  resolution: "@radix-ui/react-use-is-hydrated@npm:0.1.0"
+  dependencies:
+    use-sync-external-store: "npm:^1.5.0"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10/72e68a85a7a4a6dafd255a0cc87b6410bf0356c5e296e2eb82c265559408a735204cd150408b9c0d598057dafad3d51086e0362633bd728e95655b3bfd70ae26
+  languageName: node
+  linkType: hard
+
+"@radix-ui/react-use-layout-effect@npm:1.1.1":
+  version: 1.1.1
+  resolution: "@radix-ui/react-use-layout-effect@npm:1.1.1"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10/bad2ba4f206e6255263582bedfb7868773c400836f9a1b423c0b464ffe4a17e13d3f306d1ce19cf7a19a492e9d0e49747464f2656451bb7c6a99f5a57bd34de2
+  languageName: node
+  linkType: hard
+
 "@rc-component/motion@npm:^1.3.3":
   version: 1.4.0
   resolution: "@rc-component/motion@npm:1.4.0"
@@ -8967,6 +9153,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@serenity/ui@workspace:shared/client/ui"
   dependencies:
+    "@atls-ui-parts/avatar": "npm:2.0.1"
     "@atls-ui-parts/button": "npm:1.2.4"
     "@atls-ui-parts/input": "npm:2.0.1"
     "@atls-ui-parts/layout": "npm:1.0.16"
@@ -8986,9 +9173,11 @@ __metadata:
     next: "npm:16.5.1"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   peerDependencies:
     "@emotion/react": "*"
     "@emotion/styled": "*"
+    react-intl: "*"
   languageName: unknown
   linkType: soft
 
@@ -28156,6 +28345,15 @@ __metadata:
     "@types/react":
       optional: true
   checksum: 10/2fec05eb851cdfc4a4657b1dfb434e686f346c3265ffc9db8a974bb58f8128bd4a708a3cc00e8f51655fccf81822ed4419ebed42f41610589e3aab0cf2492edb
+  languageName: node
+  linkType: hard
+
+"use-sync-external-store@npm:^1.5.0":
+  version: 1.7.0
+  resolution: "use-sync-external-store@npm:1.7.0"
+  peerDependencies:
+    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+  checksum: 10/cc102e193d079dda118846627f97ac8d34059ae7e1112188ed6330bd42a6b31c209cbb39923d4d663ddc42e5969913015778397131fcd3249909756c88ba9906
   languageName: node
   linkType: hard
 
