@@ -3,6 +3,7 @@ import { APP_FILTER }                      from '@nestjs/core'
 import { ClientsModule }                   from '@nestjs/microservices'
 
 import { Images }                          from '@collaboration/application'
+import { Categories }                      from '@collaboration/application'
 import { OrderAccess }                     from '@collaboration/application'
 import { PermissionSynchronizer }          from '@collaboration/application'
 import { Roles }                           from '@collaboration/application'
@@ -85,6 +86,7 @@ import { catalogClient }                   from './infrastructure/catalog.js'
     },
     ReadCustomers,
     CategoryLookup,
+    { provide: Categories, useExisting: CategoryLookup },
     {
       provide: ManageSpecialists,
       inject: [OrderAccess, CategoryLookup, SpecialistRepository],

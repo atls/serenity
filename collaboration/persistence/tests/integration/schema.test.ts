@@ -21,6 +21,7 @@ import { Reply }                   from '../../src/entities/Reply.js'
 import { Review }                  from '../../src/entities/Review.js'
 import { Specialist }              from '../../src/entities/specialist.js'
 import { Migration20261209000005 } from '../../src/migrations/Migration20261209000005.js'
+import { Migration20261216000001 } from '../../src/migrations/Migration20261216000001.js'
 import { accountSchema }           from '../../src/entities/Account.js'
 import { addressSchema }           from '../../src/entities/Address.js'
 import { chatSchema }              from '../../src/entities/Chat.js'
@@ -92,7 +93,7 @@ it('creates collaboration storage, adopts existing rows and refuses a partial sc
         migrations: {
           tableName: 'collaboration_mikro_orm_migrations',
           snapshot: false,
-          migrationsList: [Migration20261209000005],
+          migrationsList: [Migration20261209000005, Migration20261216000001],
         },
       })
     await run(join(bindir, 'createdb'), [...connection, database])
@@ -107,13 +108,16 @@ it('creates collaboration storage, adopts existing rows and refuses a partial sc
       await orm.migrator.up()
       assert.equal(
         await sql(database, 'select count(*) from collaboration_mikro_orm_migrations'),
-        '1'
+        '2'
       )
     } finally {
       await orm.close(true)
     }
     await run(join(bindir, 'createdb'), [...connection, '-T', database, 'populated'])
-    await sql('populated', 'drop table collaboration_mikro_orm_migrations')
+    await sql(
+      'populated',
+      'drop table project_publication_outbox, collaboration_mikro_orm_migrations'
+    )
     const adopted = await open('populated')
     try {
       await adopted.migrator.up()

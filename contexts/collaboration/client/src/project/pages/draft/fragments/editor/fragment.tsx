@@ -50,9 +50,19 @@ export function Editor({ draft, groups, actions, contact }: EditorProps) {
   const [photos, setPhotos] = useState<Array<Photo>>(draft?.photos ?? [])
   const [budget, setBudget] = useState(String(draft?.budget ?? 0))
   const [status, setStatus] = useState<
-    'badImage' | 'error' | 'invalid' | 'pending' | 'saved' | null
+    'badImage' | 'error' | 'invalid' | 'pending' | 'publishError' | 'publishing' | 'saved' | null
   >(null)
-  const pending = status === 'pending'
+  const [dirty, setDirty] = useState(false)
+  const [published, setPublished] = useState<string>()
+  const publishing = status === 'publishing'
+  const pending = status === 'pending' || publishing
+  const publish = async () => {
+    if (!actions.publish || pending || dirty || !draft) return
+    setStatus('publishing')
+    const url = await actions.publish()
+    if (url) setPublished(url)
+    else setStatus('publishError')
+  }
   const uploaded = useRef(new WeakMap<File, string>())
   const group = groups.find((item) => item.id === groupId)
 
@@ -88,18 +98,29 @@ export function Editor({ draft, groups, actions, contact }: EditorProps) {
         window.location.replace(`/projects/${encodeURIComponent(id)}/edit`)
         return
       }
+      setDirty(false)
       setStatus('saved')
     } catch {
       setStatus('error')
     }
   }
 
+  if (published)
+    return (
+      <section className={styles.card}>
+        <h2 role='status'>{intl.formatMessage(messages.published)}</h2>
+        <a href={published}>{intl.formatMessage(messages.open)}</a>
+      </section>
+    )
   return (
     <form
       className={styles.editor}
       style={icons}
       onChangeCapture={() => {
-        if (!pending) setStatus(null)
+        if (!pending) {
+          setStatus(null)
+          setDirty(true)
+        }
       }}
       onSubmit={(event) => {
         submit(event).catch(() => {
@@ -191,6 +212,7 @@ export function Editor({ draft, groups, actions, contact }: EditorProps) {
             className={styles.attachments}
             photos={photos}
             change={(items) => {
+              setDirty(true)
               setPhotos(items)
               setStatus(null)
             }}
@@ -283,9 +305,31 @@ export function Editor({ draft, groups, actions, contact }: EditorProps) {
       </fieldset>
       <aside className={styles.aside}>
         <p>{intl.formatMessage(messages.note)}</p>
-        <Button fullWidth type='submit' disabled={pending || (!draft && !groups.length)}>
-          {intl.formatMessage(pending ? messages.pending : messages.save)}
+        <Button
+          fullWidth
+          selected={Boolean(draft)}
+          type='submit'
+          disabled={pending || (!draft && !groups.length)}
+        >
+          {intl.formatMessage(status === 'pending' ? messages.pending : messages.save)}
         </Button>
+        {draft && actions.publish && (
+          <>
+            <Button
+              type='button'
+              fullWidth
+              disabled={pending || dirty}
+              onClick={() => {
+                publish().catch(() => {
+                  setStatus('publishError')
+                })
+              }}
+            >
+              {intl.formatMessage(publishing ? messages.publishing : messages.publish)}
+            </Button>
+            {dirty && <p>{intl.formatMessage(messages.unsaved)}</p>}
+          </>
+        )}
         {status && !pending && (
           <p role={status === 'saved' ? 'status' : 'alert'}>
             {intl.formatMessage(messages[status])}

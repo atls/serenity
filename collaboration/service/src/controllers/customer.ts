@@ -4,12 +4,16 @@ import { UseFilters }                from '@nestjs/common'
 import { UsePipes }                  from '@nestjs/common'
 import { GrpcMethod }                from '@nestjs/microservices'
 
+import { UnknownCategoryError }      from '@collaboration/application'
 import { ReadCustomers }             from '@collaboration/application'
 import { CompleteProjectCommand }    from '@collaboration/application'
 import { CustomerOrders }            from '@collaboration/application'
 import { PublishProjectCommand }     from '@collaboration/application'
+import { IncompleteProjectError }    from '@collaboration/domain'
 import { GrpcFieldValidationFilter } from '@protos/common/grpc-validation'
 import { grpcFieldValidation }       from '@protos/common/grpc-validation'
+
+import { InvalidDetailsFilter }      from '../filters/invalid-details.js'
 
 @Controller()
 @UseFilters(GrpcFieldValidationFilter)
@@ -20,12 +24,16 @@ export class CustomerController {
   ) {}
 
   @GrpcMethod('CollaborationService', 'publishProject')
+  @UseFilters(InvalidDetailsFilter)
   @UsePipes(grpcFieldValidation)
   async publishProject(request: PublishProjectCommand) {
-    const result = await this.customers.publishProject(request)
-
-    return {
-      result,
+    try {
+      return { result: await this.customers.publishProject(request) }
+    } catch (error) {
+      if (error instanceof IncompleteProjectError) return { errors: { projectId: error.message } }
+      if (error instanceof UnknownCategoryError)
+        return { errors: { projectId: 'Choose a valid category' } }
+      throw error
     }
   }
 

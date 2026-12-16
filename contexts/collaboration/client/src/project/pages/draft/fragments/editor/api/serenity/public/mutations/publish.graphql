@@ -1,0 +1,11 @@
+mutation PublishCabinetProject($input: PublishProjectInput!) {
+  publishProject(input: $input) {
+    result {
+      id
+      status
+    }
+    errors {
+      projectId
+    }
+  }
+}

@@ -75,12 +75,13 @@ it('restores a saved draft, reports rejected files and preserves previously conf
     globalThis.FormData = original
   })
   const save = t.mock.fn(async (_input: CreateProjectInput) => 'existing')
+  const publish = t.mock.fn(async (): Promise<string | null> => null)
   const view = render(
     <IntlProvider locale='ru' defaultLocale='ru'>
       <Editor
         groups={[]}
         contact={contact}
-        actions={{ save, upload, confirm: async () => false }}
+        actions={{ save, upload, confirm: async () => false, publish }}
         draft={{
           id: 'existing',
           name: 'Проект',
@@ -109,6 +110,8 @@ it('restores a saved draft, reports rejected files and preserves previously conf
   })
   assert.match(view.getByRole('alert').textContent, /PNG/)
   fireEvent.click(view.getByRole('button', { name: 'Убрать фото 1' }))
+  const button = view.getByRole('button', { name: 'Опубликовать заказ' })
+  assert.ok(button instanceof window.HTMLButtonElement && button.disabled)
   fireEvent.change(view.getByLabelText('Мой бюджет'), { target: { value: '220' } })
   fireEvent.click(view.getByRole('button', { name: 'Сохранить черновик' }))
   await view.findByText('Черновик сохранён')
@@ -123,4 +126,14 @@ it('restores a saved draft, reports rejected files and preserves previously conf
     photos: ['two'],
     worksheet: '{"type":"welding","needToWeld":{"fences":true}}',
   })
+  assert.equal(button.disabled, false)
+  fireEvent.click(button)
+  await view.findByRole('alert')
+  assert.equal(save.mock.callCount(), 1)
+  publish.mock.mockImplementation(async () => '/projects/existing')
+  fireEvent.click(button)
+  const link = await view.findByRole('link', { name: 'Открыть заказ' })
+  assert.equal(link.getAttribute('href'), '/projects/existing')
+  assert.equal(publish.mock.callCount(), 2)
+  assert.equal(view.queryByRole('button', { name: 'Опубликовать заказ' }), null)
 })

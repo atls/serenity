@@ -56,6 +56,7 @@ it('creates a project and a linked specialist reply with its discussion', async 
       CustomerOrders,
       DirectMessages,
       ManageProjects,
+      ReadCustomers,
       ReadProjects,
       SubmitReply,
       ReplySelection,
@@ -88,6 +89,8 @@ it('creates a project and a linked specialist reply with its discussion', async 
     let competing: Promise<boolean> | undefined
     let duringWrite: (() => Promise<boolean>) | undefined
     const events: Array<string> = []
+    let offline = false
+    const publications: Array<string> = []
     const createApp = async () =>
       Test.createTestingModule({ imports: [ServiceModule] })
         .overrideProvider(catalogClient)
@@ -164,8 +167,12 @@ it('creates a project and a linked specialist reply with its discussion', async 
         })
         .overrideProvider('SEARCH_EVENTS_CLIENT')
         .useValue({
-          emit: (topic: string) => {
+          emit: (topic: string, event: { projectId?: string }) => {
+            if (offline && topic === 'collaboration/project-published')
+              throw new Error('Search offline')
             events.push(topic)
+            if (topic === 'collaboration/project-published' && event.projectId)
+              publications.push(event.projectId)
             return of(undefined)
           },
         })
@@ -187,7 +194,7 @@ it('creates a project and a linked specialist reply with its discussion', async 
         '-c',
         'select count(*) from collaboration_mikro_orm_migrations',
       ])
-      assert.equal(stdout.trim(), '1')
+      assert.equal(stdout.trim(), '2')
       const settings = {
         id: specialistId,
         formOfWork: FormOfWork.company,
@@ -309,7 +316,103 @@ it('creates a project and a linked specialist reply with its discussion', async 
       await assert.rejects(
         app.get(SubmitReply).submit({ projectId: project.id, specialistId, message: 'Too early' })
       )
-      await app.get(CustomerOrders).publishProject({ projectId: project.id, customerId })
+      const publish = { projectId: project.id, customerId }
+      const count = async () =>
+        (await replica.get(ReadCustomers).findAll({ id: [customerId] })).rows[0].openProjects
+      const sql = async (statement: string) =>
+        run(join(bindir, 'psql'), [
+          '-X',
+          '-v',
+          'ON_ERROR_STOP=1',
+          '-h',
+          socket,
+          '-U',
+          user,
+          '-d',
+          database,
+          '-c',
+          statement,
+        ])
+      const publisher = app.get(CustomerOrders)
+      const secondPublisher = replica.get(CustomerOrders)
+      await t.test(
+        'rejects incomplete drafts or a removed service without publishing',
+        async () => {
+          await commands.update({ ...edit, address: '   ' })
+          await assert.rejects(publisher.publishProject(publish))
+          await commands.update(edit)
+          listed = false
+          await assert.rejects(publisher.publishProject(publish))
+          listed = true
+          assert.deepEqual((await read.findAll(undefined, ids)).rows, [])
+          const [unchanged] = (await read.findAll(undefined, { ...ids, ...drafts }, customerId))
+            .rows
+          assert.equal(unchanged.status, 'draft')
+          assert.equal(unchanged.publicationDate, null)
+          assert.equal(await count(), 0)
+          assert.deepEqual(publications, [])
+        }
+      )
+      await t.test(
+        'rolls back the counter and emits nothing when writing the project fails',
+        async () => {
+          await sql('update project set "addressFormatted" = null where id = \'P000001\'')
+          await assert.rejects(publisher.publishProject(publish), {
+            name: 'IncompleteProjectError',
+          })
+          await commands.update(edit)
+          await sql('update project set "beginningOfWork" = null where id = \'P000001\'')
+          await assert.rejects(publisher.publishProject(publish), {
+            name: 'IncompleteProjectError',
+          })
+          await commands.update(edit)
+          await sql(
+            "alter table project add constraint reject_publication check (status <> 'published')"
+          )
+          try {
+            await assert.rejects(publisher.publishProject(publish), /reject_publication/)
+            assert.equal(await count(), 0)
+            assert.deepEqual((await read.findAll(undefined, ids)).rows, [])
+            assert.deepEqual(publications, [])
+          } finally {
+            await sql('alter table project drop constraint reject_publication')
+          }
+          await sql(
+            'alter table project_publication_outbox add constraint reject_notice check (false)'
+          )
+          try {
+            await assert.rejects(publisher.publishProject(publish), /reject_notice/)
+            assert.equal(await count(), 0)
+            assert.deepEqual((await read.findAll(undefined, ids)).rows, [])
+            assert.deepEqual(publications, [])
+          } finally {
+            await sql('alter table project_publication_outbox drop constraint reject_notice')
+          }
+        }
+      )
+      await t.test(
+        'concurrent publication and an owner retry observe the same transition',
+        async () => {
+          const [left, right] = await Promise.all([
+            publisher.publishProject(publish),
+            secondPublisher.publishProject(publish),
+          ])
+          assert.ok(left.publicationDate)
+          assert.equal(right.publicationDate, left.publicationDate)
+          const repeated = await publisher.publishProject(publish)
+          assert.equal(repeated.publicationDate, left.publicationDate)
+          assert.equal(repeated.version, left.version)
+          const visible = (await read.findAll(undefined, ids)).rows
+          assert.equal(visible.length, 1)
+          assert.equal(visible[0].status, 'published')
+          assert.equal(visible[0].publicationDate, left.publicationDate)
+          await assert.rejects(
+            secondPublisher.publishProject({ ...publish, customerId: otherCustomer })
+          )
+          assert.equal(await count(), 1)
+          assert.deepEqual(publications, [project.id])
+        }
+      )
       assert.equal(subjects('marketplace').length, 1)
       const reply = await app
         .get(SubmitReply)
@@ -443,6 +546,56 @@ it('creates a project and a linked specialist reply with its discussion', async 
       assert.deepEqual(subjects('participants'), [])
       assert.deepEqual(subjects('author'), [])
       assert.deepEqual(subjects('owner'), [customerId])
+      await t.test(
+        'concurrent publication of distinct drafts never loses a customer increment',
+        async () => {
+          const create = async (name: string) =>
+            commands.create({ ...details, name, photos: [], budget: 0 })
+          const [left, right] = await Promise.all([create('Left'), create('Right')])
+          const before = await count()
+          await Promise.all([
+            publisher.publishProject({ projectId: left.id, customerId }),
+            secondPublisher.publishProject({ projectId: right.id, customerId }),
+          ])
+          assert.equal(await count(), before + 2)
+          assert.deepEqual(publications.slice(1).sort(), [left.id, right.id].sort())
+        }
+      )
+      await t.test(
+        'another replica retries a failed notification without publishing the order twice',
+        async () => {
+          const recovery = await commands.create({
+            ...details,
+            name: 'Recovery',
+            photos: [],
+            budget: 20,
+          })
+          const input = { projectId: recovery.id, customerId }
+          const before = await count()
+          offline = true
+          const committed = await publisher.publishProject(input)
+          assert.equal(committed.status, 'published')
+          assert.equal(publications.includes(recovery.id), false)
+          offline = false
+          await sql('update project_publication_outbox set available_at = now()')
+          const { ProjectPublication } = await import('@collaboration/persistence')
+          await Promise.all([
+            app.get(ProjectPublication).deliver(),
+            replica.get(ProjectPublication).deliver(),
+          ])
+          assert.deepEqual(
+            publications.filter((id) => id === recovery.id),
+            [recovery.id]
+          )
+          const repeated = await secondPublisher.publishProject(input)
+          assert.equal(committed.publicationDate, repeated.publicationDate)
+          assert.equal(await count(), before + 1)
+          assert.deepEqual(
+            publications.filter((id) => id === recovery.id),
+            [recovery.id]
+          )
+        }
+      )
     } finally {
       await Promise.all([app.close(), replica.close()])
     }

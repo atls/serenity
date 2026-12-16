@@ -1,21 +1,22 @@
 import 'reflect-metadata'
 
-import type { AddressInfo } from 'node:net'
-import type { TestContext } from 'node:test'
-import type { identity }    from '@protos/interfaces'
-import type { files }       from '@protos/interfaces'
-import type { hits }        from '@protos/interfaces'
+import type { AddressInfo }   from 'node:net'
+import type { TestContext }   from 'node:test'
+import type { collaboration } from '@protos/interfaces'
+import type { identity }      from '@protos/interfaces'
+import type { files }         from '@protos/interfaces'
+import type { hits }          from '@protos/interfaces'
 
-import { once }             from 'node:events'
-import { createServer }     from 'node:http'
-import { dirname }          from 'node:path'
+import { once }               from 'node:events'
+import { createServer }       from 'node:http'
+import { dirname }            from 'node:path'
 
-import { NestFactory }      from '@nestjs/core'
-import { load }             from '@grpc/proto-loader'
-import grpc                 from '@grpc/grpc-js'
+import { NestFactory }        from '@nestjs/core'
+import { load }               from '@grpc/proto-loader'
+import grpc                   from '@grpc/grpc-js'
 
-import { PROTO_PATH }       from '@protos/common'
-import { resolveProtoPath } from '@protos/common'
+import { PROTO_PATH }         from '@protos/common'
+import { resolveProtoPath }   from '@protos/common'
 
 export const startGateway = async (t: TestContext) => {
   const reads: Array<string> = []
@@ -131,6 +132,21 @@ export const startGateway = async (t: TestContext) => {
     })),
     createProject: (_: grpc.ServerUnaryCall<object, object>, done: grpc.sendUnaryData<object>) => {
       done({ code: grpc.status.INVALID_ARGUMENT, message: 'Invalid worksheet' })
+    },
+    publishProject: (
+      call: grpc.ServerUnaryCall<collaboration.PublishProjectRequest, object>,
+      done: grpc.sendUnaryData<object>
+    ) => {
+      const { customerId, projectId } = call.request
+      if (customerId !== 'alice') {
+        done({ code: grpc.status.PERMISSION_DENIED, message: 'Access denied' })
+      } else if (projectId === 'invalid') {
+        done({ code: grpc.status.INVALID_ARGUMENT, message: 'Invalid worksheet' })
+      } else if (projectId === 'draft') {
+        done(null, { errors: { projectId: 'Incomplete' } })
+      } else {
+        done(null, { result: { id: projectId, status: 'published' } })
+      }
     },
     updateSpecialist: denyWrite,
     getProjects: unary(() => ({ rows: [{ id: 'project', customerId: 'alice' }] })),

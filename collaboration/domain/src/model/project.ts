@@ -1,6 +1,5 @@
 import type { Address }                 from './Address.js'
 import type { AggregateRootProperties } from './AggregateRoot.js'
-import type { BeginningOfWork }         from './BeginningOfWork.js'
 import type { Reply }                   from './Reply.js'
 
 import { ProjectCompleted }             from '../events/index.js'
@@ -11,6 +10,7 @@ import { ProjectReplyRejected }         from '../events/index.js'
 import { ProjectSpecialistSelected }    from '../events/index.js'
 import { ProjectUpdated }               from '../events/index.js'
 import { AggregateRoot }                from './AggregateRoot.js'
+import { BeginningOfWork }              from './BeginningOfWork.js'
 import { ProjectStatus }                from './ProjectStatus.js'
 import { ReplyStatus }                  from './ReplyStatus.js'
 import { Review }                       from './Review.js'
@@ -26,9 +26,9 @@ export interface ProjectProperties extends AggregateRootProperties {
 
   photos: Array<string>
 
-  address: Address
+  address: Address | null
 
-  beginningOfWork: BeginningOfWork
+  beginningOfWork: BeginningOfWork | null
 
   budget: number
 
@@ -56,9 +56,9 @@ export class Project extends AggregateRoot implements ProjectProperties {
 
   photos: Array<string>
 
-  address: Address
+  address: Address | null
 
-  beginningOfWork: BeginningOfWork
+  beginningOfWork: BeginningOfWork | null
 
   budget: number
 
@@ -160,9 +160,18 @@ export class Project extends AggregateRoot implements ProjectProperties {
   }
 
   publish() {
-    if (this.status === ProjectStatus.draft) {
-      this.when(new ProjectPublished(this.id))
-    }
+    if (
+      this.status !== ProjectStatus.draft ||
+      !this.name.trim() ||
+      !this.categoryId.trim() ||
+      !this.address?.formatted?.trim() ||
+      this.beginningOfWork !== BeginningOfWork.soon ||
+      !Number.isInteger(this.budget) ||
+      this.budget < 0
+    )
+      return false
+    this.when(new ProjectPublished(this.id))
+    return true
   }
 
   complete(reply: Reply, rating: number, comment: string) {

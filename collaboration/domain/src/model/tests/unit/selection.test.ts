@@ -1,13 +1,26 @@
-import assert            from 'node:assert/strict'
-import { it }            from 'node:test'
+import assert              from 'node:assert/strict'
+import { it }              from 'node:test'
 
-import { Project }       from '../../index.js'
-import { Reply }         from '../../index.js'
-import { ReplyStatus }   from '../../index.js'
-import { ProjectStatus } from '../../index.js'
+import { Address }         from '../../index.js'
+import { BeginningOfWork } from '../../index.js'
+import { Project }         from '../../index.js'
+import { Reply }           from '../../index.js'
+import { ReplyStatus }     from '../../index.js'
+import { ProjectStatus }   from '../../index.js'
 
 function selection() {
-  const project = new Project('project')
+  const project = Project.create(
+    'project',
+    'customer',
+    'Repair',
+    'category',
+    [],
+    new Address('Street'),
+    BeginningOfWork.soon,
+    50,
+    false,
+    '{}'
+  )
   project.publish()
   const reply = Reply.create(project.id, 'selected', 'discussion')
   project.chooseSpecialist(reply)
