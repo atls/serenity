@@ -116,7 +116,16 @@ it('creates a project and its first reply over gRPC', async (t) => {
         firstValueFrom(service.publishProject({ projectId: project.id, customerId: randomUUID() })),
         { code: 7 }
       )
-      await firstValueFrom(service.publishProject({ projectId: project.id, customerId }))
+      const publish = async () =>
+        firstValueFrom(
+          service.publishProject({ projectId: project.id, customerId }).pipe(timeout(5000))
+        )
+      const [left, right] = await Promise.all([publish(), publish()])
+      assert.equal(left.result?.id, project.id)
+      assert.equal(left.result.status, 'published')
+      assert.ok(left.result.publicationDate)
+      assert.equal(right.result?.publicationDate, left.result.publicationDate)
+      assert.equal(right.result.id, project.id)
       const { result: reply } = await firstValueFrom(
         service
           .addProjectReply({

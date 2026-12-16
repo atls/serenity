@@ -2,6 +2,7 @@ import type { ClientProxy }      from '@nestjs/microservices'
 
 import { Inject }                from '@nestjs/common'
 import { Injectable }            from '@nestjs/common'
+import { timeout }               from 'rxjs'
 import { firstValueFrom }        from 'rxjs'
 
 import { ProjectCompleted }      from '@collaboration/domain'
@@ -37,6 +38,7 @@ export class DomainEventPublisher {
       return
     }
 
-    await firstValueFrom(this.searchClient.emit(event.$name, event))
+    const sent = this.searchClient.emit(event.$name, event)
+    await firstValueFrom(event.$name === ProjectPublished.NAME ? sent.pipe(timeout(5000)) : sent)
   }
 }

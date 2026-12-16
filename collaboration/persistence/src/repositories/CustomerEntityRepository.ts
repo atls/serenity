@@ -1,5 +1,6 @@
 import type { PostgreSqlDriver } from '@mikro-orm/postgresql'
 
+import { LockMode }              from '@mikro-orm/core'
 import { MikroORM }              from '@mikro-orm/core'
 import { Inject }                from '@nestjs/common'
 import { Injectable }            from '@nestjs/common'
@@ -23,6 +24,12 @@ export class CustomerEntityRepository {
       await em.execute('insert into customer (id) values (?) on conflict (id) do nothing', [id])
       row = await em.findOneOrFail(Customer, { id })
     }
+    return this.toAggregate(row)
+  }
+
+  async getForUpdate(id: string): Promise<Aggregate> {
+    const em = this.orm.em.fork({ keepTransactionContext: true })
+    const row = await em.findOneOrFail(Customer, { id }, { lockMode: LockMode.PESSIMISTIC_WRITE })
     return this.toAggregate(row)
   }
 

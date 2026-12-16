@@ -3,17 +3,20 @@ import { LockMode }                   from '@mikro-orm/core'
 import { Inject }                     from '@nestjs/common'
 import { Injectable }                 from '@nestjs/common'
 
+import { ProjectPublished }           from '@collaboration/domain'
 import { ProjectStatus }              from '@collaboration/domain'
 import { Project as Aggregate }       from '@collaboration/domain'
 
 import { Project }                    from '../entities/index.js'
 import { DomainEventPublisher }       from '../events/index.js'
+import { ProjectPublication }         from '../events/project-publication.js'
 import { ProjectEntityNotFoundError } from './errors/project-entity-not-found.error.js'
 
 @Injectable()
 export class ProjectEntityRepository {
   constructor(
     @Inject(MikroORM) private readonly orm: MikroORM,
+    @Inject(ProjectPublication) private readonly publication: ProjectPublication,
     @Inject(DomainEventPublisher) private readonly publisher: DomainEventPublisher
   ) {}
 
@@ -25,16 +28,23 @@ export class ProjectEntityRepository {
   }
 
   async change<T>(id: string, apply: (project: Aggregate) => Promise<T>): Promise<T> {
-    const { root, result } = await this.orm.em.fork().transactional(async (em) => {
+    const {
+      root,
+      result,
+      events: notifications,
+    } = await this.orm.em.fork().transactional(async (em) => {
       const row = await em.findOne(Project, { id }, { lockMode: LockMode.PESSIMISTIC_WRITE })
       if (!row) throw new ProjectEntityNotFoundError(id)
       const project = this.toAggregate(row)
       const value = await apply(project)
       if (project.version !== row.version || project.replyCount !== row.replyCount)
         await this.persist(project)
-      return { root: project, result: value }
+      const events = project.pullDomainEvents()
+      if (events.some((event) => event.$name === ProjectPublished.NAME))
+        await this.publication.enqueue(project.id)
+      return { root: project, result: value, events }
     })
-    await this.publish(root)
+    await this.publish(root, notifications)
     return result
   }
 
@@ -71,12 +81,12 @@ export class ProjectEntityRepository {
     }
   }
 
-  private async publish(root: Aggregate) {
-    const events = root.pullDomainEvents()
+  private async publish(root: Aggregate, events = root.pullDomainEvents()) {
     if (root.status === ProjectStatus.draft) return
     await events.reduce(async (previous, event) => {
       await previous
-      await this.publisher.publish(event)
+      if (event.$name === ProjectPublished.NAME) await this.publication.deliver(root.id)
+      else await this.publisher.publish(event)
     }, Promise.resolve())
   }
 

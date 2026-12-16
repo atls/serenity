@@ -63,7 +63,9 @@ export class ProjectMutations implements OnModuleInit {
     input: PublishProjectInput,
     @Context('user') customerId: string
   ) {
-    return this.collaborationService.publishProject({ ...input, customerId })
+    return this.collaborationService
+      .publishProject({ ...input, customerId })
+      .pipe(catchError(invalidDraft))
   }
 
   @Mutation((returns) => CompleteProjectResponse)

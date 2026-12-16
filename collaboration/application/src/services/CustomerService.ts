@@ -64,14 +64,19 @@ export class CustomerService {
   async publishProject(command: PublishProjectCommand) {
     requireAccess(await this.access.role(command.customerId, 'customer'))
     return this.projectRepository.change(command.projectId, async (project) => {
-      requireAccess(
-        project.status === ProjectStatus.draft &&
-          (await this.access.project(command.customerId, project, 'edit'))
-      )
+      requireAccess(await this.access.project(command.customerId, project, 'edit'))
+      if (project.status === ProjectStatus.published) return project
+      requireAccess(project.status === ProjectStatus.draft)
+      worksheet(project.worksheet)
+      if (!(await this.categories.contains([project.categoryId])))
+        throw new InvalidGrpcFieldsError({ projectId: 'Choose a valid category' })
       if (project.photos.length)
         requireAccess(await this.images.owns(command.customerId, project.photos))
-      const customer = await this.customerRepository.getById(project.customerId)
-      customer.publishProject(project)
+      const customer = await this.customerRepository.getForUpdate(project.customerId)
+      if (!customer.publishProject(project))
+        throw new InvalidGrpcFieldsError({
+          projectId: 'Complete project details before publishing',
+        })
       await this.customerRepository.save(customer)
       return project
     })
@@ -90,7 +95,7 @@ export class CustomerService {
           reply.status === ReplyStatus.performed &&
           (await this.access.reply(reply.id, command.customerId))
       )
-      const customer = await this.customerRepository.getById(project.customerId)
+      const customer = await this.customerRepository.getForUpdate(project.customerId)
       const review = customer.completeProject(project, reply, command.rating, command.comment)
       await this.customerRepository.save(customer)
       await this.reviewRepository.save(review)

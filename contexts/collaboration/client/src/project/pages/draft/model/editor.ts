@@ -11,5 +11,6 @@ export interface EditorProps {
   contact: { name: string; phone: string }
   actions: UploadActions & {
     save: (input: CreateProjectInput) => Promise<string | null>
+    publish?: () => Promise<string | null>
   }
 }

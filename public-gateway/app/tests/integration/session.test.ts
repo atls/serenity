@@ -133,6 +133,27 @@ it('uses only a verified session for personal GraphQL operations', async (t) => 
       'BAD_REQUEST'
     )
   })
+  await t.test('publishes with the verified customer only and reports invalid drafts', async () => {
+    const operation =
+      'mutation {publishProject(input:{projectId:"order"}){result{id status} errors{projectId}}}'
+    assert.equal((await request(operation)).errors?.[0]?.extensions.code, 'UNAUTHENTICATED')
+    assert.equal(
+      (await request(operation, 'session=other')).errors?.[0]?.extensions.code,
+      'FORBIDDEN'
+    )
+    assert.deepEqual((await request(operation, 'session=valid')).data, {
+      publishProject: { result: { id: 'order', status: 'published' }, errors: null },
+    })
+    assert.deepEqual(
+      (await request(operation.replace('"order"', '"draft"'), 'session=valid')).data,
+      { publishProject: { result: null, errors: { projectId: 'Incomplete' } } }
+    )
+    assert.equal(
+      (await request(operation.replace('"order"', '"invalid"'), 'session=valid')).errors?.[0]
+        ?.extensions.code,
+      'BAD_REQUEST'
+    )
+  })
   await t.test('maps portfolio ownership denials without exposing a server error', async () => {
     const create =
       'mutation {createPortfolio(input:{name:"Test",images:["foreign"]}) { __typename }}'
