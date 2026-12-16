@@ -1,16 +1,20 @@
-import { FlowNode }         from '@atls/next-identity-integration'
-import { FlowNodeMessages } from '@atls/next-identity-integration'
-import { useFlow }          from '@atls/next-identity-integration'
-import { useSubmit }        from '@atls/next-identity-integration'
-import { useIntl }          from 'react-intl'
+import { useFlow }        from '@atls/next-identity-integration'
+import { useSubmit }      from '@atls/next-identity-integration'
+import { useIntl }        from 'react-intl'
 
-import { Button }           from '@serenity/ui/button'
-import { Input }            from '@serenity/ui/input'
+import { Button }         from '@serenity/ui/button'
+import { Link }           from '@serenity/ui/link'
+import { Paragraph }      from '@serenity/ui/text'
 
-import { RoleChoice }       from '../../../../features/role/index.js'
-import { PasswordForm }     from './password.js'
-import { useRoleChoice }    from '../../../../features/role/index.js'
-import messages             from '../../locales/messages.js'
+import { RoleChoice }     from '../../../../features/role/index.js'
+import { AccessForm }     from '../../../../widgets/access/index.js'
+import { AccessHeading }  from '../../../../widgets/access/index.js'
+import { EmailField }     from '../../../../widgets/access/index.js'
+import { PasswordForm }   from './password.js'
+import { useRoleChoice }  from '../../../../features/role/index.js'
+import { notice }         from '../../../../widgets/access/index.js'
+import { accessMessages } from '../../../../widgets/access/index.js'
+import messages           from '../../locales/messages.js'
 
 export function SecurityFragment() {
   const intl = useIntl()
@@ -29,49 +33,31 @@ export function SecurityFragment() {
   if (recovery) return <PasswordForm intl={intl} />
   return (
     <>
-      <a href='/auth/login' aria-label='Назад'>
-        ←
-      </a>
-      <h1>{intl.formatMessage(messages.profileSettings)}</h1>
-      <form
-        onSubmit={(event) => {
-          event.preventDefault()
-          if (flow && !submitting && role.validate()) onSubmit({ method: 'profile' })
+      <AccessHeading back='/auth/login'>
+        {intl.formatMessage(messages.profileSettings)}
+      </AccessHeading>
+      <AccessForm
+        pending={submitting}
+        onSubmit={() => {
+          if (flow && role.validate()) onSubmit({ method: 'profile' })
         }}
       >
         <RoleChoice {...role} />
         {typeof address === 'string' && (
-          <p role='status'>
-            {verified ? 'Почта подтверждена' : <a href='/auth/verification'>Подтвердить почту</a>}
-          </p>
+          <Paragraph role='status' className={notice}>
+            {verified ? (
+              intl.formatMessage(accessMessages.verified)
+            ) : (
+              <Link href='/auth/verification'>{intl.formatMessage(messages.verify)}</Link>
+            )}
+          </Paragraph>
         )}
 
-        <FlowNode name='traits.email'>
-          {({ attributes }, value, change) => (
-            <Input
-              {...attributes}
-              type='email'
-              required
-              autoComplete='email'
-              placeholder={intl.formatMessage(messages.enterNewEmail)}
-              value={value || ''}
-              onChange={(event) => {
-                change(event.currentTarget.value)
-              }}
-            />
-          )}
-        </FlowNode>
-        <FlowNodeMessages name='traits.email'>
-          {(notices) => (
-            <div role='alert'>
-              {notices.some((notice) => notice.type === 'error') && 'Проверьте адрес почты'}
-            </div>
-          )}
-        </FlowNodeMessages>
+        <EmailField name='traits.email' label={intl.formatMessage(messages.enterNewEmail)} />
         <Button fullWidth disabled={!flow || submitting} type='submit'>
           {intl.formatMessage(messages.save)}
         </Button>
-      </form>
+      </AccessForm>
       <PasswordForm intl={intl} />
     </>
   )

@@ -90,7 +90,14 @@ it('renders the identifier and current-password fields from a Kratos browser log
   values.setFromFlow(flow)
   const fragment = renderFragment(
     t,
-    <IntlProvider locale='ru' defaultLocale='ru'>
+    <IntlProvider
+      locale='ru'
+      defaultLocale='ru'
+      messages={{
+        'account.access.back': 'Вернуться',
+        '@identity/login-fragment.login': 'Учётная запись',
+      }}
+    >
       <FlowProvider value={{ flow, loading: false }}>
         <ValuesProvider value={values}>
           <SubmitProvider value={{ submitting: false, onSubmit: () => undefined }}>
@@ -103,7 +110,9 @@ it('renders the identifier and current-password fields from a Kratos browser log
 
   const identifier = fragment.querySelector('input[name="identifier"]')
   const password = fragment.querySelector('input[name="password"]')
-  assert.equal(identifier?.getAttribute('autocomplete'), 'username')
+  assert.equal(fragment.querySelector('a[aria-label="Вернуться"]')?.getAttribute('href'), '/')
+  assert.equal(identifier?.getAttribute('aria-label'), 'Учётная запись')
+  assert.equal(identifier.getAttribute('autocomplete'), 'username')
   assert.equal(password?.getAttribute('autocomplete'), 'current-password')
   assert.equal(fragment.querySelector('input[name="password_identifier"]'), null)
   assert.equal(values.getValue('csrf_token'), 'fixture')

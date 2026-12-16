@@ -1,12 +1,13 @@
 import '@testing/fragment-dom'
 import '@testing/fragment-dom/hyperion'
 
-import assert        from 'node:assert/strict'
-import { it }        from 'node:test'
+import assert           from 'node:assert/strict'
+import { it }           from 'node:test'
 
-import { fireEvent } from '@testing-library/react'
-import { render }    from '@testing-library/react'
-import React         from 'react'
+import { fireEvent }    from '@testing-library/react'
+import { render }       from '@testing-library/react'
+import { IntlProvider } from 'react-intl'
+import React            from 'react'
 
 const { Profile } = await import('../../fragment.js')
 
@@ -18,25 +19,31 @@ it('keeps entered profile fields on failure and sends trimmed values when retrie
   })
   const save = t.mock.fn(async () => false)
   const view = render(
-    <Profile
-      member={{
-        id: 'user',
-        profile: {
-          type: 'customer',
-          personalInformation: { firstName: 'First', lastName: 'Last' },
-          photo: null,
-          address: null,
-          contactInformation: null,
-        },
-      }}
-      actions={{
-        save,
-      }}
-    />
+    <IntlProvider
+      locale='ru'
+      defaultLocale='ru'
+      messages={{ 'cabinet.profile.firstName': 'Тестовое имя' }}
+    >
+      <Profile
+        member={{
+          id: 'user',
+          profile: {
+            type: 'customer',
+            personalInformation: { firstName: 'First', lastName: 'Last' },
+            photo: null,
+            address: null,
+            contactInformation: null,
+          },
+        }}
+        actions={{
+          save,
+        }}
+      />
+    </IntlProvider>
   )
   t.after(view.unmount)
   assert.equal(view.container.querySelector('input[type=file]'), null)
-  const name = view.getByRole('textbox', { name: 'Имя' })
+  const name = view.getByRole('textbox', { name: 'Тестовое имя' })
   const city = view.getByRole('textbox', { name: 'Ваш город' })
   const submit = view.getByRole('button', { name: 'Сохранить изменения' })
   fireEvent.change(name, { target: { value: '   ' } })
@@ -72,10 +79,15 @@ it('does not reuse unsaved fields when the authenticated member changes', async 
       photo: null,
     },
   })
-  const view = render(<SettingsPage member={member('First')} actions={actions} />)
+  const account = (id: string) => (
+    <IntlProvider locale='ru' defaultLocale='ru'>
+      <SettingsPage member={member(id)} actions={actions} />
+    </IntlProvider>
+  )
+  const view = render(account('First'))
   t.after(view.unmount)
   fireEvent.change(view.getByRole('textbox', { name: 'Имя' }), { target: { value: 'Unsaved' } })
-  view.rerender(<SettingsPage member={member('Second')} actions={actions} />)
+  view.rerender(account('Second'))
   assert.ok(!view.queryByDisplayValue('Unsaved'))
   assert.ok(view.getByDisplayValue('Second'))
 })

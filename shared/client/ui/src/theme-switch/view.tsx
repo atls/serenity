@@ -2,10 +2,19 @@
 
 import { useEffect } from 'react'
 import { useState }  from 'react'
+import { useIntl }   from 'react-intl'
+import React         from 'react'
 
+import { Button }    from '../button/view.js'
+import { Box }       from '../layout/index.js'
+import { primary }   from '../button/appearance.js'
+import { quiet }     from '../button/appearance.js'
+import { messages }  from './locales/messages.js'
+import { action }    from './styles.css.js'
 import { switcher }  from './styles.css.js'
 
 export function ThemeSwitch() {
+  const intl = useIntl()
   const [dark, setDark] = useState(false)
   useEffect(() => {
     const root = document.documentElement
@@ -30,10 +39,12 @@ export function ThemeSwitch() {
     setDark(value === 'dark')
   }
   return (
-    <div className={switcher} role='group' aria-label='Тема'>
-      <button
+    <Box className={switcher} role='group' aria-label={intl.formatMessage(messages.label)}>
+      <Button
+        shape={action}
         type='button'
-        aria-label='Лёд'
+        aria-label={intl.formatMessage(messages.light)}
+        appearance={dark ? quiet : primary}
         aria-pressed={!dark}
         onClick={() => {
           select('light')
@@ -51,10 +62,12 @@ export function ThemeSwitch() {
           <circle cx='12' cy='12' r='4' />
           <path d='M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3' />
         </svg>
-      </button>
-      <button
+      </Button>
+      <Button
+        shape={action}
         type='button'
-        aria-label='Глубина'
+        aria-label={intl.formatMessage(messages.dark)}
+        appearance={dark ? primary : quiet}
         aria-pressed={dark}
         onClick={() => {
           select('dark')
@@ -71,7 +84,7 @@ export function ThemeSwitch() {
         >
           <path d='M21 15A9.2 9.2 0 0 1 9 3a9.3 9.3 0 1 0 12 12Z' />
         </svg>
-      </button>
-    </div>
+      </Button>
+    </Box>
   )
 }

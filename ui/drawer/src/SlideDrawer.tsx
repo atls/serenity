@@ -9,6 +9,7 @@ import { motion }             from 'framer-motion'
 import { useEffect }          from 'react'
 import { useState }           from 'react'
 import { createPortal }       from 'react-dom'
+import { compose }            from 'styled-system'
 import { color }              from 'styled-system'
 import { layout }             from 'styled-system'
 import { position }           from 'styled-system'
@@ -39,8 +40,9 @@ const variants = {
 
 type DrawerStyleProps = LayoutProps & Omit<ColorProps, 'color' | 'opacity'> & PositionProps
 
+const containerStyles = compose(position, layout, color)
 const StyledContainer = styled(motion.div, {
-  shouldForwardProp: (prop) => prop !== 'overflowY',
+  shouldForwardProp: (key) => !containerStyles.propNames?.includes(key),
 })<DrawerStyleProps>(
   {
     backgroundColor: 'transparent',
@@ -53,9 +55,7 @@ const StyledContainer = styled(motion.div, {
       zIndex: 11,
     },
   },
-  position,
-  layout,
-  color
+  containerStyles
 )
 
 const defaultContainerProps: DrawerStyleProps = {

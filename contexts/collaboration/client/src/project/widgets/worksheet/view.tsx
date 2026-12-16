@@ -2,33 +2,28 @@ import type { IntlShape } from 'react-intl'
 
 import React              from 'react'
 
-import { Column }         from '@ui/layout'
-import { Layout }         from '@ui/layout'
-import { Text }           from '@ui/text'
+import { Grid }           from '@serenity/ui/layout'
+import { Text }           from '@serenity/ui/text'
+import { typography }     from '@ui/theme/tokens'
 
+import * as styles        from './styles.css.js'
 import { answers }        from './answers.js'
 
 export const Worksheet = ({ intl, value }: { intl: IntlShape; value?: string }) => {
   const rows = answers(value, (message) => intl.formatMessage(message))
   if (!rows.length) return null
   return (
-    <Column>
+    <Grid data-serenity-surface='' className={styles.list}>
       {rows.map(({ key, title, text }) => (
-        <Column key={key}>
-          <Layout>
-            <Text fontWeight='medium' color='stormdust' lineHeight='medium'>
-              {title}
-            </Text>
-          </Layout>
-          <Layout flexBasis='6px' />
-          <Layout>
-            <Text fontSize='regular' lineHeight='medium'>
-              {text}
-            </Text>
-          </Layout>
-          <Layout flexBasis={27} />
-        </Column>
+        <Grid key={key} className={styles.row}>
+          <Text className={styles.title} style={typography.label.md}>
+            {title}
+          </Text>
+          <Text className={styles.value} style={typography.body.md}>
+            {text}
+          </Text>
+        </Grid>
       ))}
-    </Column>
+    </Grid>
   )
 }

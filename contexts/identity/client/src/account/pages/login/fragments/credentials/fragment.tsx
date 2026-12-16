@@ -1,29 +1,33 @@
 import { FlowNode }      from '@atls/next-identity-integration'
 import { FlowSubmit }    from '@atls/next-identity-integration'
-import { FlowMessages }  from '@atls/next-identity-integration'
+import { useFlow }       from '@atls/next-identity-integration'
 import { useIntl }       from 'react-intl'
 import React             from 'react'
 
 import { Button }        from '@serenity/ui/button'
 import { Input }         from '@serenity/ui/input'
+import { Link }          from '@serenity/ui/link'
+import { Paragraph }     from '@serenity/ui/text'
 import { secondaryLink } from '@serenity/ui/button'
 
+import { AccessForm }    from '../../../../widgets/access/index.js'
+import { AccessHeading } from '../../../../widgets/access/index.js'
+import { notice }        from '../../../../widgets/access/index.js'
 import messages          from '../../locales/messages.js'
 
 export function LoginFragment({ back, registration }: { back: string; registration: string }) {
   const intl = useIntl()
+  const { flow } = useFlow()
+  const invalid = flow?.ui.messages?.some((message) => message.type === 'error')
   return (
     <>
-      <a href={back} aria-label='Назад'>
-        ←
-      </a>
-      <h1>{intl.formatMessage(messages.signin)}</h1>
+      <AccessHeading back={back}>{intl.formatMessage(messages.signin)}</AccessHeading>
       <FlowSubmit>
         {({ onSubmit, submitting }) => (
-          <form
-            onSubmit={(event) => {
-              event.preventDefault()
-              if (!submitting) onSubmit({ method: 'password' })
+          <AccessForm
+            pending={submitting}
+            onSubmit={() => {
+              onSubmit({ method: 'password' })
             }}
           >
             <FlowNode name='identifier'>
@@ -56,21 +60,19 @@ export function LoginFragment({ back, registration }: { back: string; registrati
                 />
               )}
             </FlowNode>
-            <FlowMessages>
-              {(notices) => (
-                <div role='alert'>
-                  {notices.some((notice) => notice.type === 'error') && 'Проверьте логин и пароль'}
-                </div>
-              )}
-            </FlowMessages>
-            <a href='/auth/recovery'>{intl.formatMessage(messages.restore)}</a>
+            {invalid && (
+              <Paragraph className={notice} role='alert'>
+                {intl.formatMessage(messages.invalid)}
+              </Paragraph>
+            )}
+            <Link href='/auth/recovery'>{intl.formatMessage(messages.restore)}</Link>
             <Button fullWidth disabled={submitting} type='submit'>
               {intl.formatMessage(messages.signin)}
             </Button>
-            <a className={secondaryLink} href={registration}>
+            <Link className={secondaryLink} href={registration}>
               {intl.formatMessage(messages.signup)}
-            </a>
-          </form>
+            </Link>
+          </AccessForm>
         )}
       </FlowSubmit>
     </>

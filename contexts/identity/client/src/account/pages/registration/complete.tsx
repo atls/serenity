@@ -2,8 +2,10 @@
 
 import { useIntl }       from 'react-intl'
 
+import { Link }          from '@serenity/ui/link'
 import { secondaryLink } from '@serenity/ui/button'
 
+import { AccessHeading } from '../../widgets/access/index.js'
 import messages          from './locales/confirmation.js'
 export function RegistrationCompletePage({
   siteUrl,
@@ -15,11 +17,11 @@ export function RegistrationCompletePage({
   const intl = useIntl()
   return (
     <>
-      <h1>{intl.formatMessage(messages.welcome)}</h1>
-      <a href={accountUrl} className={secondaryLink}>
+      <AccessHeading>{intl.formatMessage(messages.welcome)}</AccessHeading>
+      <Link href={accountUrl} className={secondaryLink}>
         {intl.formatMessage(messages.openProfile)}
-      </a>
-      <a href={siteUrl}>{intl.formatMessage(messages.backToMain)}</a>
+      </Link>
+      <Link href={siteUrl}>{intl.formatMessage(messages.backToMain)}</Link>
     </>
   )
 }

@@ -6,14 +6,14 @@ import type { ReactNode }             from 'react'
 
 import { ApolloProvider }             from '@apollo/client/react'
 import { UserProvider }               from '@atls/react-user'
-import { IntlProvider }               from 'react-intl'
 import { useMemo }                    from 'react'
 
+import { Main }                       from '@serenity/ui/layout'
 import { ChatProvider }               from '@ui/chat'
+import { DrawerProvider }             from '@ui/drawer'
 import { ThemeProvider }              from '@ui/theme'
 import { createClient }               from '@serenity/api/serenity/public/client'
 import Catalog                        from '@site/catalog-fragment'
-import Footer                         from '@site/footer-fragment'
 import Navigation                     from '@site/navigation-fragment'
 
 const SessionUserProvider = UserProvider as Provider<string | null>
@@ -23,30 +23,22 @@ interface StorefrontProps {
   user: string | null
   apolloState: NormalizedCacheObject
   apolloUrl: string
-  footer?: boolean
 }
 
-export function Storefront({
-  children,
-  user,
-  apolloState,
-  apolloUrl,
-  footer = true,
-}: StorefrontProps) {
+export function Storefront({ children, user, apolloState, apolloUrl }: StorefrontProps) {
   const client = useMemo(() => createClient({ apolloUrl, apolloState }), [apolloUrl, apolloState])
   return (
     <ApolloProvider client={client}>
       <SessionUserProvider value={user}>
-        <IntlProvider locale='ru' defaultLocale='ru'>
-          <ThemeProvider>
-            <ChatProvider>
+        <ThemeProvider>
+          <ChatProvider>
+            <DrawerProvider>
               <Navigation />
               <Catalog />
-              <main>{children}</main>
-              {footer && <Footer />}
-            </ChatProvider>
-          </ThemeProvider>
-        </IntlProvider>
+            </DrawerProvider>
+            <Main display='block'>{children}</Main>
+          </ChatProvider>
+        </ThemeProvider>
       </SessionUserProvider>
     </ApolloProvider>
   )

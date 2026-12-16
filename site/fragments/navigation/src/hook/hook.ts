@@ -1,8 +1,13 @@
-import type { NavigationProfile } from '../navigation.interfaces.js'
+import { useQuery }   from '@apollo/client/react'
 
-import { useQuery }               from '@apollo/client/react'
+import { MeDocument } from '@serenity/api/serenity/public'
 
-import { MeDocument }             from '@serenity/api/serenity/public'
+export interface NavigationProfile {
+  type?: string
+  name?: string
+  photo?: { url: string } | null
+  account?: { type: string } | null
+}
 
 export const useProfile = (): NavigationProfile => {
   const { data } = useQuery(MeDocument)

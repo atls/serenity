@@ -8,9 +8,14 @@ import { useIntl }          from 'react-intl'
 
 import { Button }           from '@serenity/ui/button'
 import { Input }            from '@serenity/ui/input'
+import { Paragraph }        from '@serenity/ui/text'
 
 import { RoleChoice }       from '../../../../features/role/index.js'
+import { AccessForm }       from '../../../../widgets/access/index.js'
+import { AccessHeading }    from '../../../../widgets/access/index.js'
+import { EmailField }       from '../../../../widgets/access/index.js'
 import { useRoleChoice }    from '../../../../features/role/index.js'
+import { notice }           from '../../../../widgets/access/index.js'
 import messages             from '../../locales/messages.js'
 
 export function RegistrationFragment() {
@@ -25,43 +30,20 @@ export function RegistrationFragment() {
   }, [flow, isValid])
   return (
     <>
-      <a href='/auth/login' aria-label='Назад'>
-        ←
-      </a>
-      <h1>{intl.formatMessage(messages.signup)}</h1>
-      <form
+      <AccessHeading back='/auth/login'>{intl.formatMessage(messages.signup)}</AccessHeading>
+      <AccessForm
         noValidate
-        onSubmit={(event) => {
-          event.preventDefault()
-          if (submitting || !role.validate() || !flow) return
-          const password = new FormData(event.currentTarget).get('password')
+        pending={submitting}
+        onSubmit={(form) => {
+          if (!role.validate() || !flow) return
+          const password = new FormData(form).get('password')
           const matches = Object.is(password, confirm)
           setMismatch(!matches)
           if (matches) onSubmit({ method: 'password' })
         }}
       >
         <RoleChoice {...role} />
-        <FlowNode name='traits.email'>
-          {({ attributes }, value, change) => (
-            <Input
-              {...attributes}
-              autoComplete='email'
-              type='email'
-              placeholder={intl.formatMessage(messages.email)}
-              value={value || ''}
-              onChange={(event) => {
-                change(event.currentTarget.value)
-              }}
-            />
-          )}
-        </FlowNode>
-        <FlowNodeMessages name='traits.email'>
-          {(notices) => (
-            <div role='alert'>
-              {notices.some((notice) => notice.type === 'error') && 'Проверьте адрес почты'}
-            </div>
-          )}
-        </FlowNodeMessages>
+        <EmailField name='traits.email' label={intl.formatMessage(messages.email)} />
         <FlowNode name='password'>
           {({ attributes }, value, change) => (
             <Input
@@ -78,11 +60,13 @@ export function RegistrationFragment() {
         </FlowNode>
         <FlowNodeMessages name='password'>
           {(notices) => (
-            <div role='alert'>
-              {notices.map((notice) => (
-                <p key={notice.id}>{notice.text}</p>
+            <>
+              {notices.map((message) => (
+                <Paragraph key={message.id} className={notice} role='alert'>
+                  {message.text}
+                </Paragraph>
               ))}
-            </div>
+            </>
           )}
         </FlowNodeMessages>
         <Input
@@ -94,11 +78,15 @@ export function RegistrationFragment() {
             setConfirm(event.currentTarget.value)
           }}
         />
-        {mismatch && <p role='alert'>{intl.formatMessage(messages.passwordsDoNotMatch)}</p>}
+        {mismatch && (
+          <Paragraph role='alert' className={notice}>
+            {intl.formatMessage(messages.passwordsDoNotMatch)}
+          </Paragraph>
+        )}
         <Button fullWidth type='submit' disabled={!flow || submitting}>
           {intl.formatMessage(messages.createAccount)}
         </Button>
-      </form>
+      </AccessForm>
     </>
   )
 }
