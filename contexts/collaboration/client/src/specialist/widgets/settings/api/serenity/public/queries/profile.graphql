@@ -1,0 +1,34 @@
+query CabinetSpecialist {
+  me {
+    id
+    member {
+      id
+      description
+      interaction {
+        formOfWork
+        name
+        numberOfEmployees
+      }
+      specialisation {
+        main {
+          id
+          name
+        }
+        additional {
+          id
+          name
+        }
+      }
+    }
+  }
+  categoryGroups {
+    rows {
+      id
+      name
+      children {
+        id
+        name
+      }
+    }
+  }
+}

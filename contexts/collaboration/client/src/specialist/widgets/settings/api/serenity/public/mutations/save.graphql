@@ -1,0 +1,13 @@
+mutation SaveCabinetSpecialist($input: UpdateSpecialistInput!) {
+  updateSpecialist(input: $input) {
+    result {
+      id
+    }
+    errors {
+      formOfWork
+      description
+      mainSpecialisation
+      additionalSpecialisation
+    }
+  }
+}

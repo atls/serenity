@@ -3,6 +3,7 @@ query CabinetProfile {
     id
     profile {
       type
+      website
       personalInformation {
         firstName
         lastName
