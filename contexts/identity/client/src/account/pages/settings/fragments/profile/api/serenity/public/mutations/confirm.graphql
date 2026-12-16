@@ -1,0 +1,7 @@
+mutation ConfirmCabinetPhoto($input: ConfirmUploadInput!) {
+  confirmUpload(input: $input) {
+    result {
+      id
+    }
+  }
+}

@@ -8,6 +8,7 @@ import { ProjectRepository }       from '@collaboration/persistence'
 import { ReplyRepository }         from '@collaboration/persistence'
 
 import { OrderAccess }             from '../../permissions/order-access.js'
+import { Images }                  from '../../permissions/ports/images.js'
 import { PermissionSynchronizer }  from '../../permissions/synchronize.js'
 import { ChooseSpecialistCommand } from '../commands/choose-specialist.js'
 import { UpdateProjectCommand }    from '../commands/update.js'
@@ -17,6 +18,7 @@ import { requireAccess }           from '../../permissions/order-access.js'
 export class ManageProjects {
   constructor(
     @Inject(PermissionSynchronizer) private readonly permissions: PermissionSynchronizer,
+    @Inject(Images) private readonly images: Images,
     @Inject(OrderAccess) private readonly access: OrderAccess,
     @Inject(ProjectRepository) private readonly projectRepository: ProjectRepository,
     @Inject(ReplyRepository) private readonly replyRepository: ReplyRepository
@@ -30,6 +32,8 @@ export class ManageProjects {
           (await this.access.project(command.customerId, project, 'edit'))
       )
 
+      if (command.photos.length)
+        requireAccess(await this.images.owns(command.customerId, command.photos))
       project.update(
         command.name,
         command.photos,

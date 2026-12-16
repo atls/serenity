@@ -1,0 +1,8 @@
+mutation CabinetPhotoUpload($input: CreateUploadInput!) {
+  createUpload(input: $input) {
+    result {
+      id
+      url
+    }
+  }
+}

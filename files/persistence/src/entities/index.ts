@@ -1,2 +1,2 @@
-export * from './Upload.js'
-export * from './File.js'
+export * from './file.js'
+export * from './upload.js'

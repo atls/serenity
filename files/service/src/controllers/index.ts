@@ -1,2 +1,2 @@
-export * from './FileQueriesController.js'
-export * from './UploadController.js'
+export { FilesController }   from './files.js'
+export { UploadsController } from './uploads.js'

@@ -6,7 +6,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./grpc-validation": "./src/grpc-validation.ts",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./invalid-grpc-fields": "./src/errors/invalid-grpc-fields.ts"
   },
   "main": "src/index.ts",
   "dependencies": {
@@ -15,8 +16,5 @@
     "class-validator": "0.15.1",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2"
-  },
-  "peerDependencies": {
-    "@nestjs/core": "*"
   }
 }

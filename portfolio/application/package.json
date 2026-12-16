@@ -5,16 +5,6 @@
   "type": "module",
   "main": "src/index.ts",
   "dependencies": {
-    "@mikro-orm/core": "7.2.13",
-    "@nestjs/common": "11.1.27",
-    "@nestjs/core": "11.1.27",
-    "@portfolio/domain": "workspace:0.0.0",
-    "@portfolio/persistence": "workspace:0.0.0",
-    "class-validator": "0.15.1",
-    "reflect-metadata": "0.2.2",
-    "rxjs": "7.8.2"
-  },
-  "devDependencies": {
-    "@nestjs/testing": "11.1.27"
+    "@portfolio/domain": "workspace:0.0.0"
   }
 }

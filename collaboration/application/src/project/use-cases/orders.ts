@@ -10,6 +10,7 @@ import { ReplyRepository }        from '@collaboration/persistence'
 import { ReviewRepository }       from '@collaboration/persistence'
 
 import { OrderAccess }            from '../../permissions/order-access.js'
+import { Images }                 from '../../permissions/ports/images.js'
 import { PermissionSynchronizer } from '../../permissions/synchronize.js'
 import { CompleteProjectCommand } from '../commands/complete.js'
 import { CreateProjectCommand }   from '../commands/create.js'
@@ -21,6 +22,7 @@ import { requireAccess }          from '../../permissions/order-access.js'
 export class CustomerOrders {
   constructor(
     @Inject(PermissionSynchronizer) private readonly permissions: PermissionSynchronizer,
+    @Inject(Images) private readonly images: Images,
     @Inject(OrderAccess) private readonly access: OrderAccess,
     @Inject(CustomerRepository) private readonly customerRepository: CustomerRepository,
     @Inject(ProjectRepository) private readonly projectRepository: ProjectRepository,
@@ -31,6 +33,8 @@ export class CustomerOrders {
 
   async createProject(command: CreateProjectCommand) {
     requireAccess(await this.access.role(command.customerId, 'customer'))
+    if (command.photos.length)
+      requireAccess(await this.images.owns(command.customerId, command.photos))
     const customer = await this.customerRepository.getById(command.customerId)
     const projectId = await this.numbers.generate()
 
@@ -61,6 +65,8 @@ export class CustomerOrders {
           (await this.access.project(command.customerId, project, 'edit'))
       )
       const customer = await this.customerRepository.getById(project.customerId)
+      if (project.photos.length)
+        requireAccess(await this.images.owns(command.customerId, project.photos))
       customer.publishProject(project)
       await this.customerRepository.save(customer)
       return project

@@ -17,8 +17,8 @@ const feedback = {
 
 export function Profile({ member, actions }: { member: Member; actions: ProfileActions }) {
   const { profile } = member
-  const { submit, status, pending, clear } = useProfile(actions)
-  const photo = profile?.photo?.url
+  const { picker, choose, preview, submit, status, pending, clear } = useProfile(actions)
+  const photo = preview || profile?.photo?.url
   return (
     <form onChange={clear} onSubmit={submit}>
       <fieldset disabled={pending} className={styles.card}>
@@ -84,6 +84,19 @@ export function Profile({ member, actions }: { member: Member; actions: ProfileA
           >
             {!photo && profile?.personalInformation.firstName.slice(0, 1)}
           </span>
+          <input
+            ref={picker}
+            type='file'
+            hidden
+            accept='image/png,image/jpeg,image/webp'
+            onChange={(event) => {
+              const selected = event.currentTarget.files?.[0]
+              if (selected) choose(selected)
+            }}
+          />
+          <Button type='button' onClick={() => picker.current?.click()}>
+            {photo ? 'Заменить фото' : 'Добавить фото'}
+          </Button>
         </div>
       </fieldset>
       <div className={styles.actions}>

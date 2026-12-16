@@ -1,2 +1,2 @@
-export * from './events/index.js'
-export * from './model/index.js'
+export *                              from './portfolio.js'
+export { PortfolioAccessDeniedError } from './errors/access-denied.js'

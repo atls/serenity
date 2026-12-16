@@ -1,1 +1,1 @@
-export * from './PortfolioEntityRepository.js'
+export * from './portfolio.js'
