@@ -1,0 +1,15 @@
+query CabinetOrders {
+  me {
+    id
+    projects {
+      id
+      name
+      status
+      description
+      budget
+      replies {
+        id
+      }
+    }
+  }
+}
