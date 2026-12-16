@@ -1,1 +1,2 @@
-export * from './UserQueriesService.js'
+export { UserQueriesService }     from './UserQueriesService.js'
+export { ProfileCommandsService } from './ProfileCommandsService.js'

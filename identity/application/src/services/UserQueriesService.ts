@@ -63,7 +63,7 @@ const mapEmail = (identity: IdentityRecord) => {
   return { address, verified }
 }
 
-const mapIdentity = (identity: IdentityRecord) => ({
+export const mapIdentity = (identity: IdentityRecord) => ({
   id: identity.id,
   email: mapEmail(identity),
   profile: mapProfile(identity),
