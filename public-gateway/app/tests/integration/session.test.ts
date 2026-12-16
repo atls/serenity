@@ -155,4 +155,56 @@ it('uses only a verified session for personal GraphQL operations', async (t) => 
       })
     }
   )
+  await t.test(
+    'limits profiles to public fields for direct, search and project reads without changing the owner profile',
+    async () => {
+      const fields =
+        'personalInformation {firstName lastName} address { formatted } contactInformation { phone { number } } website'
+      const selection = `id profile { ${fields} } portfolio {id name images { id url }} specialisation { main { id name } }`
+      const query = `{ specialists {rows{${selection}}} search { specialists(query:""){rows{${selection}}} } projects { rows {owner {profile {${fields}}}} } }`
+      const profile = {
+        personalInformation: { firstName: 'Demo', lastName: 'Viewer' },
+        address: null,
+        contactInformation: null,
+        website: null,
+      }
+      const specialists = {
+        rows: [
+          {
+            id: 'bob',
+            profile,
+            portfolio: [
+              {
+                id: 'one',
+                name: 'Kitchen',
+                images: [{ id: 'photo', url: 'https://example.test/work' }],
+              },
+            ],
+            specialisation: { main: [{ id: 'design', name: 'Design' }] },
+          },
+        ],
+      }
+      const expected = {
+        data: {
+          specialists,
+          search: { specialists },
+          projects: { rows: [{ owner: { profile } }] },
+        },
+      }
+      assert.deepEqual(await request(query), expected)
+      assert.deepEqual(await request(query, 'session=valid'), expected)
+      assert.deepEqual(await request(`{ me {profile {${fields}}}}`, 'session=valid'), {
+        data: {
+          me: {
+            profile: {
+              ...profile,
+              address: { formatted: 'private' },
+              contactInformation: { phone: { number: 'private' } },
+              website: 'https://example.test',
+            },
+          },
+        },
+      })
+    }
+  )
 })

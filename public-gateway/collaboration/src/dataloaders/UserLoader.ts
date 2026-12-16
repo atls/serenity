@@ -13,6 +13,20 @@ import { identity }         from '@protos/interfaces'
 
 import { orderResultByKey } from './orderResultByKey.js'
 
+function publicUser({ id, profile }: identity.User) {
+  return {
+    id,
+    profile: profile && {
+      type: profile.type,
+      photo: profile.photo,
+      personalInformation: {
+        firstName: profile.personalInformation?.firstName ?? '',
+        lastName: profile.personalInformation?.lastName ?? '',
+      },
+    },
+  }
+}
+
 @Injectable()
 export class UserLoader implements NestDataLoader, OnModuleInit {
   @Client(clientOptions)
@@ -28,7 +42,7 @@ export class UserLoader implements NestDataLoader, OnModuleInit {
     return firstValueFrom(
       this.identityService
         .getUsers({ filters: { id } })
-        .pipe(map((data) => orderResultByKey(id, data.rows)))
+        .pipe(map((data) => orderResultByKey(id, data.rows?.map(publicUser))))
     )
   }
 

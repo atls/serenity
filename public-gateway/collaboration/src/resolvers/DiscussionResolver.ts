@@ -21,16 +21,6 @@ export class DiscussionResolver {
   ) {
     if (!userId || (userId !== customerId && userId !== specialistId))
       throw new ForbiddenException()
-    const recipient = await userLoader.load(userId === customerId ? specialistId : customerId)
-    if (!recipient) return null
-    const { id, profile } = recipient
-    return {
-      id,
-      profile: profile && {
-        type: profile.type,
-        photo: profile.photo,
-        personalInformation: profile.personalInformation,
-      },
-    }
+    return (await userLoader.load(userId === customerId ? specialistId : customerId)) ?? null
   }
 }

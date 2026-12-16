@@ -74,6 +74,7 @@ it('reads requested identities in order and follows Kratos cursors for unfiltere
     ['first']
   )
   assert.deepEqual(first.rows[0].email, { address: 'ada.specialist@example.test', verified: true })
+  assert.deepEqual(first.rows[0].profile.personalInformation, { firstName: '', lastName: '' })
   assert.equal(first.pageInfo.hasNext, true)
   const second = await service.getUsers({ offset: 1 }, undefined, undefined)
   assert.deepEqual(second.rows[0].email, { address: 'customer@example.test', verified: false })

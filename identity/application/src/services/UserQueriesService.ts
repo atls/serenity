@@ -11,9 +11,6 @@ const readString = (value: unknown): string => (typeof value === 'string' ? valu
 
 const defaultPager = { offset: 0, take: 24 }
 
-const toCapitalized = (value: string) =>
-  value ? `${value.slice(0, 1).toUpperCase()}${value.slice(1).toLowerCase()}` : ''
-
 const role = (value: unknown) => (value === 'customer' || value === 'specialist' ? value : '')
 
 const profileRole = (profile: unknown, traits: unknown) => {
@@ -23,29 +20,23 @@ const profileRole = (profile: unknown, traits: unknown) => {
   return traits && typeof traits === 'object' && 'role' in traits ? role(traits.role) : ''
 }
 
-const resolvePersonalInformation = (profile: unknown, email: string) => {
-  const [localPart = 'user'] = email.split('@')
-  const [firstNameByEmail = 'User', lastNameByEmail = ''] = localPart
-    .split(/[._+-]+/)
-    .filter(Boolean)
-    .map(toCapitalized)
+const resolvePersonalInformation = (profile: unknown) => {
   const information = readField(profile, 'personalInformation')
-  const firstName = readString(readField(information, 'firstName')) || firstNameByEmail
-  const lastName = readString(readField(information, 'lastName')) || lastNameByEmail
-
-  return { firstName, lastName }
+  return {
+    firstName: readString(readField(information, 'firstName')),
+    lastName: readString(readField(information, 'lastName')),
+  }
 }
 
 const mapProfile = (identity: IdentityRecord) => {
   const profile = readField(readField(identity, 'metadata_public'), 'profile')
-  const email = readString(readField(identity.traits, 'email'))
   const photoId = readString(readField(readField(profile, 'photo'), 'id'))
   const contactInformation = readField(profile, 'contactInformation')
   const address = readField(profile, 'address')
   const website = readString(readField(profile, 'website'))
   return {
     type: profileRole(profile, identity.traits),
-    personalInformation: resolvePersonalInformation(profile, email),
+    personalInformation: resolvePersonalInformation(profile),
     ...(photoId ? { photo: { id: photoId } } : {}),
     ...(contactInformation ? { contactInformation } : {}),
     ...(address ? { address } : {}),

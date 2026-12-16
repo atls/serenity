@@ -3130,7 +3130,6 @@ __metadata:
     "@fragments/floors-worksheet": "workspace:*"
     "@fragments/home-building-worksheet": "workspace:*"
     "@fragments/project-short": "workspace:*"
-    "@fragments/reviews": "workspace:*"
     "@fragments/wallpapering-worksheet": "workspace:*"
     "@fragments/welding-worksheet": "workspace:*"
     "@serenity/api": "workspace:*"
@@ -3146,14 +3145,11 @@ __metadata:
     "@ui/chat": "workspace:*"
     "@ui/divider": "workspace:*"
     "@ui/drawer": "workspace:*"
-    "@ui/gallery": "workspace:*"
     "@ui/icons": "workspace:*"
     "@ui/image": "workspace:*"
     "@ui/input": "workspace:*"
     "@ui/layout": "workspace:*"
     "@ui/link": "workspace:*"
-    "@ui/rating": "workspace:*"
-    "@ui/read-more": "workspace:*"
     "@ui/relative-time": "workspace:*"
     "@ui/select": "workspace:*"
     "@ui/text": "workspace:*"
@@ -4433,7 +4429,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@fragments/reviews@workspace:*, @fragments/reviews@workspace:fragments/reviews":
+"@fragments/reviews@workspace:fragments/reviews":
   version: 0.0.0-use.local
   resolution: "@fragments/reviews@workspace:fragments/reviews"
   dependencies:
@@ -11074,7 +11070,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@ui/gallery@workspace:*, @ui/gallery@workspace:ui/gallery":
+"@ui/gallery@workspace:ui/gallery":
   version: 0.0.0-use.local
   resolution: "@ui/gallery@workspace:ui/gallery"
   dependencies:
@@ -11302,7 +11298,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@ui/rating@workspace:*, @ui/rating@workspace:ui/rating":
+"@ui/rating@workspace:ui/rating":
   version: 0.0.0-use.local
   resolution: "@ui/rating@workspace:ui/rating"
   dependencies:
@@ -11318,7 +11314,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@ui/read-more@workspace:*, @ui/read-more@workspace:ui/read-more":
+"@ui/read-more@workspace:ui/read-more":
   version: 0.0.0-use.local
   resolution: "@ui/read-more@workspace:ui/read-more"
   dependencies:
