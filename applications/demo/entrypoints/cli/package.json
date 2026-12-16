@@ -1,0 +1,14 @@
+{
+  "name": "@serenity/demo",
+  "private": true,
+  "license": "BSD-3-Clause",
+  "type": "module",
+  "dependencies": {
+    "@graphql-typed-document-node/core": "3.2.0",
+    "@serenity/api": "workspace:*",
+    "graphql": "16.14.2"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4"
+  }
+}

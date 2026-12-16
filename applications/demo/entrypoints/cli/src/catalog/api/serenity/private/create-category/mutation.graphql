@@ -1,0 +1,12 @@
+mutation DemoCreateCategory($input: CreateCategoryInput!) {
+  createCategory(input: $input) {
+    errors {
+      name
+      groupId
+    }
+    result {
+      id
+      name
+    }
+  }
+}

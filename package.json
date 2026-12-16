@@ -2,6 +2,7 @@
   "private": true,
   "type": "module",
   "workspaces": [
+    "applications/demo/entrypoints/cli",
     "catalog/**/*",
     "collaboration/**/*",
     "files/**/*",
@@ -27,6 +28,7 @@
     "codegen": "yarn codegen:public && yarn codegen:private",
     "codegen:private": "yarn workspace @serenity/api generate:private",
     "codegen:public": "yarn workspace @serenity/api generate:public",
+    "demo:catalog": "yarn node --loader @atls/raijin/typescript-loader applications/demo/entrypoints/cli/src/index.ts",
     "schema:private": "yarn node --loader @atls/raijin/typescript-loader --test-update-snapshots private-gateway/app/tests/integration/schema.test.ts",
     "schema:public": "yarn node --loader @atls/raijin/typescript-loader --test-update-snapshots public-gateway/app/tests/integration/schema.test.ts"
   },

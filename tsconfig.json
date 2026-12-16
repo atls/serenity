@@ -1,5 +1,6 @@
 {
   "include": [
+    "applications/demo/entrypoints/cli/src/**/*",
     "lint-staged.config.ts",
     "catalog/**/*",
     "collaboration/**/*",

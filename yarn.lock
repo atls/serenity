@@ -9219,6 +9219,17 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@serenity/demo@workspace:applications/demo/entrypoints/cli":
+  version: 0.0.0-use.local
+  resolution: "@serenity/demo@workspace:applications/demo/entrypoints/cli"
+  dependencies:
+    "@graphql-typed-document-node/core": "npm:3.2.0"
+    "@serenity/api": "workspace:*"
+    "@types/node": "npm:24.19.4"
+    graphql: "npm:16.14.2"
+  languageName: unknown
+  linkType: soft
+
 "@serenity/error-reporting@workspace:*, @serenity/error-reporting@workspace:backend/error-reporting":
   version: 0.0.0-use.local
   resolution: "@serenity/error-reporting@workspace:backend/error-reporting"
