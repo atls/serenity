@@ -1,4 +1,6 @@
 import type { Relation }             from './relations.js'
+import type { marketplaceRole }      from './relations.js'
+import type { projectOwner }         from './relations.js'
 
 import { Injectable }                from '@nestjs/common'
 
@@ -56,6 +58,14 @@ export class KetoRelations {
     }
   }
 
+  async ensure(tuple: ReturnType<typeof marketplaceRole | typeof projectOwner>) {
+    if (!this.configured) throw new KetoWriteError()
+    if (await this.allows(tuple.namespace, tuple.object, tuple.relation, tuple.subject_id)) return
+    await this.patch([{ action: 'insert', relation_tuple: tuple }])
+    if (!(await this.allows(tuple.namespace, tuple.object, tuple.relation, tuple.subject_id)))
+      throw new UnconfirmedRelationsError()
+  }
+
   async synchronize(relations: Array<Relation>) {
     const expected = index(relations)
     const actual = await this.list()
@@ -68,6 +78,17 @@ export class KetoRelations {
     }
     if (operations.length === 0) return
 
+    await this.patch(operations)
+    const confirmed = await this.list()
+    if (
+      confirmed.size !== expected.size ||
+      Array.from(expected.keys()).some((id) => !confirmed.has(id))
+    ) {
+      throw new UnconfirmedRelationsError()
+    }
+  }
+
+  private async patch(operations: Array<{ action: string; relation_tuple: Relation }>) {
     const response = await fetch(new URL('/admin/relation-tuples', this.writeUrl), {
       method: 'PATCH',
       headers: { 'content-type': 'application/json' },
@@ -76,13 +97,6 @@ export class KetoRelations {
       body: JSON.stringify(operations),
     })
     if (!response.ok) throw new KetoWriteError()
-    const confirmed = await this.list()
-    if (
-      confirmed.size !== expected.size ||
-      Array.from(expected.keys()).some((id) => !confirmed.has(id))
-    ) {
-      throw new UnconfirmedRelationsError()
-    }
   }
 
   private async list() {

@@ -124,8 +124,30 @@ it('creates a project and a linked specialist reply with its discussion', async 
         })
         .overrideProvider(KetoRelations)
         .useValue({
-          configured: false,
-          allows: async () => !unavailable,
+          configured: true,
+          allows: async (namespace: string, object: string, relation: string, subject: string) =>
+            !unavailable &&
+            (namespace !== 'Marketplace' ||
+              snapshot.some(
+                (row) =>
+                  row.namespace === 'Marketplace' &&
+                  row.object === object &&
+                  row.subject_id === subject &&
+                  row.relation === (relation === 'createProject' ? 'customers' : 'specialists')
+              )) &&
+            (namespace !== 'Project' ||
+              relation !== 'edit' ||
+              snapshot.some(
+                (row) =>
+                  row.namespace === 'Project' &&
+                  row.object === object &&
+                  row.relation === 'owner' &&
+                  row.subject_id === subject
+              )),
+          ensure: async (owner: Relation) => {
+            if (unavailable || fail) throw new Error('Unavailable')
+            snapshot.push(owner)
+          },
           synchronize: async (relations: Array<Relation>) => {
             if (fail) throw new Error('Unavailable')
             if (duringWrite) {
@@ -154,6 +176,8 @@ it('creates a project and a linked specialist reply with its discussion', async 
     const app = await createApp()
     const replica = await createApp()
     try {
+      t.mock.method(app.get(PermissionSynchronizer), 'onApplicationBootstrap', () => undefined)
+      t.mock.method(replica.get(PermissionSynchronizer), 'onApplicationBootstrap', () => undefined)
       await Promise.all([app.init(), replica.init()])
       const { stdout } = await run(join(bindir, 'psql'), [
         '-XAt',
@@ -179,6 +203,11 @@ it('creates a project and a linked specialist reply with its discussion', async 
       const specialist = app.get(SpecialistService)
       const profiles = replica.get(SpecialistQueriesService)
       await assert.rejects(specialist.update({ ...settings, id: customerId }))
+      assert.deepEqual(snapshot, [])
+      fail = true
+      await assert.rejects(specialist.update(settings), /Permission denied/)
+      assert.deepEqual(snapshot, [])
+      fail = false
       await assert.rejects(specialist.update({ ...settings, mainSpecialisation: [randomUUID()] }))
       await assert.rejects(
         specialist.update({ ...settings, additionalSpecialisation: [randomUUID()] })
@@ -234,7 +263,24 @@ it('creates a project and a linked specialist reply with its discussion', async 
       const drafts = { customerId: [customerId] }
       assert.deepEqual((await queries.findAll(undefined, drafts)).rows, [])
       assert.deepEqual((await queries.findAll(undefined, drafts, otherCustomer)).rows, [])
-      assert.equal((await queries.findAll(undefined, drafts, customerId)).rows.length, 1)
+      await t.test(
+        'opens a saved draft for its owner on the first read without the scheduled refresh',
+        async () => {
+          const result = await replica
+            .get(ProjectQueriesService)
+            .findAll(undefined, drafts, customerId)
+          assert.deepEqual(
+            result.rows.map((row) => row.id),
+            [project.id]
+          )
+          unavailable = true
+          try {
+            assert.deepEqual((await queries.findAll(undefined, drafts, customerId)).rows, [])
+          } finally {
+            unavailable = false
+          }
+        }
+      )
       const edit = {
         id: project.id,
         customerId,
@@ -578,6 +624,34 @@ it('creates a project and a linked specialist reply with its discussion', async 
             publications.filter((id) => id === recovery.id),
             [recovery.id]
           )
+        }
+      )
+      await t.test(
+        'retains the saved draft but denies it until a failed owner write is reconciled',
+        async () => {
+          fail = true
+          const savedDraft = await publisher.createProject(
+            Object.assign(new CreateProjectCommand(), {
+              customerId,
+              name: 'Retained draft',
+              categoryId: main,
+              photos: [],
+              address: 'Street',
+              beginningOfWork: BeginningOfWork.soon,
+              budget: 20,
+              legalEntitiesOnly: false,
+              worksheet: '{}',
+            })
+          )
+          const own = { ...drafts, id: [savedDraft.id] }
+          assert.deepEqual((await queries.findAll(undefined, own, customerId)).rows, [])
+          fail = false
+          await second.refresh()
+          assert.equal(
+            (await queries.findAll(undefined, own, customerId)).rows[0].id,
+            savedDraft.id
+          )
+          assert.deepEqual((await queries.findAll(undefined, own, otherCustomer)).rows, [])
         }
       )
     } finally {

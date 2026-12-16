@@ -1,13 +1,14 @@
-import type { Role }         from './relations.js'
+import type { Role }              from './relations.js'
 
-import { Inject }            from '@nestjs/common'
-import { Injectable }        from '@nestjs/common'
+import { Inject }                 from '@nestjs/common'
+import { Injectable }             from '@nestjs/common'
 
-import { AccessDeniedError } from './errors/access-denied.error.js'
-import { KetoRelations }     from './keto-relations.js'
-import { ProfileRoles }      from './profile-roles.js'
-import { marketplace }       from './relations.js'
-import { prefix }            from './relations.js'
+import { AccessDeniedError }      from './errors/access-denied.error.js'
+import { KetoRelations }          from './keto-relations.js'
+import { PermissionSynchronizer } from './permission-synchronizer.js'
+import { ProfileRoles }           from './profile-roles.js'
+import { marketplace }            from './relations.js'
+import { prefix }                 from './relations.js'
 
 interface Participants {
   customerId: string
@@ -17,6 +18,7 @@ interface Participants {
 @Injectable()
 export class OrderAccess {
   constructor(
+    @Inject(PermissionSynchronizer) private readonly permissions: PermissionSynchronizer,
     @Inject(ProfileRoles) private readonly profiles: ProfileRoles,
     @Inject(KetoRelations) private readonly keto: KetoRelations
   ) {}
@@ -25,12 +27,10 @@ export class OrderAccess {
     if (!user) return false
     const roles = await this.profiles.read([user])
     if (roles.get(user) !== expected) return false
-    return this.keto.allows(
-      'Marketplace',
-      marketplace,
-      expected === 'customer' ? 'createProject' : 'offerService',
-      user
-    )
+    const permission = expected === 'customer' ? 'createProject' : 'offerService'
+    if (await this.keto.allows('Marketplace', marketplace, permission, user)) return true
+    if (!(await this.permissions.ensureRole(user, expected))) return false
+    return this.keto.allows('Marketplace', marketplace, permission, user)
   }
 
   async project(

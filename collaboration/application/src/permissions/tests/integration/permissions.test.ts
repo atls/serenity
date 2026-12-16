@@ -1,6 +1,9 @@
-import assert         from 'node:assert/strict'
-import { randomUUID } from 'node:crypto'
-import { it }         from 'node:test'
+import assert            from 'node:assert/strict'
+import { randomUUID }    from 'node:crypto'
+import { it }            from 'node:test'
+
+import { KetoRelations } from '../../keto-relations.js'
+import { projectOwner }  from '../../relations.js'
 
 const read = process.env.KETO_TEST_READ_URL
 const write = process.env.KETO_TEST_WRITE_URL
@@ -82,6 +85,16 @@ it(
       })
       assert.ok(result.ok, `Keto ${action}: ${result.status}`)
     }
+    const previous = process.env
+    process.env = { ...previous, KETO_READ_URL: read, KETO_WRITE_URL: write }
+    const client = new KetoRelations()
+    process.env = previous
+    const owner = projectOwner({ id, customerId: `${id}buyer` })
+    await client.ensure(owner)
+    t.after(async () => apply('delete', [owner]))
+    await client.ensure(owner)
+    assert.equal(await client.allows('Project', owner.object, 'edit', owner.subject_id), true)
+    assert.equal(await client.allows('Project', owner.object, 'edit', `${id}other`), false)
     await apply('insert', relations)
     t.after(async () => apply('delete', relations))
     await Promise.all([

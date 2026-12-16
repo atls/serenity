@@ -15,6 +15,7 @@ import { CompleteProjectCommand }   from '../commands/index.js'
 import { CreateProjectCommand }     from '../commands/index.js'
 import { PublishProjectCommand }    from '../commands/index.js'
 import { OrderAccess }              from '../permissions/order-access.js'
+import { PermissionSynchronizer }   from '../permissions/permission-synchronizer.js'
 import { CategoryLookup }           from './CategoryLookup.js'
 import { ProjectIdService }         from './ProjectIdService.js'
 import { requireAccess }            from '../permissions/order-access.js'
@@ -25,6 +26,7 @@ export class CustomerService {
   constructor(
     @Inject(CategoryLookup) private readonly categories: CategoryLookup,
     @Inject(ImageOwnership) private readonly images: ImageOwnership,
+    @Inject(PermissionSynchronizer) private readonly permissions: PermissionSynchronizer,
     @Inject(OrderAccess) private readonly access: OrderAccess,
     @Inject(CustomerEntityRepository) private readonly customerRepository: CustomerEntityRepository,
     @Inject(ProjectEntityRepository) private readonly projectRepository: ProjectEntityRepository,
@@ -57,6 +59,7 @@ export class CustomerService {
     )
 
     await this.projectRepository.save(project)
+    await this.permissions.draftCreated(project.id)
 
     return project
   }

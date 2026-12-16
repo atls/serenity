@@ -1,5 +1,8 @@
+import type { EntityManager }          from '@mikro-orm/core'
 import type { OnApplicationBootstrap } from '@nestjs/common'
 import type { OnModuleDestroy }        from '@nestjs/common'
+
+import type { Role }                   from './relations.js'
 
 import { IsolationLevel }              from '@mikro-orm/core'
 import { MikroORM }                    from '@mikro-orm/core'
@@ -7,6 +10,7 @@ import { Inject }                      from '@nestjs/common'
 import { Injectable }                  from '@nestjs/common'
 import { Logger }                      from '@nestjs/common'
 
+import { ProjectStatus }               from '@collaboration/domain'
 import { Chat }                        from '@collaboration/persistence'
 import { Discussion }                  from '@collaboration/persistence'
 import { Project }                     from '@collaboration/persistence'
@@ -14,6 +18,8 @@ import { Reply }                       from '@collaboration/persistence'
 
 import { KetoRelations }               from './keto-relations.js'
 import { ProfileRoles }                from './profile-roles.js'
+import { marketplaceRole }             from './relations.js'
+import { projectOwner }                from './relations.js'
 import { orderRelations }              from './relations.js'
 
 @Injectable()
@@ -40,6 +46,30 @@ export class PermissionSynchronizer implements OnApplicationBootstrap, OnModuleD
     this.stopped = true
     clearTimeout(this.timer)
     await this.active
+  }
+
+  async ensureRole(user: string, expected: Role) {
+    return this.confirm(async () => {
+      const roles = await this.profiles.read([user])
+      if (roles.get(user) !== expected) return false
+      await this.keto.ensure(marketplaceRole(user, expected))
+      return true
+    })
+  }
+
+  async draftCreated(id: string) {
+    await this.confirm(async (em) => {
+      const draft = await em.findOne(
+        Project,
+        { id, status: ProjectStatus.draft },
+        { fields: ['id', 'customerId'] }
+      )
+      if (!draft) return false
+      const roles = await this.profiles.read([draft.customerId])
+      if (roles.get(draft.customerId) !== 'customer') return false
+      await this.keto.ensure(projectOwner(draft))
+      return true
+    })
   }
 
   async refresh() {
@@ -92,6 +122,34 @@ export class PermissionSynchronizer implements OnApplicationBootstrap, OnModuleD
       },
       { isolationLevel: IsolationLevel.REPEATABLE_READ }
     )
+  }
+
+  private async confirm(apply: (em: EntityManager) => Promise<boolean>) {
+    if (!this.keto.configured) return false
+    try {
+      return await this.orm.em.fork().transactional(
+        async (em) => {
+          const connection = em.getConnection()
+          await connection.execute(
+            "set local lock_timeout = '3s'",
+            [],
+            'run',
+            em.getTransactionContext()
+          )
+          await connection.execute(
+            "select pg_advisory_xact_lock(hashtext('serenity:permissions'))",
+            [],
+            'get',
+            em.getTransactionContext()
+          )
+          return apply(em)
+        },
+        { isolationLevel: IsolationLevel.READ_COMMITTED }
+      )
+    } catch {
+      this.logger.warn('Permission update pending reconciliation')
+      return false
+    }
   }
 
   private schedule(delay: number) {

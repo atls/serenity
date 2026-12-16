@@ -19,6 +19,22 @@ export interface Relation {
 export const prefix = 'serenity:'
 export const marketplace = `${prefix}platform`
 
+export const marketplaceRole = (id: string, role: Role) =>
+  ({
+    namespace: 'Marketplace',
+    object: marketplace,
+    relation: role === 'customer' ? 'customers' : 'specialists',
+    subject_id: id,
+  }) satisfies Relation
+
+export const projectOwner = (project: Pick<Project, 'customerId' | 'id'>) =>
+  ({
+    namespace: 'Project',
+    object: prefix + project.id,
+    relation: 'owner',
+    subject_id: project.customerId,
+  }) satisfies Relation
+
 export const orderRelations = (
   roles: ReadonlyMap<string, Role>,
   projects: Array<Pick<Project, 'customerId' | 'id' | 'selectedReplyId' | 'status'>>,
@@ -34,17 +50,10 @@ export const orderRelations = (
   )
   const threads = new Map(discussions.map((discussion) => [discussion.id, discussion]))
 
-  for (const [id, role] of roles) {
-    tuples.push({
-      namespace: 'Marketplace',
-      object: marketplace,
-      relation: role === 'customer' ? 'customers' : 'specialists',
-      subject_id: id,
-    })
-  }
+  for (const [id, role] of roles) tuples.push(marketplaceRole(id, role))
   for (const project of owners.values()) {
     const object = prefix + project.id
-    tuples.push({ namespace: 'Project', object, relation: 'owner', subject_id: project.customerId })
+    tuples.push(projectOwner(project))
     if (project.status === ProjectStatus.published) {
       tuples.push({
         namespace: 'Project',

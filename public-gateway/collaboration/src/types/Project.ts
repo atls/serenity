@@ -55,16 +55,6 @@ export class Project {
   @Field()
   replyCount: number
 
-  publishedAt?: Date
-
   @Field(() => Date, { nullable: true })
-  get publicationDate(): Date | undefined {
-    return this.publishedAt
-  }
-
-  set publicationDate(value) {
-    if (value) {
-      this.publishedAt = new Date(value)
-    }
-  }
+  publicationDate?: Date
 }
