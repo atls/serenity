@@ -1,0 +1,7 @@
+mutation EditCabinetWork($input: UpdatePortfolioInput!) {
+  updatePortfolio(input: $input) {
+    result {
+      id
+    }
+  }
+}

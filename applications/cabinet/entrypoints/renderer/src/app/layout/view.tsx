@@ -15,11 +15,13 @@ export function CabinetLayout({
   member,
   links: nav,
   editor,
+  portfolio,
 }: {
   children: ReactNode
   member: Member
   links: ReturnType<typeof links>
   editor?: 'create' | 'edit'
+  portfolio?: boolean
 }) {
   const { firstName, lastName } = member.profile?.personalInformation ?? {}
   const photo = member.profile?.photo?.url
@@ -53,8 +55,10 @@ export function CabinetLayout({
         </a>
       </header>
       <main className={styles.container}>
-        <h1 className={styles.heading}>{editor ? editorTitles[editor] : 'Настройки'}</h1>
-        {editor ? (
+        {!portfolio && (
+          <h1 className={styles.heading}>{editor ? editorTitles[editor] : 'Настройки'}</h1>
+        )}
+        {editor || portfolio ? (
           children
         ) : (
           <div className={styles.grid}>
@@ -72,6 +76,7 @@ export function CabinetLayout({
                 </div>
               </div>
               <nav className={styles.menu} aria-label='Кабинет'>
+                {member.profile?.type === 'specialist' && <a href='/portfolio'>Портфолио</a>}
                 <a aria-current='page' href='/settings'>
                   Настройки
                 </a>

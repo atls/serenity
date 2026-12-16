@@ -144,41 +144,9 @@ export const aside = style({
 globalStyle(`${editor} p`, { fontSize: 14, lineHeight: '22px', color: color.text.body, margin: 0 })
 globalStyle(`${editor} [role=alert]`, { color: color.text.error })
 globalStyle(`${editor} [role=status]`, { color: color.text.success })
-export const photos = style({ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center' })
-export const thumbnail = style({
-  padding: 0,
-  background: color.surface.panel,
-  border: 0,
-  position: 'relative',
-  display: 'flex',
-  borderRadius: 6,
-  overflow: 'hidden',
-})
-globalStyle(`${thumbnail} img`, { objectFit: 'cover' })
-globalStyle(`${thumbnail} span`, {
-  position: 'absolute',
-  top: 2,
-  right: 2,
-  background: color.surface.base,
-  color: color.text.title,
-  borderRadius: 20,
-  width: 22,
-  height: 22,
-})
-export const picker = style({
-  position: 'relative',
-  cursor: 'pointer',
-  fontSize: 14,
+export const attachments = style({})
+globalStyle(`${attachments} label`, {
   fontFamily: fonts.primary,
-  color: color.text.action,
-  padding: '12px 8px 12px 24px',
+  paddingLeft: 24,
   background: 'var(--draft-attachment) left center no-repeat',
-  ':focus-within': { outline: `2px solid ${color.border.active}` },
-})
-globalStyle(`${picker} input`, {
-  opacity: 0,
-  inset: 0,
-  position: 'absolute',
-  width: '100%',
-  cursor: 'pointer',
 })

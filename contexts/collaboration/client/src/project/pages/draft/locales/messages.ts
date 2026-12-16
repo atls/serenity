@@ -48,7 +48,6 @@ export const messages = {
     defaultMessage: 'Хочу получать предложения только от юридических лиц и ИП',
   },
   profile: { id: 'cabinet.draft.profile', defaultMessage: 'Изменить данные профиля' },
-  remove: { id: 'cabinet.draft.remove', defaultMessage: 'Убрать фото {index}' },
   choose: { id: 'cabinet.draft.choose', defaultMessage: 'Выбрать' },
   readOnly: {
     id: 'cabinet.draft.readOnly',

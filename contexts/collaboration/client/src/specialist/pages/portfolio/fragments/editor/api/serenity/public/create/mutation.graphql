@@ -1,0 +1,7 @@
+mutation AddCabinetWork($input: CreatePortfolioInput!) {
+  createPortfolio(input: $input) {
+    result {
+      id
+    }
+  }
+}

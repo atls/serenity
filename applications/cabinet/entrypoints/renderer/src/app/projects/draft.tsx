@@ -4,11 +4,11 @@ import { DraftPage }             from '@collaboration/client/project/draft'
 import { DraftServicesDocument } from '@serenity/api/serenity/public'
 
 import { CabinetLayout }         from '../layout/view.js'
+import { confirm }               from '../images.js'
+import { upload }                from '../images.js'
 import { session }               from '../session.js'
 import { links }                 from '../session.js'
 import { save }                  from './actions.js'
-import { confirm }               from './actions.js'
-import { upload }                from './actions.js'
 import { ownedDraft }            from './owned-draft.js'
 
 export async function Editor({ id }: { id?: string }) {
@@ -33,8 +33,8 @@ export async function Editor({ id }: { id?: string }) {
           phone: member.profile.contactInformation?.phone?.number ?? '',
         }}
         actions={{
-          upload: upload.bind(null, member.id),
-          confirm: confirm.bind(null, member.id),
+          upload: upload.bind(null, member.id, 'customer'),
+          confirm: confirm.bind(null, member.id, 'customer'),
           save: save.bind(null, member.id, id ?? null),
         }}
       />
