@@ -3,68 +3,75 @@ import type { IntlShape }           from 'react-intl'
 
 import React                        from 'react'
 
-import { Search }                   from '@serenity/ui/search'
-import { Box }                      from '@ui/layout'
-import { Column }                   from '@ui/layout'
-import { Layout }                   from '@ui/layout'
-import { Text }                     from '@ui/text'
-import ProjectShort                 from '@fragments/project-short'
+import * as styles                  from './styles.css.js'
 
-import messages                     from '../../locales/results.js'
-
-export const Projects = ({
-  intl,
-  projects = [],
-  searchDefaultValue = '',
-  onSearch,
-}: {
+interface Props {
   intl: IntlShape
-  projects?: SearchProjectsQuery['search']['projects']['rows']
-  searchDefaultValue?: string
-  onSearch?: (value: string) => void
-}) => (
-  <Column>
-    <Layout flexBasis={48} alignItems='baseline'>
-      <Text fontSize='massive' fontWeight='semiBold'>
-        {intl.formatMessage(messages.orders)}
-      </Text>
-      <Layout flexBasis={32} />
-      <Text fontSize='huge' color='silver' fontWeight='medium'>
-        {projects.length}
-      </Text>
-    </Layout>
-    <Layout flexBasis={20} />
-    <Layout>
-      <Search
-        placeholder={intl.formatMessage(messages.search)}
-        defaultValue={searchDefaultValue}
-        onSearch={onSearch}
-      />
-    </Layout>
-    <Layout flexBasis={7} />
-    <Layout>
-      <Column>
-        {projects.map((project) => (
-          <Box
-            key={project.id}
-            my='7px'
-            pt={13}
-            pb={17}
-            px={[16, 25]}
-            width='100%'
-            border='black'
-            borderRadius='extra'
-          >
-            <ProjectShort
-              intl={intl}
-              {...project}
-              description={project.description ?? undefined}
-              publicationDate={project.publicationDate ?? undefined}
-            />
-          </Box>
-        ))}
-      </Column>
-    </Layout>
-    <Layout flexBasis={[40, 60, 80]} />
-  </Column>
-)
+  projects: SearchProjectsQuery['search']['projects']['rows']
+}
+export function Projects({ intl, projects }: Props) {
+  return (
+    <ul className={styles.list}>
+      {projects.map((project) => (
+        <li key={project.id} className={styles.card}>
+          <header className={styles.header}>
+            <h2 className={styles.title}>
+              <a className={styles.link} href={`/projects/${encodeURIComponent(project.id)}`}>
+                {project.name}
+              </a>
+            </h2>
+            <span className={styles.budget}>
+              {intl.formatNumber(project.budget, {
+                style: 'currency',
+                currency: 'RUB',
+                minimumFractionDigits: 0,
+              })}
+            </span>
+          </header>
+          {project.description && <p className={styles.description}>{project.description}</p>}
+          <footer className={styles.details}>
+            <span className={styles.category}>{project.category.name}</span>
+            {project.legalEntitiesOnly && (
+              <span>
+                {intl.formatMessage({
+                  id: 'projects.companyOnly',
+                  defaultMessage: 'Только для юридических лиц',
+                })}
+              </span>
+            )}
+            {project.publicationDate && (
+              <time dateTime={project.publicationDate}>
+                {intl.formatDate(project.publicationDate, {
+                  day: 'numeric',
+                  month: 'short',
+                  year: 'numeric',
+                  timeZone: 'UTC',
+                })}
+              </time>
+            )}
+            <span>
+              {intl.formatMessage(
+                {
+                  id: 'projects.replies',
+                  defaultMessage:
+                    '{count, plural, one {# отклик} few {# отклика} many {# откликов} other {# отклика}}',
+                },
+                { count: project.replyCount }
+              )}
+            </span>
+            <span>
+              {intl.formatMessage(
+                {
+                  id: 'projects.views',
+                  defaultMessage:
+                    '{count, plural, one {# просмотр} few {# просмотра} many {# просмотров} other {# просмотра}}',
+                },
+                { count: project.views }
+              )}
+            </span>
+          </footer>
+        </li>
+      ))}
+    </ul>
+  )
+}

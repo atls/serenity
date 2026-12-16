@@ -13,7 +13,6 @@ export function Filters({ active, onSelect }: { active: string; onSelect: (id: s
       title={intl.formatMessage(messages.filterTitle)}
       activeCategory={active}
       selectCategory={onSelect}
-      check
     />
   )
 }

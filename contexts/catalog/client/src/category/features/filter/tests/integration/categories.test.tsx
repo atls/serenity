@@ -1,4 +1,5 @@
 import '@testing/fragment-dom'
+import '@testing/fragment-dom/hyperion'
 
 import assert             from 'node:assert/strict'
 import { it }             from 'node:test'
@@ -10,8 +11,9 @@ import React              from 'react'
 
 import { ThemeProvider }  from '@ui/theme'
 
-import { CategoryFilter } from '../../index.js'
 import { query }          from '../../api/useCategoryGroups.js'
+
+const { CategoryFilter } = await import('../../index.js')
 
 it('reports the selected category id after loading the group', async (t) => {
   const selectCategory = t.mock.fn()

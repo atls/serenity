@@ -3025,8 +3025,6 @@ __metadata:
     "@testing/fragment-dom": "workspace:*"
     "@types/react": "npm:19.3.3"
     "@types/react-dom": "npm:19.3.0"
-    "@ui/accordion": "workspace:*"
-    "@ui/icons": "workspace:*"
     "@ui/layout": "workspace:*"
     "@ui/text": "workspace:*"
     "@ui/theme": "npm:0.0.5"
@@ -11070,7 +11068,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ui/accordion@workspace:*, @ui/accordion@workspace:ui/accordion":
+"@ui/accordion@workspace:ui/accordion":
   version: 0.0.0-use.local
   resolution: "@ui/accordion@workspace:ui/accordion"
   dependencies:

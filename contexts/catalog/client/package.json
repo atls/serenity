@@ -9,8 +9,6 @@
   },
   "dependencies": {
     "@serenity/ui": "workspace:*",
-    "@ui/accordion": "workspace:*",
-    "@ui/icons": "workspace:*",
     "@ui/layout": "workspace:*",
     "@ui/text": "workspace:*",
     "graphql": "16.14.2",
