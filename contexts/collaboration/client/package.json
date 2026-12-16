@@ -4,6 +4,7 @@
   "license": "BSD-3-Clause",
   "type": "module",
   "exports": {
+    "./project/my-replies": "./src/project/pages/my-replies/index.ts",
     "./project/orders": "./src/project/pages/orders/index.ts",
     "./project/draft": "./src/project/pages/draft/index.ts",
     "./project/detail": "./src/project/pages/detail/index.ts",

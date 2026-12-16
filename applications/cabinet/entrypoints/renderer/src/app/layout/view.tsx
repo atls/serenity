@@ -16,6 +16,7 @@ export function CabinetLayout({
   links: nav,
   editor,
   portfolio,
+  replies,
   orders,
 }: {
   children: ReactNode
@@ -23,6 +24,7 @@ export function CabinetLayout({
   links: ReturnType<typeof links>
   editor?: 'create' | 'edit'
   portfolio?: boolean
+  replies?: 'active' | 'all' | 'completed'
   orders?: 'active' | 'all' | 'completed'
 }) {
   const { firstName, lastName } = member.profile?.personalInformation ?? {}
@@ -48,6 +50,11 @@ export function CabinetLayout({
           <a href={`${nav.site}/projects`}>Заказы</a>
         </nav>
         <ThemeSwitch />
+        {member.profile?.type === 'specialist' && (
+          <a className={styles.myProjects} href='/replies'>
+            Мои отклики
+          </a>
+        )}
         {member.profile?.type === 'customer' && (
           <a href='/projects' className={styles.myProjects}>
             Мои проекты
@@ -64,7 +71,7 @@ export function CabinetLayout({
         </a>
       </header>
       <main className={styles.container}>
-        {!portfolio && !orders && (
+        {!portfolio && !orders && !replies && (
           <h1 className={styles.heading}>{editor ? editorTitles[editor] : 'Настройки'}</h1>
         )}
         {editor || portfolio ? (
@@ -85,29 +92,36 @@ export function CabinetLayout({
                 </div>
               </div>
               <nav className={styles.menu} aria-label='Кабинет'>
-                {member.profile?.type === 'specialist' && <a href='/portfolio'>Портфолио</a>}
+                {member.profile?.type === 'specialist' && (
+                  <>
+                    <a href='/replies' aria-current={replies === 'all' ? 'page' : undefined}>
+                      Мои отклики
+                    </a>
+                    <a href='/portfolio'>Портфолио</a>
+                  </>
+                )}
                 {member.profile?.type === 'customer' && (
                   <a aria-current={orders === 'all' ? 'page' : undefined} href='/projects'>
                     Мои проекты
                   </a>
                 )}
-                {orders && (
+                {(orders || replies) && (
                   <>
                     <a
-                      aria-current={orders === 'active' ? 'page' : undefined}
-                      href='/projects?status=active'
+                      aria-current={(orders ?? replies) === 'active' ? 'page' : undefined}
+                      href={replies ? '/replies?status=active' : '/projects?status=active'}
                     >
                       В работе
                     </a>
                     <a
-                      aria-current={orders === 'completed' ? 'page' : undefined}
-                      href='/projects?status=completed'
+                      aria-current={(orders ?? replies) === 'completed' ? 'page' : undefined}
+                      href={replies ? '/replies?status=completed' : '/projects?status=completed'}
                     >
                       Завершённые
                     </a>
                   </>
                 )}
-                <a aria-current={orders ? undefined : 'page'} href='/settings'>
+                <a aria-current={orders || replies ? undefined : 'page'} href='/settings'>
                   Настройки
                 </a>
                 <a href={nav.security}>Пароль и вход</a>

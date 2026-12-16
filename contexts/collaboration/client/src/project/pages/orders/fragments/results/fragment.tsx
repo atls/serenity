@@ -5,6 +5,7 @@ import type { orders }    from '../../model/orders.js'
 import React              from 'react'
 
 import * as styles        from './styles.css.js'
+import { Pagination }     from '../../../../widgets/pagination/index.js'
 import { messages }       from '../../locales/messages.js'
 import { link }           from '../../model/orders.js'
 
@@ -90,28 +91,14 @@ export function Results({
                 )
               })}
             </ul>
-            <footer className={styles.footer}>
-              <span>{text(messages.range, { start, end, total })}</span>
-              {pages.length > 1 && (
-                <nav aria-label={text(messages.pages)}>
-                  {pages.map((value, i) =>
-                    value === null ? (
-                      <span key={`gap-${pages[i - 1]}`} aria-hidden>
-                        …
-                      </span>
-                    ) : (
-                      <a
-                        key={value}
-                        href={link(status, value)}
-                        aria-current={value === page ? 'page' : undefined}
-                        aria-label={text(messages.page, { number: value })}
-                      >
-                        {intl.formatNumber(value)}
-                      </a>
-                    ))}
-                </nav>
-              )}
-            </footer>
+            <Pagination
+              page={page}
+              pages={pages}
+              range={text(messages.range, { start, end, total })}
+              label={text(messages.pages)}
+              href={(value) => link(status, value)}
+              pageLabel={(number) => text(messages.page, { number })}
+            />
           </>
         )}
       </section>

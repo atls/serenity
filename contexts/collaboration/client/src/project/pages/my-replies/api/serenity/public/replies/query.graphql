@@ -1,0 +1,21 @@
+query CabinetReplies {
+  me {
+    id
+    replies {
+      id
+      status
+      project {
+        id
+        name
+        status
+        description
+        budget
+      }
+      discussion {
+        messages {
+          content
+        }
+      }
+    }
+  }
+}

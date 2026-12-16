@@ -42,7 +42,10 @@ export class ReplyQueriesService {
         },
         {
           ...batch,
-          orderBy: { id: 'asc' },
+          orderBy:
+            filters?.specialistId?.length === 1 && filters.specialistId[0] === user
+              ? { createdAt: 'desc', id: 'asc' }
+              : { id: 'asc' },
           populateOrderBy: { discussion: { messages: { createdAt: 'asc', id: 'asc' } } },
           populate: ['discussion.messages'],
         }

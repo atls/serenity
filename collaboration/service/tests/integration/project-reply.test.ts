@@ -95,22 +95,24 @@ it('creates a project and its first reply over gRPC', async (t) => {
         }
       >('CollaborationService')
       const customerId = randomUUID()
-      const { result: project } = await firstValueFrom(
-        service
-          .createProject({
-            customerId,
-            categoryId: randomUUID(),
-            name: 'Repair',
-            worksheet: '{}',
-            description: 'Repair',
-            photos: [],
-            address: 'Street',
-            beginningOfWork: 'soon',
-            budget: 10,
-            legalEntitiesOnly: false,
-          })
-          .pipe(timeout(5000))
-      )
+      const create = async () =>
+        firstValueFrom(
+          service
+            .createProject({
+              customerId,
+              categoryId: randomUUID(),
+              name: 'Repair',
+              worksheet: '{}',
+              description: 'Repair',
+              photos: [],
+              address: 'Street',
+              beginningOfWork: 'soon',
+              budget: 10,
+              legalEntitiesOnly: false,
+            })
+            .pipe(timeout(5000))
+        )
+      const { result: project } = await create()
       assert.equal(project?.id, 'P000001')
       await assert.rejects(
         firstValueFrom(service.publishProject({ projectId: project.id, customerId: randomUUID() })),
@@ -152,6 +154,36 @@ it('creates a project and its first reply over gRPC', async (t) => {
         service.getReplies({ filters: { id: [reply.id] } }, metadata)
       )
       assert.deepEqual(ambiguous.rows, [])
+      await t.test(
+        'returns only the authenticated specialist’s replies, newest first across projects',
+        async () => {
+          const member = new grpc.Metadata()
+          member.set('serenity-participant', specialistId)
+          const later = async () => {
+            const { result } = await create()
+            assert.ok(result?.id)
+            await firstValueFrom(service.publishProject({ projectId: result.id, customerId }))
+            await firstValueFrom(service.addProjectReply({ ...input, projectId: result.id }))
+            return result.id
+          }
+          const second = await later()
+          const third = await later()
+          await firstValueFrom(service.addProjectReply({ ...input, specialistId: randomUUID() }))
+          const own = await firstValueFrom(
+            service.getReplies({ filters: { specialistId: [specialistId] } }, member)
+          )
+          assert.deepEqual(
+            own.rows?.map((row) => row.projectId),
+            [third, second, project.id]
+          )
+          const unrelated = new grpc.Metadata()
+          unrelated.set('serenity-participant', randomUUID())
+          const other = await firstValueFrom(
+            service.getReplies({ filters: { specialistId: [specialistId] } }, unrelated)
+          )
+          assert.deepEqual(other.rows, [])
+        }
+      )
     } finally {
       proxy.close()
       await app.close()
