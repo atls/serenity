@@ -2,7 +2,7 @@ import type { ComponentType }             from 'react'
 import type { PropsWithChildren }         from 'react'
 import type { IntlShape }                 from 'react-intl'
 
-import type { NavigationLinks }           from './links.js'
+import type { MenuProps }                 from './props.js'
 
 import { WithUser as BaseWithUser }       from '@atls/react-user'
 import { WithoutUser as BaseWithoutUser } from '@atls/react-user'
@@ -24,14 +24,14 @@ const WithoutUser = BaseWithoutUser as ComponentType<PropsWithChildren>
 
 interface DrawerProps {
   intl: IntlShape
-  links: NavigationLinks
+  menu: MenuProps
   type?: string
   visible: boolean
   onClose: () => void
   onOpenCatalog: () => void
 }
 
-export const Drawer = ({ intl, type, visible, onClose, onOpenCatalog, links }: DrawerProps) => (
+export const Drawer = ({ intl, type, visible, onClose, onOpenCatalog, menu }: DrawerProps) => (
   <UIDrawer visible={visible} onClose={onClose}>
     <Column pt={20}>
       <Layout pl={20}>
@@ -58,38 +58,38 @@ export const Drawer = ({ intl, type, visible, onClose, onOpenCatalog, links }: D
         <Item href='/projects'>{intl.formatMessage(messages.orders)}</Item>
       </Layout>
       <WithUser>
-        <Condition match={type === 'specialist' && Boolean(links.onOpenMyReplies)}>
+        <Condition match={type === 'specialist' && Boolean(menu.onOpenMyReplies)}>
           <Layout>
-            <Item onClick={links.onOpenMyReplies}>{intl.formatMessage(messages.myReplies)}</Item>
+            <Item onClick={menu.onOpenMyReplies}>{intl.formatMessage(messages.myReplies)}</Item>
           </Layout>
         </Condition>
-        <Condition match={type === 'specialist' && Boolean(links.onOpenPortfolio)}>
+        <Condition match={type === 'specialist' && Boolean(menu.onOpenPortfolio)}>
           <Layout>
-            <Item onClick={links.onOpenPortfolio}>{intl.formatMessage(messages.portfolio)}</Item>
+            <Item onClick={menu.onOpenPortfolio}>{intl.formatMessage(messages.portfolio)}</Item>
           </Layout>
         </Condition>
-        <Condition match={type === 'customer' && Boolean(links.onOpenMyProjects)}>
+        <Condition match={type === 'customer' && Boolean(menu.onOpenMyProjects)}>
           <Layout>
-            <Item onClick={links.onOpenMyProjects}>{intl.formatMessage(messages.myProjects)}</Item>
+            <Item onClick={menu.onOpenMyProjects}>{intl.formatMessage(messages.myProjects)}</Item>
           </Layout>
         </Condition>
-        <Condition match={type === 'customer' && Boolean(links.onOpenNewMyProjects)}>
+        <Condition match={type === 'customer' && Boolean(menu.onOpenNewMyProjects)}>
           <Layout>
-            <Item onClick={links.onOpenNewMyProjects}>
+            <Item onClick={menu.onOpenNewMyProjects}>
               {intl.formatMessage(messages.newMyProjects)}
             </Item>
           </Layout>
         </Condition>
         <Layout>
-          <Item onClick={links.onOpenSettings}>{intl.formatMessage(messages.settings)}</Item>
+          <Item onClick={menu.onOpenSettings}>{intl.formatMessage(messages.settings)}</Item>
         </Layout>
       </WithUser>
       <Layout>
         <WithUser>
-          <Item onClick={links.onLogout}>{intl.formatMessage(messages.logout)}</Item>
+          <Item onClick={menu.onLogout}>{intl.formatMessage(messages.logout)}</Item>
         </WithUser>
         <WithoutUser>
-          <Item onClick={links.onLogin}>{intl.formatMessage(messages.login)}</Item>
+          <Item onClick={menu.onLogin}>{intl.formatMessage(messages.login)}</Item>
         </WithoutUser>
       </Layout>
     </Column>

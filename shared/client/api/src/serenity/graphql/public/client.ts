@@ -14,7 +14,15 @@ export interface ClientOptions {
 }
 
 export function createClient({ apolloUrl, apolloState, token }: ClientOptions, cookie?: string) {
-  const cache = new InMemoryCache()
+  const cache = new InMemoryCache({
+    typePolicies: {
+      User: {
+        fields: {
+          profile: { merge: true },
+        },
+      },
+    },
+  })
   if (apolloState) cache.restore(apolloState)
   return new ApolloClient({
     cache,

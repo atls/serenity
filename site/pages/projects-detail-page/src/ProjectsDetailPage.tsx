@@ -1,10 +1,11 @@
-import type { NavigationLinks } from '@site/navigation-fragment'
+import type { MenuProps }       from '@site/navigation-fragment'
 
 import type { useDataProjects } from './useData.js'
 
 import React                    from 'react'
 
 import { ProjectReplies }       from '@collaboration/client/project/replies'
+import { Condition }            from '@ui/condition'
 import { Box }                  from '@ui/layout'
 import { Column }               from '@ui/layout'
 import { Layout }               from '@ui/layout'
@@ -21,12 +22,12 @@ export const ProjectsDetailPage = ({
   id,
 }: {
   onOpenSpecialist: (id: string) => void
-  navigation: NavigationLinks & { onRegistration: () => void }
+  navigation: MenuProps & { onRegistration: () => void }
   project: ReturnType<typeof useDataProjects>
-  id: string | null
+  id: string
 }) => (
   <>
-    <Navigation links={navigation} />
+    <Navigation {...navigation} />
     <Catalog />
     <Layout justifyContent='center'>
       <Layout maxWidth={1200} px={[20, 20, 40]} pt={40} boxSizing='border-box' width='100%'>
@@ -47,7 +48,7 @@ export const ProjectsDetailPage = ({
     </Layout>
     <Column>
       <Layout flexBasis={[0, 50]} />
-      {id && (
+      <Condition match={Boolean(id)}>
         <ProjectReplies
           key={id}
           id={id}
@@ -56,7 +57,7 @@ export const ProjectsDetailPage = ({
           onLogin={navigation.onLogin}
           onRegistration={navigation.onRegistration}
         />
-      )}
+      </Condition>
     </Column>
     <Footer />
   </>

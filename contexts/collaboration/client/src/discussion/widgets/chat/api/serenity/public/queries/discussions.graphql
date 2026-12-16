@@ -1,5 +1,6 @@
 query ChatDiscussions {
   me {
+    id
     discussions {
       id
       recipient {

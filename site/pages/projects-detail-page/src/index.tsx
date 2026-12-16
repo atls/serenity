@@ -25,7 +25,7 @@ const ProjectsDetailPage = ({
       <ProjectsDetail
         navigation={navigation}
         project={project}
-        id={id}
+        id={id ?? ''}
         onOpenSpecialist={onOpenSpecialist}
       />
       <Track id={id} />

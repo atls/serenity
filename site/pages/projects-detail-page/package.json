@@ -6,6 +6,7 @@
   "main": "src/index.tsx",
   "dependencies": {
     "@collaboration/client": "workspace:*",
+    "@ui/condition": "workspace:*",
     "@ui/page-metadata": "workspace:*",
     "graphql": "16.14.2",
     "graphql-tag": "2.12.6",

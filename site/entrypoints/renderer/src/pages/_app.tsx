@@ -8,6 +8,7 @@ import { prerenderStatic }         from '@apollo/client/react/ssr'
 import { renderToString }          from 'react-dom/server'
 import App                         from 'next/app'
 import React                       from 'react'
+import dynamic                     from 'next/dynamic.js'
 
 import { ChatProvider }            from '@ui/chat'
 import { ThemeProvider }           from '@ui/theme'
@@ -15,16 +16,19 @@ import { createClient }            from '@serenity/api/serenity/public/client'
 import { resolveServerGatewayUrl } from '@serenity/api/serenity/public/client'
 import { injectGlobalStyles }      from '@ui/theme'
 
+import { publicConfig }            from '../config.js'
 import { navigation }              from '../navigation/handlers.js'
-import { destinations }            from '../navigation/links.js'
 import { withAuth }                from '../providers/index.js'
 import { withEmotion }             from '../providers/index.js'
 import { withIntl }                from '../providers/index.js'
 import { withUser }                from '../providers/index.js'
 
-interface ApolloProps extends ClientOptions {
+const Chat = dynamic(async () => (await import('@collaboration/client/discussion/chat')).Chat, {
+  ssr: false,
+})
+
+interface ApolloProps extends ClientOptions, ReturnType<typeof publicConfig> {
   apolloClient?: ApolloClient
-  links: ReturnType<typeof destinations>
 }
 
 function SiteApp({ Component, pageProps }: AppProps) {
@@ -48,6 +52,7 @@ function SerenityApp({
   apolloUrl,
   apolloState,
   links,
+  chatPollInterval,
   token,
   ...props
 }: ApolloProps & React.ComponentProps<typeof Page>) {
@@ -65,32 +70,29 @@ function SerenityApp({
     <ApolloProvider client={client ?? createClient(apolloProps)}>
       <Page
         {...props}
-        pageProps={{ ...props.pageProps, navigation: navigation(links) }}
         token={token ?? undefined}
+        pageProps={{
+          ...props.pageProps,
+          navigation: { ...navigation(links), chat: <Chat pollInterval={chatPollInterval} /> },
+        }}
       />
     </ApolloProvider>
   )
 }
 
-function browserConfig(): Pick<ApolloProps, 'apolloUrl' | 'links'> {
-  const { apolloUrl, links } = Reflect.get(window, '__NEXT_DATA__').props
-  return { apolloUrl, links }
+function browserConfig(): ReturnType<typeof publicConfig> {
+  const { apolloUrl, links, chatPollInterval } = Reflect.get(window, '__NEXT_DATA__').props
+  return { apolloUrl, links, chatPollInterval }
 }
 
 SerenityApp.getInitialProps = async (context: AppContext) => {
   const props = await App.getInitialProps(context)
   const providers = await Page.getInitialProps(context)
-  const { apolloUrl, links } =
-    typeof window === 'undefined'
-      ? {
-          apolloUrl: process.env.PUBLIC_GATEWAY_URL || '/graphql',
-          links: destinations(process.env),
-        }
-      : browserConfig()
-  const initial = { ...props, ...providers, apolloUrl, links }
+  const config = typeof window === 'undefined' ? publicConfig(process.env) : browserConfig()
+  const initial = { ...props, ...providers, ...config }
   if (typeof window !== 'undefined' || context.ctx.res?.writableEnded) return initial
 
-  const serverUrl = resolveServerGatewayUrl(apolloUrl, process.env.INTERNAL_GATEWAY_URL)
+  const serverUrl = resolveServerGatewayUrl(config.apolloUrl, process.env.INTERNAL_GATEWAY_URL)
   const client = createClient({ ...initial, apolloUrl: serverUrl }, context.ctx.req?.headers.cookie)
   await prerenderStatic({
     tree: <context.AppTree {...initial} apolloClient={client} />,

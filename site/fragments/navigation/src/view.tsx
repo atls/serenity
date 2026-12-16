@@ -2,14 +2,13 @@ import type { ComponentType }             from 'react'
 import type { PropsWithChildren }         from 'react'
 import type { IntlShape }                 from 'react-intl'
 
-import type { NavigationProfile }         from './hook/hook.js'
-import type { NavigationLinks }           from './links.js'
+import type { MenuProps }                 from './props.js'
+import type { useProfile }                from './hook/hook.js'
 
 import { WithUser as BaseWithUser }       from '@atls/react-user'
 import { WithoutUser as BaseWithoutUser } from '@atls/react-user'
 import React                              from 'react'
 
-import { Chat }                           from '@collaboration/client/discussion/chat'
 import { Button }                         from '@ui/button'
 import { Condition }                      from '@ui/condition'
 import { DrawerProvider }                 from '@ui/drawer'
@@ -32,8 +31,8 @@ const WithoutUser = BaseWithoutUser as ComponentType<PropsWithChildren>
 
 interface NavigationProps {
   intl: IntlShape
-  links: NavigationLinks
-  profile: NavigationProfile
+  menu: MenuProps
+  profile: ReturnType<typeof useProfile>
   visibleMenu: boolean
   visibleCatalog: boolean
   openMenu: () => void
@@ -51,7 +50,7 @@ export const Navigation = ({
   visibleCatalog,
   openCatalog,
   closeCatalog,
-  links,
+  menu,
 }: NavigationProps) => (
   <DrawerProvider>
     <UINavigation>
@@ -90,12 +89,12 @@ export const Navigation = ({
       </Layout>
       <Layout display={['none', 'flex']} flexGrow={[0, 1]}>
         <WithUser>
-          <Profile {...profile} intl={intl} links={links} />
+          <Profile {...profile} intl={intl} menu={menu} />
         </WithUser>
       </Layout>
       <Layout>
         <WithoutUser>
-          <BaseNavLink onClick={links.onLogin}>{intl.formatMessage(messages.login)}</BaseNavLink>
+          <BaseNavLink onClick={menu.onLogin}>{intl.formatMessage(messages.login)}</BaseNavLink>
         </WithoutUser>
       </Layout>
       <Layout flexBasis={[24, 32, 32]} />
@@ -107,12 +106,12 @@ export const Navigation = ({
       {...profile}
       intl={intl}
       visible={visibleMenu}
-      links={links}
+      menu={menu}
       onClose={closeMenu}
       onOpenCatalog={openCatalog}
     />
     <Condition match={profile.type === 'customer' || profile.account?.type === 'pro'}>
-      <Chat />
+      {menu.chat}
     </Condition>
   </DrawerProvider>
 )

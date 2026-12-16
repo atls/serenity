@@ -1,4 +1,4 @@
-import 'global-jsdom/register'
+import '@testing/fragment-dom'
 
 import assert                   from 'node:assert/strict'
 import { it }                   from 'node:test'
@@ -31,8 +31,10 @@ it('keeps the catalog public and hides the cached profile after logout', async (
           observer.next({
             data: {
               me: {
+                id: 'member',
+                __typename: 'User',
                 profile: {
-                  type: 'specialist',
+                  type: 'customer',
                   photo: null,
                   personalInformation: { firstName: 'Алиса' },
                 },
@@ -47,7 +49,7 @@ it('keeps the catalog public and hides the cached profile after logout', async (
   t.after(() => {
     client.stop()
   })
-  const links = { onLogin: t.mock.fn(), onLogout: t.mock.fn(), onOpenSettings: t.mock.fn() }
+  const props = { onLogin: t.mock.fn(), onLogout: t.mock.fn(), onOpenSettings: t.mock.fn() }
   const menu = (user: string | null) => (
     <ApolloProvider client={client}>
       <SessionProvider value={user}>
@@ -57,7 +59,7 @@ it('keeps the catalog public and hides the cached profile after logout', async (
           messages={{ '@site/navigation-fragment.login': 'Вход' }}
         >
           <ThemeProvider>
-            <Navigation links={links} />
+            <Navigation {...props} chat='Чат' />
           </ThemeProvider>
         </IntlProvider>
       </SessionProvider>
@@ -71,10 +73,12 @@ it('keeps the catalog public and hides the cached profile after logout', async (
   assert.equal(view.getByRole('link', { name: 'Заказы' }).getAttribute('href'), '/projects')
   assert.ok(view.getByRole('button', { name: 'Каталог услуг' }))
   assert.ok(view.getByText('Вход'))
+  assert.equal(view.queryByText('Чат'), null)
   assert.deepEqual(requests, [])
 
   view.rerender(menu('member'))
   assert.ok(await view.findByText('Алиса'))
+  assert.ok(view.getByText('Чат'))
   assert.equal(view.queryByText('Вход'), null)
   assert.equal(view.queryByText('Мои отклики'), null)
   assert.deepEqual(requests, ['Me'])
@@ -82,5 +86,6 @@ it('keeps the catalog public and hides the cached profile after logout', async (
   view.rerender(menu(null))
   assert.ok(view.getByText('Вход'))
   assert.equal(view.queryByText('Алиса'), null)
+  assert.equal(view.queryByText('Чат'), null)
   assert.deepEqual(requests, ['Me'])
 })

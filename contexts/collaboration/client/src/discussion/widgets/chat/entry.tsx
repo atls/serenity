@@ -8,9 +8,9 @@ import { useChat as useUiChat } from '@ui/chat'
 import { Chat as View }         from './view.js'
 import { useChat }              from './hook/hook.js'
 
-export const Chat = () => {
+export const Chat = ({ pollInterval }: { pollInterval: number }) => {
   const intl = useIntl()
-  const { onAddChat, discussions, ...data } = useChat()
+  const { onAddChat, discussions, ...data } = useChat(pollInterval)
   const user: unknown = useUser()
   const owner = typeof user === 'string' ? user : undefined
 

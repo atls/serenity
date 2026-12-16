@@ -36,7 +36,14 @@ it('requests replies for the open project only after sign-in', async (t) => {
         new Observable((observer) => {
           requests.push({ name: operation.operationName, variables: operation.variables })
           observer.next({
-            data: { me: { profile: { type: 'specialist', photo: null }, replies: [] } },
+            data: {
+              me: {
+                id: 'test-user',
+                __typename: 'User',
+                profile: { type: 'specialist', photo: null },
+                replies: [],
+              },
+            },
           })
           observer.complete()
         })

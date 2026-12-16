@@ -1,14 +1,14 @@
-import type { NavigationLinks } from './links.js'
+import type { MenuProps } from './props.js'
 
-import { useIntl }              from 'react-intl'
-import React                    from 'react'
+import { useIntl }        from 'react-intl'
+import React              from 'react'
 
-import { useDrawer }            from '@ui/drawer'
+import { useDrawer }      from '@ui/drawer'
 
-import { Navigation }           from './view.js'
-import { useProfile }           from './hook/hook.js'
+import { Navigation }     from './view.js'
+import { useProfile }     from './hook/hook.js'
 
-export function Menu({ links }: { links: NavigationLinks }) {
+export function Menu(props: MenuProps) {
   const menu = useDrawer('menu')
   const catalog = useDrawer('catalog')
   const intl = useIntl()
@@ -24,7 +24,7 @@ export function Menu({ links }: { links: NavigationLinks }) {
       visibleCatalog={catalog.visible}
       openCatalog={catalog.open}
       closeCatalog={catalog.close}
-      links={links}
+      menu={props}
     />
   )
 }
