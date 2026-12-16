@@ -10168,6 +10168,8 @@ const RAW_RUNTIME_STATE =
           ["@types/react-intl", null],\
           ["@ui/layout", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/layout"],\
           ["@ui/text", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/text"],\
+          ["@ui/theme", "virtual:a73f87ad433c5a255934439b4525866397390fe9319092c3b8bb0ced77632c35eb09cc07b072e4834bc6e542d1519b2d4b525e19e72551535e33a1fdfd1945ad#workspace:shared/client/theme"],\
+          ["@vanilla-extract/css", "npm:1.21.3"],\
           ["react", "npm:19.3.1"],\
           ["react-intl", "virtual:bdebc8ca95e64e066beb67b8639608a6e59e34a7869959462cbaa9e87d316ae89bc13d82dc7a899296039505f0ed8a1d67fefa8344f999cc5bc002c6bd4c76cf#npm:12.2.3"]\
         ],\
@@ -10200,6 +10202,8 @@ const RAW_RUNTIME_STATE =
           ["@types/react-intl", null],\
           ["@ui/layout", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/layout"],\
           ["@ui/text", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/text"],\
+          ["@ui/theme", "virtual:a73f87ad433c5a255934439b4525866397390fe9319092c3b8bb0ced77632c35eb09cc07b072e4834bc6e542d1519b2d4b525e19e72551535e33a1fdfd1945ad#workspace:shared/client/theme"],\
+          ["@vanilla-extract/css", "npm:1.21.3"],\
           ["react", "npm:19.3.1"],\
           ["react-intl", "virtual:bdebc8ca95e64e066beb67b8639608a6e59e34a7869959462cbaa9e87d316ae89bc13d82dc7a899296039505f0ed8a1d67fefa8344f999cc5bc002c6bd4c76cf#npm:12.2.3"]\
         ],\
@@ -10228,6 +10232,8 @@ const RAW_RUNTIME_STATE =
           ["@types/react", "npm:19.3.3"],\
           ["@ui/layout", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/layout"],\
           ["@ui/text", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/text"],\
+          ["@ui/theme", "virtual:a73f87ad433c5a255934439b4525866397390fe9319092c3b8bb0ced77632c35eb09cc07b072e4834bc6e542d1519b2d4b525e19e72551535e33a1fdfd1945ad#workspace:shared/client/theme"],\
+          ["@vanilla-extract/css", "npm:1.21.3"],\
           ["react", "npm:19.3.1"],\
           ["react-intl", "virtual:bdebc8ca95e64e066beb67b8639608a6e59e34a7869959462cbaa9e87d316ae89bc13d82dc7a899296039505f0ed8a1d67fefa8344f999cc5bc002c6bd4c76cf#npm:12.2.3"]\
         ],\

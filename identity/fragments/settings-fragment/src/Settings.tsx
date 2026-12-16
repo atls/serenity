@@ -2,24 +2,43 @@ import type { IntlShape } from 'react-intl'
 
 import { FlowNode }       from '@atls/next-identity-integration'
 import { FlowSubmit }     from '@atls/next-identity-integration'
+import { useFlow }        from '@atls/next-identity-integration'
 import React              from 'react'
 
 import { RoleChoice }     from '@identity/client/account/role'
 import { Button }         from '@serenity/ui/button'
 import { Input }          from '@serenity/ui/input'
+import { ThemeSwitch }    from '@serenity/ui/theme-switch'
 import { Box }            from '@ui/layout'
 import { Column }         from '@ui/layout'
 import { Layout }         from '@ui/layout'
 import { Text }           from '@ui/text'
 import { useRoleChoice }  from '@identity/client/account/role'
 
+import * as styles        from './password.css.js'
+import { PasswordForm }   from './PasswordForm.js'
 import messages           from './messages.js'
 
 export const Settings = ({ intl }: { intl: IntlShape }) => {
   const role = useRoleChoice()
+  const { flow } = useFlow()
+  if (flow?.ui.messages?.some((message) => message.id === 1060001)) {
+    return (
+      <>
+        <div className={styles.theme}>
+          <ThemeSwitch />
+        </div>
+        <div className={styles.card}>
+          <PasswordForm intl={intl} />
+        </div>
+      </>
+    )
+  }
   return (
     <Box width={400} mx={[32, 0]}>
       <Column>
+        <PasswordForm intl={intl} />
+        <Layout flexBasis={32} />
         <Layout>
           <Text color='title' fontWeight='bold' fontSize='giant'>
             {intl.formatMessage(messages.profileSettings)}

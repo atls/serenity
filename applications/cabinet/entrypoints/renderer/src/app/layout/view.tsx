@@ -4,9 +4,9 @@ import type { ReactNode } from 'react'
 import type { links }     from '../session.js'
 
 import { Mark }           from '@serenity/ui/brand'
+import { ThemeSwitch }    from '@serenity/ui/theme-switch'
 
 import * as styles        from './styles.css.js'
-import { ThemeSwitch }    from './theme.js'
 
 export function CabinetLayout({
   children,

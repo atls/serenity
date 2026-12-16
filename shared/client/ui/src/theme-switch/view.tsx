@@ -9,6 +9,11 @@ export function ThemeSwitch() {
   const [dark, setDark] = useState(false)
   useEffect(() => {
     const root = document.documentElement
+    const stored = document.cookie
+      .split('; ')
+      .find((item) => item.startsWith('serenity-theme='))
+      ?.split('=')[1]
+    if (stored === 'light' || stored === 'dark') root.dataset.theme = stored
     const media = window.matchMedia('(prefers-color-scheme: dark)')
     const apply = () => {
       setDark(root.dataset.theme ? root.dataset.theme === 'dark' : media.matches)

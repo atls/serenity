@@ -20,28 +20,6 @@ export const site = style({
   gap: 32,
   '@media': { [mobile]: { display: 'none' } },
 })
-export const switcher = style({
-  display: 'flex',
-  alignItems: 'center',
-  marginLeft: 'auto',
-  background: color.surface.selection,
-  borderRadius: 24,
-  padding: 2,
-})
-globalStyle(`${switcher} button`, {
-  width: 40,
-  height: 40,
-  display: 'grid',
-  placeItems: 'center',
-  border: 'none',
-  borderRadius: '50%',
-  background: 'transparent',
-  color: color.text.body,
-})
-globalStyle(`${switcher} [aria-pressed=true]`, {
-  background: color.surface.control,
-  color: color.surface['on-control'],
-})
 export const avatar = style({
   height: 44,
   width: 44,

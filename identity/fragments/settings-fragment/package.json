@@ -6,7 +6,9 @@
   "main": "src/index.tsx",
   "dependencies": {
     "@identity/client": "workspace:*",
-    "@serenity/ui": "workspace:*"
+    "@serenity/ui": "workspace:*",
+    "@ui/theme": "workspace:*",
+    "@vanilla-extract/css": "1.21.3"
   },
   "devDependencies": {
     "@atls/next-identity-integration": "1.0.6",

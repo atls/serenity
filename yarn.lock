@@ -5826,6 +5826,8 @@ __metadata:
     "@types/react": "npm:19.3.3"
     "@ui/layout": "workspace:ui/layout"
     "@ui/text": "workspace:ui/text"
+    "@ui/theme": "workspace:*"
+    "@vanilla-extract/css": "npm:1.21.3"
     react: "npm:19.3.1"
     react-intl: "npm:12.2.3"
   peerDependencies:
