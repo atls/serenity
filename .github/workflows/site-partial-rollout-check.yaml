@@ -1,55 +1,21 @@
-name: Serenity Site Buildpacks latest check
+name: Serenity Site Shared latest verification
 
 on:
   push:
     branches:
       - test/serenity-site-partial-rollout
 
+permissions:
+  contents: read
+
 jobs:
-  site:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    env:
-      SITE_IMAGE: serenity-site:buildpacks-latest
-      RELEASE_SHA: e9471cf6923856aa8098760f7613b83108309d35
-    steps:
-      - name: Checkout released Serenity
-        uses: actions/checkout@v7.0.1
-        with:
-          ref: e9471cf6923856aa8098760f7613b83108309d35
-          persist-credentials: false
-
-      - name: Verify the exact source
-        run: test "$(git rev-parse HEAD)" = "$RELEASE_SHA"
-
-      - name: Setup Buildx
-        uses: docker/setup-buildx-action@v4.0.0
-
-      - name: Setup Pack
-        uses: buildpacks/github-actions/setup-pack@v6.1.1
-        with:
-          pack-version: 0.40.9
-
-      - name: Build Site using the rolling release
-        uses: atls/buildpacks/images@latest
-        with:
-          operation: build
-          image: ${{ env.SITE_IMAGE }}
-          publish: 'false'
-          workspace: '@site/renderer-entrypoint'
-          builder: ghcr.io/atls/builder-base:24-latest
-          buildpack: ghcr.io/atls/buildpack-yarn-workspace:latest
-          trustExtraBuildpacks: 'true'
-          source: https://github.com/atls/serenity
-          revision: ${{ env.RELEASE_SHA }}
-        env:
-          SKILLS_NPM_TOKEN: ${{ github.token }}
-
-      - name: Verify the built application metadata
-        run: |
-          docker image inspect "$SITE_IMAGE" | jq -e --arg sha "$RELEASE_SHA" '
-            .[0] | .Architecture == "amd64" and
-            .Config.Labels["org.opencontainers.image.source"] == "https://github.com/atls/serenity" and
-            .Config.Labels["org.opencontainers.image.revision"] == $sha
-          '
+  verify:
+    name: Build Serenity Site through Shared
+    uses: atls/shared/.github/workflows/pack-image.yaml@master
+    with:
+      publish: false
+      registryURL: ghcr.io
+      registryUser: ${{ github.actor }}
+      project: atls
+      targets: >-
+        [{"workspace":"@site/renderer-entrypoint","imageName":"serenity-site-renderer-entrypoint","pathsInclude":[".github/workflows/site-partial-rollout-check.yaml"],"pathsExclude":[]}]
