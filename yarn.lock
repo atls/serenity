@@ -651,17 +651,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@atls/next-document-with-emotion@npm:0.2.66":
-  version: 0.2.66
-  resolution: "@atls/next-document-with-emotion@npm:0.2.66"
-  peerDependencies:
-    "@emotion/server": "*"
-    next: "*"
-    react: ^16.12.0
-  checksum: 10/4bbd995c6cdac4c0228f4f955f8774666140a03cf6e249f82ca2fbd311a185c86bebeb490c717042e2ddd4d5ef60260bb41d38a71b33e0f56ef8c3a495a5a6d5
-  languageName: node
-  linkType: hard
-
 "@atls/next-document-with-helmet@npm:0.2.66":
   version: 0.2.66
   resolution: "@atls/next-document-with-helmet@npm:0.2.66"
@@ -5505,297 +5494,30 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@identity/login-fragment@npm:0.0.0, @identity/login-fragment@workspace:identity/fragments/login-fragment":
-  version: 0.0.0-use.local
-  resolution: "@identity/login-fragment@workspace:identity/fragments/login-fragment"
-  dependencies:
-    "@atls/next-identity-integration": "npm:1.0.6"
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@serenity/ui": "workspace:*"
-    "@testing/fragment-dom": "workspace:*"
-    "@types/react": "npm:19.3.3"
-    "@ui/layout": "workspace:ui/layout"
-    "@ui/link": "workspace:ui/link"
-    "@ui/text": "workspace:ui/text"
-    "@ui/theme": "workspace:^"
-    react: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-  peerDependencies:
-    "@atls/next-identity-integration": "*"
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
-    react-intl: "*"
-  languageName: unknown
-  linkType: soft
-
-"@identity/login-page@workspace:identity/pages/login-page":
-  version: 0.0.0-use.local
-  resolution: "@identity/login-page@workspace:identity/pages/login-page"
-  dependencies:
-    "@atls/next-identity-integration": "npm:1.0.6"
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@identity/login-fragment": "npm:0.0.0"
-    "@serenity/ui": "workspace:*"
-    "@types/react": "npm:19.3.3"
-    "@ui/icons": "workspace:ui/icons"
-    "@ui/layout": "workspace:ui/layout"
-    "@ui/page-metadata": "workspace:*"
-    next: "npm:16.5.1"
-    react: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-  peerDependencies:
-    "@atls/next-identity-integration": "*"
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
-    react-intl: "*"
-  languageName: unknown
-  linkType: soft
-
-"@identity/logout-page@workspace:0.0.0, @identity/logout-page@workspace:identity/pages/logout-page":
-  version: 0.0.0-use.local
-  resolution: "@identity/logout-page@workspace:identity/pages/logout-page"
-  dependencies:
-    "@atls/next-identity-integration": "npm:1.0.6"
-    "@types/react": "npm:19.3.3"
-    react-helmet: "npm:6.1.0"
-    react-intl: "npm:12.2.3"
-  peerDependencies:
-    react: 19.2.7
-    react-helmet: ^6.1.0
-    react-intl: ^5.24.4
-  languageName: unknown
-  linkType: soft
-
-"@identity/messages-fragment@workspace:0.0.0, @identity/messages-fragment@workspace:identity/fragments/messages":
-  version: 0.0.0-use.local
-  resolution: "@identity/messages-fragment@workspace:identity/fragments/messages"
-  dependencies:
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@types/react": "npm:19.3.3"
-    "@types/styled-system": "npm:5.1.15"
-    "@ui/layout": "workspace:0.0.5"
-    "@ui/text": "workspace:0.3.1"
-    "@ui/theme": "workspace:0.0.5"
-    next: "npm:16.5.1"
-    react: "npm:19.3.1"
-    react-dom: "npm:19.3.1"
-    styled-system: "npm:5.1.5"
-    styled-tools: "npm:1.7.2"
-  peerDependencies:
-    next: "*"
-    react: 19.2.7
-    react-dom: 19.2.7
-  languageName: unknown
-  linkType: soft
-
-"@identity/recovery-complete-page@workspace:identity/pages/recovery-complete-page":
-  version: 0.0.0-use.local
-  resolution: "@identity/recovery-complete-page@workspace:identity/pages/recovery-complete-page"
-  dependencies:
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@serenity/ui": "workspace:*"
-    "@types/react": "npm:19.3.3"
-    "@ui/button": "workspace:ui/button"
-    "@ui/icons": "workspace:ui/icons"
-    "@ui/input": "workspace:ui/input"
-    "@ui/layout": "workspace:ui/layout"
-    "@ui/link": "workspace:ui/link"
-    "@ui/page-metadata": "workspace:*"
-    "@ui/text": "workspace:ui/text"
-    next: "npm:16.5.1"
-    react: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-  peerDependencies:
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
-    react-intl: "*"
-  languageName: unknown
-  linkType: soft
-
-"@identity/recovery-fragment@workspace:identity/fragments/recovery-fragment":
-  version: 0.0.0-use.local
-  resolution: "@identity/recovery-fragment@workspace:identity/fragments/recovery-fragment"
-  dependencies:
-    "@atls/next-identity-integration": "npm:1.0.6"
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@serenity/ui": "workspace:*"
-    "@types/react": "npm:19.3.3"
-    "@ui/layout": "workspace:ui/layout"
-    "@ui/text": "workspace:ui/text"
-    react: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-  peerDependencies:
-    "@atls/next-identity-integration": "*"
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
-    react-intl: "*"
-  languageName: unknown
-  linkType: soft
-
-"@identity/recovery-page@workspace:identity/pages/recovery-page":
-  version: 0.0.0-use.local
-  resolution: "@identity/recovery-page@workspace:identity/pages/recovery-page"
-  dependencies:
-    "@atls/next-identity-integration": "npm:1.0.6"
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@identity/recovery-fragment": "workspace:identity/fragments/recovery-fragment"
-    "@serenity/ui": "workspace:*"
-    "@types/react": "npm:19.3.3"
-    "@ui/icons": "workspace:ui/icons"
-    "@ui/layout": "workspace:ui/layout"
-    "@ui/link": "workspace:ui/link"
-    "@ui/page-metadata": "workspace:*"
-    next: "npm:16.5.1"
-    react: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-  peerDependencies:
-    "@atls/next-identity-integration": "*"
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
-    react-intl: "*"
-  languageName: unknown
-  linkType: soft
-
-"@identity/registration-complete-page@workspace:identity/pages/registration-complete-page":
-  version: 0.0.0-use.local
-  resolution: "@identity/registration-complete-page@workspace:identity/pages/registration-complete-page"
-  dependencies:
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@serenity/ui": "workspace:*"
-    "@types/react": "npm:19.3.3"
-    "@ui/button": "workspace:ui/button"
-    "@ui/icons": "workspace:ui/icons"
-    "@ui/input": "workspace:ui/input"
-    "@ui/layout": "workspace:ui/layout"
-    "@ui/link": "workspace:ui/link"
-    "@ui/page-metadata": "workspace:*"
-    "@ui/text": "workspace:ui/text"
-    next: "npm:16.5.1"
-    react: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-  peerDependencies:
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
-    react-intl: "*"
-  languageName: unknown
-  linkType: soft
-
-"@identity/registration-fragment@workspace:identity/fragments/registration-fragment":
-  version: 0.0.0-use.local
-  resolution: "@identity/registration-fragment@workspace:identity/fragments/registration-fragment"
-  dependencies:
-    "@atls/next-identity-integration": "npm:1.0.6"
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@identity/client": "workspace:*"
-    "@identity/messages-fragment": "workspace:0.0.0"
-    "@serenity/ui": "workspace:*"
-    "@types/react": "npm:19.3.3"
-    "@ui/condition": "workspace:0.0.0"
-    "@ui/layout": "workspace:0.0.5"
-    "@ui/text": "workspace:0.3.1"
-    react: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-  peerDependencies:
-    "@atls/next-identity-integration": "*"
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
-    react-intl: "*"
-  languageName: unknown
-  linkType: soft
-
-"@identity/registration-page@workspace:identity/pages/registration-page":
-  version: 0.0.0-use.local
-  resolution: "@identity/registration-page@workspace:identity/pages/registration-page"
-  dependencies:
-    "@atls/next-identity-integration": "npm:1.0.6"
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@identity/registration-fragment": "workspace:identity/fragments/registration-fragment"
-    "@serenity/ui": "workspace:*"
-    "@types/react": "npm:19.3.3"
-    "@ui/icons": "workspace:ui/icons"
-    "@ui/layout": "workspace:ui/layout"
-    "@ui/link": "workspace:ui/link"
-    "@ui/page-metadata": "workspace:*"
-    next: "npm:16.5.1"
-    react: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-  peerDependencies:
-    "@atls/next-identity-integration": "*"
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
-    react-intl: "*"
-  languageName: unknown
-  linkType: soft
-
 "@identity/renderer-entrypoint@workspace:identity/entrypoints/renderer":
   version: 0.0.0-use.local
   resolution: "@identity/renderer-entrypoint@workspace:identity/entrypoints/renderer"
   dependencies:
     "@atls/next-config-with-extract-intl-messages": "npm:0.0.1"
     "@atls/next-config-with-pnp-workspaces": "npm:0.0.1"
-    "@atls/next-document-with-emotion": "npm:0.2.66"
     "@atls/next-identity-integration": "npm:1.0.6"
-    "@atls/react-locale": "npm:0.1.42"
-    "@emotion/cache": "npm:11.14.0"
-    "@emotion/css": "npm:11.1.3"
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/server": "npm:11.4.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@grpc/proto-loader": "npm:0.5.5"
     "@identity/client": "workspace:*"
-    "@identity/login-fragment": "workspace:identity/fragments/login-fragment"
-    "@identity/login-page": "workspace:identity/pages/login-page"
-    "@identity/logout-page": "workspace:0.0.0"
-    "@identity/recovery-complete-page": "workspace:identity/pages/recovery-complete-page"
-    "@identity/recovery-page": "workspace:identity/pages/recovery-page"
-    "@identity/registration-complete-page": "workspace:identity/pages/registration-complete-page"
-    "@identity/registration-page": "workspace:identity/pages/registration-page"
-    "@identity/settings-page": "workspace:^"
-    "@protos/common": "npm:0.3.1"
-    "@protos/identity": "npm:0.3.1"
+    "@identity/kratos-adapter": "workspace:*"
     "@serenity/error-reporting": "workspace:*"
-    "@types/connect-redis": "npm:0.0.17"
-    "@types/cookie": "npm:0.4.1"
-    "@types/events": "npm:3.0.0"
-    "@types/express": "npm:4.17.13"
-    "@types/express-session": "npm:1.19.0"
+    "@serenity/ui": "workspace:*"
     "@types/node": "npm:24.19.4"
-    "@types/passport": "npm:1.0.4"
     "@types/react": "npm:19.3.3"
     "@types/react-dom": "npm:19.3.0"
     "@typescript/lib-dom": "npm:@types/web@0.0.369"
-    "@ui/theme": "npm:0.0.5"
+    "@ui/theme": "workspace:*"
+    "@vanilla-extract/css": "npm:1.21.3"
     "@vanilla-extract/next-plugin": "npm:2.5.2"
-    axios: "npm:0.21.4"
-    body-parser: "npm:1.19.0"
-    connect-redis: "npm:3.4.2"
-    cookie: "npm:0.4.1"
-    cookie-parser: "npm:1.4.4"
-    events: "npm:3.3.0"
-    express: "npm:4.17.2"
-    express-session: "npm:1.17.0"
-    graphql: "npm:16.14.2"
     next: "npm:16.5.1"
     next-compose-plugins: "npm:2.2.1"
-    original-url: "npm:1.2.3"
-    passport: "npm:0.4.0"
-    passport-oauth2: "npm:1.5.0"
-    passport-oauth2-refresh: "npm:1.1.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
-    redis: "npm:3.1.2"
     typescript: "npm:5.9.3"
-    universal-cookie: "npm:4.0.4"
   languageName: unknown
   linkType: soft
 
@@ -5822,57 +5544,6 @@ __metadata:
     reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
     typescript: "npm:5.9.3"
-  languageName: unknown
-  linkType: soft
-
-"@identity/settings-fragment@workspace:identity/fragments/settings-fragment":
-  version: 0.0.0-use.local
-  resolution: "@identity/settings-fragment@workspace:identity/fragments/settings-fragment"
-  dependencies:
-    "@atls/next-identity-integration": "npm:1.0.6"
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@identity/client": "workspace:*"
-    "@serenity/ui": "workspace:*"
-    "@types/react": "npm:19.3.3"
-    "@ui/layout": "workspace:ui/layout"
-    "@ui/text": "workspace:ui/text"
-    "@ui/theme": "workspace:*"
-    "@vanilla-extract/css": "npm:1.21.3"
-    react: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-  peerDependencies:
-    "@atls/next-identity-integration": "*"
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
-    react: 19.2.7
-    react-intl: "*"
-  languageName: unknown
-  linkType: soft
-
-"@identity/settings-page@workspace:^, @identity/settings-page@workspace:identity/pages/settings-page":
-  version: 0.0.0-use.local
-  resolution: "@identity/settings-page@workspace:identity/pages/settings-page"
-  dependencies:
-    "@atls/next-identity-integration": "npm:1.0.6"
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@identity/settings-fragment": "workspace:identity/fragments/settings-fragment"
-    "@serenity/ui": "workspace:*"
-    "@types/react": "npm:19.3.3"
-    "@ui/icons": "workspace:ui/icons"
-    "@ui/layout": "workspace:ui/layout"
-    "@ui/link": "workspace:ui/link"
-    "@ui/page-metadata": "workspace:*"
-    next: "npm:16.5.1"
-    react: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-  peerDependencies:
-    "@atls/next-identity-integration": "*"
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
-    react: 19.2.7
-    react-intl: "*"
   languageName: unknown
   linkType: soft
 
@@ -10352,18 +10023,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/connect-redis@npm:0.0.17":
-  version: 0.0.17
-  resolution: "@types/connect-redis@npm:0.0.17"
-  dependencies:
-    "@types/express": "npm:*"
-    "@types/express-session": "npm:*"
-    "@types/ioredis": "npm:*"
-    "@types/redis": "npm:*"
-  checksum: 10/ad8d02d49755ccb2a0efe098f4b7ad836798531bea20ee92d8b8ec839f71c25ab2b7cd859aacd2a7d58b49ba5fecda3ac2d1b6359c8ea3914c7b33e18de723b0
-  languageName: node
-  linkType: hard
-
 "@types/connect@npm:*":
   version: 3.4.35
   resolution: "@types/connect@npm:3.4.35"
@@ -10386,13 +10045,6 @@ __metadata:
   peerDependencies:
     "@types/express": "*"
   checksum: 10/1f37b5a4115dbfd4b7bbea2d874fbf9495eca8c3e8c87fa7e38c50f9fff66222377c911cfdc7a1ea08855e822919c5534ebbcc4bf25b596bc6f7270e403483d9
-  languageName: node
-  linkType: hard
-
-"@types/cookie@npm:0.4.1":
-  version: 0.4.1
-  resolution: "@types/cookie@npm:0.4.1"
-  checksum: 10/427c9220217d3d74f3e5d53d68cd39502f3bbebdb1af4ecf0d05076bcbe9ddab299ad6369fe0f517389296ba4ca49ddf9a8c22f68e5e9eb8ae6d0076cfab90b2
   languageName: node
   linkType: hard
 
@@ -10490,7 +10142,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/express-session@npm:*, @types/express-session@npm:1.19.0":
+"@types/express-session@npm:1.19.0":
   version: 1.19.0
   resolution: "@types/express-session@npm:1.19.0"
   dependencies:
@@ -10577,15 +10229,6 @@ __metadata:
   version: 2.0.5
   resolution: "@types/http-errors@npm:2.0.5"
   checksum: 10/a88da669366bc483e8f3b3eb3d34ada5f8d13eeeef851b1204d77e2ba6fc42aba4566d877cca5c095204a3f4349b87fe397e3e21288837bdd945dd514120755b
-  languageName: node
-  linkType: hard
-
-"@types/ioredis@npm:*":
-  version: 4.28.10
-  resolution: "@types/ioredis@npm:4.28.10"
-  dependencies:
-    "@types/node": "npm:*"
-  checksum: 10/c160dccab11b9bdc49e753a8fb4c18ccd0dd97c9b5aa966514cdc3f3fb6cd007e421f1de6044565446acd59059b18c8d8f6ae878c013d623a24ed196adead6f3
   languageName: node
   linkType: hard
 
@@ -10736,15 +10379,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/passport@npm:1.0.4":
-  version: 1.0.4
-  resolution: "@types/passport@npm:1.0.4"
-  dependencies:
-    "@types/express": "npm:*"
-  checksum: 10/1cdf908edadffe4ed603671d5a8051a439bf8b3f6430280b79cc741214ea9244665481065d5f984d86fa40b469861b81a12e01cdbe211887d344820c6c3ae355
-  languageName: node
-  linkType: hard
-
 "@types/pg@npm:8.23.1":
   version: 8.23.1
   resolution: "@types/pg@npm:8.23.1"
@@ -10808,15 +10442,6 @@ __metadata:
   dependencies:
     csstype: "npm:^3.2.2"
   checksum: 10/d892d32fa78dcc07f937640e32815e8f792d664b661f2cf960d4f84f4799a0b774fbd45ee0ed6490040635038f3cee3a6bea641743be39c6965e8f4575accbcb
-  languageName: node
-  linkType: hard
-
-"@types/redis@npm:2.8.32":
-  version: 2.8.32
-  resolution: "@types/redis@npm:2.8.32"
-  dependencies:
-    "@types/node": "npm:*"
-  checksum: 10/3e384297625ff410a51ae1e74531022f37e812ef5a9d17b593b4c964ec974c9af1d572f26932ae5ace032808134caece73d056edb57bff1d2538698e3f4d028e
   languageName: node
   linkType: hard
 
@@ -11662,7 +11287,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@ui/page-metadata@workspace:*, @ui/page-metadata@workspace:ui/page-metadata":
+"@ui/page-metadata@workspace:ui/page-metadata":
   version: 0.0.0-use.local
   resolution: "@ui/page-metadata@workspace:ui/page-metadata"
   dependencies:
@@ -11751,7 +11376,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@ui/theme@npm:0.0.5, @ui/theme@workspace:*, @ui/theme@workspace:0.0.5, @ui/theme@workspace:^, @ui/theme@workspace:shared/client/theme":
+"@ui/theme@npm:0.0.5, @ui/theme@workspace:*, @ui/theme@workspace:^, @ui/theme@workspace:shared/client/theme":
   version: 0.0.0-use.local
   resolution: "@ui/theme@workspace:shared/client/theme"
   dependencies:
@@ -13052,15 +12677,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"axios@npm:0.21.4":
-  version: 0.21.4
-  resolution: "axios@npm:0.21.4"
-  dependencies:
-    follow-redirects: "npm:^1.14.0"
-  checksum: 10/da644592cb6f8f9f8c64fdabd7e1396d6769d7a4c1ea5f8ae8beb5c2eb90a823e3a574352b0b934ac62edc762c0f52647753dc54f7d07279127a7e5c4cd20272
-  languageName: node
-  linkType: hard
-
 "axios@npm:^1.6.1":
   version: 1.22.0
   resolution: "axios@npm:1.22.0"
@@ -14192,13 +13808,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"base64url@npm:3.x.x":
-  version: 3.0.1
-  resolution: "base64url@npm:3.0.1"
-  checksum: 10/a77b2a3a526b3343e25be424de3ae0aa937d78f6af7c813ef9020ef98001c0f4e2323afcd7d8b2d2978996bf8c42445c3e9f60c218c622593e5fdfd54a3d6e18
-  languageName: node
-  linkType: hard
-
 "baseline-browser-mapping@npm:^2.10.12":
   version: 2.10.20
   resolution: "baseline-browser-mapping@npm:2.10.20"
@@ -14296,24 +13905,6 @@ __metadata:
   version: 3.7.2
   resolution: "bluebird@npm:3.7.2"
   checksum: 10/007c7bad22c5d799c8dd49c85b47d012a1fe3045be57447721e6afbd1d5be43237af1db62e26cb9b0d9ba812d2e4ca3bac82f6d7e016b6b88de06ee25ceb96e7
-  languageName: node
-  linkType: hard
-
-"body-parser@npm:1.19.0":
-  version: 1.19.0
-  resolution: "body-parser@npm:1.19.0"
-  dependencies:
-    bytes: "npm:3.1.0"
-    content-type: "npm:~1.0.4"
-    debug: "npm:2.6.9"
-    depd: "npm:~1.1.2"
-    http-errors: "npm:1.7.2"
-    iconv-lite: "npm:0.4.24"
-    on-finished: "npm:~2.3.0"
-    qs: "npm:6.7.0"
-    raw-body: "npm:2.4.0"
-    type-is: "npm:~1.6.17"
-  checksum: 10/6ed5f3f42f3038301673d90ea1616f7670e78795018904cf581d361523bfa24a7b6d998015d9cdd02668cd70e85d8b3b4b40023e4128e8aec1ddaf6ed1693dc1
   languageName: node
   linkType: hard
 
@@ -14566,13 +14157,6 @@ __metadata:
   dependencies:
     streamsearch: "npm:^1.1.0"
   checksum: 10/bee10fa10ea58e7e3e7489ffe4bda6eacd540a17de9f9cd21cc37e297b2dd9fe52b2715a5841afaec82900750d810d01d7edb4b2d456427f449b92b417579763
-  languageName: node
-  linkType: hard
-
-"bytes@npm:3.1.0":
-  version: 3.1.0
-  resolution: "bytes@npm:3.1.0"
-  checksum: 10/7c3b21c5d9d44ed455460d5d36a31abc6fa2ce3807964ba60a4b03fd44454c8cf07bb0585af83bfde1c5cc2ea4bbe5897bc3d18cd15e0acf25a3615a35aba2df
   languageName: node
   linkType: hard
 
@@ -15331,16 +14915,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"connect-redis@npm:3.4.2":
-  version: 3.4.2
-  resolution: "connect-redis@npm:3.4.2"
-  dependencies:
-    debug: "npm:^4.1.1"
-    redis: "npm:^2.8.0"
-  checksum: 10/7466655c83db81a97d1ebc9eea2db6c82f5cdcafdf7042ad471154ba262077ae00dd1aa4e01119d81b8ad7d25fe7eec11a755ee94d3ece5ab1c71d50d7853a92
-  languageName: node
-  linkType: hard
-
 "console-control-strings@npm:^1.0.0, console-control-strings@npm:~1.1.0":
   version: 1.1.0
   resolution: "console-control-strings@npm:1.1.0"
@@ -15417,16 +14991,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"cookie-parser@npm:1.4.4":
-  version: 1.4.4
-  resolution: "cookie-parser@npm:1.4.4"
-  dependencies:
-    cookie: "npm:0.3.1"
-    cookie-signature: "npm:1.0.6"
-  checksum: 10/52eabd66f471c8745c7266324d70cec2be830cbbf2354b51c9484c8962ff983e4d315e77a001cdcff37619db2a86efe1f1f5c8ce7e095bfa016ae79df954db4f
-  languageName: node
-  linkType: hard
-
 "cookie-parser@npm:1.4.7":
   version: 1.4.7
   resolution: "cookie-parser@npm:1.4.7"
@@ -15455,20 +15019,6 @@ __metadata:
   version: 1.0.7
   resolution: "cookie-signature@npm:1.0.7"
   checksum: 10/1a62808cd30d15fb43b70e19829b64d04b0802d8ef00275b57d152de4ae6a3208ca05c197b6668d104c4d9de389e53ccc2d3bc6bcaaffd9602461417d8c40710
-  languageName: node
-  linkType: hard
-
-"cookie@npm:0.3.1":
-  version: 0.3.1
-  resolution: "cookie@npm:0.3.1"
-  checksum: 10/21ef996b032cd6c7c73c5b980c534338f1048b412be82164779b4aa046afc9fe490b162055cfd5162417cd11bdf40e9ad0f09fa384513a99e84247ed73987a1c
-  languageName: node
-  linkType: hard
-
-"cookie@npm:0.4.0":
-  version: 0.4.0
-  resolution: "cookie@npm:0.4.0"
-  checksum: 10/494314fb0edfc3262e7809ba184829f3dea798800bf81c3e6ca5185083f75ba10fe37ee32a2aa5a4cd79ea1abcc1452ec47d331a4e6beaceaa30b8e6b3ec7636
   languageName: node
   linkType: hard
 
@@ -16073,13 +15623,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"denque@npm:^1.5.0":
-  version: 1.5.1
-  resolution: "denque@npm:1.5.1"
-  checksum: 10/dbde01a987d95205f7563c67411e0964073a6b38e4cf2ff190cf91f71e2ce3f51c40bacd31f2a5497e0ff82366bcfd8231d3659cb03f987279130058d512aa29
-  languageName: node
-  linkType: hard
-
 "depd@npm:^1.1.2, depd@npm:~1.1.2":
   version: 1.1.2
   resolution: "depd@npm:1.1.2"
@@ -16368,13 +15911,6 @@ __metadata:
   version: 0.0.2
   resolution: "dotty@npm:0.0.2"
   checksum: 10/8bca45dbcdb8f03f45c87bc8df501831927c387469ef4c16e607aef48da233272bcf50e3521c582d42f7e2494a86d0a47e8cdb30f9a22872ee04e3efab55de35
-  languageName: node
-  linkType: hard
-
-"double-ended-queue@npm:^2.1.0-0":
-  version: 2.1.0-0
-  resolution: "double-ended-queue@npm:2.1.0-0"
-  checksum: 10/873661712790b1e1b7f598255cc6fa272f080ddfa74ea916277d96ef1a9bc02bf236103f493384593b39b9433c6831a1e6b2b27f5149cc610765da7b16b0db0e
   languageName: node
   linkType: hard
 
@@ -17540,22 +17076,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"express-session@npm:1.17.0":
-  version: 1.17.0
-  resolution: "express-session@npm:1.17.0"
-  dependencies:
-    cookie: "npm:0.4.0"
-    cookie-signature: "npm:1.0.6"
-    debug: "npm:2.6.9"
-    depd: "npm:~2.0.0"
-    on-headers: "npm:~1.0.2"
-    parseurl: "npm:~1.3.3"
-    safe-buffer: "npm:5.2.0"
-    uid-safe: "npm:~2.1.5"
-  checksum: 10/953bd4856e34c85c88e4562004bcc99e113c6879368e32077680f58a1d731c06f56b20d3cd96cda95a027b2bfeae483647124a7e913b956d66e817c89b0f6832
-  languageName: node
-  linkType: hard
-
 "express-session@npm:1.19.0":
   version: 1.19.0
   resolution: "express-session@npm:1.19.0"
@@ -18018,16 +17538,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"follow-redirects@npm:^1.14.0":
-  version: 1.14.7
-  resolution: "follow-redirects@npm:1.14.7"
-  peerDependenciesMeta:
-    debug:
-      optional: true
-  checksum: 10/533a18c2dc8eaed399bb97504c36cc6bb9fe8ee02fbc75c6df45d302d79c986ce26dcdb634d1e4932910baa71eae744786eb8b69d39682fb0beb5e561167e7c2
-  languageName: node
-  linkType: hard
-
 "follow-redirects@npm:^1.16.2":
   version: 1.16.3
   resolution: "follow-redirects@npm:1.16.3"
@@ -18116,13 +17626,6 @@ __metadata:
   dependencies:
     fetch-blob: "npm:^3.1.2"
   checksum: 10/9b5001d2edef3c9449ac3f48bd4f8cc92e7d0f2e7c1a5c8ba555ad4e77535cc5cf621fabe49e97f304067037282dd9093b9160a3cb533e46420b446c4e6bc06f
-  languageName: node
-  linkType: hard
-
-"forwarded-parse@npm:^2.1.0":
-  version: 2.1.2
-  resolution: "forwarded-parse@npm:2.1.2"
-  checksum: 10/fca4df8898248d123d9d29a9fdf48005dd757366c2c17c1e195e8311a9aa89caf9f5e592f58f7d3d635087675ff39e85c32c6205838510f6f1fa4109de519930
   languageName: node
   linkType: hard
 
@@ -19161,19 +18664,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"http-errors@npm:1.7.2":
-  version: 1.7.2
-  resolution: "http-errors@npm:1.7.2"
-  dependencies:
-    depd: "npm:~1.1.2"
-    inherits: "npm:2.0.3"
-    setprototypeof: "npm:1.1.1"
-    statuses: "npm:>= 1.5.0 < 2"
-    toidentifier: "npm:1.0.0"
-  checksum: 10/cf8da344b181599d19a2bfedcbe7c946945a907f2825a0c89e119ce9f9c9a421a49898afe3291485b40ffbbd587b62326f9becc7aa053036eff2559d9436defb
-  languageName: node
-  linkType: hard
-
 "http-errors@npm:1.8.1":
   version: 1.8.1
   resolution: "http-errors@npm:1.8.1"
@@ -19465,13 +18955,6 @@ __metadata:
   version: 2.0.4
   resolution: "inherits@npm:2.0.4"
   checksum: 10/cd45e923bee15186c07fa4c89db0aace24824c482fb887b528304694b2aa6ff8a898da8657046a5dcf3e46cd6db6c61629551f9215f208d7c3f157cf9b290521
-  languageName: node
-  linkType: hard
-
-"inherits@npm:2.0.3":
-  version: 2.0.3
-  resolution: "inherits@npm:2.0.3"
-  checksum: 10/8771303d66c51be433b564427c16011a8e3fbc3449f1f11ea50efb30a4369495f1d0e89f0fc12bdec0bd7e49102ced5d137e031d39ea09821cb3c717fcf21e69
   languageName: node
   linkType: hard
 
@@ -23403,13 +22886,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"oauth@npm:0.9.x":
-  version: 0.9.15
-  resolution: "oauth@npm:0.9.15"
-  checksum: 10/6b0b10be19a461da417a37ea2821a773ef74dd667563291e1e83b2024b88e6571b0323a0a6887f2390fbaf28cc6ce5bfe0484fc22162b975305b1e19b76f5597
-  languageName: node
-  linkType: hard
-
 "object-assign@npm:^4, object-assign@npm:^4.0.1, object-assign@npm:^4.1.0, object-assign@npm:^4.1.1":
   version: 4.1.1
   resolution: "object-assign@npm:4.1.1"
@@ -23540,13 +23016,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"on-headers@npm:~1.0.2":
-  version: 1.0.2
-  resolution: "on-headers@npm:1.0.2"
-  checksum: 10/870766c16345855e2012e9422ba1ab110c7e44ad5891a67790f84610bd70a72b67fdd71baf497295f1d1bf38dd4c92248f825d48729c53c0eae5262fb69fa171
-  languageName: node
-  linkType: hard
-
 "on-headers@npm:~1.1.0":
   version: 1.1.0
   resolution: "on-headers@npm:1.1.0"
@@ -23648,15 +23117,6 @@ __metadata:
     stdin-discarder: "npm:^0.3.2"
     string-width: "npm:^8.1.0"
   checksum: 10/58b0b6c6ee20b30806e2e0bbf84f81b7517e21c9b721d0b7f186e12b9ef2e0be190174bf53085123efae6c8d120dcd9788708602e78e91188b9e12ff71abc275
-  languageName: node
-  linkType: hard
-
-"original-url@npm:1.2.3":
-  version: 1.2.3
-  resolution: "original-url@npm:1.2.3"
-  dependencies:
-    forwarded-parse: "npm:^2.1.0"
-  checksum: 10/cdb63222ba5f845f5dee2d2d20f84fb16a41bba9f247013042b35171121892924d5bc4050937a28f965c49575d96ec24789db3375e7bba2fe1d7b49f04e654f7
   languageName: node
   linkType: hard
 
@@ -23983,43 +23443,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"passport-oauth2-refresh@npm:1.1.0":
-  version: 1.1.0
-  resolution: "passport-oauth2-refresh@npm:1.1.0"
-  checksum: 10/0b1414972ac0aae6da2d246225edcf893df0ea9c0bc220b85b1af12ab5268b983bb723cbba09738900174da4062b0e20653cbe44615ae73cfb3c4c3527138cc3
-  languageName: node
-  linkType: hard
-
-"passport-oauth2@npm:1.5.0":
-  version: 1.5.0
-  resolution: "passport-oauth2@npm:1.5.0"
-  dependencies:
-    base64url: "npm:3.x.x"
-    oauth: "npm:0.9.x"
-    passport-strategy: "npm:1.x.x"
-    uid2: "npm:0.0.x"
-    utils-merge: "npm:1.x.x"
-  checksum: 10/fed204675f5f58fe9f1298c84b1b9872aca25d068c88535273f37ec7ba4056e30263f74be027cd0abe3f84f095c27bc6f6bd7321c7f48694579c42be399ccd5a
-  languageName: node
-  linkType: hard
-
-"passport-strategy@npm:1.x.x":
-  version: 1.0.0
-  resolution: "passport-strategy@npm:1.0.0"
-  checksum: 10/5086693f2508e538dffa55a338c89fe8192fb5f4478c71f80cd5890b8573419a098f4fec88b505374f60bbe9049f6f24b9f3992678612528a3370b4dc73354a2
-  languageName: node
-  linkType: hard
-
-"passport@npm:0.4.0":
-  version: 0.4.0
-  resolution: "passport@npm:0.4.0"
-  dependencies:
-    passport-strategy: "npm:1.x.x"
-    pause: "npm:0.0.1"
-  checksum: 10/6f519446392c427f0aac2615b2c04ada84893c91ac352ab2bd1dd93b1fd8c89a47ae89636817b9635516959a2f77c5831b3241e7fb77ac7844cf431cadd01d4c
-  languageName: node
-  linkType: hard
-
 "path-browserify@npm:^1.0.1":
   version: 1.0.1
   resolution: "path-browserify@npm:1.0.1"
@@ -24147,13 +23570,6 @@ __metadata:
   version: 2.0.3
   resolution: "pathe@npm:2.0.3"
   checksum: 10/01e9a69928f39087d96e1751ce7d6d50da8c39abf9a12e0ac2389c42c83bc76f78c45a475bd9026a02e6a6f79be63acc75667df855862fe567d99a00a540d23d
-  languageName: node
-  linkType: hard
-
-"pause@npm:0.0.1":
-  version: 0.0.1
-  resolution: "pause@npm:0.0.1"
-  checksum: 10/e96ee581b68085e6f2ba5adbcb4d4a41fe88e5b514061e76df2fe1905f0f65f4fe5a843b538e9551122c6b9184ff4be266c2ee0ea4614702f9a3d04466d9f462
   languageName: node
   linkType: hard
 
@@ -24597,7 +24013,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"prop-types@npm:^15.6.2, prop-types@npm:^15.7.2":
+"prop-types@npm:^15.6.2":
   version: 15.7.2
   resolution: "prop-types@npm:15.7.2"
   dependencies:
@@ -24754,13 +24170,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"qs@npm:6.7.0":
-  version: 6.7.0
-  resolution: "qs@npm:6.7.0"
-  checksum: 10/d8f4b216c6777853c17586dc17fa685fb4e14269dbf6e860add6c0c61fd12137dc7aa4bf5066a794ba9a8dbb9c11e9ef20b72db763228701be95546ea807213a
-  languageName: node
-  linkType: hard
-
 "qs@npm:6.9.6":
   version: 6.9.6
   resolution: "qs@npm:6.9.6"
@@ -24840,18 +24249,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"raw-body@npm:2.4.0":
-  version: 2.4.0
-  resolution: "raw-body@npm:2.4.0"
-  dependencies:
-    bytes: "npm:3.1.0"
-    http-errors: "npm:1.7.2"
-    iconv-lite: "npm:0.4.24"
-    unpipe: "npm:1.0.0"
-  checksum: 10/aa2c506055f32448211a4933c728b6a3d715101975328071ad4aad210a19e5cadd7666d1acc139ed59c7519e5a044a1a19285d4b4bb542d93de6187acf4a5ebf
-  languageName: node
-  linkType: hard
-
 "raw-body@npm:2.4.2":
   version: 2.4.2
   resolution: "raw-body@npm:2.4.2"
@@ -24908,13 +24305,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-fast-compare@npm:^3.1.1":
-  version: 3.2.0
-  resolution: "react-fast-compare@npm:3.2.0"
-  checksum: 10/26ed35d425f197f04c85d572eac943d901a2713335b79483d4f3f94ee5caf97f20678f89bedd385ace9b1637890c88fc5442d732bad0871135643d9703312cd7
-  languageName: node
-  linkType: hard
-
 "react-helmet@npm:5.2.1":
   version: 5.2.1
   resolution: "react-helmet@npm:5.2.1"
@@ -24926,20 +24316,6 @@ __metadata:
   peerDependencies:
     react: ">=15.0.0"
   checksum: 10/3638fc0e5af0cf73055d899cf85853a0542946a65224d88805d61ccc657e07f98b2508c69d4d3c1389a9a4eb0f85d5a17c48e6bd8ced3464e5ce6473dafaed32
-  languageName: node
-  linkType: hard
-
-"react-helmet@npm:6.1.0":
-  version: 6.1.0
-  resolution: "react-helmet@npm:6.1.0"
-  dependencies:
-    object-assign: "npm:^4.1.1"
-    prop-types: "npm:^15.7.2"
-    react-fast-compare: "npm:^3.1.1"
-    react-side-effect: "npm:^2.1.0"
-  peerDependencies:
-    react: ">=16.3.0"
-  checksum: 10/eff25231384bb0a229870a0552839953a59af17f0ff5e8bca1b8c8fdf19a329e4c00c7fa2fcedc8be5d73f5c7bebb30cf9a32ea58efc7c8f726a10dba51f48a2
   languageName: node
   linkType: hard
 
@@ -25038,15 +24414,6 @@ __metadata:
   peerDependencies:
     react: ^0.13.0 || ^0.14.0 || ^15.0.0 || ^16.0.0
   checksum: 10/0f327aed121a8295d0078e099cad870119f9316807dcabb42663d792211c79ff870912e7bc6c5be55b3f3a7c23e67e87130a71bc3fbce57aa929d93f5a9bfd1a
-  languageName: node
-  linkType: hard
-
-"react-side-effect@npm:^2.1.0":
-  version: 2.1.1
-  resolution: "react-side-effect@npm:2.1.1"
-  peerDependencies:
-    react: ^16.3.0 || ^17.0.0
-  checksum: 10/8db82e6d6fc8807bf2c7deb729936e580c9b069e81fba6f4d2090bd86639dab6b2f9512ccde0cf38f7fc59085de943e81fc4c9cdda13d250d1fcaee204ad4f49
   languageName: node
   linkType: hard
 
@@ -25208,48 +24575,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"redis-commands@npm:^1.2.0, redis-commands@npm:^1.7.0":
-  version: 1.7.0
-  resolution: "redis-commands@npm:1.7.0"
-  checksum: 10/c3c86ecefb7552d4333024dba8e0f1f6516568c2a74fd41643768781fb909524c7a581027d75e2456be1f0b7f08505c4c2252c6234abe044626455ef645c9459
-  languageName: node
-  linkType: hard
-
-"redis-errors@npm:^1.0.0, redis-errors@npm:^1.2.0":
-  version: 1.2.0
-  resolution: "redis-errors@npm:1.2.0"
-  checksum: 10/001c11f63ddd52d7c80eb4f4ede3a9433d29a458a7eea06b9154cb37c9802a218d93b7988247aa8c958d4b5d274b18354e8853c148f1096fda87c6e675cfd3ee
-  languageName: node
-  linkType: hard
-
-"redis-parser@npm:^2.6.0":
-  version: 2.6.0
-  resolution: "redis-parser@npm:2.6.0"
-  checksum: 10/79786a19680eed2d8d05055f9942f8b5ad52bbc901943dd557b2032f2fffe545e03bf24e7c903d68a89586adaaa70421f7d52f432dd0992503fc6c3ba5523f1b
-  languageName: node
-  linkType: hard
-
-"redis-parser@npm:^3.0.0":
-  version: 3.0.0
-  resolution: "redis-parser@npm:3.0.0"
-  dependencies:
-    redis-errors: "npm:^1.0.0"
-  checksum: 10/b10846844b4267f19ce1a6529465819c3d78c3e89db7eb0c3bb4eb19f83784797ec411274d15a77dbe08038b48f95f76014b83ca366dc955a016a3a0a0234650
-  languageName: node
-  linkType: hard
-
-"redis@npm:3.1.2":
-  version: 3.1.2
-  resolution: "redis@npm:3.1.2"
-  dependencies:
-    denque: "npm:^1.5.0"
-    redis-commands: "npm:^1.7.0"
-    redis-errors: "npm:^1.2.0"
-    redis-parser: "npm:^3.0.0"
-  checksum: 10/a8a2973bbfe98b4fd295f4e560d212106887e7adecfa23f9ee3207cefac080f261a06027a867293f8ed78ebc18e2541e132eea8642af7283e75ef7aa61c2a83a
-  languageName: node
-  linkType: hard
-
 "redis@npm:6.4.0":
   version: 6.4.0
   resolution: "redis@npm:6.4.0"
@@ -25260,17 +24585,6 @@ __metadata:
     "@redis/search": "npm:6.4.0"
     "@redis/time-series": "npm:6.4.0"
   checksum: 10/3859ac81d4b3b93f28c9d0ef94045d736bae434324a647438e76e395a46a992a91e324cfff1580c4564ba382342d1449c68ac05b363793911a643621807f31f2
-  languageName: node
-  linkType: hard
-
-"redis@npm:^2.8.0":
-  version: 2.8.0
-  resolution: "redis@npm:2.8.0"
-  dependencies:
-    double-ended-queue: "npm:^2.1.0-0"
-    redis-commands: "npm:^1.2.0"
-    redis-parser: "npm:^2.6.0"
-  checksum: 10/2ce08ac5fd1ee7a0a48dedf3a886e878c208391cbe65f3d36df9e32e06dca161c5b0a1e922a877221b17c30bc1c31ca96947aaee1bddeaea9a0fe53c3494d96e
   languageName: node
   linkType: hard
 
@@ -25902,13 +25216,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"safe-buffer@npm:5.2.0":
-  version: 5.2.0
-  resolution: "safe-buffer@npm:5.2.0"
-  checksum: 10/2e8f7b7936104df9b72d6d2ef10d6a07bc0af874ec0f331ada58f302eb2f10ea91df01eca59cf858de9510d8407ea7293afec23752dbb2317ca8bf737ca00110
-  languageName: node
-  linkType: hard
-
 "safe-buffer@npm:5.2.1, safe-buffer@npm:^5.0.1, safe-buffer@npm:^5.1.2, safe-buffer@npm:^5.2.1, safe-buffer@npm:~5.2.0, safe-buffer@npm:~5.2.1":
   version: 5.2.1
   resolution: "safe-buffer@npm:5.2.1"
@@ -26246,13 +25553,6 @@ __metadata:
     es-errors: "npm:^1.3.0"
     es-object-atoms: "npm:^1.0.0"
   checksum: 10/b87f8187bca595ddc3c0721ece4635015fd9d7cb294e6dd2e394ce5186a71bbfa4dc8a35010958c65e43ad83cde09642660e61a952883c24fd6b45ead15f045c
-  languageName: node
-  linkType: hard
-
-"setprototypeof@npm:1.1.1":
-  version: 1.1.1
-  resolution: "setprototypeof@npm:1.1.1"
-  checksum: 10/b8fcf5b4b8325ea638712ed6e62f8e0ffac69eef1390305a5331046992424e484d4d6603a18d84d4c08c3def50b9195d9e707b747aed5eec15ee66a2a6508318
   languageName: node
   linkType: hard
 
@@ -27701,13 +27001,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"toidentifier@npm:1.0.0":
-  version: 1.0.0
-  resolution: "toidentifier@npm:1.0.0"
-  checksum: 10/199e6bfca1531d49b3506cff02353d53ec987c9ee10ee272ca6484ed97f1fc10fb77c6c009079ca16d5c5be4a10378178c3cacdb41ce9ec954c3297c74c6053e
-  languageName: node
-  linkType: hard
-
 "toidentifier@npm:1.0.1, toidentifier@npm:~1.0.1":
   version: 1.0.1
   resolution: "toidentifier@npm:1.0.1"
@@ -27952,7 +27245,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"type-is@npm:^1.6.18, type-is@npm:~1.6.17, type-is@npm:~1.6.18":
+"type-is@npm:^1.6.18, type-is@npm:~1.6.18":
   version: 1.6.18
   resolution: "type-is@npm:1.6.18"
   dependencies:
@@ -28096,13 +27389,6 @@ __metadata:
   dependencies:
     random-bytes: "npm:~1.0.0"
   checksum: 10/07536043da9a026f4a2bc397543d0ace7587449afa1d9d2c4fd3ce76af8a5263a678788bcc429dff499ef29d45843cd5ee9d05434450fcfc19cc661229f703d1
-  languageName: node
-  linkType: hard
-
-"uid2@npm:0.0.x":
-  version: 0.0.4
-  resolution: "uid2@npm:0.0.4"
-  checksum: 10/e92325ce2e3b7be504b19e835dbb5a8b0495031f364b08ca46745468ed0ae0f202a4fdaf99a1a2715844156efc3ab410456ae24a0f7c0ae4b0a2e9f2784edfd9
   languageName: node
   linkType: hard
 
@@ -28369,7 +27655,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"utils-merge@npm:1.0.1, utils-merge@npm:1.x.x":
+"utils-merge@npm:1.0.1":
   version: 1.0.1
   resolution: "utils-merge@npm:1.0.1"
   checksum: 10/5d6949693d58cb2e636a84f3ee1c6e7b2f9c16cb1d42d0ecb386d8c025c69e327205aa1c69e2868cc06a01e5e20681fbba55a4e0ed0cce913d60334024eae798

@@ -4,9 +4,15 @@
   "license": "BSD-3-Clause",
   "type": "module",
   "exports": {
-    "./account/verification": "./src/account/pages/verification/index.ts",
+    "./account/login": "./src/account/pages/login/index.ts",
+    "./account/recovery": "./src/account/pages/recovery/index.ts",
+    "./account/recovery-complete": "./src/account/pages/recovery-complete/index.ts",
+    "./account/registration": "./src/account/pages/registration/index.ts",
+    "./account/registration-complete": "./src/account/pages/registration-complete/index.ts",
+    "./account/role": "./src/account/features/role/index.ts",
+    "./account/security": "./src/account/pages/security/index.ts",
     "./account/settings": "./src/account/pages/settings/index.ts",
-    "./account/role": "./src/account/features/role/index.ts"
+    "./account/verification": "./src/account/pages/verification/index.ts"
   },
   "dependencies": {
     "@serenity/api": "workspace:*",
