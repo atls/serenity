@@ -10,6 +10,8 @@ import React                                 from 'react'
 
 import { ArrowForwardIcon }                  from '@ui/icons'
 
+import { Button }                            from '../button/view.js'
+import { quiet }                             from '../button/appearance.js'
 import { appearance }                        from '../input/appearance.js'
 import { container }                         from './styles.css.js'
 import { dropdownClassName }                 from './styles.css.js'
@@ -100,16 +102,17 @@ export const Search = ({
       {...inputProps}
       trailingAddon={
         onSelectValue && (
-          <button
+          <Button
+            appearance={quiet}
             type='button'
-            className={submitButton}
+            shape={submitButton}
             aria-label={placeholder}
             onClick={() => {
               onSelectValue(value)
             }}
           >
             <ArrowForwardIcon color='currentColor' width={24} height={24} />
-          </button>
+          </Button>
         )
       }
     />

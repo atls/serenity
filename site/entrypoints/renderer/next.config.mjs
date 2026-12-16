@@ -22,6 +22,9 @@ const nextConfig = {
   transpilePackages: [
     '@atls-ui-parts/button',
     '@atls-ui-parts/input',
+    '@atls-ui-parts/layout',
+    '@atls-ui-parts/text',
+    '@atls-ui-parts/link',
     '@atls-ui-parts/theme',
     '@atls-ui-parts/icons',
     '@atls-ui/theme',

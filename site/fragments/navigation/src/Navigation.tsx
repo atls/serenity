@@ -10,6 +10,7 @@ import React                              from 'react'
 import { Chat }                           from '@collaboration/client/discussion/chat'
 import { Mark }                           from '@serenity/ui/brand'
 import { Button }                         from '@serenity/ui/button'
+import { Text }                           from '@serenity/ui/text'
 import { DrawerProvider }                 from '@ui/drawer'
 import { ArrowDownIcon }                  from '@ui/icons'
 import { Layout }                         from '@ui/layout'
@@ -113,7 +114,7 @@ export const Navigation = ({
           })}
           onClick={visibleMenu ? closeMenu : openMenu}
         >
-          <span aria-hidden='true' className={bars} />
+          <Text display='block' aria-hidden='true' className={bars} />
         </Button>
       </Layout>
     </UINavigation>

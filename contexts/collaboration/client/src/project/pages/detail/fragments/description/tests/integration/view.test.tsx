@@ -1,4 +1,5 @@
 import '@testing/fragment-dom'
+import '@testing/fragment-dom/hyperion'
 
 import { it }                     from 'node:test'
 
@@ -11,7 +12,7 @@ import { ThemeProvider }          from '@ui/theme'
 import { assertFragmentSnapshot } from '@testing/fragment-dom'
 import { renderFragment }         from '@testing/fragment-dom'
 
-import { ProjectsDetail }         from '../../view.js'
+const { ProjectsDetail } = await import('../../view.js')
 
 const TestComponent = () => {
   const intl = useIntl()

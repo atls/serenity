@@ -1,9 +1,9 @@
-import type { Relation }             from '@collaboration/application'
-import type { Relations }            from '@collaboration/application'
+import type { Relation }             from '@collaboration/application/permissions/ports'
+import type { Relations }            from '@collaboration/application/permissions/ports'
 
 import { Injectable }                from '@nestjs/common'
 
-import { prefix }                    from '@collaboration/application/permissions'
+import { prefix }                    from '@collaboration/application/permissions/ports'
 
 import { KetoReadError }             from './errors/read.js'
 import { UnconfirmedRelationsError } from './errors/unconfirmed-relations.js'

@@ -1,0 +1,6 @@
+export { ChangeAccountTypeCommand }       from './commands/change-account-type.js'
+export { UpdateSpecialistCommand }        from './commands/update.js'
+export { SpecialistReviewCreatedHandler } from './handlers/review-created.js'
+export { RecalculateRatingHandler }       from './handlers/recalculate-rating.js'
+export { ManageSpecialists }              from './manage.js'
+export { ReadSpecialists }                from './read.js'
