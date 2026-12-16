@@ -1,4 +1,4 @@
-name: Serenity Site partial rollout check
+name: Serenity Site Buildpacks latest check
 
 on:
   push:
@@ -10,9 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      packages: write
     env:
-      SITE_IMAGE: ghcr.io/atls/serenity-site-renderer-entrypoint:partial-check-1929-${{ github.run_id }}-${{ github.run_attempt }}
+      SITE_IMAGE: serenity-site:buildpacks-latest
       RELEASE_SHA: e9471cf6923856aa8098760f7613b83108309d35
     steps:
       - name: Checkout released Serenity
@@ -24,13 +23,6 @@ jobs:
       - name: Verify the exact source
         run: test "$(git rev-parse HEAD)" = "$RELEASE_SHA"
 
-      - name: Login to GHCR
-        uses: docker/login-action@v4.6.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ github.token }}
-
       - name: Setup Buildx
         uses: docker/setup-buildx-action@v4.0.0
 
@@ -39,14 +31,14 @@ jobs:
         with:
           pack-version: 0.40.9
 
-      - name: Publish only Site
-        uses: atls/buildpacks/images@buildpack-root-2.1.1
+      - name: Build Site using the rolling release
+        uses: atls/buildpacks/images@latest
         with:
           operation: build
           image: ${{ env.SITE_IMAGE }}
-          latestImage: ${{ env.SITE_IMAGE }}-runner
+          publish: 'false'
           workspace: '@site/renderer-entrypoint'
-          builder: ghcr.io/atls/builder-base:24-2.1.1
+          builder: ghcr.io/atls/builder-base:24-latest
           buildpack: ghcr.io/atls/buildpack-yarn-workspace:latest
           trustExtraBuildpacks: 'true'
           source: https://github.com/atls/serenity
@@ -54,14 +46,10 @@ jobs:
         env:
           SKILLS_NPM_TOKEN: ${{ github.token }}
 
-      - name: Verify the published digest
+      - name: Verify the built application metadata
         run: |
-          digest="$(docker buildx imagetools inspect "$SITE_IMAGE" --format '{{json .Manifest.Digest}}' | jq -er '.')"
-          image="${SITE_IMAGE%:*}@$digest"
-          docker pull "$image"
-          docker image inspect "$image" | jq -e --arg sha "$RELEASE_SHA" '
+          docker image inspect "$SITE_IMAGE" | jq -e --arg sha "$RELEASE_SHA" '
             .[0] | .Architecture == "amd64" and
             .Config.Labels["org.opencontainers.image.source"] == "https://github.com/atls/serenity" and
             .Config.Labels["org.opencontainers.image.revision"] == $sha
           '
-          printf '%s\n' "$image" >> "$GITHUB_STEP_SUMMARY"
