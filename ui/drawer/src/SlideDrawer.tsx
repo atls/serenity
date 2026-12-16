@@ -39,7 +39,9 @@ const variants = {
 
 type DrawerStyleProps = LayoutProps & Omit<ColorProps, 'color' | 'opacity'> & PositionProps
 
-const StyledContainer = styled(motion.div)<DrawerStyleProps>(
+const StyledContainer = styled(motion.div, {
+  shouldForwardProp: (prop) => prop !== 'overflowY',
+})<DrawerStyleProps>(
   {
     backgroundColor: 'transparent',
     position: 'fixed',
@@ -79,38 +81,27 @@ export const SlideDrawer = ({
   direction = 'top',
   ...props
 }: SlideDrawerProps) => {
-  const [open, setOpen] = useState(false)
-  const [close, setClose] = useState(false)
-
+  const [present, setPresent] = useState(false)
   useEffect(() => {
-    if (visible) setOpen(true)
+    if (visible) setPresent(true)
   }, [visible])
-
-  if (typeof window !== 'undefined') {
-    if (!visible && open) {
-      setOpen(false)
-      setClose(true)
-      setTimeout(() => {
-        setClose(false)
-      }, 300)
-    }
-
-    if (visible || close) {
-      return createPortal(
-        <RemoveScroll forwardProps enabled={lockScroll}>
-          <StyledContainer
-            animate={open ? 'visible' : 'hidden'}
-            variants={variants}
-            custom={direction}
-            {...defaultContainerProps}
-            {...props}
-          >
-            {children}
-          </StyledContainer>
-        </RemoveScroll>,
-        document.body
-      )
-    }
-  }
-  return null
+  if (!present) return null
+  return createPortal(
+    <RemoveScroll forwardProps enabled={lockScroll && visible}>
+      <StyledContainer
+        initial='hidden'
+        animate={visible ? 'visible' : 'hidden'}
+        variants={variants}
+        custom={direction}
+        onAnimationComplete={(state) => {
+          if (state === 'hidden' && !visible) setPresent(false)
+        }}
+        {...defaultContainerProps}
+        {...props}
+      >
+        {children}
+      </StyledContainer>
+    </RemoveScroll>,
+    document.body
+  )
 }
