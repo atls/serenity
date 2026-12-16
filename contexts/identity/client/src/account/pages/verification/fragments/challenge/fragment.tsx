@@ -1,13 +1,21 @@
-import { FlowNode }         from '@atls/next-identity-integration'
-import { FlowNodeMessages } from '@atls/next-identity-integration'
-import { useFlow }          from '@atls/next-identity-integration'
-import { useSubmit }        from '@atls/next-identity-integration'
-import React                from 'react'
+import { useFlow }        from '@atls/next-identity-integration'
+import { useSubmit }      from '@atls/next-identity-integration'
+import { useIntl }        from 'react-intl'
+import React              from 'react'
 
-import { Button }           from '@serenity/ui/button'
-import { Input }            from '@serenity/ui/input'
+import { Button }         from '@serenity/ui/button'
+import { Link }           from '@serenity/ui/link'
+import { Paragraph }      from '@serenity/ui/text'
+
+import { AccessForm }     from '../../../../widgets/access/index.js'
+import { AccessHeading }  from '../../../../widgets/access/index.js'
+import { EmailField }     from '../../../../widgets/access/index.js'
+import { notice }         from '../../../../widgets/access/index.js'
+import { accessMessages } from '../../../../widgets/access/index.js'
+import { messages }       from '../../locales/messages.js'
 
 export function VerificationFragment() {
+  const intl = useIntl()
   const { flow, loading } = useFlow()
   const { onSubmit, submitting } = useSubmit()
   const verified = flow?.state === 'passed_challenge'
@@ -15,53 +23,43 @@ export function VerificationFragment() {
   const sent = flow?.state === 'sent_email'
   return (
     <>
-      <h1>{verified ? 'Почта подтверждена' : 'Подтвердите почту'}</h1>
-      {loading && <p role='status'>Проверяем ссылку…</p>}
+      <AccessHeading>
+        {verified
+          ? intl.formatMessage(accessMessages.verified)
+          : intl.formatMessage(messages.prompt)}
+      </AccessHeading>
+      {loading && (
+        <Paragraph className={notice} role='status'>
+          {intl.formatMessage(messages.checking)}
+        </Paragraph>
+      )}
       {verified && (
-        <p role='status'>
-          Адрес подтверждён. <a href='/profile/settings'>Перейти в настройки</a>
-        </p>
+        <Paragraph className={notice} role='status'>
+          {intl.formatMessage(messages.confirmed)}{' '}
+          <Link href='/profile/settings'>{intl.formatMessage(messages.settings)}</Link>
+        </Paragraph>
       )}
       {!loading && !verified && (
-        <form
-          onSubmit={(event) => {
-            event.preventDefault()
-            if (!submitting && flow) onSubmit({ method: 'link' })
+        <AccessForm
+          pending={submitting}
+          onSubmit={() => {
+            if (flow) onSubmit({ method: 'link' })
           }}
         >
-          {error && <p role='alert'>Ссылка недействительна или устарела. Запросите новую.</p>}
-          {sent ? (
-            <p role='status'>Проверьте почту и перейдите по ссылке в письме.</p>
-          ) : (
-            <p>Если письмо не пришло, укажите адрес ещё раз.</p>
+          {error && (
+            <Paragraph className={notice} role='alert'>
+              {intl.formatMessage(accessMessages.invalidLink)}
+            </Paragraph>
           )}
-          <FlowNode name='email'>
-            {({ attributes }, value, change) => (
-              <Input
-                {...attributes}
-                required
-                autoComplete='email'
-                type='email'
-                value={value}
-                placeholder='Ваша почта'
-                onChange={(event) => {
-                  change(event.currentTarget.value)
-                }}
-              />
-            )}
-          </FlowNode>
-          <FlowNodeMessages name='email'>
-            {(notices) => (
-              <div role='alert'>
-                {notices.some((notice) => notice.type === 'error') && 'Проверьте адрес почты'}
-              </div>
-            )}
-          </FlowNodeMessages>
+          <Paragraph className={notice} role={sent ? 'status' : undefined}>
+            {intl.formatMessage(sent ? messages.sent : messages.newAddress)}
+          </Paragraph>
+          <EmailField name='email' label={intl.formatMessage(messages.email)} />
           <Button fullWidth type='submit' disabled={!flow || submitting}>
-            Отправить письмо ещё раз
+            {intl.formatMessage(messages.resend)}
           </Button>
-          <a href='/profile/settings'>Вернуться в настройки</a>
-        </form>
+          <Link href='/profile/settings'>{intl.formatMessage(messages.back)}</Link>
+        </AccessForm>
       )}
     </>
   )

@@ -25,7 +25,12 @@ export const Chat = ({
   onOpenChat,
 }: Pick<
   ComponentProps<typeof UIChat>,
-  'activeChat' | 'discussions' | 'messages' | 'onClose' | 'onOpenChat' | 'owner'
+  | 'activeChat'
+  | 'discussions'
+  | 'messages'
+  | 'onClose'
+  | 'onOpenChat'
+  | 'owner'
 > & {
   intl: IntlShape
   visible: boolean

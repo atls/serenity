@@ -1,73 +1,45 @@
-import { FlowNode }         from '@atls/next-identity-integration'
-import { FlowNodeMessages } from '@atls/next-identity-integration'
-import { FlowMessages }     from '@atls/next-identity-integration'
-import { useSubmit }        from '@atls/next-identity-integration'
-import { useFlow }          from '@atls/next-identity-integration'
-import { useIntl }          from 'react-intl'
+import { useSubmit }       from '@atls/next-identity-integration'
+import { useFlow }         from '@atls/next-identity-integration'
+import { useIntl }         from 'react-intl'
+import React               from 'react'
 
-import { Button }           from '@serenity/ui/button'
-import { Input }            from '@serenity/ui/input'
+import { Button }          from '@serenity/ui/button'
+import { Paragraph }       from '@serenity/ui/text'
 
-import { recoveryMessage }  from './notice.js'
-import messages             from '../../locales/messages.js'
+import { AccessHeading }   from '../../../../widgets/access/index.js'
+import { AccessForm }      from '../../../../widgets/access/index.js'
+import { EmailField }      from '../../../../widgets/access/index.js'
+import { accessMessages }  from '../../../../widgets/access/index.js'
+import { notice }          from '../../../../widgets/access/index.js'
+import { recoveryMessage } from './notice.js'
+import messages            from '../../locales/messages.js'
 
 export function RecoveryFragment() {
   const intl = useIntl()
   const { flow } = useFlow()
   const { submitting, onSubmit } = useSubmit()
+  const state = recoveryMessage(flow?.ui.messages ?? [])
   return (
     <>
-      <a href='/auth/login' aria-label='Назад'>
-        ←
-      </a>
-      <h1>{intl.formatMessage(messages.resetPassword)}</h1>
-      <form
-        onSubmit={(event) => {
-          event.preventDefault()
-          if (flow && !submitting) onSubmit({ method: 'link' })
+      <AccessHeading back='/auth/login'>{intl.formatMessage(messages.resetPassword)}</AccessHeading>
+      <AccessForm
+        pending={submitting}
+        onSubmit={() => {
+          if (flow) onSubmit({ method: 'link' })
         }}
       >
-        <FlowMessages>
-          {(notices) => (
-            <>
-              {recoveryMessage(notices) === 'invalid' && (
-                <p role='alert'>Ссылка недействительна или устарела. Запросите новую.</p>
-              )}
-              {recoveryMessage(notices) === 'error' && (
-                <p role='alert'>Не удалось запросить письмо. Повторите попытку.</p>
-              )}
-              {recoveryMessage(notices) === 'sent' && (
-                <p role='status'>Если адрес зарегистрирован, на него придёт письмо со ссылкой.</p>
-              )}
-            </>
-          )}
-        </FlowMessages>
-        <FlowNode name='email'>
-          {({ attributes }, value, change) => (
-            <Input
-              {...attributes}
-              autoComplete='email'
-              required
-              type='email'
-              placeholder={intl.formatMessage(messages.email)}
-              value={value || ''}
-              onChange={(event) => {
-                change(event.currentTarget.value)
-              }}
-            />
-          )}
-        </FlowNode>
-        <FlowNodeMessages name='email'>
-          {(notices) => (
-            <div role='alert'>
-              {notices.some((notice) => notice.type === 'error') && 'Проверьте адрес почты'}
-            </div>
-          )}
-        </FlowNodeMessages>
+        {state && (
+          <Paragraph className={notice} role={state === 'sent' ? 'status' : 'alert'}>
+            {state === 'invalid'
+              ? intl.formatMessage(accessMessages.invalidLink)
+              : intl.formatMessage(messages[state])}
+          </Paragraph>
+        )}
+        <EmailField name='email' label={intl.formatMessage(messages.email)} />
         <Button fullWidth type='submit' disabled={!flow || submitting}>
           {intl.formatMessage(messages.sendMail)}
         </Button>
-      </form>
+      </AccessForm>
     </>
   )
 }

@@ -1,3 +1,4 @@
+import type { ReactNode }  from 'react'
 import type { IntlShape }  from 'react-intl'
 
 import { useFlow }         from '@atls/next-identity-integration'
@@ -8,7 +9,13 @@ import React               from 'react'
 
 import { Button }          from '@serenity/ui/button'
 import { Input }           from '@serenity/ui/input'
+import { Link }            from '@serenity/ui/link'
+import { Paragraph }       from '@serenity/ui/text'
+import { Title }           from '@serenity/ui/text'
 
+import { AccessForm }      from '../../../../widgets/access/index.js'
+import { heading }         from '../../../../widgets/access/index.js'
+import { notice }          from '../../../../widgets/access/index.js'
 import { refreshLocation } from './refresh.js'
 import messages            from '../../locales/messages.js'
 
@@ -29,16 +36,15 @@ export const PasswordForm = ({ intl }: { intl: IntlShape }) => {
   const csrfToken = csrf.attributes.value
   if (state === 'saved')
     return (
-      <p role='status'>
-        Пароль изменён. <a href='/signin'>Войти с новым паролем</a>
-      </p>
+      <Paragraph className={notice} role='status'>
+        {intl.formatMessage(messages.saved)}{' '}
+        <Link href='/signin'>{intl.formatMessage(messages.login)}</Link>
+      </Paragraph>
     )
   return (
-    <form
-      onSubmit={(event) => {
-        event.preventDefault()
-        if (state === 'pending') return
-        const form = event.currentTarget
+    <AccessForm
+      pending={state === 'pending'}
+      onSubmit={(form) => {
         const data = new FormData(form)
         const password = data.get('password')
         if (typeof password !== 'string' || !password || password !== data.get('confirmation')) {
@@ -73,16 +79,16 @@ export const PasswordForm = ({ intl }: { intl: IntlShape }) => {
           })
       }}
     >
-      <div>
-        <h2>Новый пароль</h2>
-        <p>Придумайте новый пароль для входа в аккаунт.</p>
-      </div>
+      <Title level={2} className={heading}>
+        {intl.formatMessage(messages.password)}
+      </Title>
+      <Paragraph className={notice}>{intl.formatMessage(messages.intro)}</Paragraph>
       <Input
         type='password'
         name='password'
         autoComplete='new-password'
         required
-        placeholder='Новый пароль'
+        placeholder={intl.formatMessage(messages.password)}
       />
       <Input
         type='password'
@@ -91,16 +97,21 @@ export const PasswordForm = ({ intl }: { intl: IntlShape }) => {
         required
         placeholder={intl.formatMessage(messages.confirmPassword)}
       />
-      {state === 'mismatch' && <p role='alert'>Пароли не совпадают</p>}
+      {state === 'mismatch' && (
+        <Paragraph className={notice} role='alert'>
+          {intl.formatMessage(messages.mismatch)}
+        </Paragraph>
+      )}
       {state === 'error' && (
-        <p role='alert'>
-          Не удалось изменить пароль. Проверьте пароль или{' '}
-          <a href='/auth/recovery'>запросите новую ссылку</a>.
-        </p>
+        <Paragraph className={notice} role='alert'>
+          {intl.formatMessage(messages.error, {
+            recovery: (chunks: Array<ReactNode>) => <Link href='/auth/recovery'>{chunks}</Link>,
+          })}
+        </Paragraph>
       )}
       <Button fullWidth type='submit' disabled={state === 'pending'}>
-        Сохранить пароль
+        {intl.formatMessage(messages.savePassword)}
       </Button>
-    </form>
+    </AccessForm>
   )
 }

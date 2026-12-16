@@ -1,8 +1,15 @@
 'use client'
 
 import { useEffect }          from 'react'
+import { useIntl }            from 'react-intl'
 
+import { Button }             from '@serenity/ui/button'
+import { Grid }               from '@serenity/ui/layout'
+import { Title }              from '@serenity/ui/text'
 import { reportBrowserError } from '@serenity/error-reporting/browser'
+
+import { failure }            from './layout/styles.css.js'
+import { messages }           from './locales/messages.js'
 
 export default function ErrorPage({
   error,
@@ -11,16 +18,18 @@ export default function ErrorPage({
   error: Error & { digest?: string }
   retry: () => void
 }) {
+  const intl = useIntl()
+
   useEffect(() => {
     if (!error.digest) reportBrowserError(error)
   }, [error])
 
   return (
-    <main role='alert'>
-      <h1>Не удалось загрузить страницу</h1>
-      <button type='button' onClick={retry}>
-        Повторить
-      </button>
-    </main>
+    <Grid className={failure} role='alert'>
+      <Title>{intl.formatMessage(messages.failure)}</Title>
+      <Button type='button' onClick={retry}>
+        {intl.formatMessage(messages.retry)}
+      </Button>
+    </Grid>
   )
 }

@@ -62,6 +62,8 @@ it('keeps account email and role changes on the Kratos form, separate from the C
   )
   t.after(view.unmount)
   assert.equal(view.getByRole('link', { name: 'Назад' }).getAttribute('href'), '/auth/login')
+  assert.equal(view.getByRole('textbox').getAttribute('autocomplete'), 'email')
+  assert.equal(view.getByRole('textbox').getAttribute('aria-label'), 'Введите новую почту')
   const save = view.getByRole('button', { name: 'Сохранить' })
   fireEvent.click(save)
   assert.equal(submit.mock.callCount(), 0)

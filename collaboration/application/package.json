@@ -4,10 +4,15 @@
   "license": "BSD-3-Clause",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts",
-    "./permissions": "./src/permissions/relations.ts"
+    "./customer": "./src/customer/read.ts",
+    "./discussion": "./src/discussion/index.ts",
+    "./permissions": "./src/permissions/index.ts",
+    "./permissions/ports": "./src/permissions/ports/index.ts",
+    "./project": "./src/project/index.ts",
+    "./reply": "./src/reply/index.ts",
+    "./review": "./src/review/read.ts",
+    "./specialist": "./src/specialist/index.ts"
   },
-  "main": "src/index.ts",
   "dependencies": {
     "@collaboration/domain": "0.0.1",
     "@collaboration/persistence": "0.0.1",

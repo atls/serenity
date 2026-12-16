@@ -5,4 +5,9 @@ export const lineHeights = {
   default: 1.5,
   medium: 1.6,
   large: 2,
+  heading: '40px',
+  display: '44px',
+  title: '32px',
+  body: '22px',
+  label: '20px',
 }

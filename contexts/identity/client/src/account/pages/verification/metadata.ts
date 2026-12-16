@@ -1,6 +1,9 @@
-import { messages } from './locales/messages.js'
+import { createIntl } from 'react-intl/server'
 
+import { messages }   from './locales/messages.js'
+
+const intl = createIntl({ locale: 'ru', defaultLocale: 'ru' })
 export const metadata = {
-  title: messages.title.defaultMessage,
-  description: messages.description.defaultMessage,
+  title: intl.formatMessage(messages.title),
+  description: intl.formatMessage(messages.description),
 }

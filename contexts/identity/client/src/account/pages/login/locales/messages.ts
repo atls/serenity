@@ -21,6 +21,7 @@ export default defineMessages({
     id: `@identity/login-fragment.restore`,
     defaultMessage: 'Восстановить',
   },
+  invalid: { id: 'account.login.invalid', defaultMessage: 'Проверьте логин и пароль' },
   description: {
     id: `@identity/login-page.description`,
     defaultMessage: 'Мы собрали лучших мастеров в одном месте',

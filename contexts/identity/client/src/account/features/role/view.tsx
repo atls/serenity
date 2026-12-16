@@ -1,14 +1,9 @@
 import type { useRoleChoice } from './hook/hook.js'
 
-import { useId }              from 'react'
 import { useIntl }            from 'react-intl'
 import React                  from 'react'
 
-import { field }              from './styles.css.js'
-import { option }             from './styles.css.js'
-import { choice }             from './styles.css.js'
-import { label }              from './styles.css.js'
-import { error }              from './styles.css.js'
+import { Choice }             from '@serenity/ui/choice'
 
 export const RoleChoice = ({
   selected,
@@ -16,7 +11,6 @@ export const RoleChoice = ({
   required,
   invalid,
 }: ReturnType<typeof useRoleChoice>) => {
-  const id = useId()
   const intl = useIntl()
   if (!required) return null
   const prompt = intl.formatMessage({
@@ -40,37 +34,14 @@ export const RoleChoice = ({
     },
   ]
   return (
-    <>
-      <div
-        className={field}
-        role='radiogroup'
-        aria-label={prompt}
-        aria-required='true'
-        aria-invalid={invalid}
-        aria-describedby={invalid ? id : undefined}
-      >
-        {choices.map(({ value, name }) => (
-          <label key={value} className={option} htmlFor={`${id}-${value}`}>
-            <input
-              id={`${id}-${value}`}
-              type='radio'
-              name='traits.role'
-              value={value}
-              className={choice}
-              checked={value === selected}
-              onChange={() => {
-                choose(value)
-              }}
-            />
-            <span className={label}>{name}</span>
-          </label>
-        ))}
-      </div>
-      {invalid && (
-        <div id={id} role='alert' className={error}>
-          {prompt}
-        </div>
-      )}
-    </>
+    <Choice
+      name='traits.role'
+      label={prompt}
+      required={required}
+      options={choices}
+      value={selected}
+      error={invalid ? prompt : undefined}
+      onChange={choose}
+    />
   )
 }

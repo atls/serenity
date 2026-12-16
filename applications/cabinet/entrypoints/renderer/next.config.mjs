@@ -10,14 +10,17 @@ export default withStyles(
   withWorkspaces({
     outputFileTracingRoot: fileURLToPath(new URL('../../../../', import.meta.url)),
     transpilePackages: [
+      '@atls-ui-parts/avatar',
       '@atls-ui-parts/button',
+      '@atls-ui-parts/layout',
+      '@atls-ui-parts/link',
+      '@atls-ui-parts/text',
       '@atls-ui-parts/input',
       '@atls-ui-parts/theme',
       '@atls-ui-parts/icons',
       '@atls-ui/theme',
     ],
     webpack(config) {
-      // Keep Hyperion font URLs intact when Vanilla Extract restores cached styles.
       config.module.rules.push({
         test: /ScienceGothic-\d+\.ttf$/i,
         type: 'asset',
