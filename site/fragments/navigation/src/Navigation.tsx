@@ -7,7 +7,7 @@ import { WithUser as BaseWithUser }       from '@atls/react-user'
 import { WithoutUser as BaseWithoutUser } from '@atls/react-user'
 import React                              from 'react'
 
-import { ChatFragment as Chat }           from '@collaboration/client/discussion/chat'
+import { Chat }                           from '@collaboration/client/discussion/chat'
 import { Button }                         from '@ui/button'
 import { DrawerProvider }                 from '@ui/drawer'
 import { Hamburger }                      from '@ui/hamburger'
