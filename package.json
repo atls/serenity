@@ -2,6 +2,7 @@
   "private": true,
   "type": "module",
   "workspaces": [
+    "applications/cabinet/entrypoints/renderer",
     "catalog/**/*",
     "collaboration/**/*",
     "files/**/*",

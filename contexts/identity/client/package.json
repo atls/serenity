@@ -11,9 +11,11 @@
     "./account/registration/complete": "./src/account/pages/registration/complete.tsx",
     "./account/registration": "./src/account/pages/registration/index.tsx",
     "./account/security": "./src/account/pages/security/index.tsx",
+    "./account/settings": "./src/account/pages/settings/index.ts",
     "./account/verification": "./src/account/pages/verification/index.ts"
   },
   "dependencies": {
+    "@serenity/api": "workspace:*",
     "@serenity/ui": "workspace:*",
     "@ui/condition": "workspace:*",
     "@ui/icons": "workspace:*",

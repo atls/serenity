@@ -4,6 +4,7 @@
   "license": "BSD-3-Clause",
   "type": "module",
   "exports": {
+    "./fonts": "./src/fonts/inter.css",
     ".": "./src/index.ts",
     "./tokens": "./src/tokens/index.ts",
     "./styles": "./src/theme.css.ts"

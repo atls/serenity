@@ -6,6 +6,18 @@ import { resolveReturnTo } from '../../return-to.js'
 const site = 'https://serenity.example.test/'
 const accounts = 'https://accounts.serenity.example.test/'
 
+it('allows only the configured Cabinet origin', () => {
+  const cabinet = 'https://cabinet.serenity.example.test'
+  const settings = `${cabinet}/settings`
+  assert.equal(resolveReturnTo(settings, site, accounts, cabinet), settings)
+  assert.equal(resolveReturnTo(settings, site, accounts, ''), site)
+  assert.equal(resolveReturnTo(`${cabinet}.example.test/`, site, accounts, cabinet), site)
+  assert.equal(
+    resolveReturnTo('https://user@cabinet.serenity.example.test/', site, accounts, cabinet),
+    site
+  )
+})
+
 it('preserves return paths on the configured Site and Accounts origins', () => {
   assert.equal(
     resolveReturnTo(`${site}projects?q=repair&sort=name`, site, accounts),
