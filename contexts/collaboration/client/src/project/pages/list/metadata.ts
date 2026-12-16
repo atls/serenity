@@ -1,10 +1,7 @@
-import type { IntlShape } from 'react-intl'
+import messages from './locales/messages.js'
+import results  from './locales/results.js'
 
-import messages           from './locales/messages.js'
-
-export function metadata(intl: IntlShape) {
-  return {
-    title: intl.formatMessage(messages.title),
-    description: intl.formatMessage(messages.description),
-  }
+export const metadata = {
+  title: results.orders.defaultMessage,
+  description: messages.description.defaultMessage,
 }

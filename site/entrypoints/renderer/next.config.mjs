@@ -33,6 +33,11 @@ const nextConfig = {
     workerThreads: true,
   },
   webpack: (config, { webpack }) => {
+    config.module.rules.push({
+      test: /ScienceGothic-\d+\.ttf$/i,
+      type: 'asset',
+      parser: { dataUrlCondition: { maxSize: 256 * 1024 } },
+    })
     config.plugins.push(
       new webpack.NormalModuleReplacementPlugin(/^\.\.?\/.*\.js$/, (resource) => {
         const request = resource.request.slice(0, -3)

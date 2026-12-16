@@ -1,46 +1,39 @@
 import '@testing/fragment-dom'
 import '@testing/fragment-dom/hyperion'
 
-import type { TestContext }     from 'node:test'
+import type { TestContext }  from 'node:test'
 
-import assert                   from 'node:assert/strict'
-import { it }                   from 'node:test'
+import assert                from 'node:assert/strict'
+import { it }                from 'node:test'
 
-import { MockedProvider }       from '@apollo/client/testing/react'
-import { fireEvent }            from '@testing-library/react'
-import { render }               from '@testing-library/react'
-import { waitFor }              from '@testing-library/react'
-import { MemoryRouterProvider } from 'next-router-mock/MemoryRouterProvider/next-13.5'
-import { IntlProvider }         from 'react-intl'
-import React                    from 'react'
+import { MockedProvider }    from '@apollo/client/testing/react'
+import { fireEvent }         from '@testing-library/react'
+import { render }            from '@testing-library/react'
+import { waitFor }           from '@testing-library/react'
+import { IntlProvider }      from 'react-intl'
+import React                 from 'react'
 
-import { ThemeProvider }        from '@ui/theme'
+import { ThemeProvider }     from '@ui/theme'
+import { observeNavigation } from '@testing/fragment-dom/navigation'
 
-import { query }                from '../../hooks/categories.js'
+import { query }             from '../../hooks/categories.js'
 
 const { SearchFragment } = await import('../../fragment.js')
 
 function renderSearch(t: TestContext) {
-  const routes: Array<string> = []
+  const routes = observeNavigation(t, '/', 'push')
   const categories = {
     request: { query },
     result: { data: { categories: { rows: [{ id: 'repairs', name: 'Repair' }] } } },
   }
   const view = render(
-    <MemoryRouterProvider
-      url='/'
-      onPush={(url) => {
-        routes.push(url)
-      }}
-    >
-      <MockedProvider mocks={[categories]}>
-        <IntlProvider locale='ru' defaultLocale='ru'>
-          <ThemeProvider>
-            <SearchFragment />
-          </ThemeProvider>
-        </IntlProvider>
-      </MockedProvider>
-    </MemoryRouterProvider>
+    <MockedProvider mocks={[categories]}>
+      <IntlProvider locale='ru' defaultLocale='ru'>
+        <ThemeProvider>
+          <SearchFragment />
+        </ThemeProvider>
+      </IntlProvider>
+    </MockedProvider>
   )
   t.after(view.unmount)
   const input = view.getByRole('combobox')

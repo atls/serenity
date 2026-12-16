@@ -1,9 +1,10 @@
-import type { NextRouter }             from 'next/router.js'
+'use client'
+
 import type { ReactNode }              from 'react'
 import type { theme as serenityTheme } from '@ui/theme'
 
 import styled                          from '@emotion/styled'
-import { withRouter }                  from 'next/router.js'
+import { usePathname }                 from 'next/navigation.js'
 import React                           from 'react'
 
 import { Link }                        from '@ui/link'
@@ -11,7 +12,6 @@ import { Link }                        from '@ui/link'
 interface ItemProps {
   href?: string
   children?: ReactNode
-  router: NextRouter
   icon?: ReactNode
   onClick?: () => void
 }
@@ -41,23 +41,12 @@ const StyledIcon = styled.div({
   right: 20,
 })
 
-export const Item = withRouter(({ router, href, children, icon, onClick, ...props }: ItemProps) => (
-  <StyledItem
-    {...props}
-    href={href}
-    aria-current={router.pathname === href ? 'page' : undefined}
-    onClick={
-      onClick ||
-      ((event: React.MouseEvent<HTMLAnchorElement>) => {
-        event.preventDefault()
-
-        if (href !== undefined) {
-          router.push(href).catch(reportError)
-        }
-      })
-    }
-  >
-    {children}
-    {icon && <StyledIcon>{icon}</StyledIcon>}
-  </StyledItem>
-))
+export function Item({ href, children, icon, onClick }: ItemProps) {
+  const pathname = usePathname()
+  return (
+    <StyledItem href={href} aria-current={pathname === href ? 'page' : undefined} onClick={onClick}>
+      {children}
+      {icon && <StyledIcon>{icon}</StyledIcon>}
+    </StyledItem>
+  )
+}

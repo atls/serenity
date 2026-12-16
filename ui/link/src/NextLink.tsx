@@ -1,69 +1,49 @@
-import type { NextRouter }     from 'next/router.js'
+'use client'
+
 import type { ComponentProps } from 'react'
 
-import { withRouter }          from 'next/router.js'
+import { usePathname }         from 'next/navigation.js'
+import Next                    from 'next/link.js'
 import React                   from 'react'
 
 import { Link }                from './Link.js'
 import { NavLink }             from './NavLink.js'
 import { SidebarLink }         from './SidebarLink.js'
 
-type NextLinkProps = Omit<ComponentProps<typeof Link>, 'href' | 'onClick'> & {
+function resolveLink(entry: React.ElementType | { default: React.ElementType }): React.ElementType {
+  return typeof entry === 'object' && 'default' in entry ? entry.default : entry
+}
+const RouterLink = resolveLink(Next)
+
+type NextLinkProps = Omit<ComponentProps<typeof Link>, 'component' | 'href' | 'onClick'> & {
   href: string
-  router: NextRouter
 }
 
-type NextSidebarLinkProps = Omit<ComponentProps<'a'>, 'onClick'> & {
-  router: NextRouter
+export function NextLink(props: NextLinkProps) {
+  return <Link {...props} component={RouterLink} prefetch={false} />
 }
 
-export const NextLink = withRouter(({ router, href, children, ...props }: NextLinkProps) => (
-  <Link
-    {...props}
-    href={href}
-    onClick={(event: React.MouseEvent<HTMLAnchorElement>) => {
-      event.preventDefault()
+export function NextNavLink({ href, ...props }: NextLinkProps) {
+  const active = usePathname() === href
+  return (
+    <NavLink
+      {...props}
+      href={href}
+      component={RouterLink}
+      aria-current={active ? 'page' : undefined}
+    />
+  )
+}
 
-      router.push(href).catch(reportError)
-    }}
-  >
-    {children}
-  </Link>
-))
-
-export const NextNavLink = withRouter(({ router, href, children, ...props }: NextLinkProps) => (
-  <NavLink
-    {...props}
-    href={href}
-    active={router.pathname === href}
-    onClick={(event: React.MouseEvent<HTMLAnchorElement>) => {
-      event.preventDefault()
-
-      router.push(href).catch(reportError)
-    }}
-  >
-    {children}
-  </NavLink>
-))
-
-export const NextSidebarLink = withRouter(({
-  router,
-  href,
-  children,
-  ...props
-}: NextSidebarLinkProps) => (
-  <SidebarLink
-    {...props}
-    href={href}
-    active={router.asPath === href}
-    onClick={(event: React.MouseEvent<HTMLAnchorElement>) => {
-      event.preventDefault()
-
-      if (href) {
-        router.push(href).catch(reportError)
-      }
-    }}
-  >
-    {children}
-  </SidebarLink>
-))
+export function NextSidebarLink({ href, ...props }: Omit<ComponentProps<'a'>, 'onClick'>) {
+  const active = usePathname() === href
+  return (
+    <SidebarLink
+      {...props}
+      href={href}
+      as={href ? RouterLink : 'a'}
+      active={active}
+      aria-current={active ? 'page' : undefined}
+    />
+  )
+}

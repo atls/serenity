@@ -4,7 +4,8 @@
   "type": "module",
   "exports": {
     ".": "./index.ts",
-    "./hyperion": "./hyperion.ts"
+    "./hyperion": "./hyperion.ts",
+    "./navigation": "./navigation.ts"
   },
   "dependencies": {
     "@emotion/jest": "11.14.2",

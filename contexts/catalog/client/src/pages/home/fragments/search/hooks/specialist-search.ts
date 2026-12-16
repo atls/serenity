@@ -1,15 +1,18 @@
-import { useRouter } from 'next/router.js'
+import { useRouter } from 'next/navigation.js'
 
 export function useSpecialistSearch() {
   const router = useRouter()
-  const pathname = '/specialists'
-
+  const open = (key: 'catId' | 'q', value: string) => {
+    const params = new URLSearchParams()
+    if (value) params.set(key, value)
+    router.push(value ? `/specialists?${params}` : '/specialists')
+  }
   return {
     selectCategory: (id: string) => {
-      router.push({ pathname, query: id ? { catId: id } : {} })
+      open('catId', id)
     },
     submitQuery: (text: string) => {
-      router.push({ pathname, query: text ? { q: text } : {} })
+      open('q', text)
     },
   }
 }

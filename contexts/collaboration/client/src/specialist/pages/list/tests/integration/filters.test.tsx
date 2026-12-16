@@ -1,27 +1,27 @@
 import '@testing/fragment-dom'
 import '@testing/fragment-dom/hyperion'
 
-import assert                   from 'node:assert/strict'
-import { it }                   from 'node:test'
+import assert                from 'node:assert/strict'
+import { it }                from 'node:test'
 
-import { ApolloClient }         from '@apollo/client'
-import { ApolloLink }           from '@apollo/client'
-import { InMemoryCache }        from '@apollo/client'
-import { Observable }           from '@apollo/client'
-import { ApolloProvider }       from '@apollo/client/react'
-import { fireEvent }            from '@testing-library/react'
-import { render }               from '@testing-library/react'
-import { waitFor }              from '@testing-library/react'
-import { MemoryRouterProvider } from 'next-router-mock/MemoryRouterProvider/next-13.5'
-import { IntlProvider }         from 'react-intl'
-import React                    from 'react'
+import { ApolloClient }      from '@apollo/client'
+import { ApolloLink }        from '@apollo/client'
+import { InMemoryCache }     from '@apollo/client'
+import { Observable }        from '@apollo/client'
+import { ApolloProvider }    from '@apollo/client/react'
+import { fireEvent }         from '@testing-library/react'
+import { render }            from '@testing-library/react'
+import { waitFor }           from '@testing-library/react'
+import { IntlProvider }      from 'react-intl'
+import React                 from 'react'
 
-import { ThemeProvider }        from '@ui/theme'
+import { ThemeProvider }     from '@ui/theme'
+import { observeNavigation } from '@testing/fragment-dom/navigation'
 
 const { SpecialistsPage } = await import('../../index.js')
 
 it('keeps the specialisation and unrelated URL parameters when clearing the specialist search', async (t) => {
-  const routes: Array<string> = []
+  const routes = observeNavigation(t, '/specialists?q=floor&catId=repairs&sort=new', 'replace')
   const searches: Array<unknown> = []
   const group = { id: 'group', name: 'Construction', children: [{ id: 'wood', name: 'Wood' }] }
   const client = new ApolloClient({
@@ -43,20 +43,13 @@ it('keeps the specialisation and unrelated URL parameters when clearing the spec
     client.stop()
   })
   const view = render(
-    <MemoryRouterProvider
-      url='/specialists?q=floor&catId=repairs&sort=new'
-      onReplace={(url) => {
-        routes.push(url)
-      }}
-    >
-      <ApolloProvider client={client}>
-        <IntlProvider locale='ru' defaultLocale='ru'>
-          <ThemeProvider>
-            <SpecialistsPage />
-          </ThemeProvider>
-        </IntlProvider>
-      </ApolloProvider>
-    </MemoryRouterProvider>
+    <ApolloProvider client={client}>
+      <IntlProvider locale='ru' defaultLocale='ru'>
+        <ThemeProvider>
+          <SpecialistsPage />
+        </ThemeProvider>
+      </IntlProvider>
+    </ApolloProvider>
   )
   t.after(view.unmount)
   const input = view.getByRole('searchbox')
