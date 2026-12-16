@@ -1,56 +1,33 @@
 import '@testing/fragment-dom'
+import '@testing/fragment-dom/hyperion'
 
-import { it }                     from 'node:test'
+import assert            from 'node:assert/strict'
+import { it }            from 'node:test'
 
-import { MockedProvider }         from '@apollo/client/testing/react'
-import React                      from 'react'
+import { fireEvent }     from '@testing-library/react'
+import { render }        from '@testing-library/react'
+import React             from 'react'
 
-import { ThemeProvider }          from '@ui/theme'
-import { assertFragmentSnapshot } from '@testing/fragment-dom'
-import { renderFragment }         from '@testing/fragment-dom'
+import { ThemeProvider } from '@ui/theme'
 
-import { query }                  from '../../hook/hook.js'
-import Catalog                    from '../../index.js'
+const { Catalog } = await import('../../view.js')
 
-const mocks = [
-  {
-    request: { query },
-    result: {
-      data: {
-        categoryGroups: {
-          __typename: 'CategoryGroupsList',
-          rows: [
-            {
-              __typename: 'CategoryGroup',
-              id: '1',
-              name: 'name',
-              children: [
-                {
-                  __typename: 'Category',
-                  id: '1',
-                  name: 'name',
-                },
-              ],
-            },
-          ],
-        },
-      },
-    },
-  },
-]
-
-it('renders the Catalog fragment', async (t) => {
-  const fragment = renderFragment(
-    t,
-    <MockedProvider mocks={mocks}>
-      <ThemeProvider>
-        <Catalog />
-      </ThemeProvider>
-    </MockedProvider>
+it('keeps the complete category id when opening the specialist list', (t) => {
+  const onClose = t.mock.fn()
+  const groups = [{ id: 'group', name: 'Group', children: [{ id: 'a&b', name: 'Category' }] }]
+  const view = render(
+    <ThemeProvider>
+      <Catalog groups={groups} visible onClose={onClose} />
+    </ThemeProvider>
   )
+  t.after(view.unmount)
 
-  await assertFragmentSnapshot(
-    fragment,
-    new URL('./fixtures/catalog.snapshot.txt', import.meta.url)
-  )
+  const category = view.getByRole('link', { name: 'Category' })
+  assert.equal(category.closest('[overflowy]'), null)
+  assert.equal(category.getAttribute('href'), '/specialists?catId=a%26b')
+  category.addEventListener('click', (event) => {
+    event.preventDefault()
+  })
+  fireEvent.click(category)
+  assert.equal(onClose.mock.callCount(), 1)
 })

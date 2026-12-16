@@ -20,6 +20,7 @@ const withWorkspaces = (() => {
 
 const nextConfig = {
   transpilePackages: [
+    '@atls-ui-parts/avatar',
     '@atls-ui-parts/button',
     '@atls-ui-parts/input',
     '@atls-ui-parts/layout',

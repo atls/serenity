@@ -5,7 +5,7 @@ import React           from 'react'
 
 import { useDrawer }   from '@ui/drawer'
 
-import { Navigation }  from './Navigation.js'
+import { Navigation }  from './view.js'
 import { useProfile }  from './hook/hook.js'
 
 const TRAEFIK_LOCAL_PORTS = ['18880', '18443']
@@ -38,7 +38,7 @@ const resolveLocalAuthBaseUrl = () => {
   return null
 }
 
-const NavigationContent = ({ profile }: { profile: ReturnType<typeof useProfile> }) => {
+const NavigationContent = ({ profile }: { profile?: ReturnType<typeof useProfile> }) => {
   const { visible: visibleMenu, open: openMenu, close: closeMenu } = useDrawer('menu')
   const { visible: visibleCatalog, open: openCatalog, close: closeCatalog } = useDrawer('catalog')
 
@@ -114,11 +114,7 @@ const MemberNavigation = () => <NavigationContent profile={useProfile()} />
 
 const NavigationFragment = () => {
   const user: unknown = useUser()
-  return typeof user === 'string' && user.length > 0 ? (
-    <MemberNavigation />
-  ) : (
-    <NavigationContent profile={{}} />
-  )
+  return typeof user === 'string' && user.length > 0 ? <MemberNavigation /> : <NavigationContent />
 }
 
 export default NavigationFragment

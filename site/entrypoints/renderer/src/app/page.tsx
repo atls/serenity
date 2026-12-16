@@ -11,7 +11,7 @@ export default async function Page() {
   const { client, context, props } = await storefront()
   await client.query({ query: CategoriesDocument, context })
   return (
-    <Storefront {...props()} footer={false}>
+    <Storefront {...props()}>
       <HomePage />
     </Storefront>
   )

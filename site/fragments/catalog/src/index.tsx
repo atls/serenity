@@ -1,23 +1,12 @@
-import React             from 'react'
+import React                 from 'react'
 
-import { Box }           from '@ui/layout'
-import { useDrawer }     from '@ui/drawer'
-import { useWindowSize } from '@ui/utils'
+import { useDrawer }         from '@ui/drawer'
 
-import { Desktop }       from './Desktop.js'
-import { useData }       from './hook/hook.js'
+import { Catalog }           from './view.js'
+import { useCategoryGroups } from './hook/hook.js'
 
-const CatalogFragment = () => {
-  const { visible } = useDrawer('catalog')
-  const { innerWidth } = useWindowSize()
-  const data = useData()
-  const linksPath = '/specialists?catId='
-
-  return (
-    <Box height='100%'>
-      <Desktop data={data} visible={visible && (innerWidth ?? 0) >= 640} linksPath={linksPath} />
-    </Box>
-  )
+export default function CatalogFragment() {
+  const { visible, close } = useDrawer('catalog')
+  const groups = useCategoryGroups()
+  return <Catalog groups={groups} visible={visible} onClose={close} />
 }
-
-export default CatalogFragment
