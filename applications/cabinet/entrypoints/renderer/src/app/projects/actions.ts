@@ -8,6 +8,7 @@ import { CreateCabinetDraftDocument }  from '@serenity/api/serenity/public'
 import { UpdateCabinetDraftDocument }  from '@serenity/api/serenity/public'
 import { ConfirmCabinetPhotoDocument } from '@serenity/api/serenity/public'
 import { CabinetPhotoUploadDocument }  from '@serenity/api/serenity/public'
+import { validBudget }                 from '@collaboration/client/project/draft'
 
 import { session }                     from '../session.js'
 import { ownedDraft }                  from './owned-draft.js'
@@ -55,8 +56,7 @@ export async function save(owner: string, id: string | null, input: CreateProjec
     !categoryId ||
     !address.trim() ||
     !name.trim() ||
-    !Number.isFinite(budget) ||
-    budget < 0 ||
+    !validBudget(budget) ||
     beginningOfWork !== 'soon'
   )
     return null

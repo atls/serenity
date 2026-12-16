@@ -18,6 +18,8 @@ import * as styles            from './styles.css.js'
 import { Photos }             from './photos.js'
 import { Questions }          from './questions.js'
 import { messages }           from '../../locales/messages.js'
+import { validBudget }        from '../../model/budget.js'
+import { maxBudget }          from '../../model/budget.js'
 import { forCategory }        from '../../model/worksheet.js'
 import { restore }            from '../../model/worksheet.js'
 import { serialize }          from '../../model/worksheet.js'
@@ -76,14 +78,7 @@ export function Editor({ draft, groups, actions, contact }: EditorProps) {
     const form = new FormData(event.currentTarget)
     const name = field(form, 'name')
     const address = field(form, 'address')
-    if (
-      !categoryId ||
-      !name ||
-      !address ||
-      !budget ||
-      !Number.isFinite(Number(budget)) ||
-      Number(budget) < 0
-    ) {
+    if (!categoryId || !name || !address || !budget || !validBudget(Number(budget))) {
       setStatus('invalid')
       return
     }
@@ -247,7 +242,8 @@ export function Editor({ draft, groups, actions, contact }: EditorProps) {
                 id='draft-budget'
                 aria-label={intl.formatMessage(messages.budget)}
                 min='0'
-                step='any'
+                max={maxBudget}
+                step='1'
                 required
                 type='number'
                 name='budget'
