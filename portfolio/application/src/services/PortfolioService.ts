@@ -1,13 +1,13 @@
-import { Inject }                    from '@nestjs/common'
-import { Injectable }                from '@nestjs/common'
-import { ForbiddenException }        from '@nestjs/common'
+import { Inject }                     from '@nestjs/common'
+import { Injectable }                 from '@nestjs/common'
 
-import { Portfolio }                 from '@portfolio/domain'
-import { PortfolioEntityRepository } from '@portfolio/persistence'
-import { ImageOwnership }            from '@protos/files/images'
+import { Portfolio }                  from '@portfolio/domain'
+import { PortfolioEntityRepository }  from '@portfolio/persistence'
+import { ImageOwnership }             from '@protos/files/images'
 
-import { CreatePortfolioCommand }    from '../commands/index.js'
-import { UpdatePortfolioCommand }    from '../commands/index.js'
+import { CreatePortfolioCommand }     from '../commands/index.js'
+import { UpdatePortfolioCommand }     from '../commands/index.js'
+import { PortfolioAccessDeniedError } from './errors/portfolio-access-denied.error.js'
 
 @Injectable()
 export class PortfolioService {
@@ -19,7 +19,7 @@ export class PortfolioService {
 
   async create(command: CreatePortfolioCommand) {
     if (command.images.length && !(await this.images.owns(command.userId, command.images)))
-      throw new ForbiddenException()
+      throw new PortfolioAccessDeniedError()
     const portfolio = await Portfolio.create(
       command.id,
       command.userId,
@@ -34,9 +34,10 @@ export class PortfolioService {
 
   async update(command: UpdatePortfolioCommand) {
     const portfolio = await this.portfolioRepository.getById(command.id)
-    if (!command.userId || portfolio.userId !== command.userId) throw new ForbiddenException()
+    if (!command.userId || portfolio.userId !== command.userId)
+      throw new PortfolioAccessDeniedError()
     if (command.images.length && !(await this.images.owns(command.userId, command.images)))
-      throw new ForbiddenException()
+      throw new PortfolioAccessDeniedError()
 
     portfolio.update(command.name, command.images)
 

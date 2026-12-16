@@ -102,6 +102,13 @@ export const startGateway = async (t: TestContext) => {
       done(null, { result: { id: call.request.id, url: 'https://test.invalid/preview' } })
     },
   })
+  const denyPortfolio: grpc.handleUnaryCall<object, object> = (_, done) => {
+    done({ code: grpc.status.PERMISSION_DENIED, message: 'Permission denied' })
+  }
+  await add('portfolio', 'PortfolioService', {
+    createPortfolio: denyPortfolio,
+    updatePortfolio: denyPortfolio,
+  })
   await add('collaboration', 'CollaborationService', {
     getProjects: unary(() => ({ rows: [{ id: 'project', customerId: 'alice' }] })),
     getReplies: (call: grpc.ServerUnaryCall<object, object>, done: grpc.sendUnaryData<object>) => {
@@ -134,6 +141,7 @@ export const startGateway = async (t: TestContext) => {
     IDENTITY_SERVICE_URL: url,
     HITS_SERVICE_URL: url,
     FILES_SERVICE_URL: url,
+    PORTFOLIO_SERVICE_URL: url,
     CATALOG_SERVICE_URL: url,
     COLLABORATION_SERVICE_URL: url,
     KRATOS_PUBLIC_URL: `http://127.0.0.1:${(kratos.address() as AddressInfo).port}`,

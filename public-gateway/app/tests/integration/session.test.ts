@@ -114,6 +114,17 @@ it('uses only a verified session for personal GraphQL operations', async (t) => 
       })
     }
   )
+  await t.test('maps portfolio ownership denials without exposing a server error', async () => {
+    const create =
+      'mutation {createPortfolio(input:{name:"Test",images:["foreign"]}) { __typename }}'
+    const editWork =
+      'mutation {updatePortfolio(input:{id:"foreign",name:"Test",images:[]}) { __typename }}'
+    assert.equal((await request(create, 'session=valid')).errors?.[0]?.extensions.code, 'FORBIDDEN')
+    assert.equal(
+      (await request(editWork, 'session=valid')).errors?.[0]?.extensions.code,
+      'FORBIDDEN'
+    )
+  })
   await t.test(
     'a different signed-in account does not inherit replies from the previous owner',
     async () => {
