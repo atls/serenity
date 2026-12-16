@@ -2963,6 +2963,17 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@catalog/cli@workspace:*, @catalog/cli@workspace:contexts/catalog/cli":
+  version: 0.0.0-use.local
+  resolution: "@catalog/cli@workspace:contexts/catalog/cli"
+  dependencies:
+    "@graphql-typed-document-node/core": "npm:3.2.0"
+    "@serenity/api": "workspace:*"
+    "@types/node": "npm:24.19.4"
+    graphql: "npm:16.14.2"
+  languageName: unknown
+  linkType: soft
+
 "@catalog/client@workspace:*, @catalog/client@workspace:contexts/catalog/client":
   version: 0.0.0-use.local
   resolution: "@catalog/client@workspace:contexts/catalog/client"
@@ -8939,6 +8950,15 @@ __metadata:
     rxjs: "npm:7.8.2"
   peerDependencies:
     "@apollo/client": 4.3.9
+  languageName: unknown
+  linkType: soft
+
+"@serenity/demo@workspace:applications/demo/entrypoints/cli":
+  version: 0.0.0-use.local
+  resolution: "@serenity/demo@workspace:applications/demo/entrypoints/cli"
+  dependencies:
+    "@catalog/cli": "workspace:*"
+    "@types/node": "npm:24.19.4"
   languageName: unknown
   linkType: soft
 

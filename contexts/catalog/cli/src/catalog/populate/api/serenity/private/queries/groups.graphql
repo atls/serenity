@@ -1,0 +1,12 @@
+query DemoCatalog {
+  categoryGroups {
+    rows {
+      id
+      name
+      children {
+        id
+        name
+      }
+    }
+  }
+}

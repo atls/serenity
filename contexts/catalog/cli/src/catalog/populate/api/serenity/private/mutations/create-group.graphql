@@ -1,0 +1,11 @@
+mutation DemoCreateGroup($input: CreateCategoryGroupInput!) {
+  createCategoryGroup(input: $input) {
+    errors {
+      name
+    }
+    result {
+      id
+      name
+    }
+  }
+}
