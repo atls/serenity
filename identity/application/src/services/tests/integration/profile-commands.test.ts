@@ -55,7 +55,9 @@ it('only patches selected fields of the session profile and keeps the original r
     if (previous === undefined) delete process.env.KRATOS_ADMIN_URL
     else process.env.KRATOS_ADMIN_URL = previous
   })
-  const commands = new ProfileCommandsService(new KratosService())
+  const commands = new ProfileCommandsService(new KratosService(), {
+    owns: async (owner, ids) => owner === id && ids.length === 1 && ids[0] === 'confirmed',
+  })
   assert.ok((await commands.createProfile({ id, type: 'specialist' })).errors)
   assert.ok((await commands.updateProfile({ id: '', firstName: 'Test' })).errors)
   assert.ok((await commands.updateProfile({ id, photoId: 'foreign' })).errors)
@@ -66,7 +68,7 @@ it('only patches selected fields of the session profile and keeps the original r
       .personalInformation.firstName,
     'A'
   )
-  assert.deepEqual(patches, [])
+  assert.equal(patches.length, 0)
   const response = await commands.updateProfile({ id, firstName: ' Updated ' })
   assert.deepEqual(patches, [
     [
@@ -81,4 +83,8 @@ it('only patches selected fields of the session profile and keeps the original r
   assert.equal(response.result.type, 'customer')
   assert.equal(response.result.website, 'https://example.test')
   assert.equal(response.result.photo?.id, 'original')
+  await commands.updateProfile({ id, photoId: 'confirmed' })
+  assert.deepEqual(patches[1], [
+    { op: 'add', path: '/metadata_public/profile/photo/id', value: 'confirmed' },
+  ])
 })

@@ -8,6 +8,7 @@ import { CustomerEntityRepository } from '@collaboration/persistence'
 import { ProjectEntityRepository }  from '@collaboration/persistence'
 import { ReplyEntityRepository }    from '@collaboration/persistence'
 import { ReviewEntityRepository }   from '@collaboration/persistence'
+import { ImageOwnership }           from '@protos/files/images'
 
 import { CompleteProjectCommand }   from '../commands/index.js'
 import { CreateProjectCommand }     from '../commands/index.js'
@@ -19,6 +20,7 @@ import { requireAccess }            from '../permissions/order-access.js'
 @Injectable()
 export class CustomerService {
   constructor(
+    @Inject(ImageOwnership) private readonly images: ImageOwnership,
     @Inject(OrderAccess) private readonly access: OrderAccess,
     @Inject(CustomerEntityRepository) private readonly customerRepository: CustomerEntityRepository,
     @Inject(ProjectEntityRepository) private readonly projectRepository: ProjectEntityRepository,
@@ -29,6 +31,8 @@ export class CustomerService {
 
   async createProject(command: CreateProjectCommand) {
     requireAccess(await this.access.role(command.customerId, 'customer'))
+    if (command.photos.length)
+      requireAccess(await this.images.owns(command.customerId, command.photos))
     const customer = await this.customerRepository.getById(command.customerId)
     const projectId = await this.projectIdService.generate()
 
@@ -57,6 +61,8 @@ export class CustomerService {
         project.status === ProjectStatus.draft &&
           (await this.access.project(command.customerId, project, 'edit'))
       )
+      if (project.photos.length)
+        requireAccess(await this.images.owns(command.customerId, project.photos))
       const customer = await this.customerRepository.getById(project.customerId)
       customer.publishProject(project)
       await this.customerRepository.save(customer)

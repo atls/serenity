@@ -19,6 +19,7 @@ export class UploadEntityRepository {
     const row = await this.orm.em.fork().findOne(Upload, { id })
     if (!row) throw new UploadEntityNotFoundError(id)
     return Object.assign(new Aggregate(id), {
+      ownerId: row.ownerId,
       name: row.name,
       version: row.version,
       type: row.type,
@@ -32,9 +33,9 @@ export class UploadEntityRepository {
     if (root.isDeleted()) {
       await em.nativeDelete(Upload, { id: root.id })
     } else {
-      const row = (await em.findOne(Upload, { id: root.id })) ?? new Upload()
-      Object.assign(row, {
+      const row = Object.assign(new Upload(), {
         id: root.id,
+        ownerId: root.ownerId,
         name: root.name,
         version: root.version,
         type: root.type,

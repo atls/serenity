@@ -96,6 +96,25 @@ it('uses only a verified session for personal GraphQL operations', async (t) => 
     )
   })
   await t.test(
+    'upload ownership follows the verified session and not the supplied header',
+    async () => {
+      const create =
+        'mutation {createUpload(input:{name:"avatar.png",type:"image/png"}){result{id}}}'
+      const confirm = 'mutation {confirmUpload(input:{id:"alice"}){result{id}}}'
+      assert.equal((await request(create)).errors?.[0]?.extensions.code, 'UNAUTHENTICATED')
+      assert.deepEqual((await request(create, 'session=valid')).data, {
+        createUpload: { result: { id: 'alice' } },
+      })
+      assert.equal(
+        (await request(confirm, 'session=other')).errors?.[0]?.extensions.code,
+        'FORBIDDEN'
+      )
+      assert.deepEqual((await request(confirm, 'session=valid')).data, {
+        confirmUpload: { result: { id: 'alice' } },
+      })
+    }
+  )
+  await t.test(
     'a different signed-in account does not inherit replies from the previous owner',
     async () => {
       assert.deepEqual(await request(projects, 'session=other'), {

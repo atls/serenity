@@ -17,6 +17,7 @@
     "@nestjs/core": "11.1.27",
     "@nestjs/microservices": "11.1.27",
     "@protos/common": "workspace:^",
+    "@protos/files": "workspace:^",
     "@protos/identity": "workspace:^",
     "@serenity/error-reporting": "workspace:*",
     "amqplib": "0.8.0",

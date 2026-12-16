@@ -91,27 +91,52 @@ it('adopts legacy file and upload rows and confirms uploads without storing sign
         const uploads = app.get(UploadService)
         const repository = app.get(UploadEntityRepository)
         const read = replica.get(FileQueriesService)
+        const ownerId = randomUUID()
         if (existing) {
           assert.equal((await repository.getById(id)).version, 7)
+          assert.deepEqual((await repository.getById(id)).fields, fields)
+          assert.equal(await uploads.confirm({ id, ownerId }), null)
           const legacy = await read.findAll({ id: ['22222222-2222-4222-8222-222222222222'] })
           assert.equal(legacy.rows[0].version, 3)
         } else {
           assert.deepEqual((await read.findAll()).rows, [])
-          await uploads.create({ id, name: 'img.png', type: 'image/png' })
         }
-        assert.deepEqual((await repository.getById(id)).fields, existing ? fields : [])
-        await uploads.confirm({ id })
-        const result = await read.findAll({ id: [id] })
+        const fileId = randomUUID()
+        const upload = await uploads.create({
+          id: fileId,
+          ownerId,
+          name: 'img.png',
+          type: 'image/png',
+        })
+        assert.ok(new URL(upload.url).search)
+        assert.equal(new URL((await repository.getById(fileId)).url).search, '')
+        assert.equal(await read.ownsImages(ownerId, [fileId]), false)
+        await assert.rejects(
+          uploads.create({
+            id: fileId,
+            ownerId: randomUUID(),
+            name: 'other.png',
+            type: 'image/png',
+          })
+        )
+        assert.equal((await repository.getById(fileId)).ownerId, ownerId)
+        assert.equal(await uploads.confirm({ id: fileId, ownerId: randomUUID() }), null)
+        await uploads.confirm({ id: fileId, ownerId })
+        await replica.get(UploadService).confirm({ id: fileId, ownerId })
+        assert.equal(await read.ownsImages(ownerId, [fileId]), true)
+        assert.equal(await read.ownsImages(ownerId, [fileId, randomUUID()]), false)
+        assert.equal(await read.ownsImages(randomUUID(), [fileId]), false)
+        const result = await read.findAll({ id: [fileId] })
         assert.deepEqual(
           result.rows.map((file) => [file.id, file.name, file.type, file.url]),
-          [[id, 'img.png', 'image/png', 'https://storage.example/file']]
+          [[fileId, 'img.png', 'image/png', 'https://storage.example/file']]
         )
         assert.equal(result.pageInfo.hasNext, false)
         assert.deepEqual((await read.findAll({ id: [randomUUID()] })).rows, [])
-        await assert.rejects(uploads.confirm({ id: randomUUID() }), {
+        await assert.rejects(uploads.confirm({ id: randomUUID(), ownerId }), {
           name: 'UploadEntityNotFoundError',
         })
-        assert.equal(await sql('select count(*) from files_mikro_orm_migrations'), '1')
+        assert.equal(await sql('select count(*) from files_mikro_orm_migrations'), '2')
       } finally {
         await Promise.all([app.close(), replica.close()])
       }

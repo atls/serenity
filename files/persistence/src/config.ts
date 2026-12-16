@@ -2,6 +2,7 @@ import { MikroORMConfigModule }    from '@atls/nestjs-mikro-orm-config'
 import { PostgreSqlDriver }        from '@mikro-orm/postgresql'
 
 import { Migration20261209000002 } from './migrations/Migration20261209000002.js'
+import { Migration20261216000001 } from './migrations/Migration20261216000001.js'
 
 export const createFilesDatabaseConfig = (env: Readonly<Record<string, string | undefined>>) =>
   MikroORMConfigModule.register({
@@ -12,7 +13,7 @@ export const createFilesDatabaseConfig = (env: Readonly<Record<string, string | 
     username: env.DB_USERNAME || 'postgres',
     password: env.DB_PASSWORD || 'password',
     migrationsTableName: 'files_mikro_orm_migrations',
-    migrationsList: { Migration20261209000002 },
+    migrationsList: { Migration20261209000002, Migration20261216000001 },
   })
 
 export const filesDatabaseConfig = createFilesDatabaseConfig(process.env)

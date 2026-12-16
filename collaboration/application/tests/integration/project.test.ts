@@ -66,6 +66,7 @@ it('creates a project and a linked specialist reply with its discussion', async 
       await import('../../src/permissions/permission-synchronizer.js')
     const { KetoRelations } = await import('../../src/permissions/keto-relations.js')
     const { identityClient } = await import('../../src/permissions/profile-roles.js')
+    const { ImageOwnership } = await import('@protos/files/images')
     const customerId = randomUUID()
     const specialistId = randomUUID()
     const otherCustomer = randomUUID()
@@ -83,6 +84,11 @@ it('creates a project and a linked specialist reply with its discussion', async 
     const events: Array<string> = []
     const createApp = async () =>
       Test.createTestingModule({ imports: [ApplicationModule] })
+        .overrideProvider(ImageOwnership)
+        .useValue({
+          owns: async (id: string, ids: Array<string>) =>
+            id === customerId && ids.every((value) => ['a', 'b'].includes(value)),
+        })
         .overrideProvider(identityClient)
         .useValue({
           getService: () => ({
@@ -149,6 +155,13 @@ it('creates a project and a linked specialist reply with its discussion', async 
         additionalSpecialisation: [],
         description: 'Example',
       })
+      await assert.rejects(
+        app
+          .get(CustomerService)
+          .createProject(
+            Object.assign(new CreateProjectCommand(), { customerId, photos: ['foreign'] })
+          )
+      )
       const project = await app.get(CustomerService).createProject(
         Object.assign(new CreateProjectCommand(), {
           customerId,

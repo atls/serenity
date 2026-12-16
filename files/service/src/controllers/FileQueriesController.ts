@@ -12,4 +12,9 @@ export class FileQueriesController {
   async getFiles({ filters }: { filters?: { id?: Array<string> } }) {
     return this.fileService.findAll(filters)
   }
+
+  @GrpcMethod('FilesService', 'ownsImages')
+  async ownsImages({ ownerId, ids }: { ownerId: string; ids: Array<string> }) {
+    return { allowed: await this.fileService.ownsImages(ownerId, ids) }
+  }
 }

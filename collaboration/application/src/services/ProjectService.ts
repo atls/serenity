@@ -12,6 +12,7 @@ import { MessageEntityRepository }    from '@collaboration/persistence'
 import { ProjectEntityRepository }    from '@collaboration/persistence'
 import { ReplyEntityRepository }      from '@collaboration/persistence'
 import { SpecialistEntityRepository } from '@collaboration/persistence'
+import { ImageOwnership }             from '@protos/files/images'
 
 import { AddProjectReplyCommand }     from '../commands/index.js'
 import { ChooseSpecialistCommand }    from '../commands/index.js'
@@ -24,6 +25,7 @@ import { requireAccess }              from '../permissions/order-access.js'
 @Injectable()
 export class ProjectService {
   constructor(
+    @Inject(ImageOwnership) private readonly images: ImageOwnership,
     @Inject(OrderAccess) private readonly access: OrderAccess,
     @Inject(ProjectEntityRepository) private readonly projectRepository: ProjectEntityRepository,
     @Inject(SpecialistEntityRepository)
@@ -43,6 +45,8 @@ export class ProjectService {
           (await this.access.project(command.customerId, project, 'edit'))
       )
 
+      if (command.photos.length)
+        requireAccess(await this.images.owns(command.customerId, command.photos))
       project.update(
         command.name,
         command.photos,

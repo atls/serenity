@@ -2,6 +2,7 @@ import { Module }                         from '@nestjs/common'
 import { ClientsModule }                  from '@nestjs/microservices'
 
 import { PersistenceModule }              from '@collaboration/persistence'
+import { ImageOwnershipModule }           from '@protos/files/images'
 import { clientOptions }                  from '@protos/identity'
 
 import { ProjectReplyCountHandler }       from './handlers/index.js'
@@ -27,6 +28,7 @@ import { identityClient }                 from './permissions/profile-roles.js'
 
 @Module({
   imports: [
+    ImageOwnershipModule,
     PersistenceModule,
     ClientsModule.register([{ name: identityClient, ...clientOptions }]),
   ],

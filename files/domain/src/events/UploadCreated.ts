@@ -9,6 +9,7 @@ export class UploadCreated {
 
   constructor(
     readonly uploadId: string,
+    readonly ownerId: string,
     readonly type: string,
     readonly name: string,
     readonly url: string,

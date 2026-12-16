@@ -18,6 +18,7 @@
     "@portfolio/application": "workspace:0.0.0",
     "@portfolio/persistence": "workspace:0.0.0",
     "@protos/common": "workspace:^",
+    "@protos/files": "workspace:^",
     "@protos/portfolio": "workspace:0.0.0",
     "@serenity/error-reporting": "workspace:*",
     "class-transformer": "0.5.1",

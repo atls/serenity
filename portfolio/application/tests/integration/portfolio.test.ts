@@ -45,6 +45,7 @@ it('preserves legacy image lists and combines portfolio and owner filters', asyn
     const { ApplicationModule, PortfolioService, PortfolioQueriesService } =
       await import('../../src/index.js')
     const { PersistenceModule } = await import('@portfolio/persistence')
+    const { ImageOwnership } = await import('@protos/files/images')
     const connection = ['-h', socket, '-U', user]
     const sql = async (query: string) =>
       (
@@ -67,7 +68,13 @@ it('preserves legacy image lists and combines portfolio and owner filters', asyn
           ('33333333-3333-4333-8333-333333333333',0,'other','No images',null)`)
       }
       const createApp = async () =>
-        Test.createTestingModule({ imports: [ApplicationModule] }).compile()
+        Test.createTestingModule({ imports: [ApplicationModule] })
+          .overrideProvider(ImageOwnership)
+          .useValue({
+            owns: async (account: string, ids: Array<string>) =>
+              account === owner && !ids.includes('foreign'),
+          })
+          .compile()
       await PersistenceModule.migrate()
       await PersistenceModule.migrate()
       const app = await createApp()
@@ -87,6 +94,10 @@ it('preserves legacy image lists and combines portfolio and owner filters', asyn
           'b',
         ])
         assert.deepEqual((await reads.findAll({ id: [id], userId: ['other'] })).rows, [])
+        await assert.rejects(writes.update({ id, userId: 'other', name: 'Other', images: [] }))
+        await assert.rejects(
+          writes.update({ id, userId: owner, name: 'Other', images: ['foreign'] })
+        )
         const updated = await writes.update({
           id,
           userId: owner,

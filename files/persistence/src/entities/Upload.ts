@@ -5,6 +5,8 @@ import { EntitySchema }     from '@mikro-orm/core'
 export class Upload {
   id!: string
 
+  ownerId!: string | null
+
   name!: string
 
   version = 0
@@ -25,6 +27,7 @@ export const uploadSchema = new EntitySchema<Upload>({
   tableName: 'upload',
   properties: {
     id: { type: 'uuid', primary: true },
+    ownerId: { type: 'uuid', fieldName: 'ownerId', nullable: true },
     name: { type: 'string', columnType: 'character varying' },
     type: { type: 'string', columnType: 'character varying' },
     url: { type: 'string', columnType: 'character varying' },

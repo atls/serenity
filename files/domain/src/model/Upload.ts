@@ -10,6 +10,8 @@ export interface UploadField {
 }
 
 export interface UploadProperties extends AggregateRootProperties {
+  ownerId: string | null
+
   type: string
 
   name: string
@@ -20,6 +22,8 @@ export interface UploadProperties extends AggregateRootProperties {
 }
 
 export class Upload extends AggregateRoot implements UploadProperties {
+  ownerId: string | null
+
   type: string
 
   name: string
@@ -30,6 +34,7 @@ export class Upload extends AggregateRoot implements UploadProperties {
 
   static create(
     id: string,
+    ownerId: string,
     type: string,
     name: string,
     url: string,
@@ -37,7 +42,7 @@ export class Upload extends AggregateRoot implements UploadProperties {
   ): Upload {
     const upload = new Upload(id)
 
-    upload.when(new UploadCreated(id, type, name, url, fields))
+    upload.when(new UploadCreated(id, ownerId, type, name, url, fields))
 
     return upload
   }
@@ -51,6 +56,7 @@ export class Upload extends AggregateRoot implements UploadProperties {
   }
 
   protected whenUploadCreated(event: UploadCreated): void {
+    this.ownerId = event.ownerId
     this.type = event.type
     this.name = event.name
     this.url = event.url

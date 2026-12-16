@@ -1,8 +1,10 @@
-import { Injectable }    from '@nestjs/common'
+import { Injectable }     from '@nestjs/common'
+import { Inject }         from '@nestjs/common'
 
-import { KratosService } from '@identity/kratos-adapter'
+import { KratosService }  from '@identity/kratos-adapter'
+import { ImageOwnership } from '@protos/files/images'
 
-import { mapIdentity }   from './UserQueriesService.js'
+import { mapIdentity }    from './UserQueriesService.js'
 
 interface ProfileChange {
   id: string
@@ -23,7 +25,10 @@ const name = (value: unknown) => (typeof value === 'string' ? value.trim() : '')
 
 @Injectable()
 export class ProfileCommandsService {
-  constructor(private readonly kratos: KratosService) {}
+  constructor(
+    private readonly kratos: KratosService,
+    @Inject(ImageOwnership) private readonly images: Pick<ImageOwnership, 'owns'>
+  ) {}
 
   async createProfile(
     request: Pick<ProfileChange, 'firstName' | 'id' | 'lastName'> & { type?: string }
@@ -52,7 +57,8 @@ export class ProfileCommandsService {
     const { firstName, lastName, phone, photoId, address, website } = request
     if ([firstName, lastName, phone, photoId, address, website].every((field) => field == null))
       return { errors: { id: 'No profile changes' } }
-    if (photoId != null) return { errors: { photoId: 'A verified upload is required' } }
+    if (photoId != null && (!photoId || !(await this.images.owns(request.id, [photoId]))))
+      return { errors: { photoId: 'A verified upload is required' } }
     if (website && !URL.canParse(website)) return { errors: { website: 'Invalid website' } }
     if (website && !['http:', 'https:'].includes(new URL(website).protocol))
       return { errors: { website: 'Invalid website' } }
@@ -71,6 +77,7 @@ export class ProfileCommandsService {
     }
     const saved = await this.kratos.saveProfile(identity, {
       ...(profile.type === type ? {} : { type }),
+      ...(photoId == null ? {} : { photo: { id: photoId } }),
       ...(Object.keys(names).length ? { personalInformation: names } : {}),
       ...(phone == null
         ? {}

@@ -23,26 +23,31 @@ export class UploadService {
   ) {}
 
   async create(command: CreateUploadCommand) {
-    const { url, fields = [] } = await this.storage.createUpload(
-      objectKey(command.id, command.name),
-      command.type
-    )
+    const key = objectKey(command.id, command.name)
+    const { url, fields = [] } = await this.storage.createUpload(key, command.type)
 
-    const upload = Upload.create(command.id, command.type, command.name, url, fields)
+    const upload = Upload.create(
+      command.id,
+      command.ownerId,
+      command.type,
+      command.name,
+      this.storage.objectUrl(key),
+      fields
+    )
 
     await this.uploadRepository.save(upload)
 
-    return upload
+    return { id: upload.id, url, fields }
   }
 
   async confirm(command: ConfirmUploadCommand) {
     const upload = await this.uploadRepository.getById(command.id)
+    if (!upload.ownerId || upload.ownerId !== command.ownerId) return null
     const key = objectKey(upload.id, upload.name)
     await this.storage.confirmUpload(key, upload.type)
     const file = upload.confirm()
     file.url = this.storage.objectUrl(key)
 
-    await this.uploadRepository.save(upload)
     await this.fileRepository.save(file)
     file.url = await this.storage.readUrl(key, file.url)
     return file

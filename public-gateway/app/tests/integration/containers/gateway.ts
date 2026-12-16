@@ -3,6 +3,7 @@ import 'reflect-metadata'
 import type { AddressInfo } from 'node:net'
 import type { TestContext } from 'node:test'
 import type { identity }    from '@protos/interfaces'
+import type { files }       from '@protos/interfaces'
 import type { hits }        from '@protos/interfaces'
 
 import { once }             from 'node:events'
@@ -86,6 +87,21 @@ export const startGateway = async (t: TestContext) => {
       return {}
     }),
   })
+  await add('files', 'FilesService', {
+    createUpload: unary<files.CreateUploadRequest>(({ ownerId }) => ({
+      result: { id: ownerId, url: 'https://test.invalid/upload', fields: [] },
+    })),
+    confirmUpload: (
+      call: grpc.ServerUnaryCall<files.ConfirmUploadRequest, object>,
+      done: grpc.sendUnaryData<object>
+    ) => {
+      if (call.request.id !== call.request.ownerId) {
+        done({ code: grpc.status.PERMISSION_DENIED, message: 'Permission denied' })
+        return
+      }
+      done(null, { result: { id: call.request.id, url: 'https://test.invalid/preview' } })
+    },
+  })
   await add('collaboration', 'CollaborationService', {
     getProjects: unary(() => ({ rows: [{ id: 'project', customerId: 'alice' }] })),
     getReplies: (call: grpc.ServerUnaryCall<object, object>, done: grpc.sendUnaryData<object>) => {
@@ -117,6 +133,7 @@ export const startGateway = async (t: TestContext) => {
     GRAPHQL_PATH: '/',
     IDENTITY_SERVICE_URL: url,
     HITS_SERVICE_URL: url,
+    FILES_SERVICE_URL: url,
     CATALOG_SERVICE_URL: url,
     COLLABORATION_SERVICE_URL: url,
     KRATOS_PUBLIC_URL: `http://127.0.0.1:${(kratos.address() as AddressInfo).port}`,

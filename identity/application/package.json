@@ -7,8 +7,19 @@
   "dependencies": {
     "@identity/kratos-adapter": "workspace:0.0.1",
     "@nestjs/common": "11.1.27",
+    "@protos/files": "workspace:^",
     "class-validator": "0.15.1",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2"
+  },
+  "devDependencies": {
+    "@grpc/grpc-js": "1.14.7",
+    "@grpc/proto-loader": "0.8.1",
+    "@nestjs/core": "11.1.27",
+    "@nestjs/microservices": "11.1.27"
+  },
+  "peerDependencies": {
+    "@nestjs/core": "11.1.27",
+    "@nestjs/microservices": "11.1.27"
   }
 }
