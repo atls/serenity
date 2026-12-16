@@ -15,6 +15,23 @@ const site = 'https://serenity.example.test'
 @Module({ controllers: [FixtureController] })
 class FixtureModule {}
 
+it('permits the local Site to send the session but not unrelated origins', async (t) => {
+  const app = await NestFactory.create(FixtureModule, new ExpressAdapter(), { logger: false })
+  t.after(async () => app.close())
+  configureGatewayCors(app, { NODE_ENV: 'development' })
+  await app.listen(0, '127.0.0.1')
+  const endpoint = `${await app.getUrl()}/graphql`
+  const origin = 'http://localhost:3000'
+  const siteResponse = await fetch(endpoint, { method: 'OPTIONS', headers: { origin } })
+  assert.equal(siteResponse.headers.get('access-control-allow-origin'), origin)
+  assert.equal(siteResponse.headers.get('access-control-allow-credentials'), 'true')
+  const other = await fetch(endpoint, {
+    method: 'OPTIONS',
+    headers: { origin: 'http://localhost:9999' },
+  })
+  assert.equal(other.headers.get('access-control-allow-origin'), null)
+})
+
 it('permits credentialed requests only from explicitly configured HTTPS origins', async (t) => {
   const app = await NestFactory.create(FixtureModule, new ExpressAdapter(), { logger: false })
   t.after(async () => app.close())

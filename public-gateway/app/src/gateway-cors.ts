@@ -5,7 +5,7 @@ export const configureGatewayCors = (
   env: Readonly<Record<string, string | undefined>>
 ) => {
   if (env.NODE_ENV !== 'production') {
-    app.enableCors()
+    app.enableCors({ origin: ['http://localhost:3000'], credentials: true })
     return
   }
 

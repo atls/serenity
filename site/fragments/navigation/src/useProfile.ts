@@ -31,7 +31,7 @@ export const query: TypedDocumentNode<ProfileQuery> = gql`
 `
 
 interface ProfileQuery {
-  me?: {
+  me: {
     profile?: {
       type: string
       personalInformation: { firstName: string }
@@ -41,7 +41,7 @@ interface ProfileQuery {
       interaction: { formOfWork: string; name: string }
       account?: NavigationProfile['account']
     }
-  }
+  } | null
 }
 
 export const useProfile = (): NavigationProfile => {

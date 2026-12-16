@@ -12,7 +12,7 @@ import { useReducer }             from 'react'
 import { initialState }           from './chat.reducer.js'
 import { reducer }                from './chat.reducer.js'
 
-export const query: TypedDocumentNode<{ me?: { discussions: Array<Discussion> } }> = gql`
+export const query: TypedDocumentNode<{ me: { discussions: Array<Discussion> } | null }> = gql`
   query ChatDiscussions {
     me {
       discussions {
@@ -71,7 +71,9 @@ export const useChat = () => {
   const [state, dispatch] = useReducer(reducer, initialState)
 
   useEffect(() => {
-    if (data?.me) {
+    if (data?.me === null) {
+      dispatch({ type: 'SIGN_OUT' })
+    } else if (data?.me) {
       dispatch({ type: 'LOAD', discussions: data.me.discussions })
     }
   }, [data?.me])

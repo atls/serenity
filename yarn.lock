@@ -5418,7 +5418,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@identity/kratos-adapter@workspace:0.0.1, @identity/kratos-adapter@workspace:identity/adapters/kratos-adapter":
+"@identity/kratos-adapter@workspace:*, @identity/kratos-adapter@workspace:0.0.1, @identity/kratos-adapter@workspace:identity/adapters/kratos-adapter":
   version: 0.0.0-use.local
   resolution: "@identity/kratos-adapter@workspace:identity/adapters/kratos-adapter"
   dependencies:
@@ -8463,6 +8463,7 @@ __metadata:
     "@atls/nestjs-oathkeeper": "npm:0.1.4"
     "@grpc/grpc-js": "npm:1.5.3"
     "@grpc/proto-loader": "npm:0.5.5"
+    "@identity/kratos-adapter": "workspace:*"
     "@nestjs/apollo": "npm:13.4.5"
     "@nestjs/common": "npm:11.1.27"
     "@nestjs/core": "npm:11.1.27"
@@ -9517,6 +9518,7 @@ __metadata:
     "@emotion/server": "npm:11.4.0"
     "@emotion/styled": "npm:11.14.1"
     "@formatjs/intl-relativetimeformat": "npm:4.4.3"
+    "@identity/kratos-adapter": "workspace:*"
     "@nestjs/common": "npm:11.1.27"
     "@nestjs/core": "npm:11.1.27"
     "@serenity/api": "workspace:*"

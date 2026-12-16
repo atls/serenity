@@ -110,7 +110,7 @@ export type ProjectRepliesQueryVariables = Exact<{
 }>;
 
 
-export type ProjectRepliesQuery = { me: { profile: { type: string, photo: { url: string } | null } | null, replies: Array<{ id: string, status: string, discussion: { id: string, messages: Array<{ id: string, content: string, author: { photo: { url: string } | null, personalInformation: { firstName: string, lastName: string } }, member: { id: string, rating: number, interaction: { formOfWork: string, name: string | null } | null, specialisation: { main: Array<{ name: string }> | null, additional: Array<{ name: string }> | null } | null } | null }> } }> } };
+export type ProjectRepliesQuery = { me: { profile: { type: string, photo: { url: string } | null } | null, replies: Array<{ id: string, status: string, discussion: { id: string, messages: Array<{ id: string, content: string, author: { photo: { url: string } | null, personalInformation: { firstName: string, lastName: string } }, member: { id: string, rating: number, interaction: { formOfWork: string, name: string | null } | null, specialisation: { main: Array<{ name: string }> | null, additional: Array<{ name: string }> | null } | null } | null }> } }> } | null };
 
 export type RejectProjectReplyMutationVariables = Exact<{
   input: RejectProjectReplyInput;
@@ -130,7 +130,7 @@ export type SearchSpecialistsQuery = { search: { specialists: { rows: Array<{ id
 export type ChatDiscussionsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type ChatDiscussionsQuery = { me: { discussions: Array<{ id: string, recipient: { id: string, profile: { photo: { url: string } | null, personalInformation: { firstName: string, lastName: string } } | null, member: { interaction: { formOfWork: string, name: string | null } | null } | null }, messages: Array<{ id: string, content: string, read: boolean, sendDate: string | null, member: { id: string } | null }> }> } };
+export type ChatDiscussionsQuery = { me: { discussions: Array<{ id: string, recipient: { id: string, profile: { photo: { url: string } | null, personalInformation: { firstName: string, lastName: string } } | null, member: { interaction: { formOfWork: string, name: string | null } | null } | null }, messages: Array<{ id: string, content: string, read: boolean, sendDate: string | null, member: { id: string } | null }> }> } | null };
 
 export type AddDiscussionMessageMutationVariables = Exact<{
   input: AddDiscussionMessageInput;
@@ -147,7 +147,7 @@ export type CatalogCategoriesQuery = { categoryGroups: { rows: Array<{ id: strin
 export type MeQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type MeQuery = { me: { profile: { type: string, photo: { url: string } | null, personalInformation: { firstName: string } } | null, member: { interaction: { formOfWork: string, name: string | null } | null, account: { type: string } } | null } };
+export type MeQuery = { me: { profile: { type: string, photo: { url: string } | null, personalInformation: { firstName: string } } | null, member: { interaction: { formOfWork: string, name: string | null } | null, account: { type: string } } | null } | null };
 
 export type ProjectsQueryVariables = Exact<{
   filters?: ProjectsFilter | null | undefined;

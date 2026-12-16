@@ -2,6 +2,7 @@ import type { collaboration } from '@protos/interfaces'
 
 import { Loader }             from '@atls/nestjs-dataloader'
 import { Injectable }         from '@nestjs/common'
+import { Context }            from '@nestjs/graphql'
 import { ResolveField }       from '@nestjs/graphql'
 import { Resolver }           from '@nestjs/graphql'
 import { Root }               from '@nestjs/graphql'
@@ -48,11 +49,12 @@ export class ProjectResolver {
 
   @ResolveField()
   async replies(
-    @Root() { id }: collaboration.Project,
+    @Root() { id, customerId }: collaboration.Project,
+    @Context('user') user: string | null,
     @Loader(ReplyLoader.name)
     replyLoader: ReturnType<ReplyLoader['generateDataLoader']>
   ) {
-    return id ? replyLoader.load(id) : []
+    return id && user && customerId === user ? replyLoader.load(id) : []
   }
 
   @ResolveField()

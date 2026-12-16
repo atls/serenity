@@ -20009,6 +20009,7 @@ const RAW_RUNTIME_STATE =
           ["@atls/nestjs-oathkeeper", "virtual:99975dd2b96e7ab0816fe11fe8d2df0e4ade3c2217b90e31fe64cc832f56f88d0f1e1bc5e10bed50663a57e97fdeb298405dfbbdabe5ef5e180c218e27313372#npm:0.1.4"],\
           ["@grpc/grpc-js", "npm:1.5.3"],\
           ["@grpc/proto-loader", "npm:0.5.5"],\
+          ["@identity/kratos-adapter", "workspace:identity/adapters/kratos-adapter"],\
           ["@nestjs/apollo", "virtual:99975dd2b96e7ab0816fe11fe8d2df0e4ade3c2217b90e31fe64cc832f56f88d0f1e1bc5e10bed50663a57e97fdeb298405dfbbdabe5ef5e180c218e27313372#npm:13.4.5"],\
           ["@nestjs/common", "virtual:9f112c79619893bf2a49e1c33cff5373ffbb876859c2638b1a14dd3127def4f48637cee97263924db1db0cf98a69abe3320dbc8bff4dfafb55d5f5d242d3e350#npm:11.1.27"],\
           ["@nestjs/core", "virtual:99975dd2b96e7ab0816fe11fe8d2df0e4ade3c2217b90e31fe64cc832f56f88d0f1e1bc5e10bed50663a57e97fdeb298405dfbbdabe5ef5e180c218e27313372#npm:11.1.27"],\
@@ -22927,6 +22928,7 @@ const RAW_RUNTIME_STATE =
           ["@emotion/server", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:11.4.0"],\
           ["@emotion/styled", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.1"],\
           ["@formatjs/intl-relativetimeformat", "npm:4.4.3"],\
+          ["@identity/kratos-adapter", "workspace:identity/adapters/kratos-adapter"],\
           ["@nestjs/common", "virtual:869314e8d05137b1c09f67bd7cea4e02221ab18462c4879f678bd1f7cec1d1cc731c780ab1fa09ee8eba43405170789477016a1eb240ac4721bd9425ea9dcf5b#npm:11.1.27"],\
           ["@nestjs/core", "virtual:dca7c14921d93eb80522464133521a1a8a99162f06fb3083c224a6e954ad112135d3ee25e090970f1e405f1924998797e22214b897ece4742675d61bd54e6eec#npm:11.1.27"],\
           ["@serenity/api", "virtual:16e1615c0540fce48e3e657fdaa6ee6f268fbf634ac51c2d02220b62bef0d255a8ee98d293176de712fa2d21806e3ee75bce8ad9616ec26e25963d652763bce3#workspace:shared/client/api"],\

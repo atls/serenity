@@ -2,9 +2,7 @@ import type { ClientGrpc }       from '@nestjs/microservices'
 
 import { Injectable }            from '@nestjs/common'
 import { OnModuleInit }          from '@nestjs/common'
-import { UnauthorizedException } from '@nestjs/common'
 import { Args }                  from '@nestjs/graphql'
-import { Context }               from '@nestjs/graphql'
 import { Mutation }              from '@nestjs/graphql'
 import { Client }                from '@nestjs/microservices'
 
@@ -24,22 +22,12 @@ export class UploadMutations implements OnModuleInit {
   private fileService: files.FilesService
 
   @Mutation((returns) => CreateUploadResponse)
-  createUpload(
-    @Args('input')
-    input: CreateUploadInput,
-    @Context('user') user?: string
-  ) {
-    if (!user) throw new UnauthorizedException()
+  createUpload(@Args('input') input: CreateUploadInput) {
     return this.fileService.createUpload(input)
   }
 
   @Mutation((returns) => ConfirmUploadResponse)
-  confirmUpload(
-    @Args('input')
-    input: ConfirmUploadInput,
-    @Context('user') user?: string
-  ) {
-    if (!user) throw new UnauthorizedException()
+  confirmUpload(@Args('input') input: ConfirmUploadInput) {
     return this.fileService.confirmUpload(input)
   }
 

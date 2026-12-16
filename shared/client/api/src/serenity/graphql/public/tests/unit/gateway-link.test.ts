@@ -25,19 +25,23 @@ it('uses the internal gateway listener for relative public routes during SSR', (
   )
 })
 
-it('includes the browser session on production requests to a separate gateway origin', async () => {
+const checkCredentials = async (
+  uri: string,
+  environment: 'development' | 'production',
+  expected: RequestCredentials
+) => {
   const requests: Array<RequestCredentials | undefined> = []
   const client = new ApolloClient({
     cache: new InMemoryCache(),
     link: createGatewayLink(
       {
-        uri: 'https://gateway.serenity.example.test/graphql',
+        uri,
         fetch: async (_url, init) => {
           requests.push(init?.credentials)
           return Response.json({ data: { me: { id: 'fixture' } } })
         },
       },
-      'production'
+      environment
     ),
   })
   try {
@@ -50,8 +54,17 @@ it('includes the browser session on production requests to a separate gateway or
         }
       `,
     })
-    assert.deepEqual(requests, ['include'])
+    assert.deepEqual(requests, [expected])
   } finally {
     client.stop()
   }
+}
+
+it('includes the browser session on production requests to a separate gateway origin', async () => {
+  await checkCredentials('https://gateway.serenity.example.test/graphql', 'production', 'include')
+})
+
+it('sends credentials to the local Compose gateway but not unrelated development hosts', async () => {
+  await checkCredentials('http://localhost:4000/', 'development', 'include')
+  await checkCredentials('http://unrelated.example.test/', 'development', 'same-origin')
 })

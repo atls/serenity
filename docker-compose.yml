@@ -141,7 +141,6 @@ services:
       - 'traefik.admin.frontend.rule=Host:admin.serenity.local.atls.tech'
       - 'traefik.cabinet.frontend.rule=Host:cabinet.serenity.local.atls.tech'
       - 'traefik.public_gateway.frontend.rule=Host:public-gateway.serenity.local.atls.tech'
-      - 'traefik.private_gateway.frontend.rule=Host:private-gateway.serenity.local.atls.tech'
       - 'traefik.port=4455'
     depends_on:
       - traefik
@@ -188,6 +187,7 @@ services:
     environment:
       - NODE_TLS_REJECT_UNAUTHORIZED=0
       - PUBLIC_GATEWAY_URL=http://localhost:4000/
+      - INTERNAL_GATEWAY_URL=http://public-gateway:3000/
       - DEV_AUTH_TOKEN=${DEV_AUTH_TOKEN}
       - DEV_AUTH_USER=${DEV_AUTH_USER}
       - redis
@@ -297,6 +297,8 @@ services:
       - NODE_OPTIONS=--require=/workspace/.pnp.cjs --loader=file:///workspace/.pnp.loader.mjs
     depends_on:
       - oathkeeper
+      - kratos
+      - identity-service
       - catalog-service
       - collaboration
       - files-service
@@ -318,8 +320,6 @@ services:
       - dev
     environment:
       - NODE_OPTIONS=--require=/workspace/.pnp.cjs --loader=file:///workspace/.pnp.loader.mjs
-    ports:
-      - 3001:3000
     depends_on:
       - catalog-service
 

@@ -9,10 +9,12 @@ import { Root }            from '@nestjs/graphql'
 import { Client }          from '@nestjs/microservices'
 import { map }             from 'rxjs'
 
+import { Discussion }      from '@public-gateway/collaboration'
 import { clientOptions }   from '@protos/collaboration'
 import { collaboration }   from '@protos/interfaces'
 
 import { User }            from '../types/index.js'
+import { ownerOnly }       from '../middleware/ownerOnly.js'
 
 @Injectable()
 @Resolver(() => User)
@@ -22,7 +24,7 @@ export class DiscussionsResolver implements OnModuleInit {
 
   private collaborationService: collaboration.CollaborationService
 
-  @ResolveField()
+  @ResolveField(() => [Discussion], { middleware: [ownerOnly] })
   discussions(
     @Root()
     user: identity.User & { id: string }

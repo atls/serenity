@@ -1,4 +1,3 @@
-export * from './IdentityQueries.js'
 export * from './PortfolioResolver.js'
 export * from './ProfileMutations.js'
 export * from './ProfilePhotoResolver.js'

@@ -358,7 +358,7 @@ type PublishProjectResponse {
 type Query {
   categories: CategoriesList!
   categoryGroups: CategoryGroupsList!
-  me: User!
+  me: User
   projects(filters: ProjectsFilter, offset: Int): ProjectsList!
   search: Search!
   specialists(filters: SpecialistsFilter, offset: Int): SpecialistsList!

@@ -12,11 +12,14 @@ type ChatAction =
     | { type: 'CHANGE_MESSAGES'; id: string; value: string }
     | { type: 'LOAD'; discussions: Array<Discussion> }
     | { type: 'MESSAGE_SENT'; id: string; value: string }
+    | { type: 'SIGN_OUT' }
 
 export const initialState: ChatState = { messages: {}, discussions: [], localRecipients: new Set() }
 
 export const reducer = (state: ChatState, action: ChatAction): ChatState => {
   switch (action.type) {
+    case 'SIGN_OUT':
+      return initialState
     case 'ADD': {
       const { chat } = action
       if (Object.hasOwn(state.messages, chat.id)) return state

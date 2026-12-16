@@ -46,6 +46,7 @@ const createOathkeeperAuth = (forwardedHost: string) => {
   )
 
   const enrich: RequestHandler = (req, _res, done) => {
+    Reflect.deleteProperty(req.headers, 'x-user')
     decisions
       .decide({
         headers: req.headers,
@@ -61,7 +62,7 @@ const createOathkeeperAuth = (forwardedHost: string) => {
           }
 
           if (decision.user) {
-            req.headers['x-user'] = decision.user
+            Object.assign(req, { sessionUserId: decision.user })
           }
         }
       })

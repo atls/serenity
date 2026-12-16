@@ -35,7 +35,7 @@ const WithoutUser = BaseWithoutUser as ComponentType<PropsWithChildren>
 type ViewProps = Partial<ReturnType<typeof useReplies>> & {
   ownerName?: { firstName?: string; lastName?: string }
   status?: string
-  profile?: Partial<NonNullable<ProjectRepliesQuery['me']['profile']>>
+  profile?: Partial<NonNullable<NonNullable<ProjectRepliesQuery['me']>['profile']>>
   intl: IntlShape
   activeFilter?: string
   onFilterReplies?: (key: string) => void

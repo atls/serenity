@@ -20,6 +20,11 @@ const aliceOnServer: Discussion = {
   messages: [{ id: 'message-a', read: true, content: 'From the server' }],
 }
 
+it('drops conversations and local drafts when the session ends', () => {
+  const state = reducer(openWithDraft(), { type: 'LOAD', discussions: [aliceOnServer] })
+  assert.deepEqual(reducer(state, { type: 'SIGN_OUT' }), initialState)
+})
+
 it('keeps locally opened conversations and drafts across server refreshes', () => {
   const state = openWithDraft()
   const firstLoad = reducer(state, { type: 'LOAD', discussions: [] })

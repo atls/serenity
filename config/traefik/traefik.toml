@@ -29,10 +29,6 @@ defaultEntryPoints = ["http", "https"]
     [backends.public_gateway.servers.server1]
       url = "http://public-gateway:3000"
 
-  [backends.private_gateway]
-    [backends.private_gateway.servers.server1]
-      url = "http://private-gateway:3000"
-
   [backends.email]
     [backends.email.servers.server1]
       url = "http://email:3000"
@@ -80,12 +76,6 @@ defaultEntryPoints = ["http", "https"]
     passHostHeader = true
     [frontends.public_gateway.routes.host]
       rule = "Host:public-gateway.localhost,public-gateway.serenity.local.atls.tech"
-
-  [frontends.private_gateway]
-    backend = "private_gateway"
-    passHostHeader = true
-    [frontends.private_gateway.routes.host]
-      rule = "Host:private-gateway.localhost,private-gateway.serenity.local.atls.tech"
 
   [frontends.email]
     backend = "email"

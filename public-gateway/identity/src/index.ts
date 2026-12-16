@@ -1,7 +1,7 @@
 import { Module }               from '@nestjs/common'
 
+import { IdentityQueries }      from './queries/IdentityQueries.js'
 import { DiscussionsResolver }  from './resolvers/index.js'
-import { IdentityQueries }      from './resolvers/index.js'
 import { MemberResolver }       from './resolvers/index.js'
 import { PortfolioResolver }    from './resolvers/index.js'
 import { ProfileMutations }     from './resolvers/index.js'

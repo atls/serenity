@@ -15,5 +15,8 @@ export const createGatewayLink = (
 ) =>
   new HttpLink({
     ...options,
-    credentials: environment === 'production' ? 'include' : 'same-origin',
+    credentials:
+      environment === 'production' || options.uri === 'http://localhost:4000/'
+        ? 'include'
+        : 'same-origin',
   })
