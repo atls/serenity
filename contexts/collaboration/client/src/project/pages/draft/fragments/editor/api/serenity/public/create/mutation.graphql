@@ -1,0 +1,8 @@
+mutation CreateCabinetDraft($input: CreateProjectInput!) {
+  createProject(input: $input) {
+    result {
+      id
+      status
+    }
+  }
+}

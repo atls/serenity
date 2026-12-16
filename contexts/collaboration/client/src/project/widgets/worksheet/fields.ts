@@ -146,3 +146,6 @@ export const forms = {
     ],
   },
 } as const
+
+export const isWorksheet = (type: unknown): type is keyof typeof forms =>
+  typeof type === 'string' && Object.hasOwn(forms, type)

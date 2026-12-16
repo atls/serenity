@@ -1,0 +1,26 @@
+query CabinetDraft($id: ID!) {
+  me {
+    id
+    projects(id: $id) {
+      id
+      name
+      status
+      category {
+        id
+        name
+      }
+      address {
+        formatted
+      }
+      description
+      budget
+      beginningOfWork
+      legalEntitiesOnly
+      worksheet
+      photos {
+        id
+        url
+      }
+    }
+  }
+}

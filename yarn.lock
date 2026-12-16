@@ -2502,6 +2502,7 @@ __metadata:
   dependencies:
     "@apollo/client": "npm:4.3.9"
     "@atls/next-config-with-pnp-workspaces": "npm:0.0.1"
+    "@collaboration/client": "workspace:*"
     "@identity/client": "workspace:*"
     "@serenity/api": "workspace:*"
     "@serenity/error-reporting": "workspace:*"
@@ -2708,7 +2709,8 @@ __metadata:
     "@ui/relative-time": "workspace:*"
     "@ui/select": "workspace:*"
     "@ui/text": "workspace:*"
-    "@ui/theme": "npm:0.0.5"
+    "@ui/theme": "workspace:*"
+    "@vanilla-extract/css": "npm:1.21.3"
     graphql: "npm:16.14.2"
     next: "npm:16.5.1"
     next-router-mock: "npm:1.0.5"
