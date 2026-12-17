@@ -25,10 +25,11 @@ const nextConfig = {
     workerThreads: true,
   },
   async rewrites() {
+    if (!process.env.KRATOS_PUBLIC_URL) return []
     return [
       {
         source: '/kratos/:path*',
-        destination: `${(process.env.KRATOS_PUBLIC_URL || 'http://kratos:4433').replace(/\/$/, '')}/:path*`,
+        destination: `${process.env.KRATOS_PUBLIC_URL.replace(/\/$/, '')}/:path*`,
       },
     ]
   },

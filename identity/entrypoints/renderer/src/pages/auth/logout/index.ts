@@ -1,1 +1,1 @@
-export { default } from '@identity/logout-page'
+export { default } from '@identity/client/logout'

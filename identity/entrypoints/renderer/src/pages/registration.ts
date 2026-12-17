@@ -1,1 +1,1 @@
-export { default } from '@identity/registration-page'
+export { default } from '@identity/client/registration'

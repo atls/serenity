@@ -1,1 +1,2 @@
-export { default } from '@identity/registration-profile-page'
+export const getServerSideProps = async () => ({ props: { step: 'profile' } })
+export { default } from '@identity/client/registration'

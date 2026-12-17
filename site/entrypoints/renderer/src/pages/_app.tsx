@@ -73,6 +73,7 @@ function SerenityApp({
         token={token ?? undefined}
         pageProps={{
           ...props.pageProps,
+          hitsOrigin: links.hits,
           navigation: { ...navigation(links), chat: <Chat pollInterval={chatPollInterval} /> },
         }}
       />

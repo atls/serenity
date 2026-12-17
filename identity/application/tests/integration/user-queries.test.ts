@@ -1,13 +1,13 @@
-import assert                 from 'node:assert/strict'
-import { once }               from 'node:events'
-import { createServer }       from 'node:http'
-import { it }                 from 'node:test'
+import assert           from 'node:assert/strict'
+import { once }         from 'node:events'
+import { createServer } from 'node:http'
+import { it }           from 'node:test'
 
-import { KratosClient }       from '@identity/kratos'
+import { KratosClient } from '@identity/kratos'
 
-import { UserQueriesService } from '../../src/services/UserQueriesService.js'
+import { ReadUsers }    from '../../src/users/read.js'
 
-it('reads identities through the Kratos adapter and paginates requests with omitted defaults', async (t) => {
+it('reads identities through the Kratos client and paginates requests with omitted defaults', async (t) => {
   const identities = [
     {
       id: 'first',
@@ -42,7 +42,7 @@ it('reads identities through the Kratos adapter and paginates requests with omit
     if (previous === undefined) delete process.env.KRATOS_ADMIN_URL
     else process.env.KRATOS_ADMIN_URL = previous
   })
-  const service = new UserQueriesService(new KratosClient())
+  const service = new ReadUsers(new KratosClient())
   const first = await service.getUsers({ take: 1 }, undefined, undefined)
   assert.deepEqual(
     first.rows.map((user) => user.id),

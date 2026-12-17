@@ -167,6 +167,8 @@ services:
       - SERENITY_SITE_URL=${SERENITY_SITE_URL:-https://serenity.local.atls.tech/}
       - SERENITY_ACCOUNTS_URL=${SERENITY_ACCOUNTS_URL:-https://accounts.serenity.local.atls.tech/}
       - SERENITY_CABINET_URL
+      - SERENITY_HITS_URL
+      - KRATOS_PUBLIC_URL=http://kratos:4433/
       - CHAT_POLL_INTERVAL_MS
     depends_on:
       - oathkeeper
@@ -196,6 +198,8 @@ services:
       - SERENITY_SITE_URL=${SERENITY_SITE_URL:-http://localhost:3000/}
       - SERENITY_ACCOUNTS_URL=${SERENITY_ACCOUNTS_URL:-http://localhost:3002/}
       - SERENITY_CABINET_URL
+      - SERENITY_HITS_URL
+      - KRATOS_PUBLIC_URL=http://kratos:4433/
       - CHAT_POLL_INTERVAL_MS
       - DEV_AUTH_TOKEN=${DEV_AUTH_TOKEN}
       - DEV_AUTH_USER=${DEV_AUTH_USER}
@@ -224,6 +228,8 @@ services:
       - KRATOS_BROWSER_URL=${KRATOS_BROWSER_URL:-http://localhost:4433/}
       - KRATOS_ADMIN_URL=http://kratos:4434/
       - BASE_URL=${ACCOUNTS_BASE_URL:-http://localhost:3002}
+      - SERENITY_SITE_URL=${SERENITY_SITE_URL:-http://localhost:3000/}
+      - SERENITY_ACCOUNTS_URL=${SERENITY_ACCOUNTS_URL:-http://localhost:3002/}
       - SESSION_COOKIE_DOMAIN=${SESSION_COOKIE_DOMAIN:-localhost}
     labels:
       - 'traefik.frontend.rule=Host:accounts.serenity.local.atls.tech'
@@ -304,6 +310,7 @@ services:
       - dev
     environment:
       - NODE_OPTIONS=--require=/workspace/.pnp.cjs --loader=file:///workspace/.pnp.loader.mjs
+      - KRATOS_PUBLIC_URL=http://kratos:4433/
       - TRAEFIK_HTTP_PORT=${TRAEFIK_HTTP_PORT:-18880}
       - TRAEFIK_HTTPS_PORT=${TRAEFIK_HTTPS_PORT:-18443}
     depends_on:

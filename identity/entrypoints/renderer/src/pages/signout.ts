@@ -1,32 +1,8 @@
-import type { GetServerSideProps } from 'next'
+import type { GetServerSideProps }           from 'next'
 
-import { resolveReturnTo }         from '../providers/return-to.js'
+import { origin }                            from '@serenity/api/origin'
 
-const getQueryValue = (value?: Array<string> | string) => {
-  if (Array.isArray(value)) {
-    return value[0]
-  }
-
-  return value
-}
-
-const resolveDestination = (query: Record<string, Array<string> | string | undefined>) => {
-  const continueValue = getQueryValue(query.continue)
-  const returnToValue = getQueryValue(query.return_to)
-  const site = process.env.SERENITY_SITE_URL
-  if (site)
-    return resolveReturnTo(
-      returnToValue || continueValue,
-      site,
-      process.env.SERENITY_ACCOUNTS_URL || site
-    )
-  const localSite = 'http://localhost:3000/'
-  const requested = returnToValue || continueValue
-  if (requested?.startsWith('http://127.0.0.1:3000/')) {
-    return resolveReturnTo(requested, 'http://127.0.0.1:3000/', 'http://127.0.0.1:3002/')
-  }
-  return resolveReturnTo(requested, localSite, 'http://localhost:3002/')
-}
+import { destination as resolveDestination } from '../providers/return-to.js'
 
 const resolveLogoutUrl = async (kratosBaseUrl: string, cookie: string) => {
   const flowResponse = await fetch(
@@ -68,11 +44,11 @@ const resolveLogoutUrl = async (kratosBaseUrl: string, cookie: string) => {
 }
 
 export const getServerSideProps: GetServerSideProps = async ({ query, req, res }) => {
-  const destination = resolveDestination(query)
+  const destination = resolveDestination(query, process.env)
   const { cookie } = req.headers
 
   if (cookie) {
-    const kratosBaseUrl = process.env.KRATOS_PUBLIC_URL || 'http://kratos:4433'
+    const kratosBaseUrl = origin(process.env, 'KRATOS_PUBLIC_URL')
 
     try {
       const logoutUrl = await resolveLogoutUrl(kratosBaseUrl, cookie)

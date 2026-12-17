@@ -1,11 +1,11 @@
-import { Module }                from '@nestjs/common'
+import { Module }            from '@nestjs/common'
 
-import { ApplicationModule }     from '@identity/application'
+import { ApplicationModule } from '@identity/application'
 
-import { UserQueriesController } from './controllers/index.js'
+import { UsersController }   from './controllers/users.js'
 
 @Module({
   imports: [ApplicationModule],
-  controllers: [UserQueriesController],
+  controllers: [UsersController],
 })
 export class ServiceModule {}

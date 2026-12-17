@@ -1,20 +1,6 @@
-type Environment = Readonly<Record<string, string | undefined>>
+import type { Environment } from '@serenity/api/origin'
 
-function origin(env: Environment, key: string) {
-  const url = URL.parse(env[key] ?? '')
-  if (
-    !url ||
-    !['https:', 'http:'].includes(url.protocol) ||
-    url.username ||
-    url.password ||
-    url.pathname !== '/' ||
-    url.search ||
-    url.hash
-  ) {
-    throw new Error(`Invalid or missing ${key}`)
-  }
-  return url.origin
-}
+import { origin }           from '@serenity/api/origin'
 
 export function destinations(env: Environment) {
   const site = origin(env, 'SERENITY_SITE_URL')
@@ -26,6 +12,7 @@ export function destinations(env: Environment) {
     site,
     accounts,
     cabinet,
+    hits: env.SERENITY_HITS_URL ? origin(env, 'SERENITY_HITS_URL') : null,
     logout: logout.href,
     settings: new URL('/profile/settings', accounts).href,
   }

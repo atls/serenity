@@ -59,3 +59,15 @@ it('requires public HTTP origins, not route addresses or credentials', () => {
     assert.throws(() => destinations({ ...env, SERENITY_CABINET_URL: url }), /SERENITY_CABINET_URL/)
   }
 })
+
+it('loads the tracking script only from a configured public origin', () => {
+  assert.equal(destinations(env).hits, null)
+  assert.equal(
+    destinations({ ...env, SERENITY_HITS_URL: 'https://counter.example.test:8080/' }).hits,
+    'https://counter.example.test:8080'
+  )
+  assert.throws(
+    () => destinations({ ...env, SERENITY_HITS_URL: 'data:text/plain,invalid' }),
+    /SERENITY_HITS_URL/
+  )
+})

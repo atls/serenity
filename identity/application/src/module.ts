@@ -2,11 +2,11 @@ import { Module }       from '@nestjs/common'
 
 import { KratosModule } from '@identity/kratos'
 
-import * as services    from './services/index.js'
+import { ReadUsers }    from './users/read.js'
 
 @Module({
   imports: [KratosModule],
-  providers: [...Object.values(services)],
-  exports: [...Object.values(services)],
+  providers: [ReadUsers],
+  exports: [ReadUsers],
 })
 export class ApplicationModule {}

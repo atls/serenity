@@ -1,0 +1,42 @@
+{
+  "name": "@identity/client",
+  "private": true,
+  "license": "BSD-3-Clause",
+  "type": "module",
+  "exports": {
+    "./login": "./src/account/pages/login/page.tsx",
+    "./logout": "./src/account/pages/logout/page.tsx",
+    "./recovery": "./src/account/pages/recovery/page.tsx",
+    "./registration": "./src/account/pages/registration/page.tsx",
+    "./settings": "./src/account/pages/settings/page.tsx"
+  },
+  "dependencies": {
+    "@ui/button": "workspace:*",
+    "@ui/condition": "workspace:*",
+    "@ui/icons": "workspace:*",
+    "@ui/input": "workspace:*",
+    "@ui/layout": "workspace:*",
+    "@ui/link": "workspace:*",
+    "@ui/page-metadata": "workspace:*",
+    "@ui/text": "workspace:*",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@atls/next-identity-integration": "1.0.6",
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@testing/fragment-dom": "workspace:*",
+    "@types/react": "19.3.3",
+    "@ui/theme": "workspace:*",
+    "next": "16.5.1",
+    "react-intl": "12.2.3"
+  },
+  "peerDependencies": {
+    "@atls/next-identity-integration": "*",
+    "@emotion/react": "*",
+    "@emotion/styled": "*",
+    "next": "16.5.1",
+    "react-intl": "*"
+  }
+}

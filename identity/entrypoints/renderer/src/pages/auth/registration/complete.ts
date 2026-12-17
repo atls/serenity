@@ -1,1 +1,4 @@
-export { default } from '@identity/registration-complete-page'
+import { completion } from '../../../providers/return-to.js'
+
+export const getServerSideProps = completion
+export { default } from '@identity/client/registration'
