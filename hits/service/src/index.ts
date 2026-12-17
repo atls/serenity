@@ -12,10 +12,7 @@ import { ServiceModule }             from './module.js'
 const bootstrap = async () => {
   initializeServerReporting('hits-service')
 
-  const app = await NestFactory.createMicroservice<GrpcOptions>(
-    ServiceModule,
-    serverOptions as GrpcOptions
-  )
+  const app = await NestFactory.createMicroservice<GrpcOptions>(ServiceModule, serverOptions)
   app.useGlobalInterceptors(new ErrorReportingInterceptor())
   await app.listen()
 }
