@@ -6,8 +6,6 @@ import styled                          from '@emotion/styled'
 import { withRouter }                  from 'next/router.js'
 import React                           from 'react'
 
-import { Link }                        from '@ui/link'
-
 interface ItemProps {
   href?: string
   children?: ReactNode
@@ -16,7 +14,7 @@ interface ItemProps {
   onClick?: () => void
 }
 
-const StyledItem = styled(Link)(
+const StyledItem = styled.a(
   ({ theme }) =>
     ({
       width: '100%',
@@ -46,16 +44,7 @@ export const Item = withRouter(({ router, href, children, icon, onClick, ...prop
     {...props}
     href={href}
     aria-current={router.pathname === href ? 'page' : undefined}
-    onClick={
-      onClick ||
-      ((event: React.MouseEvent<HTMLAnchorElement>) => {
-        event.preventDefault()
-
-        if (href !== undefined) {
-          router.push(href).catch(reportError)
-        }
-      })
-    }
+    onClick={onClick}
   >
     {children}
     {icon && <StyledIcon>{icon}</StyledIcon>}

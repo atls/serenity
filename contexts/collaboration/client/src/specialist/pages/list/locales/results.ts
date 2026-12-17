@@ -1,16 +1,18 @@
 import { defineMessages } from 'react-intl'
 
+const scope = 'specialist.results'
+
 export default defineMessages({
   specialists: {
-    id: `@site/specialists-fragment.specialists`,
+    id: `${scope}.specialists`,
     defaultMessage: 'Специалисты',
   },
   contact: {
-    id: `@site/specialists-fragment.contact`,
+    id: `${scope}.contact`,
     defaultMessage: 'Связаться',
   },
   search: {
-    id: `@site/specialists-fragment.search`,
+    id: `${scope}.search`,
     defaultMessage: 'Поиск специалиста',
   },
 })

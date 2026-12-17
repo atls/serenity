@@ -1,28 +1,28 @@
 import { defineMessage }  from 'react-intl'
 import { defineMessages } from 'react-intl'
 
-import metadata from '../package.json' with { type: 'json' }
+const scope = 'email.verification'
 
 const messages = defineMessages({
   subject: {
-    id: `${metadata.name}.subject`,
+    id: `${scope}.subject`,
     defaultMessage: 'Подтверждение Email адреса',
   },
   activateDescription: {
-    id: `${metadata.name}.activate_description`,
+    id: `${scope}.activate_description`,
     defaultMessage:
       'Чтобы начать пользоваться сервисом, активируйте свой аккаунт, нажав на кнопку ниже:',
   },
   activate: {
-    id: `${metadata.name}.activate`,
+    id: `${scope}.activate`,
     defaultMessage: 'Активировать аккаунт',
   },
   ignore: {
-    id: `${metadata.name}.ignore`,
+    id: `${scope}.ignore`,
     defaultMessage: 'Если вы не создали эту учетную запись, просто проигнорируйте это сообщение.',
   },
   webVersion: {
-    id: `${metadata.name}.web_version`,
+    id: `${scope}.web_version`,
     defaultMessage: 'Web-версия',
   },
 })
@@ -30,7 +30,7 @@ const messages = defineMessages({
 export default {
   ...messages,
   welcome: defineMessage<{ site: string }>({
-    id: `${metadata.name}.welcome`,
+    id: `${scope}.welcome`,
     defaultMessage: 'Добро пожаловать на {site}!',
   }),
 }

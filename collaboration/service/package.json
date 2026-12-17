@@ -1,6 +1,6 @@
 {
   "name": "@collaboration/service",
-  "version": "0.0.1",
+  "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "src/index.ts",
@@ -10,15 +10,15 @@
     "start": "yarn service start"
   },
   "dependencies": {
-    "@collaboration/application": "workspace:0.0.1",
-    "@collaboration/persistence": "workspace:0.0.1",
+    "@collaboration/application": "workspace:*",
+    "@collaboration/persistence": "workspace:*",
     "@grpc/grpc-js": "1.14.7",
     "@grpc/proto-loader": "0.8.1",
-    "@nestjs/common": "11.1.27",
-    "@nestjs/core": "11.1.27",
-    "@nestjs/microservices": "11.1.27",
-    "@protos/collaboration": "0.0.1",
-    "@protos/common": "workspace:^",
+    "@nestjs/common": "12.7.2",
+    "@nestjs/core": "12.7.2",
+    "@nestjs/microservices": "12.7.2",
+    "@protos/collaboration": "workspace:*",
+    "@protos/common": "workspace:*",
     "@serenity/error-reporting": "workspace:*",
     "amqp-connection-manager": "5.0.1",
     "amqplib": "0.9.1",
@@ -28,9 +28,9 @@
     "rxjs": "7.8.2"
   },
   "devDependencies": {
-    "@collaboration/domain": "workspace:0.0.1",
-    "@nestjs/testing": "11.1.27",
-    "@protos/interfaces": "workspace:^",
+    "@collaboration/domain": "workspace:*",
+    "@nestjs/testing": "12.7.2",
+    "@protos/interfaces": "workspace:*",
     "@types/node": "12.12.14",
     "typescript": "5.9.3"
   }

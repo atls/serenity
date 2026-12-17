@@ -1,18 +1,15 @@
 {
   "name": "@mailer/api",
-  "version": "0.1.1",
+  "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "src/index.ts",
   "dependencies": {
-    "@mailer/db": "0.1.1",
-    "@nestjs/common": "11.1.27",
-    "@nestjs/core": "11.1.27",
-    "@nestjs/microservices": "11.1.27",
+    "@mailer/db": "workspace:*",
+    "@nestjs/common": "12.7.2",
+    "@nestjs/core": "12.7.2",
+    "@nestjs/microservices": "12.7.2",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2"
-  },
-  "devDependencies": {
-    "@nestjs/testing": "11.1.27"
   }
 }

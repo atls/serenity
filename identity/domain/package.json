@@ -1,12 +1,10 @@
 {
   "name": "@identity/domain",
-  "version": "0.3.1",
+  "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "src/index.ts",
   "dependencies": {
-    "@nestjs/common": "11.1.27",
-    "argon2": "0.25.0",
-    "eventstore": "1.15.2"
+    "argon2": "0.25.0"
   }
 }

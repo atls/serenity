@@ -1,6 +1,5 @@
 {
   "name": "@ui/select",
-  "version": "0.0.1",
   "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
@@ -14,6 +13,6 @@
   },
   "devDependencies": {
     "@types/react": "19.3.3",
-    "@ui/icons": "0.1.1"
+    "@ui/icons": "workspace:*"
   }
 }

@@ -1,19 +1,11 @@
-import { Module }          from '@nestjs/common'
+import { Module }            from '@nestjs/common'
 
-import { ReadUsers }       from '@identity/application'
-import { KratosDirectory } from '@identity/kratos'
+import { ApplicationModule } from '@identity/application'
 
-import { UsersController } from './controllers/index.js'
+import { UsersController }   from './controllers/users.js'
 
 @Module({
-  providers: [
-    KratosDirectory,
-    {
-      provide: ReadUsers,
-      inject: [KratosDirectory],
-      useFactory: (directory: KratosDirectory) => new ReadUsers(directory),
-    },
-  ],
+  imports: [ApplicationModule],
   controllers: [UsersController],
 })
 export class ServiceModule {}

@@ -1,6 +1,6 @@
 {
   "name": "@fragments/home-building-worksheet",
-  "version": "0.0.1",
+  "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
   "exports": {
@@ -9,21 +9,24 @@
   },
   "main": "src/index.tsx",
   "dependencies": {
-    "@ui/button": "workspace:ui/button",
-    "@ui/divider": "workspace:ui/divider",
-    "@ui/input": "workspace:ui/input",
-    "@ui/layout": "workspace:ui/layout",
-    "@ui/select": "workspace:ui/select",
-    "@ui/text": "workspace:ui/text",
-    "@ui/theme": "workspace:ui/theme",
+    "@ui/button": "workspace:*",
+    "@ui/divider": "workspace:*",
+    "@ui/input": "workspace:*",
+    "@ui/layout": "workspace:*",
+    "@ui/select": "workspace:*",
+    "@ui/text": "workspace:*",
+    "@ui/theme": "workspace:*",
     "react": "19.3.1",
     "react-intl": "12.2.3"
   },
   "devDependencies": {
+    "@serenity/ui": "workspace:*",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",
-    "@testing/fragment-dom": "workspace:*",
     "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "global-jsdom": "31.0.0",
+    "jsdom": "31.0.1",
     "react-dom": "19.3.1"
   }
 }

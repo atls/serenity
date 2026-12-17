@@ -7,20 +7,20 @@ import { Logger }              from '@nestjs/common'
 import { NestMiddleware }      from '@nestjs/common'
 import { OnModuleInit }        from '@nestjs/common'
 import { Inject }              from '@nestjs/common'
+import { timeout }             from 'rxjs'
 import { firstValueFrom }      from 'rxjs'
 
 import { hits }                from '@protos/interfaces'
 
-const lastActivity: Map<string, number> = new Map()
-
-const needTrackActivity = (id: string) => {
-  const previous = lastActivity.get(id)
-  return previous === undefined || Date.now() - previous > 60 * 1000
-}
+import { activityLimits }      from '../config.js'
 
 @Injectable()
 export class ActivityMiddleware implements NestMiddleware, OnModuleInit {
   private readonly logger = new Logger(ActivityMiddleware.name)
+
+  private readonly limits = activityLimits(process.env)
+
+  private pending = 0
 
   private hitsService: hits.HitsService
 
@@ -30,18 +30,26 @@ export class ActivityMiddleware implements NestMiddleware, OnModuleInit {
     this.hitsService = this.client.getService<hits.HitsService>('HitsService')
   }
 
-  async use(req: SessionRequest, _res: unknown, next: () => void) {
-    const id = req.sessionUserId
-    if (id && needTrackActivity(id)) {
-      try {
-        await firstValueFrom(this.hitsService.trackActivity({ id }))
-
-        lastActivity.set(id, Date.now())
-      } catch {
+  use(
+    { sessionUserId: id }: Pick<SessionRequest, 'sessionUserId'>,
+    _res: unknown,
+    next: () => void
+  ) {
+    if (id && this.pending < this.limits.concurrency)
+      this.record(id).catch(() => {
         this.logger.warn('Could not track user activity')
-      }
-    }
-
+      })
     next()
+  }
+
+  private async record(id: string) {
+    this.pending += 1
+    try {
+      await firstValueFrom(
+        this.hitsService.trackActivity({ id }).pipe(timeout(this.limits.timeoutMs))
+      )
+    } finally {
+      this.pending -= 1
+    }
   }
 }

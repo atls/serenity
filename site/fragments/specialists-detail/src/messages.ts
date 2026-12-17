@@ -1,90 +1,90 @@
 import { defineMessages } from 'react-intl'
 
-import metadata from '../package.json' with { type: 'json' }
+const scope = 'specialist.details'
 
 export default defineMessages({
   pro: {
-    id: `${metadata.name}.pro`,
+    id: `${scope}.pro`,
     defaultMessage: 'PRO',
   },
   specializes: {
-    id: `${metadata.name}.specializes`,
+    id: `${scope}.specializes`,
     defaultMessage: 'Специализируется: ',
   },
   and: {
-    id: `${metadata.name}.and`,
+    id: `${scope}.and`,
     defaultMessage: 'и',
   },
   rating: {
-    id: `${metadata.name}.rating`,
+    id: `${scope}.rating`,
     defaultMessage: 'Рейтинг',
   },
   reviewCount: {
-    id: `${metadata.name}.review_count`,
+    id: `${scope}.review_count`,
     defaultMessage: 'Отзывов',
   },
   completedProjects: {
-    id: `${metadata.name}.completed_projects`,
+    id: `${scope}.completed_projects`,
     defaultMessage: 'Выполнено проектов',
   },
   employees: {
-    id: `${metadata.name}.employees`,
+    id: `${scope}.employees`,
     defaultMessage: 'Сотрудников',
   },
   subscribe: {
-    id: `${metadata.name}.subscribe`,
+    id: `${scope}.subscribe`,
     defaultMessage: 'Подписаться',
   },
   contact: {
-    id: `${metadata.name}.contact`,
+    id: `${scope}.contact`,
     defaultMessage: 'Связаться',
   },
   contacts: {
-    id: `${metadata.name}.contacts`,
+    id: `${scope}.contacts`,
     defaultMessage: 'Контакты',
   },
   phone: {
-    id: `${metadata.name}.phone`,
+    id: `${scope}.phone`,
     defaultMessage: 'Телефон:',
   },
   website: {
-    id: `${metadata.name}.website`,
+    id: `${scope}.website`,
     defaultMessage: 'Сайт:',
   },
   address: {
-    id: `${metadata.name}.address`,
+    id: `${scope}.address`,
     defaultMessage: 'Адрес:',
   },
   geography: {
-    id: `${metadata.name}.geography`,
+    id: `${scope}.geography`,
     defaultMessage: 'География работ',
   },
   additional: {
-    id: `${metadata.name}.additional`,
+    id: `${scope}.additional`,
     defaultMessage: 'Смежные специализации',
   },
   shortInfo: {
-    id: `${metadata.name}.short_info`,
+    id: `${scope}.short_info`,
     defaultMessage: 'Краткая информация',
   },
   readMore: {
-    id: `${metadata.name}.read_more`,
+    id: `${scope}.read_more`,
     defaultMessage: 'Читать полностью',
   },
   hide: {
-    id: `${metadata.name}.hide`,
+    id: `${scope}.hide`,
     defaultMessage: 'Скрыть',
   },
   portfolio: {
-    id: `${metadata.name}.portfolio`,
+    id: `${scope}.portfolio`,
     defaultMessage: 'Портфолио',
   },
   allWorks: {
-    id: `${metadata.name}.all_works`,
+    id: `${scope}.all_works`,
     defaultMessage: 'Все работы',
   },
   reviews: {
-    id: `${metadata.name}.reviews`,
+    id: `${scope}.reviews`,
     defaultMessage: 'Отзывы',
   },
 })

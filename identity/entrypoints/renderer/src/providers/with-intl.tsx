@@ -2,6 +2,7 @@ import type { AppContext } from 'next/app'
 
 import { LocaleProvider }  from '@atls/react-locale'
 import { LocaleStore }     from '@atls/react-locale'
+import { OryLocales }      from '@ory/elements-react'
 import { Component }       from 'react'
 import { IntlProvider }    from 'react-intl'
 /* eslint-disable no-underscore-dangle */
@@ -125,7 +126,11 @@ export const withIntl = ({
         const { locale, messages } = this.state
         return (
           <LocaleProvider value={this.store}>
-            <IntlProvider locale={locale} messages={messages} defaultLocale={defaultLocale}>
+            <IntlProvider
+              locale={locale}
+              messages={{ ...OryLocales[locale], ...messages }}
+              defaultLocale={defaultLocale}
+            >
               <WrapperComponent {...this.props} locale={locale} />
             </IntlProvider>
           </LocaleProvider>

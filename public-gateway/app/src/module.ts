@@ -5,7 +5,6 @@ import type { NestModule }         from '@nestjs/common'
 import type { SessionRequest }     from './middleware/index.js'
 
 import { DataLoaderInterceptor }   from '@atls/nestjs-dataloader'
-import { OathkeeperModule }        from '@atls/nestjs-oathkeeper'
 import { ApolloDriver }            from '@nestjs/apollo'
 import { Module }                  from '@nestjs/common'
 import { APP_GUARD }               from '@nestjs/core'
@@ -25,25 +24,9 @@ import { SessionGuard }            from './guards/session.js'
 import { ActivityMiddleware }      from './middleware/index.js'
 import { SessionMiddleware }       from './middleware/index.js'
 
-const oathkeeperApiUrl =
-  process.env.OATHKEEPER_API_URL ||
-  process.env.OATHKEEPER_DECISIONS_URL?.replace(/\/decisions\/?$/, '') ||
-  'http://serenity-oathkeeper-api:4456'
-
 @Module({
   imports: [
     ClientsModule.register([{ name: 'HitsService', ...clientOptions }]),
-    OathkeeperModule.register({
-      urls: {
-        api: oathkeeperApiUrl,
-      },
-      decision: {
-        forwardedHost: 'serenity.aunited.dev',
-      },
-      middleware: {
-        mode: 'enrich',
-      },
-    }),
     GraphQLModule.forRoot<ApolloDriverConfig>({
       driver: ApolloDriver,
       introspection: true,

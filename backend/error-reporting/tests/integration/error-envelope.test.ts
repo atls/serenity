@@ -19,7 +19,7 @@ import { init }                      from '@sentry/node'
 import { firstValueFrom }            from 'rxjs'
 import { throwError }                from 'rxjs'
 
-import { InvalidGrpcFieldsError }    from '@protos/common/grpc-validation'
+import { InvalidGrpcFieldsError }    from '@protos/common/invalid-grpc-fields'
 
 import { ErrorReportingInterceptor } from '../../src/nest.js'
 import { FixtureController }         from './fixtures/fixture.controller.js'

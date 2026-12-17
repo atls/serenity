@@ -1,6 +1,5 @@
 {
   "name": "@ui/divider",
-  "version": "0.0.1",
   "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
@@ -13,7 +12,7 @@
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
     "@types/react": "19.3.3",
-    "@ui/theme": "workspace:^"
+    "@ui/theme": "workspace:*"
   },
   "peerDependencies": {
     "@emotion/react": "*",

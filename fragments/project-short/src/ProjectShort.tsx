@@ -1,21 +1,21 @@
-import type { IntlShape }   from 'react-intl'
+import type { IntlShape } from 'react-intl'
 
-import React                from 'react'
+import React              from 'react'
 
-import { PersonIcon }       from '@ui/icons'
-import { VisibilityIcon }   from '@ui/icons'
-import { WorkIcon }         from '@ui/icons'
-import { Label }            from '@ui/label'
-import { Box }              from '@ui/layout'
-import { Column }           from '@ui/layout'
-import { Layout }           from '@ui/layout'
-import { Row }              from '@ui/layout'
-import { NextLink as Link } from '@ui/link'
-import { RelativeTime }     from '@ui/relative-time'
-import { Text }             from '@ui/text'
+import { Link }           from '@serenity/ui/routing'
+import { PersonIcon }     from '@ui/icons'
+import { VisibilityIcon } from '@ui/icons'
+import { WorkIcon }       from '@ui/icons'
+import { Label }          from '@ui/label'
+import { Box }            from '@ui/layout'
+import { Column }         from '@ui/layout'
+import { Layout }         from '@ui/layout'
+import { Row }            from '@ui/layout'
+import { RelativeTime }   from '@ui/relative-time'
+import { Text }           from '@ui/text'
 
-import { labels }           from './messages.js'
-import messages             from './messages.js'
+import { labels }         from './messages.js'
+import messages           from './messages.js'
 
 interface ProjectShortProps {
   intl: IntlShape

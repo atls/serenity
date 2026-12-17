@@ -1,3 +1,7 @@
+import type { Environment } from '@identity/client/account/origin'
+
+import { origin }           from '@identity/client/account/origin'
+
 export const resolveReturnTo = (
   requested: string | undefined,
   siteUrl: string,
@@ -22,4 +26,15 @@ export const resolveReturnTo = (
   }
 
   return siteUrl
+}
+
+type Query = Record<string, Array<string> | string | undefined>
+export const first = (value: Query[string]) => (Array.isArray(value) ? value[0] : value)
+
+export function destination(query: Query, env: Environment) {
+  return resolveReturnTo(
+    first(query.return_to),
+    new URL('/', origin(env, 'SERENITY_SITE_URL')).href,
+    origin(env, 'SERENITY_ACCOUNTS_URL')
+  )
 }

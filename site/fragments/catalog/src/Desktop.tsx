@@ -5,11 +5,11 @@ import { useEffect }             from 'react'
 import { useRef }                from 'react'
 import React                     from 'react'
 
+import { Link }                  from '@serenity/ui/routing'
 import { SlideDrawer }           from '@ui/drawer'
 import { Box }                   from '@ui/layout'
 import { Column }                from '@ui/layout'
 import { Layout }                from '@ui/layout'
-import { NextLink as Link }      from '@ui/link'
 import { Text }                  from '@ui/text'
 
 const COLUMN_WIDTH = 260
@@ -54,14 +54,7 @@ const CategoryGrid = ({ data, linksPath }: Pick<CatalogViewProps, 'data' | 'link
           <Layout flexBasis={28} />
           {item.children?.map((links) => (
             <Layout key={links.id} pb={12}>
-              <Link
-                href={`${linksPath}${links.id}`}
-                fontWeight='semiBold'
-                lineHeight='medium'
-                color='stormdust'
-              >
-                {links.name}
-              </Link>
+              <Link href={`${linksPath}${links.id}`}>{links.name}</Link>
             </Layout>
           ))}
         </Column>

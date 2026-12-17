@@ -27,6 +27,10 @@ export const startGateway = async (t: TestContext) => {
       return
     }
 
+    if (cookie === 'session=offline') {
+      res.writeHead(503).end()
+      return
+    }
     const id = cookie === 'session=other' ? 'bob' : 'alice'
     res.end(
       JSON.stringify({
@@ -133,5 +137,5 @@ export const startGateway = async (t: TestContext) => {
       errors?: Array<{ extensions: { code: string } }>
     }>
   }
-  return { request, reads, writes, activities }
+  return { endpoint, request, reads, writes, activities }
 }

@@ -1,1 +1,2 @@
-export { default } from '@identity/settings-page'
+export { default }                            from '@identity/client/account/settings'
+export { accountProps as getServerSideProps } from '../providers/account.js'

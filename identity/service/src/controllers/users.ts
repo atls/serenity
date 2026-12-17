@@ -5,16 +5,18 @@ import { ReadUsers }  from '@identity/application'
 
 @Controller()
 export class UsersController {
-  constructor(private readonly read: ReadUsers) {}
+  constructor(private readonly users: ReadUsers) {}
 
   @GrpcMethod('IdentityService', 'getUsers')
   async getUsers({
     pager,
+    order,
     filters,
   }: {
-    pager?: { offset?: number; take?: number }
-    filters?: { id?: Array<string> }
+    pager?: Parameters<ReadUsers['getUsers']>[0]
+    order?: Parameters<ReadUsers['getUsers']>[1]
+    filters?: Parameters<ReadUsers['getUsers']>[2]
   }) {
-    return this.read.execute(pager, filters)
+    return this.users.getUsers(pager, order, filters)
   }
 }

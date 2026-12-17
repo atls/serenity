@@ -1,6 +1,6 @@
 {
   "name": "@identity/service",
-  "version": "0.3.1",
+  "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "src/index.ts",
@@ -12,13 +12,12 @@
   "dependencies": {
     "@grpc/grpc-js": "1.14.7",
     "@grpc/proto-loader": "0.8.1",
-    "@identity/application": "0.3.1",
-    "@identity/kratos": "workspace:*",
-    "@nestjs/common": "11.1.27",
-    "@nestjs/core": "11.1.27",
-    "@nestjs/microservices": "11.1.27",
-    "@protos/common": "workspace:^",
-    "@protos/identity": "workspace:^",
+    "@identity/application": "workspace:*",
+    "@nestjs/common": "12.7.2",
+    "@nestjs/core": "12.7.2",
+    "@nestjs/microservices": "12.7.2",
+    "@protos/common": "workspace:*",
+    "@protos/identity": "workspace:*",
     "@serenity/error-reporting": "workspace:*",
     "amqplib": "0.8.0",
     "class-transformer": "0.5.1",
@@ -27,7 +26,7 @@
     "rxjs": "7.8.2"
   },
   "devDependencies": {
-    "@identity/domain": "0.3.1",
+    "@identity/domain": "workspace:*",
     "@types/amqplib": "0.8.2",
     "@types/node": "12.12.14",
     "typescript": "5.9.3"

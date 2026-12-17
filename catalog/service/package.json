@@ -1,6 +1,6 @@
 {
   "name": "@catalog/service",
-  "version": "0.1.1",
+  "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "src/index.ts",
@@ -10,17 +10,17 @@
     "start": "yarn service start"
   },
   "dependencies": {
-    "@catalog/application": "0.1.1",
-    "@catalog/persistence": "0.1.1",
+    "@catalog/application": "workspace:*",
+    "@catalog/persistence": "workspace:*",
     "@grpc/grpc-js": "1.14.7",
     "@grpc/proto-loader": "0.8.1",
-    "@nestjs/common": "11.1.27",
-    "@nestjs/core": "11.1.27",
-    "@nestjs/microservices": "11.1.27",
-    "@nestjs/platform-express": "11.1.27",
-    "@nestjs/terminus": "11.1.1",
-    "@protos/catalog": "0.1.1",
-    "@protos/common": "workspace:^",
+    "@nestjs/common": "12.7.2",
+    "@nestjs/core": "12.7.2",
+    "@nestjs/microservices": "12.7.2",
+    "@nestjs/platform-express": "12.7.2",
+    "@nestjs/terminus": "12.2.1",
+    "@protos/catalog": "workspace:*",
+    "@protos/common": "workspace:*",
     "@serenity/error-reporting": "workspace:*",
     "class-transformer": "0.5.1",
     "class-validator": "0.15.1",
@@ -28,8 +28,8 @@
     "rxjs": "7.8.2"
   },
   "devDependencies": {
-    "@catalog/domain": "0.1.1",
-    "@nestjs/testing": "11.1.27",
+    "@catalog/domain": "workspace:*",
+    "@nestjs/testing": "12.7.2",
     "@types/node": "12.12.14",
     "typescript": "5.9.3"
   }

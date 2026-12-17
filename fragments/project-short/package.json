@@ -1,22 +1,28 @@
 {
   "name": "@fragments/project-short",
-  "version": "0.0.1",
+  "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "src/index.tsx",
   "dependencies": {
-    "@ui/icons": "workspace:ui/icons",
-    "@ui/label": "workspace:ui/label",
-    "@ui/layout": "workspace:ui/layout",
-    "@ui/link": "workspace:ui/link",
-    "@ui/relative-time": "workspace:ui/relative-time",
-    "@ui/text": "workspace:ui/text",
-    "@ui/theme": "workspace:ui/theme",
+    "@serenity/ui": "workspace:*",
+    "@ui/icons": "workspace:*",
+    "@ui/label": "workspace:*",
+    "@ui/layout": "workspace:*",
+    "@ui/relative-time": "workspace:*",
+    "@ui/text": "workspace:*",
+    "@ui/theme": "workspace:*",
+    "next": "16.5.1",
     "react": "19.3.1",
     "react-intl": "12.2.3"
   },
   "devDependencies": {
-    "@testing/fragment-dom": "workspace:*",
-    "@types/react": "19.3.3"
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "global-jsdom": "31.0.0",
+    "jsdom": "31.0.1",
+    "react-dom": "19.3.1"
   }
 }

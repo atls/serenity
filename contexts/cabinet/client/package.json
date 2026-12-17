@@ -1,0 +1,8 @@
+{
+  "name": "@cabinet/client",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./navigation": "./src/navigation.ts"
+  }
+}

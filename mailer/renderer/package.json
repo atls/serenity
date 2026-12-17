@@ -1,11 +1,11 @@
 {
   "name": "@mailer/renderer",
-  "version": "0.1.1",
+  "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "src/index.ts",
   "dependencies": {
-    "@nestjs/common": "11.1.27",
+    "@nestjs/common": "12.7.2",
     "html-to-text": "10.0.1",
     "qs": "6.17.1",
     "reflect-metadata": "0.2.2",

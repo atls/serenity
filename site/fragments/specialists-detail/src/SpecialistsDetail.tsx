@@ -24,6 +24,7 @@ import { Row }                   from '@ui/layout'
 import { Rating }                from '@ui/rating'
 import { ReadMore }              from '@ui/read-more'
 import { Text }                  from '@ui/text'
+import { displayName }           from '@collaboration/client/specialist/name'
 import Reviews                   from '@fragments/reviews'
 
 import messages                  from './messages.js'
@@ -68,10 +69,7 @@ export const SpecialistsDetail = ({
                 <Box flexDirection={['column', 'row']} width='100%'>
                   <Layout>
                     <Text fontSize={['huge', 'massive']} lineHeight='extra' fontWeight='bold'>
-                      {interaction.formOfWork === 'company'
-                        ? interaction.name
-                        : profile.personalInformation &&
-                          `${profile.personalInformation.firstName} ${profile.personalInformation.lastName}`}
+                      {displayName({ interaction, profile })}
                     </Text>
                   </Layout>
                   <Layout flexBasis={pro || confirmed ? [13, 24] : 0} />

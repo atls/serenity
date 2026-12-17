@@ -20,8 +20,7 @@
     "email/**/*",
     "ui/**/*",
     "types/**/*",
-    "backend/**/*",
-    "testing/*"
+    "backend/**/*"
   ],
   "scripts": {
     "codegen": "yarn codegen:public && yarn codegen:private",
@@ -48,7 +47,7 @@
     "typescript": "5.9.3"
   },
   "dependencies": {
-    "@atls/raijin": "2.2.3"
+    "@atls/raijin": "2.4.0"
   },
   "devDependencies": {
     "@jest/core": "27.4.7",

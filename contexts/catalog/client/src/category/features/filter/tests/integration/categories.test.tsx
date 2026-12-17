@@ -1,4 +1,4 @@
-import '@testing/fragment-dom'
+import 'global-jsdom/register'
 
 import assert             from 'node:assert/strict'
 import { it }             from 'node:test'

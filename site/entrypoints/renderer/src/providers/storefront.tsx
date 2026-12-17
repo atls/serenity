@@ -1,3 +1,4 @@
+import type { MenuProps }     from '@site/navigation-fragment'
 import type { ComponentType } from 'react'
 import type { IntlShape }     from 'react-intl'
 
@@ -14,12 +15,12 @@ export function withStorefront(
   metadata: (intl: IntlShape) => { title: string; description: string },
   footer = false
 ) {
-  const Storefront = () => {
+  const Storefront = ({ navigation }: { navigation: MenuProps }) => {
     const intl = useIntl()
     return (
       <>
         <PageMetadata {...metadata(intl)} />
-        <Navigation />
+        <Navigation {...navigation} />
         <Catalog />
         <Page />
         {footer && <Footer />}

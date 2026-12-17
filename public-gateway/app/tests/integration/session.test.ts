@@ -4,7 +4,7 @@ import { it }           from 'node:test'
 import { startGateway } from './containers/gateway.js'
 
 it('uses only a verified session for personal GraphQL operations', async (t) => {
-  const { request, reads, writes, activities } = await startGateway(t)
+  const { endpoint, request, reads, writes, activities } = await startGateway(t)
   const update =
     'mutation { edit: updateProfile(input: {firstName: "A", lastName: "B"}) { __typename } }'
   const projects = '{ projects { rows { id replies { id } } } }'
@@ -19,6 +19,19 @@ it('uses only a verified session for personal GraphQL operations', async (t) => 
     assert.deepEqual(reads, [])
     assert.deepEqual(activities, [])
   })
+  await t.test(
+    'rejects unavailable session checks without treating them as anonymous',
+    async () => {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { cookie: 'session=offline', 'content-type': 'application/json' },
+        body: JSON.stringify({ query: update }),
+      })
+      assert.equal(response.status, 503)
+      assert.deepEqual(writes, [])
+      assert.deepEqual(activities, [])
+    }
+  )
   await t.test('personal writes require authentication before reaching the service', async () => {
     const response = await request(update, 'session=expired')
     assert.equal(response.errors?.[0]?.extensions.code, 'UNAUTHENTICATED')
@@ -43,7 +56,7 @@ it('uses only a verified session for personal GraphQL operations', async (t) => 
       })
       assert.deepEqual(reads, ['alice'])
       assert.deepEqual(writes, ['alice'])
-      assert.deepEqual(activities, ['alice'])
+      assert.deepEqual(activities, ['alice', 'alice', 'alice'])
     }
   )
   await t.test('chat participants can see the recipient but not read their account', async () => {
