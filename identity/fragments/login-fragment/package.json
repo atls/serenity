@@ -1,6 +1,6 @@
 {
   "name": "@identity/login-fragment",
-  "version": "0.0.0",
+  "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "src/index.tsx",
@@ -13,12 +13,12 @@
     "@emotion/styled": "11.14.1",
     "@testing/fragment-dom": "workspace:*",
     "@types/react": "19.3.3",
-    "@ui/button": "workspace:ui/button",
-    "@ui/input": "workspace:ui/input",
-    "@ui/layout": "workspace:ui/layout",
-    "@ui/link": "workspace:ui/link",
-    "@ui/text": "workspace:ui/text",
-    "@ui/theme": "workspace:^",
+    "@ui/button": "workspace:*",
+    "@ui/input": "workspace:*",
+    "@ui/layout": "workspace:*",
+    "@ui/link": "workspace:*",
+    "@ui/text": "workspace:*",
+    "@ui/theme": "workspace:*",
     "react-intl": "12.2.3"
   },
   "peerDependencies": {

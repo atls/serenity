@@ -1,6 +1,6 @@
 {
   "name": "@ui/drawer",
-  "version": "0.3.1",
+  "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "src/index.ts",
@@ -21,10 +21,10 @@
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@types/styled-system": "5.1.4",
-    "@ui/button": "0.3.1",
-    "@ui/icons": "0.1.1",
-    "@ui/link": "0.0.5",
-    "@ui/theme": "workspace:^",
+    "@ui/button": "workspace:*",
+    "@ui/icons": "workspace:*",
+    "@ui/link": "workspace:*",
+    "@ui/theme": "workspace:*",
     "next": "16.5.1"
   },
   "peerDependencies": {

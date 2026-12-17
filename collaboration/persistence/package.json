@@ -1,12 +1,12 @@
 {
   "name": "@collaboration/persistence",
-  "version": "0.0.1",
+  "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "src/index.ts",
   "dependencies": {
     "@atls/nestjs-mikro-orm-config": "2.0.1",
-    "@collaboration/domain": "0.0.1",
+    "@collaboration/domain": "workspace:*",
     "@mikro-orm/core": "7.2.13",
     "@mikro-orm/decorators": "7.2.13",
     "@mikro-orm/migrations": "7.2.13",

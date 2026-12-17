@@ -1,6 +1,6 @@
 {
   "name": "@identity/login-page",
-  "version": "0.0.0",
+  "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "src/index.tsx",
@@ -13,10 +13,10 @@
     "@atls/next-identity-integration": "1.0.6",
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
-    "@identity/login-fragment": "0.0.0",
+    "@identity/login-fragment": "workspace:*",
     "@types/react": "19.3.3",
-    "@ui/icons": "workspace:ui/icons",
-    "@ui/layout": "workspace:ui/layout",
+    "@ui/icons": "workspace:*",
+    "@ui/layout": "workspace:*",
     "react-intl": "12.2.3"
   },
   "peerDependencies": {

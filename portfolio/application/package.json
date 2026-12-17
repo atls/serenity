@@ -1,6 +1,6 @@
 {
   "name": "@portfolio/application",
-  "version": "0.0.0",
+  "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "src/index.ts",
@@ -8,8 +8,8 @@
     "@mikro-orm/core": "7.2.13",
     "@nestjs/common": "12.7.2",
     "@nestjs/core": "12.7.2",
-    "@portfolio/domain": "workspace:0.0.0",
-    "@portfolio/persistence": "workspace:0.0.0",
+    "@portfolio/domain": "workspace:*",
+    "@portfolio/persistence": "workspace:*",
     "class-validator": "0.15.1",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2"

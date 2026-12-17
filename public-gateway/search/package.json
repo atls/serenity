@@ -1,16 +1,16 @@
 {
   "name": "@public-gateway/search",
-  "version": "0.0.0",
+  "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "src/index.ts",
   "dependencies": {
     "@grpc/grpc-js": "1.5.3",
     "@grpc/proto-loader": "0.5.5",
-    "@protos/collaboration": "0.0.1",
-    "@protos/interfaces": "0.1.1",
-    "@protos/search": "0.0.0",
-    "@public-gateway/collaboration": "workspace:public-gateway/collaboration",
+    "@protos/collaboration": "workspace:*",
+    "@protos/interfaces": "workspace:*",
+    "@protos/search": "workspace:*",
+    "@public-gateway/collaboration": "workspace:*",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2"
   },

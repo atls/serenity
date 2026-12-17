@@ -1,6 +1,6 @@
 {
   "name": "@portfolio/domain",
-  "version": "0.0.0",
+  "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "src/index.ts",

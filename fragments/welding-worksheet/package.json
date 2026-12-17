@@ -1,6 +1,6 @@
 {
   "name": "@fragments/welding-worksheet",
-  "version": "0.0.1",
+  "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
   "exports": {
@@ -9,11 +9,11 @@
   },
   "main": "src/index.tsx",
   "dependencies": {
-    "@ui/button": "workspace:ui/button",
-    "@ui/divider": "workspace:ui/divider",
-    "@ui/layout": "workspace:ui/layout",
-    "@ui/text": "workspace:ui/text",
-    "@ui/theme": "workspace:ui/theme",
+    "@ui/button": "workspace:*",
+    "@ui/divider": "workspace:*",
+    "@ui/layout": "workspace:*",
+    "@ui/text": "workspace:*",
+    "@ui/theme": "workspace:*",
     "react": "19.3.1",
     "react-intl": "12.2.3"
   },

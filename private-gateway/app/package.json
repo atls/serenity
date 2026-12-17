@@ -1,6 +1,6 @@
 {
   "name": "@private-gateway/app",
-  "version": "0.1.1",
+  "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "src/index.ts",
@@ -21,8 +21,8 @@
     "@nestjs/graphql": "14.2.2",
     "@nestjs/microservices": "12.7.2",
     "@nestjs/platform-express": "12.7.2",
-    "@protos/catalog": "workspace:^",
-    "@protos/common": "workspace:^",
+    "@protos/catalog": "workspace:*",
+    "@protos/common": "workspace:*",
     "@serenity/error-reporting": "workspace:*",
     "class-transformer": "0.5.1",
     "class-validator": "0.15.1",
@@ -33,7 +33,7 @@
     "rxjs": "7.8.2"
   },
   "devDependencies": {
-    "@private-gateway/catalog": "0.1.1",
+    "@private-gateway/catalog": "workspace:*",
     "@types/node": "22.13.10",
     "typescript": "5.9.3"
   }

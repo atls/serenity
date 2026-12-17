@@ -1,13 +1,13 @@
 {
   "name": "@files/application",
-  "version": "0.0.2",
+  "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "src/index.ts",
   "dependencies": {
     "@atls/nestjs-s3-client": "0.1.0",
-    "@files/domain": "workspace:0.0.2",
-    "@files/persistence": "workspace:0.0.2",
+    "@files/domain": "workspace:*",
+    "@files/persistence": "workspace:*",
     "@mikro-orm/core": "7.2.13",
     "@nestjs/common": "12.7.2",
     "@nestjs/core": "12.7.2",

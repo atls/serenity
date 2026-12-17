@@ -1,12 +1,12 @@
 {
   "name": "@catalog/application",
-  "version": "0.1.1",
+  "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "src/index.ts",
   "dependencies": {
-    "@catalog/domain": "0.1.1",
-    "@catalog/persistence": "0.1.1",
+    "@catalog/domain": "workspace:*",
+    "@catalog/persistence": "workspace:*",
     "@mikro-orm/core": "7.2.13",
     "@mikro-orm/postgresql": "7.2.13",
     "@nestjs/common": "12.7.2",

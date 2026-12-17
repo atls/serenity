@@ -1,6 +1,6 @@
 {
   "name": "@private-gateway/catalog",
-  "version": "0.1.1",
+  "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "src/index.ts",
@@ -11,8 +11,8 @@
     "@nestjs/core": "12.7.2",
     "@nestjs/graphql": "14.2.2",
     "@nestjs/microservices": "12.7.2",
-    "@protos/catalog": "0.1.1",
-    "@protos/interfaces": "0.1.1",
+    "@protos/catalog": "workspace:*",
+    "@protos/interfaces": "workspace:*",
     "class-transformer": "0.5.1",
     "class-validator": "0.15.1",
     "reflect-metadata": "0.2.2",

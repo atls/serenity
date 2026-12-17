@@ -1,12 +1,12 @@
 {
   "name": "@collaboration/application",
-  "version": "0.0.1",
+  "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "src/index.ts",
   "dependencies": {
-    "@collaboration/domain": "0.0.1",
-    "@collaboration/persistence": "0.0.1",
+    "@collaboration/domain": "workspace:*",
+    "@collaboration/persistence": "workspace:*",
     "@mikro-orm/core": "7.2.13",
     "class-validator": "0.15.1",
     "reflect-metadata": "0.2.2",

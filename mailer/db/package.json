@@ -1,6 +1,6 @@
 {
   "name": "@mailer/db",
-  "version": "0.1.1",
+  "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "src/index.ts",

@@ -1,6 +1,6 @@
 {
   "name": "@files/service",
-  "version": "0.0.2",
+  "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "src/index.ts",
@@ -10,15 +10,15 @@
     "start": "yarn service start"
   },
   "dependencies": {
-    "@files/application": "workspace:0.0.2",
-    "@files/persistence": "workspace:0.0.2",
+    "@files/application": "workspace:*",
+    "@files/persistence": "workspace:*",
     "@grpc/grpc-js": "1.14.7",
     "@grpc/proto-loader": "0.8.1",
     "@nestjs/common": "12.7.2",
     "@nestjs/core": "12.7.2",
     "@nestjs/microservices": "12.7.2",
-    "@protos/common": "workspace:^",
-    "@protos/files": "0.0.2",
+    "@protos/common": "workspace:*",
+    "@protos/files": "workspace:*",
     "@serenity/error-reporting": "workspace:*",
     "class-transformer": "0.5.1",
     "class-validator": "0.15.1",

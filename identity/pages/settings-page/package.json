@@ -1,6 +1,6 @@
 {
   "name": "@identity/settings-page",
-  "version": "0.0.0",
+  "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "src/index.tsx",
@@ -12,11 +12,11 @@
     "@atls/next-identity-integration": "1.0.6",
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
-    "@identity/settings-fragment": "workspace:identity/fragments/settings-fragment",
+    "@identity/settings-fragment": "workspace:*",
     "@types/react": "19.3.3",
-    "@ui/icons": "workspace:ui/icons",
-    "@ui/layout": "workspace:ui/layout",
-    "@ui/link": "workspace:ui/link",
+    "@ui/icons": "workspace:*",
+    "@ui/layout": "workspace:*",
+    "@ui/link": "workspace:*",
     "react": "19.3.1",
     "react-intl": "12.2.3"
   },

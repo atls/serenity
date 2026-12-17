@@ -1,15 +1,15 @@
 {
   "name": "@fragments/reviews",
-  "version": "0.0.1",
+  "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "src/index.tsx",
   "dependencies": {
-    "@ui/avatar": "workspace:ui/avatar",
-    "@ui/layout": "workspace:ui/layout",
-    "@ui/rating": "workspace:ui/rating",
-    "@ui/text": "workspace:ui/text",
-    "@ui/theme": "workspace:ui/theme",
+    "@ui/avatar": "workspace:*",
+    "@ui/layout": "workspace:*",
+    "@ui/rating": "workspace:*",
+    "@ui/text": "workspace:*",
+    "@ui/theme": "workspace:*",
     "react": "19.3.1"
   },
   "devDependencies": {

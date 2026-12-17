@@ -1,14 +1,14 @@
 {
   "name": "@public-gateway/files",
-  "version": "0.0.2",
+  "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "src/index.ts",
   "dependencies": {
     "@grpc/grpc-js": "1.5.3",
     "@grpc/proto-loader": "0.5.5",
-    "@protos/files": "0.0.2",
-    "@protos/interfaces": "0.1.1",
+    "@protos/files": "workspace:*",
+    "@protos/interfaces": "workspace:*",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2"
   },

@@ -1,6 +1,5 @@
 {
   "name": "@ui/dropdown",
-  "version": "0.0.1",
   "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
@@ -19,7 +18,7 @@
     "@testing/fragment-dom": "workspace:*",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "@ui/theme": "workspace:^"
+    "@ui/theme": "workspace:*"
   },
   "peerDependencies": {
     "@emotion/react": "*",

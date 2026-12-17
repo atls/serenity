@@ -1,6 +1,6 @@
 {
   "name": "@identity/logout-page",
-  "version": "0.0.0",
+  "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "src/index.tsx",
