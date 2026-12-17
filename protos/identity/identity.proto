@@ -11,6 +11,7 @@ service IdentityService {
   rpc resetPassword (ResetPasswordRequest) returns (ResetPasswordResponse) {}
   rpc changePassword (ChangePasswordRequest) returns (ChangePasswordResponse) {}
   rpc createProfile (CreateProfileRequest) returns (CreateProfileResponse) {}
+  rpc getOwnProfile (GetOwnProfileRequest) returns (User) {}
   rpc getUsers (GetUsersRequest) returns (GetUsersResponse) {}
   rpc updateProfile (UpdateProfileRequest) returns (UpdateProfileResponse) {}
 }
@@ -149,6 +150,10 @@ message CreateProfileResponse {
   User result = 2;
 }
 
+message GetOwnProfileRequest {
+  string identityId = 1;
+}
+
 message UsersFilter {
   repeated string id = 1;
 }
@@ -157,11 +162,13 @@ message GetUsersRequest {
   common.Pager pager = 1;
   common.Order order = 2;
   UsersFilter filters = 3;
+  string after = 4;
 }
 
 message GetUsersResponse {
   repeated User rows = 1;
   common.PageInfo pageInfo = 2;
+  string nextCursor = 3;
 }
 
 message UpdateProfileRequest {

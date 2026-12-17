@@ -31,11 +31,20 @@ export const startGateway = async (t: TestContext) => {
       res.writeHead(503).end()
       return
     }
-    const id = cookie === 'session=other' ? 'bob' : 'alice'
+    const id =
+      new Map([
+        ['session=other', 'bob'],
+        ['session=new', 'new'],
+      ]).get(cookie ?? '') ?? 'alice'
     res.end(
       JSON.stringify({
-        active: cookie === 'session=valid' || cookie === 'session=other',
-        identity: { id },
+        active:
+          cookie === 'session=valid' || cookie === 'session=other' || cookie === 'session=new',
+        identity: {
+          id,
+          traits: { email: 'test@example.invalid' },
+          verifiable_addresses: [{ value: 'test@example.invalid', verified: true }],
+        },
       })
     )
   })
@@ -73,14 +82,27 @@ export const startGateway = async (t: TestContext) => {
     }),
   })
   await add('identity', 'IdentityService', {
+    getOwnProfile: unary<identity.GetOwnProfileRequest>(({ identityId }) => {
+      if (identityId) reads.push(identityId)
+      return {
+        id: identityId,
+        ...(identityId === 'new'
+          ? {}
+          : { profile: { type: 'customer', address: { formatted: 'private' } } }),
+      }
+    }),
     getUsers: unary<identity.GetUsersRequest>(({ filters }) => {
       const ids = filters?.id ?? []
       reads.push(...ids)
       return {
         rows: ids.map((id) => ({
           id,
-          email: { address: 'test@example.invalid' },
-          profile: { type: 'customer', address: { formatted: 'private' } },
+          profile: {
+            type: 'customer',
+            address: { formatted: 'private' },
+            contactInformation: { phone: { number: 'private' } },
+            website: 'https://example.test',
+          },
         })),
       }
     }),
@@ -90,6 +112,7 @@ export const startGateway = async (t: TestContext) => {
     }),
   })
   await add('collaboration', 'CollaborationService', {
+    getSpecialists: unary(() => ({ rows: [{ id: 'bob' }] })),
     getProjects: unary(() => ({ rows: [{ id: 'project', customerId: 'alice' }] })),
     getReplies: unary(() => ({ rows: [{ id: 'reply', projectId: 'project' }] })),
     getChatDiscussions: unary(() => ({

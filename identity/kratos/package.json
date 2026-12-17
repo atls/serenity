@@ -9,14 +9,6 @@
   },
   "main": "src/index.ts",
   "dependencies": {
-    "@ory/kratos-client": "26.2.0",
-    "reflect-metadata": "0.2.2"
-  },
-  "devDependencies": {
-    "@nestjs/common": "12.7.2",
-    "rxjs": "7.8.2"
-  },
-  "peerDependencies": {
-    "@nestjs/common": "^12.0.0"
+    "@ory/kratos-client": "26.2.0"
   }
 }

@@ -13,22 +13,22 @@
     "@grpc/grpc-js": "1.14.7",
     "@grpc/proto-loader": "0.8.1",
     "@identity/application": "workspace:*",
+    "@identity/kratos": "workspace:*",
+    "@identity/persistence": "workspace:*",
     "@nestjs/common": "12.7.2",
     "@nestjs/core": "12.7.2",
     "@nestjs/microservices": "12.7.2",
     "@protos/common": "workspace:*",
     "@protos/identity": "workspace:*",
+    "@protos/interfaces": "workspace:*",
     "@serenity/error-reporting": "workspace:*",
-    "amqplib": "0.8.0",
     "class-transformer": "0.5.1",
     "class-validator": "0.15.1",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2"
   },
   "devDependencies": {
-    "@identity/domain": "workspace:*",
-    "@types/amqplib": "0.8.2",
-    "@types/node": "12.12.14",
+    "@types/node": "24.19.4",
     "typescript": "5.9.3"
   }
 }

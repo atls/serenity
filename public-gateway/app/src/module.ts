@@ -33,7 +33,10 @@ import { SessionMiddleware }       from './middleware/index.js'
       graphiql: true,
       autoSchemaFile: true,
       path: process.env.GRAPHQL_PATH || '/',
-      context: ({ req }: { req: SessionRequest }) => ({ user: req.sessionUserId }),
+      context: ({ req }: { req: SessionRequest }) => ({
+        user: req.sessionUserId,
+        email: req.sessionEmail,
+      }),
     }),
     CollaborationModule,
     PortfolioModule,

@@ -333,14 +333,12 @@ services:
       - dev
     environment:
       - NODE_OPTIONS=--require=/workspace/.pnp.cjs --loader=file:///workspace/.pnp.loader.mjs
-      - KRATOS_PUBLIC_URL=http://kratos:4433/
-      - KRATOS_ADMIN_URL=http://kratos:4434/
+      - DB_PORT=${DB_PORT:-5432}
       - DB_HOST=${DB_HOST:-db}
       - DB_NAME=${DB_NAME:-db}
       - DB_USERNAME=${DB_USERNAME:-postgres}
       - DB_PASSWORD=${DB_PASSWORD:-password}
     depends_on:
-      - rabbitmq
       - db
 
   mailer-service:

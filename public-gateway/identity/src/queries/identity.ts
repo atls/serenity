@@ -5,7 +5,7 @@ import { OnModuleInit }    from '@nestjs/common'
 import { Context }         from '@nestjs/graphql'
 import { Query }           from '@nestjs/graphql'
 import { Client }          from '@nestjs/microservices'
-import { map }             from 'rxjs'
+import { firstValueFrom }  from 'rxjs'
 
 import { clientOptions }   from '@protos/identity'
 import { identity }        from '@protos/interfaces'
@@ -20,12 +20,14 @@ export class IdentityQueries implements OnModuleInit {
   private identityService: identity.IdentityService
 
   @Query(() => User, { nullable: true })
-  me(@Context('user') user?: string | null) {
+  async me(
+    @Context('user') user?: string | null,
+    @Context('email') email?: { address: string; verified: boolean } | null
+  ) {
     if (!user) return null
-
-    return this.identityService
-      .getUsers({ filters: { id: [user] } })
-      .pipe(map(({ rows }) => rows?.find(({ id }) => id === user) ?? null))
+    const account = await firstValueFrom(this.identityService.getOwnProfile({ identityId: user }))
+    if (account.id !== user) throw new Error('Profile identity mismatch')
+    return { id: user, email, profile: account.profile ?? null }
   }
 
   onModuleInit() {

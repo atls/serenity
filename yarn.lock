@@ -5248,14 +5248,6 @@ __metadata:
 "@identity/application@workspace:*, @identity/application@workspace:identity/application":
   version: 0.0.0-use.local
   resolution: "@identity/application@workspace:identity/application"
-  dependencies:
-    "@identity/kratos": "workspace:*"
-    "@nestjs/common": "npm:12.7.2"
-    class-validator: "npm:0.15.1"
-    reflect-metadata: "npm:0.2.2"
-    rxjs: "npm:7.8.2"
-  peerDependencies:
-    "@nestjs/common": ^12.0.0
   languageName: unknown
   linkType: soft
 
@@ -5298,12 +5290,32 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@identity/kratos@workspace:identity/kratos"
   dependencies:
-    "@nestjs/common": "npm:12.7.2"
     "@ory/kratos-client": "npm:26.2.0"
+  languageName: unknown
+  linkType: soft
+
+"@identity/persistence@workspace:*, @identity/persistence@workspace:identity/persistence":
+  version: 0.0.0-use.local
+  resolution: "@identity/persistence@workspace:identity/persistence"
+  dependencies:
+    "@atls/nestjs-mikro-orm-config": "npm:2.0.1"
+    "@identity/application": "workspace:*"
+    "@mikro-orm/core": "npm:7.2.13"
+    "@mikro-orm/decorators": "npm:7.2.13"
+    "@mikro-orm/migrations": "npm:7.2.13"
+    "@mikro-orm/nestjs": "npm:7.1.0"
+    "@mikro-orm/postgresql": "npm:7.2.13"
+    "@nestjs/common": "npm:12.7.2"
+    "@nestjs/core": "npm:12.7.2"
+    "@types/node": "npm:24.19.4"
     reflect-metadata: "npm:0.2.2"
     rxjs: "npm:7.8.2"
+    typescript: "npm:5.9.3"
   peerDependencies:
-    "@nestjs/common": ^12.0.0
+    "@nestjs/common": 12.7.2
+    "@nestjs/core": 12.7.2
+    reflect-metadata: 0.2.2
+    rxjs: 7.8.2
   languageName: unknown
   linkType: soft
 
@@ -5346,16 +5358,16 @@ __metadata:
     "@grpc/grpc-js": "npm:1.14.7"
     "@grpc/proto-loader": "npm:0.8.1"
     "@identity/application": "workspace:*"
-    "@identity/domain": "workspace:*"
+    "@identity/kratos": "workspace:*"
+    "@identity/persistence": "workspace:*"
     "@nestjs/common": "npm:12.7.2"
     "@nestjs/core": "npm:12.7.2"
     "@nestjs/microservices": "npm:12.7.2"
     "@protos/common": "workspace:*"
     "@protos/identity": "workspace:*"
+    "@protos/interfaces": "workspace:*"
     "@serenity/error-reporting": "workspace:*"
-    "@types/amqplib": "npm:0.8.2"
-    "@types/node": "npm:12.12.14"
-    amqplib: "npm:0.8.0"
+    "@types/node": "npm:24.19.4"
     class-transformer: "npm:0.5.1"
     class-validator: "npm:0.15.1"
     reflect-metadata: "npm:0.2.2"
@@ -12392,20 +12404,6 @@ __metadata:
   peerDependencies:
     amqplib: "*"
   checksum: 10/06fef499e4853c731c6503dadee28307d79b064e532f47973bbf4fc0961ae7d0d3cea341420c97c4519e2246edd6c4c0051fedba3298926ec7d745d444a3f0af
-  languageName: node
-  linkType: hard
-
-"amqplib@npm:0.8.0":
-  version: 0.8.0
-  resolution: "amqplib@npm:0.8.0"
-  dependencies:
-    bitsyntax: "npm:~0.1.0"
-    bluebird: "npm:^3.7.2"
-    buffer-more-ints: "npm:~1.0.0"
-    readable-stream: "npm:1.x >=1.1.9"
-    safe-buffer: "npm:~5.2.1"
-    url-parse: "npm:~1.5.1"
-  checksum: 10/bebc60f9ae6e983b01113b9167039ca4c83f9169cbb2936eece5d32f66ecec6d8dded506aa38aa862db1d4d893b457ec911f47a77e711de15f8419f06baa179b
   languageName: node
   linkType: hard
 
@@ -27411,16 +27409,6 @@ __metadata:
     file-loader:
       optional: true
   checksum: 10/f7e7258156f607bdd74469d22868a3522177bd895bb0eb1919363e32116ad7ed0c666b076d32dd700f1681c53d2edf046382bd9f6d9e77a19d4dd8ea36511da2
-  languageName: node
-  linkType: hard
-
-"url-parse@npm:~1.5.1":
-  version: 1.5.4
-  resolution: "url-parse@npm:1.5.4"
-  dependencies:
-    querystringify: "npm:^2.1.1"
-    requires-port: "npm:^1.0.0"
-  checksum: 10/bb0b41fd1437dcc5efdea2134e40d1f939bb0c9cf64374638aab895a86e51e59e95e5a5d1dddced5797c5b3163ed584f304dbe74e97cd95eb2c2da5f5ca33a18
   languageName: node
   linkType: hard
 

@@ -38,9 +38,9 @@ export class DiscussionMutations implements OnModuleInit {
       this.identityService.getUsers({ filters: { id: [authorId] } })
     )
 
-    const sender = rows?.[0]
+    const sender = rows?.find((row) => row.id === authorId)
 
-    if (!sender?.profile) {
+    if (sender?.profile?.type !== 'specialist' && sender?.profile?.type !== 'customer') {
       return { errors: { authorId: 'Author profile not found' } }
     }
 
