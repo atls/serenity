@@ -1,12 +1,14 @@
 import { defineMessages } from 'react-intl'
 
+const scope = 'project.results'
+
 export default defineMessages({
   orders: {
-    id: `@site/projects-fragment.orders`,
+    id: `${scope}.orders`,
     defaultMessage: 'Заказы',
   },
   search: {
-    id: `@site/projects-fragment.search`,
+    id: `${scope}.search`,
     defaultMessage: 'Поиск заказов',
   },
 })

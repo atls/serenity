@@ -1,88 +1,90 @@
 import { defineMessages } from 'react-intl'
 
+const scope = 'specialist.details'
+
 export default defineMessages({
   pro: {
-    id: `@site/specialists-detail-fragment.pro`,
+    id: `${scope}.pro`,
     defaultMessage: 'PRO',
   },
   specializes: {
-    id: `@site/specialists-detail-fragment.specializes`,
+    id: `${scope}.specializes`,
     defaultMessage: 'Специализируется: ',
   },
   and: {
-    id: `@site/specialists-detail-fragment.and`,
+    id: `${scope}.and`,
     defaultMessage: 'и',
   },
   rating: {
-    id: `@site/specialists-detail-fragment.rating`,
+    id: `${scope}.rating`,
     defaultMessage: 'Рейтинг',
   },
   reviewCount: {
-    id: `@site/specialists-detail-fragment.review_count`,
+    id: `${scope}.review_count`,
     defaultMessage: 'Отзывов',
   },
   completedProjects: {
-    id: `@site/specialists-detail-fragment.completed_projects`,
+    id: `${scope}.completed_projects`,
     defaultMessage: 'Выполнено проектов',
   },
   employees: {
-    id: `@site/specialists-detail-fragment.employees`,
+    id: `${scope}.employees`,
     defaultMessage: 'Сотрудников',
   },
   subscribe: {
-    id: `@site/specialists-detail-fragment.subscribe`,
+    id: `${scope}.subscribe`,
     defaultMessage: 'Подписаться',
   },
   contact: {
-    id: `@site/specialists-detail-fragment.contact`,
+    id: `${scope}.contact`,
     defaultMessage: 'Связаться',
   },
   contacts: {
-    id: `@site/specialists-detail-fragment.contacts`,
+    id: `${scope}.contacts`,
     defaultMessage: 'Контакты',
   },
   phone: {
-    id: `@site/specialists-detail-fragment.phone`,
+    id: `${scope}.phone`,
     defaultMessage: 'Телефон:',
   },
   website: {
-    id: `@site/specialists-detail-fragment.website`,
+    id: `${scope}.website`,
     defaultMessage: 'Сайт:',
   },
   address: {
-    id: `@site/specialists-detail-fragment.address`,
+    id: `${scope}.address`,
     defaultMessage: 'Адрес:',
   },
   geography: {
-    id: `@site/specialists-detail-fragment.geography`,
+    id: `${scope}.geography`,
     defaultMessage: 'География работ',
   },
   additional: {
-    id: `@site/specialists-detail-fragment.additional`,
+    id: `${scope}.additional`,
     defaultMessage: 'Смежные специализации',
   },
   shortInfo: {
-    id: `@site/specialists-detail-fragment.short_info`,
+    id: `${scope}.short_info`,
     defaultMessage: 'Краткая информация',
   },
   readMore: {
-    id: `@site/specialists-detail-fragment.read_more`,
+    id: `${scope}.read_more`,
     defaultMessage: 'Читать полностью',
   },
   hide: {
-    id: `@site/specialists-detail-fragment.hide`,
+    id: `${scope}.hide`,
     defaultMessage: 'Скрыть',
   },
   portfolio: {
-    id: `@site/specialists-detail-fragment.portfolio`,
+    id: `${scope}.portfolio`,
     defaultMessage: 'Портфолио',
   },
   allWorks: {
-    id: `@site/specialists-detail-fragment.all_works`,
+    id: `${scope}.all_works`,
     defaultMessage: 'Все работы',
   },
   reviews: {
-    id: `@site/specialists-detail-fragment.reviews`,
+    id: `${scope}.reviews`,
     defaultMessage: 'Отзывы',
   },
 })

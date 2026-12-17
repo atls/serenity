@@ -1,12 +1,14 @@
 import { defineMessages } from 'react-intl'
 
+const scope = 'chat'
+
 export default defineMessages({
   title: {
-    id: `@fragments/chat.title`,
+    id: `${scope}.title`,
     defaultMessage: 'Диалоги',
   },
   inputPlaceholder: {
-    id: `@fragments/chat.inputPlaceholder`,
+    id: `${scope}.inputPlaceholder`,
     defaultMessage: 'Напишите сообщение…',
   },
 })

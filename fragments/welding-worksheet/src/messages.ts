@@ -1,96 +1,98 @@
 import { defineMessages } from 'react-intl'
 
+const scope = 'worksheet.welding'
+
 export default defineMessages({
   needToWeld: {
-    id: `@fragments/welding-worksheet.need_to_weld`,
+    id: `${scope}.need_to_weld`,
     defaultMessage: 'Что нужно сварить?',
   },
   metalConstructions: {
-    id: `@fragments/welding-worksheet.metal_constructions`,
+    id: `${scope}.metal_constructions`,
     defaultMessage: 'Металлические конструкции',
   },
   gatesHingesDoors: {
-    id: `@fragments/welding-worksheet.gates_hinges_doors`,
+    id: `${scope}.gates_hinges_doors`,
     defaultMessage: 'Ворота, петли, двери',
   },
   frameworksCanopies: {
-    id: `@fragments/welding-worksheet.frameworks_canopies`,
+    id: `${scope}.frameworks_canopies`,
     defaultMessage: 'Каркасы, навесы',
   },
   fences: {
-    id: `@fragments/welding-worksheet.fences`,
+    id: `${scope}.fences`,
     defaultMessage: 'Заборы',
   },
   heatingAndWaterPipes: {
-    id: `@fragments/welding-worksheet.heating_and_water_pipes`,
+    id: `${scope}.heating_and_water_pipes`,
     defaultMessage: 'Трубы отопления и водоснабжения',
   },
   whereToWeld: {
-    id: `@fragments/welding-worksheet.where_to_weld`,
+    id: `${scope}.where_to_weld`,
     defaultMessage: 'Где провести сварку?',
   },
   inside: {
-    id: `@fragments/welding-worksheet.inside`,
+    id: `${scope}.inside`,
     defaultMessage: 'Внутри помещения',
   },
   outside: {
-    id: `@fragments/welding-worksheet.outside`,
+    id: `${scope}.outside`,
     defaultMessage: 'Снаружи',
   },
   task: {
-    id: `@fragments/welding-worksheet.task`,
+    id: `${scope}.task`,
     defaultMessage: 'Какая стоит задача?',
   },
   craft: {
-    id: `@fragments/welding-worksheet.craft`,
+    id: `${scope}.craft`,
     defaultMessage: 'Изготовить новый предмет',
   },
   repair: {
-    id: `@fragments/welding-worksheet.`,
+    id: `${scope}.repair`,
     defaultMessage: 'Отремонтировать существующий объект',
   },
   upgrade: {
-    id: `@fragments/welding-worksheet.upgrade`,
+    id: `${scope}.upgrade`,
     defaultMessage: 'Улучшить существующий объект',
   },
   projectStage: {
-    id: `@fragments/welding-worksheet.project_stage`,
+    id: `${scope}.project_stage`,
     defaultMessage: 'На каком этапе находится проект?',
   },
   planning: {
-    id: `@fragments/welding-worksheet.planning`,
+    id: `${scope}.planning`,
     defaultMessage: 'Планирование',
   },
   budgeting: {
-    id: `@fragments/welding-worksheet.budgeting`,
+    id: `${scope}.budgeting`,
     defaultMessage: 'Составление бюджета',
   },
   executorSearching: {
-    id: `@fragments/welding-worksheet.executor_searching`,
+    id: `${scope}.executor_searching`,
     defaultMessage: 'Поиск исполнителя',
   },
   requireAdditionally: {
-    id: `@fragments/welding-worksheet.require_additionally`,
+    id: `${scope}.require_additionally`,
     defaultMessage: 'Дополнительно потребуется:',
   },
   purchaseMaterials: {
-    id: `@fragments/welding-worksheet.purchase_materials`,
+    id: `${scope}.purchase_materials`,
     defaultMessage: 'Закупка материалов',
   },
   unloadingAndLifting: {
-    id: `@fragments/welding-worksheet.unloading_and_lifting`,
+    id: `${scope}.unloading_and_lifting`,
     defaultMessage: 'Разгрузка и подъем материалов',
   },
   dismantling: {
-    id: `@fragments/welding-worksheet.dismantling`,
+    id: `${scope}.dismantling`,
     defaultMessage: 'Демонтаж',
   },
   garbageRemoval: {
-    id: `@fragments/welding-worksheet.garbage_removal`,
+    id: `${scope}.garbage_removal`,
     defaultMessage: 'Вывоз мусора',
   },
   cleaning: {
-    id: `@fragments/welding-worksheet.cleaning`,
+    id: `${scope}.cleaning`,
     defaultMessage: 'Уборка после ремонта',
   },
 })

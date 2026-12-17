@@ -1,8 +1,10 @@
 import { defineMessages } from 'react-intl'
 
+const scope = 'footer'
+
 export default defineMessages({
   footer: {
-    id: `@site/footer-fragment.footer`,
+    id: `${scope}.footer`,
     defaultMessage: 'footer',
   },
 })

@@ -1,12 +1,14 @@
 import { defineMessages } from 'react-intl'
 
+const scope = 'account.login'
+
 export default defineMessages({
   title: {
-    id: '@identity/login-page.title',
+    id: `${scope}.title`,
     defaultMessage: 'Вход',
   },
   description: {
-    id: '@identity/login-page.description',
+    id: `${scope}.description`,
     defaultMessage: 'Мы собрали лучших мастеров в одном месте',
   },
 })

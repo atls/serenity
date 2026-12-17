@@ -1,34 +1,36 @@
+const scope = 'account'
+
 export default {
   notFound: {
-    id: `@identity/application.not_found`,
+    id: `${scope}.not_found`,
     defaultMessage: 'Email не найден',
   },
   invalidPassword: {
-    id: `@identity/application.invalid_password`,
+    id: `${scope}.invalid_password`,
     defaultMessage: 'Неверный пароль',
   },
   minLength: {
-    id: `@identity/application.min_length`,
+    id: `${scope}.min_length`,
     defaultMessage: 'Минимально $constraint1 символа',
   },
   invalidEmail: {
-    id: `@identity/application.invalid_email`,
+    id: `${scope}.invalid_email`,
     defaultMessage: 'Невалидный Email',
   },
   emailAlreadyExists: {
-    id: `@identity/application.email_already_exists`,
+    id: `${scope}.email_already_exists`,
     defaultMessage: 'Email уже существует',
   },
   emailNotExists: {
-    id: `@identity/application.email_not_exists`,
+    id: `${scope}.email_not_exists`,
     defaultMessage: 'Email не найден',
   },
   doNotMatch: {
-    id: `@identity/application.do_not_match`,
+    id: `${scope}.do_not_match`,
     defaultMessage: 'Пароли не совпадают',
   },
   invalidPhone: {
-    id: `@identity/application.invalid_phone`,
+    id: `${scope}.invalid_phone`,
     defaultMessage: 'Невалидный номер',
   },
 }

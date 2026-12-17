@@ -1,21 +1,23 @@
 import { defineMessages } from 'react-intl'
 
+const scope = 'project.selection'
+
 export default defineMessages({
   selection: {
-    id: `@fragments/choose-specialist-modal.selection`,
+    id: `${scope}.selection`,
     defaultMessage: 'Выбор исполнителя',
   },
   selectionDescription: {
-    id: `@fragments/choose-specialist-modal.selection_description`,
+    id: `${scope}.selection_description`,
     defaultMessage:
       'Нажимая кнопку «Назначить исполнителем» вы подтверждаете свое согласие на сотрудничество с Викторией. По итогу работы можно будет оставить свой отзыв.',
   },
   cancel: {
-    id: `@fragments/choose-specialist-modal.cancel`,
+    id: `${scope}.cancel`,
     defaultMessage: 'Отмена',
   },
   assign: {
-    id: `@fragments/choose-specialist-modal.assign`,
+    id: `${scope}.assign`,
     defaultMessage: 'Назначить исполнителем',
   },
 })

@@ -1,13 +1,15 @@
 import { defineMessages } from 'react-intl'
 
+const scope = 'account.recovery'
+
 export default defineMessages({
   title: {
-    id: '@identity/recovery-page.title',
+    id: `${scope}.title`,
     defaultMessage: 'Восстановление доступа',
   },
 
   description: {
-    id: '@identity/recovery-page.description',
+    id: `${scope}.description`,
     defaultMessage: 'Мы собрали лучших мастеров в одном месте',
   },
 })

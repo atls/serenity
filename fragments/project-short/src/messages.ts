@@ -1,33 +1,35 @@
 import { defineMessage }  from 'react-intl'
 import { defineMessages } from 'react-intl'
 
+const scope = 'project.summary'
+
 const labels = defineMessages({
   selected: {
-    id: `@fragments/project-short.selected`,
+    id: `${scope}.selected`,
     defaultMessage: 'Исполнитель выбран',
   },
   notSelected: {
-    id: `@fragments/project-short.not_selected`,
+    id: `${scope}.not_selected`,
     defaultMessage: 'Исполнитель не выбран',
   },
   notYouSelected: {
-    id: `@fragments/project-short.not_you_selected`,
+    id: `${scope}.not_you_selected`,
     defaultMessage: 'Заказчик выбрал другого исполнителя',
   },
   draft: {
-    id: `@fragments/project-short.draft`,
+    id: `${scope}.draft`,
     defaultMessage: 'Черновик',
   },
   published: {
-    id: `@fragments/project-short.published`,
+    id: `${scope}.published`,
     defaultMessage: 'Открытый',
   },
   performed: {
-    id: `@fragments/project-short.performed`,
+    id: `${scope}.performed`,
     defaultMessage: 'В работе',
   },
   completed: {
-    id: `@fragments/project-short.completed`,
+    id: `${scope}.completed`,
     defaultMessage: 'Завершенный',
   },
 })
@@ -35,7 +37,7 @@ const labels = defineMessages({
 export default {
   ...labels,
   replyCount: defineMessage<{ сount: number }>({
-    id: `@fragments/project-short.reply_count`,
+    id: `${scope}.reply_count`,
     defaultMessage: `{сount, plural,
       one { отклик}
       few { отклика}
@@ -44,7 +46,7 @@ export default {
     }`,
   }),
   views: defineMessage<{ сount: number }>({
-    id: `@fragments/project-short.views`,
+    id: `${scope}.views`,
     defaultMessage: `{сount, plural,
       one { просмотр}
       few { просмотра}

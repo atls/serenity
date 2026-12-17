@@ -1,44 +1,46 @@
 import { defineMessages } from 'react-intl'
 
+const scope = 'navigation'
+
 export default defineMessages({
   catalog: {
-    id: `@site/navigation-fragment.catalog`,
+    id: `${scope}.catalog`,
     defaultMessage: 'Каталог услуг',
   },
   specialists: {
-    id: `@site/navigation-fragment.specialists`,
+    id: `${scope}.specialists`,
     defaultMessage: 'Специалисты',
   },
   orders: {
-    id: `@site/navigation-fragment.orders`,
+    id: `${scope}.orders`,
     defaultMessage: 'Заказы',
   },
   login: {
-    id: `@site/navigation-fragment.login`,
+    id: `${scope}.login`,
     defaultMessage: 'Войти',
   },
   logout: {
-    id: `@site/navigation-fragment.logout`,
+    id: `${scope}.logout`,
     defaultMessage: 'Выйти',
   },
   portfolio: {
-    id: `@site/navigation-fragment.portfolio`,
+    id: `${scope}.portfolio`,
     defaultMessage: 'Портфолио',
   },
   settings: {
-    id: `@site/navigation-fragment.settings`,
+    id: `${scope}.settings`,
     defaultMessage: 'Настройки',
   },
   myProjects: {
-    id: `@site/navigation-fragment.my_projects`,
+    id: `${scope}.my_projects`,
     defaultMessage: 'Мои проекты',
   },
   newMyProjects: {
-    id: `@site/navigation-fragment.new_my_projects`,
+    id: `${scope}.new_my_projects`,
     defaultMessage: 'Создать проект',
   },
   myReplies: {
-    id: `@site/navigation-fragment.my_replies`,
+    id: `${scope}.my_replies`,
     defaultMessage: 'Мои отклики',
   },
 })
