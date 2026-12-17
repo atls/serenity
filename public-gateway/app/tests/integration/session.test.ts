@@ -1,0 +1,98 @@
+import assert           from 'node:assert/strict'
+import { it }           from 'node:test'
+
+import { startGateway } from './containers/gateway.js'
+
+it('uses only a verified session for personal GraphQL operations', async (t) => {
+  const { endpoint, request, reads, writes, activities } = await startGateway(t)
+  const update =
+    'mutation { edit: updateProfile(input: {firstName: "A", lastName: "B"}) { __typename } }'
+  const projects = '{ projects { rows { id replies { id } } } }'
+  await t.test('guests can read the catalog without impersonating a user', async () => {
+    await Promise.all(
+      [undefined, 'session=expired', 'session=inactive'].map(async (cookie) => {
+        assert.deepEqual(await request('{ me { id } categories { rows { id } } }', cookie), {
+          data: { me: null, categories: { rows: [{ id: 'design' }] } },
+        })
+      })
+    )
+    assert.deepEqual(reads, [])
+    assert.deepEqual(activities, [])
+  })
+  await t.test(
+    'rejects unavailable session checks without treating them as anonymous',
+    async () => {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { cookie: 'session=offline', 'content-type': 'application/json' },
+        body: JSON.stringify({ query: update }),
+      })
+      assert.equal(response.status, 503)
+      assert.deepEqual(writes, [])
+      assert.deepEqual(activities, [])
+    }
+  )
+  await t.test('personal writes require authentication before reaching the service', async () => {
+    const response = await request(update, 'session=expired')
+    assert.equal(response.errors?.[0]?.extensions.code, 'UNAUTHENTICATED')
+    assert.deepEqual(writes, [])
+  })
+  await t.test('project replies are not public', async () => {
+    assert.deepEqual(await request(projects), {
+      data: { projects: { rows: [{ id: 'project', replies: [] }] } },
+    })
+  })
+  await t.test(
+    'session identity wins over the request header for reads, writes and activity',
+    async () => {
+      assert.deepEqual(await request('{ me { id profile { type } } }', 'session=valid'), {
+        data: { me: { id: 'alice', profile: { type: 'customer' } } },
+      })
+      assert.deepEqual(await request(update, 'session=valid'), {
+        data: { edit: { __typename: 'UpdateProfileResponse' } },
+      })
+      assert.deepEqual(await request(projects, 'session=valid'), {
+        data: { projects: { rows: [{ id: 'project', replies: [{ id: 'reply' }] }] } },
+      })
+      assert.deepEqual(reads, ['alice'])
+      assert.deepEqual(writes, ['alice'])
+      assert.deepEqual(activities, ['alice', 'alice', 'alice'])
+    }
+  )
+  await t.test('chat participants can see the recipient but not read their account', async () => {
+    const session = 'session=valid'
+    assert.deepEqual(
+      await request(
+        '{ me { email { address } discussions { recipient { id profile { address { formatted } } } } } }',
+        session
+      ),
+      {
+        data: {
+          me: {
+            email: { address: 'test@example.invalid' },
+            discussions: [{ recipient: { id: 'bob', profile: { address: null } } }],
+          },
+        },
+      }
+    )
+    const fields = ['email { address }', 'discussions { id }', 'replies { id }', 'projects { id }']
+    await Promise.all(
+      fields.map(async (field) => {
+        const response = await request(`{ me { discussions { recipient { ${field} } } } }`, session)
+        assert.deepEqual(response.data, { me: null })
+        assert.equal(response.errors?.[0]?.extensions.code, 'FORBIDDEN')
+      })
+    )
+  })
+  await t.test(
+    'a different signed-in account does not inherit replies from the previous owner',
+    async () => {
+      assert.deepEqual(await request(projects, 'session=other'), {
+        data: { projects: { rows: [{ id: 'project', replies: [] }] } },
+      })
+      assert.deepEqual(await request('{ me { id } }', 'session=other'), {
+        data: { me: { id: 'bob' } },
+      })
+    }
+  )
+})

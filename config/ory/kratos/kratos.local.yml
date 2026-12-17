@@ -2,12 +2,12 @@ version: v1.0.0
 
 serve:
   public:
-    base_url: http://localhost:3002/kratos/
+    base_url: http://localhost:3002/
   admin:
     base_url: http://kratos:4434/
 
 selfservice:
-  default_browser_return_url: http://localhost:3002/profile/settings
+  default_browser_return_url: http://localhost:3002/settings
   allowed_return_urls:
     - http://localhost:3000/
     - http://127.0.0.1:3000/
@@ -19,13 +19,13 @@ selfservice:
       enabled: true
   flows:
     error:
-      ui_url: http://localhost:3002/auth/login
+      ui_url: http://localhost:3002/login
     settings:
-      ui_url: http://localhost:3002/auth/settings
+      ui_url: http://localhost:3002/settings
     login:
-      ui_url: http://localhost:3002/auth/login
+      ui_url: http://localhost:3002/login
     registration:
-      ui_url: http://localhost:3002/auth/registration
+      ui_url: http://localhost:3002/registration
       style: unified
       after:
         password:
@@ -34,7 +34,7 @@ selfservice:
     recovery:
       enabled: true
       use: link
-      ui_url: http://localhost:3002/auth/recovery
+      ui_url: http://localhost:3002/recovery
     logout:
       after:
         default_browser_return_url: http://localhost:3000/

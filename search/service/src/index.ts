@@ -19,7 +19,7 @@ const bootstrap = async () => {
   const busUrl =
     process.env.BUS_URL || 'amqp://local:password@rabbitmq:5672/?heartbeat=30&frameMax=8192'
 
-  app.connectMicroservice<GrpcOptions>(serverOptions as GrpcOptions, { inheritAppConfig: true })
+  app.connectMicroservice<GrpcOptions>(serverOptions, { inheritAppConfig: true })
   app.connectMicroservice(
     {
       transport: Transport.RMQ,

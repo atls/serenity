@@ -1,12 +1,12 @@
 {
   "name": "@mailer/transport",
-  "version": "0.1.1",
+  "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "src/index.ts",
   "dependencies": {
     "@aws-sdk/client-ses": "3.1186.0",
-    "@nestjs/common": "11.1.27",
+    "@nestjs/common": "12.7.2",
     "nodemailer": "10.6.4",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2"

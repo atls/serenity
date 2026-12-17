@@ -1,0 +1,7 @@
+mutation AddDiscussionMessage($input: AddDiscussionMessageInput!) {
+  addDiscussionMessage(input: $input) {
+    result {
+      id
+    }
+  }
+}

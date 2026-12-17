@@ -3,12 +3,14 @@ import type { ComponentType }             from 'react'
 import type { PropsWithChildren }         from 'react'
 import type { IntlShape }                 from 'react-intl'
 
-import type { useReplies }                from './model/useReplies.js'
+import type { ReplyMessage }              from './model/reply.js'
+import type { useReplies }                from './hook/hook.js'
 
 import { WithUser as BaseWithUser }       from '@atls/react-user'
 import { WithoutUser as BaseWithoutUser } from '@atls/react-user'
 import React                              from 'react'
 
+import { Link }                           from '@serenity/ui/routing'
 import { Avatar }                         from '@ui/avatar'
 import { Button }                         from '@ui/button'
 import { Divider }                        from '@ui/divider'
@@ -20,14 +22,23 @@ import { Box }                            from '@ui/layout'
 import { Column }                         from '@ui/layout'
 import { Layout }                         from '@ui/layout'
 import { Row }                            from '@ui/layout'
-import { Link }                           from '@ui/link'
-import { SidebarLink }                    from '@ui/link'
 import { Option }                         from '@ui/select'
 import { Select }                         from '@ui/select'
 import { Text }                           from '@ui/text'
 import ChooseSpecialistModal              from '@fragments/choose-specialist-modal'
 
+import { displayName }                    from '../../../specialist/name.js'
 import messages                           from './locales/messages.js'
+
+function Author({ member, author: profile }: Pick<ReplyMessage, 'author' | 'member'>) {
+  const name = (
+    <Text fontWeight='medium' fontSize='regular' lineHeight='medium' color='black'>
+      {displayName({ interaction: member?.interaction, profile })}
+    </Text>
+  )
+  if (!member) return name
+  return <Link href={`/specialists/${encodeURIComponent(member.id)}`}>{name}</Link>
+}
 
 const WithUser = BaseWithUser as ComponentType<PropsWithChildren>
 const WithoutUser = BaseWithoutUser as ComponentType<PropsWithChildren>
@@ -35,13 +46,12 @@ const WithoutUser = BaseWithoutUser as ComponentType<PropsWithChildren>
 type ViewProps = Partial<ReturnType<typeof useReplies>> & {
   ownerName?: { firstName?: string; lastName?: string }
   status?: string
-  profile?: Partial<NonNullable<ProjectRepliesQuery['me']['profile']>>
+  profile?: Partial<NonNullable<NonNullable<ProjectRepliesQuery['me']>['profile']>>
   intl: IntlShape
   activeFilter?: string
   onFilterReplies?: (key: string) => void
-  onOpenSpecialist?: (id: string) => void
-  onRegistration?: () => void
-  onLogin?: () => void
+  registrationUrl?: string
+  loginUrl?: string
 }
 
 export const ProjectReply = ({
@@ -60,13 +70,12 @@ export const ProjectReply = ({
   onChangeMessage,
   onChangeComment,
   onSaveMessage,
-  onRegistration,
-  onLogin,
+  registrationUrl,
+  loginUrl,
   onSaveComment,
   onChangeStatus,
   onChooseSpecialist,
   closeChooseSpecialist,
-  onOpenSpecialist,
   onAcceptProject,
   onRejectProject,
   onFilterReplies,
@@ -258,23 +267,10 @@ export const ProjectReply = ({
                                       <Layout>
                                         <Column>
                                           <Layout>
-                                            <Text
-                                              fontWeight='medium'
-                                              fontSize='regular'
-                                              lineHeight='medium'
-                                              color='black'
-                                              as={replyMessage.member ? Link : Text}
-                                              onClick={() => {
-                                                if (replyMessage.member) {
-                                                  onOpenSpecialist?.(replyMessage.member.id)
-                                                }
-                                              }}
-                                            >
-                                              {replyMessage.member?.interaction?.formOfWork ===
-                                                'company' && replyMessage.member.interaction.name
-                                                ? replyMessage.member.interaction.name
-                                                : `${replyMessage.author.personalInformation.firstName} ${replyMessage.author.personalInformation.lastName}`}
-                                            </Text>
+                                            <Author
+                                              member={replyMessage.member}
+                                              author={replyMessage.author}
+                                            />
                                           </Layout>
                                           {index === 0 &&
                                             replyMessage.member?.specialisation?.main && (
@@ -423,39 +419,47 @@ export const ProjectReply = ({
                   <Box border='black' borderRadius='extra' boxSizing='border-box' bg='white'>
                     <Column>
                       <Layout>
-                        <SidebarLink
-                          active={activeFilter === ''}
+                        <Button
+                          type='button'
+                          size='small'
+                          aria-pressed={activeFilter === ''}
                           onClick={() => onFilterReplies?.('')}
                         >
                           {intl.formatMessage(messages.allResponsesSidebar)}
-                        </SidebarLink>
+                        </Button>
                       </Layout>
                       <Divider />
                       <Layout>
-                        <SidebarLink
-                          active={activeFilter === 'new'}
+                        <Button
+                          type='button'
+                          size='small'
+                          aria-pressed={activeFilter === 'new'}
                           onClick={() => onFilterReplies?.('new')}
                         >
                           {intl.formatMessage(messages.newResponsesSidebar)}
-                        </SidebarLink>
+                        </Button>
                       </Layout>
                       <Divider />
                       <Layout>
-                        <SidebarLink
-                          active={activeFilter === 'candidate'}
+                        <Button
+                          type='button'
+                          size='small'
+                          aria-pressed={activeFilter === 'candidate'}
                           onClick={() => onFilterReplies?.('candidate')}
                         >
                           {intl.formatMessage(messages.candidatesSidebar)}
-                        </SidebarLink>
+                        </Button>
                       </Layout>
                       <Divider />
                       <Layout>
-                        <SidebarLink
-                          active={activeFilter === 'denied'}
+                        <Button
+                          type='button'
+                          size='small'
+                          aria-pressed={activeFilter === 'denied'}
                           onClick={() => onFilterReplies?.('denied')}
                         >
                           {intl.formatMessage(messages.deniedSidebar)}
-                        </SidebarLink>
+                        </Button>
                       </Layout>
                     </Column>
                   </Box>
@@ -494,13 +498,19 @@ export const ProjectReply = ({
                 <Layout>
                   <Box width='100%' flexDirection={['column', 'row']}>
                     <Layout>
-                      <Button borderRadius='large' color='chicago' fill onClick={onRegistration}>
+                      <Button
+                        borderRadius='large'
+                        color='chicago'
+                        fill
+                        as='a'
+                        href={registrationUrl}
+                      >
                         {intl.formatMessage(messages.registrationButton)}
                       </Button>
                     </Layout>
                     <Layout flexBasis={16} />
                     <Layout>
-                      <Button borderRadius='large' fill onClick={onLogin}>
+                      <Button borderRadius='large' fill as='a' href={loginUrl}>
                         <Layout px={14}>{intl.formatMessage(messages.loginButton)}</Layout>
                       </Button>
                     </Layout>

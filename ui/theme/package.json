@@ -1,6 +1,6 @@
 {
   "name": "@ui/theme",
-  "version": "0.0.5",
+  "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "src/index.ts",

@@ -1,6 +1,5 @@
 {
   "name": "@ui/listview",
-  "version": "0.0.1",
   "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
@@ -13,12 +12,12 @@
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
     "@types/react": "19.3.3",
-    "@ui/button": "0.3.1",
-    "@ui/drawer": "0.3.1",
-    "@ui/hamburger": "0.0.1",
-    "@ui/icons": "0.1.1",
-    "@ui/layout": "0.0.5",
-    "@ui/text": "0.3.1"
+    "@ui/button": "workspace:*",
+    "@ui/drawer": "workspace:*",
+    "@ui/hamburger": "workspace:*",
+    "@ui/icons": "workspace:*",
+    "@ui/layout": "workspace:*",
+    "@ui/text": "workspace:*"
   },
   "peerDependencies": {
     "@emotion/react": "*",

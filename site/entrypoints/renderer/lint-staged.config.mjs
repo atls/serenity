@@ -1,6 +1,6 @@
-import project from '../../../package.json' with { type: 'json' }
+import project from '../../../lint-staged.config.ts'
 
 export default {
-  ...project['lint-staged'],
+  ...project,
   '*.{ts,tsx}': () => 'yarn workspace @site/renderer-entrypoint typecheck',
 }

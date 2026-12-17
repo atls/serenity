@@ -5,7 +5,7 @@ import type { NestInterceptor }   from '@nestjs/common'
 import { HttpException }          from '@nestjs/common'
 import { tap }                    from 'rxjs'
 
-import { InvalidGrpcFieldsError } from '@protos/common/grpc-validation'
+import { InvalidGrpcFieldsError } from '@protos/common/invalid-grpc-fields'
 
 import { reportServerError }      from './server.js'
 

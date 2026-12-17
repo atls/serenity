@@ -1,12 +1,12 @@
 {
   "name": "@collaboration/application",
-  "version": "0.0.1",
+  "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "src/index.ts",
   "dependencies": {
-    "@collaboration/domain": "0.0.1",
-    "@collaboration/persistence": "0.0.1",
+    "@collaboration/domain": "workspace:*",
+    "@collaboration/persistence": "workspace:*",
     "@mikro-orm/core": "7.2.13",
     "class-validator": "0.15.1",
     "reflect-metadata": "0.2.2",
@@ -15,16 +15,16 @@
   "devDependencies": {
     "@grpc/grpc-js": "1.14.7",
     "@grpc/proto-loader": "0.8.1",
-    "@nestjs/common": "11.1.27",
-    "@nestjs/core": "11.1.27",
-    "@nestjs/microservices": "11.1.27",
-    "@nestjs/testing": "11.1.27",
+    "@nestjs/common": "12.7.2",
+    "@nestjs/core": "12.7.2",
+    "@nestjs/microservices": "12.7.2",
+    "@nestjs/testing": "12.7.2",
     "amqp-connection-manager": "5.0.1",
     "amqplib": "0.9.1"
   },
   "peerDependencies": {
-    "@nestjs/common": "11.1.27",
-    "@nestjs/core": "11.1.27",
-    "@nestjs/microservices": "11.1.27"
+    "@nestjs/common": "12.7.2",
+    "@nestjs/core": "12.7.2",
+    "@nestjs/microservices": "12.7.2"
   }
 }

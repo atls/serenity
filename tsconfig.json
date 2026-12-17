@@ -1,5 +1,6 @@
 {
   "include": [
+    "lint-staged.config.ts",
     "catalog/**/*",
     "collaboration/**/*",
     "files/**/*",
@@ -18,8 +19,7 @@
     "shared/client/**/*",
     "email/**/*",
     "types/**/*",
-    "backend/**/*",
-    "testing/**/*"
+    "backend/**/*"
   ],
   "exclude": [
     "./**/**/src/stories",

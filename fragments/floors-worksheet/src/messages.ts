@@ -1,102 +1,102 @@
 import { defineMessages } from 'react-intl'
 
-import metadata from '../package.json' with { type: 'json' }
+const scope = 'worksheet.floors'
 
 export default defineMessages({
   floorArea: {
-    id: `${metadata.name}.floor_area`,
+    id: `${scope}.floor_area`,
     defaultMessage: 'Площадь пола?',
   },
   enterArea: {
-    id: `${metadata.name}.enter_area`,
+    id: `${scope}.enter_area`,
     defaultMessage: 'Введите',
   },
   squareMeter: {
-    id: `${metadata.name}.square_meter`,
+    id: `${scope}.square_meter`,
     defaultMessage: 'м2',
   },
   typeOfFlooring: {
-    id: `${metadata.name}.type_of_flooring`,
+    id: `${scope}.type_of_flooring`,
     defaultMessage: 'Тип напольного покрытия?',
   },
   linoleum: {
-    id: `${metadata.name}.linoleum`,
+    id: `${scope}.linoleum`,
     defaultMessage: 'Линолеум',
   },
   laminate: {
-    id: `${metadata.name}.laminate`,
+    id: `${scope}.laminate`,
     defaultMessage: 'Ламинат',
   },
   parquet: {
-    id: `${metadata.name}.parquet`,
+    id: `${scope}.parquet`,
     defaultMessage: 'Паркет',
   },
   carpet: {
-    id: `${metadata.name}.carpet`,
+    id: `${scope}.carpet`,
     defaultMessage: 'Ковролин',
   },
   batten: {
-    id: `${metadata.name}.batten`,
+    id: `${scope}.batten`,
     defaultMessage: 'Половая доска',
   },
   ceramicTile: {
-    id: `${metadata.name}.ceramic_tile`,
+    id: `${scope}.ceramic_tile`,
     defaultMessage: 'Керамическая плитка',
   },
   cork: {
-    id: `${metadata.name}.cork`,
+    id: `${scope}.cork`,
     defaultMessage: 'Пробковое покрытие',
   },
   marmoleum: {
-    id: `${metadata.name}.marmoleum`,
+    id: `${scope}.marmoleum`,
     defaultMessage: 'Мармолеум',
   },
   polymerFloor: {
-    id: `${metadata.name}.polymer_floor`,
+    id: `${scope}.polymer_floor`,
     defaultMessage: 'Полимерный пол',
   },
   anotherTypeOfFlooring: {
-    id: `${metadata.name}.another_type_of_flooring`,
+    id: `${scope}.another_type_of_flooring`,
     defaultMessage: 'Другое',
   },
   foundationPreparation: {
-    id: `${metadata.name}.foundation_preparation`,
+    id: `${scope}.foundation_preparation`,
     defaultMessage: 'Подготовка основания:',
   },
   floorScreed: {
-    id: `${metadata.name}.floor_screed`,
+    id: `${scope}.floor_screed`,
     defaultMessage: 'Подготовить стяжку пола',
   },
   concreteFloor: {
-    id: `${metadata.name}.concrete_floor`,
+    id: `${scope}.concrete_floor`,
     defaultMessage: 'Подготовить бетонный пол',
   },
   woodenFloor: {
-    id: `${metadata.name}.wooden_floor`,
+    id: `${scope}.wooden_floor`,
     defaultMessage: 'Подготовить деревянный пол',
   },
   notRequired: {
-    id: `${metadata.name}.not_required`,
+    id: `${scope}.not_required`,
     defaultMessage: 'Не требуется',
   },
   anotherPreparation: {
-    id: `${metadata.name}.another_preparation`,
+    id: `${scope}.another_preparation`,
     defaultMessage: 'Другое',
   },
   additionalWork: {
-    id: `${metadata.name}.additional_work`,
+    id: `${scope}.additional_work`,
     defaultMessage: 'Дополнительные работы:',
   },
   dismantlingFloor: {
-    id: `${metadata.name}.dismantling_floor`,
+    id: `${scope}.dismantling_floor`,
     defaultMessage: 'Демонтаж напольного покрытия',
   },
   installSkirtingBoards: {
-    id: `${metadata.name}.install_skirting_boards`,
+    id: `${scope}.install_skirting_boards`,
     defaultMessage: 'Монтаж напольных плинтусов',
   },
   installDoorSill: {
-    id: `${metadata.name}.install_door_sill`,
+    id: `${scope}.install_door_sill`,
     defaultMessage: 'Монтаж дверных порогов',
   },
 })

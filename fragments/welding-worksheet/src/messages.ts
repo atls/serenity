@@ -1,98 +1,98 @@
 import { defineMessages } from 'react-intl'
 
-import metadata from '../package.json' with { type: 'json' }
+const scope = 'worksheet.welding'
 
 export default defineMessages({
   needToWeld: {
-    id: `${metadata.name}.need_to_weld`,
+    id: `${scope}.need_to_weld`,
     defaultMessage: 'Что нужно сварить?',
   },
   metalConstructions: {
-    id: `${metadata.name}.metal_constructions`,
+    id: `${scope}.metal_constructions`,
     defaultMessage: 'Металлические конструкции',
   },
   gatesHingesDoors: {
-    id: `${metadata.name}.gates_hinges_doors`,
+    id: `${scope}.gates_hinges_doors`,
     defaultMessage: 'Ворота, петли, двери',
   },
   frameworksCanopies: {
-    id: `${metadata.name}.frameworks_canopies`,
+    id: `${scope}.frameworks_canopies`,
     defaultMessage: 'Каркасы, навесы',
   },
   fences: {
-    id: `${metadata.name}.fences`,
+    id: `${scope}.fences`,
     defaultMessage: 'Заборы',
   },
   heatingAndWaterPipes: {
-    id: `${metadata.name}.heating_and_water_pipes`,
+    id: `${scope}.heating_and_water_pipes`,
     defaultMessage: 'Трубы отопления и водоснабжения',
   },
   whereToWeld: {
-    id: `${metadata.name}.where_to_weld`,
+    id: `${scope}.where_to_weld`,
     defaultMessage: 'Где провести сварку?',
   },
   inside: {
-    id: `${metadata.name}.inside`,
+    id: `${scope}.inside`,
     defaultMessage: 'Внутри помещения',
   },
   outside: {
-    id: `${metadata.name}.outside`,
+    id: `${scope}.outside`,
     defaultMessage: 'Снаружи',
   },
   task: {
-    id: `${metadata.name}.task`,
+    id: `${scope}.task`,
     defaultMessage: 'Какая стоит задача?',
   },
   craft: {
-    id: `${metadata.name}.craft`,
+    id: `${scope}.craft`,
     defaultMessage: 'Изготовить новый предмет',
   },
   repair: {
-    id: `${metadata.name}.`,
+    id: `${scope}.repair`,
     defaultMessage: 'Отремонтировать существующий объект',
   },
   upgrade: {
-    id: `${metadata.name}.upgrade`,
+    id: `${scope}.upgrade`,
     defaultMessage: 'Улучшить существующий объект',
   },
   projectStage: {
-    id: `${metadata.name}.project_stage`,
+    id: `${scope}.project_stage`,
     defaultMessage: 'На каком этапе находится проект?',
   },
   planning: {
-    id: `${metadata.name}.planning`,
+    id: `${scope}.planning`,
     defaultMessage: 'Планирование',
   },
   budgeting: {
-    id: `${metadata.name}.budgeting`,
+    id: `${scope}.budgeting`,
     defaultMessage: 'Составление бюджета',
   },
   executorSearching: {
-    id: `${metadata.name}.executor_searching`,
+    id: `${scope}.executor_searching`,
     defaultMessage: 'Поиск исполнителя',
   },
   requireAdditionally: {
-    id: `${metadata.name}.require_additionally`,
+    id: `${scope}.require_additionally`,
     defaultMessage: 'Дополнительно потребуется:',
   },
   purchaseMaterials: {
-    id: `${metadata.name}.purchase_materials`,
+    id: `${scope}.purchase_materials`,
     defaultMessage: 'Закупка материалов',
   },
   unloadingAndLifting: {
-    id: `${metadata.name}.unloading_and_lifting`,
+    id: `${scope}.unloading_and_lifting`,
     defaultMessage: 'Разгрузка и подъем материалов',
   },
   dismantling: {
-    id: `${metadata.name}.dismantling`,
+    id: `${scope}.dismantling`,
     defaultMessage: 'Демонтаж',
   },
   garbageRemoval: {
-    id: `${metadata.name}.garbage_removal`,
+    id: `${scope}.garbage_removal`,
     defaultMessage: 'Вывоз мусора',
   },
   cleaning: {
-    id: `${metadata.name}.cleaning`,
+    id: `${scope}.cleaning`,
     defaultMessage: 'Уборка после ремонта',
   },
 })

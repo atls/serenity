@@ -1,6 +1,6 @@
 import type { ProjectRepliesQuery } from '@serenity/api/serenity/public'
 
-type StoredReply = ProjectRepliesQuery['me']['replies'][number]
+type StoredReply = NonNullable<ProjectRepliesQuery['me']>['replies'][number]
 type StoredMessage = StoredReply['discussion']['messages'][number]
 
 export type ReplyAuthor = StoredMessage['author']

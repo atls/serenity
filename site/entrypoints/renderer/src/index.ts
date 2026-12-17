@@ -1,82 +1,7 @@
-import type { OathkeeperHeaders }       from '@atls/nestjs-oathkeeper'
-import type { OathkeeperModuleOptions } from '@atls/nestjs-oathkeeper'
-import type { RequestHandler }          from 'express'
+import { fileURLToPath } from 'node:url'
 
-import { fileURLToPath }                from 'node:url'
-
-import { OathkeeperDecisionService }    from '@atls/nestjs-oathkeeper'
-import express                          from 'express'
-import next                             from 'next'
-
-const oathkeeperApiUrl =
-  process.env.OATHKEEPER_API_URL ||
-  process.env.OATHKEEPER_DECISIONS_URL?.replace(/\/decisions\/?$/, '') ||
-  'http://serenity-oathkeeper-api:4456'
-
-const createOathkeeperDecisionClient = (apiUrl: string) => ({
-  async decide(headers: OathkeeperHeaders) {
-    const response = await fetch(new URL('/decisions', apiUrl).toString(), {
-      headers,
-      method: 'GET',
-    })
-
-    return {
-      headers: response.headers,
-      status: response.status,
-    }
-  },
-})
-
-const createOathkeeperAuth = (forwardedHost: string) => {
-  const options: OathkeeperModuleOptions = {
-    decision: {
-      forwardedHost,
-    },
-    middleware: {
-      mode: 'enrich',
-    },
-    urls: {
-      api: oathkeeperApiUrl,
-    },
-  }
-
-  const decisions = new OathkeeperDecisionService(
-    createOathkeeperDecisionClient(oathkeeperApiUrl),
-    options
-  )
-
-  const enrich: RequestHandler = (req, _res, done) => {
-    decisions
-      .decide({
-        headers: req.headers,
-        host: forwardedHost,
-        method: req.method || 'GET',
-        proto: req.protocol,
-        uri: req.url || '/',
-      })
-      .then((decision) => {
-        if (decision.allowed) {
-          if (decision.authorization) {
-            req.headers.authorization = decision.authorization
-          }
-
-          if (decision.user) {
-            req.headers['x-user'] = decision.user
-          }
-        }
-      })
-      .then(
-        () => {
-          done()
-        },
-        () => {
-          done()
-        }
-      )
-  }
-
-  return enrich
-}
+import express           from 'express'
+import next              from 'next'
 
 const bootstrap = async () => {
   const app = next({
@@ -90,11 +15,7 @@ const bootstrap = async () => {
 
   const server = express()
 
-  if (process.env.NODE_ENV !== 'production') {
-    server.use(createOathkeeperAuth('serenity.atls.tech'))
-  }
-
-  server.get('*', (req, res, done) => {
+  server.all('*', (req, res, done) => {
     handle(req, res).catch(done)
   })
 

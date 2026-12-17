@@ -110,9 +110,6 @@ services:
       db:
         condition: service_started
     image: oryd/kratos:v26.2.0
-    ports:
-      - '127.0.0.1:4433:4433'
-      - '127.0.0.1:4434:4434'
     restart: unless-stopped
     environment:
       - DSN=${ORY_DSN:-postgres://postgres:password@db:5432/db?sslmode=disable&max_conns=20&max_idle_conns=4}
@@ -129,26 +126,13 @@ services:
       - '4437:4437'
 
   oathkeeper:
-    image: oryd/oathkeeper:v0.38.2-beta.1
-    command: serve serve --config /config/oathkeeper/config.yaml
+    image: oryd/oathkeeper:v26.2.0
+    command: serve --config /config/config.yaml
     volumes:
-      - ./config/ory:/config
-    environment:
-      - DATABASE_URL=${ORY_DSN:-postgres://postgres:password@db:5432/db?sslmode=disable&max_conns=20&max_idle_conns=4}
-    restart: unless-stopped
-    labels:
-      - 'traefik.site.frontend.rule=Host:serenity.local.atls.tech'
-      - 'traefik.admin.frontend.rule=Host:admin.serenity.local.atls.tech'
-      - 'traefik.cabinet.frontend.rule=Host:cabinet.serenity.local.atls.tech'
-      - 'traefik.public_gateway.frontend.rule=Host:public-gateway.serenity.local.atls.tech'
-      - 'traefik.private_gateway.frontend.rule=Host:private-gateway.serenity.local.atls.tech'
-      - 'traefik.port=4455'
+      - ./config/ory/oathkeeper:/config:ro
     depends_on:
-      - traefik
-      - db
-    networks:
-      - default
-      - traefik
+      - kratos
+    restart: unless-stopped
 
   site:
     image: node:24-alpine
@@ -163,9 +147,15 @@ services:
       - dev
     environment:
       - NODE_TLS_REJECT_UNAUTHORIZED=0
-      - PUBLIC_GATEWAY_URL=${PUBLIC_GATEWAY_URL}
+      - PUBLIC_GATEWAY_URL=${PUBLIC_GATEWAY_URL:-/graphql}
+      - INTERNAL_GATEWAY_URL=${INTERNAL_GATEWAY_URL:-http://public-gateway:3000/}
+      - SERENITY_SITE_URL=${SERENITY_SITE_URL:-https://serenity.local.atls.tech/}
+      - SERENITY_ACCOUNTS_URL=${SERENITY_ACCOUNTS_URL:-https://accounts.serenity.local.atls.tech/}
+      - SERENITY_CABINET_URL
+      - SERENITY_HITS_URL
+      - KRATOS_PUBLIC_URL=http://kratos:4433/
     depends_on:
-      - oathkeeper
+      - kratos
     profiles:
       - optional
     networks:
@@ -187,9 +177,14 @@ services:
       - dev
     environment:
       - NODE_TLS_REJECT_UNAUTHORIZED=0
-      - PUBLIC_GATEWAY_URL=http://localhost:4000/
-      - DEV_AUTH_TOKEN=${DEV_AUTH_TOKEN}
-      - DEV_AUTH_USER=${DEV_AUTH_USER}
+      - PUBLIC_GATEWAY_URL=${PUBLIC_GATEWAY_URL:-http://localhost:4000/}
+      - PUBLIC_GATEWAY_CREDENTIALS=include
+      - INTERNAL_GATEWAY_URL=${INTERNAL_GATEWAY_URL:-http://public-gateway:3000/}
+      - SERENITY_SITE_URL=${SERENITY_SITE_URL:-http://localhost:3000/}
+      - SERENITY_ACCOUNTS_URL=${SERENITY_ACCOUNTS_URL:-http://localhost:3002/}
+      - SERENITY_CABINET_URL
+      - SERENITY_HITS_URL
+      - KRATOS_PUBLIC_URL=http://kratos:4433/
       - redis
     networks:
       - default
@@ -212,9 +207,10 @@ services:
     environment:
       - NODE_TLS_REJECT_UNAUTHORIZED=0
       - KRATOS_PUBLIC_URL=http://kratos:4433/
-      - KRATOS_BROWSER_URL=${KRATOS_BROWSER_URL:-http://localhost:4433/}
-      - KRATOS_ADMIN_URL=http://kratos:4434/
+      - OATHKEEPER_PROXY_URL=http://oathkeeper:4455
       - BASE_URL=${ACCOUNTS_BASE_URL:-http://localhost:3002}
+      - SERENITY_SITE_URL=${SERENITY_SITE_URL:-http://localhost:3000/}
+      - SERENITY_ACCOUNTS_URL=${SERENITY_ACCOUNTS_URL:-http://localhost:3002/}
       - SESSION_COOKIE_DOMAIN=${SESSION_COOKIE_DOMAIN:-localhost}
     labels:
       - 'traefik.frontend.rule=Host:accounts.serenity.local.atls.tech'
@@ -223,7 +219,7 @@ services:
     depends_on:
       - traefik
       - kratos
-      - redis
+      - oathkeeper
     networks:
       - default
       - traefik
@@ -231,30 +227,6 @@ services:
       - 'sso.serenity.local.atls.tech:172.16.101.99'
     ports:
       - 3002:3000
-
-  cookie-store:
-    image: node:24-alpine
-    init: true
-    working_dir: /workspace/identity/entrypoints/renderer
-    volumes:
-      - ./:/workspace
-      - ../.yarn/berry/cache:/.yarn/berry/cache:ro
-    entrypoint:
-      - yarn
-      - renderer
-      - dev
-    environment:
-      - NODE_TLS_REJECT_UNAUTHORIZED=0
-      - OAUTH_AUTHORIZATION_URL=https://sso.serenity.local.atls.tech/oauth2/auth
-      - OAUTH_TOKEN_URL=https://sso.serenity.local.atls.tech/oauth2/token
-      - OAUTH_USERINFO_URL=https://sso.serenity.local.atls.tech/userinfo
-      - OAUTH_CALLBACK_URL=https://accounts.serenity.local.atls.tech/callback
-      - OAUTH_CLIENT_ID=app
-      - OAUTH_CLIENT_SECRET=app-client-secret
-    depends_on:
-      - redis
-    profiles:
-      - optional
 
   email:
     image: node:24-alpine
@@ -295,8 +267,13 @@ services:
       - dev
     environment:
       - NODE_OPTIONS=--require=/workspace/.pnp.cjs --loader=file:///workspace/.pnp.loader.mjs
+      - KRATOS_PUBLIC_URL=http://kratos:4433/
+      - ACTIVITY_MAX_PENDING
+      - ACTIVITY_TIMEOUT_MS
+      - GATEWAY_CORS_ORIGINS=${GATEWAY_CORS_ORIGINS:-http://localhost:3000}
     depends_on:
-      - oathkeeper
+      - kratos
+      - identity-service
       - catalog-service
       - collaboration
       - files-service
@@ -318,8 +295,6 @@ services:
       - dev
     environment:
       - NODE_OPTIONS=--require=/workspace/.pnp.cjs --loader=file:///workspace/.pnp.loader.mjs
-    ports:
-      - 3001:3000
     depends_on:
       - catalog-service
 

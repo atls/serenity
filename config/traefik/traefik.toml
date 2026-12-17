@@ -29,10 +29,6 @@ defaultEntryPoints = ["http", "https"]
     [backends.public_gateway.servers.server1]
       url = "http://public-gateway:3000"
 
-  [backends.private_gateway]
-    [backends.private_gateway.servers.server1]
-      url = "http://private-gateway:3000"
-
   [backends.email]
     [backends.email.servers.server1]
       url = "http://email:3000"
@@ -48,6 +44,15 @@ defaultEntryPoints = ["http", "https"]
     priority = 1
     [frontends.site.routes.host]
       rule = "Host:localhost,site.localhost,serenity.localhost,admin.localhost,cabinet.localhost,serenity.local.atls.tech,admin.serenity.local.atls.tech,cabinet.serenity.local.atls.tech"
+
+  [frontends.site_graphql]
+    backend = "public_gateway"
+    passHostHeader = true
+    priority = 20
+    [frontends.site_graphql.routes.host]
+      rule = "Host:localhost,site.localhost,serenity.localhost,serenity.local.atls.tech"
+    [frontends.site_graphql.routes.path]
+      rule = "PathStrip:/graphql"
 
   [frontends.local_accounts]
     backend = "accounts"
@@ -80,12 +85,6 @@ defaultEntryPoints = ["http", "https"]
     passHostHeader = true
     [frontends.public_gateway.routes.host]
       rule = "Host:public-gateway.localhost,public-gateway.serenity.local.atls.tech"
-
-  [frontends.private_gateway]
-    backend = "private_gateway"
-    passHostHeader = true
-    [frontends.private_gateway.routes.host]
-      rule = "Host:private-gateway.localhost,private-gateway.serenity.local.atls.tech"
 
   [frontends.email]
     backend = "email"

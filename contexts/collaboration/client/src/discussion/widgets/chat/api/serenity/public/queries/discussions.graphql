@@ -1,0 +1,35 @@
+query ChatDiscussions {
+  me {
+    id
+    discussions {
+      id
+      recipient {
+        id
+        profile {
+          photo {
+            url
+          }
+          personalInformation {
+            firstName
+            lastName
+          }
+        }
+        member {
+          interaction {
+            formOfWork
+            name
+          }
+        }
+      }
+      messages {
+        id
+        content
+        read
+        sendDate
+        member {
+          id
+        }
+      }
+    }
+  }
+}

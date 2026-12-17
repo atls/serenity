@@ -1,12 +1,16 @@
 import type { ApolloDriverConfig } from '@nestjs/apollo'
-import type { IncomingMessage }    from 'node:http'
+import type { MiddlewareConsumer } from '@nestjs/common'
+import type { NestModule }         from '@nestjs/common'
+
+import type { SessionRequest }     from './middleware/index.js'
 
 import { DataLoaderInterceptor }   from '@atls/nestjs-dataloader'
-import { OathkeeperModule }        from '@atls/nestjs-oathkeeper'
 import { ApolloDriver }            from '@nestjs/apollo'
 import { Module }                  from '@nestjs/common'
+import { APP_GUARD }               from '@nestjs/core'
 import { APP_INTERCEPTOR }         from '@nestjs/core'
 import { GraphQLModule }           from '@nestjs/graphql'
+import { ClientsModule }           from '@nestjs/microservices'
 
 import { CatalogModule }           from '@public-gateway/catalog'
 import { CollaborationModule }     from '@public-gateway/collaboration'
@@ -14,38 +18,22 @@ import { FilesModule }             from '@public-gateway/files'
 import { IdentityModule }          from '@public-gateway/identity'
 import { PortfolioModule }         from '@public-gateway/portfolio'
 import { SearchModule }            from '@public-gateway/search'
+import { clientOptions }           from '@protos/hits'
 
+import { SessionGuard }            from './guards/session.js'
 import { ActivityMiddleware }      from './middleware/index.js'
-
-const oathkeeperApiUrl =
-  process.env.OATHKEEPER_API_URL ||
-  process.env.OATHKEEPER_DECISIONS_URL?.replace(/\/decisions\/?$/, '') ||
-  'http://serenity-oathkeeper-api:4456'
+import { SessionMiddleware }       from './middleware/index.js'
 
 @Module({
   imports: [
-    OathkeeperModule.register({
-      urls: {
-        api: oathkeeperApiUrl,
-      },
-      decision: {
-        forwardedHost: 'serenity.aunited.dev',
-      },
-      middleware: {
-        mode: 'enrich',
-      },
-    }),
+    ClientsModule.register([{ name: 'HitsService', ...clientOptions }]),
     GraphQLModule.forRoot<ApolloDriverConfig>({
       driver: ApolloDriver,
       introspection: true,
       graphiql: true,
       autoSchemaFile: true,
       path: process.env.GRAPHQL_PATH || '/',
-      context: ({ req }: { req: IncomingMessage }) => {
-        const user = req.headers['x-user']
-
-        return { user: Array.isArray(user) ? user.join(', ') : user }
-      },
+      context: ({ req }: { req: SessionRequest }) => ({ user: req.sessionUserId }),
     }),
     CollaborationModule,
     PortfolioModule,
@@ -55,11 +43,15 @@ const oathkeeperApiUrl =
     FilesModule,
   ],
   providers: [
-    ActivityMiddleware,
+    { provide: APP_GUARD, useClass: SessionGuard },
     {
       provide: APP_INTERCEPTOR,
       useClass: DataLoaderInterceptor,
     },
   ],
 })
-export class ApplicationModule {}
+export class ApplicationModule implements NestModule {
+  configure(consumer: MiddlewareConsumer) {
+    consumer.apply(SessionMiddleware, ActivityMiddleware).forRoutes('{*path}')
+  }
+}

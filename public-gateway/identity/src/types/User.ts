@@ -9,13 +9,14 @@ import { Portfolio }        from '@public-gateway/portfolio'
 
 import { Email }            from './Email.js'
 import { Profile }          from './Profile.js'
+import { ownerOnly }        from '../middleware/owner-only.js'
 
 @ObjectType()
 export class User {
   @Field()
   id: string
 
-  @Field((type) => Email)
+  @Field(() => Email, { middleware: [ownerOnly] })
   email: Email
 
   @Field((type) => Profile, { nullable: true })

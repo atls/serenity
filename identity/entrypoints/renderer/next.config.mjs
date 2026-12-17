@@ -4,7 +4,6 @@ import { join } from 'node:path'
 import { createRequire } from 'node:module'
 
 const require = createRequire(import.meta.url)
-const { withExtractIntlMessages } = require('@atls/next-config-with-extract-intl-messages')
 const withPlugins = require('next-compose-plugins')
 const withImages = require('next-images')
 
@@ -25,10 +24,20 @@ const nextConfig = {
     workerThreads: true,
   },
   async rewrites() {
+    if (!process.env.KRATOS_PUBLIC_URL) return []
+    const proxy = process.env.OATHKEEPER_PROXY_URL
     return [
+      ...(proxy
+        ? [
+            {
+              source: '/self-service/settings',
+              destination: new URL('/self-service/settings', proxy).href,
+            },
+          ]
+        : []),
       {
-        source: '/kratos/:path*',
-        destination: `${(process.env.KRATOS_PUBLIC_URL || 'http://kratos:4433').replace(/\/$/, '')}/:path*`,
+        source: '/self-service/:path*',
+        destination: `${process.env.KRATOS_PUBLIC_URL.replace(/\/$/, '')}/self-service/:path*`,
       },
     ]
   },
@@ -50,4 +59,4 @@ const nextConfig = {
   },
 }
 
-export default withPlugins([withExtractIntlMessages, withWorkspaces, withImages], nextConfig)
+export default withPlugins([withWorkspaces, withImages], nextConfig)

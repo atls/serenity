@@ -1,5 +1,5 @@
-import '@testing/fragment-dom'
-import '@testing/fragment-dom/hyperion'
+import 'global-jsdom/register'
+import '../../../tests/hyperion.js'
 
 import assert        from 'node:assert/strict'
 import { it }        from 'node:test'

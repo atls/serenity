@@ -1,17 +1,19 @@
 import { defineMessages } from 'react-intl'
 
+const scope = 'project.list'
+
 export default defineMessages({
   title: {
-    id: `@site/projects-page.title`,
+    id: `${scope}.title`,
     defaultMessage: 'Splato',
   },
 
   description: {
-    id: `@site/projects-page.description`,
+    id: `${scope}.description`,
     defaultMessage: 'Мы собрали лучших мастеров в одном месте',
   },
   filterTitle: {
-    id: `@site/projects-page.filter_title`,
+    id: `${scope}.filter_title`,
     defaultMessage: 'Специализации',
   },
 })

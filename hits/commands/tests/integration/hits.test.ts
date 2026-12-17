@@ -98,10 +98,16 @@ it('counts distinct views under concurrency and adopts activity and counter hist
         assert.equal(await sql('select count(*) from "view"'), existing ? '4' : '3')
         const activity = replica.get(TrackActivityService)
         const first = await activity.track('actor')
-        const second = await activity.track('actor')
+        const second = await app.get(TrackActivityService).track('actor')
         assert.ok(first && second)
         assert.equal(second.id, 'actor')
-        assert.ok(Number.isFinite(first.last) && second.last >= first.last)
+        assert.ok(Math.abs(Date.now() - first.last) < 60_000)
+        assert.deepEqual(second, first)
+        await sql(
+          "update activity set last = (now() at time zone 'UTC') - interval '2 minutes' where id='actor'"
+        )
+        const refreshed = await activity.track('actor')
+        assert.ok(refreshed && refreshed.last >= first.last)
         assert.equal(await sql("select count(*) from activity where id='actor'"), '1')
         assert.equal(await sql('select count(*) from hits_mikro_orm_migrations'), '1')
       } finally {

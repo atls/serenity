@@ -20,8 +20,7 @@
     "email/**/*",
     "ui/**/*",
     "types/**/*",
-    "backend/**/*",
-    "testing/*"
+    "backend/**/*"
   ],
   "scripts": {
     "codegen": "yarn codegen:public && yarn codegen:private",
@@ -29,15 +28,6 @@
     "codegen:public": "yarn workspace @serenity/api generate:public",
     "schema:private": "yarn node --loader @atls/raijin/typescript-loader --test-update-snapshots private-gateway/app/tests/integration/schema.test.ts",
     "schema:public": "yarn node --loader @atls/raijin/typescript-loader --test-update-snapshots public-gateway/app/tests/integration/schema.test.ts"
-  },
-  "lint-staged": {
-    "*.{yml,yaml,json,graphql,gql,md}": "yarn format",
-    "*.{js,mjs,cjs,jsx,ts,tsx}": [
-      "yarn format",
-      "yarn lint"
-    ],
-    "*.{ts,tsx}": "yarn typecheck",
-    "*.{test,spec}.{ts,tsx}": "yarn test"
   },
   "resolutions": {
     "@types/jest": "26.0.23",
@@ -57,7 +47,7 @@
     "typescript": "5.9.3"
   },
   "dependencies": {
-    "@atls/raijin": "2.2.3"
+    "@atls/raijin": "2.4.0"
   },
   "devDependencies": {
     "@jest/core": "27.4.7",
