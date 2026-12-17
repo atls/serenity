@@ -18,15 +18,15 @@ class FixtureModule {}
 it('permits the local Site to send the session but not unrelated origins', async (t) => {
   const app = await NestFactory.create(FixtureModule, new ExpressAdapter(), { logger: false })
   t.after(async () => app.close())
-  configureGatewayCors(app, { NODE_ENV: 'development' })
-  await app.listen(0, '127.0.0.1')
-  const endpoint = `${await app.getUrl()}/graphql`
   const origins = [
     'http://localhost:3000',
     'http://localhost:18880',
     'http://site.localhost:18880',
     'https://serenity.local.atls.tech:18443',
   ]
+  configureGatewayCors(app, { NODE_ENV: 'development', GATEWAY_CORS_ORIGINS: origins.join(',') })
+  await app.listen(0, '127.0.0.1')
+  const endpoint = `${await app.getUrl()}/graphql`
   await Promise.all(
     origins.map(async (origin) => {
       const siteResponse = await fetch(endpoint, { method: 'OPTIONS', headers: { origin } })

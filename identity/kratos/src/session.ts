@@ -1,29 +1,41 @@
-export const resolveSessionUser = async (cookie?: string): Promise<string | null> => {
-  if (!cookie || !process.env.KRATOS_PUBLIC_URL) return null
+import { Configuration } from '@ory/kratos-client'
+import { FrontendApi }   from '@ory/kratos-client'
 
+const request = {
+  timeout: 5000,
+  maxRedirects: 0,
+  validateStatus: (status: number) => status === 200 || status === 401,
+}
+
+function frontend() {
+  const basePath = process.env.KRATOS_PUBLIC_URL
+  if (!basePath) throw new Error('Missing KRATOS_PUBLIC_URL')
+  return new FrontendApi(new Configuration({ basePath: basePath.replace(/\/$/u, '') }))
+}
+
+export async function resolveSessionUser(cookie?: string): Promise<string | null> {
+  if (!cookie) return null
   try {
-    const url = new URL('/sessions/whoami', process.env.KRATOS_PUBLIC_URL)
-    const response = await fetch(url, {
-      headers: { accept: 'application/json', cookie },
-      signal: AbortSignal.timeout(5000),
-      redirect: 'error',
-    })
-    if (!response.ok) return null
-
-    const session: unknown = await response.json()
-    if (
-      !session ||
-      typeof session !== 'object' ||
-      !('active' in session) ||
-      session.active !== true ||
-      !('identity' in session)
-    )
-      return null
-
-    const { identity } = session
-    if (!identity || typeof identity !== 'object' || !('id' in identity)) return null
-    return typeof identity.id === 'string' && identity.id.trim() ? identity.id : null
+    const { status, data } = await frontend().toSession({ cookie }, request)
+    if (status === 401 || data.active === false) return null
+    const id = data.identity?.id
+    if (data.active === true && typeof id === 'string' && id.trim()) return id
   } catch {
-    return null
+    // SDK exceptions can contain the request cookie. Never forward them to error reporting.
   }
+  throw new Error('Session verification unavailable')
+}
+
+export async function endSession(cookie: string): Promise<Array<string>> {
+  const api = frontend()
+  const flow = await api.createBrowserLogoutFlow({ cookie }, request)
+  if (flow.status === 401) return []
+  if (!flow.data.logout_token) throw new Error('Logout token missing')
+  const result = await api.updateLogoutFlow(
+    { cookie, token: flow.data.logout_token },
+    { ...request, validateStatus: (status) => [200, 204, 302, 303, 401].includes(status) }
+  )
+  const cookies = result.headers['set-cookie'] ?? []
+  if (result.status !== 401 && !cookies.length) throw new Error('Logout did not clear the session')
+  return cookies
 }

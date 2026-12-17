@@ -27,23 +27,26 @@ import { SessionMiddleware }       from './middleware/index.js'
 
 const oathkeeperApiUrl =
   process.env.OATHKEEPER_API_URL ||
-  process.env.OATHKEEPER_DECISIONS_URL?.replace(/\/decisions\/?$/, '') ||
-  'http://serenity-oathkeeper-api:4456'
+  process.env.OATHKEEPER_DECISIONS_URL?.replace(/\/decisions\/?$/, '')
 
 @Module({
   imports: [
     ClientsModule.register([{ name: 'HitsService', ...clientOptions }]),
-    OathkeeperModule.register({
-      urls: {
-        api: oathkeeperApiUrl,
-      },
-      decision: {
-        forwardedHost: 'serenity.aunited.dev',
-      },
-      middleware: {
-        mode: 'enrich',
-      },
-    }),
+    ...(oathkeeperApiUrl && process.env.NODE_ENV !== 'production'
+      ? [
+          OathkeeperModule.register({
+            urls: {
+              api: oathkeeperApiUrl,
+            },
+            decision: {
+              forwardedHost: process.env.OATHKEEPER_FORWARDED_HOST,
+            },
+            middleware: {
+              mode: 'enrich',
+            },
+          }),
+        ]
+      : []),
     GraphQLModule.forRoot<ApolloDriverConfig>({
       driver: ApolloDriver,
       introspection: true,

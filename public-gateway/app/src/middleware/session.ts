@@ -1,10 +1,12 @@
-import type { NestMiddleware }       from '@nestjs/common'
-import type { IncomingMessage }      from 'node:http'
+import type { NestMiddleware }         from '@nestjs/common'
+import type { IncomingMessage }        from 'node:http'
 
-import { OathkeeperDecisionService } from '@atls/nestjs-oathkeeper'
-import { Injectable }                from '@nestjs/common'
+import { OathkeeperDecisionService }   from '@atls/nestjs-oathkeeper'
+import { ServiceUnavailableException } from '@nestjs/common'
+import { Optional }                    from '@nestjs/common'
+import { Injectable }                  from '@nestjs/common'
 
-import { resolveSessionUser }        from '@identity/kratos/session'
+import { resolveSessionUser }          from '@identity/kratos/session'
 
 export interface SessionRequest extends IncomingMessage {
   sessionUserId?: string | null
@@ -12,13 +14,22 @@ export interface SessionRequest extends IncomingMessage {
 
 @Injectable()
 export class SessionMiddleware implements NestMiddleware {
-  constructor(private readonly decisions: OathkeeperDecisionService) {}
+  constructor(@Optional() private readonly decisions?: OathkeeperDecisionService) {}
 
   async use(req: SessionRequest, _res: unknown, next: () => void) {
     const { authorization, cookie } = req.headers
-    req.sessionUserId = await resolveSessionUser(cookie)
+    try {
+      req.sessionUserId = await resolveSessionUser(cookie)
+    } catch {
+      throw new ServiceUnavailableException()
+    }
 
-    if (!req.sessionUserId && process.env.NODE_ENV !== 'production' && authorization) {
+    if (
+      this.decisions &&
+      !req.sessionUserId &&
+      process.env.NODE_ENV !== 'production' &&
+      authorization
+    ) {
       const decision = await this.decisions
         .decide({
           headers: { authorization },
