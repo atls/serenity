@@ -17,14 +17,14 @@
     "@emotion/styled": "11.14.1",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",
-    "@testing/fragment-dom": "workspace:*",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@types/styled-system": "5.1.4",
     "@ui/button": "workspace:*",
     "@ui/icons": "workspace:*",
-    "@ui/link": "workspace:*",
     "@ui/theme": "workspace:*",
+    "global-jsdom": "31.0.0",
+    "jsdom": "31.0.1",
     "next": "16.5.1"
   },
   "peerDependencies": {

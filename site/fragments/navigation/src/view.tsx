@@ -3,10 +3,12 @@ import type { PropsWithChildren }         from 'react'
 
 import type { View as Props }             from './interfaces/view.js'
 
+import { Link as NavLink }                from '@atls-ui-parts/link'
 import { WithUser as BaseWithUser }       from '@atls/react-user'
 import { WithoutUser as BaseWithoutUser } from '@atls/react-user'
 import React                              from 'react'
 
+import { Link }                           from '@serenity/ui/routing'
 import { Button }                         from '@ui/button'
 import { Condition }                      from '@ui/condition'
 import { DrawerProvider }                 from '@ui/drawer'
@@ -15,8 +17,6 @@ import { ArrowDownIcon }                  from '@ui/icons'
 import { LogoIcon }                       from '@ui/icons'
 import { Layout }                         from '@ui/layout'
 import { Row }                            from '@ui/layout'
-import { NextLink as Link }               from '@ui/link'
-import { NavigationLink as NavLink }      from '@ui/link/navigation'
 import { Navigation as UINavigation }     from '@ui/navigation'
 
 import { Drawer }                         from './drawer.js'

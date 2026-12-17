@@ -1,5 +1,6 @@
-import '@testing/fragment-dom'
-import '@testing/fragment-dom/hyperion'
+import 'global-jsdom/register'
+import '@serenity/ui/tests/resize'
+import '@serenity/ui/tests/hyperion'
 
 import type { TestContext }     from 'node:test'
 

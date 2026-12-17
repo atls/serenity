@@ -11,10 +11,8 @@
   },
   "dependencies": {
     "@atls/next-app-with-provider": "0.2.65",
-    "@atls/next-config-with-extract-intl-messages": "0.0.1",
     "@atls/next-config-with-pnp-workspaces": "0.0.1",
     "@atls/next-document-with-helmet": "0.2.66",
-    "@atls/react-auth": "0.1.44",
     "@atls/react-locale": "0.1.42",
     "@email/email-verification-template": "workspace:*",
     "@email/reset-password-template": "workspace:*",

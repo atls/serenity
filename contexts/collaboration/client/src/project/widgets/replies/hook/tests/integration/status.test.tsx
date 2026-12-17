@@ -1,4 +1,4 @@
-import '@testing/fragment-dom'
+import 'global-jsdom/register'
 
 import type { PropsWithChildren } from 'react'
 

@@ -5,6 +5,7 @@
   "type": "module",
   "main": "src/index.ts",
   "dependencies": {
+    "@collaboration/client": "workspace:*",
     "@ui/page-metadata": "workspace:*",
     "graphql": "16.14.2",
     "graphql-tag": "2.12.6",

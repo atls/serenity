@@ -17,7 +17,6 @@
     "@ui/divider": "workspace:*",
     "@ui/icons": "workspace:*",
     "@ui/layout": "workspace:*",
-    "@ui/link": "workspace:*",
     "@ui/relative-time": "workspace:*",
     "@ui/text": "workspace:*",
     "@ui/theme": "workspace:*",

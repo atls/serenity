@@ -5,7 +5,6 @@ import { createRequire } from 'node:module'
 
 const require = createRequire(import.meta.url)
 const { createVanillaExtractPlugin } = require('@vanilla-extract/next-plugin')
-const { withExtractIntlMessages } = require('@atls/next-config-with-extract-intl-messages')
 const withPlugins = require('next-compose-plugins')
 const withImages = require('next-images')
 
@@ -51,7 +50,4 @@ const nextConfig = {
   },
 }
 
-export default withPlugins(
-  [withWorkspaces, withExtractIntlMessages, withImages, createVanillaExtractPlugin()],
-  nextConfig
-)
+export default withPlugins([withWorkspaces, withImages, createVanillaExtractPlugin()], nextConfig)

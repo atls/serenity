@@ -7,7 +7,8 @@
     "./discussion/chat": "./src/discussion/widgets/chat/index.ts",
     "./project/list": "./src/project/pages/list/index.ts",
     "./specialist/list": "./src/specialist/pages/list/index.ts",
-    "./project/replies": "./src/project/widgets/replies/index.ts"
+    "./project/replies": "./src/project/widgets/replies/index.ts",
+    "./specialist/name": "./src/specialist/name.ts"
   },
   "dependencies": {
     "@atls/react-user": "0.1.43",
@@ -26,7 +27,6 @@
     "@ui/image": "workspace:*",
     "@ui/input": "workspace:*",
     "@ui/layout": "workspace:*",
-    "@ui/link": "workspace:*",
     "@ui/select": "workspace:*",
     "@ui/text": "workspace:*",
     "graphql": "16.14.2",
@@ -41,10 +41,11 @@
     "@emotion/styled": "11.14.1",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",
-    "@testing/fragment-dom": "workspace:*",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@ui/theme": "workspace:*",
+    "global-jsdom": "31.0.0",
+    "jsdom": "31.0.1",
     "next-router-mock": "1.0.5",
     "react-intl": "12.2.3",
     "rxjs": "7.8.2"

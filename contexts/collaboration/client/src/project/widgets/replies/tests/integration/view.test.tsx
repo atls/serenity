@@ -1,29 +1,27 @@
-import '@testing/fragment-dom'
+import 'global-jsdom/register'
 
-import type { ComponentProps }    from 'react'
+import type { ComponentProps } from 'react'
 
-import assert                     from 'node:assert/strict'
-import { it }                     from 'node:test'
+import assert                  from 'node:assert/strict'
+import { it }                  from 'node:test'
 
-import { ApolloClient }           from '@apollo/client'
-import { ApolloLink }             from '@apollo/client'
-import { InMemoryCache }          from '@apollo/client'
-import { Observable }             from '@apollo/client'
-import { ApolloProvider }         from '@apollo/client/react'
-import { MockedProvider }         from '@apollo/client/testing/react'
-import { UserContext }            from '@atls/react-user'
-import { fireEvent }              from '@testing-library/react'
-import { render }                 from '@testing-library/react'
-import { IntlProvider }           from 'react-intl'
-import { useIntl }                from 'react-intl'
-import React                      from 'react'
+import { ApolloClient }        from '@apollo/client'
+import { ApolloLink }          from '@apollo/client'
+import { InMemoryCache }       from '@apollo/client'
+import { Observable }          from '@apollo/client'
+import { ApolloProvider }      from '@apollo/client/react'
+import { MockedProvider }      from '@apollo/client/testing/react'
+import { UserContext }         from '@atls/react-user'
+import { fireEvent }           from '@testing-library/react'
+import { render }              from '@testing-library/react'
+import { IntlProvider }        from 'react-intl'
+import { useIntl }             from 'react-intl'
+import React                   from 'react'
 
-import { ThemeProvider }          from '@ui/theme'
-import { assertFragmentSnapshot } from '@testing/fragment-dom'
-import { renderFragment }         from '@testing/fragment-dom'
+import { ThemeProvider }       from '@ui/theme'
 
-import { ProjectReplies }         from '../../index.js'
-import { ProjectReply }           from '../../view.js'
+import { ProjectReplies }      from '../../index.js'
+import { ProjectReply }        from '../../view.js'
 
 const SessionProvider = UserContext.Provider as React.Provider<string | null>
 
@@ -59,12 +57,7 @@ it('requests replies for the open project only after sign-in', async (t) => {
       <SessionProvider value={user}>
         <IntlProvider locale='ru' defaultLocale='ru'>
           <ThemeProvider>
-            <ProjectReplies
-              id='project-1'
-              loginUrl={login}
-              registrationUrl={register}
-              onOpenSpecialist={t.mock.fn()}
-            />
+            <ProjectReplies id='project-1' loginUrl={login} registrationUrl={register} />
           </ThemeProvider>
         </IntlProvider>
       </SessionProvider>
@@ -89,9 +82,8 @@ const TestComponent = () => {
   return <ProjectReply intl={intl} registrationUrl='/registration' loginUrl='/login' />
 }
 
-it('renders the Project reply', async (t) => {
-  const fragment = renderFragment(
-    t,
+it('renders the Project reply', (t) => {
+  const view = render(
     <MockedProvider mocks={[]}>
       <IntlProvider locale='ru' defaultLocale='ru' messages={{}}>
         <ThemeProvider>
@@ -100,8 +92,12 @@ it('renders the Project reply', async (t) => {
       </IntlProvider>
     </MockedProvider>
   )
+  t.after(view.unmount)
 
-  await assertFragmentSnapshot(fragment, new URL('../fixtures/view.snapshot.txt', import.meta.url))
+  assert.deepEqual(
+    view.getAllByRole('link').map((link) => link.getAttribute('href')),
+    ['/registration', '/login']
+  )
 })
 
 it('invokes reply actions without passing the DOM click event to the mutation', (t) => {

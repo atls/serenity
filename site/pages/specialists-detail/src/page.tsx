@@ -3,6 +3,8 @@ import type { ComponentProps }                        from 'react'
 import { useRouter }                                  from 'next/router.js'
 import React                                          from 'react'
 
+import { displayName }                                from '@collaboration/client/specialist/name'
+
 import { Metadata }                                   from './metadata.js'
 import { SpecialistsDetailPage as SpecialistsDetail } from './view.js'
 import { useData }                                    from './hook/hook.js'
@@ -17,14 +19,7 @@ const SpecialistsDetailPage = ({
 
   return (
     <>
-      <Metadata
-        label={[
-          specialist.profile?.personalInformation?.firstName,
-          specialist.profile?.personalInformation?.lastName,
-        ]
-          .filter(Boolean)
-          .join(' ')}
-      />
+      <Metadata label={displayName(specialist)} />
       <SpecialistsDetail navigation={navigation} specialist={specialist} />
     </>
   )

@@ -4,10 +4,12 @@
   "license": "BSD-3-Clause",
   "type": "module",
   "exports": {
-    "./*": "./src/*/index.ts"
+    "./*": "./src/*/index.ts",
+    "./tests/hyperion": "./src/tests/hyperion.ts",
+    "./tests/resize": "./src/tests/resize.ts"
   },
   "dependencies": {
-    "@atls-ui-parts/input": "2.0.0",
+    "@atls-ui-parts/input": "2.0.1",
     "@rc-component/select": "patch:@rc-component/select@npm%3A1.13.0#~/.yarn/patches/@rc-component-select-npm-1.13.0-2a65a2dd52.patch",
     "@ui/icons": "workspace:*",
     "@ui/theme": "workspace:*",
@@ -22,12 +24,17 @@
     "@emotion/styled": "11.14.1",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",
-    "@testing/fragment-dom": "workspace:*",
-    "@types/react": "19.3.3"
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "global-jsdom": "31.0.0",
+    "jsdom": "31.0.1",
+    "next": "16.5.1"
   },
   "peerDependencies": {
     "@emotion/css": "*",
     "@emotion/react": "*",
-    "@emotion/styled": "*"
+    "@emotion/styled": "*",
+    "next": "16.5.1"
   }
 }

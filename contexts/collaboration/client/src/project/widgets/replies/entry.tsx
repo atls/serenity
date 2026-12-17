@@ -12,7 +12,6 @@ import { ProjectReply }             from './view.js'
 import { useReplies }               from './hook/hook.js'
 
 interface Props {
-  onOpenSpecialist: (id: string) => void
   loginUrl: string
   registrationUrl: string
   id: string
@@ -24,7 +23,6 @@ const Replies = ({
   id,
   status = '',
   ownerName = {},
-  onOpenSpecialist,
   loginUrl,
   registrationUrl,
   me,
@@ -50,7 +48,6 @@ const Replies = ({
       ownerName={ownerName}
       registrationUrl={registrationUrl}
       loginUrl={loginUrl}
-      onOpenSpecialist={onOpenSpecialist}
       onFilterReplies={onFilterReplies}
       {...data}
     />

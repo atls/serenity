@@ -16,19 +16,11 @@ const ProjectsDetailPage = ({
   const param = router.query.id
   const id = (Array.isArray(param) ? param[0] : param) ?? null
   const project = useDataProjects(id)
-  const onOpenSpecialist = (specialistId: string) => {
-    router.push({ pathname: '/specialists/[id]', query: { id: specialistId } }).catch(reportError)
-  }
 
   return (
     <>
       <Metadata label={project.name} />
-      <ProjectsDetail
-        navigation={navigation}
-        project={project}
-        id={id ?? ''}
-        onOpenSpecialist={onOpenSpecialist}
-      />
+      <ProjectsDetail navigation={navigation} project={project} id={id ?? ''} />
       <Track id={id} origin={hitsOrigin} />
     </>
   )

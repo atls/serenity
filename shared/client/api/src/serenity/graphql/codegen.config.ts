@@ -44,7 +44,7 @@ export function gatewayConfig(
     schema: join(root, `${gateway}-gateway/app/schema.gql`),
     documents: [
       ...documents,
-      `!${join(sourceRoot, '**/{__tests__,tests,generated}/**')}`,
+      `!${join(sourceRoot, '**/{tests,generated}/**')}`,
       `!${join(sourceRoot, '**/*.{spec,test}.{ts,tsx,graphql,gql}')}`,
     ],
     ignoreNoDocuments: gateway === 'private',

@@ -1,5 +1,5 @@
-import '@testing/fragment-dom'
-import '@testing/fragment-dom/hyperion'
+import 'global-jsdom/register'
+import '@serenity/ui/tests/hyperion'
 
 import assert                   from 'node:assert/strict'
 import { it }                   from 'node:test'
@@ -56,16 +56,12 @@ it('keeps the catalog public and hides the cached profile after logout', async (
     logoutUrl: '/logout',
     settingsUrl: '/settings',
   }
-  const menu = (user: string | null) => (
+  const menu = (user: string | null, projectsUrl?: string) => (
     <ApolloProvider client={client}>
       <SessionProvider value={user}>
-        <IntlProvider
-          locale='ru'
-          defaultLocale='ru'
-          messages={{ '@site/navigation-fragment.login': 'Вход' }}
-        >
+        <IntlProvider locale='ru' defaultLocale='ru' messages={{ 'navigation.login': 'Вход' }}>
           <ThemeProvider>
-            <Navigation {...props} chat='Чат' />
+            <Navigation {...props} projectsUrl={projectsUrl} chat='Чат' />
           </ThemeProvider>
         </IntlProvider>
       </SessionProvider>
@@ -89,6 +85,10 @@ it('keeps the catalog public and hides the cached profile after logout', async (
   assert.equal(view.queryByText('Мои отклики'), null)
   assert.deepEqual(requests, ['Me'])
 
+  assert.equal(view.container.querySelector('a[href=""]'), null)
+  const destination = 'https://cabinet.example.test/projects'
+  view.rerender(menu('member', destination))
+  assert.ok(view.container.querySelector(`a[href="${destination}"]`))
   view.rerender(menu(null))
   assert.ok(view.getByText('Вход'))
   assert.equal(view.queryByText('Алиса'), null)

@@ -3,6 +3,7 @@ import type { IntlShape }              from 'react-intl'
 
 import React                           from 'react'
 
+import { Link }                        from '@serenity/ui/routing'
 import { Search }                      from '@serenity/ui/search'
 import { Avatar }                      from '@ui/avatar'
 import { Button }                      from '@ui/button'
@@ -14,19 +15,12 @@ import { Box }                         from '@ui/layout'
 import { Column }                      from '@ui/layout'
 import { Layout }                      from '@ui/layout'
 import { Row }                         from '@ui/layout'
-import { NextLink as Link }            from '@ui/link'
 import { Text }                        from '@ui/text'
 
+import { displayName }                 from '../../../../name.js'
 import messages                        from '../../locales/results.js'
 
 type SearchResults = SearchSpecialistsQuery['search']['specialists']['rows']
-
-function displayName({ interaction, profile }: SearchResults[number]) {
-  if (interaction?.formOfWork === 'company' && interaction.name) return interaction.name
-
-  const { firstName, lastName } = profile.personalInformation
-  return `${firstName} ${lastName}`
-}
 
 export const Specialists = ({
   intl,

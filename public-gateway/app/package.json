@@ -13,7 +13,6 @@
     "@apollo/server": "5.5.4",
     "@as-integrations/express5": "1.1.2",
     "@atls/nestjs-dataloader": "0.1.0",
-    "@atls/nestjs-oathkeeper": "0.2.0",
     "@grpc/grpc-js": "1.5.3",
     "@grpc/proto-loader": "0.5.5",
     "@identity/kratos": "workspace:*",

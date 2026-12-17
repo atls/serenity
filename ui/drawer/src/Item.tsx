@@ -6,8 +6,6 @@ import styled                          from '@emotion/styled'
 import { withRouter }                  from 'next/router.js'
 import React                           from 'react'
 
-import { Link }                        from '@ui/link'
-
 interface ItemProps {
   href?: string
   children?: ReactNode
@@ -16,7 +14,7 @@ interface ItemProps {
   onClick?: () => void
 }
 
-const StyledItem = styled(Link)(
+const StyledItem = styled.a(
   ({ theme }) =>
     ({
       width: '100%',

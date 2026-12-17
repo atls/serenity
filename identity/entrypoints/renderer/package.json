@@ -9,7 +9,6 @@
     "start": "yarn renderer start"
   },
   "dependencies": {
-    "@atls/next-config-with-extract-intl-messages": "0.0.1",
     "@atls/next-config-with-pnp-workspaces": "0.0.1",
     "@atls/react-locale": "0.1.42",
     "@emotion/cache": "11.14.0",
@@ -20,7 +19,6 @@
     "@identity/client": "workspace:*",
     "@identity/kratos": "workspace:*",
     "@ory/elements-react": "1.5.0",
-    "@serenity/config": "workspace:*",
     "@serenity/error-reporting": "workspace:*",
     "@ui/theme": "workspace:*",
     "graphql": "16.14.2",

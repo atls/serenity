@@ -17,11 +17,9 @@ import ProjectsDetail           from '@site/projects-detail-fragment'
 
 export const ProjectsDetailPage = ({
   navigation,
-  onOpenSpecialist,
   project,
   id,
 }: {
-  onOpenSpecialist: (id: string) => void
   navigation: MenuProps
   project: ReturnType<typeof useDataProjects>
   id: string
@@ -55,7 +53,6 @@ export const ProjectsDetailPage = ({
           ownerName={project.owner?.profile?.personalInformation}
           loginUrl={navigation.loginUrl}
           registrationUrl={navigation.registrationUrl}
-          onOpenSpecialist={onOpenSpecialist}
         />
       </Condition>
     </Column>
