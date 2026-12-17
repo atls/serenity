@@ -56,7 +56,7 @@ it('uses only a verified session for personal GraphQL operations', async (t) => 
       })
       assert.deepEqual(reads, ['alice'])
       assert.deepEqual(writes, ['alice'])
-      assert.deepEqual(activities, ['alice'])
+      assert.deepEqual(activities, ['alice', 'alice', 'alice'])
     }
   )
   await t.test('chat participants can see the recipient but not read their account', async () => {

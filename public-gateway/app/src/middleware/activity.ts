@@ -12,15 +12,13 @@ import { firstValueFrom }      from 'rxjs'
 
 import { hits }                from '@protos/interfaces'
 
-const minute = 60_000
-const capacity = 10_000
-const maxPending = 64
+import { activityLimits }      from '../config.js'
 
 @Injectable()
 export class ActivityMiddleware implements NestMiddleware, OnModuleInit {
   private readonly logger = new Logger(ActivityMiddleware.name)
 
-  private readonly recent = new Map<string, number>()
+  private readonly limits = activityLimits(process.env)
 
   private pending = 0
 
@@ -37,28 +35,19 @@ export class ActivityMiddleware implements NestMiddleware, OnModuleInit {
     _res: unknown,
     next: () => void
   ) {
-    if (id && this.pending < maxPending && this.reserve(id, Date.now()))
+    if (id && this.pending < this.limits.concurrency)
       this.record(id).catch(() => {
         this.logger.warn('Could not track user activity')
       })
     next()
   }
 
-  private reserve(id: string, now: number) {
-    // Insertion order also orders expiry. Repeated reads do not extend the window.
-    for (const [key, until] of this.recent) {
-      if (until > now) break
-      this.recent.delete(key)
-    }
-    if (this.recent.has(id) || this.recent.size >= capacity) return false
-    this.recent.set(id, now + minute)
-    return true
-  }
-
   private async record(id: string) {
     this.pending += 1
     try {
-      await firstValueFrom(this.hitsService.trackActivity({ id }).pipe(timeout(2000)))
+      await firstValueFrom(
+        this.hitsService.trackActivity({ id }).pipe(timeout(this.limits.timeoutMs))
+      )
     } finally {
       this.pending -= 1
     }
