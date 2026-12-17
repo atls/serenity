@@ -208,6 +208,7 @@ services:
       - NODE_TLS_REJECT_UNAUTHORIZED=0
       - KRATOS_PUBLIC_URL=http://kratos:4433/
       - OATHKEEPER_PROXY_URL=http://oathkeeper:4455
+      - ORY_SDK_URL=${SERENITY_ACCOUNTS_URL:-http://localhost:3002/}
       - BASE_URL=${ACCOUNTS_BASE_URL:-http://localhost:3002}
       - SERENITY_SITE_URL=${SERENITY_SITE_URL:-http://localhost:3000/}
       - SERENITY_ACCOUNTS_URL=${SERENITY_ACCOUNTS_URL:-http://localhost:3002/}

@@ -1,8 +1,6 @@
-import { defineMessages } from 'react-intl'
-
 const scope = 'account.recovery'
 
-export default defineMessages({
+export default {
   title: {
     id: `${scope}.title`,
     defaultMessage: 'Восстановление доступа',
@@ -12,4 +10,4 @@ export default defineMessages({
     id: `${scope}.description`,
     defaultMessage: 'Мы собрали лучших мастеров в одном месте',
   },
-})
+} as const
