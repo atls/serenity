@@ -13,18 +13,37 @@ function frontend() {
   return new FrontendApi(new Configuration({ basePath: basePath.replace(/\/$/u, '') }))
 }
 
-export async function resolveSessionUser(cookie?: string): Promise<string | null> {
+export async function resolveSession(cookie?: string) {
   if (!cookie) return null
   const response = await frontend()
     .toSession({ cookie }, request)
     .catch(() => null)
   if (response?.status === 401) return null
-  const session: { active?: unknown; identity?: { id?: unknown } } | null = response?.data ?? null
+  const session: {
+    active?: unknown
+    identity?: {
+      id?: unknown
+      traits?: unknown
+      verifiable_addresses?: Array<{ value?: string; verified?: unknown }>
+    }
+  } | null = response?.data ?? null
   if (session?.active === false) return null
-  const id = session?.identity?.id
-  if (session?.active === true && typeof id === 'string' && id.length > 0 && id === id.trim())
-    return id
-  throw new Error('Session verification unavailable')
+  const identity = session?.identity
+  if (session?.active !== true || !identity) throw new Error('Session verification unavailable')
+  const { id, traits } = identity
+  if (typeof id !== 'string' || id.length === 0 || id !== id.trim())
+    throw new Error('Session verification unavailable')
+  const address =
+    traits && typeof traits === 'object' && 'email' in traits ? traits.email : undefined
+  const verified =
+    identity.verifiable_addresses?.some(
+      (item) => item.value === address && item.verified === true
+    ) ?? false
+  return { id, email: typeof address === 'string' ? { address, verified } : null }
+}
+
+export async function resolveSessionUser(cookie?: string) {
+  return (await resolveSession(cookie))?.id ?? null
 }
 
 export async function logoutDestination(cookie: string, accounts: string, site: string) {

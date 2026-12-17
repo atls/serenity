@@ -59,6 +59,45 @@ it('uses only a verified session for personal GraphQL operations', async (t) => 
       assert.deepEqual(activities, ['alice', 'alice', 'alice'])
     }
   )
+  await t.test('keeps an authenticated account without a profile or assigned role', async () => {
+    assert.deepEqual(
+      await request('{ me { id email { address verified } profile { type } } }', 'session=new'),
+      {
+        data: {
+          me: {
+            id: 'new',
+            email: { address: 'test@example.invalid', verified: true },
+            profile: null,
+          },
+        },
+      }
+    )
+  })
+  await t.test(
+    'does not expose the private fields of a profile through a public card',
+    async () => {
+      const response = await request(
+        '{ specialists { rows { id profile { type website address { formatted } contactInformation { phone { number } } } } } }'
+      )
+      assert.deepEqual(response, {
+        data: {
+          specialists: {
+            rows: [
+              {
+                id: 'bob',
+                profile: {
+                  type: 'customer',
+                  website: 'https://example.test',
+                  address: null,
+                  contactInformation: null,
+                },
+              },
+            ],
+          },
+        },
+      })
+    }
+  )
   await t.test('chat participants can see the recipient but not read their account', async () => {
     const session = 'session=valid'
     assert.deepEqual(

@@ -5,7 +5,6 @@ import { Injectable }       from '@nestjs/common'
 import { OnModuleInit }     from '@nestjs/common'
 import { Client }           from '@nestjs/microservices'
 import { firstValueFrom }   from 'rxjs'
-import { map }              from 'rxjs'
 import DataLoader           from 'dataloader'
 
 import { clientOptions }    from '@protos/identity'
@@ -14,7 +13,7 @@ import { identity }         from '@protos/interfaces'
 import { orderResultByKey } from './orderResultByKey.js'
 
 @Injectable()
-export class ProfileLoader implements NestDataLoader, OnModuleInit {
+export class UserLoader implements NestDataLoader, OnModuleInit {
   @Client(clientOptions)
   private readonly client: ClientGrpc
 
@@ -24,15 +23,26 @@ export class ProfileLoader implements NestDataLoader, OnModuleInit {
     this.identityService = this.client.getService<identity.IdentityService>('IdentityService')
   }
 
-  async getProfiles(id: Array<string>) {
-    return firstValueFrom(
-      this.identityService
-        .getUsers({ filters: { id } })
-        .pipe(map((data) => orderResultByKey(id, data.rows).map((row) => row?.profile)))
-    )
+  async getUsers(id: Array<string>) {
+    const { rows } = await firstValueFrom(this.identityService.getUsers({ filters: { id } }))
+    return orderResultByKey(id, rows).map((row) => {
+      if (!row) return undefined
+      const { profile } = row
+      return {
+        id: row.id,
+        profile: profile && {
+          type: profile.type,
+          personalInformation: profile.personalInformation,
+          photo: profile.photo,
+          website: profile.website,
+        },
+      }
+    })
   }
 
   generateDataLoader() {
-    return new DataLoader(async (ids: ReadonlyArray<string>) => this.getProfiles([...ids]))
+    return new DataLoader(async (ids: ReadonlyArray<string>) => this.getUsers([...ids]), {
+      maxBatchSize: 1000,
+    })
   }
 }

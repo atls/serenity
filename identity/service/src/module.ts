@@ -1,11 +1,20 @@
-import { Module }            from '@nestjs/common'
+import { Module }             from '@nestjs/common'
 
-import { ApplicationModule } from '@identity/application'
+import { ReadProfiles }       from '@identity/application'
+import { PersistenceModule }  from '@identity/persistence'
+import { ProfileDirectory }   from '@identity/persistence'
 
-import { UsersController }   from './controllers/users.js'
+import { ProfilesController } from './controllers/profiles.js'
 
 @Module({
-  imports: [ApplicationModule],
-  controllers: [UsersController],
+  imports: [PersistenceModule],
+  providers: [
+    {
+      provide: ReadProfiles,
+      inject: [ProfileDirectory],
+      useFactory: (directory: ProfileDirectory) => new ReadProfiles(directory),
+    },
+  ],
+  controllers: [ProfilesController],
 })
 export class ServiceModule {}

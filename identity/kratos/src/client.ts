@@ -1,22 +1,44 @@
 import type { Identity } from '@ory/kratos-client'
 
-import { Injectable }    from '@nestjs/common'
 import { Configuration } from '@ory/kratos-client'
 import { IdentityApi }   from '@ory/kratos-client'
 
-@Injectable()
-export class KratosClient {
-  private readonly adminClient
+import { legacyProfile } from './profile.js'
 
-  constructor() {
-    const adminUrl = process.env.KRATOS_ADMIN_URL
-    if (!adminUrl) throw new Error('Missing KRATOS_ADMIN_URL')
-    this.adminClient = new IdentityApi(new Configuration({ basePath: adminUrl }))
+const pageSize = 100
+
+function pages(endpoint: string) {
+  const client = new IdentityApi(new Configuration({ basePath: endpoint.replace(/\/$/u, '') }))
+  const seen = new Set<string>()
+  let pageToken: string | undefined
+  let done = false
+  const next = async (): Promise<IteratorResult<Array<Identity>>> => {
+    if (done) return { done: true, value: undefined }
+    const response = await client.listIdentities(
+      { pageSize, pageToken },
+      { timeout: 10000, maxRedirects: 0 }
+    )
+    const { link } = response.headers
+    const continuation =
+      typeof link === 'string' ? /<([^>]+)>;\s*rel="next"/u.exec(link)?.[1] : undefined
+    if (continuation) {
+      const token = new URL(continuation, endpoint).searchParams.get('page_token')
+      if (!token || seen.has(token)) throw new Error('Invalid Kratos page token')
+      seen.add(token)
+      pageToken = token
+    } else done = true
+    return { done: false, value: response.data }
   }
+  return { [Symbol.asyncIterator]: () => ({ next }) }
+}
 
-  async getProfiles(perPage?: number, page?: number): Promise<Array<Identity>> {
-    const profiles = await this.adminClient.listIdentities({ perPage, page })
-
-    return profiles.data
+export async function* legacyProfiles() {
+  const endpoint = process.env.KRATOS_ADMIN_URL
+  if (!endpoint) throw new Error('Missing KRATOS_ADMIN_URL')
+  for await (const batch of pages(endpoint)) {
+    for (const identity of batch) {
+      const row = legacyProfile(identity)
+      if (row) yield row
+    }
   }
 }

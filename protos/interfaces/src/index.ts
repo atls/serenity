@@ -501,6 +501,8 @@ export namespace identity {
       metadata?: grpc.Metadata
     ) => Observable<CreateProfileResponse>
 
+    getOwnProfile: (request: GetOwnProfileRequest, metadata?: grpc.Metadata) => Observable<User>
+
     /**
      * Calls getUsers.
      * @param request GetUsersRequest message or plain object
@@ -767,6 +769,10 @@ export namespace identity {
     result?: User | null
   }
 
+  export interface GetOwnProfileRequest {
+    identityId?: string | null
+  }
+
   /** Properties of a UsersFilter. */
   export interface UsersFilter {
     /** UsersFilter id */
@@ -775,6 +781,7 @@ export namespace identity {
 
   /** Properties of a GetUsersRequest. */
   export interface GetUsersRequest {
+    after?: string | null
     /** GetUsersRequest pager */
     pager?: common.Pager | null
 
@@ -787,6 +794,7 @@ export namespace identity {
 
   /** Properties of a GetUsersResponse. */
   export interface GetUsersResponse {
+    nextCursor?: string | null
     /** GetUsersResponse rows */
     rows?: Array<User> | null
 
