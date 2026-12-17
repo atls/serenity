@@ -1,8 +1,8 @@
 import type { AccountPageProps }   from '@identity/client/account/config'
 import type { GetServerSideProps } from 'next'
 
+import { origin }                  from '@identity/client/account/origin'
 import { resolveSessionUser }      from '@identity/kratos/session'
-import { origin }                  from '@serenity/config/origin'
 
 import { destination }             from './return-to.js'
 import { first }                   from './return-to.js'

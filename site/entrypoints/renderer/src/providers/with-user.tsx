@@ -14,13 +14,7 @@ type Props = {
 const SessionUserProvider = UserProvider as Provider<Props['user']>
 
 const currentUser = async ({ req }: AppContext['ctx']) => {
-  if (req) {
-    const user = await resolveSessionUser(req.headers.cookie)
-    if (user || process.env.NODE_ENV === 'production') return user
-    return 'sessionUserId' in req && typeof req.sessionUserId === 'string'
-      ? req.sessionUserId
-      : null
-  }
+  if (req) return resolveSessionUser(req.headers.cookie)
 
   if (typeof window === 'undefined') return null
   const value: unknown = Reflect.get(window, '__NEXT_DATA__').props.user

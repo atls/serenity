@@ -1,6 +1,6 @@
-import type { Environment } from '@serenity/config/origin'
+import type { Environment } from '@identity/client/account/origin'
 
-import { origin }           from '@serenity/config/origin'
+import { origin }           from '@identity/client/account/origin'
 
 export const resolveReturnTo = (
   requested: string | undefined,

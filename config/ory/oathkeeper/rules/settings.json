@@ -1,0 +1,25 @@
+[
+  {
+    "id": "settings",
+    "upstream": {
+      "url": "http://kratos:4433"
+    },
+    "match": {
+      "url": "http://<[^/]+>/self-service/settings",
+      "methods": ["POST"]
+    },
+    "authenticators": [
+      {
+        "handler": "cookie_session"
+      }
+    ],
+    "authorizer": {
+      "handler": "allow"
+    },
+    "mutators": [
+      {
+        "handler": "noop"
+      }
+    ]
+  }
+]

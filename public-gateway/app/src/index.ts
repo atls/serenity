@@ -4,7 +4,6 @@ import { ErrorReportingInterceptor } from '@serenity/error-reporting/nest'
 import { initializeServerReporting } from '@serenity/error-reporting/server'
 
 import { ApplicationModule }         from './module.js'
-import { configureGatewayCors }      from './gateway-cors.js'
 
 const bootstrap = async () => {
   initializeServerReporting('public-gateway')
@@ -12,7 +11,10 @@ const bootstrap = async () => {
   const app = await NestFactory.create(ApplicationModule)
   app.useGlobalInterceptors(new ErrorReportingInterceptor())
 
-  configureGatewayCors(app, process.env)
+  const origins = process.env.GATEWAY_CORS_ORIGINS?.split(',')
+    .map((value) => value.trim())
+    .filter(Boolean)
+  if (origins?.length) app.enableCors({ origin: origins, credentials: true })
 
   await app.listen(Number(process.env.PORT || 3000))
 

@@ -3,10 +3,10 @@ import { once }               from 'node:events'
 import { createServer }       from 'node:http'
 import { it }                 from 'node:test'
 
-import { endSession }         from '../../src/session.js'
+import { logoutDestination }  from '../../src/session.js'
 import { resolveSessionUser } from '../../src/session.js'
 
-it('separates guest, active and unavailable sessions and requires confirmed logout', async (t) => {
+it('separates guest, active and unavailable sessions and only redirects to a trusted Kratos logout flow', async (t) => {
   const previous = process.env.KRATOS_PUBLIC_URL
   const calls: Array<string> = []
   const server = createServer((req, res) => {
@@ -24,19 +24,24 @@ it('separates guest, active and unavailable sessions and requires confirmed logo
     if (path.pathname === '/sessions/whoami') {
       res.end(
         JSON.stringify(
-          cookie === 'session=broken' ? {} : { active: true, identity: { id: 'member' } }
+          cookie === 'session=broken'
+            ? {}
+            : { active: true, identity: { id: cookie === 'session=blank' ? '  ' : 'member' } }
         )
       )
       return
     }
     if (path.pathname === '/self-service/logout/browser') {
-      res.end(JSON.stringify({ logout_token: 'test' }))
-      return
-    }
-    if (path.pathname === '/self-service/logout' && path.searchParams.get('token') === 'test') {
-      if (cookie === 'session=valid')
-        res.setHeader('Set-Cookie', ['session=; Max-Age=0', 'other=; Max-Age=0'])
-      res.writeHead(204).end()
+      const origin =
+        cookie === 'session=foreign'
+          ? 'https://other.example.test'
+          : 'https://accounts.example.test'
+      res.end(
+        JSON.stringify({
+          logout_token: 'test',
+          logout_url: `${origin}/self-service/logout?token=test`,
+        })
+      )
       return
     }
     res.writeHead(404).end()
@@ -52,13 +57,20 @@ it('separates guest, active and unavailable sessions and requires confirmed logo
   assert.ok(address && typeof address !== 'string')
   process.env.KRATOS_PUBLIC_URL = `http://127.0.0.1:${address.port}/`
   assert.equal(await resolveSessionUser(), null)
-  assert.deepEqual(calls, [])
+  assert.equal(calls.length, 0)
   assert.equal(await resolveSessionUser('session=expired'), null)
   assert.equal(await resolveSessionUser('session=valid'), 'member')
   await assert.rejects(resolveSessionUser('session=unavailable'), /verification unavailable/)
   await assert.rejects(resolveSessionUser('session=broken'), /verification unavailable/)
-  assert.deepEqual(await endSession('session=expired'), [])
-  await assert.rejects(endSession('session=unavailable'))
-  await assert.rejects(endSession('session=unchanged'), /did not clear/)
-  assert.deepEqual(await endSession('session=valid'), ['session=; Max-Age=0', 'other=; Max-Age=0'])
+  await assert.rejects(resolveSessionUser('session=blank'), /verification unavailable/)
+  const logout = async (cookie: string) =>
+    logoutDestination(cookie, 'https://accounts.example.test', 'https://site.example.test')
+  assert.equal(await logout('session=expired'), 'https://site.example.test/')
+  await assert.rejects(logout('session=unavailable'))
+  await assert.rejects(logout('session=foreign'), /Invalid logout flow/)
+  assert.equal(
+    await logout('session=valid'),
+    'https://accounts.example.test/self-service/logout?token=test'
+  )
+  assert.ok(!calls.includes('/self-service/logout'))
 })

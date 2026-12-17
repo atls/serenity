@@ -1,7 +1,7 @@
 import type { GetServerSideProps } from 'next'
 
-import { endSession }              from '@identity/kratos/session'
-import { origin }                  from '@serenity/config/origin'
+import { origin }                  from '@identity/client/account/origin'
+import { logoutDestination }       from '@identity/kratos/session'
 
 export const getServerSideProps: GetServerSideProps = async ({ req, res }) => {
   res.setHeader('Cache-Control', 'private, no-store')
@@ -14,9 +14,10 @@ export const getServerSideProps: GetServerSideProps = async ({ req, res }) => {
   )
     return { notFound: true }
   try {
-    const cookies = req.headers.cookie ? await endSession(req.headers.cookie) : []
-    if (cookies.length) res.setHeader('Set-Cookie', cookies)
-    return { redirect: { destination: new URL('/', site).href, statusCode: 303 } }
+    const destination = req.headers.cookie
+      ? await logoutDestination(req.headers.cookie, accounts, site)
+      : new URL('/', site).href
+    return { redirect: { destination, statusCode: 303 } }
   } catch {
     res.statusCode = 503
     return { props: {} }

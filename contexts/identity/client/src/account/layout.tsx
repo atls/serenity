@@ -9,7 +9,6 @@ import { LogoIcon }             from '@ui/icons'
 import { Box }                  from '@ui/layout'
 import { Column }               from '@ui/layout'
 import { Layout }               from '@ui/layout'
-import { Link }                 from '@ui/link'
 import { Text }                 from '@ui/text'
 
 export function AccountLayout({ back, children }: { back?: string; children: ReactNode }) {
@@ -18,9 +17,9 @@ export function AccountLayout({ back, children }: { back?: string; children: Rea
       <Column>
         <Layout flexGrow={1} alignItems='center' px={[32, 44]} pt={12}>
           <Condition match={Boolean(back)}>
-            <Link href={back}>
+            <Box as='a' href={back}>
               <ForwardArrowLeftIcon width={18} height={18} />
-            </Link>
+            </Box>
           </Condition>
         </Layout>
         <Layout justifyContent='center'>

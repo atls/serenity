@@ -9,7 +9,8 @@
     "./account/login": "./src/account/pages/login/page.tsx",
     "./account/registration": "./src/account/pages/registration/page.tsx",
     "./account/recovery": "./src/account/pages/recovery/page.tsx",
-    "./account/settings": "./src/account/pages/settings/page.tsx"
+    "./account/settings": "./src/account/pages/settings/page.tsx",
+    "./account/origin": "./src/account/origin.ts"
   },
   "dependencies": {
     "@ory/elements-react": "1.5.0",
@@ -17,7 +18,6 @@
     "@ui/condition": "workspace:*",
     "@ui/icons": "workspace:*",
     "@ui/layout": "workspace:*",
-    "@ui/link": "workspace:*",
     "@ui/page-metadata": "workspace:*",
     "@ui/text": "workspace:*",
     "react": "19.3.1",

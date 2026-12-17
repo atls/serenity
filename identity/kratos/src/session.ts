@@ -15,27 +15,33 @@ function frontend() {
 
 export async function resolveSessionUser(cookie?: string): Promise<string | null> {
   if (!cookie) return null
-  try {
-    const { status, data } = await frontend().toSession({ cookie }, request)
-    if (status === 401 || data.active === false) return null
-    const id = data.identity?.id
-    if (data.active === true && typeof id === 'string' && id.trim()) return id
-  } catch {
-    // SDK exceptions can contain the request cookie. Never forward them to error reporting.
-  }
+  const response = await frontend()
+    .toSession({ cookie }, request)
+    .catch(() => null)
+  if (response?.status === 401) return null
+  const session: { active?: unknown; identity?: { id?: unknown } } | null = response?.data ?? null
+  if (session?.active === false) return null
+  const id = session?.identity?.id
+  if (session?.active === true && typeof id === 'string' && id.length > 0 && id === id.trim())
+    return id
   throw new Error('Session verification unavailable')
 }
 
-export async function endSession(cookie: string): Promise<Array<string>> {
-  const api = frontend()
-  const flow = await api.createBrowserLogoutFlow({ cookie }, request)
-  if (flow.status === 401) return []
-  if (!flow.data.logout_token) throw new Error('Logout token missing')
-  const result = await api.updateLogoutFlow(
-    { cookie, token: flow.data.logout_token },
-    { ...request, validateStatus: (status) => [200, 204, 302, 303, 401].includes(status) }
+export async function logoutDestination(cookie: string, accounts: string, site: string) {
+  const flow = await frontend().createBrowserLogoutFlow(
+    { cookie, returnTo: new URL('/', site).href },
+    request
   )
-  const cookies = result.headers['set-cookie'] ?? []
-  if (result.status !== 401 && !cookies.length) throw new Error('Logout did not clear the session')
-  return cookies
+  if (flow.status === 401) return new URL('/', site).href
+  const url = URL.parse(flow.data.logout_url)
+  if (
+    url?.origin !== accounts ||
+    url.username ||
+    url.password ||
+    url.pathname !== '/self-service/logout' ||
+    !flow.data.logout_token ||
+    url.searchParams.get('token') !== flow.data.logout_token
+  )
+    throw new Error('Invalid logout flow')
+  return url.href
 }
