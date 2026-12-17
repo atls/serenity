@@ -17,7 +17,7 @@ import { resolveServerGatewayUrl } from '@serenity/api/serenity/public/client'
 import { injectGlobalStyles }      from '@ui/theme'
 
 import { publicConfig }            from '../config.js'
-import { navigation }              from '../navigation/handlers.js'
+import { useNavigation }           from '../navigation/hook/hook.js'
 import { withAuth }                from '../providers/index.js'
 import { withEmotion }             from '../providers/index.js'
 import { withIntl }                from '../providers/index.js'
@@ -27,9 +27,10 @@ const Chat = dynamic(async () => (await import('@collaboration/client/discussion
   ssr: false,
 })
 
-interface ApolloProps extends ClientOptions, ReturnType<typeof publicConfig> {
-  apolloClient?: ApolloClient
-}
+type ApolloProps = ClientOptions &
+  ReturnType<typeof publicConfig> & {
+    apolloClient?: ApolloClient
+  }
 
 function SiteApp({ Component, pageProps }: AppProps) {
   return (
@@ -50,13 +51,15 @@ let browserToken: ApolloProps['token']
 function SerenityApp({
   apolloClient,
   apolloUrl,
+  credentials,
   apolloState,
   links,
   chatPollInterval,
   token,
   ...props
 }: ApolloProps & React.ComponentProps<typeof Page>) {
-  const apolloProps = { apolloUrl, apolloState, token }
+  const menu = useNavigation(links, props.router.asPath)
+  const apolloProps = { apolloUrl, apolloState, token, credentials }
   let client = apolloClient
   if (!client && typeof window !== 'undefined') {
     // Do not share cached account data across login or logout.
@@ -74,7 +77,7 @@ function SerenityApp({
         pageProps={{
           ...props.pageProps,
           hitsOrigin: links.hits,
-          navigation: { ...navigation(links), chat: <Chat pollInterval={chatPollInterval} /> },
+          navigation: { ...menu, chat: <Chat pollInterval={chatPollInterval} /> },
         }}
       />
     </ApolloProvider>
@@ -82,8 +85,11 @@ function SerenityApp({
 }
 
 function browserConfig(): ReturnType<typeof publicConfig> {
-  const { apolloUrl, links, chatPollInterval } = Reflect.get(window, '__NEXT_DATA__').props
-  return { apolloUrl, links, chatPollInterval }
+  const { apolloUrl, links, chatPollInterval, credentials } = Reflect.get(
+    window,
+    '__NEXT_DATA__'
+  ).props
+  return { apolloUrl, links, chatPollInterval, credentials }
 }
 
 SerenityApp.getInitialProps = async (context: AppContext) => {

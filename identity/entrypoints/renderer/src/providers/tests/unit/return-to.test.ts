@@ -12,7 +12,7 @@ it('preserves return paths on the configured Site and Accounts origins', () => {
     resolveReturnTo(`${site}projects?q=repair&sort=name`, site, accounts),
     `${site}projects?q=repair&sort=name`
   )
-  assert.equal(resolveReturnTo('/profile/settings', site, accounts), `${accounts}profile/settings`)
+  assert.equal(resolveReturnTo('/settings', site, accounts), `${accounts}settings`)
 })
 
 it('falls back to Site for unrelated origins, protocols and URL credentials', () => {
@@ -29,7 +29,7 @@ it('falls back to Site for unrelated origins, protocols and URL credentials', ()
 
 it('uses configured origins for login and signout, including when a return URL is rejected', () => {
   const env = { SERENITY_SITE_URL: site, SERENITY_ACCOUNTS_URL: accounts }
-  assert.equal(destination({ continue: '/profile/settings' }, env), `${accounts}profile/settings`)
+  assert.equal(destination({ return_to: '/settings' }, env), `${accounts}settings`)
   assert.equal(destination({ return_to: ['//other.example.test/', `${site}projects`] }, env), site)
   assert.throws(() => destination({}, {}), /SERENITY_SITE_URL/)
   assert.throws(

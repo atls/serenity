@@ -46,16 +46,7 @@ export const Item = withRouter(({ router, href, children, icon, onClick, ...prop
     {...props}
     href={href}
     aria-current={router.pathname === href ? 'page' : undefined}
-    onClick={
-      onClick ||
-      ((event: React.MouseEvent<HTMLAnchorElement>) => {
-        event.preventDefault()
-
-        if (href !== undefined) {
-          router.push(href).catch(reportError)
-        }
-      })
-    }
+    onClick={onClick}
   >
     {children}
     {icon && <StyledIcon>{icon}</StyledIcon>}

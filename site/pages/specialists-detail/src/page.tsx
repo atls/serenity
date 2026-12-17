@@ -17,7 +17,14 @@ const SpecialistsDetailPage = ({
 
   return (
     <>
-      <Metadata />
+      <Metadata
+        label={[
+          specialist.profile?.personalInformation?.firstName,
+          specialist.profile?.personalInformation?.lastName,
+        ]
+          .filter(Boolean)
+          .join(' ')}
+      />
       <SpecialistsDetail navigation={navigation} specialist={specialist} />
     </>
   )

@@ -1,94 +1,92 @@
 import { defineMessages } from 'react-intl'
 
-import metadata from '../package.json' with { type: 'json' }
-
 export default defineMessages({
   surfaceArea: {
-    id: `${metadata.name}.surface_area`,
+    id: `@fragments/wallpapering-worksheet.surface_area`,
     defaultMessage: 'Площадь поверхности?',
   },
   enterArea: {
-    id: `${metadata.name}.enter_area`,
+    id: `@fragments/wallpapering-worksheet.enter_area`,
     defaultMessage: 'Введите',
   },
   squareMeter: {
-    id: `${metadata.name}.square_meter`,
+    id: `@fragments/wallpapering-worksheet.square_meter`,
     defaultMessage: 'м2',
   },
   wallpaperType: {
-    id: `${metadata.name}.wallpaper_type`,
+    id: `@fragments/wallpapering-worksheet.wallpaper_type`,
     defaultMessage: 'Тип обоев?',
   },
   paper: {
-    id: `${metadata.name}.paper`,
+    id: `@fragments/wallpapering-worksheet.paper`,
     defaultMessage: 'Бумажные',
   },
   vinyl: {
-    id: `${metadata.name}.vinyl`,
+    id: `@fragments/wallpapering-worksheet.vinyl`,
     defaultMessage: 'Виниловые',
   },
   nonWoven: {
-    id: `${metadata.name}.non_woven`,
+    id: `@fragments/wallpapering-worksheet.non_woven`,
     defaultMessage: 'Флизелиновые',
   },
   liquid: {
-    id: `${metadata.name}.liquid`,
+    id: `@fragments/wallpapering-worksheet.liquid`,
     defaultMessage: 'Жидкие',
   },
   photowallPaper: {
-    id: `${metadata.name}.photowall_paper`,
+    id: `@fragments/wallpapering-worksheet.photowall_paper`,
     defaultMessage: 'Фотообои',
   },
   glassPaper: {
-    id: `${metadata.name}.glass_paper`,
+    id: `@fragments/wallpapering-worksheet.glass_paper`,
     defaultMessage: 'Стеклообои',
   },
   forPainting: {
-    id: `${metadata.name}.for_painting`,
+    id: `@fragments/wallpapering-worksheet.for_painting`,
     defaultMessage: 'Обои под покраску',
   },
   textile: {
-    id: `${metadata.name}.textile`,
+    id: `@fragments/wallpapering-worksheet.textile`,
     defaultMessage: 'Текстильные',
   },
   wallpaperTypeAnother: {
-    id: `${metadata.name}.wallpaper_type_another`,
+    id: `@fragments/wallpapering-worksheet.wallpaper_type_another`,
     defaultMessage: 'Другое',
   },
   preparingWalls: {
-    id: `${metadata.name}.preparing_walls`,
+    id: `@fragments/wallpapering-worksheet.preparing_walls`,
     defaultMessage: 'Подготовка стен к поклейке обоев:',
   },
   brickConcrete: {
-    id: `${metadata.name}.brick_concrete`,
+    id: `@fragments/wallpapering-worksheet.brick_concrete`,
     defaultMessage: 'Кирпичные/бетонные стены',
   },
   plastered: {
-    id: `${metadata.name}.plastered`,
+    id: `@fragments/wallpapering-worksheet.plastered`,
     defaultMessage: 'Оштукатуренные стены',
   },
   gypsum: {
-    id: `${metadata.name}.gypsum`,
+    id: `@fragments/wallpapering-worksheet.gypsum`,
     defaultMessage: 'ГКЛ стены',
   },
   preparingWallsAnother: {
-    id: `${metadata.name}.preparing_walls_another`,
+    id: `@fragments/wallpapering-worksheet.preparing_walls_another`,
     defaultMessage: 'Другое',
   },
   additionalWork: {
-    id: `${metadata.name}.additional_work`,
+    id: `@fragments/wallpapering-worksheet.additional_work`,
     defaultMessage: 'Дополнительные работы:',
   },
   dismantlingOldFinish: {
-    id: `${metadata.name}.dismantling_old_finish`,
+    id: `@fragments/wallpapering-worksheet.dismantling_old_finish`,
     defaultMessage: 'Демонтаж старой отделки',
   },
   align: {
-    id: `${metadata.name}.align`,
+    id: `@fragments/wallpapering-worksheet.align`,
     defaultMessage: 'Выровнять стены',
   },
   installSkirting: {
-    id: `${metadata.name}.install_skirting`,
+    id: `@fragments/wallpapering-worksheet.install_skirting`,
     defaultMessage: 'Монтаж потолочных/напольных плинтусов',
   },
 })

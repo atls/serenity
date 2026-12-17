@@ -22,7 +22,7 @@ export const ProjectsDetailPage = ({
   id,
 }: {
   onOpenSpecialist: (id: string) => void
-  navigation: MenuProps & { onRegistration: () => void }
+  navigation: MenuProps
   project: ReturnType<typeof useDataProjects>
   id: string
 }) => (
@@ -53,9 +53,9 @@ export const ProjectsDetailPage = ({
           key={id}
           id={id}
           ownerName={project.owner?.profile?.personalInformation}
+          loginUrl={navigation.loginUrl}
+          registrationUrl={navigation.registrationUrl}
           onOpenSpecialist={onOpenSpecialist}
-          onLogin={navigation.onLogin}
-          onRegistration={navigation.onRegistration}
         />
       </Condition>
     </Column>

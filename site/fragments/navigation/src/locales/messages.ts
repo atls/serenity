@@ -1,46 +1,44 @@
 import { defineMessages } from 'react-intl'
 
-import metadata from '../../package.json' with { type: 'json' }
-
 export default defineMessages({
   catalog: {
-    id: `${metadata.name}.catalog`,
+    id: `@site/navigation-fragment.catalog`,
     defaultMessage: 'Каталог услуг',
   },
   specialists: {
-    id: `${metadata.name}.specialists`,
+    id: `@site/navigation-fragment.specialists`,
     defaultMessage: 'Специалисты',
   },
   orders: {
-    id: `${metadata.name}.orders`,
+    id: `@site/navigation-fragment.orders`,
     defaultMessage: 'Заказы',
   },
   login: {
-    id: `${metadata.name}.login`,
+    id: `@site/navigation-fragment.login`,
     defaultMessage: 'Войти',
   },
   logout: {
-    id: `${metadata.name}.logout`,
+    id: `@site/navigation-fragment.logout`,
     defaultMessage: 'Выйти',
   },
   portfolio: {
-    id: `${metadata.name}.portfolio`,
+    id: `@site/navigation-fragment.portfolio`,
     defaultMessage: 'Портфолио',
   },
   settings: {
-    id: `${metadata.name}.settings`,
+    id: `@site/navigation-fragment.settings`,
     defaultMessage: 'Настройки',
   },
   myProjects: {
-    id: `${metadata.name}.my_projects`,
+    id: `@site/navigation-fragment.my_projects`,
     defaultMessage: 'Мои проекты',
   },
   newMyProjects: {
-    id: `${metadata.name}.new_my_projects`,
+    id: `@site/navigation-fragment.new_my_projects`,
     defaultMessage: 'Создать проект',
   },
   myReplies: {
-    id: `${metadata.name}.my_replies`,
+    id: `@site/navigation-fragment.my_replies`,
     defaultMessage: 'Мои отклики',
   },
 })

@@ -15,7 +15,7 @@ const Head = resolveHead(headModule)
 export function PageMetadata({ title, description }: { title: string; description: string }) {
   return (
     <Head>
-      <title>{`${title} | ${title}`}</title>
+      <title>{title}</title>
       <meta key='description' name='description' content={description} />
       <meta key='og:title' property='og:title' content={title} />
       <meta key='og:description' property='og:description' content={description} />

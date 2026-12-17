@@ -9,11 +9,15 @@ export { resolveServerGatewayUrl } from './gateway-link.js'
 
 export interface ClientOptions {
   apolloUrl: string
+  credentials?: RequestCredentials
   apolloState?: NormalizedCacheObject
   token?: string | null
 }
 
-export function createClient({ apolloUrl, apolloState, token }: ClientOptions, cookie?: string) {
+export function createClient(
+  { apolloUrl, apolloState, token, credentials }: ClientOptions,
+  cookie?: string
+) {
   const cache = new InMemoryCache({
     typePolicies: {
       User: {
@@ -27,9 +31,12 @@ export function createClient({ apolloUrl, apolloState, token }: ClientOptions, c
   return new ApolloClient({
     cache,
     ssrMode: typeof window === 'undefined',
-    link: createGatewayLink({
-      uri: apolloUrl,
-      headers: { ...(token ? { authorization: token } : {}), ...(cookie ? { cookie } : {}) },
-    }),
+    link: createGatewayLink(
+      {
+        uri: apolloUrl,
+        headers: { ...(token ? { authorization: token } : {}), ...(cookie ? { cookie } : {}) },
+      },
+      credentials
+    ),
   })
 }

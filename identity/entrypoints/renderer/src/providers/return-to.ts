@@ -1,6 +1,6 @@
-import type { Environment } from '@serenity/api/origin'
+import type { Environment } from '@serenity/config/origin'
 
-import { origin }           from '@serenity/api/origin'
+import { origin }           from '@serenity/config/origin'
 
 export const resolveReturnTo = (
   requested: string | undefined,
@@ -33,17 +33,8 @@ export const first = (value: Query[string]) => (Array.isArray(value) ? value[0] 
 
 export function destination(query: Query, env: Environment) {
   return resolveReturnTo(
-    first(query.return_to) || first(query.continue),
+    first(query.return_to),
     new URL('/', origin(env, 'SERENITY_SITE_URL')).href,
     origin(env, 'SERENITY_ACCOUNTS_URL')
   )
-}
-
-export async function completion() {
-  return {
-    props: {
-      step: 'complete',
-      siteUrl: new URL('/', origin(process.env, 'SERENITY_SITE_URL')).href,
-    },
-  }
 }

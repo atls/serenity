@@ -1,98 +1,96 @@
 import { defineMessages } from 'react-intl'
 
-import metadata from '../package.json' with { type: 'json' }
-
 export default defineMessages({
   needToWeld: {
-    id: `${metadata.name}.need_to_weld`,
+    id: `@fragments/welding-worksheet.need_to_weld`,
     defaultMessage: 'Что нужно сварить?',
   },
   metalConstructions: {
-    id: `${metadata.name}.metal_constructions`,
+    id: `@fragments/welding-worksheet.metal_constructions`,
     defaultMessage: 'Металлические конструкции',
   },
   gatesHingesDoors: {
-    id: `${metadata.name}.gates_hinges_doors`,
+    id: `@fragments/welding-worksheet.gates_hinges_doors`,
     defaultMessage: 'Ворота, петли, двери',
   },
   frameworksCanopies: {
-    id: `${metadata.name}.frameworks_canopies`,
+    id: `@fragments/welding-worksheet.frameworks_canopies`,
     defaultMessage: 'Каркасы, навесы',
   },
   fences: {
-    id: `${metadata.name}.fences`,
+    id: `@fragments/welding-worksheet.fences`,
     defaultMessage: 'Заборы',
   },
   heatingAndWaterPipes: {
-    id: `${metadata.name}.heating_and_water_pipes`,
+    id: `@fragments/welding-worksheet.heating_and_water_pipes`,
     defaultMessage: 'Трубы отопления и водоснабжения',
   },
   whereToWeld: {
-    id: `${metadata.name}.where_to_weld`,
+    id: `@fragments/welding-worksheet.where_to_weld`,
     defaultMessage: 'Где провести сварку?',
   },
   inside: {
-    id: `${metadata.name}.inside`,
+    id: `@fragments/welding-worksheet.inside`,
     defaultMessage: 'Внутри помещения',
   },
   outside: {
-    id: `${metadata.name}.outside`,
+    id: `@fragments/welding-worksheet.outside`,
     defaultMessage: 'Снаружи',
   },
   task: {
-    id: `${metadata.name}.task`,
+    id: `@fragments/welding-worksheet.task`,
     defaultMessage: 'Какая стоит задача?',
   },
   craft: {
-    id: `${metadata.name}.craft`,
+    id: `@fragments/welding-worksheet.craft`,
     defaultMessage: 'Изготовить новый предмет',
   },
   repair: {
-    id: `${metadata.name}.`,
+    id: `@fragments/welding-worksheet.`,
     defaultMessage: 'Отремонтировать существующий объект',
   },
   upgrade: {
-    id: `${metadata.name}.upgrade`,
+    id: `@fragments/welding-worksheet.upgrade`,
     defaultMessage: 'Улучшить существующий объект',
   },
   projectStage: {
-    id: `${metadata.name}.project_stage`,
+    id: `@fragments/welding-worksheet.project_stage`,
     defaultMessage: 'На каком этапе находится проект?',
   },
   planning: {
-    id: `${metadata.name}.planning`,
+    id: `@fragments/welding-worksheet.planning`,
     defaultMessage: 'Планирование',
   },
   budgeting: {
-    id: `${metadata.name}.budgeting`,
+    id: `@fragments/welding-worksheet.budgeting`,
     defaultMessage: 'Составление бюджета',
   },
   executorSearching: {
-    id: `${metadata.name}.executor_searching`,
+    id: `@fragments/welding-worksheet.executor_searching`,
     defaultMessage: 'Поиск исполнителя',
   },
   requireAdditionally: {
-    id: `${metadata.name}.require_additionally`,
+    id: `@fragments/welding-worksheet.require_additionally`,
     defaultMessage: 'Дополнительно потребуется:',
   },
   purchaseMaterials: {
-    id: `${metadata.name}.purchase_materials`,
+    id: `@fragments/welding-worksheet.purchase_materials`,
     defaultMessage: 'Закупка материалов',
   },
   unloadingAndLifting: {
-    id: `${metadata.name}.unloading_and_lifting`,
+    id: `@fragments/welding-worksheet.unloading_and_lifting`,
     defaultMessage: 'Разгрузка и подъем материалов',
   },
   dismantling: {
-    id: `${metadata.name}.dismantling`,
+    id: `@fragments/welding-worksheet.dismantling`,
     defaultMessage: 'Демонтаж',
   },
   garbageRemoval: {
-    id: `${metadata.name}.garbage_removal`,
+    id: `@fragments/welding-worksheet.garbage_removal`,
     defaultMessage: 'Вывоз мусора',
   },
   cleaning: {
-    id: `${metadata.name}.cleaning`,
+    id: `@fragments/welding-worksheet.cleaning`,
     defaultMessage: 'Уборка после ремонта',
   },
 })

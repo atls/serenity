@@ -3,7 +3,7 @@ import { defineMessages } from 'react-intl'
 export default defineMessages({
   title: {
     id: '@identity/registration-page.title',
-    defaultMessage: 'Serenity',
+    defaultMessage: 'Регистрация',
   },
 
   description: {

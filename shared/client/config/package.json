@@ -1,0 +1,9 @@
+{
+  "name": "@serenity/config",
+  "private": true,
+  "license": "BSD-3-Clause",
+  "type": "module",
+  "exports": {
+    "./origin": "./src/origin.ts"
+  }
+}

@@ -40,8 +40,8 @@ type ViewProps = Partial<ReturnType<typeof useReplies>> & {
   activeFilter?: string
   onFilterReplies?: (key: string) => void
   onOpenSpecialist?: (id: string) => void
-  onRegistration?: () => void
-  onLogin?: () => void
+  registrationUrl?: string
+  loginUrl?: string
 }
 
 export const ProjectReply = ({
@@ -60,8 +60,8 @@ export const ProjectReply = ({
   onChangeMessage,
   onChangeComment,
   onSaveMessage,
-  onRegistration,
-  onLogin,
+  registrationUrl,
+  loginUrl,
   onSaveComment,
   onChangeStatus,
   onChooseSpecialist,
@@ -494,13 +494,19 @@ export const ProjectReply = ({
                 <Layout>
                   <Box width='100%' flexDirection={['column', 'row']}>
                     <Layout>
-                      <Button borderRadius='large' color='chicago' fill onClick={onRegistration}>
+                      <Button
+                        borderRadius='large'
+                        color='chicago'
+                        fill
+                        as={Link}
+                        href={registrationUrl}
+                      >
                         {intl.formatMessage(messages.registrationButton)}
                       </Button>
                     </Layout>
                     <Layout flexBasis={16} />
                     <Layout>
-                      <Button borderRadius='large' fill onClick={onLogin}>
+                      <Button borderRadius='large' fill as={Link} href={loginUrl}>
                         <Layout px={14}>{intl.formatMessage(messages.loginButton)}</Layout>
                       </Button>
                     </Layout>

@@ -1,35 +1,33 @@
 import { defineMessage }  from 'react-intl'
 import { defineMessages } from 'react-intl'
 
-import metadata from '../package.json' with { type: 'json' }
-
 const labels = defineMessages({
   selected: {
-    id: `${metadata.name}.selected`,
+    id: `@fragments/project-short.selected`,
     defaultMessage: 'Исполнитель выбран',
   },
   notSelected: {
-    id: `${metadata.name}.not_selected`,
+    id: `@fragments/project-short.not_selected`,
     defaultMessage: 'Исполнитель не выбран',
   },
   notYouSelected: {
-    id: `${metadata.name}.not_you_selected`,
+    id: `@fragments/project-short.not_you_selected`,
     defaultMessage: 'Заказчик выбрал другого исполнителя',
   },
   draft: {
-    id: `${metadata.name}.draft`,
+    id: `@fragments/project-short.draft`,
     defaultMessage: 'Черновик',
   },
   published: {
-    id: `${metadata.name}.published`,
+    id: `@fragments/project-short.published`,
     defaultMessage: 'Открытый',
   },
   performed: {
-    id: `${metadata.name}.performed`,
+    id: `@fragments/project-short.performed`,
     defaultMessage: 'В работе',
   },
   completed: {
-    id: `${metadata.name}.completed`,
+    id: `@fragments/project-short.completed`,
     defaultMessage: 'Завершенный',
   },
 })
@@ -37,7 +35,7 @@ const labels = defineMessages({
 export default {
   ...labels,
   replyCount: defineMessage<{ сount: number }>({
-    id: `${metadata.name}.reply_count`,
+    id: `@fragments/project-short.reply_count`,
     defaultMessage: `{сount, plural,
       one { отклик}
       few { отклика}
@@ -46,7 +44,7 @@ export default {
     }`,
   }),
   views: defineMessage<{ сount: number }>({
-    id: `${metadata.name}.views`,
+    id: `@fragments/project-short.views`,
     defaultMessage: `{сount, plural,
       one { просмотр}
       few { просмотра}

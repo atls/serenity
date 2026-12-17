@@ -167,6 +167,8 @@ services:
       - SERENITY_SITE_URL=${SERENITY_SITE_URL:-https://serenity.local.atls.tech/}
       - SERENITY_ACCOUNTS_URL=${SERENITY_ACCOUNTS_URL:-https://accounts.serenity.local.atls.tech/}
       - SERENITY_CABINET_URL
+      - OATHKEEPER_API_URL=http://oathkeeper:4456
+      - OATHKEEPER_FORWARDED_HOST=${OATHKEEPER_FORWARDED_HOST:-serenity.atls.tech}
       - SERENITY_HITS_URL
       - KRATOS_PUBLIC_URL=http://kratos:4433/
       - CHAT_POLL_INTERVAL_MS
@@ -194,10 +196,13 @@ services:
     environment:
       - NODE_TLS_REJECT_UNAUTHORIZED=0
       - PUBLIC_GATEWAY_URL=${PUBLIC_GATEWAY_URL:-http://localhost:4000/}
+      - PUBLIC_GATEWAY_CREDENTIALS=include
       - INTERNAL_GATEWAY_URL=${INTERNAL_GATEWAY_URL:-http://public-gateway:3000/}
       - SERENITY_SITE_URL=${SERENITY_SITE_URL:-http://localhost:3000/}
       - SERENITY_ACCOUNTS_URL=${SERENITY_ACCOUNTS_URL:-http://localhost:3002/}
       - SERENITY_CABINET_URL
+      - OATHKEEPER_API_URL=http://oathkeeper:4456
+      - OATHKEEPER_FORWARDED_HOST=${OATHKEEPER_FORWARDED_HOST:-serenity.atls.tech}
       - SERENITY_HITS_URL
       - KRATOS_PUBLIC_URL=http://kratos:4433/
       - CHAT_POLL_INTERVAL_MS
@@ -311,8 +316,9 @@ services:
     environment:
       - NODE_OPTIONS=--require=/workspace/.pnp.cjs --loader=file:///workspace/.pnp.loader.mjs
       - KRATOS_PUBLIC_URL=http://kratos:4433/
-      - TRAEFIK_HTTP_PORT=${TRAEFIK_HTTP_PORT:-18880}
-      - TRAEFIK_HTTPS_PORT=${TRAEFIK_HTTPS_PORT:-18443}
+      - OATHKEEPER_API_URL=http://oathkeeper:4456
+      - OATHKEEPER_FORWARDED_HOST=${OATHKEEPER_FORWARDED_HOST:-serenity.aunited.dev}
+      - GATEWAY_CORS_ORIGINS=${GATEWAY_CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000,http://localhost:${TRAEFIK_HTTP_PORT:-18880},https://localhost:${TRAEFIK_HTTPS_PORT:-18443},http://site.localhost:${TRAEFIK_HTTP_PORT:-18880},https://site.localhost:${TRAEFIK_HTTPS_PORT:-18443},http://serenity.localhost:${TRAEFIK_HTTP_PORT:-18880},https://serenity.localhost:${TRAEFIK_HTTPS_PORT:-18443},http://admin.localhost:${TRAEFIK_HTTP_PORT:-18880},https://admin.localhost:${TRAEFIK_HTTPS_PORT:-18443},http://cabinet.localhost:${TRAEFIK_HTTP_PORT:-18880},https://cabinet.localhost:${TRAEFIK_HTTPS_PORT:-18443},http://serenity.local.atls.tech:${TRAEFIK_HTTP_PORT:-18880},https://serenity.local.atls.tech:${TRAEFIK_HTTPS_PORT:-18443},http://admin.serenity.local.atls.tech:${TRAEFIK_HTTP_PORT:-18880},https://admin.serenity.local.atls.tech:${TRAEFIK_HTTPS_PORT:-18443},http://cabinet.serenity.local.atls.tech:${TRAEFIK_HTTP_PORT:-18880},https://cabinet.serenity.local.atls.tech:${TRAEFIK_HTTPS_PORT:-18443}}
     depends_on:
       - oathkeeper
       - kratos

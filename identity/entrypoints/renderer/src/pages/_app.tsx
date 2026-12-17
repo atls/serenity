@@ -1,26 +1,17 @@
-import type { AppProps }        from 'next/app'
+import '@ory/elements-react/theme/styles.css'
 
-import { KratosClient }         from '@atls/next-identity-integration'
-import { KratosClientProvider } from '@atls/next-identity-integration'
-import React                    from 'react'
+import type { AppProps }      from 'next/app'
 
-import { ThemeProvider }        from '@ui/theme'
-import { injectGlobalStyles }   from '@ui/theme'
+import React                  from 'react'
 
-import { withEmotion }          from '../providers/index.js'
-import { withIntl }             from '../providers/index.js'
+import { ThemeProvider }      from '@ui/theme'
+import { injectGlobalStyles } from '@ui/theme'
 
-const clientContext = {
-  kratosClient: new KratosClient({ basePath: '/kratos' }),
-  returnToSettingsUrl: '/profile/settings',
-}
+import { withEmotion }        from '../providers/index.js'
+import { withIntl }           from '../providers/index.js'
 
 function AccountsApp({ Component, pageProps }: AppProps) {
-  return (
-    <KratosClientProvider value={clientContext}>
-      <Component {...pageProps} />
-    </KratosClientProvider>
-  )
+  return <Component {...pageProps} />
 }
 
 const StyledApp = withEmotion({ Provider: ThemeProvider, injectGlobalStyles })(AccountsApp)

@@ -1,14 +1,12 @@
 import { defineMessages } from 'react-intl'
 
-import metadata from '../../package.json' with { type: 'json' }
-
 export default defineMessages({
   title: {
-    id: `${metadata.name}.title`,
-    defaultMessage: 'Splato',
+    id: `@site/projects-detail-page.title`,
+    defaultMessage: 'Заказ',
   },
   description: {
-    id: `${metadata.name}.description`,
+    id: `@site/projects-detail-page.description`,
     defaultMessage: 'Мы собрали лучших мастеров в одном месте',
   },
 })

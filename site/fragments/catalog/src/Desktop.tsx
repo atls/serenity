@@ -54,14 +54,7 @@ const CategoryGrid = ({ data, linksPath }: Pick<CatalogViewProps, 'data' | 'link
           <Layout flexBasis={28} />
           {item.children?.map((links) => (
             <Layout key={links.id} pb={12}>
-              <Link
-                href={`${linksPath}${links.id}`}
-                fontWeight='semiBold'
-                lineHeight='medium'
-                color='stormdust'
-              >
-                {links.name}
-              </Link>
+              <Link href={`${linksPath}${links.id}`}>{links.name}</Link>
             </Layout>
           ))}
         </Column>

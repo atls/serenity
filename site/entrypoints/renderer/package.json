@@ -28,6 +28,7 @@
     "@nestjs/common": "12.7.2",
     "@nestjs/core": "12.7.2",
     "@serenity/api": "workspace:*",
+    "@serenity/config": "workspace:*",
     "@serenity/error-reporting": "workspace:*",
     "@site/catalog-fragment": "workspace:*",
     "@site/footer-fragment": "workspace:*",

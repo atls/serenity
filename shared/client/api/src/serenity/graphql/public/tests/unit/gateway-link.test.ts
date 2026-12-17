@@ -9,12 +9,8 @@ import { createGatewayLink }       from '../../gateway-link.js'
 import { resolveServerGatewayUrl } from '../../gateway-link.js'
 
 it('uses the internal gateway listener for relative public routes during SSR', () => {
-  assert.equal(resolveServerGatewayUrl('/graphql'), 'http://public-gateway:3000/')
-  assert.equal(resolveServerGatewayUrl('/api/graphql'), 'http://public-gateway:3000/')
-  assert.equal(
-    resolveServerGatewayUrl('//unrelated.example.test/graphql'),
-    'http://public-gateway:3000/'
-  )
+  for (const path of ['/graphql', '/api/graphql', '//unrelated.example.test/graphql'])
+    assert.throws(() => resolveServerGatewayUrl(path), /INTERNAL_GATEWAY_URL/)
   assert.equal(
     resolveServerGatewayUrl('/graphql', 'http://gateway:3000/graphql'),
     'http://gateway:3000/graphql'
@@ -27,7 +23,7 @@ it('uses the internal gateway listener for relative public routes during SSR', (
 
 const checkCredentials = async (
   uri: string,
-  environment: 'development' | 'production',
+  credentials: RequestCredentials | undefined,
   expected: RequestCredentials
 ) => {
   const requests: Array<RequestCredentials | undefined> = []
@@ -41,7 +37,7 @@ const checkCredentials = async (
           return Response.json({ data: { me: { id: 'fixture' } } })
         },
       },
-      environment
+      credentials
     ),
   })
   try {
@@ -61,10 +57,10 @@ const checkCredentials = async (
 }
 
 it('includes the browser session on production requests to a separate gateway origin', async () => {
-  await checkCredentials('https://gateway.serenity.example.test/graphql', 'production', 'include')
+  await checkCredentials('https://gateway.serenity.example.test/graphql', 'include', 'include')
 })
 
 it('sends credentials to the local Compose gateway but not unrelated development hosts', async () => {
-  await checkCredentials('http://localhost:4000/', 'development', 'include')
-  await checkCredentials('http://unrelated.example.test/', 'development', 'same-origin')
+  await checkCredentials('http://localhost:4000/', 'include', 'include')
+  await checkCredentials('http://unrelated.example.test/', undefined, 'same-origin')
 })

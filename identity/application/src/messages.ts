@@ -1,38 +1,34 @@
-import manifest from '../package.json' with { type: 'json' }
-
-const { name } = manifest
-
 export default {
   notFound: {
-    id: `${name}.not_found`,
+    id: `@identity/application.not_found`,
     defaultMessage: 'Email не найден',
   },
   invalidPassword: {
-    id: `${name}.invalid_password`,
+    id: `@identity/application.invalid_password`,
     defaultMessage: 'Неверный пароль',
   },
   minLength: {
-    id: `${name}.min_length`,
+    id: `@identity/application.min_length`,
     defaultMessage: 'Минимально $constraint1 символа',
   },
   invalidEmail: {
-    id: `${name}.invalid_email`,
+    id: `@identity/application.invalid_email`,
     defaultMessage: 'Невалидный Email',
   },
   emailAlreadyExists: {
-    id: `${name}.email_already_exists`,
+    id: `@identity/application.email_already_exists`,
     defaultMessage: 'Email уже существует',
   },
   emailNotExists: {
-    id: `${name}.email_not_exists`,
+    id: `@identity/application.email_not_exists`,
     defaultMessage: 'Email не найден',
   },
   doNotMatch: {
-    id: `${name}.do_not_match`,
+    id: `@identity/application.do_not_match`,
     defaultMessage: 'Пароли не совпадают',
   },
   invalidPhone: {
-    id: `${name}.invalid_phone`,
+    id: `@identity/application.invalid_phone`,
     defaultMessage: 'Невалидный номер',
   },
 }

@@ -13,8 +13,8 @@ import { useReplies }               from './hook/hook.js'
 
 interface Props {
   onOpenSpecialist: (id: string) => void
-  onLogin: () => void
-  onRegistration: () => void
+  loginUrl: string
+  registrationUrl: string
   id: string
   status?: string
   ownerName?: { firstName?: string; lastName?: string }
@@ -25,8 +25,8 @@ const Replies = ({
   status = '',
   ownerName = {},
   onOpenSpecialist,
-  onLogin,
-  onRegistration,
+  loginUrl,
+  registrationUrl,
   me,
 }: Props & { me?: ProjectRepliesQuery['me'] }) => {
   const intl = useIntl()
@@ -48,8 +48,8 @@ const Replies = ({
       status={status}
       replies={filteredReplies}
       ownerName={ownerName}
-      onRegistration={onRegistration}
-      onLogin={onLogin}
+      registrationUrl={registrationUrl}
+      loginUrl={loginUrl}
       onOpenSpecialist={onOpenSpecialist}
       onFilterReplies={onFilterReplies}
       {...data}

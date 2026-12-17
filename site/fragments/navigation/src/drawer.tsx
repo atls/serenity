@@ -16,6 +16,7 @@ import { Column }                         from '@ui/layout'
 import { Layout }                         from '@ui/layout'
 import { NextLink as Link }               from '@ui/link'
 
+import { Logout }                         from './logout.js'
 import messages                           from './locales/messages.js'
 
 const WithUser = BaseWithUser as ComponentType<PropsWithChildren>
@@ -48,38 +49,36 @@ export const Drawer = ({ intl, type, visible, onClose, onOpenCatalog, menu }: Pr
         <Item href='/projects'>{intl.formatMessage(messages.orders)}</Item>
       </Layout>
       <WithUser>
-        <Condition match={type === 'specialist' && Boolean(menu.onOpenMyReplies)}>
+        <Condition match={type === 'specialist' && Boolean(menu.repliesUrl)}>
           <Layout>
-            <Item onClick={menu.onOpenMyReplies}>{intl.formatMessage(messages.myReplies)}</Item>
+            <Item href={menu.repliesUrl}>{intl.formatMessage(messages.myReplies)}</Item>
           </Layout>
         </Condition>
-        <Condition match={type === 'specialist' && Boolean(menu.onOpenPortfolio)}>
+        <Condition match={type === 'specialist' && Boolean(menu.portfolioUrl)}>
           <Layout>
-            <Item onClick={menu.onOpenPortfolio}>{intl.formatMessage(messages.portfolio)}</Item>
+            <Item href={menu.portfolioUrl}>{intl.formatMessage(messages.portfolio)}</Item>
           </Layout>
         </Condition>
-        <Condition match={type === 'customer' && Boolean(menu.onOpenMyProjects)}>
+        <Condition match={type === 'customer' && Boolean(menu.projectsUrl)}>
           <Layout>
-            <Item onClick={menu.onOpenMyProjects}>{intl.formatMessage(messages.myProjects)}</Item>
+            <Item href={menu.projectsUrl}>{intl.formatMessage(messages.myProjects)}</Item>
           </Layout>
         </Condition>
-        <Condition match={type === 'customer' && Boolean(menu.onOpenNewMyProjects)}>
+        <Condition match={type === 'customer' && Boolean(menu.newProjectUrl)}>
           <Layout>
-            <Item onClick={menu.onOpenNewMyProjects}>
-              {intl.formatMessage(messages.newMyProjects)}
-            </Item>
+            <Item href={menu.newProjectUrl}>{intl.formatMessage(messages.newMyProjects)}</Item>
           </Layout>
         </Condition>
         <Layout>
-          <Item onClick={menu.onOpenSettings}>{intl.formatMessage(messages.settings)}</Item>
+          <Item href={menu.settingsUrl}>{intl.formatMessage(messages.settings)}</Item>
         </Layout>
       </WithUser>
       <Layout>
         <WithUser>
-          <Item onClick={menu.onLogout}>{intl.formatMessage(messages.logout)}</Item>
+          <Logout action={menu.logoutUrl}>{intl.formatMessage(messages.logout)}</Logout>
         </WithUser>
         <WithoutUser>
-          <Item onClick={menu.onLogin}>{intl.formatMessage(messages.login)}</Item>
+          <Item href={menu.loginUrl}>{intl.formatMessage(messages.login)}</Item>
         </WithoutUser>
       </Layout>
     </Column>

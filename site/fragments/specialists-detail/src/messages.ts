@@ -1,90 +1,88 @@
 import { defineMessages } from 'react-intl'
 
-import metadata from '../package.json' with { type: 'json' }
-
 export default defineMessages({
   pro: {
-    id: `${metadata.name}.pro`,
+    id: `@site/specialists-detail-fragment.pro`,
     defaultMessage: 'PRO',
   },
   specializes: {
-    id: `${metadata.name}.specializes`,
+    id: `@site/specialists-detail-fragment.specializes`,
     defaultMessage: 'Специализируется: ',
   },
   and: {
-    id: `${metadata.name}.and`,
+    id: `@site/specialists-detail-fragment.and`,
     defaultMessage: 'и',
   },
   rating: {
-    id: `${metadata.name}.rating`,
+    id: `@site/specialists-detail-fragment.rating`,
     defaultMessage: 'Рейтинг',
   },
   reviewCount: {
-    id: `${metadata.name}.review_count`,
+    id: `@site/specialists-detail-fragment.review_count`,
     defaultMessage: 'Отзывов',
   },
   completedProjects: {
-    id: `${metadata.name}.completed_projects`,
+    id: `@site/specialists-detail-fragment.completed_projects`,
     defaultMessage: 'Выполнено проектов',
   },
   employees: {
-    id: `${metadata.name}.employees`,
+    id: `@site/specialists-detail-fragment.employees`,
     defaultMessage: 'Сотрудников',
   },
   subscribe: {
-    id: `${metadata.name}.subscribe`,
+    id: `@site/specialists-detail-fragment.subscribe`,
     defaultMessage: 'Подписаться',
   },
   contact: {
-    id: `${metadata.name}.contact`,
+    id: `@site/specialists-detail-fragment.contact`,
     defaultMessage: 'Связаться',
   },
   contacts: {
-    id: `${metadata.name}.contacts`,
+    id: `@site/specialists-detail-fragment.contacts`,
     defaultMessage: 'Контакты',
   },
   phone: {
-    id: `${metadata.name}.phone`,
+    id: `@site/specialists-detail-fragment.phone`,
     defaultMessage: 'Телефон:',
   },
   website: {
-    id: `${metadata.name}.website`,
+    id: `@site/specialists-detail-fragment.website`,
     defaultMessage: 'Сайт:',
   },
   address: {
-    id: `${metadata.name}.address`,
+    id: `@site/specialists-detail-fragment.address`,
     defaultMessage: 'Адрес:',
   },
   geography: {
-    id: `${metadata.name}.geography`,
+    id: `@site/specialists-detail-fragment.geography`,
     defaultMessage: 'География работ',
   },
   additional: {
-    id: `${metadata.name}.additional`,
+    id: `@site/specialists-detail-fragment.additional`,
     defaultMessage: 'Смежные специализации',
   },
   shortInfo: {
-    id: `${metadata.name}.short_info`,
+    id: `@site/specialists-detail-fragment.short_info`,
     defaultMessage: 'Краткая информация',
   },
   readMore: {
-    id: `${metadata.name}.read_more`,
+    id: `@site/specialists-detail-fragment.read_more`,
     defaultMessage: 'Читать полностью',
   },
   hide: {
-    id: `${metadata.name}.hide`,
+    id: `@site/specialists-detail-fragment.hide`,
     defaultMessage: 'Скрыть',
   },
   portfolio: {
-    id: `${metadata.name}.portfolio`,
+    id: `@site/specialists-detail-fragment.portfolio`,
     defaultMessage: 'Портфолио',
   },
   allWorks: {
-    id: `${metadata.name}.all_works`,
+    id: `@site/specialists-detail-fragment.all_works`,
     defaultMessage: 'Все работы',
   },
   reviews: {
-    id: `${metadata.name}.reviews`,
+    id: `@site/specialists-detail-fragment.reviews`,
     defaultMessage: 'Отзывы',
   },
 })

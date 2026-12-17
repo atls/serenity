@@ -52,8 +52,8 @@ it('requests replies for the open project only after sign-in', async (t) => {
   t.after(() => {
     client.stop()
   })
-  const login = t.mock.fn()
-  const register = t.mock.fn()
+  const login = 'https://accounts.example.test/login'
+  const register = 'https://accounts.example.test/registration'
   const page = (user: string | null) => (
     <ApolloProvider client={client}>
       <SessionProvider value={user}>
@@ -61,8 +61,8 @@ it('requests replies for the open project only after sign-in', async (t) => {
           <ThemeProvider>
             <ProjectReplies
               id='project-1'
-              onLogin={login}
-              onRegistration={register}
+              loginUrl={login}
+              registrationUrl={register}
               onOpenSpecialist={t.mock.fn()}
             />
           </ThemeProvider>
@@ -72,10 +72,11 @@ it('requests replies for the open project only after sign-in', async (t) => {
   )
   const view = render(page(null))
   t.after(view.unmount)
-  fireEvent.click(view.getByRole('button', { name: 'Зарегистрировать аккаунт' }))
-  assert.equal(register.mock.callCount(), 1)
-  fireEvent.click(view.getByRole('button', { name: 'Войти' }))
-  assert.equal(login.mock.callCount(), 1)
+  assert.equal(
+    view.getByRole('link', { name: 'Зарегистрировать аккаунт' }).getAttribute('href'),
+    register
+  )
+  assert.equal(view.getByRole('link', { name: 'Войти' }).getAttribute('href'), login)
   assert.deepEqual(requests, [])
   view.rerender(page('test-user'))
   assert.ok(await view.findByRole('button', { name: 'Откликнуться' }))
@@ -85,7 +86,7 @@ it('requests replies for the open project only after sign-in', async (t) => {
 const TestComponent = () => {
   const intl = useIntl()
 
-  return <ProjectReply intl={intl} />
+  return <ProjectReply intl={intl} registrationUrl='/registration' loginUrl='/login' />
 }
 
 it('renders the Project reply', async (t) => {

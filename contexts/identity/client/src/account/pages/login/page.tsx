@@ -1,18 +1,25 @@
-import { LoginFlow }     from '@atls/next-identity-integration/page-router'
-import React             from 'react'
+import type { AccountPageProps } from '@identity/client/account/config'
 
-import { AccountLayout } from '../../layout.js'
-import { Metadata }      from './metadata.js'
-import Form              from './fragments/form/fragment.js'
+import { Login }                 from '@ory/elements-react/theme'
+import { useLoginFlow }          from '@ory/nextjs/pages'
+import { useIntl }               from 'react-intl'
+import React                     from 'react'
 
-export default function LoginPage({ back }: { back: string }) {
+import { AccountLayout }         from '@identity/client/account/layout'
+import { accountConfig }         from '@identity/client/account/config'
+
+import { Metadata }              from './metadata.js'
+
+export default function LoginPage({ origin, site, name, back }: AccountPageProps) {
+  const flow = useLoginFlow()
+  const { locale } = useIntl()
+  const config = accountConfig(origin, site, name, locale)
+  if (!flow) return <Metadata />
   return (
     <>
       <Metadata />
       <AccountLayout back={back}>
-        <LoginFlow>
-          <Form />
-        </LoginFlow>
+        <Login flow={flow} config={config} />
       </AccountLayout>
     </>
   )

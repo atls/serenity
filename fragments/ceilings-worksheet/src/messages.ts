@@ -1,190 +1,188 @@
 import { defineMessages } from 'react-intl'
 
-import metadata from '../package.json' with { type: 'json' }
-
 export default defineMessages({
   ceilingType: {
-    id: `${metadata.name}.ceiling_type`,
+    id: `@fragments/ceilings-worksheet.ceiling_type`,
     defaultMessage: 'Тип потолка?',
   },
   ceilingTypePlaceholder: {
-    id: `${metadata.name}.ceiling_type_placeholder`,
+    id: `@fragments/ceilings-worksheet.ceiling_type_placeholder`,
     defaultMessage: 'Выберите',
   },
   stretch: {
-    id: `${metadata.name}.stretch`,
+    id: `@fragments/ceilings-worksheet.stretch`,
     defaultMessage: 'Натяжной потолок',
   },
   stretchFabric: {
-    id: `${metadata.name}.stretch_fabric`,
+    id: `@fragments/ceilings-worksheet.stretch_fabric`,
     defaultMessage: 'Тканевые',
   },
   stretchCoatingPVC: {
-    id: `${metadata.name}.stretch_coating_PVC`,
+    id: `@fragments/ceilings-worksheet.stretch_coating_PVC`,
     defaultMessage: 'ПВХ покрытие',
   },
   size: {
-    id: `${metadata.name}.size`,
+    id: `@fragments/ceilings-worksheet.size`,
     defaultMessage: 'Размер потолка?',
   },
   length: {
-    id: `${metadata.name}.length`,
+    id: `@fragments/ceilings-worksheet.length`,
     defaultMessage: 'Длина',
   },
   width: {
-    id: `${metadata.name}.width`,
+    id: `@fragments/ceilings-worksheet.width`,
     defaultMessage: 'Ширина',
   },
   sizeMeter: {
-    id: `${metadata.name}.size_meter`,
+    id: `@fragments/ceilings-worksheet.size_meter`,
     defaultMessage: 'м',
   },
   mounting: {
-    id: `${metadata.name}.mounting`,
+    id: `@fragments/ceilings-worksheet.mounting`,
     defaultMessage: 'Монтаж потолка?',
   },
   heatingAndOtherPipes: {
-    id: `${metadata.name}.heating_and_other_pipes`,
+    id: `@fragments/ceilings-worksheet.heating_and_other_pipes`,
     defaultMessage: 'Есть стояки отопления и другие трубы',
   },
   installCornices: {
-    id: `${metadata.name}.install_cornices`,
+    id: `@fragments/ceilings-worksheet.install_cornices`,
     defaultMessage: 'Необходима установка потолочных карнизов',
   },
   builtinWardrobe: {
-    id: `${metadata.name}.builtin_wardrobe`,
+    id: `@fragments/ceilings-worksheet.builtin_wardrobe`,
     defaultMessage: 'Имеется встроенный шкаф-купе под потолок',
   },
   complexCeiling: {
-    id: `${metadata.name}.complex_ceiling`,
+    id: `@fragments/ceilings-worksheet.complex_ceiling`,
     defaultMessage: 'Потолок сложной формы',
   },
   more3Meters: {
-    id: `${metadata.name}.more_3_meters`,
+    id: `@fragments/ceilings-worksheet.more_3_meters`,
     defaultMessage: 'Высота потолка больше 3 метров',
   },
   installEngineeringSystems: {
-    id: `${metadata.name}.install_engineering_systems`,
+    id: `@fragments/ceilings-worksheet.install_engineering_systems`,
     defaultMessage: 'Монтаж инженерных систем?',
   },
   electricalWiring: {
-    id: `${metadata.name}.electrical_wiring`,
+    id: `@fragments/ceilings-worksheet.electrical_wiring`,
     defaultMessage: 'Монтаж электропроводки',
   },
   spotlights: {
-    id: `${metadata.name}.spotlights`,
+    id: `@fragments/ceilings-worksheet.spotlights`,
     defaultMessage: 'Установка точечных светильников',
   },
   pendantChandelier: {
-    id: `${metadata.name}.pendant_chandelier`,
+    id: `@fragments/ceilings-worksheet.pendant_chandelier`,
     defaultMessage: 'Установка подвесной люстры',
   },
   ceilingChandelier: {
-    id: `${metadata.name}.ceiling_chandelier`,
+    id: `@fragments/ceilings-worksheet.ceiling_chandelier`,
     defaultMessage: 'Установка потолочной люстры',
   },
   ventilationGrilles: {
-    id: `${metadata.name}.ventilation_grilles`,
+    id: `@fragments/ceilings-worksheet.ventilation_grilles`,
     defaultMessage: 'Установка вентиляционных решеток',
   },
   alarmSensors: {
-    id: `${metadata.name}.alarm_sensors`,
+    id: `@fragments/ceilings-worksheet.alarm_sensors`,
     defaultMessage: 'Установка датчиков сигнализации',
   },
   installationRoom: {
-    id: `${metadata.name}.installation_room`,
+    id: `@fragments/ceilings-worksheet.installation_room`,
     defaultMessage: 'В каком помещении требуется установка?',
   },
   bathroom: {
-    id: `${metadata.name}.bathroom`,
+    id: `@fragments/ceilings-worksheet.bathroom`,
     defaultMessage: 'Ванная',
   },
   garage: {
-    id: `${metadata.name}.garage`,
+    id: `@fragments/ceilings-worksheet.garage`,
     defaultMessage: 'Гараж',
   },
   livingRoom: {
-    id: `${metadata.name}.living_room`,
+    id: `@fragments/ceilings-worksheet.living_room`,
     defaultMessage: 'Гостиная',
   },
   cabinet: {
-    id: `${metadata.name}.cabinet`,
+    id: `@fragments/ceilings-worksheet.cabinet`,
     defaultMessage: 'Кабинет',
   },
   kitchen: {
-    id: `${metadata.name}.kitchen`,
+    id: `@fragments/ceilings-worksheet.kitchen`,
     defaultMessage: 'Кухня',
   },
   basement: {
-    id: `${metadata.name}.basement`,
+    id: `@fragments/ceilings-worksheet.basement`,
     defaultMessage: 'Подвал',
   },
   laundry: {
-    id: `${metadata.name}.laundry`,
+    id: `@fragments/ceilings-worksheet.laundry`,
     defaultMessage: 'Прачечная',
   },
   hallway: {
-    id: `${metadata.name}.hallway`,
+    id: `@fragments/ceilings-worksheet.hallway`,
     defaultMessage: 'Прихожая',
   },
   bedroom: {
-    id: `${metadata.name}.bedroom`,
+    id: `@fragments/ceilings-worksheet.bedroom`,
     defaultMessage: 'Спальня',
   },
   diningRoom: {
-    id: `${metadata.name}.dining_room`,
+    id: `@fragments/ceilings-worksheet.dining_room`,
     defaultMessage: 'Столовая',
   },
   terrace: {
-    id: `${metadata.name}.terrace`,
+    id: `@fragments/ceilings-worksheet.terrace`,
     defaultMessage: 'Терраса',
   },
   restroom: {
-    id: `${metadata.name}.restroom`,
+    id: `@fragments/ceilings-worksheet.restroom`,
     defaultMessage: 'Туалет',
   },
   installationRoomAnother: {
-    id: `${metadata.name}.installation_room_another`,
+    id: `@fragments/ceilings-worksheet.installation_room_another`,
     defaultMessage: 'Другое',
   },
   projectStage: {
-    id: `${metadata.name}.project_stage`,
+    id: `@fragments/ceilings-worksheet.project_stage`,
     defaultMessage: 'На каком этапе находится проект?',
   },
   planning: {
-    id: `${metadata.name}.planning`,
+    id: `@fragments/ceilings-worksheet.planning`,
     defaultMessage: 'Планирование',
   },
   budgeting: {
-    id: `${metadata.name}.budgeting`,
+    id: `@fragments/ceilings-worksheet.budgeting`,
     defaultMessage: 'Составление бюджета',
   },
   executorSearching: {
-    id: `${metadata.name}.executor_searching`,
+    id: `@fragments/ceilings-worksheet.executor_searching`,
     defaultMessage: 'Поиск исполнителя',
   },
   requireAdditionally: {
-    id: `${metadata.name}.require_additionally`,
+    id: `@fragments/ceilings-worksheet.require_additionally`,
     defaultMessage: 'Дополнительно потребуется:',
   },
   purchaseMaterials: {
-    id: `${metadata.name}.purchase_materials`,
+    id: `@fragments/ceilings-worksheet.purchase_materials`,
     defaultMessage: 'Закупка материалов',
   },
   unloadingAndLifting: {
-    id: `${metadata.name}.unloading_and_lifting`,
+    id: `@fragments/ceilings-worksheet.unloading_and_lifting`,
     defaultMessage: 'Разгрузка и подъем материалов',
   },
   dismantling: {
-    id: `${metadata.name}.dismantling`,
+    id: `@fragments/ceilings-worksheet.dismantling`,
     defaultMessage: 'Демонтаж',
   },
   garbageRemoval: {
-    id: `${metadata.name}.garbage_removal`,
+    id: `@fragments/ceilings-worksheet.garbage_removal`,
     defaultMessage: 'Вывоз мусора',
   },
   cleaning: {
-    id: `${metadata.name}.cleaning`,
+    id: `@fragments/ceilings-worksheet.cleaning`,
     defaultMessage: 'Уборка после ремонта',
   },
 })

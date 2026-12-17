@@ -1,4 +1,5 @@
 import '@testing/fragment-dom'
+import '@testing/fragment-dom/hyperion'
 
 import assert                   from 'node:assert/strict'
 import { it }                   from 'node:test'
@@ -16,7 +17,7 @@ import React                    from 'react'
 
 import { ThemeProvider }        from '@ui/theme'
 
-import Navigation               from '../../index.js'
+const { default: Navigation } = await import('../../index.js')
 
 const SessionProvider = UserContext.Provider as React.Provider<string | null>
 
@@ -49,7 +50,12 @@ it('keeps the catalog public and hides the cached profile after logout', async (
   t.after(() => {
     client.stop()
   })
-  const props = { onLogin: t.mock.fn(), onLogout: t.mock.fn(), onOpenSettings: t.mock.fn() }
+  const props = {
+    loginUrl: '/login',
+    registrationUrl: '/registration',
+    logoutUrl: '/logout',
+    settingsUrl: '/settings',
+  }
   const menu = (user: string | null) => (
     <ApolloProvider client={client}>
       <SessionProvider value={user}>
@@ -72,7 +78,7 @@ it('keeps the catalog public and hides the cached profile after logout', async (
   assert.equal(view.getByRole('link', { name: 'Специалисты' }).getAttribute('href'), '/specialists')
   assert.equal(view.getByRole('link', { name: 'Заказы' }).getAttribute('href'), '/projects')
   assert.ok(view.getByRole('button', { name: 'Каталог услуг' }))
-  assert.ok(view.getByText('Вход'))
+  assert.equal(view.getByRole('link', { name: 'Вход' }).getAttribute('href'), props.loginUrl)
   assert.equal(view.queryByText('Чат'), null)
   assert.deepEqual(requests, [])
 

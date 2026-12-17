@@ -8,8 +8,7 @@
   },
   "exports": {
     "./serenity/public": "./src/serenity/graphql/public/generated/sdk.ts",
-    "./serenity/public/client": "./src/serenity/graphql/public/client.ts",
-    "./origin": "./src/origin.ts"
+    "./serenity/public/client": "./src/serenity/graphql/public/client.ts"
   },
   "scripts": {
     "generate:private": "graphql-codegen --config src/serenity/graphql/private/codegen.config.ts",

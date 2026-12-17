@@ -34,3 +34,22 @@ it('publishes the browser gateway route without exposing the internal listener',
     '/api/graphql'
   )
 })
+
+it('allows credentials for a configured cross-origin gateway without relying on the hostname', () => {
+  assert.equal(
+    publicConfig({
+      ...origins,
+      NODE_ENV: 'development',
+      PUBLIC_GATEWAY_URL: 'http://gateway.example.test:8150/',
+    }).credentials,
+    'same-origin'
+  )
+  assert.equal(
+    publicConfig({
+      ...origins,
+      PUBLIC_GATEWAY_CREDENTIALS: 'include',
+      PUBLIC_GATEWAY_URL: 'http://gateway.example.test:8150/',
+    }).credentials,
+    'include'
+  )
+})

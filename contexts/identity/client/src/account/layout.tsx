@@ -1,5 +1,6 @@
 import type { ReactNode }       from 'react'
 
+import { useIntl }              from 'react-intl'
 import React                    from 'react'
 
 import { Condition }            from '@ui/condition'
@@ -9,6 +10,7 @@ import { Box }                  from '@ui/layout'
 import { Column }               from '@ui/layout'
 import { Layout }               from '@ui/layout'
 import { Link }                 from '@ui/link'
+import { Text }                 from '@ui/text'
 
 export function AccountLayout({ back, children }: { back?: string; children: ReactNode }) {
   return (
@@ -29,5 +31,19 @@ export function AccountLayout({ back, children }: { back?: string; children: Rea
         <Layout flexGrow={3} />
       </Column>
     </Box>
+  )
+}
+
+export function LogoutError() {
+  const intl = useIntl()
+  return (
+    <AccountLayout>
+      <Text>
+        {intl.formatMessage({
+          id: 'account.logout.unavailable',
+          defaultMessage: 'Не удалось выйти. Вернитесь на сайт и повторите попытку.',
+        })}
+      </Text>
+    </AccountLayout>
   )
 }

@@ -28,8 +28,8 @@ const nextConfig = {
     if (!process.env.KRATOS_PUBLIC_URL) return []
     return [
       {
-        source: '/kratos/:path*',
-        destination: `${process.env.KRATOS_PUBLIC_URL.replace(/\/$/, '')}/:path*`,
+        source: '/self-service/:path*',
+        destination: `${process.env.KRATOS_PUBLIC_URL.replace(/\/$/, '')}/self-service/:path*`,
       },
     ]
   },

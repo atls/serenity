@@ -8,6 +8,10 @@ export function publicConfig(env: Readonly<Record<string, string | undefined>>) 
   }
 
   return {
+    credentials:
+      env.PUBLIC_GATEWAY_CREDENTIALS === 'include' || env.NODE_ENV === 'production'
+        ? ('include' as const)
+        : ('same-origin' as const),
     apolloUrl: env.PUBLIC_GATEWAY_URL || '/graphql',
     links: destinations(env),
     chatPollInterval,

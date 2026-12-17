@@ -10,8 +10,7 @@ import next                             from 'next'
 
 const oathkeeperApiUrl =
   process.env.OATHKEEPER_API_URL ||
-  process.env.OATHKEEPER_DECISIONS_URL?.replace(/\/decisions\/?$/, '') ||
-  'http://serenity-oathkeeper-api:4456'
+  process.env.OATHKEEPER_DECISIONS_URL?.replace(/\/decisions\/?$/, '')
 
 const createOathkeeperDecisionClient = (apiUrl: string) => ({
   async decide(headers: OathkeeperHeaders) {
@@ -27,7 +26,7 @@ const createOathkeeperDecisionClient = (apiUrl: string) => ({
   },
 })
 
-const createOathkeeperAuth = (forwardedHost: string) => {
+const createOathkeeperAuth = (forwardedHost: string, apiUrl: string) => {
   const options: OathkeeperModuleOptions = {
     decision: {
       forwardedHost,
@@ -36,14 +35,11 @@ const createOathkeeperAuth = (forwardedHost: string) => {
       mode: 'enrich',
     },
     urls: {
-      api: oathkeeperApiUrl,
+      api: apiUrl,
     },
   }
 
-  const decisions = new OathkeeperDecisionService(
-    createOathkeeperDecisionClient(oathkeeperApiUrl),
-    options
-  )
+  const decisions = new OathkeeperDecisionService(createOathkeeperDecisionClient(apiUrl), options)
 
   const enrich: RequestHandler = (req, _res, done) => {
     Reflect.deleteProperty(req.headers, 'x-user')
@@ -91,8 +87,9 @@ const bootstrap = async () => {
 
   const server = express()
 
-  if (process.env.NODE_ENV !== 'production') {
-    server.use(createOathkeeperAuth('serenity.atls.tech'))
+  const host = process.env.OATHKEEPER_FORWARDED_HOST
+  if (process.env.NODE_ENV !== 'production' && host && oathkeeperApiUrl) {
+    server.use(createOathkeeperAuth(host, oathkeeperApiUrl))
   }
 
   server.get('*', (req, res, done) => {

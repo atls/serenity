@@ -1,22 +1,13 @@
 import { HttpLink } from '@apollo/client'
 
-const defaultInternalGatewayUrl = 'http://public-gateway:3000/'
-
 export const resolveServerGatewayUrl = (publicUrl: string, internalUrl?: string): string => {
-  if (internalUrl) return new URL(internalUrl).href
-  if (URL.canParse(publicUrl)) return publicUrl
-
-  return defaultInternalGatewayUrl
+  const url = URL.parse(internalUrl || publicUrl)
+  if (!url || !['https:', 'http:'].includes(url.protocol) || url.username || url.password)
+    throw new Error('Invalid or missing INTERNAL_GATEWAY_URL')
+  return url.href
 }
 
 export const createGatewayLink = (
   options: Pick<HttpLink.Options, 'fetch' | 'headers' | 'uri'>,
-  environment = process.env.NODE_ENV
-) =>
-  new HttpLink({
-    ...options,
-    credentials:
-      environment === 'production' || options.uri === 'http://localhost:4000/'
-        ? 'include'
-        : 'same-origin',
-  })
+  credentials: RequestCredentials = 'same-origin'
+) => new HttpLink({ ...options, credentials })

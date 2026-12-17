@@ -1,23 +1,21 @@
 import { defineMessages } from 'react-intl'
 
-import metadata from '../package.json' with { type: 'json' }
-
 export default defineMessages({
   selection: {
-    id: `${metadata.name}.selection`,
+    id: `@fragments/choose-specialist-modal.selection`,
     defaultMessage: 'Выбор исполнителя',
   },
   selectionDescription: {
-    id: `${metadata.name}.selection_description`,
+    id: `@fragments/choose-specialist-modal.selection_description`,
     defaultMessage:
       'Нажимая кнопку «Назначить исполнителем» вы подтверждаете свое согласие на сотрудничество с Викторией. По итогу работы можно будет оставить свой отзыв.',
   },
   cancel: {
-    id: `${metadata.name}.cancel`,
+    id: `@fragments/choose-specialist-modal.cancel`,
     defaultMessage: 'Отмена',
   },
   assign: {
-    id: `${metadata.name}.assign`,
+    id: `@fragments/choose-specialist-modal.assign`,
     defaultMessage: 'Назначить исполнителем',
   },
 })

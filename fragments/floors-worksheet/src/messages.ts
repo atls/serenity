@@ -1,102 +1,100 @@
 import { defineMessages } from 'react-intl'
 
-import metadata from '../package.json' with { type: 'json' }
-
 export default defineMessages({
   floorArea: {
-    id: `${metadata.name}.floor_area`,
+    id: `@fragments/floors-worksheet.floor_area`,
     defaultMessage: 'Площадь пола?',
   },
   enterArea: {
-    id: `${metadata.name}.enter_area`,
+    id: `@fragments/floors-worksheet.enter_area`,
     defaultMessage: 'Введите',
   },
   squareMeter: {
-    id: `${metadata.name}.square_meter`,
+    id: `@fragments/floors-worksheet.square_meter`,
     defaultMessage: 'м2',
   },
   typeOfFlooring: {
-    id: `${metadata.name}.type_of_flooring`,
+    id: `@fragments/floors-worksheet.type_of_flooring`,
     defaultMessage: 'Тип напольного покрытия?',
   },
   linoleum: {
-    id: `${metadata.name}.linoleum`,
+    id: `@fragments/floors-worksheet.linoleum`,
     defaultMessage: 'Линолеум',
   },
   laminate: {
-    id: `${metadata.name}.laminate`,
+    id: `@fragments/floors-worksheet.laminate`,
     defaultMessage: 'Ламинат',
   },
   parquet: {
-    id: `${metadata.name}.parquet`,
+    id: `@fragments/floors-worksheet.parquet`,
     defaultMessage: 'Паркет',
   },
   carpet: {
-    id: `${metadata.name}.carpet`,
+    id: `@fragments/floors-worksheet.carpet`,
     defaultMessage: 'Ковролин',
   },
   batten: {
-    id: `${metadata.name}.batten`,
+    id: `@fragments/floors-worksheet.batten`,
     defaultMessage: 'Половая доска',
   },
   ceramicTile: {
-    id: `${metadata.name}.ceramic_tile`,
+    id: `@fragments/floors-worksheet.ceramic_tile`,
     defaultMessage: 'Керамическая плитка',
   },
   cork: {
-    id: `${metadata.name}.cork`,
+    id: `@fragments/floors-worksheet.cork`,
     defaultMessage: 'Пробковое покрытие',
   },
   marmoleum: {
-    id: `${metadata.name}.marmoleum`,
+    id: `@fragments/floors-worksheet.marmoleum`,
     defaultMessage: 'Мармолеум',
   },
   polymerFloor: {
-    id: `${metadata.name}.polymer_floor`,
+    id: `@fragments/floors-worksheet.polymer_floor`,
     defaultMessage: 'Полимерный пол',
   },
   anotherTypeOfFlooring: {
-    id: `${metadata.name}.another_type_of_flooring`,
+    id: `@fragments/floors-worksheet.another_type_of_flooring`,
     defaultMessage: 'Другое',
   },
   foundationPreparation: {
-    id: `${metadata.name}.foundation_preparation`,
+    id: `@fragments/floors-worksheet.foundation_preparation`,
     defaultMessage: 'Подготовка основания:',
   },
   floorScreed: {
-    id: `${metadata.name}.floor_screed`,
+    id: `@fragments/floors-worksheet.floor_screed`,
     defaultMessage: 'Подготовить стяжку пола',
   },
   concreteFloor: {
-    id: `${metadata.name}.concrete_floor`,
+    id: `@fragments/floors-worksheet.concrete_floor`,
     defaultMessage: 'Подготовить бетонный пол',
   },
   woodenFloor: {
-    id: `${metadata.name}.wooden_floor`,
+    id: `@fragments/floors-worksheet.wooden_floor`,
     defaultMessage: 'Подготовить деревянный пол',
   },
   notRequired: {
-    id: `${metadata.name}.not_required`,
+    id: `@fragments/floors-worksheet.not_required`,
     defaultMessage: 'Не требуется',
   },
   anotherPreparation: {
-    id: `${metadata.name}.another_preparation`,
+    id: `@fragments/floors-worksheet.another_preparation`,
     defaultMessage: 'Другое',
   },
   additionalWork: {
-    id: `${metadata.name}.additional_work`,
+    id: `@fragments/floors-worksheet.additional_work`,
     defaultMessage: 'Дополнительные работы:',
   },
   dismantlingFloor: {
-    id: `${metadata.name}.dismantling_floor`,
+    id: `@fragments/floors-worksheet.dismantling_floor`,
     defaultMessage: 'Демонтаж напольного покрытия',
   },
   installSkirtingBoards: {
-    id: `${metadata.name}.install_skirting_boards`,
+    id: `@fragments/floors-worksheet.install_skirting_boards`,
     defaultMessage: 'Монтаж напольных плинтусов',
   },
   installDoorSill: {
-    id: `${metadata.name}.install_door_sill`,
+    id: `@fragments/floors-worksheet.install_door_sill`,
     defaultMessage: 'Монтаж дверных порогов',
   },
 })

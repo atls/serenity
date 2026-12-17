@@ -1,41 +1,38 @@
-import type { Profile as Props }  from './interfaces/profile.js'
+import type { Profile as Props } from './interfaces/profile.js'
 
-import React                      from 'react'
+import React                     from 'react'
 
-import { Avatar }                 from '@ui/avatar'
-import { Button }                 from '@ui/button'
-import { Condition }              from '@ui/condition'
-import { Dropdown }               from '@ui/dropdown'
-import { DropdownItem }           from '@ui/dropdown'
-import { DropdownTrigger }        from '@ui/dropdown'
-import { ArrowDownIcon }          from '@ui/icons'
-import { Layout }                 from '@ui/layout'
-import { Row }                    from '@ui/layout'
-import { NavLink as BaseNavLink } from '@ui/link'
-import { Text }                   from '@ui/text'
+import { Avatar }                from '@ui/avatar'
+import { Button }                from '@ui/button'
+import { Condition }             from '@ui/condition'
+import { Dropdown }              from '@ui/dropdown'
+import { DropdownItem }          from '@ui/dropdown'
+import { DropdownTrigger }       from '@ui/dropdown'
+import { ArrowDownIcon }         from '@ui/icons'
+import { Layout }                from '@ui/layout'
+import { Row }                   from '@ui/layout'
+import { Link }                  from '@ui/link'
+import { Text }                  from '@ui/text'
 
-import messages                   from './locales/messages.js'
+import { Logout }                from './logout.js'
+import messages                  from './locales/messages.js'
 
 export const Profile = ({ intl, type, photo, name, menu }: Props) => (
   <Row justifyContent='flex-end'>
-    <Condition match={type === 'specialist' && Boolean(menu.onOpenMyReplies)}>
+    <Condition match={type === 'specialist' && Boolean(menu.repliesUrl)}>
       <Layout flexBasis={20} />
       <Layout display={['none', 'none', 'flex']}>
-        <BaseNavLink onClick={menu.onOpenMyReplies}>
-          {intl.formatMessage(messages.myReplies)}
-        </BaseNavLink>
+        <Link href={menu.repliesUrl}>{intl.formatMessage(messages.myReplies)}</Link>
       </Layout>
       <Layout flexBasis={[0, 0, 24]} />
     </Condition>
-    <Condition match={type === 'customer' && Boolean(menu.onOpenMyProjects)}>
+    <Condition match={type === 'customer' && Boolean(menu.projectsUrl)}>
       <Layout flexBasis={20} />
       <Layout display={['none', 'none', 'flex']}>
-        <BaseNavLink onClick={menu.onOpenMyProjects}>
-          {intl.formatMessage(messages.myProjects)}
-        </BaseNavLink>
+        <Link href={menu.projectsUrl}>{intl.formatMessage(messages.myProjects)}</Link>
       </Layout>
     </Condition>
-    <Condition match={type === 'customer' && Boolean(menu.onOpenNewMyProjects)}>
+    <Condition match={type === 'customer' && Boolean(menu.newProjectUrl)}>
       <Layout flexBasis={[0, 0, 32]} />
       <Layout alignItems='center' display={['none', 'none', 'flex']}>
         <Button
@@ -43,7 +40,8 @@ export const Profile = ({ intl, type, photo, name, menu }: Props) => (
           size='small'
           fontWeight='bold'
           borderRadius='large'
-          onClick={menu.onOpenNewMyProjects}
+          as={Link}
+          href={menu.newProjectUrl}
         >
           {intl.formatMessage(messages.newMyProjects)}
         </Button>
@@ -54,16 +52,16 @@ export const Profile = ({ intl, type, photo, name, menu }: Props) => (
       <DropdownTrigger
         menu={
           <Dropdown>
-            <Condition match={type === 'specialist' && Boolean(menu.onOpenPortfolio)}>
-              <DropdownItem onClick={menu.onOpenPortfolio}>
-                <Text>{intl.formatMessage(messages.portfolio)}</Text>
+            <Condition match={type === 'specialist' && Boolean(menu.portfolioUrl)}>
+              <DropdownItem>
+                <Link href={menu.portfolioUrl}>{intl.formatMessage(messages.portfolio)}</Link>
               </DropdownItem>
             </Condition>
-            <DropdownItem onClick={menu.onOpenSettings}>
-              <Text>{intl.formatMessage(messages.settings)}</Text>
+            <DropdownItem>
+              <Link href={menu.settingsUrl}>{intl.formatMessage(messages.settings)}</Link>
             </DropdownItem>
-            <DropdownItem onClick={menu.onLogout}>
-              <Text>{intl.formatMessage(messages.logout)}</Text>
+            <DropdownItem>
+              <Logout action={menu.logoutUrl}>{intl.formatMessage(messages.logout)}</Logout>
             </DropdownItem>
           </Dropdown>
         }

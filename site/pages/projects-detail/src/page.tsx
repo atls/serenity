@@ -22,7 +22,7 @@ const ProjectsDetailPage = ({
 
   return (
     <>
-      <Metadata />
+      <Metadata label={project.name} />
       <ProjectsDetail
         navigation={navigation}
         project={project}

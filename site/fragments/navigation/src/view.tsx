@@ -15,9 +15,8 @@ import { ArrowDownIcon }                  from '@ui/icons'
 import { LogoIcon }                       from '@ui/icons'
 import { Layout }                         from '@ui/layout'
 import { Row }                            from '@ui/layout'
-import { NavLink as BaseNavLink }         from '@ui/link'
 import { NextLink as Link }               from '@ui/link'
-import { NextNavLink as NavLink }         from '@ui/link'
+import { NavigationLink as NavLink }      from '@ui/link/navigation'
 import { Navigation as UINavigation }     from '@ui/navigation'
 
 import { Drawer }                         from './drawer.js'
@@ -65,11 +64,15 @@ export const Navigation = ({
           </Layout>
           <Layout flexBasis={32} />
           <Layout>
-            <NavLink href='/specialists'>{intl.formatMessage(messages.specialists)}</NavLink>
+            <NavLink icon={false} href='/specialists'>
+              {intl.formatMessage(messages.specialists)}
+            </NavLink>
           </Layout>
           <Layout flexBasis={32} />
           <Layout>
-            <NavLink href='/projects'>{intl.formatMessage(messages.orders)}</NavLink>
+            <NavLink icon={false} href='/projects'>
+              {intl.formatMessage(messages.orders)}
+            </NavLink>
           </Layout>
         </Row>
       </Layout>
@@ -80,7 +83,9 @@ export const Navigation = ({
       </Layout>
       <Layout>
         <WithoutUser>
-          <BaseNavLink onClick={menu.onLogin}>{intl.formatMessage(messages.login)}</BaseNavLink>
+          <NavLink icon={false} href={menu.loginUrl}>
+            {intl.formatMessage(messages.login)}
+          </NavLink>
         </WithoutUser>
       </Layout>
       <Layout flexBasis={[24, 32, 32]} />

@@ -149,6 +149,12 @@
 
 .emotion-15 {
   font-family: Inter;
+  font-weight: 400;
+  font-size: 13px;
+  -webkit-text-decoration: none;
+  text-decoration: none;
+  cursor: pointer;
+  font-family: Inter;
   box-sizing: border-box;
   display: -webkit-box;
   display: -webkit-flex;
@@ -194,6 +200,12 @@
 }
 
 .emotion-18 {
+  font-family: Inter;
+  font-weight: 400;
+  font-size: 13px;
+  -webkit-text-decoration: none;
+  text-decoration: none;
+  cursor: pointer;
   font-family: Inter;
   box-sizing: border-box;
   display: -webkit-box;
@@ -367,11 +379,15 @@
                   class="emotion-2"
                   display="flex"
                 >
-                  <button
+                  <a
                     class="emotion-15"
+                    font-family="primary"
+                    font-size="normal"
+                    font-weight="normal"
+                    href="/registration"
                   >
                     Зарегистрировать аккаунт
-                  </button>
+                  </a>
                 </div>
                 <div
                   class="emotion-16"
@@ -381,8 +397,12 @@
                   class="emotion-2"
                   display="flex"
                 >
-                  <button
+                  <a
                     class="emotion-18"
+                    font-family="primary"
+                    font-size="normal"
+                    font-weight="normal"
+                    href="/login"
                   >
                     <div
                       class="emotion-19"
@@ -390,7 +410,7 @@
                     >
                       Войти
                     </div>
-                  </button>
+                  </a>
                 </div>
               </div>
             </div>

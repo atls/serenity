@@ -1,90 +1,88 @@
 import { defineMessages } from 'react-intl'
 
-import metadata from '../package.json' with { type: 'json' }
-
 export default defineMessages({
   houseType: {
-    id: `${metadata.name}.house_type`,
+    id: `@fragments/home-building-worksheet.house_type`,
     defaultMessage: 'Тип дома:',
   },
   houseTypePlaceholder: {
-    id: `${metadata.name}.house_type_placeholder`,
+    id: `@fragments/home-building-worksheet.house_type_placeholder`,
     defaultMessage: 'Выберите',
   },
   foundationType: {
-    id: `${metadata.name}.foundation_type`,
+    id: `@fragments/home-building-worksheet.foundation_type`,
     defaultMessage: 'Тип фундамента:',
   },
   foundationTypePlaceholder: {
-    id: `${metadata.name}.foundation_type_placeholder`,
+    id: `@fragments/home-building-worksheet.foundation_type_placeholder`,
     defaultMessage: 'Выберите',
   },
   roofingType: {
-    id: `${metadata.name}.roofing_type`,
+    id: `@fragments/home-building-worksheet.roofing_type`,
     defaultMessage: 'Вид кровельного материала:',
   },
   roofingTypePlaceholder: {
-    id: `${metadata.name}.roofing_type_placeholder`,
+    id: `@fragments/home-building-worksheet.roofing_type_placeholder`,
     defaultMessage: 'Выберите',
   },
   houseArea: {
-    id: `${metadata.name}.house_area`,
+    id: `@fragments/home-building-worksheet.house_area`,
     defaultMessage: 'Площадь дома',
   },
   houseAreaPlaceholder: {
-    id: `${metadata.name}.house_area_placeholder`,
+    id: `@fragments/home-building-worksheet.house_area_placeholder`,
     defaultMessage: 'Введите',
   },
   squareMeter: {
-    id: `${metadata.name}.square_meter`,
+    id: `@fragments/home-building-worksheet.square_meter`,
     defaultMessage: 'м2',
   },
   floorsNumber: {
-    id: `${metadata.name}.floors_number`,
+    id: `@fragments/home-building-worksheet.floors_number`,
     defaultMessage: 'Кол-во этажей',
   },
   floorsNumberPlaceholder: {
-    id: `${metadata.name}.floors_number_placeholder`,
+    id: `@fragments/home-building-worksheet.floors_number_placeholder`,
     defaultMessage: 'Выберите',
   },
   projectStage: {
-    id: `${metadata.name}.project_stage`,
+    id: `@fragments/home-building-worksheet.project_stage`,
     defaultMessage: 'На каком этапе находится проект?',
   },
   planning: {
-    id: `${metadata.name}.planning`,
+    id: `@fragments/home-building-worksheet.planning`,
     defaultMessage: 'Планирование',
   },
   budgeting: {
-    id: `${metadata.name}.budgeting`,
+    id: `@fragments/home-building-worksheet.budgeting`,
     defaultMessage: 'Составление бюджета',
   },
   executorSearching: {
-    id: `${metadata.name}.executor_searching`,
+    id: `@fragments/home-building-worksheet.executor_searching`,
     defaultMessage: 'Поиск исполнителя',
   },
   requireAdditionally: {
-    id: `${metadata.name}.require_additionally`,
+    id: `@fragments/home-building-worksheet.require_additionally`,
     defaultMessage: 'Дополнительно потребуется:',
   },
   purchaseMaterials: {
-    id: `${metadata.name}.purchase_materials`,
+    id: `@fragments/home-building-worksheet.purchase_materials`,
     defaultMessage: 'Закупка материалов',
   },
   unloadingAndLifting: {
-    id: `${metadata.name}.unloading_and_lifting`,
+    id: `@fragments/home-building-worksheet.unloading_and_lifting`,
     defaultMessage: 'Разгрузка и подъем материалов',
   },
   dismantling: {
-    id: `${metadata.name}.dismantling`,
+    id: `@fragments/home-building-worksheet.dismantling`,
     defaultMessage: 'Демонтаж',
   },
   garbageRemoval: {
-    id: `${metadata.name}.garbage_removal`,
+    id: `@fragments/home-building-worksheet.garbage_removal`,
     defaultMessage: 'Вывоз мусора',
   },
   cleaning: {
-    id: `${metadata.name}.cleaning`,
+    id: `@fragments/home-building-worksheet.cleaning`,
     defaultMessage: 'Уборка после ремонта',
   },
 })
