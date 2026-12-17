@@ -1,28 +1,25 @@
-import assert           from 'node:assert/strict'
-import { it }           from 'node:test'
+import assert                      from 'node:assert/strict'
+import { it }                      from 'node:test'
 
-import { publicConfig } from '../../config.js'
+import { resolveServerGatewayUrl } from '../../config.js'
+import { publicConfig }            from '../../config.js'
 
 const origins = {
   SERENITY_SITE_URL: 'https://market.example.test',
   SERENITY_ACCOUNTS_URL: 'https://accounts.example.test',
 }
 
-it('preserves the default chat interval and accepts runtime overrides including disabled polling', () => {
-  assert.equal(publicConfig(origins).chatPollInterval, 10_000)
-  for (const interval of [0, 2500, 60000]) {
-    const config = publicConfig({ ...origins, CHAT_POLL_INTERVAL_MS: String(interval) })
-    assert.equal(config.chatPollInterval, interval)
-  }
-})
-
-it('rejects invalid timer values rather than creating a tight polling loop', () => {
-  for (const interval of ['-1', '1.2', '10s', ' ', '2147483648']) {
-    assert.throws(
-      () => publicConfig({ ...origins, CHAT_POLL_INTERVAL_MS: interval }),
-      /CHAT_POLL_INTERVAL_MS/
-    )
-  }
+it('uses the internal gateway listener for relative public routes during SSR', () => {
+  for (const path of ['/graphql', '/api/graphql', '//unrelated.example.test/graphql'])
+    assert.throws(() => resolveServerGatewayUrl(path), /INTERNAL_GATEWAY_URL/)
+  assert.equal(
+    resolveServerGatewayUrl('/graphql', 'http://gateway:3000/graphql'),
+    'http://gateway:3000/graphql'
+  )
+  assert.equal(
+    resolveServerGatewayUrl('https://gateway.serenity.example.test/graphql'),
+    'https://gateway.serenity.example.test/graphql'
+  )
 })
 
 it('publishes the browser gateway route without exposing the internal listener', () => {

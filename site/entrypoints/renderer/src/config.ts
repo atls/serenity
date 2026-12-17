@@ -1,12 +1,6 @@
 import { destinations } from './navigation/links.js'
 
 export function publicConfig(env: Readonly<Record<string, string | undefined>>) {
-  const interval = env.CHAT_POLL_INTERVAL_MS || '10000'
-  const chatPollInterval = Number(interval)
-  if (!/^\d+$/.test(interval) || chatPollInterval > 2_147_483_647) {
-    throw new Error('Invalid CHAT_POLL_INTERVAL_MS')
-  }
-
   return {
     credentials:
       env.PUBLIC_GATEWAY_CREDENTIALS === 'include' || env.NODE_ENV === 'production'
@@ -14,6 +8,12 @@ export function publicConfig(env: Readonly<Record<string, string | undefined>>) 
         : ('same-origin' as const),
     apolloUrl: env.PUBLIC_GATEWAY_URL || '/graphql',
     links: destinations(env),
-    chatPollInterval,
   }
+}
+
+export const resolveServerGatewayUrl = (publicUrl: string, internalUrl?: string): string => {
+  const url = URL.parse(internalUrl || publicUrl)
+  if (!url || !['https:', 'http:'].includes(url.protocol) || url.username || url.password)
+    throw new Error('Invalid or missing INTERNAL_GATEWAY_URL')
+  return url.href
 }

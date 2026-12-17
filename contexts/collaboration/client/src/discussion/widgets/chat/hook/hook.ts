@@ -18,8 +18,8 @@ import { refreshConversations }         from '../model/state.js'
 import { clearSentDraft }               from '../model/state.js'
 import { editDraft }                    from '../model/state.js'
 
-export const useChat = (pollInterval: number) => {
-  const { data } = useQuery(ChatDiscussionsDocument, { pollInterval })
+export const useChat = () => {
+  const { data } = useQuery(ChatDiscussionsDocument, { pollInterval: 10_000 })
 
   const [state, setState] = useState(initialState)
 

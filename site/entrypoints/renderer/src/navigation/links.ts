@@ -1,6 +1,7 @@
-import type { Environment } from '@serenity/config/origin'
+import type { Environment } from '@identity/client/account/origin'
 
-import { origin }           from '@serenity/config/origin'
+import { cabinetRoutes }    from '@cabinet/client/navigation'
+import { origin }           from '@identity/client/account/origin'
 
 export function destinations(env: Environment) {
   const site = origin(env, 'SERENITY_SITE_URL')
@@ -29,16 +30,11 @@ export function accessUrl(
 }
 
 export function navigation(links: ReturnType<typeof destinations>, current: string) {
-  const { cabinet } = links
-  const inCabinet = (path: string) => (cabinet ? new URL(path, cabinet).href : undefined)
   return {
     loginUrl: accessUrl(links, 'login', current),
     registrationUrl: accessUrl(links, 'registration', current),
     logoutUrl: links.logout,
     settingsUrl: links.settings,
-    portfolioUrl: inCabinet('/portfolio'),
-    projectsUrl: inCabinet('/projects'),
-    newProjectUrl: inCabinet('/projects/new'),
-    repliesUrl: inCabinet('/replies'),
+    ...cabinetRoutes(links.cabinet),
   }
 }

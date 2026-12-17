@@ -1,6 +1,7 @@
 import assert           from 'node:assert/strict'
 import { it }           from 'node:test'
 
+import { navigation }   from '../../links.js'
 import { destinations } from '../../links.js'
 import { accessUrl }    from '../../links.js'
 
@@ -70,4 +71,16 @@ it('loads the tracking script only from a configured public origin', () => {
     () => destinations({ ...env, SERENITY_HITS_URL: 'data:text/plain,invalid' }),
     /SERENITY_HITS_URL/
   )
+})
+
+it('only exposes Cabinet routes when the application has an origin', () => {
+  const current = `${site}/projects`
+  const enabled = navigation(destinations({ ...env, SERENITY_CABINET_URL: cabinet }), current)
+  assert.equal(enabled.repliesUrl, `${cabinet}/replies`)
+  assert.equal(enabled.portfolioUrl, `${cabinet}/portfolio`)
+  assert.equal(enabled.projectsUrl, `${cabinet}/projects`)
+  assert.equal(enabled.newProjectUrl, `${cabinet}/projects/new`)
+  const disabled = navigation(destinations(env), current)
+  assert.equal(disabled.projectsUrl, undefined)
+  assert.equal(disabled.repliesUrl, undefined)
 })
