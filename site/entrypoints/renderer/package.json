@@ -24,7 +24,6 @@
     "@emotion/react": "11.14.0",
     "@emotion/server": "11.4.0",
     "@emotion/styled": "11.14.1",
-    "@formatjs/intl-relativetimeformat": "4.4.3",
     "@identity/kratos": "workspace:*",
     "@nestjs/common": "12.7.2",
     "@nestjs/core": "12.7.2",
@@ -39,7 +38,6 @@
     "@ui/page-metadata": "workspace:*",
     "@ui/theme": "workspace:*",
     "@vanilla-extract/next-plugin": "2.5.2",
-    "events": "3.3.0",
     "express": "4.17.2",
     "graphql": "16.14.2",
     "next": "16.5.1",
@@ -53,7 +51,6 @@
     "universal-cookie": "4.0.4"
   },
   "devDependencies": {
-    "@types/events": "3.0.0",
     "@types/express": "4.17.13",
     "@types/node": "24.19.4",
     "@types/react": "19.3.3",

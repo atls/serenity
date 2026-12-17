@@ -9,8 +9,7 @@
     "@grpc/proto-loader": "0.5.5",
     "@protos/catalog": "workspace:*",
     "@protos/interfaces": "workspace:*",
-    "reflect-metadata": "0.2.2",
-    "rxjs": "7.8.2"
+    "reflect-metadata": "0.2.2"
   },
   "devDependencies": {
     "@nestjs/common": "12.7.2",
@@ -19,6 +18,7 @@
     "@nestjs/microservices": "12.7.2",
     "@types/node": "22.13.10",
     "graphql": "16.14.2",
+    "rxjs": "7.8.2",
     "typescript": "5.9.3"
   },
   "peerDependencies": {
