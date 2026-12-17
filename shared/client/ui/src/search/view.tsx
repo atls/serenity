@@ -8,13 +8,15 @@ import { useEffectEvent }                    from 'react'
 import { useState }                          from 'react'
 import React                                 from 'react'
 
+import { Button }                            from '@serenity/ui/button'
 import { ArrowForwardIcon }                  from '@ui/icons'
 
-import { appearance }                        from './styles.js'
-import { container }                         from './styles.js'
-import { dropdownClassName }                 from './styles.js'
-import { shapes }                            from './styles.js'
-import { submitButton }                      from './styles.js'
+import { quiet }                             from '../button/appearance.js'
+import { appearance }                        from '../input/appearance.js'
+import { container }                         from './styles.css.js'
+import { dropdownClassName }                 from './styles.css.js'
+import { shapes }                            from './styles.css.js'
+import { submitButton }                      from './styles.css.js'
 
 function resolveSelect(
   entry: ComponentType<RcSelectProps<string>> | { default: ComponentType<RcSelectProps<string>> }
@@ -100,16 +102,17 @@ export const Search = ({
       {...inputProps}
       trailingAddon={
         onSelectValue && (
-          <button
+          <Button
+            appearance={quiet}
             type='button'
-            className={submitButton}
+            shape={submitButton}
             aria-label={placeholder}
             onClick={() => {
               onSelectValue(value)
             }}
           >
-            <ArrowForwardIcon width={24} height={24} />
-          </button>
+            <ArrowForwardIcon color='currentColor' width={24} height={24} />
+          </Button>
         )
       }
     />

@@ -1,0 +1,17 @@
+{
+  "name": "@serenity/theme",
+  "private": true,
+  "license": "BSD-3-Clause",
+  "type": "module",
+  "exports": {
+    "./tokens": "./src/tokens/index.ts",
+    "./styles": "./src/theme.css.ts"
+  },
+  "dependencies": {
+    "@atls-ui/theme": "1.1.0",
+    "@vanilla-extract/css": "1.21.3"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4"
+  }
+}

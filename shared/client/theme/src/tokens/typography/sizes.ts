@@ -1,0 +1,18 @@
+export const fontSizes = {
+  atomic: 10,
+  micro: 11,
+  tiny: 12,
+  normal: 13,
+  small: 14,
+  regular: 15,
+  field: 16,
+  mobileTitle: 26,
+  extra: 18,
+  medium: 20,
+  increased: 21,
+  large: 22,
+  huge: 24,
+  giant: 28,
+  massive: 32,
+  biggest: 48,
+}

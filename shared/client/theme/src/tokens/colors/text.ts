@@ -1,0 +1,31 @@
+export const ice = {
+  title: '#10243c',
+  primary: '#10243c',
+  body: '#50668d',
+  secondary: '#50668d',
+  muted: '#50668d',
+  inverse: '#ffffff',
+  action: '#234dbb',
+  brand: '#234dbb',
+  error: '#af2846',
+  success: '#127053',
+  'on-nav': '#10243c',
+  link: '#234dbb',
+  label: '#10243c',
+}
+
+export const depth: typeof ice = {
+  title: '#f5f8ff',
+  primary: '#f5f8ff',
+  body: '#afc5ea',
+  secondary: '#afc5ea',
+  muted: '#afc5ea',
+  inverse: '#0b1c35',
+  action: '#a6c3ff',
+  brand: '#a6c3ff',
+  error: '#ff99ad',
+  success: '#69dbb0',
+  'on-nav': '#f8faff',
+  link: '#a6c3ff',
+  label: '#f5f8ff',
+}
