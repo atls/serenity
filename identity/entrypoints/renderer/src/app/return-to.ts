@@ -38,3 +38,8 @@ export function destination(query: Query, env: Environment) {
     origin(env, 'SERENITY_ACCOUNTS_URL')
   )
 }
+
+export function flowDestination(flow: { return_to?: string }, fallback: string, env: Environment) {
+  if (!flow.return_to) return fallback
+  return destination({ return_to: flow.return_to }, env)
+}

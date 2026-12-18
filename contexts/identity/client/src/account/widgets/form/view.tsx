@@ -1,5 +1,3 @@
-'use client'
-
 import type { OryNodeButtonProps }        from '@ory/elements-react'
 import type { OryNodeInputProps }         from '@ory/elements-react'
 import type { OryNodeLabelProps }         from '@ory/elements-react'
@@ -20,8 +18,10 @@ import { heading }                        from '@serenity/ui/access'
 import { badge }                          from '@serenity/ui/access'
 
 import { Email }                          from './email.js'
+import { Destinations }                   from './navigation.js'
 import { Password }                       from './password/view.js'
 import { messages }                       from './locales/messages.js'
+import { links }                          from './navigation.js'
 import { fields }                         from './styles.css.js'
 import { group }                          from './styles.css.js'
 import { actions }                        from './styles.css.js'
@@ -34,26 +34,32 @@ const Flow = createContext<Kind>('login')
 export function AccountCard({
   kind,
   title,
+  returnTo,
   children,
-}: PropsWithChildren<{ kind: Kind; title: string }>) {
+}: PropsWithChildren<{ kind: Kind; title: string; returnTo?: string }>) {
   const intl = useIntl()
+  const paths = links(returnTo)
   return (
-    <Flow.Provider value={kind}>
-      <section className={card}>
-        <Condition match={kind === 'login'}>
-          <span aria-hidden className={badge} />
-        </Condition>
-        <h1 className={heading}>{kind === 'login' ? intl.formatMessage(messages.login) : title}</h1>
-        <div className={fields}>{children}</div>
-        <Condition match={kind === 'registration' || kind === 'recovery'}>
-          <div className={alternate}>
-            <Link href='/login'>
-              {intl.formatMessage(kind === 'registration' ? messages.registered : messages.login)}
-            </Link>
-          </div>
-        </Condition>
-      </section>
-    </Flow.Provider>
+    <Destinations.Provider value={paths}>
+      <Flow.Provider value={kind}>
+        <section className={card}>
+          <Condition match={kind === 'login'}>
+            <span aria-hidden className={badge} />
+          </Condition>
+          <h1 className={heading}>
+            {kind === 'login' ? intl.formatMessage(messages.login) : title}
+          </h1>
+          <div className={fields}>{children}</div>
+          <Condition match={kind === 'registration' || kind === 'recovery'}>
+            <div className={alternate}>
+              <Link href={paths.login}>
+                {intl.formatMessage(kind === 'registration' ? messages.registered : messages.login)}
+              </Link>
+            </div>
+          </Condition>
+        </section>
+      </Flow.Provider>
+    </Destinations.Provider>
   )
 }
 function Field({ inputProps }: OryNodeInputProps) {
@@ -84,6 +90,7 @@ function Field({ inputProps }: OryNodeInputProps) {
 function Submit({ buttonProps, isSubmitting }: OryNodeButtonProps) {
   const intl = useIntl()
   const kind = useContext(Flow)
+  const paths = useContext(Destinations)
   const label = intl.formatMessage(
     {
       login: messages.login,
@@ -95,7 +102,7 @@ function Submit({ buttonProps, isSubmitting }: OryNodeButtonProps) {
   return (
     <div className={actions}>
       <Condition match={kind === 'login'}>
-        <Link className={outline} variant='standalone' href='/registration'>
+        <Link className={outline} variant='standalone' href={paths.registration}>
           {intl.formatMessage(messages.register)}
         </Link>
       </Condition>

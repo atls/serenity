@@ -1,6 +1,7 @@
 import type { OryNodeInputProps } from '@ory/elements-react'
 import type { CSSProperties }     from 'react'
 
+import { useContext }             from 'react'
 import { useState }               from 'react'
 import { useIntl }                from 'react-intl'
 import React                      from 'react'
@@ -10,6 +11,7 @@ import { Input }                  from '@serenity/ui/input'
 import { Link }                   from '@serenity/ui/link'
 import { Condition }              from '@ui/condition'
 
+import { Destinations }           from '../navigation.js'
 import { messages }               from '../locales/messages.js'
 import { recover }                from '../styles.css.js'
 import { notify }                 from '../styles.css.js'
@@ -62,8 +64,9 @@ export function Password({
   const value = String(inputProps.value ?? '')
   const level = login ? null : strength(value)
   const mismatch = repeat.length > 0 && repeat !== value
+  const paths = useContext(Destinations)
   const addon = login ? (
-    <Link className={recover} href='/recovery'>
+    <Link className={recover} href={paths.recovery}>
       {intl.formatMessage(messages.recovery)}
     </Link>
   ) : (

@@ -1,6 +1,7 @@
 import assert              from 'node:assert/strict'
 import { it }              from 'node:test'
 
+import { flowDestination } from '../../return-to.js'
 import { resolveReturnTo } from '../../return-to.js'
 import { destination }     from '../../return-to.js'
 
@@ -36,4 +37,12 @@ it('uses configured origins for login and signout, including when a return URL i
     () => destination({}, { ...env, SERENITY_ACCOUNTS_URL: 'data:,example' }),
     /SERENITY_ACCOUNTS_URL/
   )
+})
+
+it('preserves the original return destination across Ory flows and rejects an untrusted target', () => {
+  const env = { SERENITY_SITE_URL: site, SERENITY_ACCOUNTS_URL: accounts }
+  const target = new URL('/projects/order?q=a%26b#reply', site).href
+  assert.equal(flowDestination({ return_to: target }, site, env), target)
+  assert.equal(flowDestination({}, target, env), target)
+  assert.equal(flowDestination({ return_to: 'https://other.example.test/' }, target, env), site)
 })

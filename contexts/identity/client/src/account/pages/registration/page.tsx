@@ -6,7 +6,7 @@ import React                   from 'react'
 import { Credentials }         from './fragments/credentials/fragment.js'
 
 export function RegistrationPage(
-  props: Pick<ComponentProps<typeof Registration>, 'config' | 'flow'>
+  props: Pick<ComponentProps<typeof Registration>, 'config' | 'flow'> & { returnTo: string }
 ) {
   return <Credentials {...props} />
 }

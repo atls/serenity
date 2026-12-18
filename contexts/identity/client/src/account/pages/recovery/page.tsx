@@ -5,6 +5,8 @@ import React                   from 'react'
 
 import { Credentials }         from './fragments/credentials/fragment.js'
 
-export function RecoveryPage(props: Pick<ComponentProps<typeof Recovery>, 'config' | 'flow'>) {
+export function RecoveryPage(
+  props: Pick<ComponentProps<typeof Recovery>, 'config' | 'flow'> & { returnTo: string }
+) {
   return <Credentials {...props} />
 }

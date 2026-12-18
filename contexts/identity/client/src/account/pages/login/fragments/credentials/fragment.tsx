@@ -11,11 +11,15 @@ import { components }          from '@identity/client/account/form'
 
 import messages                from '../../locales/messages.js'
 
-export function Credentials(props: Pick<ComponentProps<typeof Login>, 'config' | 'flow'>) {
+export function Credentials({
+  returnTo,
+  flow,
+  config,
+}: Pick<ComponentProps<typeof Login>, 'config' | 'flow'> & { returnTo: string }) {
   const intl = useIntl()
   return (
-    <AccountCard kind='login' title={intl.formatMessage(messages.title)}>
-      <Login {...props} components={components} />
+    <AccountCard returnTo={returnTo} kind='login' title={intl.formatMessage(messages.title)}>
+      <Login flow={flow} config={config} components={components} />
     </AccountCard>
   )
 }
