@@ -1,2 +1,2 @@
 export { Input, PasswordInput, Textarea } from './view.js'
-export { embedded }                       from './appearance.js'
+export { EmailInput }                     from './email/view.js'

@@ -13,7 +13,6 @@
     "./account/locale": "./src/account/locale.tsx"
   },
   "dependencies": {
-    "@atls-ui-parts/input": "2.0.1",
     "@ory/elements-react": "1.5.0",
     "@ory/nextjs": "1.1.0",
     "@serenity/theme": "workspace:*",

@@ -5131,7 +5131,6 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@identity/client@workspace:contexts/identity/client"
   dependencies:
-    "@atls-ui-parts/input": "npm:2.0.1"
     "@ory/elements-react": "npm:1.5.0"
     "@ory/nextjs": "npm:1.1.0"
     "@serenity/theme": "workspace:*"

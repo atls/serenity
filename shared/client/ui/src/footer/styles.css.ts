@@ -62,8 +62,6 @@ export const icon = style({
   display: 'block',
   width: 24,
   height: 24,
-  maskSize: 'contain',
-  maskRepeat: 'no-repeat',
-  background: color.text.primary,
+  color: color.text.primary,
 })
 export const link = style({ selectors: { 'a&': { color: color.text.primary } } })
