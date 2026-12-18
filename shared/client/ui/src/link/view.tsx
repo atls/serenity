@@ -9,13 +9,13 @@ import React                    from 'react'
 import { appearance }           from './appearance.js'
 import { link }                 from './styles.css.js'
 
-const shape = { ...linkShapes.inline, text: { typography: { font: 'inherit' } } }
+const text = { typography: { font: 'inherit' } }
 
-export const Link = ({ className, ...props }: LinkProps) => (
+export const Link = ({ className, variant = 'inline', ...props }: LinkProps) => (
   <HyperionLink
     className={className ? `${link} ${className}` : link}
-    variant='inline'
-    shape={shape}
+    variant={variant}
+    shape={{ ...linkShapes[variant], text }}
     appearance={appearance}
     prefetch={false}
     {...props}

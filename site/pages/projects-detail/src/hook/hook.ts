@@ -1,73 +1,9 @@
-import type { TypedDocumentNode } from '@apollo/client'
-import type { ComponentProps }    from 'react'
-import type ProjectCustomer       from '@site/project-customer-fragment'
-import type ProjectsDetail        from '@site/projects-detail-fragment'
+import type { Project }  from '../api/query.js'
 
-import { useQuery }               from '@apollo/client/react'
-import { gql }                    from 'graphql-tag'
+import { useQuery }      from '@apollo/client/react'
 
-export const queryProjects: TypedDocumentNode<{ projects?: { rows: Array<Project> } }> = gql`
-  query Projects($filters: ProjectsFilter) {
-    projects(filters: $filters) {
-      rows {
-        name
-        status
-        category {
-          name
-        }
-        description
-        address {
-          formatted
-        }
-        beginningOfWork
-        photos {
-          id
-          url
-        }
-        publicationDate
-        budget
-        worksheet
-        legalEntitiesOnly
-        views
-        replyCount
-        owner {
-          member {
-            openProjects
-            completedProjects
-          }
-          activity {
-            last
-          }
-          profile {
-            personalInformation {
-              firstName
-              lastName
-            }
-            photo {
-              url
-            }
-            address {
-              formatted
-            }
-          }
-        }
-      }
-    }
-  }
-`
-
-type Project = ComponentProps<typeof ProjectsDetail> & {
-  owner?: ComponentProps<typeof ProjectCustomer>
-}
-
-export const useDataProjects = (id: string | null) => {
-  const { data } = useQuery(queryProjects, {
-    variables: {
-      filters: {
-        id,
-      },
-    },
-  })
-
-  return data?.projects?.rows[0] || {}
+import { queryProjects } from '../api/query.js'
+export function useDataProjects(id: string): Project {
+  const { data } = useQuery(queryProjects, { variables: { filters: { id: [id] } } })
+  return data?.projects?.rows.find((row) => row.id === id) ?? {}
 }

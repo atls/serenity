@@ -7,12 +7,11 @@ import { WithUser as BaseWithUser }       from '@atls/react-user'
 import { WithoutUser as BaseWithoutUser } from '@atls/react-user'
 import React                              from 'react'
 
-import { Link }                           from '@serenity/ui/routing'
+import { Brand }                          from '@serenity/ui/brand'
 import { Condition }                      from '@ui/condition'
 import { Item }                           from '@ui/drawer'
 import { Drawer as UIDrawer }             from '@ui/drawer'
 import { ArrowRightIcon }                 from '@ui/icons'
-import { LogoIcon }                       from '@ui/icons'
 import { Column }                         from '@ui/layout'
 import { Layout }                         from '@ui/layout'
 
@@ -26,9 +25,7 @@ export const Drawer = ({ intl, type, visible, onClose, onOpenCatalog, menu }: Pr
   <UIDrawer visible={visible} onClose={onClose}>
     <Column pt={20}>
       <Layout pl={20}>
-        <Link href='/'>
-          <LogoIcon width={104} height={40} color='dimgray' />
-        </Link>
+        <Brand name={menu.brand ?? 'Serenity'} href='/' logo={menu.logo} />
       </Layout>
       <Layout flexBasis={20} />
       <Layout>
@@ -81,6 +78,11 @@ export const Drawer = ({ intl, type, visible, onClose, onOpenCatalog, menu }: Pr
           <Item href={menu.loginUrl}>{intl.formatMessage(messages.login)}</Item>
         </WithoutUser>
       </Layout>
+      <WithoutUser>
+        <Layout>
+          <Item href={menu.registrationUrl}>{intl.formatMessage(messages.register)}</Item>
+        </Layout>
+      </WithoutUser>
     </Column>
   </UIDrawer>
 )

@@ -95,7 +95,7 @@ function Submit({ buttonProps, isSubmitting }: OryNodeButtonProps) {
   return (
     <div className={actions}>
       <Condition match={kind === 'login'}>
-        <Link className={outline} href='/registration'>
+        <Link className={outline} variant='standalone' href='/registration'>
           {intl.formatMessage(messages.register)}
         </Link>
       </Condition>

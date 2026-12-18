@@ -9,9 +9,6 @@ import { Condition }            from '@ui/condition'
 import { Box }                  from '@ui/layout'
 import { Column }               from '@ui/layout'
 import { Layout }               from '@ui/layout'
-import Catalog                  from '@site/catalog-fragment'
-import Footer                   from '@site/footer-fragment'
-import Navigation               from '@site/navigation-fragment'
 import ProjectCustomer          from '@site/project-customer-fragment'
 import ProjectsDetail           from '@site/projects-detail-fragment'
 
@@ -25,8 +22,6 @@ export const ProjectsDetailPage = ({
   id: string
 }) => (
   <>
-    <Navigation {...navigation} />
-    <Catalog />
     <Layout justifyContent='center'>
       <Layout maxWidth={1200} px={[20, 20, 40]} pt={40} boxSizing='border-box' width='100%'>
         <Box flexDirection={['column', 'row']} width='100%'>
@@ -56,6 +51,5 @@ export const ProjectsDetailPage = ({
         />
       </Condition>
     </Column>
-    <Footer />
   </>
 )

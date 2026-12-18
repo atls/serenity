@@ -21,7 +21,6 @@
     "@types/react-dom": "19.3.0",
     "@ui/button": "workspace:*",
     "@ui/drawer": "workspace:*",
-    "@ui/hamburger": "workspace:*",
     "@ui/layout": "workspace:*",
     "@ui/listview": "workspace:*",
     "@ui/text": "workspace:*",

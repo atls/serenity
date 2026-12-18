@@ -2,8 +2,8 @@ import type { CatalogViewProps } from './catalog.interfaces.js'
 
 import React                     from 'react'
 
+import { MenuToggle }            from '@serenity/ui/button'
 import { SlideDrawer }           from '@ui/drawer'
-import { Hamburger }             from '@ui/hamburger'
 import { Listview }              from '@ui/listview'
 
 export const Mobile = ({
@@ -15,7 +15,7 @@ export const Mobile = ({
   <SlideDrawer visible={visible} direction='bottom'>
     <Listview
       data={data}
-      closeIcon={<Hamburger active={visible} onClose={onClose} />}
+      closeIcon={<MenuToggle active={visible} onClose={onClose} />}
       path={linksPath}
     />
   </SlideDrawer>

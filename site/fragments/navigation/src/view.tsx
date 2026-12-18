@@ -3,24 +3,31 @@ import type { PropsWithChildren }         from 'react'
 
 import type { View as Props }             from './interfaces/view.js'
 
-import { Link as NavLink }                from '@atls-ui-parts/link'
 import { WithUser as BaseWithUser }       from '@atls/react-user'
 import { WithoutUser as BaseWithoutUser } from '@atls/react-user'
 import React                              from 'react'
 
-import { Link }                           from '@serenity/ui/routing'
-import { Button }                         from '@ui/button'
+import { Brand }                          from '@serenity/ui/brand'
+import { Button }                         from '@serenity/ui/button'
+import { MenuToggle }                     from '@serenity/ui/button'
+import { Header }                         from '@serenity/ui/layout'
+import { Nav }                            from '@serenity/ui/layout'
+import { Box }                            from '@serenity/ui/layout'
+import { Link }                           from '@serenity/ui/link'
+import { ThemeSwitch }                    from '@serenity/ui/theme-switch'
 import { Condition }                      from '@ui/condition'
 import { DrawerProvider }                 from '@ui/drawer'
-import { Hamburger }                      from '@ui/hamburger'
-import { ArrowDownIcon }                  from '@ui/icons'
-import { LogoIcon }                       from '@ui/icons'
-import { Layout }                         from '@ui/layout'
-import { Row }                            from '@ui/layout'
-import { Navigation as UINavigation }     from '@ui/navigation'
+import { quiet }                          from '@serenity/ui/button'
 
 import { Drawer }                         from './drawer.js'
 import { Profile }                        from './profile.js'
+import { header }                         from './styles.css.js'
+import { group }                          from './styles.css.js'
+import { right }                          from './styles.css.js'
+import { plain }                          from './styles.css.js'
+import { join }                           from './styles.css.js'
+import { catalog }                        from './styles.css.js'
+import { mobile }                         from './styles.css.js'
 import messages                           from './locales/messages.js'
 
 const WithUser = BaseWithUser as ComponentType<PropsWithChildren>
@@ -38,61 +45,44 @@ export const Navigation = ({
   menu,
 }: Props) => (
   <DrawerProvider>
-    <UINavigation>
-      <Layout flexBasis={32} />
-      <Layout alignItems='center'>
-        <Link href='/'>
-          <LogoIcon width={52} height={20} />
+    <Header className={header}>
+      <Brand name={menu.brand ?? 'Serenity'} href='/' compact logo={menu.logo} />
+      <Nav className={group}>
+        <Button
+          shape={catalog}
+          appearance={quiet}
+          aria-expanded={visibleCatalog}
+          onClick={visibleCatalog ? closeCatalog : openCatalog}
+        >
+          {intl.formatMessage(messages.catalog)}
+        </Button>
+        <Link className={plain} href='/specialists'>
+          {intl.formatMessage(messages.specialists)}
         </Link>
-      </Layout>
-      <Layout flexGrow={1}>
-        <Row display={['none', 'flex']}>
-          <Layout flexBasis={68} />
-          <Layout alignItems='center'>
-            <Button
-              color={visibleCatalog ? 'whiteBlack' : 'chicago'}
-              fontWeight='bold'
-              borderRadius='large'
-              onClick={() => {
-                if (visibleCatalog) closeCatalog()
-                else openCatalog()
-              }}
-            >
-              {intl.formatMessage(messages.catalog)}
-              <ArrowDownIcon color='currentColor' />
-            </Button>
-          </Layout>
-          <Layout flexBasis={32} />
-          <Layout>
-            <NavLink icon={false} href='/specialists'>
-              {intl.formatMessage(messages.specialists)}
-            </NavLink>
-          </Layout>
-          <Layout flexBasis={32} />
-          <Layout>
-            <NavLink icon={false} href='/projects'>
-              {intl.formatMessage(messages.orders)}
-            </NavLink>
-          </Layout>
-        </Row>
-      </Layout>
-      <Layout display={['none', 'flex']} flexGrow={[0, 1]}>
+        <Link className={plain} href='/projects'>
+          {intl.formatMessage(messages.orders)}
+        </Link>
+      </Nav>
+      <Box className={right}>
+        <ThemeSwitch />
         <WithUser>
           <Profile {...profile} intl={intl} menu={menu} />
         </WithUser>
-      </Layout>
-      <Layout>
         <WithoutUser>
-          <NavLink icon={false} href={menu.loginUrl}>
+          <Link className={plain} href={menu.loginUrl}>
             {intl.formatMessage(messages.login)}
-          </NavLink>
+          </Link>
+          <Box className={group}>
+            <Link className={join} variant='standalone' href={menu.registrationUrl}>
+              {intl.formatMessage(messages.register)}
+            </Link>
+          </Box>
         </WithoutUser>
-      </Layout>
-      <Layout flexBasis={[24, 32, 32]} />
-      <Layout display={['flex', 'none']}>
-        <Hamburger active={visibleMenu} onOpen={openMenu} onClose={closeMenu} />
-      </Layout>
-    </UINavigation>
+        <Box className={mobile}>
+          <MenuToggle active={visibleMenu} onOpen={openMenu} onClose={closeMenu} />
+        </Box>
+      </Box>
+    </Header>
     <Drawer
       {...profile}
       intl={intl}

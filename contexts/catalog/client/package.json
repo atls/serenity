@@ -8,11 +8,13 @@
     "./category/filter": "./src/category/features/filter/index.ts"
   },
   "dependencies": {
+    "@serenity/theme": "workspace:*",
     "@serenity/ui": "workspace:*",
     "@ui/accordion": "workspace:*",
     "@ui/icons": "workspace:*",
     "@ui/layout": "workspace:*",
     "@ui/text": "workspace:*",
+    "@vanilla-extract/css": "1.21.3",
     "graphql": "16.14.2",
     "graphql-tag": "2.12.6",
     "next": "16.5.1",

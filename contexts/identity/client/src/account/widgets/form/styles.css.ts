@@ -54,12 +54,6 @@ export const notify = style({ color: color.text.error, ...typography.label.md })
 export const alternate = style({ textAlign: 'center', marginTop: 20, ...typography.label.md })
 globalStyle(`.${fields} input`, { minWidth: 0 })
 
-globalStyle(`.${fields} a.${outline}`, {
-  display: 'inline-flex',
-  justifyContent: 'center',
-  alignItems: 'center',
-})
-
 export const address = style({ width: '100%', display: 'grid', gap: 10 })
 export const caption = style({ ...typography.label.md, color: color.text.primary })
 export const parts = style({

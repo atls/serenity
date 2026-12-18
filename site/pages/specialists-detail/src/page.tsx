@@ -1,28 +1,19 @@
+'use client'
+
 import type { ComponentProps }                        from 'react'
 
-import { useRouter }                                  from 'next/router.js'
 import React                                          from 'react'
 
-import { displayName }                                from '@collaboration/client/specialist/name'
-
-import { Metadata }                                   from './metadata.js'
 import { SpecialistsDetailPage as SpecialistsDetail } from './view.js'
 import { useData }                                    from './hook/hook.js'
 
 const SpecialistsDetailPage = ({
+  id,
   navigation,
-}: Pick<ComponentProps<typeof SpecialistsDetail>, 'navigation'>) => {
-  const router = useRouter()
-  const param = router.query.id
-  const id = (Array.isArray(param) ? param[0] : param) ?? null
+}: Pick<ComponentProps<typeof SpecialistsDetail>, 'navigation'> & { id: string }) => {
   const specialist = useData(id)
 
-  return (
-    <>
-      <Metadata label={displayName(specialist)} />
-      <SpecialistsDetail navigation={navigation} specialist={specialist} />
-    </>
-  )
+  return <SpecialistsDetail navigation={navigation} specialist={specialist} />
 }
 
 export default SpecialistsDetailPage

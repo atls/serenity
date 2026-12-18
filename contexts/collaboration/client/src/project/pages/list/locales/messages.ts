@@ -1,11 +1,9 @@
-import { defineMessages } from 'react-intl'
-
 const scope = 'project.list'
 
-export default defineMessages({
+export default {
   title: {
     id: `${scope}.title`,
-    defaultMessage: 'Splato',
+    defaultMessage: 'Заказы',
   },
 
   description: {
@@ -16,4 +14,4 @@ export default defineMessages({
     id: `${scope}.filter_title`,
     defaultMessage: 'Специализации',
   },
-})
+} as const

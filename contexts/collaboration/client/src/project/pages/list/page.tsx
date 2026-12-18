@@ -1,8 +1,10 @@
+'use client'
+
 import React                 from 'react'
 
 import { Filters }           from './fragments/filters/fragment.js'
 import { Results }           from './fragments/results/fragment.js'
-import { useQueryParameter } from '../../../useQueryParameter.js'
+import { useQueryParameter } from '../../../hook/hook.js'
 
 export function ProjectsPage() {
   const [query, search] = useQueryParameter('q')

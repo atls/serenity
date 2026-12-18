@@ -7,6 +7,7 @@
   "dependencies": {
     "@atls-ui-parts/link": "2.0.1",
     "@serenity/api": "workspace:*",
+    "@serenity/theme": "workspace:*",
     "@serenity/ui": "workspace:*",
     "@ui/condition": "workspace:*",
     "@vanilla-extract/css": "1.21.3",
@@ -27,7 +28,6 @@
     "@ui/button": "workspace:*",
     "@ui/drawer": "workspace:*",
     "@ui/dropdown": "workspace:*",
-    "@ui/hamburger": "workspace:*",
     "@ui/icons": "workspace:*",
     "@ui/layout": "workspace:*",
     "@ui/navigation": "workspace:*",

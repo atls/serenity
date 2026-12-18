@@ -1,22 +1,22 @@
 import 'global-jsdom/register'
 import '@serenity/ui/tests/hyperion'
 
-import assert                   from 'node:assert/strict'
-import { it }                   from 'node:test'
+import assert             from 'node:assert/strict'
+import { it }             from 'node:test'
 
-import { ApolloClient }         from '@apollo/client'
-import { ApolloLink }           from '@apollo/client'
-import { InMemoryCache }        from '@apollo/client'
-import { Observable }           from '@apollo/client'
-import { ApolloProvider }       from '@apollo/client/react'
-import { fireEvent }            from '@testing-library/react'
-import { render }               from '@testing-library/react'
-import { waitFor }              from '@testing-library/react'
-import { MemoryRouterProvider } from 'next-router-mock/MemoryRouterProvider/next-13.5'
-import { IntlProvider }         from 'react-intl'
-import React                    from 'react'
+import { ApolloClient }   from '@apollo/client'
+import { ApolloLink }     from '@apollo/client'
+import { InMemoryCache }  from '@apollo/client'
+import { Observable }     from '@apollo/client'
+import { ApolloProvider } from '@apollo/client/react'
+import { fireEvent }      from '@testing-library/react'
+import { render }         from '@testing-library/react'
+import { waitFor }        from '@testing-library/react'
+import { IntlProvider }   from 'react-intl'
+import React              from 'react'
 
-import { ThemeProvider }        from '@ui/theme'
+import { Navigation }     from '@serenity/ui/tests/navigation'
+import { ThemeProvider }  from '@ui/theme'
 
 const { ProjectsPage } = await import('../../index.js')
 
@@ -43,12 +43,7 @@ it('keeps the category and unrelated URL parameters when clearing the project se
     client.stop()
   })
   const view = render(
-    <MemoryRouterProvider
-      url='/projects?q=floor&catId=repairs&sort=new'
-      onReplace={(url) => {
-        routes.push(url)
-      }}
-    >
+    <Navigation url='/projects?q=floor&catId=repairs&sort=new' routes={routes}>
       <ApolloProvider client={client}>
         <IntlProvider locale='ru' defaultLocale='ru'>
           <ThemeProvider>
@@ -56,7 +51,7 @@ it('keeps the category and unrelated URL parameters when clearing the project se
           </ThemeProvider>
         </IntlProvider>
       </ApolloProvider>
-    </MemoryRouterProvider>
+    </Navigation>
   )
   t.after(view.unmount)
   const input = view.getByRole('searchbox')

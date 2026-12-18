@@ -299,6 +299,10 @@ const RAW_RUNTIME_STATE =
       "reference": "workspace:shared/client/api"\
     },\
     {\
+      "name": "@serenity/theme",\
+      "reference": "workspace:shared/client/theme"\
+    },\
+    {\
       "name": "@serenity/ui",\
       "reference": "workspace:shared/client/ui"\
     },\
@@ -377,10 +381,6 @@ const RAW_RUNTIME_STATE =
     {\
       "name": "@ui/gallery",\
       "reference": "workspace:ui/gallery"\
-    },\
-    {\
-      "name": "@ui/hamburger",\
-      "reference": "workspace:ui/hamburger"\
     },\
     {\
       "name": "@ui/icons",\
@@ -522,9 +522,10 @@ const RAW_RUNTIME_STATE =
     ["@search/service", ["workspace:search/service"]],\
     ["@serenity/api", ["virtual:13c0ecfe7b22fec8d72c3b0bdfac5e6e3e1d2a083ed0d47ad530479c6556273cb251faad99ff49b92b1b6d721af54d11930e26bb729ceb26f62771be421cd29e#workspace:shared/client/api", "virtual:16e1615c0540fce48e3e657fdaa6ee6f268fbf634ac51c2d02220b62bef0d255a8ee98d293176de712fa2d21806e3ee75bce8ad9616ec26e25963d652763bce3#workspace:shared/client/api", "virtual:17992010871af3c1e266eee2e813b9f00bd9bf8b6697d5960a45903f5b11bb4fadc968f80252d7e75f98f3f43da5a44670f42422eaf9cc7478ad6c3eb38a4e2a#workspace:shared/client/api", "workspace:shared/client/api"]],\
     ["@serenity/error-reporting", ["virtual:27e4f2215b0812a81e5ade907acd0473127807a716500e0320147576ba85deb7cdf13795fe12a39f387997d719981de32245be12b2a65a35c56574233702e86e#workspace:backend/error-reporting", "virtual:baf2beebd9150d0f5a8d531ee537d8496da8e4c81081a3e49588af74231ee8b90189240401fe95877b29ce15c5b148af99f78dd8e36dee0a42fa43da9651dacf#workspace:backend/error-reporting", "workspace:backend/error-reporting"]],\
-    ["@serenity/ui", ["virtual:05913af2711d8e7739c2f19b40ea2cfb80585a1133b7c057519c40837fdd51e7b8aabc21ca5d946705be5109d7df1fca694d0c8bc299d30eb9dafe455ee288b3#workspace:shared/client/ui", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:shared/client/ui", "virtual:5204c4f9232dc7821ddfd02f4ebc49146832184aee724efb3d4f274a13f17c8fa258368c9284b2aa0177166c75eebf08be49933389ea1cc367eaa672ce4088e0#workspace:shared/client/ui", "virtual:ce10d013b3c77ad8f3fd80ab69b59c07b3c95f166e9fab1571e1d59d549b31b4ac396450bd99e3648bcb2575dee52bae1db5c06f23f44f7cfc5463e01bb46c94#workspace:shared/client/ui", "virtual:f1e8df1615e434eeabcbed7231421a28365273eea82f752d8b09063b41b1e4173bc24c8957b5f4df13ed5aae1aa84c3a703b3443cdcc38fe061ae3e4bea987ac#workspace:shared/client/ui", "workspace:shared/client/ui"]],\
+    ["@serenity/theme", ["workspace:shared/client/theme"]],\
+    ["@serenity/ui", ["virtual:05913af2711d8e7739c2f19b40ea2cfb80585a1133b7c057519c40837fdd51e7b8aabc21ca5d946705be5109d7df1fca694d0c8bc299d30eb9dafe455ee288b3#workspace:shared/client/ui", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:shared/client/ui", "virtual:480a8797c51eb65a51e7fb15f2261ba8e2d1b3a4f779b4c06d86c4d2d9aaadc4118aa268234158493c5e2832a6968d26f2c601be6ca1e9a9781794baea2d8d9f#workspace:shared/client/ui", "virtual:5204c4f9232dc7821ddfd02f4ebc49146832184aee724efb3d4f274a13f17c8fa258368c9284b2aa0177166c75eebf08be49933389ea1cc367eaa672ce4088e0#workspace:shared/client/ui", "virtual:ce10d013b3c77ad8f3fd80ab69b59c07b3c95f166e9fab1571e1d59d549b31b4ac396450bd99e3648bcb2575dee52bae1db5c06f23f44f7cfc5463e01bb46c94#workspace:shared/client/ui", "virtual:f1e8df1615e434eeabcbed7231421a28365273eea82f752d8b09063b41b1e4173bc24c8957b5f4df13ed5aae1aa84c3a703b3443cdcc38fe061ae3e4bea987ac#workspace:shared/client/ui", "workspace:shared/client/ui"]],\
     ["@site/catalog-fragment", ["virtual:c5372778a800d792215d0f13c890cee3533a47d0b8dc81ea34ad68a8a73cbc674bdd9febab020f47163fe2970a3e3cb6d248fdceff4f8d10b80f8b2aa3c24bdd#workspace:site/fragments/catalog", "virtual:facf602d67d3a47a69fde649069c8ea8a55ca154f018eb70d1cffe46b142bea432e2bb2de4bc47d81d2900c54aade279ddb84c097b3372f591736a2cf077aeef#workspace:site/fragments/catalog", "workspace:site/fragments/catalog"]],\
-    ["@site/footer-fragment", ["virtual:c5372778a800d792215d0f13c890cee3533a47d0b8dc81ea34ad68a8a73cbc674bdd9febab020f47163fe2970a3e3cb6d248fdceff4f8d10b80f8b2aa3c24bdd#workspace:site/fragments/footer", "virtual:facf602d67d3a47a69fde649069c8ea8a55ca154f018eb70d1cffe46b142bea432e2bb2de4bc47d81d2900c54aade279ddb84c097b3372f591736a2cf077aeef#workspace:site/fragments/footer", "workspace:site/fragments/footer"]],\
+    ["@site/footer-fragment", ["virtual:43c5bbaafe01277f08f38c9896ce305d8af4850712be853ac1cefa70165dc710a9cb26cfed0e89741076fd5b061817e5e782e8b8b5b58a8d3ef9a830ec0635c6#workspace:site/fragments/footer", "virtual:c5372778a800d792215d0f13c890cee3533a47d0b8dc81ea34ad68a8a73cbc674bdd9febab020f47163fe2970a3e3cb6d248fdceff4f8d10b80f8b2aa3c24bdd#workspace:site/fragments/footer", "workspace:site/fragments/footer"]],\
     ["@site/navigation-fragment", ["virtual:c5372778a800d792215d0f13c890cee3533a47d0b8dc81ea34ad68a8a73cbc674bdd9febab020f47163fe2970a3e3cb6d248fdceff4f8d10b80f8b2aa3c24bdd#workspace:site/fragments/navigation", "virtual:facf602d67d3a47a69fde649069c8ea8a55ca154f018eb70d1cffe46b142bea432e2bb2de4bc47d81d2900c54aade279ddb84c097b3372f591736a2cf077aeef#workspace:site/fragments/navigation", "workspace:site/fragments/navigation"]],\
     ["@site/project-customer-fragment", ["virtual:43c5bbaafe01277f08f38c9896ce305d8af4850712be853ac1cefa70165dc710a9cb26cfed0e89741076fd5b061817e5e782e8b8b5b58a8d3ef9a830ec0635c6#workspace:site/fragments/project-customer", "virtual:c5372778a800d792215d0f13c890cee3533a47d0b8dc81ea34ad68a8a73cbc674bdd9febab020f47163fe2970a3e3cb6d248fdceff4f8d10b80f8b2aa3c24bdd#workspace:site/fragments/project-customer", "workspace:site/fragments/project-customer"]],\
     ["@site/projects-detail-fragment", ["virtual:43c5bbaafe01277f08f38c9896ce305d8af4850712be853ac1cefa70165dc710a9cb26cfed0e89741076fd5b061817e5e782e8b8b5b58a8d3ef9a830ec0635c6#workspace:site/fragments/projects-detail", "virtual:c5372778a800d792215d0f13c890cee3533a47d0b8dc81ea34ad68a8a73cbc674bdd9febab020f47163fe2970a3e3cb6d248fdceff4f8d10b80f8b2aa3c24bdd#workspace:site/fragments/projects-detail", "workspace:site/fragments/projects-detail"]],\
@@ -537,12 +538,11 @@ const RAW_RUNTIME_STATE =
     ["@ui/button", ["virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/button", "virtual:badda5cc59eaf97c09361b139fb4b45534370de342518df50988d3e210a82764f25de639d293b6d6d84866e4a0105263ae3f234ca9233787fa651d59cd86fc81#workspace:ui/button", "workspace:ui/button"]],\
     ["@ui/carousel", ["virtual:16e1615c0540fce48e3e657fdaa6ee6f268fbf634ac51c2d02220b62bef0d255a8ee98d293176de712fa2d21806e3ee75bce8ad9616ec26e25963d652763bce3#workspace:ui/carousel", "workspace:ui/carousel"]],\
     ["@ui/chat", ["virtual:16e1615c0540fce48e3e657fdaa6ee6f268fbf634ac51c2d02220b62bef0d255a8ee98d293176de712fa2d21806e3ee75bce8ad9616ec26e25963d652763bce3#workspace:ui/chat", "workspace:ui/chat"]],\
-    ["@ui/condition", ["virtual:43c5bbaafe01277f08f38c9896ce305d8af4850712be853ac1cefa70165dc710a9cb26cfed0e89741076fd5b061817e5e782e8b8b5b58a8d3ef9a830ec0635c6#workspace:ui/condition", "virtual:480a8797c51eb65a51e7fb15f2261ba8e2d1b3a4f779b4c06d86c4d2d9aaadc4118aa268234158493c5e2832a6968d26f2c601be6ca1e9a9781794baea2d8d9f#workspace:ui/condition", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/condition", "workspace:ui/condition"]],\
+    ["@ui/condition", ["virtual:43c5bbaafe01277f08f38c9896ce305d8af4850712be853ac1cefa70165dc710a9cb26cfed0e89741076fd5b061817e5e782e8b8b5b58a8d3ef9a830ec0635c6#workspace:ui/condition", "virtual:480a8797c51eb65a51e7fb15f2261ba8e2d1b3a4f779b4c06d86c4d2d9aaadc4118aa268234158493c5e2832a6968d26f2c601be6ca1e9a9781794baea2d8d9f#workspace:ui/condition", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#workspace:ui/condition", "workspace:ui/condition"]],\
     ["@ui/divider", ["virtual:5204c4f9232dc7821ddfd02f4ebc49146832184aee724efb3d4f274a13f17c8fa258368c9284b2aa0177166c75eebf08be49933389ea1cc367eaa672ce4088e0#workspace:ui/divider", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/divider", "workspace:ui/divider"]],\
     ["@ui/drawer", ["virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/drawer", "workspace:ui/drawer"]],\
     ["@ui/dropdown", ["virtual:02b3dca6caa0881bb1e242e7812f79c53a6b52572d97103c0d18d2f8f62c8a7b82c367e68dcae19f1a834f250808575a24b748fcdfabca7b500ae25ea353da85#workspace:ui/dropdown", "workspace:ui/dropdown"]],\
     ["@ui/gallery", ["virtual:0d5c7d3dff7fb2e06482f2bfc31f38a4f36fe7acf1456074efdb9dfb9acf35627d8d8a9d6227c793a13c4bdcb01b9aa206ebf89695b8b5d4823d9e942575a7e7#workspace:ui/gallery", "workspace:ui/gallery"]],\
-    ["@ui/hamburger", ["virtual:f1e8df1615e434eeabcbed7231421a28365273eea82f752d8b09063b41b1e4173bc24c8957b5f4df13ed5aae1aa84c3a703b3443cdcc38fe061ae3e4bea987ac#workspace:ui/hamburger", "workspace:ui/hamburger"]],\
     ["@ui/icons", ["virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/icons", "virtual:7bd482473e51218fab0030afaf3e8fcc5cf23871e1907cc8ac2aa1a6287698bc43c031e3746900c5f9e3fa8eaf8fc2ed4158f4585c4b16bae928d20d1df593d3#workspace:ui/icons", "virtual:ce10d013b3c77ad8f3fd80ab69b59c07b3c95f166e9fab1571e1d59d549b31b4ac396450bd99e3648bcb2575dee52bae1db5c06f23f44f7cfc5463e01bb46c94#workspace:ui/icons", "workspace:ui/icons"]],\
     ["@ui/image", ["virtual:16e1615c0540fce48e3e657fdaa6ee6f268fbf634ac51c2d02220b62bef0d255a8ee98d293176de712fa2d21806e3ee75bce8ad9616ec26e25963d652763bce3#workspace:ui/image", "workspace:ui/image"]],\
     ["@ui/input", ["virtual:16e1615c0540fce48e3e657fdaa6ee6f268fbf634ac51c2d02220b62bef0d255a8ee98d293176de712fa2d21806e3ee75bce8ad9616ec26e25963d652763bce3#workspace:ui/input", "virtual:5204c4f9232dc7821ddfd02f4ebc49146832184aee724efb3d4f274a13f17c8fa258368c9284b2aa0177166c75eebf08be49933389ea1cc367eaa672ce4088e0#workspace:ui/input", "workspace:ui/input"]],\
@@ -1411,6 +1411,74 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["@atls-ui-parts/button", [\
+      ["npm:1.2.4", {\
+        "packageLocation": "../.yarn/berry/cache/@atls-ui-parts-button-npm-1.2.4-42c73f03da-10.zip/node_modules/@atls-ui-parts/button/",\
+        "packageDependencies": [\
+          ["@atls-ui-parts/button", "npm:1.2.4"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
+      ["virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:1.2.4", {\
+        "packageLocation": "./.yarn/__virtual__/@atls-ui-parts-button-virtual-bf13719def/2/.yarn/berry/cache/@atls-ui-parts-button-npm-1.2.4-42c73f03da-10.zip/node_modules/@atls-ui-parts/button/",\
+        "packageDependencies": [\
+          ["@atls-ui-parts/button", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:1.2.4"],\
+          ["@atls-ui-parts/theme", "virtual:bf13719defb277e984b1686139d7b6a2130d622acbcfb27566fb2514bd8a984b4dd22ceab0e5d1c52220175131d69d338663913b1e8e502ad376ac2a800494b1#npm:1.4.4"],\
+          ["@atls-ui/theme", "npm:1.1.0"],\
+          ["@types/react", "npm:19.3.3"],\
+          ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
+          ["@types/vanilla-extract__css", null],\
+          ["@types/vanilla-extract__dynamic", null],\
+          ["@vanilla-extract/css", "npm:1.21.3"],\
+          ["@vanilla-extract/dynamic", "npm:2.1.5"],\
+          ["clsx", "npm:2.1.1"],\
+          ["rainbow-sprinkles", "virtual:bf13719defb277e984b1686139d7b6a2130d622acbcfb27566fb2514bd8a984b4dd22ceab0e5d1c52220175131d69d338663913b1e8e502ad376ac2a800494b1#npm:1.0.0"],\
+          ["react", "npm:19.3.1"],\
+          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
+        ],\
+        "packagePeers": [\
+          "@types/react-dom",\
+          "@types/react",\
+          "@types/vanilla-extract__css",\
+          "@types/vanilla-extract__dynamic",\
+          "@vanilla-extract/css",\
+          "@vanilla-extract/dynamic",\
+          "react-dom",\
+          "react"\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@atls-ui-parts/condition", [\
+      ["npm:1.2.2", {\
+        "packageLocation": "../.yarn/berry/cache/@atls-ui-parts-condition-npm-1.2.2-9a6151bc0b-10.zip/node_modules/@atls-ui-parts/condition/",\
+        "packageDependencies": [\
+          ["@atls-ui-parts/condition", "npm:1.2.2"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
+      ["virtual:7c5ce98484fdc33ad88e7f21c82a6e6f59af37e67fc2bf012f3142322ae2ca71ba4240a200b52d0df9acd3fd9b99fd9f74ae7450249c70d9fa514bc109d61507#npm:1.2.2", {\
+        "packageLocation": "./.yarn/__virtual__/@atls-ui-parts-condition-virtual-f308d1ae82/2/.yarn/berry/cache/@atls-ui-parts-condition-npm-1.2.2-9a6151bc0b-10.zip/node_modules/@atls-ui-parts/condition/",\
+        "packageDependencies": [\
+          ["@atls-ui-parts/condition", "virtual:7c5ce98484fdc33ad88e7f21c82a6e6f59af37e67fc2bf012f3142322ae2ca71ba4240a200b52d0df9acd3fd9b99fd9f74ae7450249c70d9fa514bc109d61507#npm:1.2.2"],\
+          ["@types/framer-motion", null],\
+          ["@types/react", "npm:19.3.3"],\
+          ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
+          ["framer-motion", "virtual:7c5ce98484fdc33ad88e7f21c82a6e6f59af37e67fc2bf012f3142322ae2ca71ba4240a200b52d0df9acd3fd9b99fd9f74ae7450249c70d9fa514bc109d61507#npm:12.43.0"],\
+          ["react", "npm:19.3.1"],\
+          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
+        ],\
+        "packagePeers": [\
+          "@types/framer-motion",\
+          "@types/react-dom",\
+          "@types/react",\
+          "framer-motion",\
+          "react-dom",\
+          "react"\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["@atls-ui-parts/icons", [\
       ["npm:1.0.1", {\
         "packageLocation": "../.yarn/berry/cache/@atls-ui-parts-icons-npm-1.0.1-00a9547156-10.zip/node_modules/@atls-ui-parts/icons/",\
@@ -1435,6 +1503,23 @@ const RAW_RUNTIME_STATE =
           "react"\
         ],\
         "linkType": "HARD"\
+      }],\
+      ["virtual:32d07c6a30134d6d4f7d81ff4f5f59973aaeb27632002f146c995b9ffc7896ecfa28aafaa97695952cfa4e545d08e8592552475434a3cf349cc96bc35cfaa8e2#npm:1.0.1", {\
+        "packageLocation": "./.yarn/__virtual__/@atls-ui-parts-icons-virtual-3bbaa0045e/2/.yarn/berry/cache/@atls-ui-parts-icons-npm-1.0.1-00a9547156-10.zip/node_modules/@atls-ui-parts/icons/",\
+        "packageDependencies": [\
+          ["@atls-ui-parts/icons", "virtual:32d07c6a30134d6d4f7d81ff4f5f59973aaeb27632002f146c995b9ffc7896ecfa28aafaa97695952cfa4e545d08e8592552475434a3cf349cc96bc35cfaa8e2#npm:1.0.1"],\
+          ["@types/react", "npm:19.3.3"],\
+          ["@types/react-dom", null],\
+          ["react", "npm:19.3.1"],\
+          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
+        ],\
+        "packagePeers": [\
+          "@types/react-dom",\
+          "@types/react",\
+          "react-dom",\
+          "react"\
+        ],\
+        "linkType": "HARD"\
       }]\
     ]],\
     ["@atls-ui-parts/input", [\
@@ -1445,12 +1530,42 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
+      ["virtual:480a8797c51eb65a51e7fb15f2261ba8e2d1b3a4f779b4c06d86c4d2d9aaadc4118aa268234158493c5e2832a6968d26f2c601be6ca1e9a9781794baea2d8d9f#npm:2.0.1", {\
+        "packageLocation": "./.yarn/__virtual__/@atls-ui-parts-input-virtual-32d07c6a30/2/.yarn/berry/cache/@atls-ui-parts-input-npm-2.0.1-06b0475a34-10.zip/node_modules/@atls-ui-parts/input/",\
+        "packageDependencies": [\
+          ["@atls-ui-parts/icons", "virtual:32d07c6a30134d6d4f7d81ff4f5f59973aaeb27632002f146c995b9ffc7896ecfa28aafaa97695952cfa4e545d08e8592552475434a3cf349cc96bc35cfaa8e2#npm:1.0.1"],\
+          ["@atls-ui-parts/input", "virtual:480a8797c51eb65a51e7fb15f2261ba8e2d1b3a4f779b4c06d86c4d2d9aaadc4118aa268234158493c5e2832a6968d26f2c601be6ca1e9a9781794baea2d8d9f#npm:2.0.1"],\
+          ["@atls-ui-parts/theme", "virtual:32d07c6a30134d6d4f7d81ff4f5f59973aaeb27632002f146c995b9ffc7896ecfa28aafaa97695952cfa4e545d08e8592552475434a3cf349cc96bc35cfaa8e2#npm:1.4.4"],\
+          ["@atls-ui/theme", "npm:1.1.0"],\
+          ["@types/react", "npm:19.3.3"],\
+          ["@types/react-dom", null],\
+          ["@types/vanilla-extract__css", null],\
+          ["@types/vanilla-extract__dynamic", null],\
+          ["@vanilla-extract/css", "npm:1.21.3"],\
+          ["@vanilla-extract/dynamic", null],\
+          ["clsx", "npm:2.1.1"],\
+          ["libphonenumber-js", "npm:1.13.12"],\
+          ["react", "npm:19.3.1"],\
+          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
+        ],\
+        "packagePeers": [\
+          "@types/react-dom",\
+          "@types/react",\
+          "@types/vanilla-extract__css",\
+          "@types/vanilla-extract__dynamic",\
+          "@vanilla-extract/css",\
+          "@vanilla-extract/dynamic",\
+          "react-dom",\
+          "react"\
+        ],\
+        "linkType": "HARD"\
+      }],\
       ["virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:2.0.1", {\
         "packageLocation": "./.yarn/__virtual__/@atls-ui-parts-input-virtual-2db9d90018/2/.yarn/berry/cache/@atls-ui-parts-input-npm-2.0.1-06b0475a34-10.zip/node_modules/@atls-ui-parts/input/",\
         "packageDependencies": [\
           ["@atls-ui-parts/icons", "virtual:2db9d90018149a3e1f66f8c1b000ff489a3bb0a78b9a6ecaae96a8fa5a2e3d40206e01a0ac40918d279b071547e32122737be8fb564eed556982c4829c3957c7#npm:1.0.1"],\
           ["@atls-ui-parts/input", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:2.0.1"],\
-          ["@atls-ui-parts/theme", "virtual:2db9d90018149a3e1f66f8c1b000ff489a3bb0a78b9a6ecaae96a8fa5a2e3d40206e01a0ac40918d279b071547e32122737be8fb564eed556982c4829c3957c7#npm:1.4.4"],\
+          ["@atls-ui-parts/theme", "virtual:bf13719defb277e984b1686139d7b6a2130d622acbcfb27566fb2514bd8a984b4dd22ceab0e5d1c52220175131d69d338663913b1e8e502ad376ac2a800494b1#npm:1.4.4"],\
           ["@atls-ui/theme", "npm:1.1.0"],\
           ["@types/react", "npm:19.3.3"],\
           ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
@@ -1476,6 +1591,43 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["@atls-ui-parts/layout", [\
+      ["npm:1.0.16", {\
+        "packageLocation": "../.yarn/berry/cache/@atls-ui-parts-layout-npm-1.0.16-00e85c6e2d-10.zip/node_modules/@atls-ui-parts/layout/",\
+        "packageDependencies": [\
+          ["@atls-ui-parts/layout", "npm:1.0.16"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
+      ["virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:1.0.16", {\
+        "packageLocation": "./.yarn/__virtual__/@atls-ui-parts-layout-virtual-e362f666ae/2/.yarn/berry/cache/@atls-ui-parts-layout-npm-1.0.16-00e85c6e2d-10.zip/node_modules/@atls-ui-parts/layout/",\
+        "packageDependencies": [\
+          ["@atls-ui-parts/layout", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:1.0.16"],\
+          ["@atls-ui-parts/theme", "virtual:bf13719defb277e984b1686139d7b6a2130d622acbcfb27566fb2514bd8a984b4dd22ceab0e5d1c52220175131d69d338663913b1e8e502ad376ac2a800494b1#npm:1.4.4"],\
+          ["@types/react", "npm:19.3.3"],\
+          ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
+          ["@types/vanilla-extract__css", null],\
+          ["@types/vanilla-extract__dynamic", null],\
+          ["@vanilla-extract/css", "npm:1.21.3"],\
+          ["@vanilla-extract/dynamic", "npm:2.1.5"],\
+          ["clsx", "npm:2.1.1"],\
+          ["rainbow-sprinkles", "virtual:bf13719defb277e984b1686139d7b6a2130d622acbcfb27566fb2514bd8a984b4dd22ceab0e5d1c52220175131d69d338663913b1e8e502ad376ac2a800494b1#npm:1.0.0"],\
+          ["react", "npm:19.3.1"],\
+          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
+        ],\
+        "packagePeers": [\
+          "@types/react-dom",\
+          "@types/react",\
+          "@types/vanilla-extract__css",\
+          "@types/vanilla-extract__dynamic",\
+          "@vanilla-extract/css",\
+          "@vanilla-extract/dynamic",\
+          "react-dom",\
+          "react"\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["@atls-ui-parts/link", [\
       ["npm:2.0.1", {\
         "packageLocation": "../.yarn/berry/cache/@atls-ui-parts-link-npm-2.0.1-c8240d226e-10.zip/node_modules/@atls-ui-parts/link/",\
@@ -1484,12 +1636,12 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:02b3dca6caa0881bb1e242e7812f79c53a6b52572d97103c0d18d2f8f62c8a7b82c367e68dcae19f1a834f250808575a24b748fcdfabca7b500ae25ea353da85#npm:2.0.1", {\
-        "packageLocation": "./.yarn/__virtual__/@atls-ui-parts-link-virtual-e380a62f63/2/.yarn/berry/cache/@atls-ui-parts-link-npm-2.0.1-c8240d226e-10.zip/node_modules/@atls-ui-parts/link/",\
+      ["virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:2.0.1", {\
+        "packageLocation": "./.yarn/__virtual__/@atls-ui-parts-link-virtual-00e8a294ca/2/.yarn/berry/cache/@atls-ui-parts-link-npm-2.0.1-c8240d226e-10.zip/node_modules/@atls-ui-parts/link/",\
         "packageDependencies": [\
           ["@atls-ui-parts/icons", "virtual:2db9d90018149a3e1f66f8c1b000ff489a3bb0a78b9a6ecaae96a8fa5a2e3d40206e01a0ac40918d279b071547e32122737be8fb564eed556982c4829c3957c7#npm:1.0.1"],\
-          ["@atls-ui-parts/link", "virtual:02b3dca6caa0881bb1e242e7812f79c53a6b52572d97103c0d18d2f8f62c8a7b82c367e68dcae19f1a834f250808575a24b748fcdfabca7b500ae25ea353da85#npm:2.0.1"],\
-          ["@atls-ui-parts/theme", "virtual:2db9d90018149a3e1f66f8c1b000ff489a3bb0a78b9a6ecaae96a8fa5a2e3d40206e01a0ac40918d279b071547e32122737be8fb564eed556982c4829c3957c7#npm:1.4.4"],\
+          ["@atls-ui-parts/link", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:2.0.1"],\
+          ["@atls-ui-parts/theme", "virtual:bf13719defb277e984b1686139d7b6a2130d622acbcfb27566fb2514bd8a984b4dd22ceab0e5d1c52220175131d69d338663913b1e8e502ad376ac2a800494b1#npm:1.4.4"],\
           ["@atls-ui/theme", "npm:1.1.0"],\
           ["@types/next", null],\
           ["@types/react", "npm:19.3.3"],\
@@ -1516,6 +1668,78 @@ const RAW_RUNTIME_STATE =
           "react"\
         ],\
         "linkType": "HARD"\
+      }],\
+      ["virtual:fbae65d3b05bd17c5f79bf7603b81aadad118cd1a526e941fd57c05f0540176124bcd734c39942b13f8ef0d07dfa469f5f970515c21efa0b836c8eb650f10e18#npm:2.0.1", {\
+        "packageLocation": "./.yarn/__virtual__/@atls-ui-parts-link-virtual-623ea27cf2/2/.yarn/berry/cache/@atls-ui-parts-link-npm-2.0.1-c8240d226e-10.zip/node_modules/@atls-ui-parts/link/",\
+        "packageDependencies": [\
+          ["@atls-ui-parts/icons", "virtual:2db9d90018149a3e1f66f8c1b000ff489a3bb0a78b9a6ecaae96a8fa5a2e3d40206e01a0ac40918d279b071547e32122737be8fb564eed556982c4829c3957c7#npm:1.0.1"],\
+          ["@atls-ui-parts/link", "virtual:fbae65d3b05bd17c5f79bf7603b81aadad118cd1a526e941fd57c05f0540176124bcd734c39942b13f8ef0d07dfa469f5f970515c21efa0b836c8eb650f10e18#npm:2.0.1"],\
+          ["@atls-ui-parts/theme", "virtual:bf13719defb277e984b1686139d7b6a2130d622acbcfb27566fb2514bd8a984b4dd22ceab0e5d1c52220175131d69d338663913b1e8e502ad376ac2a800494b1#npm:1.4.4"],\
+          ["@atls-ui/theme", "npm:1.1.0"],\
+          ["@types/next", null],\
+          ["@types/react", "npm:19.3.3"],\
+          ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
+          ["@types/vanilla-extract__css", null],\
+          ["@types/vanilla-extract__dynamic", null],\
+          ["@vanilla-extract/css", "npm:1.21.3"],\
+          ["@vanilla-extract/dynamic", "npm:2.1.5"],\
+          ["clsx", "npm:2.1.1"],\
+          ["next", "virtual:480a8797c51eb65a51e7fb15f2261ba8e2d1b3a4f779b4c06d86c4d2d9aaadc4118aa268234158493c5e2832a6968d26f2c601be6ca1e9a9781794baea2d8d9f#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=0223e7"],\
+          ["react", "npm:19.3.1"],\
+          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
+        ],\
+        "packagePeers": [\
+          "@types/next",\
+          "@types/react-dom",\
+          "@types/react",\
+          "@types/vanilla-extract__css",\
+          "@types/vanilla-extract__dynamic",\
+          "@vanilla-extract/css",\
+          "@vanilla-extract/dynamic",\
+          "next",\
+          "react-dom",\
+          "react"\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@atls-ui-parts/text", [\
+      ["npm:1.2.0", {\
+        "packageLocation": "../.yarn/berry/cache/@atls-ui-parts-text-npm-1.2.0-eeb0781e56-10.zip/node_modules/@atls-ui-parts/text/",\
+        "packageDependencies": [\
+          ["@atls-ui-parts/text", "npm:1.2.0"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
+      ["virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:1.2.0", {\
+        "packageLocation": "./.yarn/__virtual__/@atls-ui-parts-text-virtual-7c5ce98484/2/.yarn/berry/cache/@atls-ui-parts-text-npm-1.2.0-eeb0781e56-10.zip/node_modules/@atls-ui-parts/text/",\
+        "packageDependencies": [\
+          ["@atls-ui-parts/condition", "virtual:7c5ce98484fdc33ad88e7f21c82a6e6f59af37e67fc2bf012f3142322ae2ca71ba4240a200b52d0df9acd3fd9b99fd9f74ae7450249c70d9fa514bc109d61507#npm:1.2.2"],\
+          ["@atls-ui-parts/text", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:1.2.0"],\
+          ["@atls-ui-parts/theme", "virtual:bf13719defb277e984b1686139d7b6a2130d622acbcfb27566fb2514bd8a984b4dd22ceab0e5d1c52220175131d69d338663913b1e8e502ad376ac2a800494b1#npm:1.4.4"],\
+          ["@types/react", "npm:19.3.3"],\
+          ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
+          ["@types/vanilla-extract__css", null],\
+          ["@types/vanilla-extract__dynamic", null],\
+          ["@vanilla-extract/css", "npm:1.21.3"],\
+          ["@vanilla-extract/dynamic", "npm:2.1.5"],\
+          ["clsx", "npm:2.1.1"],\
+          ["framer-motion", "virtual:7c5ce98484fdc33ad88e7f21c82a6e6f59af37e67fc2bf012f3142322ae2ca71ba4240a200b52d0df9acd3fd9b99fd9f74ae7450249c70d9fa514bc109d61507#npm:12.43.0"],\
+          ["rainbow-sprinkles", "virtual:bf13719defb277e984b1686139d7b6a2130d622acbcfb27566fb2514bd8a984b4dd22ceab0e5d1c52220175131d69d338663913b1e8e502ad376ac2a800494b1#npm:1.0.0"],\
+          ["react", "npm:19.3.1"],\
+          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
+        ],\
+        "packagePeers": [\
+          "@types/react-dom",\
+          "@types/react",\
+          "@types/vanilla-extract__css",\
+          "@types/vanilla-extract__dynamic",\
+          "@vanilla-extract/css",\
+          "@vanilla-extract/dynamic",\
+          "react-dom",\
+          "react"\
+        ],\
+        "linkType": "HARD"\
       }]\
     ]],\
     ["@atls-ui-parts/theme", [\
@@ -1526,10 +1750,34 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:2db9d90018149a3e1f66f8c1b000ff489a3bb0a78b9a6ecaae96a8fa5a2e3d40206e01a0ac40918d279b071547e32122737be8fb564eed556982c4829c3957c7#npm:1.4.4", {\
-        "packageLocation": "./.yarn/__virtual__/@atls-ui-parts-theme-virtual-f7bfd67d63/2/.yarn/berry/cache/@atls-ui-parts-theme-npm-1.4.4-be076dfe42-10.zip/node_modules/@atls-ui-parts/theme/",\
+      ["virtual:32d07c6a30134d6d4f7d81ff4f5f59973aaeb27632002f146c995b9ffc7896ecfa28aafaa97695952cfa4e545d08e8592552475434a3cf349cc96bc35cfaa8e2#npm:1.4.4", {\
+        "packageLocation": "./.yarn/__virtual__/@atls-ui-parts-theme-virtual-415537a49f/2/.yarn/berry/cache/@atls-ui-parts-theme-npm-1.4.4-be076dfe42-10.zip/node_modules/@atls-ui-parts/theme/",\
         "packageDependencies": [\
-          ["@atls-ui-parts/theme", "virtual:2db9d90018149a3e1f66f8c1b000ff489a3bb0a78b9a6ecaae96a8fa5a2e3d40206e01a0ac40918d279b071547e32122737be8fb564eed556982c4829c3957c7#npm:1.4.4"],\
+          ["@atls-ui-parts/theme", "virtual:32d07c6a30134d6d4f7d81ff4f5f59973aaeb27632002f146c995b9ffc7896ecfa28aafaa97695952cfa4e545d08e8592552475434a3cf349cc96bc35cfaa8e2#npm:1.4.4"],\
+          ["@atls-ui/theme", "npm:1.1.0"],\
+          ["@types/react", "npm:19.3.3"],\
+          ["@types/vanilla-extract__css", null],\
+          ["@types/vanilla-extract__dynamic", null],\
+          ["@vanilla-extract/css", "npm:1.21.3"],\
+          ["@vanilla-extract/dynamic", null],\
+          ["clsx", "npm:2.1.1"],\
+          ["rainbow-sprinkles", "virtual:415537a49f6b9294c14722dff80689a0a9efb0c55dd88a74b9397ca00c7fff909f9ce7eec86ba8f36ae1fb14be76b14438b2bb83355d82f963e29687e560a15d#npm:1.0.0"],\
+          ["react", "npm:19.3.1"]\
+        ],\
+        "packagePeers": [\
+          "@types/react",\
+          "@types/vanilla-extract__css",\
+          "@types/vanilla-extract__dynamic",\
+          "@vanilla-extract/css",\
+          "@vanilla-extract/dynamic",\
+          "react"\
+        ],\
+        "linkType": "HARD"\
+      }],\
+      ["virtual:bf13719defb277e984b1686139d7b6a2130d622acbcfb27566fb2514bd8a984b4dd22ceab0e5d1c52220175131d69d338663913b1e8e502ad376ac2a800494b1#npm:1.4.4", {\
+        "packageLocation": "./.yarn/__virtual__/@atls-ui-parts-theme-virtual-c44b731878/2/.yarn/berry/cache/@atls-ui-parts-theme-npm-1.4.4-be076dfe42-10.zip/node_modules/@atls-ui-parts/theme/",\
+        "packageDependencies": [\
+          ["@atls-ui-parts/theme", "virtual:bf13719defb277e984b1686139d7b6a2130d622acbcfb27566fb2514bd8a984b4dd22ceab0e5d1c52220175131d69d338663913b1e8e502ad376ac2a800494b1#npm:1.4.4"],\
           ["@atls-ui/theme", "npm:1.1.0"],\
           ["@types/react", "npm:19.3.3"],\
           ["@types/vanilla-extract__css", null],\
@@ -1537,7 +1785,7 @@ const RAW_RUNTIME_STATE =
           ["@vanilla-extract/css", "npm:1.21.3"],\
           ["@vanilla-extract/dynamic", "npm:2.1.5"],\
           ["clsx", "npm:2.1.1"],\
-          ["rainbow-sprinkles", "virtual:f7bfd67d639aa0073039cdcf2326e2afc0d49973e89030394c69be5687856c2a565c2e391f336c1eda7b6e2f60eabe458781252acb1e596460550e5c521e0f90#npm:1.0.0"],\
+          ["rainbow-sprinkles", "virtual:bf13719defb277e984b1686139d7b6a2130d622acbcfb27566fb2514bd8a984b4dd22ceab0e5d1c52220175131d69d338663913b1e8e502ad376ac2a800494b1#npm:1.0.0"],\
           ["react", "npm:19.3.1"]\
         ],\
         "packagePeers": [\
@@ -4908,6 +5156,7 @@ const RAW_RUNTIME_STATE =
           ["@emotion/css", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.1.3"],\
           ["@emotion/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.0"],\
           ["@emotion/styled", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.1"],\
+          ["@serenity/theme", "workspace:shared/client/theme"],\
           ["@serenity/ui", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:shared/client/ui"],\
           ["@testing-library/dom", "npm:10.4.2"],\
           ["@testing-library/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:16.3.3"],\
@@ -4923,6 +5172,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/layout", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/layout"],\
           ["@ui/text", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/text"],\
           ["@ui/theme", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/theme"],\
+          ["@vanilla-extract/css", "npm:1.21.3"],\
           ["global-jsdom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:31.0.0"],\
           ["graphql", "npm:16.14.2"],\
           ["graphql-tag", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:2.12.6"],\
@@ -4956,6 +5206,7 @@ const RAW_RUNTIME_STATE =
           ["@emotion/css", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.1.3"],\
           ["@emotion/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.0"],\
           ["@emotion/styled", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.1"],\
+          ["@serenity/theme", "workspace:shared/client/theme"],\
           ["@serenity/ui", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:shared/client/ui"],\
           ["@testing-library/dom", "npm:10.4.2"],\
           ["@testing-library/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:16.3.3"],\
@@ -4971,6 +5222,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/layout", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/layout"],\
           ["@ui/text", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/text"],\
           ["@ui/theme", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/theme"],\
+          ["@vanilla-extract/css", "npm:1.21.3"],\
           ["global-jsdom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:31.0.0"],\
           ["graphql", "npm:16.14.2"],\
           ["graphql-tag", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:2.12.6"],\
@@ -5004,6 +5256,7 @@ const RAW_RUNTIME_STATE =
           ["@emotion/css", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.1.3"],\
           ["@emotion/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.0"],\
           ["@emotion/styled", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.1"],\
+          ["@serenity/theme", "workspace:shared/client/theme"],\
           ["@serenity/ui", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:shared/client/ui"],\
           ["@testing-library/dom", "npm:10.4.2"],\
           ["@testing-library/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:16.3.3"],\
@@ -5019,6 +5272,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/layout", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/layout"],\
           ["@ui/text", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/text"],\
           ["@ui/theme", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/theme"],\
+          ["@vanilla-extract/css", "npm:1.21.3"],\
           ["global-jsdom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:31.0.0"],\
           ["graphql", "npm:16.14.2"],\
           ["graphql-tag", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:2.12.6"],\
@@ -5052,6 +5306,7 @@ const RAW_RUNTIME_STATE =
           ["@emotion/css", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.1.3"],\
           ["@emotion/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.0"],\
           ["@emotion/styled", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.1"],\
+          ["@serenity/theme", "workspace:shared/client/theme"],\
           ["@serenity/ui", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:shared/client/ui"],\
           ["@testing-library/dom", "npm:10.4.2"],\
           ["@testing-library/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:16.3.3"],\
@@ -5062,6 +5317,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/layout", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/layout"],\
           ["@ui/text", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/text"],\
           ["@ui/theme", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/theme"],\
+          ["@vanilla-extract/css", "npm:1.21.3"],\
           ["global-jsdom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:31.0.0"],\
           ["graphql", "npm:16.14.2"],\
           ["graphql-tag", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:2.12.6"],\
@@ -5241,6 +5497,7 @@ const RAW_RUNTIME_STATE =
           ["@fragments/choose-specialist-modal", "workspace:fragments/choose-specialist-modal"],\
           ["@fragments/project-short", "workspace:fragments/project-short"],\
           ["@serenity/api", "virtual:17992010871af3c1e266eee2e813b9f00bd9bf8b6697d5960a45903f5b11bb4fadc968f80252d7e75f98f3f43da5a44670f42422eaf9cc7478ad6c3eb38a4e2a#workspace:shared/client/api"],\
+          ["@serenity/theme", "workspace:shared/client/theme"],\
           ["@serenity/ui", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:shared/client/ui"],\
           ["@testing-library/dom", "npm:10.4.2"],\
           ["@testing-library/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:16.3.3"],\
@@ -5264,6 +5521,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/select", "workspace:ui/select"],\
           ["@ui/text", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/text"],\
           ["@ui/theme", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/theme"],\
+          ["@vanilla-extract/css", "npm:1.21.3"],\
           ["global-jsdom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:31.0.0"],\
           ["graphql", "npm:16.14.2"],\
           ["jsdom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:31.0.1"],\
@@ -5300,6 +5558,7 @@ const RAW_RUNTIME_STATE =
           ["@fragments/choose-specialist-modal", "workspace:fragments/choose-specialist-modal"],\
           ["@fragments/project-short", "workspace:fragments/project-short"],\
           ["@serenity/api", "virtual:16e1615c0540fce48e3e657fdaa6ee6f268fbf634ac51c2d02220b62bef0d255a8ee98d293176de712fa2d21806e3ee75bce8ad9616ec26e25963d652763bce3#workspace:shared/client/api"],\
+          ["@serenity/theme", "workspace:shared/client/theme"],\
           ["@serenity/ui", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:shared/client/ui"],\
           ["@testing-library/dom", "npm:10.4.2"],\
           ["@testing-library/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:16.3.3"],\
@@ -5323,6 +5582,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/select", "workspace:ui/select"],\
           ["@ui/text", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/text"],\
           ["@ui/theme", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/theme"],\
+          ["@vanilla-extract/css", "npm:1.21.3"],\
           ["global-jsdom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:31.0.0"],\
           ["graphql", "npm:16.14.2"],\
           ["jsdom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:31.0.1"],\
@@ -5359,6 +5619,7 @@ const RAW_RUNTIME_STATE =
           ["@fragments/choose-specialist-modal", "workspace:fragments/choose-specialist-modal"],\
           ["@fragments/project-short", "workspace:fragments/project-short"],\
           ["@serenity/api", "virtual:13c0ecfe7b22fec8d72c3b0bdfac5e6e3e1d2a083ed0d47ad530479c6556273cb251faad99ff49b92b1b6d721af54d11930e26bb729ceb26f62771be421cd29e#workspace:shared/client/api"],\
+          ["@serenity/theme", "workspace:shared/client/theme"],\
           ["@serenity/ui", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:shared/client/ui"],\
           ["@testing-library/dom", "npm:10.4.2"],\
           ["@testing-library/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:16.3.3"],\
@@ -5382,6 +5643,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/select", "workspace:ui/select"],\
           ["@ui/text", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/text"],\
           ["@ui/theme", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/theme"],\
+          ["@vanilla-extract/css", "npm:1.21.3"],\
           ["global-jsdom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:31.0.0"],\
           ["graphql", "npm:16.14.2"],\
           ["jsdom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:31.0.1"],\
@@ -5418,6 +5680,7 @@ const RAW_RUNTIME_STATE =
           ["@fragments/choose-specialist-modal", "workspace:fragments/choose-specialist-modal"],\
           ["@fragments/project-short", "workspace:fragments/project-short"],\
           ["@serenity/api", "virtual:13c0ecfe7b22fec8d72c3b0bdfac5e6e3e1d2a083ed0d47ad530479c6556273cb251faad99ff49b92b1b6d721af54d11930e26bb729ceb26f62771be421cd29e#workspace:shared/client/api"],\
+          ["@serenity/theme", "workspace:shared/client/theme"],\
           ["@serenity/ui", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:shared/client/ui"],\
           ["@testing-library/dom", "npm:10.4.2"],\
           ["@testing-library/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:16.3.3"],\
@@ -5441,6 +5704,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/select", "workspace:ui/select"],\
           ["@ui/text", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/text"],\
           ["@ui/theme", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/theme"],\
+          ["@vanilla-extract/css", "npm:1.21.3"],\
           ["global-jsdom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:31.0.0"],\
           ["graphql", "npm:16.14.2"],\
           ["jsdom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:31.0.1"],\
@@ -5478,6 +5742,7 @@ const RAW_RUNTIME_STATE =
           ["@fragments/choose-specialist-modal", "workspace:fragments/choose-specialist-modal"],\
           ["@fragments/project-short", "workspace:fragments/project-short"],\
           ["@serenity/api", "virtual:16e1615c0540fce48e3e657fdaa6ee6f268fbf634ac51c2d02220b62bef0d255a8ee98d293176de712fa2d21806e3ee75bce8ad9616ec26e25963d652763bce3#workspace:shared/client/api"],\
+          ["@serenity/theme", "workspace:shared/client/theme"],\
           ["@serenity/ui", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:shared/client/ui"],\
           ["@testing-library/dom", "npm:10.4.2"],\
           ["@testing-library/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:16.3.3"],\
@@ -5501,6 +5766,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/select", "workspace:ui/select"],\
           ["@ui/text", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/text"],\
           ["@ui/theme", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/theme"],\
+          ["@vanilla-extract/css", "npm:1.21.3"],\
           ["global-jsdom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:31.0.0"],\
           ["graphql", "npm:16.14.2"],\
           ["jsdom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:31.0.1"],\
@@ -5538,6 +5804,7 @@ const RAW_RUNTIME_STATE =
           ["@fragments/choose-specialist-modal", "workspace:fragments/choose-specialist-modal"],\
           ["@fragments/project-short", "workspace:fragments/project-short"],\
           ["@serenity/api", "virtual:16e1615c0540fce48e3e657fdaa6ee6f268fbf634ac51c2d02220b62bef0d255a8ee98d293176de712fa2d21806e3ee75bce8ad9616ec26e25963d652763bce3#workspace:shared/client/api"],\
+          ["@serenity/theme", "workspace:shared/client/theme"],\
           ["@serenity/ui", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:shared/client/ui"],\
           ["@testing-library/dom", "npm:10.4.2"],\
           ["@testing-library/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:16.3.3"],\
@@ -5556,6 +5823,7 @@ const RAW_RUNTIME_STATE =
           ["@ui/select", "workspace:ui/select"],\
           ["@ui/text", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/text"],\
           ["@ui/theme", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/theme"],\
+          ["@vanilla-extract/css", "npm:1.21.3"],\
           ["global-jsdom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:31.0.0"],\
           ["graphql", "npm:16.14.2"],\
           ["jsdom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:31.0.1"],\
@@ -6999,24 +7267,6 @@ const RAW_RUNTIME_STATE =
           ["@floating-ui/react-dom", "virtual:7fba82d2d23ecbfa26e2332873df9cf1fa69baa4142e8dfa55d6d685a4f36a74aabe9c760cadb14b0d16ef83a0339cdb4446b3fb6114a2ad3d0dbc8eaa3720bf#npm:2.1.9"],\
           ["@types/react", "npm:19.3.3"],\
           ["@types/react-dom", null],\
-          ["react", "npm:19.3.1"],\
-          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
-        ],\
-        "packagePeers": [\
-          "@types/react-dom",\
-          "@types/react",\
-          "react-dom",\
-          "react"\
-        ],\
-        "linkType": "HARD"\
-      }],\
-      ["virtual:fc55132e32673b26a0bd805de9205edaa1c41fbc7d75e31d3930badd0e4ab5913141108d734d410303c2aab570b376405c1bf66b360e20dce8dde12522dd670b#npm:2.1.9", {\
-        "packageLocation": "./.yarn/__virtual__/@floating-ui-react-dom-virtual-ec85f1da91/2/.yarn/berry/cache/@floating-ui-react-dom-npm-2.1.9-751127e598-10.zip/node_modules/@floating-ui/react-dom/",\
-        "packageDependencies": [\
-          ["@floating-ui/dom", "npm:1.8.0"],\
-          ["@floating-ui/react-dom", "virtual:fc55132e32673b26a0bd805de9205edaa1c41fbc7d75e31d3930badd0e4ab5913141108d734d410303c2aab570b376405c1bf66b360e20dce8dde12522dd670b#npm:2.1.9"],\
-          ["@types/react", "npm:19.3.3"],\
-          ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
           ["react", "npm:19.3.1"],\
           ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
         ],\
@@ -8754,32 +9004,23 @@ const RAW_RUNTIME_STATE =
       ["virtual:baf2beebd9150d0f5a8d531ee537d8496da8e4c81081a3e49588af74231ee8b90189240401fe95877b29ce15c5b148af99f78dd8e36dee0a42fa43da9651dacf#workspace:contexts/identity/client", {\
         "packageLocation": "./.yarn/__virtual__/@identity-client-virtual-874d4aa5a4/1/contexts/identity/client/",\
         "packageDependencies": [\
-          ["@emotion/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.0"],\
-          ["@emotion/styled", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.1"],\
+          ["@atls-ui-parts/input", "virtual:480a8797c51eb65a51e7fb15f2261ba8e2d1b3a4f779b4c06d86c4d2d9aaadc4118aa268234158493c5e2832a6968d26f2c601be6ca1e9a9781794baea2d8d9f#npm:2.0.1"],\
           ["@identity/client", "virtual:baf2beebd9150d0f5a8d531ee537d8496da8e4c81081a3e49588af74231ee8b90189240401fe95877b29ce15c5b148af99f78dd8e36dee0a42fa43da9651dacf#workspace:contexts/identity/client"],\
           ["@ory/elements-react", "virtual:480a8797c51eb65a51e7fb15f2261ba8e2d1b3a4f779b4c06d86c4d2d9aaadc4118aa268234158493c5e2832a6968d26f2c601be6ca1e9a9781794baea2d8d9f#npm:1.5.0"],\
-          ["@ory/nextjs", "virtual:874d4aa5a4e25cfd7283e1111b03c4bb52ebf218700aeeb2a9e830db61b60ff023f438a08cafcb04848ac2ede0473ba0dd4f29ce588d5feb474b0dbc99332a4b#npm:1.1.0"],\
-          ["@types/emotion__react", null],\
-          ["@types/emotion__styled", null],\
+          ["@ory/nextjs", "virtual:baf2beebd9150d0f5a8d531ee537d8496da8e4c81081a3e49588af74231ee8b90189240401fe95877b29ce15c5b148af99f78dd8e36dee0a42fa43da9651dacf#npm:1.1.0"],\
+          ["@serenity/theme", "workspace:shared/client/theme"],\
+          ["@serenity/ui", "virtual:ce10d013b3c77ad8f3fd80ab69b59c07b3c95f166e9fab1571e1d59d549b31b4ac396450bd99e3648bcb2575dee52bae1db5c06f23f44f7cfc5463e01bb46c94#workspace:shared/client/ui"],\
           ["@types/next", null],\
           ["@types/react", "npm:19.3.3"],\
           ["@types/react-intl", null],\
           ["@ui/condition", "virtual:480a8797c51eb65a51e7fb15f2261ba8e2d1b3a4f779b4c06d86c4d2d9aaadc4118aa268234158493c5e2832a6968d26f2c601be6ca1e9a9781794baea2d8d9f#workspace:ui/condition"],\
-          ["@ui/icons", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/icons"],\
-          ["@ui/layout", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/layout"],\
-          ["@ui/page-metadata", "workspace:ui/page-metadata"],\
-          ["@ui/text", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/text"],\
-          ["@ui/theme", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/theme"],\
+          ["@vanilla-extract/css", "npm:1.21.3"],\
           ["next", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=0223e7"],\
           ["react", "npm:19.3.1"],\
           ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"],\
           ["react-intl", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:12.2.3"]\
         ],\
         "packagePeers": [\
-          "@emotion/react",\
-          "@emotion/styled",\
-          "@types/emotion__react",\
-          "@types/emotion__styled",\
           "@types/next",\
           "@types/react-intl",\
           "next",\
@@ -8790,18 +9031,15 @@ const RAW_RUNTIME_STATE =
       ["workspace:contexts/identity/client", {\
         "packageLocation": "./contexts/identity/client/",\
         "packageDependencies": [\
-          ["@emotion/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.0"],\
-          ["@emotion/styled", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.1"],\
+          ["@atls-ui-parts/input", "virtual:480a8797c51eb65a51e7fb15f2261ba8e2d1b3a4f779b4c06d86c4d2d9aaadc4118aa268234158493c5e2832a6968d26f2c601be6ca1e9a9781794baea2d8d9f#npm:2.0.1"],\
           ["@identity/client", "workspace:contexts/identity/client"],\
           ["@ory/elements-react", "virtual:480a8797c51eb65a51e7fb15f2261ba8e2d1b3a4f779b4c06d86c4d2d9aaadc4118aa268234158493c5e2832a6968d26f2c601be6ca1e9a9781794baea2d8d9f#npm:1.5.0"],\
           ["@ory/nextjs", "virtual:480a8797c51eb65a51e7fb15f2261ba8e2d1b3a4f779b4c06d86c4d2d9aaadc4118aa268234158493c5e2832a6968d26f2c601be6ca1e9a9781794baea2d8d9f#npm:1.1.0"],\
+          ["@serenity/theme", "workspace:shared/client/theme"],\
+          ["@serenity/ui", "virtual:480a8797c51eb65a51e7fb15f2261ba8e2d1b3a4f779b4c06d86c4d2d9aaadc4118aa268234158493c5e2832a6968d26f2c601be6ca1e9a9781794baea2d8d9f#workspace:shared/client/ui"],\
           ["@types/react", "npm:19.3.3"],\
           ["@ui/condition", "virtual:480a8797c51eb65a51e7fb15f2261ba8e2d1b3a4f779b4c06d86c4d2d9aaadc4118aa268234158493c5e2832a6968d26f2c601be6ca1e9a9781794baea2d8d9f#workspace:ui/condition"],\
-          ["@ui/icons", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/icons"],\
-          ["@ui/layout", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/layout"],\
-          ["@ui/page-metadata", "workspace:ui/page-metadata"],\
-          ["@ui/text", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/text"],\
-          ["@ui/theme", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/theme"],\
+          ["@vanilla-extract/css", "npm:1.21.3"],\
           ["next", "virtual:480a8797c51eb65a51e7fb15f2261ba8e2d1b3a4f779b4c06d86c4d2d9aaadc4118aa268234158493c5e2832a6968d26f2c601be6ca1e9a9781794baea2d8d9f#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=0223e7"],\
           ["react", "npm:19.3.1"],\
           ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"],\
@@ -8891,17 +9129,13 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "./identity/entrypoints/renderer/",\
         "packageDependencies": [\
           ["@atls/next-config-with-pnp-workspaces", "npm:0.0.1"],\
-          ["@atls/react-locale", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:0.1.42"],\
-          ["@emotion/cache", "npm:11.14.0"],\
-          ["@emotion/css", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.1.3"],\
-          ["@emotion/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.0"],\
-          ["@emotion/server", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:11.4.0"],\
-          ["@emotion/styled", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.1"],\
           ["@identity/client", "virtual:baf2beebd9150d0f5a8d531ee537d8496da8e4c81081a3e49588af74231ee8b90189240401fe95877b29ce15c5b148af99f78dd8e36dee0a42fa43da9651dacf#workspace:contexts/identity/client"],\
           ["@identity/kratos", "workspace:identity/kratos"],\
           ["@identity/renderer-entrypoint", "workspace:identity/entrypoints/renderer"],\
-          ["@ory/elements-react", "virtual:baf2beebd9150d0f5a8d531ee537d8496da8e4c81081a3e49588af74231ee8b90189240401fe95877b29ce15c5b148af99f78dd8e36dee0a42fa43da9651dacf#npm:1.5.0"],\
+          ["@ory/nextjs", "virtual:baf2beebd9150d0f5a8d531ee537d8496da8e4c81081a3e49588af74231ee8b90189240401fe95877b29ce15c5b148af99f78dd8e36dee0a42fa43da9651dacf#npm:1.1.0"],\
           ["@serenity/error-reporting", "virtual:baf2beebd9150d0f5a8d531ee537d8496da8e4c81081a3e49588af74231ee8b90189240401fe95877b29ce15c5b148af99f78dd8e36dee0a42fa43da9651dacf#workspace:backend/error-reporting"],\
+          ["@serenity/theme", "workspace:shared/client/theme"],\
+          ["@serenity/ui", "virtual:ce10d013b3c77ad8f3fd80ab69b59c07b3c95f166e9fab1571e1d59d549b31b4ac396450bd99e3648bcb2575dee52bae1db5c06f23f44f7cfc5463e01bb46c94#workspace:shared/client/ui"],\
           ["@types/node", "npm:24.19.4"],\
           ["@types/react", "npm:19.3.3"],\
           ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
@@ -8909,16 +9143,15 @@ const RAW_RUNTIME_STATE =
             "@types/web",\
             "npm:0.0.369"\
           ]],\
-          ["@ui/theme", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/theme"],\
+          ["@vanilla-extract/css", "npm:1.21.3"],\
+          ["@vanilla-extract/next-plugin", "virtual:baf2beebd9150d0f5a8d531ee537d8496da8e4c81081a3e49588af74231ee8b90189240401fe95877b29ce15c5b148af99f78dd8e36dee0a42fa43da9651dacf#npm:2.5.2"],\
           ["graphql", "npm:16.14.2"],\
           ["next", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=0223e7"],\
           ["next-compose-plugins", "npm:2.2.1"],\
-          ["next-images", "virtual:baf2beebd9150d0f5a8d531ee537d8496da8e4c81081a3e49588af74231ee8b90189240401fe95877b29ce15c5b148af99f78dd8e36dee0a42fa43da9651dacf#npm:1.8.4"],\
           ["react", "npm:19.3.1"],\
           ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"],\
           ["react-intl", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:12.2.3"],\
-          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"],\
-          ["universal-cookie", "npm:4.0.4"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -10084,23 +10317,6 @@ const RAW_RUNTIME_STATE =
           ["@marsidev/react-turnstile", "virtual:734b5c6002d41f10525c23e37c8f3c50d71517a38659212e4ebf5ec613267957738ceb8fb6e7c9ee48d90465834adeb46dff5f8d6af2690577d1d41f6e5ff19f#npm:1.7.0"],\
           ["@types/react", "npm:19.3.3"],\
           ["@types/react-dom", null],\
-          ["react", "npm:19.3.1"],\
-          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
-        ],\
-        "packagePeers": [\
-          "@types/react-dom",\
-          "@types/react",\
-          "react-dom",\
-          "react"\
-        ],\
-        "linkType": "HARD"\
-      }],\
-      ["virtual:959ccfc3994d0d99cd8650c9ada317be013b8c4d5fcd9b58dea0c131a1ead622bc07baf7f3c146247d42c30461f2e9f39678468bae8be67c3cf3a7b4765075dd#npm:1.7.0", {\
-        "packageLocation": "./.yarn/__virtual__/@marsidev-react-turnstile-virtual-6eede97c54/2/.yarn/berry/cache/@marsidev-react-turnstile-npm-1.7.0-ab3c62bb0e-10.zip/node_modules/@marsidev/react-turnstile/",\
-        "packageDependencies": [\
-          ["@marsidev/react-turnstile", "virtual:959ccfc3994d0d99cd8650c9ada317be013b8c4d5fcd9b58dea0c131a1ead622bc07baf7f3c146247d42c30461f2e9f39678468bae8be67c3cf3a7b4765075dd#npm:1.7.0"],\
-          ["@types/react", "npm:19.3.3"],\
-          ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
           ["react", "npm:19.3.1"],\
           ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
         ],\
@@ -16032,36 +16248,6 @@ const RAW_RUNTIME_STATE =
           "react"\
         ],\
         "linkType": "HARD"\
-      }],\
-      ["virtual:baf2beebd9150d0f5a8d531ee537d8496da8e4c81081a3e49588af74231ee8b90189240401fe95877b29ce15c5b148af99f78dd8e36dee0a42fa43da9651dacf#npm:1.5.0", {\
-        "packageLocation": "./.yarn/__virtual__/@ory-elements-react-virtual-959ccfc399/2/.yarn/berry/cache/@ory-elements-react-npm-1.5.0-a76e444794-10.zip/node_modules/@ory/elements-react/",\
-        "packageDependencies": [\
-          ["@marsidev/react-turnstile", "virtual:959ccfc3994d0d99cd8650c9ada317be013b8c4d5fcd9b58dea0c131a1ead622bc07baf7f3c146247d42c30461f2e9f39678468bae8be67c3cf3a7b4765075dd#npm:1.7.0"],\
-          ["@ory/client-fetch", "npm:1.22.66"],\
-          ["@ory/elements-react", "virtual:baf2beebd9150d0f5a8d531ee537d8496da8e4c81081a3e49588af74231ee8b90189240401fe95877b29ce15c5b148af99f78dd8e36dee0a42fa43da9651dacf#npm:1.5.0"],\
-          ["@radix-ui/react-dropdown-menu", "virtual:959ccfc3994d0d99cd8650c9ada317be013b8c4d5fcd9b58dea0c131a1ead622bc07baf7f3c146247d42c30461f2e9f39678468bae8be67c3cf3a7b4765075dd#npm:2.1.14"],\
-          ["@radix-ui/react-password-toggle-field", "virtual:959ccfc3994d0d99cd8650c9ada317be013b8c4d5fcd9b58dea0c131a1ead622bc07baf7f3c146247d42c30461f2e9f39678468bae8be67c3cf3a7b4765075dd#npm:0.1.3"],\
-          ["@radix-ui/react-switch", "virtual:959ccfc3994d0d99cd8650c9ada317be013b8c4d5fcd9b58dea0c131a1ead622bc07baf7f3c146247d42c30461f2e9f39678468bae8be67c3cf3a7b4765075dd#npm:1.2.4"],\
-          ["@types/react", "npm:19.3.3"],\
-          ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
-          ["class-variance-authority", "npm:0.7.1"],\
-          ["clsx", "npm:2.1.1"],\
-          ["input-otp", "virtual:959ccfc3994d0d99cd8650c9ada317be013b8c4d5fcd9b58dea0c131a1ead622bc07baf7f3c146247d42c30461f2e9f39678468bae8be67c3cf3a7b4765075dd#npm:1.4.2"],\
-          ["react", "npm:19.3.1"],\
-          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"],\
-          ["react-hook-form", "virtual:734b5c6002d41f10525c23e37c8f3c50d71517a38659212e4ebf5ec613267957738ceb8fb6e7c9ee48d90465834adeb46dff5f8d6af2690577d1d41f6e5ff19f#npm:7.56.4"],\
-          ["react-intl", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:12.2.3"],\
-          ["sonner", "virtual:959ccfc3994d0d99cd8650c9ada317be013b8c4d5fcd9b58dea0c131a1ead622bc07baf7f3c146247d42c30461f2e9f39678468bae8be67c3cf3a7b4765075dd#npm:2.0.8"],\
-          ["tailwind-merge", "npm:3.3.0"],\
-          ["usehooks-ts", "virtual:734b5c6002d41f10525c23e37c8f3c50d71517a38659212e4ebf5ec613267957738ceb8fb6e7c9ee48d90465834adeb46dff5f8d6af2690577d1d41f6e5ff19f#npm:3.1.1"]\
-        ],\
-        "packagePeers": [\
-          "@types/react-dom",\
-          "@types/react",\
-          "react-dom",\
-          "react"\
-        ],\
-        "linkType": "HARD"\
       }]\
     ]],\
     ["@ory/kratos-client", [\
@@ -16101,11 +16287,11 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "HARD"\
       }],\
-      ["virtual:874d4aa5a4e25cfd7283e1111b03c4bb52ebf218700aeeb2a9e830db61b60ff023f438a08cafcb04848ac2ede0473ba0dd4f29ce588d5feb474b0dbc99332a4b#npm:1.1.0", {\
-        "packageLocation": "./.yarn/__virtual__/@ory-nextjs-virtual-2d022a6c79/2/.yarn/berry/cache/@ory-nextjs-npm-1.1.0-915019e064-10.zip/node_modules/@ory/nextjs/",\
+      ["virtual:baf2beebd9150d0f5a8d531ee537d8496da8e4c81081a3e49588af74231ee8b90189240401fe95877b29ce15c5b148af99f78dd8e36dee0a42fa43da9651dacf#npm:1.1.0", {\
+        "packageLocation": "./.yarn/__virtual__/@ory-nextjs-virtual-6b553a13f8/2/.yarn/berry/cache/@ory-nextjs-npm-1.1.0-915019e064-10.zip/node_modules/@ory/nextjs/",\
         "packageDependencies": [\
           ["@ory/client-fetch", "npm:1.22.66"],\
-          ["@ory/nextjs", "virtual:874d4aa5a4e25cfd7283e1111b03c4bb52ebf218700aeeb2a9e830db61b60ff023f438a08cafcb04848ac2ede0473ba0dd4f29ce588d5feb474b0dbc99332a4b#npm:1.1.0"],\
+          ["@ory/nextjs", "virtual:baf2beebd9150d0f5a8d531ee537d8496da8e4c81081a3e49588af74231ee8b90189240401fe95877b29ce15c5b148af99f78dd8e36dee0a42fa43da9651dacf#npm:1.1.0"],\
           ["@ory/ssr", "npm:1.1.0"],\
           ["@types/next", null],\
           ["@types/react", "npm:19.3.3"],\
@@ -19401,24 +19587,6 @@ const RAW_RUNTIME_STATE =
           "react"\
         ],\
         "linkType": "HARD"\
-      }],\
-      ["virtual:fc55132e32673b26a0bd805de9205edaa1c41fbc7d75e31d3930badd0e4ab5913141108d734d410303c2aab570b376405c1bf66b360e20dce8dde12522dd670b#npm:1.1.6", {\
-        "packageLocation": "./.yarn/__virtual__/@radix-ui-react-arrow-virtual-3e813da741/2/.yarn/berry/cache/@radix-ui-react-arrow-npm-1.1.6-7066c86c36-10.zip/node_modules/@radix-ui/react-arrow/",\
-        "packageDependencies": [\
-          ["@radix-ui/react-arrow", "virtual:fc55132e32673b26a0bd805de9205edaa1c41fbc7d75e31d3930badd0e4ab5913141108d734d410303c2aab570b376405c1bf66b360e20dce8dde12522dd670b#npm:1.1.6"],\
-          ["@radix-ui/react-primitive", "virtual:67029004958d1d30f866ab31c1439202e8d5b781746e37d32a5b051900b8013cba295381a8cb60429e9a0bb8196ae6847972173b1e115f2e2d848a5cd753da2d#npm:2.1.2"],\
-          ["@types/react", "npm:19.3.3"],\
-          ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
-          ["react", "npm:19.3.1"],\
-          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
-        ],\
-        "packagePeers": [\
-          "@types/react-dom",\
-          "@types/react",\
-          "react-dom",\
-          "react"\
-        ],\
-        "linkType": "HARD"\
       }]\
     ]],\
     ["@radix-ui/react-collection", [\
@@ -19439,27 +19607,6 @@ const RAW_RUNTIME_STATE =
           ["@radix-ui/react-slot", "virtual:2f70853ea114b83d3bc63c3f350338f80eec6c6a57a897ea3903d87abd20da1f142e3da200640a09060b1ccc4daeffae055aaa8e567ca98218fc206aa0a5fcf4#npm:1.2.2"],\
           ["@types/react", "npm:19.3.3"],\
           ["@types/react-dom", null],\
-          ["react", "npm:19.3.1"],\
-          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
-        ],\
-        "packagePeers": [\
-          "@types/react-dom",\
-          "@types/react",\
-          "react-dom",\
-          "react"\
-        ],\
-        "linkType": "HARD"\
-      }],\
-      ["virtual:3f5bfcc6298bb0b61014f19139efdd588789cdf0b971f23ad334634e4b0157bfa6817f72255103471d082c54d401520930dfe957d0ee7d2c9e22bd188a01d152#npm:1.1.6", {\
-        "packageLocation": "./.yarn/__virtual__/@radix-ui-react-collection-virtual-0555c27168/2/.yarn/berry/cache/@radix-ui-react-collection-npm-1.1.6-38e978fd9b-10.zip/node_modules/@radix-ui/react-collection/",\
-        "packageDependencies": [\
-          ["@radix-ui/react-collection", "virtual:3f5bfcc6298bb0b61014f19139efdd588789cdf0b971f23ad334634e4b0157bfa6817f72255103471d082c54d401520930dfe957d0ee7d2c9e22bd188a01d152#npm:1.1.6"],\
-          ["@radix-ui/react-compose-refs", "virtual:b6c31503dca6ef4b8263f257d6d1b43a2aa167f8fe613496a083c01bcb963a89b4be452164dbf4e79e4345cbb00beafd44e0b83175f11254d4af46c1eeb08956#npm:1.1.2"],\
-          ["@radix-ui/react-context", "virtual:b6c31503dca6ef4b8263f257d6d1b43a2aa167f8fe613496a083c01bcb963a89b4be452164dbf4e79e4345cbb00beafd44e0b83175f11254d4af46c1eeb08956#npm:1.1.2"],\
-          ["@radix-ui/react-primitive", "virtual:67029004958d1d30f866ab31c1439202e8d5b781746e37d32a5b051900b8013cba295381a8cb60429e9a0bb8196ae6847972173b1e115f2e2d848a5cd753da2d#npm:2.1.2"],\
-          ["@radix-ui/react-slot", "virtual:2f70853ea114b83d3bc63c3f350338f80eec6c6a57a897ea3903d87abd20da1f142e3da200640a09060b1ccc4daeffae055aaa8e567ca98218fc206aa0a5fcf4#npm:1.2.2"],\
-          ["@types/react", "npm:19.3.3"],\
-          ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
           ["react", "npm:19.3.1"],\
           ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
         ],\
@@ -19567,28 +19714,6 @@ const RAW_RUNTIME_STATE =
           "react"\
         ],\
         "linkType": "HARD"\
-      }],\
-      ["virtual:3f5bfcc6298bb0b61014f19139efdd588789cdf0b971f23ad334634e4b0157bfa6817f72255103471d082c54d401520930dfe957d0ee7d2c9e22bd188a01d152#npm:1.1.9", {\
-        "packageLocation": "./.yarn/__virtual__/@radix-ui-react-dismissable-layer-virtual-fbf5d612ff/2/.yarn/berry/cache/@radix-ui-react-dismissable-layer-npm-1.1.9-374fde8e2a-10.zip/node_modules/@radix-ui/react-dismissable-layer/",\
-        "packageDependencies": [\
-          ["@radix-ui/primitive", "npm:1.1.2"],\
-          ["@radix-ui/react-compose-refs", "virtual:b6c31503dca6ef4b8263f257d6d1b43a2aa167f8fe613496a083c01bcb963a89b4be452164dbf4e79e4345cbb00beafd44e0b83175f11254d4af46c1eeb08956#npm:1.1.2"],\
-          ["@radix-ui/react-dismissable-layer", "virtual:3f5bfcc6298bb0b61014f19139efdd588789cdf0b971f23ad334634e4b0157bfa6817f72255103471d082c54d401520930dfe957d0ee7d2c9e22bd188a01d152#npm:1.1.9"],\
-          ["@radix-ui/react-primitive", "virtual:67029004958d1d30f866ab31c1439202e8d5b781746e37d32a5b051900b8013cba295381a8cb60429e9a0bb8196ae6847972173b1e115f2e2d848a5cd753da2d#npm:2.1.2"],\
-          ["@radix-ui/react-use-callback-ref", "virtual:2f70853ea114b83d3bc63c3f350338f80eec6c6a57a897ea3903d87abd20da1f142e3da200640a09060b1ccc4daeffae055aaa8e567ca98218fc206aa0a5fcf4#npm:1.1.1"],\
-          ["@radix-ui/react-use-escape-keydown", "virtual:31ab225bad2cf4599334137ded1bbcaa5b4afcce9c3695be4e609d9ffdbcb02dbc5aa2319107785292a3e10eca5ca6844e2b67a2897cfaa80e44377f92f2155e#npm:1.1.1"],\
-          ["@types/react", "npm:19.3.3"],\
-          ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
-          ["react", "npm:19.3.1"],\
-          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
-        ],\
-        "packagePeers": [\
-          "@types/react-dom",\
-          "@types/react",\
-          "react-dom",\
-          "react"\
-        ],\
-        "linkType": "HARD"\
       }]\
     ]],\
     ["@radix-ui/react-dropdown-menu", [\
@@ -19612,30 +19737,6 @@ const RAW_RUNTIME_STATE =
           ["@radix-ui/react-use-controllable-state", "virtual:b6c31503dca6ef4b8263f257d6d1b43a2aa167f8fe613496a083c01bcb963a89b4be452164dbf4e79e4345cbb00beafd44e0b83175f11254d4af46c1eeb08956#npm:1.2.2"],\
           ["@types/react", "npm:19.3.3"],\
           ["@types/react-dom", null],\
-          ["react", "npm:19.3.1"],\
-          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
-        ],\
-        "packagePeers": [\
-          "@types/react-dom",\
-          "@types/react",\
-          "react-dom",\
-          "react"\
-        ],\
-        "linkType": "HARD"\
-      }],\
-      ["virtual:959ccfc3994d0d99cd8650c9ada317be013b8c4d5fcd9b58dea0c131a1ead622bc07baf7f3c146247d42c30461f2e9f39678468bae8be67c3cf3a7b4765075dd#npm:2.1.14", {\
-        "packageLocation": "./.yarn/__virtual__/@radix-ui-react-dropdown-menu-virtual-6702900495/2/.yarn/berry/cache/@radix-ui-react-dropdown-menu-npm-2.1.14-e37ba410d9-10.zip/node_modules/@radix-ui/react-dropdown-menu/",\
-        "packageDependencies": [\
-          ["@radix-ui/primitive", "npm:1.1.2"],\
-          ["@radix-ui/react-compose-refs", "virtual:b6c31503dca6ef4b8263f257d6d1b43a2aa167f8fe613496a083c01bcb963a89b4be452164dbf4e79e4345cbb00beafd44e0b83175f11254d4af46c1eeb08956#npm:1.1.2"],\
-          ["@radix-ui/react-context", "virtual:b6c31503dca6ef4b8263f257d6d1b43a2aa167f8fe613496a083c01bcb963a89b4be452164dbf4e79e4345cbb00beafd44e0b83175f11254d4af46c1eeb08956#npm:1.1.2"],\
-          ["@radix-ui/react-dropdown-menu", "virtual:959ccfc3994d0d99cd8650c9ada317be013b8c4d5fcd9b58dea0c131a1ead622bc07baf7f3c146247d42c30461f2e9f39678468bae8be67c3cf3a7b4765075dd#npm:2.1.14"],\
-          ["@radix-ui/react-id", "virtual:b6c31503dca6ef4b8263f257d6d1b43a2aa167f8fe613496a083c01bcb963a89b4be452164dbf4e79e4345cbb00beafd44e0b83175f11254d4af46c1eeb08956#npm:1.1.1"],\
-          ["@radix-ui/react-menu", "virtual:67029004958d1d30f866ab31c1439202e8d5b781746e37d32a5b051900b8013cba295381a8cb60429e9a0bb8196ae6847972173b1e115f2e2d848a5cd753da2d#npm:2.1.14"],\
-          ["@radix-ui/react-primitive", "virtual:67029004958d1d30f866ab31c1439202e8d5b781746e37d32a5b051900b8013cba295381a8cb60429e9a0bb8196ae6847972173b1e115f2e2d848a5cd753da2d#npm:2.1.2"],\
-          ["@radix-ui/react-use-controllable-state", "virtual:b6c31503dca6ef4b8263f257d6d1b43a2aa167f8fe613496a083c01bcb963a89b4be452164dbf4e79e4345cbb00beafd44e0b83175f11254d4af46c1eeb08956#npm:1.2.2"],\
-          ["@types/react", "npm:19.3.3"],\
-          ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
           ["react", "npm:19.3.1"],\
           ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
         ],\
@@ -19697,26 +19798,6 @@ const RAW_RUNTIME_STATE =
           "react"\
         ],\
         "linkType": "HARD"\
-      }],\
-      ["virtual:3f5bfcc6298bb0b61014f19139efdd588789cdf0b971f23ad334634e4b0157bfa6817f72255103471d082c54d401520930dfe957d0ee7d2c9e22bd188a01d152#npm:1.1.6", {\
-        "packageLocation": "./.yarn/__virtual__/@radix-ui-react-focus-scope-virtual-2fb7528797/2/.yarn/berry/cache/@radix-ui-react-focus-scope-npm-1.1.6-06ff886e00-10.zip/node_modules/@radix-ui/react-focus-scope/",\
-        "packageDependencies": [\
-          ["@radix-ui/react-compose-refs", "virtual:b6c31503dca6ef4b8263f257d6d1b43a2aa167f8fe613496a083c01bcb963a89b4be452164dbf4e79e4345cbb00beafd44e0b83175f11254d4af46c1eeb08956#npm:1.1.2"],\
-          ["@radix-ui/react-focus-scope", "virtual:3f5bfcc6298bb0b61014f19139efdd588789cdf0b971f23ad334634e4b0157bfa6817f72255103471d082c54d401520930dfe957d0ee7d2c9e22bd188a01d152#npm:1.1.6"],\
-          ["@radix-ui/react-primitive", "virtual:67029004958d1d30f866ab31c1439202e8d5b781746e37d32a5b051900b8013cba295381a8cb60429e9a0bb8196ae6847972173b1e115f2e2d848a5cd753da2d#npm:2.1.2"],\
-          ["@radix-ui/react-use-callback-ref", "virtual:2f70853ea114b83d3bc63c3f350338f80eec6c6a57a897ea3903d87abd20da1f142e3da200640a09060b1ccc4daeffae055aaa8e567ca98218fc206aa0a5fcf4#npm:1.1.1"],\
-          ["@types/react", "npm:19.3.3"],\
-          ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
-          ["react", "npm:19.3.1"],\
-          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
-        ],\
-        "packagePeers": [\
-          "@types/react-dom",\
-          "@types/react",\
-          "react-dom",\
-          "react"\
-        ],\
-        "linkType": "HARD"\
       }]\
     ]],\
     ["@radix-ui/react-id", [\
@@ -19749,41 +19830,6 @@ const RAW_RUNTIME_STATE =
           ["@radix-ui/react-menu", "npm:2.1.14"]\
         ],\
         "linkType": "SOFT"\
-      }],\
-      ["virtual:67029004958d1d30f866ab31c1439202e8d5b781746e37d32a5b051900b8013cba295381a8cb60429e9a0bb8196ae6847972173b1e115f2e2d848a5cd753da2d#npm:2.1.14", {\
-        "packageLocation": "./.yarn/__virtual__/@radix-ui-react-menu-virtual-3f5bfcc629/2/.yarn/berry/cache/@radix-ui-react-menu-npm-2.1.14-4c57d304e7-10.zip/node_modules/@radix-ui/react-menu/",\
-        "packageDependencies": [\
-          ["@radix-ui/primitive", "npm:1.1.2"],\
-          ["@radix-ui/react-collection", "virtual:3f5bfcc6298bb0b61014f19139efdd588789cdf0b971f23ad334634e4b0157bfa6817f72255103471d082c54d401520930dfe957d0ee7d2c9e22bd188a01d152#npm:1.1.6"],\
-          ["@radix-ui/react-compose-refs", "virtual:b6c31503dca6ef4b8263f257d6d1b43a2aa167f8fe613496a083c01bcb963a89b4be452164dbf4e79e4345cbb00beafd44e0b83175f11254d4af46c1eeb08956#npm:1.1.2"],\
-          ["@radix-ui/react-context", "virtual:b6c31503dca6ef4b8263f257d6d1b43a2aa167f8fe613496a083c01bcb963a89b4be452164dbf4e79e4345cbb00beafd44e0b83175f11254d4af46c1eeb08956#npm:1.1.2"],\
-          ["@radix-ui/react-direction", "virtual:2f70853ea114b83d3bc63c3f350338f80eec6c6a57a897ea3903d87abd20da1f142e3da200640a09060b1ccc4daeffae055aaa8e567ca98218fc206aa0a5fcf4#npm:1.1.1"],\
-          ["@radix-ui/react-dismissable-layer", "virtual:3f5bfcc6298bb0b61014f19139efdd588789cdf0b971f23ad334634e4b0157bfa6817f72255103471d082c54d401520930dfe957d0ee7d2c9e22bd188a01d152#npm:1.1.9"],\
-          ["@radix-ui/react-focus-guards", "virtual:2f70853ea114b83d3bc63c3f350338f80eec6c6a57a897ea3903d87abd20da1f142e3da200640a09060b1ccc4daeffae055aaa8e567ca98218fc206aa0a5fcf4#npm:1.1.2"],\
-          ["@radix-ui/react-focus-scope", "virtual:3f5bfcc6298bb0b61014f19139efdd588789cdf0b971f23ad334634e4b0157bfa6817f72255103471d082c54d401520930dfe957d0ee7d2c9e22bd188a01d152#npm:1.1.6"],\
-          ["@radix-ui/react-id", "virtual:b6c31503dca6ef4b8263f257d6d1b43a2aa167f8fe613496a083c01bcb963a89b4be452164dbf4e79e4345cbb00beafd44e0b83175f11254d4af46c1eeb08956#npm:1.1.1"],\
-          ["@radix-ui/react-menu", "virtual:67029004958d1d30f866ab31c1439202e8d5b781746e37d32a5b051900b8013cba295381a8cb60429e9a0bb8196ae6847972173b1e115f2e2d848a5cd753da2d#npm:2.1.14"],\
-          ["@radix-ui/react-popper", "virtual:3f5bfcc6298bb0b61014f19139efdd588789cdf0b971f23ad334634e4b0157bfa6817f72255103471d082c54d401520930dfe957d0ee7d2c9e22bd188a01d152#npm:1.2.6"],\
-          ["@radix-ui/react-portal", "virtual:3f5bfcc6298bb0b61014f19139efdd588789cdf0b971f23ad334634e4b0157bfa6817f72255103471d082c54d401520930dfe957d0ee7d2c9e22bd188a01d152#npm:1.1.8"],\
-          ["@radix-ui/react-presence", "virtual:3f5bfcc6298bb0b61014f19139efdd588789cdf0b971f23ad334634e4b0157bfa6817f72255103471d082c54d401520930dfe957d0ee7d2c9e22bd188a01d152#npm:1.1.4"],\
-          ["@radix-ui/react-primitive", "virtual:67029004958d1d30f866ab31c1439202e8d5b781746e37d32a5b051900b8013cba295381a8cb60429e9a0bb8196ae6847972173b1e115f2e2d848a5cd753da2d#npm:2.1.2"],\
-          ["@radix-ui/react-roving-focus", "virtual:3f5bfcc6298bb0b61014f19139efdd588789cdf0b971f23ad334634e4b0157bfa6817f72255103471d082c54d401520930dfe957d0ee7d2c9e22bd188a01d152#npm:1.1.9"],\
-          ["@radix-ui/react-slot", "virtual:2f70853ea114b83d3bc63c3f350338f80eec6c6a57a897ea3903d87abd20da1f142e3da200640a09060b1ccc4daeffae055aaa8e567ca98218fc206aa0a5fcf4#npm:1.2.2"],\
-          ["@radix-ui/react-use-callback-ref", "virtual:2f70853ea114b83d3bc63c3f350338f80eec6c6a57a897ea3903d87abd20da1f142e3da200640a09060b1ccc4daeffae055aaa8e567ca98218fc206aa0a5fcf4#npm:1.1.1"],\
-          ["@types/react", "npm:19.3.3"],\
-          ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
-          ["aria-hidden", "npm:1.2.6"],\
-          ["react", "npm:19.3.1"],\
-          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"],\
-          ["react-remove-scroll", "virtual:131b1e1c749d65579a6e21c47ef08622e470781cb5d9b46a6b1ab4fb6d64f2be08d74aede8f9de550d5d32228238afd9a9f31eeaa163c03a490fb7c671cce4ce#npm:2.7.2"]\
-        ],\
-        "packagePeers": [\
-          "@types/react-dom",\
-          "@types/react",\
-          "react-dom",\
-          "react"\
-        ],\
-        "linkType": "HARD"\
       }],\
       ["virtual:b6c31503dca6ef4b8263f257d6d1b43a2aa167f8fe613496a083c01bcb963a89b4be452164dbf4e79e4345cbb00beafd44e0b83175f11254d4af46c1eeb08956#npm:2.1.14", {\
         "packageLocation": "./.yarn/__virtual__/@radix-ui-react-menu-virtual-2f70853ea1/2/.yarn/berry/cache/@radix-ui-react-menu-npm-2.1.14-4c57d304e7-10.zip/node_modules/@radix-ui/react-menu/",\
@@ -19853,31 +19899,6 @@ const RAW_RUNTIME_STATE =
           "react"\
         ],\
         "linkType": "HARD"\
-      }],\
-      ["virtual:959ccfc3994d0d99cd8650c9ada317be013b8c4d5fcd9b58dea0c131a1ead622bc07baf7f3c146247d42c30461f2e9f39678468bae8be67c3cf3a7b4765075dd#npm:0.1.3", {\
-        "packageLocation": "./.yarn/__virtual__/@radix-ui-react-password-toggle-field-virtual-ebd95a1c67/2/.yarn/berry/cache/@radix-ui-react-password-toggle-field-npm-0.1.3-aea59cc823-10.zip/node_modules/@radix-ui/react-password-toggle-field/",\
-        "packageDependencies": [\
-          ["@radix-ui/primitive", "npm:1.1.3"],\
-          ["@radix-ui/react-compose-refs", "virtual:b6c31503dca6ef4b8263f257d6d1b43a2aa167f8fe613496a083c01bcb963a89b4be452164dbf4e79e4345cbb00beafd44e0b83175f11254d4af46c1eeb08956#npm:1.1.2"],\
-          ["@radix-ui/react-context", "virtual:b6c31503dca6ef4b8263f257d6d1b43a2aa167f8fe613496a083c01bcb963a89b4be452164dbf4e79e4345cbb00beafd44e0b83175f11254d4af46c1eeb08956#npm:1.1.2"],\
-          ["@radix-ui/react-id", "virtual:b6c31503dca6ef4b8263f257d6d1b43a2aa167f8fe613496a083c01bcb963a89b4be452164dbf4e79e4345cbb00beafd44e0b83175f11254d4af46c1eeb08956#npm:1.1.1"],\
-          ["@radix-ui/react-password-toggle-field", "virtual:959ccfc3994d0d99cd8650c9ada317be013b8c4d5fcd9b58dea0c131a1ead622bc07baf7f3c146247d42c30461f2e9f39678468bae8be67c3cf3a7b4765075dd#npm:0.1.3"],\
-          ["@radix-ui/react-primitive", "virtual:ebd95a1c67c09c6fb48f31f92b21aa43c9581cbd2c2967c8c62740df0c83df4369a41d063c42f06214439e3f318c9eb7bab760137064d8d0c9407c36efc501da#npm:2.1.3"],\
-          ["@radix-ui/react-use-controllable-state", "virtual:b6c31503dca6ef4b8263f257d6d1b43a2aa167f8fe613496a083c01bcb963a89b4be452164dbf4e79e4345cbb00beafd44e0b83175f11254d4af46c1eeb08956#npm:1.2.2"],\
-          ["@radix-ui/react-use-effect-event", "virtual:76b459919420aa0b8e389025f688c36da7de4c9460cba2a3d0790b8363fe404096d8f4143d4449f81def467715122e181a05d4eaac7fa2088702bf657f08ac01#npm:0.0.2"],\
-          ["@radix-ui/react-use-is-hydrated", "virtual:c09a833ed00eb6e77b941b3fe9c939a8554acf82d45cac21e52d67fc272c8984e5e7f066e72572bbc224a906fdd7765199a2de11b24c2c055f81f6b0e2da53d0#npm:0.1.0"],\
-          ["@types/react", "npm:19.3.3"],\
-          ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
-          ["react", "npm:19.3.1"],\
-          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
-        ],\
-        "packagePeers": [\
-          "@types/react-dom",\
-          "@types/react",\
-          "react-dom",\
-          "react"\
-        ],\
-        "linkType": "HARD"\
       }]\
     ]],\
     ["@radix-ui/react-popper", [\
@@ -19904,33 +19925,6 @@ const RAW_RUNTIME_STATE =
           ["@radix-ui/rect", "npm:1.1.1"],\
           ["@types/react", "npm:19.3.3"],\
           ["@types/react-dom", null],\
-          ["react", "npm:19.3.1"],\
-          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
-        ],\
-        "packagePeers": [\
-          "@types/react-dom",\
-          "@types/react",\
-          "react-dom",\
-          "react"\
-        ],\
-        "linkType": "HARD"\
-      }],\
-      ["virtual:3f5bfcc6298bb0b61014f19139efdd588789cdf0b971f23ad334634e4b0157bfa6817f72255103471d082c54d401520930dfe957d0ee7d2c9e22bd188a01d152#npm:1.2.6", {\
-        "packageLocation": "./.yarn/__virtual__/@radix-ui-react-popper-virtual-fc55132e32/2/.yarn/berry/cache/@radix-ui-react-popper-npm-1.2.6-889c5b2436-10.zip/node_modules/@radix-ui/react-popper/",\
-        "packageDependencies": [\
-          ["@floating-ui/react-dom", "virtual:fc55132e32673b26a0bd805de9205edaa1c41fbc7d75e31d3930badd0e4ab5913141108d734d410303c2aab570b376405c1bf66b360e20dce8dde12522dd670b#npm:2.1.9"],\
-          ["@radix-ui/react-arrow", "virtual:fc55132e32673b26a0bd805de9205edaa1c41fbc7d75e31d3930badd0e4ab5913141108d734d410303c2aab570b376405c1bf66b360e20dce8dde12522dd670b#npm:1.1.6"],\
-          ["@radix-ui/react-compose-refs", "virtual:b6c31503dca6ef4b8263f257d6d1b43a2aa167f8fe613496a083c01bcb963a89b4be452164dbf4e79e4345cbb00beafd44e0b83175f11254d4af46c1eeb08956#npm:1.1.2"],\
-          ["@radix-ui/react-context", "virtual:b6c31503dca6ef4b8263f257d6d1b43a2aa167f8fe613496a083c01bcb963a89b4be452164dbf4e79e4345cbb00beafd44e0b83175f11254d4af46c1eeb08956#npm:1.1.2"],\
-          ["@radix-ui/react-popper", "virtual:3f5bfcc6298bb0b61014f19139efdd588789cdf0b971f23ad334634e4b0157bfa6817f72255103471d082c54d401520930dfe957d0ee7d2c9e22bd188a01d152#npm:1.2.6"],\
-          ["@radix-ui/react-primitive", "virtual:67029004958d1d30f866ab31c1439202e8d5b781746e37d32a5b051900b8013cba295381a8cb60429e9a0bb8196ae6847972173b1e115f2e2d848a5cd753da2d#npm:2.1.2"],\
-          ["@radix-ui/react-use-callback-ref", "virtual:2f70853ea114b83d3bc63c3f350338f80eec6c6a57a897ea3903d87abd20da1f142e3da200640a09060b1ccc4daeffae055aaa8e567ca98218fc206aa0a5fcf4#npm:1.1.1"],\
-          ["@radix-ui/react-use-layout-effect", "virtual:79e51ceb6dd8704cad4142d3c09e3ceb58afe03989aa075cc460df669128ace20bacb15d0af6c277d890aa529fdfd2e786f1a69620b830d1d69b415840380946#npm:1.1.1"],\
-          ["@radix-ui/react-use-rect", "virtual:7fba82d2d23ecbfa26e2332873df9cf1fa69baa4142e8dfa55d6d685a4f36a74aabe9c760cadb14b0d16ef83a0339cdb4446b3fb6114a2ad3d0dbc8eaa3720bf#npm:1.1.1"],\
-          ["@radix-ui/react-use-size", "virtual:7fba82d2d23ecbfa26e2332873df9cf1fa69baa4142e8dfa55d6d685a4f36a74aabe9c760cadb14b0d16ef83a0339cdb4446b3fb6114a2ad3d0dbc8eaa3720bf#npm:1.1.1"],\
-          ["@radix-ui/rect", "npm:1.1.1"],\
-          ["@types/react", "npm:19.3.3"],\
-          ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
           ["react", "npm:19.3.1"],\
           ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
         ],\
@@ -19969,25 +19963,6 @@ const RAW_RUNTIME_STATE =
           "react"\
         ],\
         "linkType": "HARD"\
-      }],\
-      ["virtual:3f5bfcc6298bb0b61014f19139efdd588789cdf0b971f23ad334634e4b0157bfa6817f72255103471d082c54d401520930dfe957d0ee7d2c9e22bd188a01d152#npm:1.1.8", {\
-        "packageLocation": "./.yarn/__virtual__/@radix-ui-react-portal-virtual-7abe22565e/2/.yarn/berry/cache/@radix-ui-react-portal-npm-1.1.8-427bb44edb-10.zip/node_modules/@radix-ui/react-portal/",\
-        "packageDependencies": [\
-          ["@radix-ui/react-portal", "virtual:3f5bfcc6298bb0b61014f19139efdd588789cdf0b971f23ad334634e4b0157bfa6817f72255103471d082c54d401520930dfe957d0ee7d2c9e22bd188a01d152#npm:1.1.8"],\
-          ["@radix-ui/react-primitive", "virtual:67029004958d1d30f866ab31c1439202e8d5b781746e37d32a5b051900b8013cba295381a8cb60429e9a0bb8196ae6847972173b1e115f2e2d848a5cd753da2d#npm:2.1.2"],\
-          ["@radix-ui/react-use-layout-effect", "virtual:79e51ceb6dd8704cad4142d3c09e3ceb58afe03989aa075cc460df669128ace20bacb15d0af6c277d890aa529fdfd2e786f1a69620b830d1d69b415840380946#npm:1.1.1"],\
-          ["@types/react", "npm:19.3.3"],\
-          ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
-          ["react", "npm:19.3.1"],\
-          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
-        ],\
-        "packagePeers": [\
-          "@types/react-dom",\
-          "@types/react",\
-          "react-dom",\
-          "react"\
-        ],\
-        "linkType": "HARD"\
       }]\
     ]],\
     ["@radix-ui/react-presence", [\
@@ -20016,25 +19991,6 @@ const RAW_RUNTIME_STATE =
           "react"\
         ],\
         "linkType": "HARD"\
-      }],\
-      ["virtual:3f5bfcc6298bb0b61014f19139efdd588789cdf0b971f23ad334634e4b0157bfa6817f72255103471d082c54d401520930dfe957d0ee7d2c9e22bd188a01d152#npm:1.1.4", {\
-        "packageLocation": "./.yarn/__virtual__/@radix-ui-react-presence-virtual-bcf0a2b761/2/.yarn/berry/cache/@radix-ui-react-presence-npm-1.1.4-8b5ae8121c-10.zip/node_modules/@radix-ui/react-presence/",\
-        "packageDependencies": [\
-          ["@radix-ui/react-compose-refs", "virtual:b6c31503dca6ef4b8263f257d6d1b43a2aa167f8fe613496a083c01bcb963a89b4be452164dbf4e79e4345cbb00beafd44e0b83175f11254d4af46c1eeb08956#npm:1.1.2"],\
-          ["@radix-ui/react-presence", "virtual:3f5bfcc6298bb0b61014f19139efdd588789cdf0b971f23ad334634e4b0157bfa6817f72255103471d082c54d401520930dfe957d0ee7d2c9e22bd188a01d152#npm:1.1.4"],\
-          ["@radix-ui/react-use-layout-effect", "virtual:79e51ceb6dd8704cad4142d3c09e3ceb58afe03989aa075cc460df669128ace20bacb15d0af6c277d890aa529fdfd2e786f1a69620b830d1d69b415840380946#npm:1.1.1"],\
-          ["@types/react", "npm:19.3.3"],\
-          ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
-          ["react", "npm:19.3.1"],\
-          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
-        ],\
-        "packagePeers": [\
-          "@types/react-dom",\
-          "@types/react",\
-          "react-dom",\
-          "react"\
-        ],\
-        "linkType": "HARD"\
       }]\
     ]],\
     ["@radix-ui/react-primitive", [\
@@ -20051,24 +20007,6 @@ const RAW_RUNTIME_STATE =
           ["@radix-ui/react-primitive", "npm:2.1.3"]\
         ],\
         "linkType": "SOFT"\
-      }],\
-      ["virtual:67029004958d1d30f866ab31c1439202e8d5b781746e37d32a5b051900b8013cba295381a8cb60429e9a0bb8196ae6847972173b1e115f2e2d848a5cd753da2d#npm:2.1.2", {\
-        "packageLocation": "./.yarn/__virtual__/@radix-ui-react-primitive-virtual-b7566ee0f9/2/.yarn/berry/cache/@radix-ui-react-primitive-npm-2.1.2-8216a49f80-10.zip/node_modules/@radix-ui/react-primitive/",\
-        "packageDependencies": [\
-          ["@radix-ui/react-primitive", "virtual:67029004958d1d30f866ab31c1439202e8d5b781746e37d32a5b051900b8013cba295381a8cb60429e9a0bb8196ae6847972173b1e115f2e2d848a5cd753da2d#npm:2.1.2"],\
-          ["@radix-ui/react-slot", "virtual:2f70853ea114b83d3bc63c3f350338f80eec6c6a57a897ea3903d87abd20da1f142e3da200640a09060b1ccc4daeffae055aaa8e567ca98218fc206aa0a5fcf4#npm:1.2.2"],\
-          ["@types/react", "npm:19.3.3"],\
-          ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
-          ["react", "npm:19.3.1"],\
-          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
-        ],\
-        "packagePeers": [\
-          "@types/react-dom",\
-          "@types/react",\
-          "react-dom",\
-          "react"\
-        ],\
-        "linkType": "HARD"\
       }],\
       ["virtual:b6c31503dca6ef4b8263f257d6d1b43a2aa167f8fe613496a083c01bcb963a89b4be452164dbf4e79e4345cbb00beafd44e0b83175f11254d4af46c1eeb08956#npm:2.1.2", {\
         "packageLocation": "./.yarn/__virtual__/@radix-ui-react-primitive-virtual-c3f13ae351/2/.yarn/berry/cache/@radix-ui-react-primitive-npm-2.1.2-8216a49f80-10.zip/node_modules/@radix-ui/react-primitive/",\
@@ -20105,24 +20043,6 @@ const RAW_RUNTIME_STATE =
           "react"\
         ],\
         "linkType": "HARD"\
-      }],\
-      ["virtual:ebd95a1c67c09c6fb48f31f92b21aa43c9581cbd2c2967c8c62740df0c83df4369a41d063c42f06214439e3f318c9eb7bab760137064d8d0c9407c36efc501da#npm:2.1.3", {\
-        "packageLocation": "./.yarn/__virtual__/@radix-ui-react-primitive-virtual-ee9cdc9492/2/.yarn/berry/cache/@radix-ui-react-primitive-npm-2.1.3-6080896851-10.zip/node_modules/@radix-ui/react-primitive/",\
-        "packageDependencies": [\
-          ["@radix-ui/react-primitive", "virtual:ebd95a1c67c09c6fb48f31f92b21aa43c9581cbd2c2967c8c62740df0c83df4369a41d063c42f06214439e3f318c9eb7bab760137064d8d0c9407c36efc501da#npm:2.1.3"],\
-          ["@radix-ui/react-slot", "virtual:485408691e124daa89968d400a3db16df33c16228db2c35d4b49bab444f5799257a150ee89635dd16361cf9b772fdf0d595b51e65b45fa7baf448e738bcb459f#npm:1.2.3"],\
-          ["@types/react", "npm:19.3.3"],\
-          ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
-          ["react", "npm:19.3.1"],\
-          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
-        ],\
-        "packagePeers": [\
-          "@types/react-dom",\
-          "@types/react",\
-          "react-dom",\
-          "react"\
-        ],\
-        "linkType": "HARD"\
       }]\
     ]],\
     ["@radix-ui/react-roving-focus", [\
@@ -20148,32 +20068,6 @@ const RAW_RUNTIME_STATE =
           ["@radix-ui/react-use-controllable-state", "virtual:b6c31503dca6ef4b8263f257d6d1b43a2aa167f8fe613496a083c01bcb963a89b4be452164dbf4e79e4345cbb00beafd44e0b83175f11254d4af46c1eeb08956#npm:1.2.2"],\
           ["@types/react", "npm:19.3.3"],\
           ["@types/react-dom", null],\
-          ["react", "npm:19.3.1"],\
-          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
-        ],\
-        "packagePeers": [\
-          "@types/react-dom",\
-          "@types/react",\
-          "react-dom",\
-          "react"\
-        ],\
-        "linkType": "HARD"\
-      }],\
-      ["virtual:3f5bfcc6298bb0b61014f19139efdd588789cdf0b971f23ad334634e4b0157bfa6817f72255103471d082c54d401520930dfe957d0ee7d2c9e22bd188a01d152#npm:1.1.9", {\
-        "packageLocation": "./.yarn/__virtual__/@radix-ui-react-roving-focus-virtual-4dac93544d/2/.yarn/berry/cache/@radix-ui-react-roving-focus-npm-1.1.9-1073650ee4-10.zip/node_modules/@radix-ui/react-roving-focus/",\
-        "packageDependencies": [\
-          ["@radix-ui/primitive", "npm:1.1.2"],\
-          ["@radix-ui/react-collection", "virtual:3f5bfcc6298bb0b61014f19139efdd588789cdf0b971f23ad334634e4b0157bfa6817f72255103471d082c54d401520930dfe957d0ee7d2c9e22bd188a01d152#npm:1.1.6"],\
-          ["@radix-ui/react-compose-refs", "virtual:b6c31503dca6ef4b8263f257d6d1b43a2aa167f8fe613496a083c01bcb963a89b4be452164dbf4e79e4345cbb00beafd44e0b83175f11254d4af46c1eeb08956#npm:1.1.2"],\
-          ["@radix-ui/react-context", "virtual:b6c31503dca6ef4b8263f257d6d1b43a2aa167f8fe613496a083c01bcb963a89b4be452164dbf4e79e4345cbb00beafd44e0b83175f11254d4af46c1eeb08956#npm:1.1.2"],\
-          ["@radix-ui/react-direction", "virtual:2f70853ea114b83d3bc63c3f350338f80eec6c6a57a897ea3903d87abd20da1f142e3da200640a09060b1ccc4daeffae055aaa8e567ca98218fc206aa0a5fcf4#npm:1.1.1"],\
-          ["@radix-ui/react-id", "virtual:b6c31503dca6ef4b8263f257d6d1b43a2aa167f8fe613496a083c01bcb963a89b4be452164dbf4e79e4345cbb00beafd44e0b83175f11254d4af46c1eeb08956#npm:1.1.1"],\
-          ["@radix-ui/react-primitive", "virtual:67029004958d1d30f866ab31c1439202e8d5b781746e37d32a5b051900b8013cba295381a8cb60429e9a0bb8196ae6847972173b1e115f2e2d848a5cd753da2d#npm:2.1.2"],\
-          ["@radix-ui/react-roving-focus", "virtual:3f5bfcc6298bb0b61014f19139efdd588789cdf0b971f23ad334634e4b0157bfa6817f72255103471d082c54d401520930dfe957d0ee7d2c9e22bd188a01d152#npm:1.1.9"],\
-          ["@radix-ui/react-use-callback-ref", "virtual:2f70853ea114b83d3bc63c3f350338f80eec6c6a57a897ea3903d87abd20da1f142e3da200640a09060b1ccc4daeffae055aaa8e567ca98218fc206aa0a5fcf4#npm:1.1.1"],\
-          ["@radix-ui/react-use-controllable-state", "virtual:b6c31503dca6ef4b8263f257d6d1b43a2aa167f8fe613496a083c01bcb963a89b4be452164dbf4e79e4345cbb00beafd44e0b83175f11254d4af46c1eeb08956#npm:1.2.2"],\
-          ["@types/react", "npm:19.3.3"],\
-          ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
           ["react", "npm:19.3.1"],\
           ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
         ],\
@@ -20251,30 +20145,6 @@ const RAW_RUNTIME_STATE =
           ["@radix-ui/react-use-size", "virtual:7fba82d2d23ecbfa26e2332873df9cf1fa69baa4142e8dfa55d6d685a4f36a74aabe9c760cadb14b0d16ef83a0339cdb4446b3fb6114a2ad3d0dbc8eaa3720bf#npm:1.1.1"],\
           ["@types/react", "npm:19.3.3"],\
           ["@types/react-dom", null],\
-          ["react", "npm:19.3.1"],\
-          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
-        ],\
-        "packagePeers": [\
-          "@types/react-dom",\
-          "@types/react",\
-          "react-dom",\
-          "react"\
-        ],\
-        "linkType": "HARD"\
-      }],\
-      ["virtual:959ccfc3994d0d99cd8650c9ada317be013b8c4d5fcd9b58dea0c131a1ead622bc07baf7f3c146247d42c30461f2e9f39678468bae8be67c3cf3a7b4765075dd#npm:1.2.4", {\
-        "packageLocation": "./.yarn/__virtual__/@radix-ui-react-switch-virtual-8060d0d8a0/2/.yarn/berry/cache/@radix-ui-react-switch-npm-1.2.4-0022603096-10.zip/node_modules/@radix-ui/react-switch/",\
-        "packageDependencies": [\
-          ["@radix-ui/primitive", "npm:1.1.2"],\
-          ["@radix-ui/react-compose-refs", "virtual:b6c31503dca6ef4b8263f257d6d1b43a2aa167f8fe613496a083c01bcb963a89b4be452164dbf4e79e4345cbb00beafd44e0b83175f11254d4af46c1eeb08956#npm:1.1.2"],\
-          ["@radix-ui/react-context", "virtual:b6c31503dca6ef4b8263f257d6d1b43a2aa167f8fe613496a083c01bcb963a89b4be452164dbf4e79e4345cbb00beafd44e0b83175f11254d4af46c1eeb08956#npm:1.1.2"],\
-          ["@radix-ui/react-primitive", "virtual:67029004958d1d30f866ab31c1439202e8d5b781746e37d32a5b051900b8013cba295381a8cb60429e9a0bb8196ae6847972173b1e115f2e2d848a5cd753da2d#npm:2.1.2"],\
-          ["@radix-ui/react-switch", "virtual:959ccfc3994d0d99cd8650c9ada317be013b8c4d5fcd9b58dea0c131a1ead622bc07baf7f3c146247d42c30461f2e9f39678468bae8be67c3cf3a7b4765075dd#npm:1.2.4"],\
-          ["@radix-ui/react-use-controllable-state", "virtual:b6c31503dca6ef4b8263f257d6d1b43a2aa167f8fe613496a083c01bcb963a89b4be452164dbf4e79e4345cbb00beafd44e0b83175f11254d4af46c1eeb08956#npm:1.2.2"],\
-          ["@radix-ui/react-use-previous", "virtual:85510d5f2857c06c97a0bc26742491bb1e65ed53091d6c7b8952ae39da54ff65235f3e54bc46090045c665c73242639f335c602234fce8155fa7467452518f6b#npm:1.1.1"],\
-          ["@radix-ui/react-use-size", "virtual:7fba82d2d23ecbfa26e2332873df9cf1fa69baa4142e8dfa55d6d685a4f36a74aabe9c760cadb14b0d16ef83a0339cdb4446b3fb6114a2ad3d0dbc8eaa3720bf#npm:1.1.1"],\
-          ["@types/react", "npm:19.3.3"],\
-          ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
           ["react", "npm:19.3.1"],\
           ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
         ],\
@@ -21536,15 +21406,32 @@ const RAW_RUNTIME_STATE =
         "linkType": "SOFT"\
       }]\
     ]],\
+    ["@serenity/theme", [\
+      ["workspace:shared/client/theme", {\
+        "packageLocation": "./shared/client/theme/",\
+        "packageDependencies": [\
+          ["@atls-ui/theme", "npm:1.1.0"],\
+          ["@serenity/theme", "workspace:shared/client/theme"],\
+          ["@types/node", "npm:24.19.4"],\
+          ["@vanilla-extract/css", "npm:1.21.3"]\
+        ],\
+        "linkType": "SOFT"\
+      }]\
+    ]],\
     ["@serenity/ui", [\
       ["virtual:05913af2711d8e7739c2f19b40ea2cfb80585a1133b7c057519c40837fdd51e7b8aabc21ca5d946705be5109d7df1fca694d0c8bc299d30eb9dafe455ee288b3#workspace:shared/client/ui", {\
         "packageLocation": "./.yarn/__virtual__/@serenity-ui-virtual-9e70bdcb35/1/shared/client/ui/",\
         "packageDependencies": [\
+          ["@atls-ui-parts/button", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:1.2.4"],\
           ["@atls-ui-parts/input", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:2.0.1"],\
+          ["@atls-ui-parts/layout", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:1.0.16"],\
+          ["@atls-ui-parts/link", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:2.0.1"],\
+          ["@atls-ui-parts/text", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:1.2.0"],\
           ["@emotion/css", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#npm:11.9.0"],\
           ["@emotion/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.0"],\
           ["@emotion/styled", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.1"],\
           ["@rc-component/select", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#patch:@rc-component/select@npm%3A1.13.0#~/.yarn/patches/@rc-component-select-npm-1.13.0-2a65a2dd52.patch::version=1.13.0&hash=1b70f8"],\
+          ["@serenity/theme", "workspace:shared/client/theme"],\
           ["@serenity/ui", "virtual:05913af2711d8e7739c2f19b40ea2cfb80585a1133b7c057519c40837fdd51e7b8aabc21ca5d946705be5109d7df1fca694d0c8bc299d30eb9dafe455ee288b3#workspace:shared/client/ui"],\
           ["@testing-library/dom", "npm:10.4.2"],\
           ["@testing-library/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:16.3.3"],\
@@ -21555,6 +21442,8 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:24.19.4"],\
           ["@types/react", "npm:19.3.3"],\
           ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
+          ["@types/react-intl", null],\
+          ["@ui/condition", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#workspace:ui/condition"],\
           ["@ui/icons", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/icons"],\
           ["@ui/theme", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/theme"],\
           ["@vanilla-extract/css", "npm:1.21.3"],\
@@ -21563,7 +21452,8 @@ const RAW_RUNTIME_STATE =
           ["jsdom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:31.0.1"],\
           ["next", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=0223e7"],\
           ["react", "npm:19.3.1"],\
-          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
+          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"],\
+          ["react-intl", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:12.2.3"]\
         ],\
         "packagePeers": [\
           "@emotion/react",\
@@ -21571,18 +21461,24 @@ const RAW_RUNTIME_STATE =
           "@types/emotion__css",\
           "@types/emotion__react",\
           "@types/emotion__styled",\
-          "@types/next"\
+          "@types/next",\
+          "@types/react-intl"\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:shared/client/ui", {\
         "packageLocation": "./.yarn/__virtual__/@serenity-ui-virtual-e9b4d72297/1/shared/client/ui/",\
         "packageDependencies": [\
+          ["@atls-ui-parts/button", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:1.2.4"],\
           ["@atls-ui-parts/input", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:2.0.1"],\
+          ["@atls-ui-parts/layout", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:1.0.16"],\
+          ["@atls-ui-parts/link", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:2.0.1"],\
+          ["@atls-ui-parts/text", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:1.2.0"],\
           ["@emotion/css", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.1.3"],\
           ["@emotion/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.0"],\
           ["@emotion/styled", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.1"],\
           ["@rc-component/select", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#patch:@rc-component/select@npm%3A1.13.0#~/.yarn/patches/@rc-component-select-npm-1.13.0-2a65a2dd52.patch::version=1.13.0&hash=1b70f8"],\
+          ["@serenity/theme", "workspace:shared/client/theme"],\
           ["@serenity/ui", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:shared/client/ui"],\
           ["@testing-library/dom", "npm:10.4.2"],\
           ["@testing-library/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:16.3.3"],\
@@ -21593,6 +21489,8 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:24.19.4"],\
           ["@types/react", "npm:19.3.3"],\
           ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
+          ["@types/react-intl", null],\
+          ["@ui/condition", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#workspace:ui/condition"],\
           ["@ui/icons", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/icons"],\
           ["@ui/theme", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/theme"],\
           ["@vanilla-extract/css", "npm:1.21.3"],\
@@ -21601,7 +21499,8 @@ const RAW_RUNTIME_STATE =
           ["jsdom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:31.0.1"],\
           ["next", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=0223e7"],\
           ["react", "npm:19.3.1"],\
-          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
+          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"],\
+          ["react-intl", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:12.2.3"]\
         ],\
         "packagePeers": [\
           "@emotion/css",\
@@ -21611,18 +21510,72 @@ const RAW_RUNTIME_STATE =
           "@types/emotion__react",\
           "@types/emotion__styled",\
           "@types/next",\
-          "next"\
+          "@types/react-intl",\
+          "next",\
+          "react-intl"\
+        ],\
+        "linkType": "SOFT"\
+      }],\
+      ["virtual:480a8797c51eb65a51e7fb15f2261ba8e2d1b3a4f779b4c06d86c4d2d9aaadc4118aa268234158493c5e2832a6968d26f2c601be6ca1e9a9781794baea2d8d9f#workspace:shared/client/ui", {\
+        "packageLocation": "./.yarn/__virtual__/@serenity-ui-virtual-fbae65d3b0/1/shared/client/ui/",\
+        "packageDependencies": [\
+          ["@atls-ui-parts/button", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:1.2.4"],\
+          ["@atls-ui-parts/input", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:2.0.1"],\
+          ["@atls-ui-parts/layout", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:1.0.16"],\
+          ["@atls-ui-parts/link", "virtual:fbae65d3b05bd17c5f79bf7603b81aadad118cd1a526e941fd57c05f0540176124bcd734c39942b13f8ef0d07dfa469f5f970515c21efa0b836c8eb650f10e18#npm:2.0.1"],\
+          ["@atls-ui-parts/text", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:1.2.0"],\
+          ["@emotion/css", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#npm:11.9.0"],\
+          ["@emotion/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.0"],\
+          ["@emotion/styled", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.1"],\
+          ["@rc-component/select", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#patch:@rc-component/select@npm%3A1.13.0#~/.yarn/patches/@rc-component-select-npm-1.13.0-2a65a2dd52.patch::version=1.13.0&hash=1b70f8"],\
+          ["@serenity/theme", "workspace:shared/client/theme"],\
+          ["@serenity/ui", "virtual:480a8797c51eb65a51e7fb15f2261ba8e2d1b3a4f779b4c06d86c4d2d9aaadc4118aa268234158493c5e2832a6968d26f2c601be6ca1e9a9781794baea2d8d9f#workspace:shared/client/ui"],\
+          ["@testing-library/dom", "npm:10.4.2"],\
+          ["@testing-library/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:16.3.3"],\
+          ["@types/emotion__css", null],\
+          ["@types/emotion__react", null],\
+          ["@types/emotion__styled", null],\
+          ["@types/next", null],\
+          ["@types/node", "npm:24.19.4"],\
+          ["@types/react", "npm:19.3.3"],\
+          ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
+          ["@types/react-intl", null],\
+          ["@ui/condition", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#workspace:ui/condition"],\
+          ["@ui/icons", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/icons"],\
+          ["@ui/theme", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/theme"],\
+          ["@vanilla-extract/css", "npm:1.21.3"],\
+          ["@vanilla-extract/dynamic", "npm:2.1.5"],\
+          ["global-jsdom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:31.0.0"],\
+          ["jsdom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:31.0.1"],\
+          ["next", "virtual:480a8797c51eb65a51e7fb15f2261ba8e2d1b3a4f779b4c06d86c4d2d9aaadc4118aa268234158493c5e2832a6968d26f2c601be6ca1e9a9781794baea2d8d9f#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=0223e7"],\
+          ["react", "npm:19.3.1"],\
+          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"],\
+          ["react-intl", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:12.2.3"]\
+        ],\
+        "packagePeers": [\
+          "@types/emotion__css",\
+          "@types/emotion__react",\
+          "@types/emotion__styled",\
+          "@types/next",\
+          "@types/react-intl",\
+          "next",\
+          "react-intl"\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:5204c4f9232dc7821ddfd02f4ebc49146832184aee724efb3d4f274a13f17c8fa258368c9284b2aa0177166c75eebf08be49933389ea1cc367eaa672ce4088e0#workspace:shared/client/ui", {\
         "packageLocation": "./.yarn/__virtual__/@serenity-ui-virtual-897a5c871c/1/shared/client/ui/",\
         "packageDependencies": [\
+          ["@atls-ui-parts/button", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:1.2.4"],\
           ["@atls-ui-parts/input", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:2.0.1"],\
+          ["@atls-ui-parts/layout", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:1.0.16"],\
+          ["@atls-ui-parts/link", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:2.0.1"],\
+          ["@atls-ui-parts/text", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:1.2.0"],\
           ["@emotion/css", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#npm:11.9.0"],\
           ["@emotion/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.0"],\
           ["@emotion/styled", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.1"],\
           ["@rc-component/select", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#patch:@rc-component/select@npm%3A1.13.0#~/.yarn/patches/@rc-component-select-npm-1.13.0-2a65a2dd52.patch::version=1.13.0&hash=1b70f8"],\
+          ["@serenity/theme", "workspace:shared/client/theme"],\
           ["@serenity/ui", "virtual:5204c4f9232dc7821ddfd02f4ebc49146832184aee724efb3d4f274a13f17c8fa258368c9284b2aa0177166c75eebf08be49933389ea1cc367eaa672ce4088e0#workspace:shared/client/ui"],\
           ["@testing-library/dom", "npm:10.4.2"],\
           ["@testing-library/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:16.3.3"],\
@@ -21633,6 +21586,8 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:24.19.4"],\
           ["@types/react", "npm:19.3.3"],\
           ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
+          ["@types/react-intl", null],\
+          ["@ui/condition", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#workspace:ui/condition"],\
           ["@ui/icons", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/icons"],\
           ["@ui/theme", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/theme"],\
           ["@vanilla-extract/css", "npm:1.21.3"],\
@@ -21641,24 +21596,32 @@ const RAW_RUNTIME_STATE =
           ["jsdom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:31.0.1"],\
           ["next", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=0223e7"],\
           ["react", "npm:19.3.1"],\
-          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
+          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"],\
+          ["react-intl", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:12.2.3"]\
         ],\
         "packagePeers": [\
           "@types/emotion__css",\
           "@types/emotion__react",\
           "@types/emotion__styled",\
-          "@types/next"\
+          "@types/next",\
+          "@types/react-intl",\
+          "react-intl"\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:ce10d013b3c77ad8f3fd80ab69b59c07b3c95f166e9fab1571e1d59d549b31b4ac396450bd99e3648bcb2575dee52bae1db5c06f23f44f7cfc5463e01bb46c94#workspace:shared/client/ui", {\
         "packageLocation": "./.yarn/__virtual__/@serenity-ui-virtual-c327868f91/1/shared/client/ui/",\
         "packageDependencies": [\
+          ["@atls-ui-parts/button", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:1.2.4"],\
           ["@atls-ui-parts/input", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:2.0.1"],\
+          ["@atls-ui-parts/layout", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:1.0.16"],\
+          ["@atls-ui-parts/link", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:2.0.1"],\
+          ["@atls-ui-parts/text", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:1.2.0"],\
           ["@emotion/css", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#npm:11.9.0"],\
           ["@emotion/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.0"],\
           ["@emotion/styled", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.1"],\
           ["@rc-component/select", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#patch:@rc-component/select@npm%3A1.13.0#~/.yarn/patches/@rc-component-select-npm-1.13.0-2a65a2dd52.patch::version=1.13.0&hash=1b70f8"],\
+          ["@serenity/theme", "workspace:shared/client/theme"],\
           ["@serenity/ui", "virtual:ce10d013b3c77ad8f3fd80ab69b59c07b3c95f166e9fab1571e1d59d549b31b4ac396450bd99e3648bcb2575dee52bae1db5c06f23f44f7cfc5463e01bb46c94#workspace:shared/client/ui"],\
           ["@testing-library/dom", "npm:10.4.2"],\
           ["@testing-library/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:16.3.3"],\
@@ -21669,6 +21632,8 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:24.19.4"],\
           ["@types/react", "npm:19.3.3"],\
           ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
+          ["@types/react-intl", null],\
+          ["@ui/condition", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#workspace:ui/condition"],\
           ["@ui/icons", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/icons"],\
           ["@ui/theme", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/theme"],\
           ["@vanilla-extract/css", "npm:1.21.3"],\
@@ -21677,25 +21642,33 @@ const RAW_RUNTIME_STATE =
           ["jsdom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:31.0.1"],\
           ["next", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=0223e7"],\
           ["react", "npm:19.3.1"],\
-          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
+          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"],\
+          ["react-intl", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:12.2.3"]\
         ],\
         "packagePeers": [\
           "@types/emotion__css",\
           "@types/emotion__react",\
           "@types/emotion__styled",\
           "@types/next",\
-          "next"\
+          "@types/react-intl",\
+          "next",\
+          "react-intl"\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:f1e8df1615e434eeabcbed7231421a28365273eea82f752d8b09063b41b1e4173bc24c8957b5f4df13ed5aae1aa84c3a703b3443cdcc38fe061ae3e4bea987ac#workspace:shared/client/ui", {\
         "packageLocation": "./.yarn/__virtual__/@serenity-ui-virtual-fe2469486d/1/shared/client/ui/",\
         "packageDependencies": [\
+          ["@atls-ui-parts/button", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:1.2.4"],\
           ["@atls-ui-parts/input", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:2.0.1"],\
+          ["@atls-ui-parts/layout", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:1.0.16"],\
+          ["@atls-ui-parts/link", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:2.0.1"],\
+          ["@atls-ui-parts/text", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:1.2.0"],\
           ["@emotion/css", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#npm:11.9.0"],\
           ["@emotion/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.0"],\
           ["@emotion/styled", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.1"],\
           ["@rc-component/select", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#patch:@rc-component/select@npm%3A1.13.0#~/.yarn/patches/@rc-component-select-npm-1.13.0-2a65a2dd52.patch::version=1.13.0&hash=1b70f8"],\
+          ["@serenity/theme", "workspace:shared/client/theme"],\
           ["@serenity/ui", "virtual:f1e8df1615e434eeabcbed7231421a28365273eea82f752d8b09063b41b1e4173bc24c8957b5f4df13ed5aae1aa84c3a703b3443cdcc38fe061ae3e4bea987ac#workspace:shared/client/ui"],\
           ["@testing-library/dom", "npm:10.4.2"],\
           ["@testing-library/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:16.3.3"],\
@@ -21706,6 +21679,8 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:24.19.4"],\
           ["@types/react", "npm:19.3.3"],\
           ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
+          ["@types/react-intl", null],\
+          ["@ui/condition", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#workspace:ui/condition"],\
           ["@ui/icons", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/icons"],\
           ["@ui/theme", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/theme"],\
           ["@vanilla-extract/css", "npm:1.21.3"],\
@@ -21714,7 +21689,8 @@ const RAW_RUNTIME_STATE =
           ["jsdom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:31.0.1"],\
           ["next", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=0223e7"],\
           ["react", "npm:19.3.1"],\
-          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
+          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"],\
+          ["react-intl", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:12.2.3"]\
         ],\
         "packagePeers": [\
           "@emotion/react",\
@@ -21723,24 +21699,32 @@ const RAW_RUNTIME_STATE =
           "@types/emotion__react",\
           "@types/emotion__styled",\
           "@types/next",\
-          "next"\
+          "@types/react-intl",\
+          "next",\
+          "react-intl"\
         ],\
         "linkType": "SOFT"\
       }],\
       ["workspace:shared/client/ui", {\
         "packageLocation": "./shared/client/ui/",\
         "packageDependencies": [\
+          ["@atls-ui-parts/button", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:1.2.4"],\
           ["@atls-ui-parts/input", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:2.0.1"],\
+          ["@atls-ui-parts/layout", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:1.0.16"],\
+          ["@atls-ui-parts/link", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:2.0.1"],\
+          ["@atls-ui-parts/text", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:1.2.0"],\
           ["@emotion/css", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#npm:11.9.0"],\
           ["@emotion/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.0"],\
           ["@emotion/styled", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.1"],\
           ["@rc-component/select", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#patch:@rc-component/select@npm%3A1.13.0#~/.yarn/patches/@rc-component-select-npm-1.13.0-2a65a2dd52.patch::version=1.13.0&hash=1b70f8"],\
+          ["@serenity/theme", "workspace:shared/client/theme"],\
           ["@serenity/ui", "workspace:shared/client/ui"],\
           ["@testing-library/dom", "npm:10.4.2"],\
           ["@testing-library/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:16.3.3"],\
           ["@types/node", "npm:24.19.4"],\
           ["@types/react", "npm:19.3.3"],\
           ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
+          ["@ui/condition", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#workspace:ui/condition"],\
           ["@ui/icons", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/icons"],\
           ["@ui/theme", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/theme"],\
           ["@vanilla-extract/css", "npm:1.21.3"],\
@@ -21749,7 +21733,8 @@ const RAW_RUNTIME_STATE =
           ["jsdom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:31.0.1"],\
           ["next", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=0223e7"],\
           ["react", "npm:19.3.1"],\
-          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
+          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"],\
+          ["react-intl", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:12.2.3"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -21821,7 +21806,6 @@ const RAW_RUNTIME_STATE =
           ["@types/react-intl", null],\
           ["@ui/button", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/button"],\
           ["@ui/drawer", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/drawer"],\
-          ["@ui/hamburger", "virtual:f1e8df1615e434eeabcbed7231421a28365273eea82f752d8b09063b41b1e4173bc24c8957b5f4df13ed5aae1aa84c3a703b3443cdcc38fe061ae3e4bea987ac#workspace:ui/hamburger"],\
           ["@ui/layout", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/layout"],\
           ["@ui/listview", "virtual:f1e8df1615e434eeabcbed7231421a28365273eea82f752d8b09063b41b1e4173bc24c8957b5f4df13ed5aae1aa84c3a703b3443cdcc38fe061ae3e4bea987ac#workspace:ui/listview"],\
           ["@ui/text", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/text"],\
@@ -21868,7 +21852,6 @@ const RAW_RUNTIME_STATE =
           ["@types/react-intl", null],\
           ["@ui/button", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/button"],\
           ["@ui/drawer", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/drawer"],\
-          ["@ui/hamburger", "virtual:f1e8df1615e434eeabcbed7231421a28365273eea82f752d8b09063b41b1e4173bc24c8957b5f4df13ed5aae1aa84c3a703b3443cdcc38fe061ae3e4bea987ac#workspace:ui/hamburger"],\
           ["@ui/layout", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/layout"],\
           ["@ui/listview", "virtual:f1e8df1615e434eeabcbed7231421a28365273eea82f752d8b09063b41b1e4173bc24c8957b5f4df13ed5aae1aa84c3a703b3443cdcc38fe061ae3e4bea987ac#workspace:ui/listview"],\
           ["@ui/text", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/text"],\
@@ -21911,7 +21894,6 @@ const RAW_RUNTIME_STATE =
           ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
           ["@ui/button", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/button"],\
           ["@ui/drawer", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/drawer"],\
-          ["@ui/hamburger", "virtual:f1e8df1615e434eeabcbed7231421a28365273eea82f752d8b09063b41b1e4173bc24c8957b5f4df13ed5aae1aa84c3a703b3443cdcc38fe061ae3e4bea987ac#workspace:ui/hamburger"],\
           ["@ui/layout", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/layout"],\
           ["@ui/listview", "virtual:f1e8df1615e434eeabcbed7231421a28365273eea82f752d8b09063b41b1e4173bc24c8957b5f4df13ed5aae1aa84c3a703b3443cdcc38fe061ae3e4bea987ac#workspace:ui/listview"],\
           ["@ui/text", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/text"],\
@@ -21931,13 +21913,13 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["@site/footer-fragment", [\
-      ["virtual:c5372778a800d792215d0f13c890cee3533a47d0b8dc81ea34ad68a8a73cbc674bdd9febab020f47163fe2970a3e3cb6d248fdceff4f8d10b80f8b2aa3c24bdd#workspace:site/fragments/footer", {\
-        "packageLocation": "./.yarn/__virtual__/@site-footer-fragment-virtual-561101b53e/1/site/fragments/footer/",\
+      ["virtual:43c5bbaafe01277f08f38c9896ce305d8af4850712be853ac1cefa70165dc710a9cb26cfed0e89741076fd5b061817e5e782e8b8b5b58a8d3ef9a830ec0635c6#workspace:site/fragments/footer", {\
+        "packageLocation": "./.yarn/__virtual__/@site-footer-fragment-virtual-3e02583bfe/1/site/fragments/footer/",\
         "packageDependencies": [\
-          ["@apollo/client", "virtual:c5372778a800d792215d0f13c890cee3533a47d0b8dc81ea34ad68a8a73cbc674bdd9febab020f47163fe2970a3e3cb6d248fdceff4f8d10b80f8b2aa3c24bdd#npm:4.3.9"],\
+          ["@apollo/client", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:4.3.9"],\
           ["@emotion/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.0"],\
           ["@emotion/styled", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.1"],\
-          ["@site/footer-fragment", "virtual:c5372778a800d792215d0f13c890cee3533a47d0b8dc81ea34ad68a8a73cbc674bdd9febab020f47163fe2970a3e3cb6d248fdceff4f8d10b80f8b2aa3c24bdd#workspace:site/fragments/footer"],\
+          ["@site/footer-fragment", "virtual:43c5bbaafe01277f08f38c9896ce305d8af4850712be853ac1cefa70165dc710a9cb26cfed0e89741076fd5b061817e5e782e8b8b5b58a8d3ef9a830ec0635c6#workspace:site/fragments/footer"],\
           ["@testing-library/dom", "npm:10.4.2"],\
           ["@testing-library/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:16.3.3"],\
           ["@types/apollo__client", null],\
@@ -21967,13 +21949,13 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:facf602d67d3a47a69fde649069c8ea8a55ca154f018eb70d1cffe46b142bea432e2bb2de4bc47d81d2900c54aade279ddb84c097b3372f591736a2cf077aeef#workspace:site/fragments/footer", {\
-        "packageLocation": "./.yarn/__virtual__/@site-footer-fragment-virtual-2bb64ef835/1/site/fragments/footer/",\
+      ["virtual:c5372778a800d792215d0f13c890cee3533a47d0b8dc81ea34ad68a8a73cbc674bdd9febab020f47163fe2970a3e3cb6d248fdceff4f8d10b80f8b2aa3c24bdd#workspace:site/fragments/footer", {\
+        "packageLocation": "./.yarn/__virtual__/@site-footer-fragment-virtual-561101b53e/1/site/fragments/footer/",\
         "packageDependencies": [\
-          ["@apollo/client", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:4.3.9"],\
+          ["@apollo/client", "virtual:c5372778a800d792215d0f13c890cee3533a47d0b8dc81ea34ad68a8a73cbc674bdd9febab020f47163fe2970a3e3cb6d248fdceff4f8d10b80f8b2aa3c24bdd#npm:4.3.9"],\
           ["@emotion/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.0"],\
           ["@emotion/styled", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.1"],\
-          ["@site/footer-fragment", "virtual:facf602d67d3a47a69fde649069c8ea8a55ca154f018eb70d1cffe46b142bea432e2bb2de4bc47d81d2900c54aade279ddb84c097b3372f591736a2cf077aeef#workspace:site/fragments/footer"],\
+          ["@site/footer-fragment", "virtual:c5372778a800d792215d0f13c890cee3533a47d0b8dc81ea34ad68a8a73cbc674bdd9febab020f47163fe2970a3e3cb6d248fdceff4f8d10b80f8b2aa3c24bdd#workspace:site/fragments/footer"],\
           ["@testing-library/dom", "npm:10.4.2"],\
           ["@testing-library/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:16.3.3"],\
           ["@types/apollo__client", null],\
@@ -22031,11 +22013,12 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "./.yarn/__virtual__/@site-navigation-fragment-virtual-e353f3e661/1/site/fragments/navigation/",\
         "packageDependencies": [\
           ["@apollo/client", "virtual:c5372778a800d792215d0f13c890cee3533a47d0b8dc81ea34ad68a8a73cbc674bdd9febab020f47163fe2970a3e3cb6d248fdceff4f8d10b80f8b2aa3c24bdd#npm:4.3.9"],\
-          ["@atls-ui-parts/link", "virtual:02b3dca6caa0881bb1e242e7812f79c53a6b52572d97103c0d18d2f8f62c8a7b82c367e68dcae19f1a834f250808575a24b748fcdfabca7b500ae25ea353da85#npm:2.0.1"],\
+          ["@atls-ui-parts/link", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:2.0.1"],\
           ["@atls/react-user", "virtual:16e1615c0540fce48e3e657fdaa6ee6f268fbf634ac51c2d02220b62bef0d255a8ee98d293176de712fa2d21806e3ee75bce8ad9616ec26e25963d652763bce3#npm:0.1.43"],\
           ["@emotion/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.0"],\
           ["@emotion/styled", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.1"],\
           ["@serenity/api", "virtual:13c0ecfe7b22fec8d72c3b0bdfac5e6e3e1d2a083ed0d47ad530479c6556273cb251faad99ff49b92b1b6d721af54d11930e26bb729ceb26f62771be421cd29e#workspace:shared/client/api"],\
+          ["@serenity/theme", "workspace:shared/client/theme"],\
           ["@serenity/ui", "virtual:f1e8df1615e434eeabcbed7231421a28365273eea82f752d8b09063b41b1e4173bc24c8957b5f4df13ed5aae1aa84c3a703b3443cdcc38fe061ae3e4bea987ac#workspace:shared/client/ui"],\
           ["@site/navigation-fragment", "virtual:c5372778a800d792215d0f13c890cee3533a47d0b8dc81ea34ad68a8a73cbc674bdd9febab020f47163fe2970a3e3cb6d248fdceff4f8d10b80f8b2aa3c24bdd#workspace:site/fragments/navigation"],\
           ["@testing-library/dom", "npm:10.4.2"],\
@@ -22048,10 +22031,9 @@ const RAW_RUNTIME_STATE =
           ["@types/react-intl", null],\
           ["@ui/avatar", "virtual:16e1615c0540fce48e3e657fdaa6ee6f268fbf634ac51c2d02220b62bef0d255a8ee98d293176de712fa2d21806e3ee75bce8ad9616ec26e25963d652763bce3#workspace:ui/avatar"],\
           ["@ui/button", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/button"],\
-          ["@ui/condition", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/condition"],\
+          ["@ui/condition", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#workspace:ui/condition"],\
           ["@ui/drawer", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/drawer"],\
           ["@ui/dropdown", "virtual:02b3dca6caa0881bb1e242e7812f79c53a6b52572d97103c0d18d2f8f62c8a7b82c367e68dcae19f1a834f250808575a24b748fcdfabca7b500ae25ea353da85#workspace:ui/dropdown"],\
-          ["@ui/hamburger", "virtual:f1e8df1615e434eeabcbed7231421a28365273eea82f752d8b09063b41b1e4173bc24c8957b5f4df13ed5aae1aa84c3a703b3443cdcc38fe061ae3e4bea987ac#workspace:ui/hamburger"],\
           ["@ui/icons", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/icons"],\
           ["@ui/layout", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/layout"],\
           ["@ui/navigation", "virtual:02b3dca6caa0881bb1e242e7812f79c53a6b52572d97103c0d18d2f8f62c8a7b82c367e68dcae19f1a834f250808575a24b748fcdfabca7b500ae25ea353da85#workspace:ui/navigation"],\
@@ -22085,11 +22067,12 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "./.yarn/__virtual__/@site-navigation-fragment-virtual-02b3dca6ca/1/site/fragments/navigation/",\
         "packageDependencies": [\
           ["@apollo/client", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:4.3.9"],\
-          ["@atls-ui-parts/link", "virtual:02b3dca6caa0881bb1e242e7812f79c53a6b52572d97103c0d18d2f8f62c8a7b82c367e68dcae19f1a834f250808575a24b748fcdfabca7b500ae25ea353da85#npm:2.0.1"],\
+          ["@atls-ui-parts/link", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:2.0.1"],\
           ["@atls/react-user", "virtual:16e1615c0540fce48e3e657fdaa6ee6f268fbf634ac51c2d02220b62bef0d255a8ee98d293176de712fa2d21806e3ee75bce8ad9616ec26e25963d652763bce3#npm:0.1.43"],\
           ["@emotion/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.0"],\
           ["@emotion/styled", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.1"],\
           ["@serenity/api", "virtual:16e1615c0540fce48e3e657fdaa6ee6f268fbf634ac51c2d02220b62bef0d255a8ee98d293176de712fa2d21806e3ee75bce8ad9616ec26e25963d652763bce3#workspace:shared/client/api"],\
+          ["@serenity/theme", "workspace:shared/client/theme"],\
           ["@serenity/ui", "virtual:f1e8df1615e434eeabcbed7231421a28365273eea82f752d8b09063b41b1e4173bc24c8957b5f4df13ed5aae1aa84c3a703b3443cdcc38fe061ae3e4bea987ac#workspace:shared/client/ui"],\
           ["@site/navigation-fragment", "virtual:facf602d67d3a47a69fde649069c8ea8a55ca154f018eb70d1cffe46b142bea432e2bb2de4bc47d81d2900c54aade279ddb84c097b3372f591736a2cf077aeef#workspace:site/fragments/navigation"],\
           ["@testing-library/dom", "npm:10.4.2"],\
@@ -22102,10 +22085,9 @@ const RAW_RUNTIME_STATE =
           ["@types/react-intl", null],\
           ["@ui/avatar", "virtual:16e1615c0540fce48e3e657fdaa6ee6f268fbf634ac51c2d02220b62bef0d255a8ee98d293176de712fa2d21806e3ee75bce8ad9616ec26e25963d652763bce3#workspace:ui/avatar"],\
           ["@ui/button", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/button"],\
-          ["@ui/condition", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/condition"],\
+          ["@ui/condition", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#workspace:ui/condition"],\
           ["@ui/drawer", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/drawer"],\
           ["@ui/dropdown", "virtual:02b3dca6caa0881bb1e242e7812f79c53a6b52572d97103c0d18d2f8f62c8a7b82c367e68dcae19f1a834f250808575a24b748fcdfabca7b500ae25ea353da85#workspace:ui/dropdown"],\
-          ["@ui/hamburger", "virtual:f1e8df1615e434eeabcbed7231421a28365273eea82f752d8b09063b41b1e4173bc24c8957b5f4df13ed5aae1aa84c3a703b3443cdcc38fe061ae3e4bea987ac#workspace:ui/hamburger"],\
           ["@ui/icons", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/icons"],\
           ["@ui/layout", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/layout"],\
           ["@ui/navigation", "virtual:02b3dca6caa0881bb1e242e7812f79c53a6b52572d97103c0d18d2f8f62c8a7b82c367e68dcae19f1a834f250808575a24b748fcdfabca7b500ae25ea353da85#workspace:ui/navigation"],\
@@ -22139,11 +22121,12 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "./site/fragments/navigation/",\
         "packageDependencies": [\
           ["@apollo/client", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:4.3.9"],\
-          ["@atls-ui-parts/link", "virtual:02b3dca6caa0881bb1e242e7812f79c53a6b52572d97103c0d18d2f8f62c8a7b82c367e68dcae19f1a834f250808575a24b748fcdfabca7b500ae25ea353da85#npm:2.0.1"],\
+          ["@atls-ui-parts/link", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#npm:2.0.1"],\
           ["@atls/react-user", "virtual:16e1615c0540fce48e3e657fdaa6ee6f268fbf634ac51c2d02220b62bef0d255a8ee98d293176de712fa2d21806e3ee75bce8ad9616ec26e25963d652763bce3#npm:0.1.43"],\
           ["@emotion/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.0"],\
           ["@emotion/styled", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.1"],\
           ["@serenity/api", "virtual:16e1615c0540fce48e3e657fdaa6ee6f268fbf634ac51c2d02220b62bef0d255a8ee98d293176de712fa2d21806e3ee75bce8ad9616ec26e25963d652763bce3#workspace:shared/client/api"],\
+          ["@serenity/theme", "workspace:shared/client/theme"],\
           ["@serenity/ui", "virtual:f1e8df1615e434eeabcbed7231421a28365273eea82f752d8b09063b41b1e4173bc24c8957b5f4df13ed5aae1aa84c3a703b3443cdcc38fe061ae3e4bea987ac#workspace:shared/client/ui"],\
           ["@site/navigation-fragment", "workspace:site/fragments/navigation"],\
           ["@testing-library/dom", "npm:10.4.2"],\
@@ -22152,10 +22135,9 @@ const RAW_RUNTIME_STATE =
           ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
           ["@ui/avatar", "virtual:16e1615c0540fce48e3e657fdaa6ee6f268fbf634ac51c2d02220b62bef0d255a8ee98d293176de712fa2d21806e3ee75bce8ad9616ec26e25963d652763bce3#workspace:ui/avatar"],\
           ["@ui/button", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/button"],\
-          ["@ui/condition", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/condition"],\
+          ["@ui/condition", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#workspace:ui/condition"],\
           ["@ui/drawer", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/drawer"],\
           ["@ui/dropdown", "virtual:02b3dca6caa0881bb1e242e7812f79c53a6b52572d97103c0d18d2f8f62c8a7b82c367e68dcae19f1a834f250808575a24b748fcdfabca7b500ae25ea353da85#workspace:ui/dropdown"],\
-          ["@ui/hamburger", "virtual:f1e8df1615e434eeabcbed7231421a28365273eea82f752d8b09063b41b1e4173bc24c8957b5f4df13ed5aae1aa84c3a703b3443cdcc38fe061ae3e4bea987ac#workspace:ui/hamburger"],\
           ["@ui/icons", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/icons"],\
           ["@ui/layout", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/layout"],\
           ["@ui/navigation", "virtual:02b3dca6caa0881bb1e242e7812f79c53a6b52572d97103c0d18d2f8f62c8a7b82c367e68dcae19f1a834f250808575a24b748fcdfabca7b500ae25ea353da85#workspace:ui/navigation"],\
@@ -22423,7 +22405,7 @@ const RAW_RUNTIME_STATE =
           ["@emotion/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.0"],\
           ["@emotion/styled", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.1"],\
           ["@site/catalog-fragment", "virtual:facf602d67d3a47a69fde649069c8ea8a55ca154f018eb70d1cffe46b142bea432e2bb2de4bc47d81d2900c54aade279ddb84c097b3372f591736a2cf077aeef#workspace:site/fragments/catalog"],\
-          ["@site/footer-fragment", "virtual:facf602d67d3a47a69fde649069c8ea8a55ca154f018eb70d1cffe46b142bea432e2bb2de4bc47d81d2900c54aade279ddb84c097b3372f591736a2cf077aeef#workspace:site/fragments/footer"],\
+          ["@site/footer-fragment", "virtual:43c5bbaafe01277f08f38c9896ce305d8af4850712be853ac1cefa70165dc710a9cb26cfed0e89741076fd5b061817e5e782e8b8b5b58a8d3ef9a830ec0635c6#workspace:site/fragments/footer"],\
           ["@site/navigation-fragment", "virtual:facf602d67d3a47a69fde649069c8ea8a55ca154f018eb70d1cffe46b142bea432e2bb2de4bc47d81d2900c54aade279ddb84c097b3372f591736a2cf077aeef#workspace:site/fragments/navigation"],\
           ["@site/project-customer-fragment", "virtual:43c5bbaafe01277f08f38c9896ce305d8af4850712be853ac1cefa70165dc710a9cb26cfed0e89741076fd5b061817e5e782e8b8b5b58a8d3ef9a830ec0635c6#workspace:site/fragments/project-customer"],\
           ["@site/projects-detail-fragment", "virtual:43c5bbaafe01277f08f38c9896ce305d8af4850712be853ac1cefa70165dc710a9cb26cfed0e89741076fd5b061817e5e782e8b8b5b58a8d3ef9a830ec0635c6#workspace:site/fragments/projects-detail"],\
@@ -22489,22 +22471,20 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["@apollo/client", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:4.3.9"],\
           ["@atls/next-config-with-pnp-workspaces", "npm:0.0.1"],\
-          ["@atls/react-locale", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:0.1.42"],\
           ["@atls/react-user", "virtual:16e1615c0540fce48e3e657fdaa6ee6f268fbf634ac51c2d02220b62bef0d255a8ee98d293176de712fa2d21806e3ee75bce8ad9616ec26e25963d652763bce3#npm:0.1.43"],\
           ["@cabinet/client", "workspace:contexts/cabinet/client"],\
           ["@catalog/client", "virtual:16e1615c0540fce48e3e657fdaa6ee6f268fbf634ac51c2d02220b62bef0d255a8ee98d293176de712fa2d21806e3ee75bce8ad9616ec26e25963d652763bce3#workspace:contexts/catalog/client"],\
           ["@collaboration/client", "virtual:facf602d67d3a47a69fde649069c8ea8a55ca154f018eb70d1cffe46b142bea432e2bb2de4bc47d81d2900c54aade279ddb84c097b3372f591736a2cf077aeef#workspace:contexts/collaboration/client"],\
-          ["@emotion/cache", "npm:11.14.0"],\
           ["@emotion/css", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.1.3"],\
           ["@emotion/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.0"],\
-          ["@emotion/server", "virtual:407796a16718a4fda8dd8ca4622ae409c5d0b34880247fbb102552a3a87ee8fed6fa2df28d452518d1557434fc1ccbb1060145502d5dffacfb5127d20bded249#npm:11.4.0"],\
           ["@emotion/styled", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.1"],\
           ["@identity/client", "virtual:baf2beebd9150d0f5a8d531ee537d8496da8e4c81081a3e49588af74231ee8b90189240401fe95877b29ce15c5b148af99f78dd8e36dee0a42fa43da9651dacf#workspace:contexts/identity/client"],\
           ["@identity/kratos", "workspace:identity/kratos"],\
           ["@serenity/api", "virtual:16e1615c0540fce48e3e657fdaa6ee6f268fbf634ac51c2d02220b62bef0d255a8ee98d293176de712fa2d21806e3ee75bce8ad9616ec26e25963d652763bce3#workspace:shared/client/api"],\
           ["@serenity/error-reporting", "virtual:baf2beebd9150d0f5a8d531ee537d8496da8e4c81081a3e49588af74231ee8b90189240401fe95877b29ce15c5b148af99f78dd8e36dee0a42fa43da9651dacf#workspace:backend/error-reporting"],\
+          ["@serenity/theme", "workspace:shared/client/theme"],\
+          ["@serenity/ui", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:shared/client/ui"],\
           ["@site/catalog-fragment", "virtual:facf602d67d3a47a69fde649069c8ea8a55ca154f018eb70d1cffe46b142bea432e2bb2de4bc47d81d2900c54aade279ddb84c097b3372f591736a2cf077aeef#workspace:site/fragments/catalog"],\
-          ["@site/footer-fragment", "virtual:facf602d67d3a47a69fde649069c8ea8a55ca154f018eb70d1cffe46b142bea432e2bb2de4bc47d81d2900c54aade279ddb84c097b3372f591736a2cf077aeef#workspace:site/fragments/footer"],\
           ["@site/navigation-fragment", "virtual:facf602d67d3a47a69fde649069c8ea8a55ca154f018eb70d1cffe46b142bea432e2bb2de4bc47d81d2900c54aade279ddb84c097b3372f591736a2cf077aeef#workspace:site/fragments/navigation"],\
           ["@site/projects-detail-page", "virtual:facf602d67d3a47a69fde649069c8ea8a55ca154f018eb70d1cffe46b142bea432e2bb2de4bc47d81d2900c54aade279ddb84c097b3372f591736a2cf077aeef#workspace:site/pages/projects-detail"],\
           ["@site/renderer-entrypoint", "workspace:site/entrypoints/renderer"],\
@@ -22518,20 +22498,19 @@ const RAW_RUNTIME_STATE =
             "npm:0.0.369"\
           ]],\
           ["@ui/chat", "virtual:16e1615c0540fce48e3e657fdaa6ee6f268fbf634ac51c2d02220b62bef0d255a8ee98d293176de712fa2d21806e3ee75bce8ad9616ec26e25963d652763bce3#workspace:ui/chat"],\
-          ["@ui/page-metadata", "workspace:ui/page-metadata"],\
+          ["@ui/drawer", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/drawer"],\
           ["@ui/theme", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/theme"],\
-          ["@vanilla-extract/next-plugin", "virtual:facf602d67d3a47a69fde649069c8ea8a55ca154f018eb70d1cffe46b142bea432e2bb2de4bc47d81d2900c54aade279ddb84c097b3372f591736a2cf077aeef#npm:2.5.2"],\
+          ["@vanilla-extract/css", "npm:1.21.3"],\
+          ["@vanilla-extract/next-plugin", "virtual:baf2beebd9150d0f5a8d531ee537d8496da8e4c81081a3e49588af74231ee8b90189240401fe95877b29ce15c5b148af99f78dd8e36dee0a42fa43da9651dacf#npm:2.5.2"],\
           ["express", "npm:4.17.2"],\
           ["graphql", "npm:16.14.2"],\
           ["next", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=0223e7"],\
           ["next-compose-plugins", "npm:2.2.1"],\
-          ["next-images", "npm:1.2.0"],\
           ["react", "npm:19.3.1"],\
           ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"],\
           ["react-intl", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:12.2.3"],\
           ["rxjs", "npm:7.8.2"],\
-          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"],\
-          ["universal-cookie", "npm:4.0.4"]\
+          ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -22683,7 +22662,7 @@ const RAW_RUNTIME_STATE =
           ["@emotion/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.0"],\
           ["@emotion/styled", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.1"],\
           ["@site/catalog-fragment", "virtual:facf602d67d3a47a69fde649069c8ea8a55ca154f018eb70d1cffe46b142bea432e2bb2de4bc47d81d2900c54aade279ddb84c097b3372f591736a2cf077aeef#workspace:site/fragments/catalog"],\
-          ["@site/footer-fragment", "virtual:facf602d67d3a47a69fde649069c8ea8a55ca154f018eb70d1cffe46b142bea432e2bb2de4bc47d81d2900c54aade279ddb84c097b3372f591736a2cf077aeef#workspace:site/fragments/footer"],\
+          ["@site/footer-fragment", "virtual:43c5bbaafe01277f08f38c9896ce305d8af4850712be853ac1cefa70165dc710a9cb26cfed0e89741076fd5b061817e5e782e8b8b5b58a8d3ef9a830ec0635c6#workspace:site/fragments/footer"],\
           ["@site/navigation-fragment", "virtual:facf602d67d3a47a69fde649069c8ea8a55ca154f018eb70d1cffe46b142bea432e2bb2de4bc47d81d2900c54aade279ddb84c097b3372f591736a2cf077aeef#workspace:site/fragments/navigation"],\
           ["@site/specialists-detail-fragment", "virtual:3bfaf61f62d4db65ad3da541b86c800fb2a27ad2de698e4ec83a760022e044eb95cc4d68080ec9142edd699365b2746b4a2ef88bc76ee1f6504ad98b68e54e44#workspace:site/fragments/specialists-detail"],\
           ["@site/specialists-detail-page", "virtual:facf602d67d3a47a69fde649069c8ea8a55ca154f018eb70d1cffe46b142bea432e2bb2de4bc47d81d2900c54aade279ddb84c097b3372f591736a2cf077aeef#workspace:site/pages/specialists-detail"],\
@@ -23316,10 +23295,10 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:2401456576036895e93eb73b5b7caab26793b9c5bc38e633d69362bb64f7faff48123c1aebc4e09e43c15de86853c3c2f00b89ff0d9fc1e00c1b1d9084e0b2ed#npm:1.16.30", {\
-        "packageLocation": "./.yarn/__virtual__/@swc-core-virtual-73f8c398be/2/.yarn/berry/cache/@swc-core-npm-1.16.30-4682c68174-10.zip/node_modules/@swc/core/",\
+      ["virtual:d317e09fb1fd6fa20997e5a1e61415ddcc5c3ef168c76ba33519e1445b196d00f394b2be000bed5a7d9c36e6d9aa7edfce9c9bfabbd559d63f0c76b1d3db370c#npm:1.16.30", {\
+        "packageLocation": "./.yarn/__virtual__/@swc-core-virtual-23ed6bce1a/2/.yarn/berry/cache/@swc-core-npm-1.16.30-4682c68174-10.zip/node_modules/@swc/core/",\
         "packageDependencies": [\
-          ["@swc/core", "virtual:2401456576036895e93eb73b5b7caab26793b9c5bc38e633d69362bb64f7faff48123c1aebc4e09e43c15de86853c3c2f00b89ff0d9fc1e00c1b1d9084e0b2ed#npm:1.16.30"],\
+          ["@swc/core", "virtual:d317e09fb1fd6fa20997e5a1e61415ddcc5c3ef168c76ba33519e1445b196d00f394b2be000bed5a7d9c36e6d9aa7edfce9c9bfabbd559d63f0c76b1d3db370c#npm:1.16.30"],\
           ["@swc/core-darwin-arm64", "npm:1.16.30"],\
           ["@swc/core-darwin-x64", "npm:1.16.30"],\
           ["@swc/core-linux-arm-gnueabihf", "npm:1.16.30"],\
@@ -24806,7 +24785,7 @@ const RAW_RUNTIME_STATE =
           ["@types/ui__drawer", null],\
           ["@ui/accordion", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/accordion"],\
           ["@ui/button", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/button"],\
-          ["@ui/condition", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/condition"],\
+          ["@ui/condition", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#workspace:ui/condition"],\
           ["@ui/divider", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/divider"],\
           ["@ui/drawer", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/drawer"],\
           ["@ui/icons", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/icons"],\
@@ -24852,7 +24831,7 @@ const RAW_RUNTIME_STATE =
           ["@types/ui__drawer", null],\
           ["@ui/accordion", "virtual:2a569fd1048a7ce5823f132f591dedaa089bdb270c4f4c8daf4ea6a34f45793cbdd4f1cf47b0bf64111c6daf206bfe6b37a545627a9fb6ec8945ce689a78cc6e#workspace:ui/accordion"],\
           ["@ui/button", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/button"],\
-          ["@ui/condition", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/condition"],\
+          ["@ui/condition", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#workspace:ui/condition"],\
           ["@ui/divider", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/divider"],\
           ["@ui/drawer", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/drawer"],\
           ["@ui/icons", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/icons"],\
@@ -24898,7 +24877,7 @@ const RAW_RUNTIME_STATE =
           ["@types/ui__drawer", null],\
           ["@ui/accordion", "virtual:bb11eb75d98bfcc5819336548b597a31e8170a71a9770e927998da0553551f9a272ccac914f83bc1603011afd01c84e0b7b30fb4747c0fcf04c96a6945fa1906#workspace:ui/accordion"],\
           ["@ui/button", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/button"],\
-          ["@ui/condition", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/condition"],\
+          ["@ui/condition", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#workspace:ui/condition"],\
           ["@ui/divider", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/divider"],\
           ["@ui/drawer", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/drawer"],\
           ["@ui/icons", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/icons"],\
@@ -24940,7 +24919,7 @@ const RAW_RUNTIME_STATE =
           ["@types/styled-system", "npm:5.1.15"],\
           ["@ui/accordion", "workspace:ui/accordion"],\
           ["@ui/button", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/button"],\
-          ["@ui/condition", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/condition"],\
+          ["@ui/condition", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#workspace:ui/condition"],\
           ["@ui/divider", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/divider"],\
           ["@ui/drawer", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/drawer"],\
           ["@ui/icons", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/icons"],\
@@ -25224,12 +25203,12 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/condition", {\
-        "packageLocation": "./.yarn/__virtual__/@ui-condition-virtual-bae06580f2/1/ui/condition/",\
+      ["virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#workspace:ui/condition", {\
+        "packageLocation": "./.yarn/__virtual__/@ui-condition-virtual-c265565c4f/1/ui/condition/",\
         "packageDependencies": [\
           ["@types/react", "npm:19.3.3"],\
           ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
-          ["@ui/condition", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/condition"],\
+          ["@ui/condition", "virtual:e9b4d722971b335c62691f39ef38f97a091ea623aa68c7995b567b6d6d04546aba24c4ba4731d1d0c622cd998971cc0fbf78adf01995150141408d8f295c0f93#workspace:ui/condition"],\
           ["react", "npm:19.3.1"],\
           ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
         ],\
@@ -25465,40 +25444,6 @@ const RAW_RUNTIME_STATE =
           ["react", "npm:19.3.1"],\
           ["react-swipeable", "virtual:d5e305071663bcb890c400a20df7a4a48a45a487e619f1f92c0491556c6ba783a4a239eb7274279ceb2746e4989ebcbb5965634739450fc766c134f95d1415ad#npm:6.1.2"],\
           ["styled-system", "npm:5.1.5"],\
-          ["styled-tools", "npm:1.7.2"]\
-        ],\
-        "linkType": "SOFT"\
-      }]\
-    ]],\
-    ["@ui/hamburger", [\
-      ["virtual:f1e8df1615e434eeabcbed7231421a28365273eea82f752d8b09063b41b1e4173bc24c8957b5f4df13ed5aae1aa84c3a703b3443cdcc38fe061ae3e4bea987ac#workspace:ui/hamburger", {\
-        "packageLocation": "./.yarn/__virtual__/@ui-hamburger-virtual-b32385ba5f/1/ui/hamburger/",\
-        "packageDependencies": [\
-          ["@emotion/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.0"],\
-          ["@emotion/styled", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.1"],\
-          ["@types/emotion__react", null],\
-          ["@types/emotion__styled", null],\
-          ["@types/react", "npm:19.3.3"],\
-          ["@ui/hamburger", "virtual:f1e8df1615e434eeabcbed7231421a28365273eea82f752d8b09063b41b1e4173bc24c8957b5f4df13ed5aae1aa84c3a703b3443cdcc38fe061ae3e4bea987ac#workspace:ui/hamburger"],\
-          ["react", "npm:19.3.1"],\
-          ["styled-tools", "npm:1.7.2"]\
-        ],\
-        "packagePeers": [\
-          "@emotion/react",\
-          "@emotion/styled",\
-          "@types/emotion__react",\
-          "@types/emotion__styled"\
-        ],\
-        "linkType": "SOFT"\
-      }],\
-      ["workspace:ui/hamburger", {\
-        "packageLocation": "./ui/hamburger/",\
-        "packageDependencies": [\
-          ["@emotion/react", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.0"],\
-          ["@emotion/styled", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:11.14.1"],\
-          ["@types/react", "npm:19.3.3"],\
-          ["@ui/hamburger", "workspace:ui/hamburger"],\
-          ["react", "npm:19.3.1"],\
           ["styled-tools", "npm:1.7.2"]\
         ],\
         "linkType": "SOFT"\
@@ -25825,7 +25770,6 @@ const RAW_RUNTIME_STATE =
           ["@types/react", "npm:19.3.3"],\
           ["@ui/button", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/button"],\
           ["@ui/drawer", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/drawer"],\
-          ["@ui/hamburger", "virtual:f1e8df1615e434eeabcbed7231421a28365273eea82f752d8b09063b41b1e4173bc24c8957b5f4df13ed5aae1aa84c3a703b3443cdcc38fe061ae3e4bea987ac#workspace:ui/hamburger"],\
           ["@ui/icons", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/icons"],\
           ["@ui/layout", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/layout"],\
           ["@ui/listview", "virtual:f1e8df1615e434eeabcbed7231421a28365273eea82f752d8b09063b41b1e4173bc24c8957b5f4df13ed5aae1aa84c3a703b3443cdcc38fe061ae3e4bea987ac#workspace:ui/listview"],\
@@ -25849,7 +25793,6 @@ const RAW_RUNTIME_STATE =
           ["@types/react", "npm:19.3.3"],\
           ["@ui/button", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/button"],\
           ["@ui/drawer", "virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#workspace:ui/drawer"],\
-          ["@ui/hamburger", "virtual:f1e8df1615e434eeabcbed7231421a28365273eea82f752d8b09063b41b1e4173bc24c8957b5f4df13ed5aae1aa84c3a703b3443cdcc38fe061ae3e4bea987ac#workspace:ui/hamburger"],\
           ["@ui/icons", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/icons"],\
           ["@ui/layout", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#workspace:ui/layout"],\
           ["@ui/listview", "workspace:ui/listview"],\
@@ -26372,13 +26315,13 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:facf602d67d3a47a69fde649069c8ea8a55ca154f018eb70d1cffe46b142bea432e2bb2de4bc47d81d2900c54aade279ddb84c097b3372f591736a2cf077aeef#npm:2.5.2", {\
-        "packageLocation": "./.yarn/__virtual__/@vanilla-extract-next-plugin-virtual-0752a81a3f/2/.yarn/berry/cache/@vanilla-extract-next-plugin-npm-2.5.2-44e5690fcf-10.zip/node_modules/@vanilla-extract/next-plugin/",\
+      ["virtual:baf2beebd9150d0f5a8d531ee537d8496da8e4c81081a3e49588af74231ee8b90189240401fe95877b29ce15c5b148af99f78dd8e36dee0a42fa43da9651dacf#npm:2.5.2", {\
+        "packageLocation": "./.yarn/__virtual__/@vanilla-extract-next-plugin-virtual-c525a1d5cd/2/.yarn/berry/cache/@vanilla-extract-next-plugin-npm-2.5.2-44e5690fcf-10.zip/node_modules/@vanilla-extract/next-plugin/",\
         "packageDependencies": [\
           ["@types/next", null],\
-          ["@vanilla-extract/next-plugin", "virtual:facf602d67d3a47a69fde649069c8ea8a55ca154f018eb70d1cffe46b142bea432e2bb2de4bc47d81d2900c54aade279ddb84c097b3372f591736a2cf077aeef#npm:2.5.2"],\
-          ["@vanilla-extract/turbopack-plugin", "virtual:0752a81a3f5216f90f571b2722782d72093376d64fd476bbe866832e8f48201a7061c420ab01d27d154dafc84455c3d9b420d93b1e625f4142ea0f32b84514b8#npm:0.1.4"],\
-          ["@vanilla-extract/webpack-plugin", "virtual:0752a81a3f5216f90f571b2722782d72093376d64fd476bbe866832e8f48201a7061c420ab01d27d154dafc84455c3d9b420d93b1e625f4142ea0f32b84514b8#npm:2.3.27"],\
+          ["@vanilla-extract/next-plugin", "virtual:baf2beebd9150d0f5a8d531ee537d8496da8e4c81081a3e49588af74231ee8b90189240401fe95877b29ce15c5b148af99f78dd8e36dee0a42fa43da9651dacf#npm:2.5.2"],\
+          ["@vanilla-extract/turbopack-plugin", "virtual:c525a1d5cd43ebe8ed380cef7658716d29e1f5d1a2a0e77ed49f1f6aef3cda84c77400c001f16bc43a5d5ef17489c9b3b2d87a5f02c74abcdf86964a37d8eb8f#npm:0.1.4"],\
+          ["@vanilla-extract/webpack-plugin", "virtual:c525a1d5cd43ebe8ed380cef7658716d29e1f5d1a2a0e77ed49f1f6aef3cda84c77400c001f16bc43a5d5ef17489c9b3b2d87a5f02c74abcdf86964a37d8eb8f#npm:2.3.27"],\
           ["next", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=0223e7"],\
           ["semver", "npm:7.7.4"]\
         ],\
@@ -26406,14 +26349,14 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:0752a81a3f5216f90f571b2722782d72093376d64fd476bbe866832e8f48201a7061c420ab01d27d154dafc84455c3d9b420d93b1e625f4142ea0f32b84514b8#npm:0.1.4", {\
-        "packageLocation": "./.yarn/__virtual__/@vanilla-extract-turbopack-plugin-virtual-2401456576/2/.yarn/berry/cache/@vanilla-extract-turbopack-plugin-npm-0.1.4-8e5ea16151-10.zip/node_modules/@vanilla-extract/turbopack-plugin/",\
+      ["virtual:c525a1d5cd43ebe8ed380cef7658716d29e1f5d1a2a0e77ed49f1f6aef3cda84c77400c001f16bc43a5d5ef17489c9b3b2d87a5f02c74abcdf86964a37d8eb8f#npm:0.1.4", {\
+        "packageLocation": "./.yarn/__virtual__/@vanilla-extract-turbopack-plugin-virtual-d317e09fb1/2/.yarn/berry/cache/@vanilla-extract-turbopack-plugin-npm-0.1.4-8e5ea16151-10.zip/node_modules/@vanilla-extract/turbopack-plugin/",\
         "packageDependencies": [\
-          ["@swc/core", "virtual:2401456576036895e93eb73b5b7caab26793b9c5bc38e633d69362bb64f7faff48123c1aebc4e09e43c15de86853c3c2f00b89ff0d9fc1e00c1b1d9084e0b2ed#npm:1.16.30"],\
+          ["@swc/core", "virtual:d317e09fb1fd6fa20997e5a1e61415ddcc5c3ef168c76ba33519e1445b196d00f394b2be000bed5a7d9c36e6d9aa7edfce9c9bfabbd559d63f0c76b1d3db370c#npm:1.16.30"],\
           ["@types/next", null],\
           ["@vanilla-extract/compiler", "npm:0.7.2"],\
           ["@vanilla-extract/integration", "npm:8.0.11"],\
-          ["@vanilla-extract/turbopack-plugin", "virtual:0752a81a3f5216f90f571b2722782d72093376d64fd476bbe866832e8f48201a7061c420ab01d27d154dafc84455c3d9b420d93b1e625f4142ea0f32b84514b8#npm:0.1.4"],\
+          ["@vanilla-extract/turbopack-plugin", "virtual:c525a1d5cd43ebe8ed380cef7658716d29e1f5d1a2a0e77ed49f1f6aef3cda84c77400c001f16bc43a5d5ef17489c9b3b2d87a5f02c74abcdf86964a37d8eb8f#npm:0.1.4"],\
           ["next", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#patch:next@npm%3A16.5.1#~/.yarn/patches/next-npm-16.5.1-3d68770ea9.patch::version=16.5.1&hash=0223e7"]\
         ],\
         "packagePeers": [\
@@ -26431,12 +26374,12 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:0752a81a3f5216f90f571b2722782d72093376d64fd476bbe866832e8f48201a7061c420ab01d27d154dafc84455c3d9b420d93b1e625f4142ea0f32b84514b8#npm:2.3.27", {\
-        "packageLocation": "./.yarn/__virtual__/@vanilla-extract-webpack-plugin-virtual-c89a0fe9a0/2/.yarn/berry/cache/@vanilla-extract-webpack-plugin-npm-2.3.27-fac72ef47a-10.zip/node_modules/@vanilla-extract/webpack-plugin/",\
+      ["virtual:c525a1d5cd43ebe8ed380cef7658716d29e1f5d1a2a0e77ed49f1f6aef3cda84c77400c001f16bc43a5d5ef17489c9b3b2d87a5f02c74abcdf86964a37d8eb8f#npm:2.3.27", {\
+        "packageLocation": "./.yarn/__virtual__/@vanilla-extract-webpack-plugin-virtual-e019f9dafd/2/.yarn/berry/cache/@vanilla-extract-webpack-plugin-npm-2.3.27-fac72ef47a-10.zip/node_modules/@vanilla-extract/webpack-plugin/",\
         "packageDependencies": [\
           ["@types/webpack", null],\
           ["@vanilla-extract/integration", "npm:8.0.11"],\
-          ["@vanilla-extract/webpack-plugin", "virtual:0752a81a3f5216f90f571b2722782d72093376d64fd476bbe866832e8f48201a7061c420ab01d27d154dafc84455c3d9b420d93b1e625f4142ea0f32b84514b8#npm:2.3.27"],\
+          ["@vanilla-extract/webpack-plugin", "virtual:c525a1d5cd43ebe8ed380cef7658716d29e1f5d1a2a0e77ed49f1f6aef3cda84c77400c001f16bc43a5d5ef17489c9b3b2d87a5f02c74abcdf86964a37d8eb8f#npm:2.3.27"],\
           ["debug", "virtual:85d5d916b6a745b2f8de0d4b1704b7084bdd4f7573c1ef5d1c877f2c866045a9b29fe2bc752d1b73e531c378a0518dd3f9fa187b31427fb9bacbe34b14715dde#npm:4.3.3"],\
           ["loader-utils", "npm:2.0.0"],\
           ["picocolors", "npm:1.0.0"],\
@@ -32912,28 +32855,6 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
-      ["npm:6.2.0", {\
-        "packageLocation": "../.yarn/berry/cache/file-loader-npm-6.2.0-4b02fd87d5-10.zip/node_modules/file-loader/",\
-        "packageDependencies": [\
-          ["file-loader", "npm:6.2.0"]\
-        ],\
-        "linkType": "SOFT"\
-      }],\
-      ["virtual:1ea88ed954f09fdaed268d8dc220c2228cdea703d8c8ff2964af1a7cc6ce8ddceea6e8b766c5c0bd87da5cd538c6a0cc38cfea25a406d510935860689f6bdcb5#npm:6.2.0", {\
-        "packageLocation": "./.yarn/__virtual__/file-loader-virtual-b2bfa7b40c/2/.yarn/berry/cache/file-loader-npm-6.2.0-4b02fd87d5-10.zip/node_modules/file-loader/",\
-        "packageDependencies": [\
-          ["@types/webpack", null],\
-          ["file-loader", "virtual:1ea88ed954f09fdaed268d8dc220c2228cdea703d8c8ff2964af1a7cc6ce8ddceea6e8b766c5c0bd87da5cd538c6a0cc38cfea25a406d510935860689f6bdcb5#npm:6.2.0"],\
-          ["loader-utils", "npm:2.0.0"],\
-          ["schema-utils", "npm:3.0.0"],\
-          ["webpack", null]\
-        ],\
-        "packagePeers": [\
-          "@types/webpack",\
-          "webpack"\
-        ],\
-        "linkType": "HARD"\
-      }],\
       ["virtual:c6643ecc7b05d94511c6858e15f354d39b4245179973c240a6d1a6584a2f399b432f954c7779d5a063d3380b0a9ea95dcd243d0488d2c86924980ff183ede43e#npm:4.3.0", {\
         "packageLocation": "./.yarn/__virtual__/file-loader-virtual-a181b67b2a/2/.yarn/berry/cache/file-loader-npm-4.3.0-048fd1e003-10.zip/node_modules/file-loader/",\
         "packageDependencies": [\
@@ -33241,12 +33162,43 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["framer-motion", [\
+      ["npm:12.43.0", {\
+        "packageLocation": "../.yarn/berry/cache/framer-motion-npm-12.43.0-b47c004d75-10.zip/node_modules/framer-motion/",\
+        "packageDependencies": [\
+          ["framer-motion", "npm:12.43.0"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
       ["npm:15.0.2", {\
         "packageLocation": "../.yarn/berry/cache/framer-motion-npm-15.0.2-a1142fde02-10.zip/node_modules/framer-motion/",\
         "packageDependencies": [\
           ["framer-motion", "npm:15.0.2"]\
         ],\
         "linkType": "SOFT"\
+      }],\
+      ["virtual:7c5ce98484fdc33ad88e7f21c82a6e6f59af37e67fc2bf012f3142322ae2ca71ba4240a200b52d0df9acd3fd9b99fd9f74ae7450249c70d9fa514bc109d61507#npm:12.43.0", {\
+        "packageLocation": "./.yarn/__virtual__/framer-motion-virtual-38764ef4f8/2/.yarn/berry/cache/framer-motion-npm-12.43.0-b47c004d75-10.zip/node_modules/framer-motion/",\
+        "packageDependencies": [\
+          ["@emotion/is-prop-valid", null],\
+          ["@types/emotion__is-prop-valid", null],\
+          ["@types/react", "npm:19.3.3"],\
+          ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
+          ["framer-motion", "virtual:7c5ce98484fdc33ad88e7f21c82a6e6f59af37e67fc2bf012f3142322ae2ca71ba4240a200b52d0df9acd3fd9b99fd9f74ae7450249c70d9fa514bc109d61507#npm:12.43.0"],\
+          ["motion-dom", "npm:12.43.0"],\
+          ["motion-utils", "npm:12.39.0"],\
+          ["react", "npm:19.3.1"],\
+          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"],\
+          ["tslib", "npm:2.8.1"]\
+        ],\
+        "packagePeers": [\
+          "@emotion/is-prop-valid",\
+          "@types/emotion__is-prop-valid",\
+          "@types/react-dom",\
+          "@types/react",\
+          "react-dom",\
+          "react"\
+        ],\
+        "linkType": "HARD"\
       }],\
       ["virtual:91545055d0b13ea8548199a90e0c4e443447f91029687f4ab29cea0e153be7f538e490054d7531332a48da4ca4b42b27706bf0c15238d0c5194f6bb36e08f5d8#npm:15.0.2", {\
         "packageLocation": "./.yarn/__virtual__/framer-motion-virtual-cf65da2cd2/2/.yarn/berry/cache/framer-motion-npm-15.0.2-a1142fde02-10.zip/node_modules/framer-motion/",\
@@ -34733,23 +34685,6 @@ const RAW_RUNTIME_STATE =
           ["@types/react", "npm:19.3.3"],\
           ["@types/react-dom", null],\
           ["input-otp", "virtual:734b5c6002d41f10525c23e37c8f3c50d71517a38659212e4ebf5ec613267957738ceb8fb6e7c9ee48d90465834adeb46dff5f8d6af2690577d1d41f6e5ff19f#npm:1.4.2"],\
-          ["react", "npm:19.3.1"],\
-          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
-        ],\
-        "packagePeers": [\
-          "@types/react-dom",\
-          "@types/react",\
-          "react-dom",\
-          "react"\
-        ],\
-        "linkType": "HARD"\
-      }],\
-      ["virtual:959ccfc3994d0d99cd8650c9ada317be013b8c4d5fcd9b58dea0c131a1ead622bc07baf7f3c146247d42c30461f2e9f39678468bae8be67c3cf3a7b4765075dd#npm:1.4.2", {\
-        "packageLocation": "./.yarn/__virtual__/input-otp-virtual-485167bf95/2/.yarn/berry/cache/input-otp-npm-1.4.2-9ede33a21d-10.zip/node_modules/input-otp/",\
-        "packageDependencies": [\
-          ["@types/react", "npm:19.3.3"],\
-          ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
-          ["input-otp", "virtual:959ccfc3994d0d99cd8650c9ada317be013b8c4d5fcd9b58dea0c131a1ead622bc07baf7f3c146247d42c30461f2e9f39678468bae8be67c3cf3a7b4765075dd#npm:1.4.2"],\
           ["react", "npm:19.3.1"],\
           ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"]\
         ],\
@@ -38237,6 +38172,14 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["motion-dom", [\
+      ["npm:12.43.0", {\
+        "packageLocation": "../.yarn/berry/cache/motion-dom-npm-12.43.0-5ed81b11fa-10.zip/node_modules/motion-dom/",\
+        "packageDependencies": [\
+          ["motion-dom", "npm:12.43.0"],\
+          ["motion-utils", "npm:12.39.0"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
       ["npm:15.0.2", {\
         "packageLocation": "../.yarn/berry/cache/motion-dom-npm-15.0.2-fbe1d71249-10.zip/node_modules/motion-dom/",\
         "packageDependencies": [\
@@ -38247,6 +38190,13 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["motion-utils", [\
+      ["npm:12.39.0", {\
+        "packageLocation": "../.yarn/berry/cache/motion-utils-npm-12.39.0-59d768d874-10.zip/node_modules/motion-utils/",\
+        "packageDependencies": [\
+          ["motion-utils", "npm:12.39.0"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
       ["npm:15.0.0", {\
         "packageLocation": "../.yarn/berry/cache/motion-utils-npm-15.0.0-57306eaf6f-10.zip/node_modules/motion-utils/",\
         "packageDependencies": [\
@@ -38565,28 +38515,6 @@ const RAW_RUNTIME_STATE =
           ["file-loader", "virtual:c6643ecc7b05d94511c6858e15f354d39b4245179973c240a6d1a6584a2f399b432f954c7779d5a063d3380b0a9ea95dcd243d0488d2c86924980ff183ede43e#npm:4.3.0"],\
           ["next-images", "npm:1.2.0"],\
           ["url-loader", "virtual:c6643ecc7b05d94511c6858e15f354d39b4245179973c240a6d1a6584a2f399b432f954c7779d5a063d3380b0a9ea95dcd243d0488d2c86924980ff183ede43e#npm:2.3.0"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
-      ["npm:1.8.4", {\
-        "packageLocation": "../.yarn/berry/cache/next-images-npm-1.8.4-dfc7ff4bad-10.zip/node_modules/next-images/",\
-        "packageDependencies": [\
-          ["next-images", "npm:1.8.4"]\
-        ],\
-        "linkType": "SOFT"\
-      }],\
-      ["virtual:baf2beebd9150d0f5a8d531ee537d8496da8e4c81081a3e49588af74231ee8b90189240401fe95877b29ce15c5b148af99f78dd8e36dee0a42fa43da9651dacf#npm:1.8.4", {\
-        "packageLocation": "./.yarn/__virtual__/next-images-virtual-1ea88ed954/2/.yarn/berry/cache/next-images-npm-1.8.4-dfc7ff4bad-10.zip/node_modules/next-images/",\
-        "packageDependencies": [\
-          ["@types/webpack", null],\
-          ["file-loader", "virtual:1ea88ed954f09fdaed268d8dc220c2228cdea703d8c8ff2964af1a7cc6ce8ddceea6e8b766c5c0bd87da5cd538c6a0cc38cfea25a406d510935860689f6bdcb5#npm:6.2.0"],\
-          ["next-images", "virtual:baf2beebd9150d0f5a8d531ee537d8496da8e4c81081a3e49588af74231ee8b90189240401fe95877b29ce15c5b148af99f78dd8e36dee0a42fa43da9651dacf#npm:1.8.4"],\
-          ["url-loader", "virtual:1ea88ed954f09fdaed268d8dc220c2228cdea703d8c8ff2964af1a7cc6ce8ddceea6e8b766c5c0bd87da5cd538c6a0cc38cfea25a406d510935860689f6bdcb5#npm:4.1.1"],\
-          ["webpack", null]\
-        ],\
-        "packagePeers": [\
-          "@types/webpack",\
-          "webpack"\
         ],\
         "linkType": "HARD"\
       }]\
@@ -40460,14 +40388,31 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:f7bfd67d639aa0073039cdcf2326e2afc0d49973e89030394c69be5687856c2a565c2e391f336c1eda7b6e2f60eabe458781252acb1e596460550e5c521e0f90#npm:1.0.0", {\
-        "packageLocation": "./.yarn/__virtual__/rainbow-sprinkles-virtual-2af5408fc5/2/.yarn/berry/cache/rainbow-sprinkles-npm-1.0.0-29cfff19f1-10.zip/node_modules/rainbow-sprinkles/",\
+      ["virtual:415537a49f6b9294c14722dff80689a0a9efb0c55dd88a74b9397ca00c7fff909f9ce7eec86ba8f36ae1fb14be76b14438b2bb83355d82f963e29687e560a15d#npm:1.0.0", {\
+        "packageLocation": "./.yarn/__virtual__/rainbow-sprinkles-virtual-cd2817e426/2/.yarn/berry/cache/rainbow-sprinkles-npm-1.0.0-29cfff19f1-10.zip/node_modules/rainbow-sprinkles/",\
+        "packageDependencies": [\
+          ["@types/vanilla-extract__css", null],\
+          ["@types/vanilla-extract__dynamic", null],\
+          ["@vanilla-extract/css", "npm:1.21.3"],\
+          ["@vanilla-extract/dynamic", null],\
+          ["rainbow-sprinkles", "virtual:415537a49f6b9294c14722dff80689a0a9efb0c55dd88a74b9397ca00c7fff909f9ce7eec86ba8f36ae1fb14be76b14438b2bb83355d82f963e29687e560a15d#npm:1.0.0"]\
+        ],\
+        "packagePeers": [\
+          "@types/vanilla-extract__css",\
+          "@types/vanilla-extract__dynamic",\
+          "@vanilla-extract/css",\
+          "@vanilla-extract/dynamic"\
+        ],\
+        "linkType": "HARD"\
+      }],\
+      ["virtual:bf13719defb277e984b1686139d7b6a2130d622acbcfb27566fb2514bd8a984b4dd22ceab0e5d1c52220175131d69d338663913b1e8e502ad376ac2a800494b1#npm:1.0.0", {\
+        "packageLocation": "./.yarn/__virtual__/rainbow-sprinkles-virtual-8a008e1ee3/2/.yarn/berry/cache/rainbow-sprinkles-npm-1.0.0-29cfff19f1-10.zip/node_modules/rainbow-sprinkles/",\
         "packageDependencies": [\
           ["@types/vanilla-extract__css", null],\
           ["@types/vanilla-extract__dynamic", null],\
           ["@vanilla-extract/css", "npm:1.21.3"],\
           ["@vanilla-extract/dynamic", "npm:2.1.5"],\
-          ["rainbow-sprinkles", "virtual:f7bfd67d639aa0073039cdcf2326e2afc0d49973e89030394c69be5687856c2a565c2e391f336c1eda7b6e2f60eabe458781252acb1e596460550e5c521e0f90#npm:1.0.0"]\
+          ["rainbow-sprinkles", "virtual:bf13719defb277e984b1686139d7b6a2130d622acbcfb27566fb2514bd8a984b4dd22ceab0e5d1c52220175131d69d338663913b1e8e502ad376ac2a800494b1#npm:1.0.0"]\
         ],\
         "packagePeers": [\
           "@types/vanilla-extract__css",\
@@ -41670,16 +41615,6 @@ const RAW_RUNTIME_STATE =
         ],\
         "linkType": "HARD"\
       }],\
-      ["npm:3.0.0", {\
-        "packageLocation": "../.yarn/berry/cache/schema-utils-npm-3.0.0-e97702da81-10.zip/node_modules/schema-utils/",\
-        "packageDependencies": [\
-          ["@types/json-schema", "npm:7.0.7"],\
-          ["ajv", "npm:6.12.6"],\
-          ["ajv-keywords", "virtual:f84d18c473fad3c01e1cf352f81ad13de804ca40da5bf6e752464a2e78dcb097ad579b06da5ff33a55ba9957fb9c74909b99fc5e215420a3f9b5dc87ad71363b#npm:3.5.2"],\
-          ["schema-utils", "npm:3.0.0"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
       ["npm:4.8.6", {\
         "packageLocation": "../.yarn/berry/cache/schema-utils-npm-4.8.6-024621e98c-10.zip/node_modules/schema-utils/",\
         "packageDependencies": [\
@@ -42294,23 +42229,6 @@ const RAW_RUNTIME_STATE =
           ["react", "npm:19.3.1"],\
           ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"],\
           ["sonner", "virtual:734b5c6002d41f10525c23e37c8f3c50d71517a38659212e4ebf5ec613267957738ceb8fb6e7c9ee48d90465834adeb46dff5f8d6af2690577d1d41f6e5ff19f#npm:2.0.8"]\
-        ],\
-        "packagePeers": [\
-          "@types/react-dom",\
-          "@types/react",\
-          "react-dom",\
-          "react"\
-        ],\
-        "linkType": "HARD"\
-      }],\
-      ["virtual:959ccfc3994d0d99cd8650c9ada317be013b8c4d5fcd9b58dea0c131a1ead622bc07baf7f3c146247d42c30461f2e9f39678468bae8be67c3cf3a7b4765075dd#npm:2.0.8", {\
-        "packageLocation": "./.yarn/__virtual__/sonner-virtual-8c504c68c8/2/.yarn/berry/cache/sonner-npm-2.0.8-7bb43b9b22-10.zip/node_modules/sonner/",\
-        "packageDependencies": [\
-          ["@types/react", "npm:19.3.3"],\
-          ["@types/react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.0"],\
-          ["react", "npm:19.3.1"],\
-          ["react-dom", "virtual:0bac29498175f23e0513c10015faed97682e6fefa8a44fec825b05871fff1f1e079a9393ea8a2cf1b8f3bb8a667fe5bda8ae10c66e3efe502c33839cc2456396#npm:19.3.1"],\
-          ["sonner", "virtual:959ccfc3994d0d99cd8650c9ada317be013b8c4d5fcd9b58dea0c131a1ead622bc07baf7f3c146247d42c30461f2e9f39678468bae8be67c3cf3a7b4765075dd#npm:2.0.8"]\
         ],\
         "packagePeers": [\
           "@types/react-dom",\
@@ -43987,33 +43905,6 @@ const RAW_RUNTIME_STATE =
           ["url-loader", "npm:2.3.0"]\
         ],\
         "linkType": "SOFT"\
-      }],\
-      ["npm:4.1.1", {\
-        "packageLocation": "../.yarn/berry/cache/url-loader-npm-4.1.1-568e22ebcb-10.zip/node_modules/url-loader/",\
-        "packageDependencies": [\
-          ["url-loader", "npm:4.1.1"]\
-        ],\
-        "linkType": "SOFT"\
-      }],\
-      ["virtual:1ea88ed954f09fdaed268d8dc220c2228cdea703d8c8ff2964af1a7cc6ce8ddceea6e8b766c5c0bd87da5cd538c6a0cc38cfea25a406d510935860689f6bdcb5#npm:4.1.1", {\
-        "packageLocation": "./.yarn/__virtual__/url-loader-virtual-59d2611737/2/.yarn/berry/cache/url-loader-npm-4.1.1-568e22ebcb-10.zip/node_modules/url-loader/",\
-        "packageDependencies": [\
-          ["@types/file-loader", null],\
-          ["@types/webpack", null],\
-          ["file-loader", "virtual:1ea88ed954f09fdaed268d8dc220c2228cdea703d8c8ff2964af1a7cc6ce8ddceea6e8b766c5c0bd87da5cd538c6a0cc38cfea25a406d510935860689f6bdcb5#npm:6.2.0"],\
-          ["loader-utils", "npm:2.0.0"],\
-          ["mime-types", "npm:2.1.29"],\
-          ["schema-utils", "npm:3.0.0"],\
-          ["url-loader", "virtual:1ea88ed954f09fdaed268d8dc220c2228cdea703d8c8ff2964af1a7cc6ce8ddceea6e8b766c5c0bd87da5cd538c6a0cc38cfea25a406d510935860689f6bdcb5#npm:4.1.1"],\
-          ["webpack", null]\
-        ],\
-        "packagePeers": [\
-          "@types/file-loader",\
-          "@types/webpack",\
-          "file-loader",\
-          "webpack"\
-        ],\
-        "linkType": "HARD"\
       }],\
       ["virtual:c6643ecc7b05d94511c6858e15f354d39b4245179973c240a6d1a6584a2f399b432f954c7779d5a063d3380b0a9ea95dcd243d0488d2c86924980ff183ede43e#npm:2.3.0", {\
         "packageLocation": "./.yarn/__virtual__/url-loader-virtual-a802e2b677/2/.yarn/berry/cache/url-loader-npm-2.3.0-1c61e05651-10.zip/node_modules/url-loader/",\
