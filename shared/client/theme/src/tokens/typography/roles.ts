@@ -28,7 +28,10 @@ export const typography = createTypography({
       sm: role(fontSizes.normal, fontWeights.medium, lineHeights.compact),
       md: role(fontSizes.regular, fontWeights.normal, lineHeights.body),
     },
-    title: { md: role(fontSizes.normal, fontWeights.semiBold, lineHeights.compact) },
+    title: {
+      lg: role(fontSizes.extra, fontWeights.semiBold, lineHeights.body),
+      md: role(fontSizes.normal, fontWeights.semiBold, lineHeights.compact),
+    },
     caption: role(fontSizes.tiny, fontWeights.semiBold, lineHeights.compact),
     overline: {
       ...role(fontSizes.tiny, fontWeights.semiBold, lineHeights.compact),

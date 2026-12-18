@@ -8,15 +8,15 @@ import { Link }                        from '@serenity/ui/link'
 import { Portrait }                    from '@serenity/ui/portrait'
 import { Text }                        from '@serenity/ui/text'
 import { caption }                     from '@serenity/ui/layout'
-import { identity }                    from '@serenity/ui/layout'
 
 import { Contact }                     from '../../../../widgets/contact/index.js'
+import { Works }                       from '../../../../widgets/portfolio/view.js'
 import { displayName }                 from '../../../../name.js'
+import { header }                      from './styles.css.js'
 import { card }                        from './styles.css.js'
 import { name }                        from './styles.css.js'
-import { works }                       from './styles.css.js'
-import { cover }                       from './styles.css.js'
 import { author }                      from './styles.css.js'
+import messages                        from '../../../../locales/messages.js'
 export function Specialists({
   items,
   loginUrl,
@@ -25,15 +25,6 @@ export function Specialists({
   items: SearchSpecialistsQuery['search']['specialists']['rows']
 }) {
   const intl = useIntl()
-  if (!items.length)
-    return (
-      <Text>
-        {intl.formatMessage({
-          id: 'specialist.results.empty',
-          defaultMessage: 'Специалистов не найдено. Измените запрос или выберите другой раздел.',
-        })}
-      </Text>
-    )
   return (
     <Box flexDirection='column'>
       {items.map((item) => {
@@ -42,8 +33,14 @@ export function Specialists({
         const url = `/specialists/${encodeURIComponent(item.id)}`
         return (
           <Box key={item.id} className={card} flexDirection='column'>
-            <Box className={identity} flexWrap='wrap'>
-              <Portrait name={title} url={photo} />
+            <Box className={header}>
+              <Link
+                variant='standalone'
+                href={url}
+                aria-label={intl.formatMessage(messages.profile, { name: title })}
+              >
+                <Portrait name={title} url={photo} />
+              </Link>
               <Box className={author} flexDirection='column'>
                 <Link href={url} className={name}>
                   {title}
@@ -54,25 +51,10 @@ export function Specialists({
                   })}
                 </Text>
               </Box>
-              <Contact id={item.id} name={title} photo={photo} href={loginUrl} path={url} />
+              <Contact id={item.id} name={title} photo={photo} href={loginUrl} path={url} compact />
             </Box>
             <Text>{item.description}</Text>
-            {item.portfolio.length > 0 && (
-              <Box className={works}>
-                {item.portfolio.slice(0, 3).map((work) => {
-                  const image = work.images.at(0)
-                  if (!image) return null
-                  return (
-                    <Link key={image.id} href={url} aria-label={work.name}>
-                      <Text
-                        className={cover}
-                        style={{ backgroundImage: `url(${JSON.stringify(image.url)})` }}
-                      />
-                    </Link>
-                  )
-                })}
-              </Box>
-            )}
+            <Works works={item.portfolio} />
           </Box>
         )
       })}

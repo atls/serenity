@@ -69,4 +69,10 @@ it('keeps the category and unrelated URL parameters when clearing the project se
   const url = new URL(routes[1], 'https://example.test')
   assert.equal(url.pathname, '/projects')
   assert.deepEqual(Object.fromEntries(url.searchParams), { catId: 'wood', sort: 'new' })
+  fireEvent.click(await view.findByRole('button', { name: 'Сбросить фильтры' }))
+  await waitFor(() => {
+    assert.deepEqual(searches.at(-1), { query: '', filters: null })
+  })
+  assert.equal(routes.length, 3)
+  assert.equal(routes[2], `${url.pathname}?sort=new`)
 })

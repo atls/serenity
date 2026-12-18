@@ -12,21 +12,26 @@ interface Props {
   activeCategory: string
   query: string
   onSearch: (text: string) => void
+  onReset: () => void
   children?: ReactNode
 }
-export function Results({ activeCategory, query, onSearch, children }: Props) {
+export function Results({ activeCategory, query, onSearch, onReset, children }: Props) {
   const intl = useIntl()
-  const data = useResults(query, activeCategory)
+  const { items, loading, error, retry } = useResults(query, activeCategory)
   return (
     <SearchResults
       name={intl.formatMessage(messages.orders)}
-      count={intl.formatNumber(data.length)}
+      loading={loading}
+      failed={Boolean(error)}
+      empty={items.length === 0}
       query={query}
       placeholder={intl.formatMessage(messages.search)}
       filters={children}
+      onRetry={retry}
+      onReset={query || activeCategory ? onReset : undefined}
       onSearch={onSearch}
     >
-      <Projects key={JSON.stringify([activeCategory, query])} items={data} />
+      <Projects items={items} />
     </SearchResults>
   )
 }

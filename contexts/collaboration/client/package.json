@@ -27,7 +27,6 @@
     "@ui/condition": "workspace:*",
     "@ui/divider": "workspace:*",
     "@ui/drawer": "workspace:*",
-    "@ui/gallery": "workspace:*",
     "@ui/icons": "workspace:*",
     "@ui/image": "workspace:*",
     "@ui/input": "workspace:*",

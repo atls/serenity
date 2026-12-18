@@ -1,5 +1,6 @@
 import { style }      from '@vanilla-extract/css'
 
+import { media }      from '@serenity/theme/tokens'
 import { spacing }    from '@serenity/theme/tokens'
 import { color }      from '@serenity/theme/tokens'
 import { typography } from '@serenity/theme/tokens'
@@ -11,22 +12,20 @@ export const card = style({
   background: color.surface.base,
   borderRadius: radii.card,
   padding: `${spacing.g16} ${spacing.g16} ${spacing.g28}`,
-  border: `1px solid ${color.border.default}`,
+  '@media': { [media.mobile]: { padding: spacing.g12, gap: spacing.g12 } },
 })
 export const author = style({ flexGrow: 1, minWidth: 0, gap: spacing.g6 })
 export const name = style({
-  selectors: { 'a&': { color: color.text.title, ...typography.label.lg } },
+  selectors: { 'a&': { color: color.text.title, ...typography.title.lg } },
 })
-export const works = style({
-  display: 'grid',
-  gap: spacing.g16,
-  gridTemplateColumns: 'repeat(3,minmax(0,1fr))',
-})
-export const cover = style({
-  display: 'block',
-  width: '100%',
-  aspectRatio: '1.85',
-  backgroundPosition: 'center',
-  backgroundSize: 'cover',
-  borderRadius: radii.field,
+
+export const header = style({
+  alignItems: 'center',
+  alignSelf: 'flex-start',
+  maxWidth: '100%',
+  gap: spacing.g12,
+  padding: spacing.g8,
+  borderRadius: radii.identity,
+  background: color.surface.selection,
+  '@media': { [media.mobile]: { gap: spacing.g8 } },
 })

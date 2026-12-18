@@ -1,76 +1,57 @@
 import type { SearchProjectsQuery } from '@serenity/api/serenity/public'
 
-import { useState }                 from 'react'
 import { useIntl }                  from 'react-intl'
 import React                        from 'react'
 
-import { Button }                   from '@serenity/ui/button'
 import { Section }                  from '@serenity/ui/layout'
 import { Box }                      from '@serenity/ui/layout'
 import { Link }                     from '@serenity/ui/link'
+import { Portrait }                 from '@serenity/ui/portrait'
 import { Text }                     from '@serenity/ui/text'
 import { Condition }                from '@ui/condition'
-import { quiet }                    from '@serenity/ui/button'
+import { displayName }              from '@collaboration/client/specialist/name'
 import { caption }                  from '@serenity/ui/layout'
 
 import { budget }                   from '../../../../budget.js'
-import { paginate }                 from './pagination.js'
-import { list }                     from './styles.css.js'
 import { row }                      from './styles.css.js'
 import { line }                     from './styles.css.js'
 import { name }                     from './styles.css.js'
-import { pages }                    from './styles.css.js'
-import { page }                     from './styles.css.js'
-import { range }                    from './styles.css.js'
+import { price }                    from './styles.css.js'
+import { customer }                 from './styles.css.js'
+import { person }                   from './styles.css.js'
+import { address }                  from './styles.css.js'
 import messages                     from '../../locales/results.js'
-export function Projects({ items }: { items: SearchProjectsQuery['search']['projects']['rows'] }) {
+
+type Project = SearchProjectsQuery['search']['projects']['rows'][number]
+
+function Order({ item }: { item: Project }) {
   const intl = useIntl()
-  const [selected, setSelected] = useState(1)
-  if (!items.length) return <Text>{intl.formatMessage(messages.empty)}</Text>
-  const { current, offset, end, pages: numbers } = paginate(items.length, selected)
+  const author = displayName(item.owner)
   return (
-    <Section flexDirection='column' className={list}>
-      {items.slice(offset, end).map((item) => (
-        <Box key={item.id} className={row} flexDirection='column'>
-          <Box className={line}>
-            <Link className={name} href={`/projects/${encodeURIComponent(item.id)}`}>
-              {item.name}
-            </Link>
-            <Text>{budget(intl, item.budget)}</Text>
+    <Section className={row} flexDirection='column'>
+      <Condition match={Boolean(author)}>
+        <Box className={customer}>
+          <Portrait name={author} url={item.owner.profile.photo?.url} size={44} />
+          <Box flexDirection='column'>
+            <Text className={person}>{author}</Text>
+            <Text className={caption}>{intl.formatMessage(messages.customer)}</Text>
           </Box>
-          <Text className={caption}>{item.category.name}</Text>
-          <Text>{item.description}</Text>
-        </Box>
-      ))}
-      <Condition match={numbers.length > 1}>
-        <Box className={pages}>
-          <Text className={range}>
-            {intl.formatMessage(messages.range, {
-              from: offset + 1,
-              to: end,
-              total: items.length,
-            })}
-          </Text>
-          {numbers.map((n, i) => (
-            <React.Fragment key={n}>
-              <Condition match={i > 0 && n - numbers[i - 1] > 1}>
-                <Text aria-hidden>…</Text>
-              </Condition>
-              <Button
-                type='button'
-                shape={page}
-                appearance={current === n ? undefined : quiet}
-                aria-current={current === n ? 'page' : undefined}
-                onClick={() => {
-                  setSelected(n)
-                }}
-              >
-                {intl.formatNumber(n)}
-              </Button>
-            </React.Fragment>
-          ))}
         </Box>
       </Condition>
+      <Box className={line}>
+        <Link className={name} href={`/projects/${encodeURIComponent(item.id)}`}>
+          {item.name}
+        </Link>
+        <Text className={price}>{budget(intl, item.budget)}</Text>
+        <Condition match={Boolean(item.address.formatted)}>
+          <Text className={address}>{item.address.formatted}</Text>
+        </Condition>
+      </Box>
+      <Text className={caption}>{item.category.name}</Text>
+      <Text>{item.description}</Text>
     </Section>
   )
+}
+export function Projects({ items }: { items: Array<Project> }) {
+  return items.map((item) => <Order key={item.id} item={item} />)
 }

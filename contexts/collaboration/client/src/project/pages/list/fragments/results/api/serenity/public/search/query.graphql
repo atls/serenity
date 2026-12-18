@@ -10,10 +10,20 @@ query SearchProjects($filters: SearchProjectsFilter, $query: String!) {
         }
         description
         budget
-        legalEntitiesOnly
-        views
-        replyCount
-        publicationDate
+        address {
+          formatted
+        }
+        owner {
+          profile {
+            personalInformation {
+              firstName
+              lastName
+            }
+            photo {
+              url
+            }
+          }
+        }
       }
     }
   }

@@ -3082,7 +3082,6 @@ __metadata:
     "@ui/condition": "workspace:*"
     "@ui/divider": "workspace:*"
     "@ui/drawer": "workspace:*"
-    "@ui/gallery": "workspace:*"
     "@ui/icons": "workspace:*"
     "@ui/image": "workspace:*"
     "@ui/input": "workspace:*"
@@ -10987,29 +10986,6 @@ __metadata:
     jsdom: "npm:31.0.1"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    styled-tools: "npm:1.7.2"
-  peerDependencies:
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
-  languageName: unknown
-  linkType: soft
-
-"@ui/gallery@workspace:*, @ui/gallery@workspace:ui/gallery":
-  version: 0.0.0-use.local
-  resolution: "@ui/gallery@workspace:ui/gallery"
-  dependencies:
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@types/react": "npm:19.3.3"
-    "@types/styled-system": "npm:5.1.4"
-    "@ui/button": "workspace:*"
-    "@ui/icons": "workspace:*"
-    "@ui/modal": "workspace:*"
-    "@ui/theme": "workspace:*"
-    "@ui/utils": "workspace:*"
-    react: "npm:19.3.1"
-    react-swipeable: "npm:6.1.2"
-    styled-system: "npm:5.1.5"
     styled-tools: "npm:1.7.2"
   peerDependencies:
     "@emotion/react": "*"
@@ -24074,15 +24050,6 @@ __metadata:
   peerDependencies:
     react: ^16.0.0-0
   checksum: 10/5bb651d6cfec1e6e5d2a96cb0065b4cedeaefcf96460c30ba50a48f7012d935f16dd62cea5445352e9e41f19bff08eb736e111f6115ef689adf5208ebc350b06
-  languageName: node
-  linkType: hard
-
-"react-swipeable@npm:6.1.2":
-  version: 6.1.2
-  resolution: "react-swipeable@npm:6.1.2"
-  peerDependencies:
-    react: ^16.8.3 || ^17
-  checksum: 10/ef1684ed5d9964ef47f441956b0f91d27636997d01ef109505fbc92133effcf06734753315a0665984108872bef8004273ce3a8356566d7caca9e7925cda4eea
   languageName: node
   linkType: hard
 

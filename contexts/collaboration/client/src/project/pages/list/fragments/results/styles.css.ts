@@ -4,31 +4,29 @@ import { spacing }    from '@serenity/theme/tokens'
 import { color }      from '@serenity/theme/tokens'
 import { typography } from '@serenity/theme/tokens'
 import { radii }      from '@serenity/theme/tokens'
+import { media }      from '@serenity/theme/tokens'
 
-export const list = style({
-  background: color.surface.base,
-  borderRadius: radii.card,
-  paddingInline: `clamp(${spacing.g16},2vw,${spacing.g24})`,
-})
 export const row = style({
-  paddingBlock: spacing.g16,
-  gap: spacing.g6,
-  borderBottom: `1px solid ${color.border.default}`,
+  padding: spacing.g24,
+  gap: spacing.g8,
+  background: color.surface.base,
+  borderRadius: radii.menu,
+  '@media': { [media.mobile]: { padding: spacing.g12 } },
 })
-export const line = style({
-  justifyContent: 'space-between',
-  gap: spacing.g12,
-  alignItems: 'baseline',
-  flexWrap: 'wrap',
-})
-export const name = style({
-  selectors: { 'a&': { ...typography.label.lg, color: color.text.title } },
-})
-export const pages = style({
-  minHeight: 56,
+export const customer = style({
+  alignSelf: 'flex-start',
   alignItems: 'center',
-  flexWrap: 'wrap',
-  gap: spacing.g6,
+  maxWidth: '100%',
+  gap: spacing.g12,
+  padding: spacing.g8,
+  paddingRight: spacing.g32,
+  background: color.surface.selection,
+  borderRadius: radii.identity,
 })
-export const page = style({ minWidth: 36, minHeight: 36, borderRadius: radii.extra })
-export const range = style({ marginRight: 'auto', ...typography.label.md })
+export const person = style({ ...typography.label.lg, color: color.text.primary })
+export const line = style({ alignItems: 'baseline', flexWrap: 'wrap', gap: spacing.g12 })
+export const name = style({
+  selectors: { 'a&': { ...typography.title.lg, color: color.text.title } },
+})
+export const price = style({ ...typography.title.lg, color: color.text.action })
+export const address = style({ marginLeft: 'auto', ...typography.label.md })

@@ -1,4 +1,5 @@
 export const radii = {
+  identity: '8px 30px 30px 8px',
   chip: 8,
   menu: 12,
   pill: 22,

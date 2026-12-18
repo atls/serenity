@@ -4,7 +4,14 @@ import { search }   from '../api/request.js'
 
 export const useResults = (searchQuery: string, searchCategory: string) => {
   const { query, variables } = search(searchQuery, searchCategory)
-  const { data } = useQuery(query, { variables })
+  const { data, loading, error, refetch } = useQuery(query, { variables, errorPolicy: 'all' })
 
-  return data?.search.projects.rows ?? []
+  return {
+    items: data?.search.projects.rows ?? [],
+    loading,
+    error,
+    retry: () => {
+      refetch().catch(() => undefined)
+    },
+  }
 }

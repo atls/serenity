@@ -1,4 +1,5 @@
 export const motion = {
+  wave: { duration: 3000, easing: 'linear' },
   orbit: {
     duration: 1375,
     switchAt: 915,
