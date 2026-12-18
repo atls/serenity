@@ -1,18 +1,13 @@
 'use client'
 
-import { useQuery }         from '@apollo/client/react'
-import { useIntl }          from 'react-intl'
-import React                from 'react'
+import React              from 'react'
 
-import { ProjectsDocument } from '@serenity/api/serenity/public'
-import { Box }              from '@serenity/ui/layout'
-import { Section }          from '@serenity/ui/layout'
-import { columns }          from '@serenity/ui/layout'
-
-import { ProjectReplies }   from '../../widgets/replies/index.js'
-import { Customer }         from './fragments/customer/view.js'
-import { Track }            from './track.js'
-import { ProjectsDetail }   from './view.js'
+import { ProjectReplies } from '../../widgets/replies/index.js'
+import { Customer }       from './fragments/customer/view.js'
+import { Layout }         from './fragments/layout.js'
+import { Overview }       from './fragments/overview/fragment.js'
+import { Track }          from './track.js'
+import { useProject }     from './hook/hook.js'
 export function ProjectPage({
   id,
   navigation,
@@ -22,25 +17,21 @@ export function ProjectPage({
   navigation: { loginUrl: string; registrationUrl: string }
   hitsOrigin: string | null
 }) {
-  const { data } = useQuery(ProjectsDocument, { variables: { filters: { id: [id] } } })
-  const intl = useIntl()
-  const project = data?.projects.rows.find((item) => item.id === id)
+  const project = useProject(id)
   if (!project) return null
   return (
-    <Section className={columns}>
-      <Box flexDirection='column'>
-        <ProjectsDetail intl={intl} project={project} />
-        <ProjectReplies
-          key={id}
-          status={project.status}
-          id={id}
-          ownerName={project.owner.profile.personalInformation}
-          registrationUrl={navigation.registrationUrl}
-          loginUrl={navigation.loginUrl}
-        />
-      </Box>
-      <Customer owner={project.owner} />
+    <Layout customer={<Customer owner={project.owner} />}>
+      <Overview project={project} />
+      <ProjectReplies
+        key={id}
+        status={project.status}
+        id={id}
+        ownerName={project.owner.profile.personalInformation}
+        registrationUrl={navigation.registrationUrl}
+        loginUrl={navigation.loginUrl}
+      />
+
       <Track origin={hitsOrigin} id={id} />
-    </Section>
+    </Layout>
   )
 }

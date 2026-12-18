@@ -1,21 +1,18 @@
-import { notFound }                        from 'next/navigation'
-import { cache }                           from 'react'
+import { notFound }    from 'next/navigation'
+import { cache }       from 'react'
 
-import { displayName }                     from '@collaboration/client/specialist/name'
-import { SpecialistsDocument as document } from '@serenity/api/serenity/public'
+import { request }     from '@collaboration/client/specialist/detail'
+import { select }      from '@collaboration/client/specialist/detail'
+import { displayName } from '@collaboration/client/specialist/name'
 
-import { Storefront }                      from '../../storefront.js'
-import { storefront }                      from '../../request.js'
+import { Storefront }  from '../../storefront.js'
+import { storefront }  from '../../request.js'
 
 type Params = { params: Promise<{ id: string }> }
 const load = cache(async (id: string) => {
   const { client, context, props } = await storefront()
-  const { data } = await client.query({
-    query: document,
-    variables: { filters: { id: [id] } },
-    context,
-  })
-  const item = data?.specialists.rows.find((row) => row.id === id)
+  const { data } = await client.query({ ...request(id), context })
+  const item = select(data, id)
   if (!item) notFound()
   return { item, props }
 })

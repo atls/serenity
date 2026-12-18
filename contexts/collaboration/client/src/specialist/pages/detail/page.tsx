@@ -1,19 +1,16 @@
 'use client'
 
-import { useQuery }            from '@apollo/client/react'
-import React                   from 'react'
+import React             from 'react'
 
-import { SpecialistsDocument } from '@serenity/api/serenity/public'
-
-import { About }               from './fragments/about/fragment.js'
-import { Feedback }            from './fragments/feedback/fragment.js'
-import { Portfolio }           from './fragments/portfolio/fragment.js'
-import { Profile }             from './fragments/profile.js'
-import { Summary }             from './fragments/summary/fragment.js'
+import { About }         from './fragments/about/fragment.js'
+import { Feedback }      from './fragments/feedback/fragment.js'
+import { Portfolio }     from './fragments/portfolio/fragment.js'
+import { Profile }       from './fragments/profile.js'
+import { Summary }       from './fragments/summary/fragment.js'
+import { useSpecialist } from './hook/hook.js'
 
 export function SpecialistPage({ id, loginUrl }: { id: string; loginUrl: string }) {
-  const { data } = useQuery(SpecialistsDocument, { variables: { filters: { id: [id] } } })
-  const item = data?.specialists.rows.find((row) => row.id === id)
+  const item = useSpecialist(id)
   if (!item) return null
   return (
     <>

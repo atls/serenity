@@ -18,7 +18,6 @@ query Projects($filters: ProjectsFilter) {
       }
       publicationDate
       budget
-      worksheet
       legalEntitiesOnly
       views
       replyCount

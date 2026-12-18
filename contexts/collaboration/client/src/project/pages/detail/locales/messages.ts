@@ -17,20 +17,4 @@ export default defineMessages({
     id: `${scope}.beginning_of_work_soon`,
     defaultMessage: 'Скоро',
   },
-  address: {
-    id: `${scope}.address`,
-    defaultMessage: 'Адрес объекта',
-  },
-  completeProjects: {
-    id: `${scope}.complete_projects`,
-    defaultMessage: 'Завершенных проектов',
-  },
-  openProjects: {
-    id: `${scope}.open_projects`,
-    defaultMessage: 'Открытых проектов',
-  },
-  activity: {
-    id: `${scope}.activity`,
-    defaultMessage: 'Активность',
-  },
 })
