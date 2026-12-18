@@ -1,0 +1,12 @@
+query FilterCategories {
+  categoryGroups {
+    rows {
+      id
+      name
+      children {
+        id
+        name
+      }
+    }
+  }
+}

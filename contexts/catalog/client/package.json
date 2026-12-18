@@ -5,15 +5,14 @@
   "type": "module",
   "exports": {
     "./home": "./src/pages/home/index.ts",
-    "./category/filter": "./src/category/features/filter/index.ts"
+    "./category/filter": "./src/category/features/filter/index.ts",
+    "./category/catalog": "./src/category/widgets/catalog/index.ts"
   },
   "dependencies": {
+    "@serenity/api": "workspace:*",
     "@serenity/theme": "workspace:*",
     "@serenity/ui": "workspace:*",
-    "@ui/accordion": "workspace:*",
-    "@ui/icons": "workspace:*",
-    "@ui/layout": "workspace:*",
-    "@ui/text": "workspace:*",
+    "@ui/condition": "workspace:*",
     "@vanilla-extract/css": "1.21.3",
     "graphql": "16.14.2",
     "graphql-tag": "2.12.6",

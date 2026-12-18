@@ -17,6 +17,7 @@ export const Link = ({ className, variant = 'inline', ...props }: LinkProps) => 
     variant={variant}
     shape={{ ...linkShapes[variant], text }}
     appearance={appearance}
+    icon={false}
     prefetch={false}
     {...props}
   />

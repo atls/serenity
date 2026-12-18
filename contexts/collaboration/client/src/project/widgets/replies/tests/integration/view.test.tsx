@@ -1,4 +1,5 @@
 import 'global-jsdom/register'
+import '@serenity/ui/tests/hyperion'
 
 import type { ComponentProps } from 'react'
 
@@ -20,8 +21,8 @@ import React                   from 'react'
 
 import { ThemeProvider }       from '@ui/theme'
 
-import { ProjectReplies }      from '../../index.js'
-import { ProjectReply }        from '../../view.js'
+const { ProjectReplies } = await import('../../index.js')
+const { ProjectReply } = await import('../../view.js')
 
 const SessionProvider = UserContext.Provider as React.Provider<string | null>
 
@@ -66,7 +67,7 @@ it('requests replies for the open project only after sign-in', async (t) => {
   const view = render(page(null))
   t.after(view.unmount)
   assert.equal(
-    view.getByRole('link', { name: 'Зарегистрировать аккаунт' }).getAttribute('href'),
+    view.getByRole('link', { name: 'Зарегистрироваться' }).getAttribute('href'),
     register
   )
   assert.equal(view.getByRole('link', { name: 'Войти' }).getAttribute('href'), login)
@@ -96,7 +97,7 @@ it('renders the Project reply', (t) => {
 
   assert.deepEqual(
     view.getAllByRole('link').map((link) => link.getAttribute('href')),
-    ['/registration', '/login']
+    ['/login', '/registration']
   )
 })
 

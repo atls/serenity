@@ -9,7 +9,7 @@ export default defineMessages({
   },
   response: {
     id: `${scope}.response`,
-    defaultMessage: 'Отклик',
+    defaultMessage: 'Отклик на заказ',
   },
   responses: {
     id: `${scope}.responses`,
@@ -25,12 +25,11 @@ export default defineMessages({
   },
   registration: {
     id: `${scope}.registration`,
-    defaultMessage:
-      'Чтобы откликнуться на этот проект, вам необходимо зарегистрироваться на сервисе как исполнитель. Вы можете сделать это прямо сейчас:',
+    defaultMessage: 'Войдите или зарегистрируйтесь как исполнитель, чтобы предложить свои условия.',
   },
   registrationButton: {
     id: `${scope}.registration_button`,
-    defaultMessage: 'Зарегистрировать аккаунт',
+    defaultMessage: 'Зарегистрироваться',
   },
   loginButton: {
     id: `${scope}.login_button`,

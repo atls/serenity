@@ -27,6 +27,7 @@ import { Select }                         from '@ui/select'
 import { Text }                           from '@ui/text'
 import ChooseSpecialistModal              from '@fragments/choose-specialist-modal'
 
+import { Invitation }                     from './invitation.js'
 import { displayName }                    from '../../../specialist/name.js'
 import messages                           from './locales/messages.js'
 
@@ -478,51 +479,7 @@ export const ProjectReply = ({
       />
     </WithUser>
     <WithoutUser>
-      <Divider />
-      <Box justifyContent='center' bg='alabaster'>
-        <Row maxWidth={1200} px={[20, 20, 40]} boxSizing='border-box' width='100%'>
-          <Layout>
-            <Column>
-              <Layout flexBasis={25} />
-              <Layout>
-                <Text fontSize='giant' lineHeight='medium'>
-                  {intl.formatMessage(messages.response)}
-                </Text>
-              </Layout>
-              <Layout flexBasis={28} />
-              <Box p={24} borderRadius='4px' bg='wildsand' border='black' flexDirection='column'>
-                <Layout>
-                  <Text lineHeight='medium'>{intl.formatMessage(messages.registration)}</Text>
-                </Layout>
-                <Layout flexBasis={27} />
-                <Layout>
-                  <Box width='100%' flexDirection={['column', 'row']}>
-                    <Layout>
-                      <Button
-                        borderRadius='large'
-                        color='chicago'
-                        fill
-                        as='a'
-                        href={registrationUrl}
-                      >
-                        {intl.formatMessage(messages.registrationButton)}
-                      </Button>
-                    </Layout>
-                    <Layout flexBasis={16} />
-                    <Layout>
-                      <Button borderRadius='large' fill as='a' href={loginUrl}>
-                        <Layout px={14}>{intl.formatMessage(messages.loginButton)}</Layout>
-                      </Button>
-                    </Layout>
-                  </Box>
-                </Layout>
-              </Box>
-              <Layout flexBasis={[40, 60, 80]} />
-            </Column>
-          </Layout>
-          <Layout flexBasis={['auto', 220, 296]} flexShrink={0} />
-        </Row>
-      </Box>
+      <Invitation registration={registrationUrl} login={loginUrl} />
     </WithoutUser>
   </>
 )

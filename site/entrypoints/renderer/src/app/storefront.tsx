@@ -12,15 +12,14 @@ import { useSearchParams } from 'next/navigation.js'
 import { useMemo }         from 'react'
 import dynamic             from 'next/dynamic.js'
 
+import { ProjectPage }     from '@collaboration/client/project/detail'
+import { SpecialistPage }  from '@collaboration/client/specialist/detail'
+import { SpecialistsPage } from '@collaboration/client/specialist/list'
 import { Footer }          from '@serenity/ui/footer'
 import { Main }            from '@serenity/ui/layout'
-import { ProjectPage }     from '@site/projects-detail-page'
-import { SpecialistPage }  from '@site/specialists-detail-page'
 import { ChatProvider }    from '@ui/chat'
-import { DrawerProvider }  from '@ui/drawer'
 import { ThemeProvider }   from '@ui/theme'
 import { createClient }    from '@serenity/api/serenity/public/client'
-import Catalog             from '@site/catalog-fragment'
 import Navigation          from '@site/navigation-fragment'
 
 import { useNavigation }   from '../navigation/hook/hook.js'
@@ -34,11 +33,13 @@ const Chat = dynamic(async () => (await import('@collaboration/client/discussion
 type Props = ReturnType<Awaited<ReturnType<typeof storefront>>['props']> & {
   children?: ReactNode
   projectId?: string
+  specialists?: boolean
   specialistId?: string
 }
 export function Storefront({
   children,
   projectId,
+  specialists,
   specialistId,
   user,
   apolloUrl,
@@ -61,20 +62,19 @@ export function Storefront({
       <Session value={user}>
         <ThemeProvider>
           <ChatProvider>
-            <DrawerProvider>
-              <div className={shell}>
-                <Navigation {...menu} brand={name} logo={logo} chat={<Chat />} />
-                <Catalog />
-                <Main className={content}>
-                  {projectId && (
-                    <ProjectPage id={projectId} navigation={menu} hitsOrigin={links.hits} />
-                  )}
-                  {specialistId && <SpecialistPage id={specialistId} navigation={menu} />}
-                  {children}
-                </Main>
-                <Footer links={footer} />
-              </div>
-            </DrawerProvider>
+            <div className={shell}>
+              <Navigation {...menu} brand={name} logo={logo} chat={<Chat />} />
+
+              <Main className={content}>
+                {projectId && (
+                  <ProjectPage id={projectId} navigation={menu} hitsOrigin={links.hits} />
+                )}
+                {specialists && <SpecialistsPage loginUrl={menu.loginUrl} />}
+                {specialistId && <SpecialistPage id={specialistId} loginUrl={menu.loginUrl} />}
+                {children}
+              </Main>
+              <Footer links={footer} />
+            </div>
           </ChatProvider>
         </ThemeProvider>
       </Session>

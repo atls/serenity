@@ -7,6 +7,7 @@ import { WithUser as BaseWithUser }       from '@atls/react-user'
 import { WithoutUser as BaseWithoutUser } from '@atls/react-user'
 import React                              from 'react'
 
+import { Catalog }                        from '@catalog/client/category/catalog'
 import { Brand }                          from '@serenity/ui/brand'
 import { Button }                         from '@serenity/ui/button'
 import { MenuToggle }                     from '@serenity/ui/button'
@@ -14,13 +15,13 @@ import { Header }                         from '@serenity/ui/layout'
 import { Nav }                            from '@serenity/ui/layout'
 import { Box }                            from '@serenity/ui/layout'
 import { Link }                           from '@serenity/ui/link'
+import { Portrait }                       from '@serenity/ui/portrait'
 import { ThemeSwitch }                    from '@serenity/ui/theme-switch'
 import { Condition }                      from '@ui/condition'
-import { DrawerProvider }                 from '@ui/drawer'
 import { quiet }                          from '@serenity/ui/button'
 
 import { Drawer }                         from './drawer.js'
-import { Profile }                        from './profile.js'
+import { account }                        from './styles.css.js'
 import { header }                         from './styles.css.js'
 import { group }                          from './styles.css.js'
 import { right }                          from './styles.css.js'
@@ -44,8 +45,8 @@ export const Navigation = ({
   closeCatalog,
   menu,
 }: Props) => (
-  <DrawerProvider>
-    <Header className={header}>
+  <>
+    <Header data-navigation='' className={header}>
       <Brand name={menu.brand ?? 'Serenity'} href='/' compact logo={menu.logo} />
       <Nav className={group}>
         <Button
@@ -66,7 +67,29 @@ export const Navigation = ({
       <Box className={right}>
         <ThemeSwitch />
         <WithUser>
-          <Profile {...profile} intl={intl} menu={menu} />
+          <Box className={group}>
+            {profile.type === 'customer' && menu.projectsUrl && (
+              <Link className={plain} href={menu.projectsUrl}>
+                {intl.formatMessage(messages.myProjects)}
+              </Link>
+            )}
+            {profile.type === 'specialist' && menu.repliesUrl && (
+              <Link className={plain} href={menu.repliesUrl}>
+                {intl.formatMessage(messages.myReplies)}
+              </Link>
+            )}
+            <Button
+              type='button'
+              shape={account}
+              appearance={quiet}
+              aria-expanded={visibleMenu}
+              aria-label={profile.name || intl.formatMessage(messages.settings)}
+              onClick={visibleMenu ? closeMenu : openMenu}
+            >
+              <Portrait size={32} name={profile.name ?? ''} url={profile.photo?.url} />
+              {profile.name}
+            </Button>
+          </Box>
         </WithUser>
         <WithoutUser>
           <Link className={plain} href={menu.loginUrl}>
@@ -79,20 +102,27 @@ export const Navigation = ({
           </Box>
         </WithoutUser>
         <Box className={mobile}>
-          <MenuToggle active={visibleMenu} onOpen={openMenu} onClose={closeMenu} />
+          <MenuToggle
+            active={visibleMenu || visibleCatalog}
+            onOpen={openMenu}
+            onClose={visibleCatalog ? closeCatalog : closeMenu}
+          />
         </Box>
       </Box>
+
+      <Drawer
+        signedIn={profile.signedIn}
+        type={profile.type}
+        intl={intl}
+        visible={visibleMenu}
+        menu={menu}
+        onClose={closeMenu}
+        onOpenCatalog={openCatalog}
+      />
+      <Catalog visible={visibleCatalog} close={closeCatalog} />
     </Header>
-    <Drawer
-      {...profile}
-      intl={intl}
-      visible={visibleMenu}
-      menu={menu}
-      onClose={closeMenu}
-      onOpenCatalog={openCatalog}
-    />
     <Condition match={profile.type === 'customer' || profile.account?.type === 'pro'}>
       {menu.chat}
     </Condition>
-  </DrawerProvider>
+  </>
 )

@@ -5,6 +5,7 @@ import assert                              from 'node:assert/strict'
 import { it }                              from 'node:test'
 
 import { MockedProvider }                  from '@apollo/client/testing/react'
+import { fireEvent }                       from '@testing-library/react'
 import { render }                          from '@testing-library/react'
 import { MemoryRouterProvider }            from 'next-router-mock/MemoryRouterProvider/next-13.5'
 import { IntlProvider }                    from 'react-intl'
@@ -28,7 +29,22 @@ it('renders a project from the category search and keeps the query visible', asy
     publicationDate: null,
   }
   const request = { query, variables: { query: 'floor', filters: { categoryId: 'repairs' } } }
-  const result = { data: { search: { projects: { rows: [row] } } } }
+  const result = {
+    data: {
+      search: {
+        projects: {
+          rows: [
+            row,
+            ...Array.from({ length: 5 }, (_, i) => ({
+              ...row,
+              id: String(i),
+              name: `Order ${i + 2}`,
+            })),
+          ],
+        },
+      },
+    },
+  }
   const view = render(
     <MemoryRouterProvider url='/projects?q=floor&catId=repairs'>
       <MockedProvider mocks={[{ request, result }]}>
@@ -44,4 +60,8 @@ it('renders a project from the category search and keeps the query visible', asy
   assert.equal(view.getByDisplayValue('floor'), view.getByRole('searchbox'))
   const link = await view.findByRole('link', { name: 'Repair the floor' })
   assert.equal(link.getAttribute('href'), `/projects/${row.id}`)
+  assert.equal(view.queryByText('Order 6'), null)
+  fireEvent.click(view.getByRole('button', { name: '2' }))
+  assert.equal(view.getByRole('link', { name: 'Order 6' }).getAttribute('href'), '/projects/4')
+  assert.equal(view.queryByText(row.name), null)
 })

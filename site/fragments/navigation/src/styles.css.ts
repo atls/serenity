@@ -2,10 +2,13 @@ import { style }      from '@vanilla-extract/css'
 
 import { color }      from '@serenity/theme/tokens'
 import { typography } from '@serenity/theme/tokens'
-const small = '(max-width: 860px)'
+const small = '(max-width: 1000px)'
 export const header = style({
   width: '100%',
   height: 56,
+  position: 'sticky',
+  top: 0,
+  zIndex: 15,
   display: 'flex',
   alignItems: 'center',
   paddingInline: 32,
@@ -56,3 +59,27 @@ export const catalog = style({
   ...typography.label.md,
 })
 export const mobile = style({ display: 'none', '@media': { [small]: { display: 'flex' } } })
+
+export const account = style({
+  minHeight: 40,
+  gap: 10,
+  paddingInline: 8,
+  borderRadius: 20,
+  color: color.text.primary,
+  ...typography.label.md,
+})
+export const tray = style({
+  position: 'absolute',
+  top: 56,
+  right: 16,
+  zIndex: 15,
+  background: color.surface.navigation,
+  border: `1px solid ${color.border.default}`,
+  borderRadius: 12,
+  padding: 24,
+  gap: 22,
+  alignItems: 'flex-start',
+  maxHeight: 'calc(100dvh - 60px)',
+  overflowY: 'auto',
+  '@media': { [small]: { left: 16 } },
+})

@@ -3,6 +3,7 @@ import type { InputShape } from '@atls-ui-parts/input'
 import { style }           from '@vanilla-extract/css'
 import { globalStyle }     from '@vanilla-extract/css'
 
+import { typography }      from '@serenity/theme/tokens'
 import { color }           from '@serenity/theme/tokens'
 import { fonts }           from '@serenity/theme/tokens'
 import { fontSizes }       from '@serenity/theme/tokens'
@@ -70,4 +71,12 @@ globalStyle(`.${dropdownClassName} .rc-select-item-group`, {
 globalStyle(`.${dropdownClassName} .rc-select-item-option-active`, {
   backgroundColor: color.surface.selection,
   color: color.text.action,
+})
+
+export const area = style({ gap: 16, minWidth: 0 })
+export const row = style({
+  gap: 24,
+  alignItems: 'baseline',
+  marginBottom: 8,
+  ...typography.heading.md,
 })
