@@ -4,7 +4,18 @@ import homeBuilding from './locales/home-building.js'
 import wallpapering from './locales/wallpapering.js'
 import welding      from './locales/welding.js'
 
-export const forms = {
+const stage = ['projectStage', 'planning', 'budgeting', 'executorSearching'] as const
+const requirements = [
+  'requireAdditionally',
+  'purchaseMaterials',
+  'unloadingAndLifting',
+  'dismantling',
+  'garbageRemoval',
+  'cleaning',
+] as const
+
+// The project API stores earlier answers as unversioned JSON. Only read the known keys.
+export const formats = {
   ceilings: {
     messages: ceilings,
     fields: [
@@ -43,15 +54,8 @@ export const forms = {
         'restroom',
         'installationRoomAnother',
       ],
-      ['projectStage', 'planning', 'budgeting', 'executorSearching'],
-      [
-        'requireAdditionally',
-        'purchaseMaterials',
-        'unloadingAndLifting',
-        'dismantling',
-        'garbageRemoval',
-        'cleaning',
-      ],
+      stage,
+      requirements,
     ],
   },
   floors: {
@@ -90,15 +94,8 @@ export const forms = {
       ['roofingType'],
       ['houseArea'],
       ['floorsNumber'],
-      ['projectStage', 'planning', 'budgeting', 'executorSearching'],
-      [
-        'requireAdditionally',
-        'purchaseMaterials',
-        'unloadingAndLifting',
-        'dismantling',
-        'garbageRemoval',
-        'cleaning',
-      ],
+      stage,
+      requirements,
     ],
   },
   wallpapering: {
@@ -134,15 +131,8 @@ export const forms = {
       ],
       ['whereToWeld', 'inside', 'outside'],
       ['task', 'craft', 'repair', 'upgrade'],
-      ['projectStage', 'planning', 'budgeting', 'executorSearching'],
-      [
-        'requireAdditionally',
-        'purchaseMaterials',
-        'unloadingAndLifting',
-        'dismantling',
-        'garbageRemoval',
-        'cleaning',
-      ],
+      stage,
+      requirements,
     ],
   },
 } as const

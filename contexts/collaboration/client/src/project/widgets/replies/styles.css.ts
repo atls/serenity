@@ -14,3 +14,12 @@ export const call = style({
   ...typography.body.md,
 })
 export const choices = style({ flexWrap: 'wrap', gap: spacing.g16, alignItems: 'center' })
+
+export const entry = style({
+  gap: spacing.g12,
+  paddingBlock: spacing.g16,
+  whiteSpace: 'pre-wrap',
+  overflowWrap: 'anywhere',
+  borderBottom: `1px solid ${color.border.default}`,
+})
+export const problem = style({ color: color.text.error, ...typography.label.md })

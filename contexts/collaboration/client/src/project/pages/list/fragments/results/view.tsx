@@ -14,6 +14,7 @@ import { quiet }                    from '@serenity/ui/button'
 import { caption }                  from '@serenity/ui/layout'
 
 import { budget }                   from '../../../../budget.js'
+import { paginate }                 from './pagination.js'
 import { list }                     from './styles.css.js'
 import { row }                      from './styles.css.js'
 import { line }                     from './styles.css.js'
@@ -22,20 +23,14 @@ import { pages }                    from './styles.css.js'
 import { page }                     from './styles.css.js'
 import { range }                    from './styles.css.js'
 import messages                     from '../../locales/results.js'
-const size = 5
 export function Projects({ items }: { items: SearchProjectsQuery['search']['projects']['rows'] }) {
   const intl = useIntl()
-  const [index, setIndex] = useState(0)
-  const count = Math.ceil(items.length / size)
+  const [selected, setSelected] = useState(1)
   if (!items.length) return <Text>{intl.formatMessage(messages.empty)}</Text>
-  const current = Math.min(index, count - 1)
-  const offset = current * size
-  const numbers = Array.from(new Set([0, current - 1, current, current + 1, count - 1])).filter(
-    (i) => i >= 0 && i < count
-  )
+  const { current, offset, end, pages: numbers } = paginate(items.length, selected)
   return (
     <Section flexDirection='column' className={list}>
-      {items.slice(offset, offset + size).map((item) => (
+      {items.slice(offset, end).map((item) => (
         <Box key={item.id} className={row} flexDirection='column'>
           <Box className={line}>
             <Link className={name} href={`/projects/${encodeURIComponent(item.id)}`}>
@@ -47,12 +42,12 @@ export function Projects({ items }: { items: SearchProjectsQuery['search']['proj
           <Text>{item.description}</Text>
         </Box>
       ))}
-      <Condition match={count > 1}>
+      <Condition match={numbers.length > 1}>
         <Box className={pages}>
           <Text className={range}>
             {intl.formatMessage(messages.range, {
               from: offset + 1,
-              to: Math.min(items.length, offset + size),
+              to: end,
               total: items.length,
             })}
           </Text>
@@ -67,10 +62,10 @@ export function Projects({ items }: { items: SearchProjectsQuery['search']['proj
                 appearance={current === n ? undefined : quiet}
                 aria-current={current === n ? 'page' : undefined}
                 onClick={() => {
-                  setIndex(n)
+                  setSelected(n)
                 }}
               >
-                {intl.formatNumber(n + 1)}
+                {intl.formatNumber(n)}
               </Button>
             </React.Fragment>
           ))}

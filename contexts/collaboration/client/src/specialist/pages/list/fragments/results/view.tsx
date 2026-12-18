@@ -64,7 +64,7 @@ export function Specialists({
                   if (!image) return null
                   return (
                     <Link key={image.id} href={url} aria-label={work.name}>
-                      <span
+                      <Text
                         className={cover}
                         style={{ backgroundImage: `url(${JSON.stringify(image.url)})` }}
                       />

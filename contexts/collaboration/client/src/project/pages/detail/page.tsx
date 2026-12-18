@@ -32,6 +32,7 @@ export function ProjectPage({
         <ProjectsDetail intl={intl} project={project} />
         <ProjectReplies
           key={id}
+          status={project.status}
           id={id}
           ownerName={project.owner.profile.personalInformation}
           registrationUrl={navigation.registrationUrl}

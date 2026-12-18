@@ -41,3 +41,19 @@ it('ignores malformed data and does not display unrecognized keys', () => {
     assert.deepEqual(rows(data), [])
   }
 })
+
+it('keeps common choices in display order and ignores missing or invalid values', () => {
+  const rowsOf = (type: string) =>
+    rows({
+      type,
+      projectStage: { planning: true },
+      requireAdditionally: { cleaning: true, dismantling: true },
+      floorsNumber: -5,
+    })
+  for (const type of ['ceilings', 'home-building', 'welding']) {
+    assert.deepEqual(
+      rowsOf(type).map((row) => row.text),
+      ['planning', 'dismantling, cleaning']
+    )
+  }
+})

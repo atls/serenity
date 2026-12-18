@@ -1,15 +1,28 @@
 'use client'
 
 import { useQuery }            from '@apollo/client/react'
-import { useIntl }             from 'react-intl'
 import React                   from 'react'
 
 import { SpecialistsDocument } from '@serenity/api/serenity/public'
 
-import { SpecialistsDetail }   from './view.js'
+import { About }               from './fragments/about/fragment.js'
+import { Feedback }            from './fragments/feedback/fragment.js'
+import { Portfolio }           from './fragments/portfolio/fragment.js'
+import { Profile }             from './fragments/profile.js'
+import { Summary }             from './fragments/summary/fragment.js'
+
 export function SpecialistPage({ id, loginUrl }: { id: string; loginUrl: string }) {
-  const intl = useIntl()
   const { data } = useQuery(SpecialistsDocument, { variables: { filters: { id: [id] } } })
   const item = data?.specialists.rows.find((row) => row.id === id)
-  return item ? <SpecialistsDetail intl={intl} item={item} loginUrl={loginUrl} /> : null
+  if (!item) return null
+  return (
+    <>
+      <Summary item={item} loginUrl={loginUrl} />
+      <Profile>
+        <About item={item} />
+        <Portfolio works={item.portfolio} />
+        <Feedback item={item} />
+      </Profile>
+    </>
+  )
 }

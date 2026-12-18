@@ -14,6 +14,7 @@ export const width = style({
   color: color.text.body,
   ...typography.body.md,
 })
+export const content = style([width, { paddingTop: 0, minWidth: 0 }])
 export const header = style({
   display: 'flex',
   justifyContent: 'space-between',
@@ -24,7 +25,7 @@ export const stats = style({
   alignItems: 'center',
   flexWrap: 'wrap',
   gap: spacing.g28,
-  paddingBottom: spacing.g36,
+  paddingBottom: 0,
 })
 export const about = style({
   maxWidth: 820,

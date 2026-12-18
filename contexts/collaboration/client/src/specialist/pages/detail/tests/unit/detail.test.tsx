@@ -6,30 +6,17 @@ import { it }            from 'node:test'
 import { render }        from '@testing-library/react'
 import { IntlProvider }  from 'react-intl'
 import { act }           from 'react'
-import { useIntl }       from 'react-intl'
 import React             from 'react'
 
 import { ThemeProvider } from '@ui/theme'
 
-const { SpecialistsDetail } = await import('../../view.js')
-
-const TestComponent = ({ gallery = false }: { gallery?: boolean }) => {
-  const intl = useIntl()
-
-  return (
-    <SpecialistsDetail
-      intl={intl}
-      visible={gallery}
-      images={gallery ? [{ id: 'one', url: '/gallery-one.png' }] : []}
-    />
-  )
-}
-
+const { Summary } = await import('../../fragments/summary/fragment.js')
+const { Portfolio } = await import('../../fragments/portfolio/fragment.js')
 it('renders the Specialists detail', (t) => {
   const view = render(
     <IntlProvider locale='ru' defaultLocale='ru' messages={{}}>
       <ThemeProvider>
-        <TestComponent />
+        <Summary />
       </ThemeProvider>
     </IntlProvider>
   )
@@ -47,12 +34,17 @@ it('tracks and reverses a gallery swipe relative to where the gesture began', (t
   const view = render(
     <IntlProvider locale='ru' defaultLocale='ru' messages={{}}>
       <ThemeProvider>
-        <TestComponent gallery />
+        <Portfolio
+          works={[{ name: 'Gallery', images: [{ id: 'one', url: '/gallery-one.png' }] }]}
+        />
       </ThemeProvider>
     </IntlProvider>
   )
   t.after(view.unmount)
 
+  act(() => {
+    view.getByRole('button', { name: 'Gallery' }).click()
+  })
   const image = document.querySelector('img[src="/gallery-one.png"]')
   const track = image?.parentElement?.parentElement
   const screen = track?.parentElement
