@@ -1,17 +1,44 @@
 import { motion } from '@serenity/theme/tokens'
-export const { duration } = motion.orbit
-export const step = motion.orbit.switchAt / duration
-export const reveal = 0.58
-export const clamp = (n: number) => Math.max(0, Math.min(n, 1))
-export function smooth(n: number) {
-  const v = clamp(n)
-  return v * v * (3 - 2 * v)
-}
-export function progress(p: number) {
-  return {
-    head: smooth((p - 0.055) / 0.49),
-    tail: smooth((p - 0.194) / 0.443),
-    flash: smooth((p - 0.28) / 0.18) * (1 - smooth((p - 0.57) / 0.15)),
-    radius: smooth((p - reveal) / (1 - reveal)),
+import { media }  from '@serenity/theme/tokens'
+
+const { duration, revealAt, switchAt } = motion.orbit
+export function transition(
+  target: 'dark' | 'light',
+  orbit: boolean,
+  apply: () => void,
+  complete: () => void
+) {
+  const root = document.documentElement
+  const reduced = window.matchMedia(media.reducedMotion)
+  let end: number
+  let applied = false
+  let reveal: ViewTransition | undefined
+  if (orbit) root.dataset.orbit = target
+  const commit = () => {
+    if (!applied) {
+      applied = true
+      apply()
+    }
   }
+  const change = window.setTimeout(
+    () => {
+      if (orbit && typeof document.startViewTransition === 'function') {
+        reveal = document.startViewTransition(commit)
+        reveal.ready.catch(commit)
+      } else commit()
+    },
+    orbit ? revealAt : switchAt
+  )
+  const finish = () => {
+    window.clearTimeout(change)
+    window.clearTimeout(end)
+    reduced.removeEventListener('change', finish)
+    reveal?.skipTransition()
+    commit()
+    if (orbit) delete root.dataset.orbit
+    complete()
+  }
+  end = window.setTimeout(finish, duration)
+  reduced.addEventListener('change', finish)
+  return finish
 }

@@ -10,19 +10,13 @@ import { Nav }               from '@serenity/ui/layout'
 import { Box }               from '@serenity/ui/layout'
 import { Link }              from '@serenity/ui/link'
 
+import { SocialIcon }        from './icon.js'
 import { messages }          from './locales/messages.js'
 import { bar }               from './styles.css.js'
 import { documents }         from './styles.css.js'
 import { creator }           from './styles.css.js'
 import { social }            from './styles.css.js'
-import { icon }              from './styles.css.js'
 import { link }              from './styles.css.js'
-const resources = {
-  vk: new URL('./assets/vk.svg', import.meta.url),
-  max: new URL('./assets/max.svg', import.meta.url),
-  telegram: new URL('./assets/telegram.svg', import.meta.url),
-  threads: new URL('./assets/threads.svg', import.meta.url),
-}
 const legal = ['rules', 'offer', 'privacy', 'consent'] as const
 const networks = ['vk', 'max', 'telegram', 'threads'] as const
 export function Footer({ links }: { links: ReturnType<typeof footerLinks> }) {
@@ -52,8 +46,8 @@ export function Footer({ links }: { links: ReturnType<typeof footerLinks> }) {
           const href = links[key]
           if (!href) return null
           return (
-            <Link key={key} href={href} aria-label={key}>
-              <span className={icon} style={{ maskImage: `url("${resources[key].href}")` }} />
+            <Link key={key} href={href} aria-label={intl.formatMessage(messages[key])}>
+              <SocialIcon name={key} />
             </Link>
           )
         })}

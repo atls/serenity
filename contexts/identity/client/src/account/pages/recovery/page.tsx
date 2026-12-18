@@ -1,12 +1,9 @@
-import type { Recovery }       from '@ory/elements-react/theme'
-import type { ComponentProps } from 'react'
+import type { CredentialsProps } from '../../fragments/credentials/index.js'
 
-import React                   from 'react'
+import React                     from 'react'
 
-import { Credentials }         from './fragments/credentials/fragment.js'
-
-export function RecoveryPage(
-  props: Pick<ComponentProps<typeof Recovery>, 'config' | 'flow'> & { returnTo: string }
-) {
-  return <Credentials {...props} />
+import { Credentials }           from '../../fragments/credentials/index.js'
+import messages                  from './locales/messages.js'
+export function RecoveryPage(props: CredentialsProps<'recovery'>) {
+  return <Credentials kind='recovery' title={messages.title} {...props} />
 }

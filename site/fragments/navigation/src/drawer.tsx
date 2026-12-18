@@ -3,11 +3,11 @@ import type { Drawer as Props } from './interfaces/drawer.js'
 import React                    from 'react'
 
 import { Button }               from '@serenity/ui/button'
+import { Submit }               from '@serenity/ui/button'
 import { Nav }                  from '@serenity/ui/layout'
 import { Link }                 from '@serenity/ui/link'
 import { quiet }                from '@serenity/ui/button'
 
-import { Logout }               from './logout.js'
 import { tray }                 from './styles.css.js'
 import { catalog }              from './styles.css.js'
 import { plain }                from './styles.css.js'
@@ -41,7 +41,7 @@ export function Drawer({ intl, type, visible, onClose, onOpenCatalog, menu, sign
       {signedIn ? (
         <>
           <Link href={menu.settingsUrl}>{intl.formatMessage(messages.settings)}</Link>
-          <Logout action={menu.logoutUrl}>{intl.formatMessage(messages.logout)}</Logout>
+          <Submit action={menu.logoutUrl}>{intl.formatMessage(messages.logout)}</Submit>
         </>
       ) : (
         <>

@@ -2,9 +2,9 @@ import type { ReactNode } from 'react'
 
 import React              from 'react'
 
-import { Button }         from '@serenity/ui/button'
+import { Button }         from './view.js'
 
-export function Logout({ action, children }: { action: string; children: ReactNode }) {
+export function Submit({ action, children }: { action: string; children: ReactNode }) {
   return (
     <form action={action} method='post'>
       <Button type='submit'>{children}</Button>

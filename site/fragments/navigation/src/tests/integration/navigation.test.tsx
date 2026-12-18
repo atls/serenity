@@ -10,6 +10,7 @@ import { InMemoryCache }        from '@apollo/client'
 import { Observable }           from '@apollo/client'
 import { ApolloProvider }       from '@apollo/client/react'
 import { UserContext }          from '@atls/react-user'
+import { fireEvent }            from '@testing-library/react'
 import { render }               from '@testing-library/react'
 import { MemoryRouterProvider } from 'next-router-mock/MemoryRouterProvider/next-13.5'
 import { IntlProvider }         from 'react-intl'
@@ -81,6 +82,12 @@ it('keeps the catalog public and hides the cached profile after logout', async (
   view.rerender(menu('member'))
   assert.ok(await view.findByText('Алиса'))
   assert.ok(view.getByText('Чат'))
+  const account = view.getByRole('button', { name: 'Алиса' })
+  fireEvent.click(account)
+  const logout = view.getByRole('button', { name: 'Выйти' })
+  assert.equal(logout.closest('form')?.getAttribute('method'), 'post')
+  assert.equal(logout.closest('form')?.getAttribute('action'), props.logoutUrl)
+  fireEvent.click(account)
   assert.equal(view.queryByText('Вход'), null)
   assert.equal(view.queryByText('Мои отклики'), null)
   assert.deepEqual(requests, ['Me'])

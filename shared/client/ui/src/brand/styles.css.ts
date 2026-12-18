@@ -1,4 +1,3 @@
-import { keyframes }  from '@vanilla-extract/css'
 import { style }      from '@vanilla-extract/css'
 
 import { spacing }    from '@serenity/theme/tokens'
@@ -26,11 +25,7 @@ export const signature = style({
   },
 })
 
-const light = keyframes({
-  '0%': { clipPath: 'inset(0 0 0 100%)' },
-  '75%': { clipPath: 'inset(0 0 0 0)' },
-  '100%': { clipPath: 'inset(0 0 0 0)' },
-})
+import { light }      from './keyframes.css.js'
 export const word = style({
   position: 'relative',
   '@media': {
@@ -62,6 +57,7 @@ export const wave = style({
 })
 export const compact = style({ display: 'inline-flex', verticalAlign: 'middle' })
 export const mark = style({
+  position: 'relative',
   display: 'block',
   width: 52,
   height: 47,

@@ -1,12 +1,9 @@
-import type { Login }          from '@ory/elements-react/theme'
-import type { ComponentProps } from 'react'
+import type { CredentialsProps } from '../../fragments/credentials/index.js'
 
-import React                   from 'react'
+import React                     from 'react'
 
-import { Credentials }         from './fragments/credentials/fragment.js'
-
-export function LoginPage(
-  props: Pick<ComponentProps<typeof Login>, 'config' | 'flow'> & { returnTo: string }
-) {
-  return <Credentials {...props} />
+import { Credentials }           from '../../fragments/credentials/index.js'
+import messages                  from './locales/messages.js'
+export function LoginPage(props: CredentialsProps<'login'>) {
+  return <Credentials kind='login' title={messages.title} {...props} />
 }

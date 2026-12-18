@@ -1,8 +1,10 @@
 import React               from 'react'
 
-import { Link }            from '@serenity/ui/routing'
+import { Link }            from '@serenity/ui/link'
+import { Text }            from '@serenity/ui/text'
 import { Condition }       from '@ui/condition'
 
+import { orbit }           from './orbit.css.js'
 import { compact as icon } from './styles.css.js'
 import { signature }       from './styles.css.js'
 import { mark }            from './styles.css.js'
@@ -22,22 +24,26 @@ export function Brand({
 }) {
   return (
     <Link href={href} aria-label={name}>
-      <span data-signature='' className={compact ? icon : signature}>
-        <span
+      <Text data-signature='' className={compact ? icon : signature}>
+        <Text
           data-symbol=''
           aria-hidden
           className={mark}
           style={logo ? { backgroundImage: `url("${logo}")` } : undefined}
-        />
+        >
+          <Condition match={!compact}>
+            <Text className={orbit} />
+          </Condition>
+        </Text>
         <Condition match={!compact}>
-          <span data-name={name} className={word}>
+          <Text data-name={name} className={word}>
             {name}
             <Condition match={name === 'Serenity'}>
-              <span aria-hidden className={wave} />
+              <Text aria-hidden className={wave} />
             </Condition>
-          </span>
+          </Text>
         </Condition>
-      </span>
+      </Text>
     </Link>
   )
 }

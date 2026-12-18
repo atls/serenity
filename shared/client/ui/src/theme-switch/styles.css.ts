@@ -7,20 +7,20 @@ import { motion }      from '@serenity/theme/tokens'
 import { media }       from '@serenity/theme/tokens'
 import { color }       from '@serenity/theme/tokens'
 
-import { duration }    from './motion.js'
-const icons = {
-  moon: new URL('./assets/moon.png', import.meta.url),
-  sun: new URL('./assets/sun.png', import.meta.url),
-  day: new URL('./assets/day.svg', import.meta.url),
-  night: new URL('./assets/night.svg', import.meta.url),
-  dusk: new URL('./assets/dusk.svg', import.meta.url),
-  dawn: new URL('./assets/dawn.svg', import.meta.url),
-  glow: new URL('./assets/glow.svg', import.meta.url),
-  plasma: new URL('./assets/plasma.svg', import.meta.url),
-}
+import { expand }      from './keyframes.css.js'
 const drawing = (asset: URL) => `url("${asset.href}")`
-const speed = `${duration * 0.45}ms ease-in-out`
-const reduced = { [media.reducedMotion]: { transition: 'none' } }
+export const icons = {
+  moon: drawing(new URL('./assets/moon.png', import.meta.url)),
+  sun: drawing(new URL('./assets/sun.png', import.meta.url)),
+  day: drawing(new URL('./assets/day.svg', import.meta.url)),
+  night: drawing(new URL('./assets/night.svg', import.meta.url)),
+  dusk: drawing(new URL('./assets/dusk.svg', import.meta.url)),
+  dawn: drawing(new URL('./assets/dawn.svg', import.meta.url)),
+  glow: drawing(new URL('./assets/glow.svg', import.meta.url)),
+  plasma: drawing(new URL('./assets/plasma.svg', import.meta.url)),
+}
+export const speed = `${motion.orbit.slide}ms ${motion.orbit.easing}`
+export const reduced = { [media.reducedMotion]: { transition: 'none' } }
 export const surface = style({
   selectors: {
     'button&': {
@@ -68,12 +68,12 @@ export const track = style({
   pointerEvents: 'none',
   selectors: {
     [`${corner} &`]: {
-      backgroundImage: drawing(icons.dusk),
+      backgroundImage: icons.dusk,
       backgroundSize: 'cover',
       backgroundColor: effects.orbit.dusk,
     },
     [`${corner}[aria-pressed=true] &`]: {
-      backgroundImage: drawing(icons.dawn),
+      backgroundImage: icons.dawn,
       backgroundColor: effects.orbit.dawn,
     },
   },
@@ -90,99 +90,14 @@ export const track = style({
   },
 })
 globalStyle(`${track}::before`, { '@media': reduced })
-const glyph = style({
-  position: 'absolute',
-  width: 20,
-  height: 20,
-  top: 12,
-  background: color.text.body,
-  maskSize: 'contain',
-  maskRepeat: 'no-repeat',
-  maskPosition: 'center',
-  selectors: { [`${corner} &`]: { display: 'none' } },
-})
-export const day = style([
-  glyph,
-  {
-    left: 12,
-    maskImage: drawing(icons.day),
-    selectors: { [`${slider}[aria-pressed=false] &`]: { background: color.surface['on-control'] } },
-  },
-])
-export const night = style([
-  glyph,
-  {
-    right: 12,
-    maskImage: drawing(icons.night),
-    selectors: { [`${slider}[aria-pressed=true] &`]: { background: color.surface['on-control'] } },
-  },
-])
-const planet = style({
-  position: 'absolute',
-  width: '56%',
-  aspectRatio: '1',
-  top: '40%',
-  left: '56%',
-  borderRadius: radii.circle,
-  backgroundSize: 'contain',
-  backgroundPosition: 'center',
-  backgroundRepeat: 'no-repeat',
-  transition: `transform ${speed},opacity ${speed}`,
-  transform: 'translate(-50%,-50%)',
-  selectors: { [`${slider} &`]: { display: 'none' } },
-  '@media': reduced,
-})
-export const moon = style([
-  planet,
-  {
-    backgroundImage: drawing(icons.moon),
-    boxShadow: `0 0 20px 6px ${effects.orbit.moonGlow}`,
-    selectors: {
-      [`${corner}[aria-pressed=true] &`]: {
-        transform: 'translate(-135%,45%) scale(.52)',
-        opacity: 0,
-      },
-    },
-    '::before': {
-      content: '""',
-      position: 'absolute',
-      inset: '-75%',
-      background: `center/contain no-repeat ${drawing(icons.glow)}`,
-      mixBlendMode: 'screen',
-      opacity: 0.4,
-    },
-  },
-])
-export const sun = style([
-  planet,
-  {
-    backgroundImage: drawing(icons.sun),
-    backgroundColor: effects.orbit.sun,
-    boxShadow: `0 0 18px 8px ${effects.orbit.sunGlow}`,
-    selectors: {
-      [`${corner}[aria-pressed=false] &`]: {
-        transform: 'translate(40%,-150%) scale(.52)',
-        opacity: 0,
-      },
-    },
-    '::before': {
-      content: '""',
-      position: 'absolute',
-      inset: '-55%',
-      background: `center/contain no-repeat ${drawing(icons.plasma)}`,
-      mixBlendMode: 'screen',
-    },
-  },
-])
-export const layer = style({
-  position: 'fixed',
-  top: 0,
-  left: 0,
-  width: '100%',
-  height: 160,
-  pointerEvents: 'none',
-  zIndex: 100,
-})
 globalStyle(`${corner} ${track}::before`, { display: 'none' })
 globalStyle(`${slider}[aria-pressed=true] ${track}::before`, { transform: 'translateX(44px)' })
 globalStyle(`${surface} > span`, { position: 'static' })
+
+globalStyle(':root[data-orbit]::view-transition-new(root)', {
+  '@media': {
+    [media.motion]: {
+      animation: `${expand} ${motion.orbit.duration - motion.orbit.revealAt}ms ${motion.orbit.easing} both`,
+    },
+  },
+})

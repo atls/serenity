@@ -1,6 +1,10 @@
 import { defineMessages } from 'react-intl'
 const scope = 'footer'
 export const messages = defineMessages({
+  vk: { id: 'footer.vk', defaultMessage: 'ВКонтакте' },
+  max: { id: 'footer.max', defaultMessage: 'MAX' },
+  telegram: { id: 'footer.telegram', defaultMessage: 'Telegram' },
+  threads: { id: 'footer.threads', defaultMessage: 'Threads' },
   rules: { id: `${scope}.rules`, defaultMessage: 'Правила' },
   offer: { id: `${scope}.offer`, defaultMessage: 'Оферта' },
   privacy: { id: `${scope}.privacy`, defaultMessage: 'Конфиденциальность' },

@@ -10,7 +10,6 @@
     "./account/recovery": "./src/account/pages/recovery/index.ts",
     "./account/settings": "./src/account/pages/settings/index.ts",
     "./account/origin": "./src/account/origin.ts",
-    "./account/form": "./src/account/widgets/form/index.ts",
     "./account/locale": "./src/account/locale.tsx"
   },
   "dependencies": {

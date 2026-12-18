@@ -16,6 +16,7 @@ import { ProjectPage }     from '@collaboration/client/project/detail'
 import { SpecialistPage }  from '@collaboration/client/specialist/detail'
 import { SpecialistsPage } from '@collaboration/client/specialist/list'
 import { Footer }          from '@serenity/ui/footer'
+import { Box }             from '@serenity/ui/layout'
 import { Main }            from '@serenity/ui/layout'
 import { ChatProvider }    from '@ui/chat'
 import { ThemeProvider }   from '@ui/theme'
@@ -62,7 +63,7 @@ export function Storefront({
       <Session value={user}>
         <ThemeProvider>
           <ChatProvider>
-            <div className={shell}>
+            <Box flexDirection='column' className={shell}>
               <Navigation {...menu} brand={name} logo={logo} chat={<Chat />} />
 
               <Main className={content}>
@@ -74,7 +75,7 @@ export function Storefront({
                 {children}
               </Main>
               <Footer links={footer} />
-            </div>
+            </Box>
           </ChatProvider>
         </ThemeProvider>
       </Session>

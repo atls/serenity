@@ -1,10 +1,9 @@
-import type { Settings }       from '@ory/elements-react/theme'
-import type { ComponentProps } from 'react'
+import type { CredentialsProps } from '../../fragments/credentials/index.js'
 
-import React                   from 'react'
+import React                     from 'react'
 
-import { Credentials }         from './fragments/credentials/fragment.js'
-
-export function SettingsPage(props: Pick<ComponentProps<typeof Settings>, 'config' | 'flow'>) {
-  return <Credentials {...props} />
+import { Credentials }           from '../../fragments/credentials/index.js'
+import messages                  from './locales/messages.js'
+export function SettingsPage(props: CredentialsProps<'settings'>) {
+  return <Credentials kind='settings' title={messages.title} {...props} />
 }

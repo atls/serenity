@@ -1,6 +1,8 @@
 import { useIntl }  from 'react-intl'
 import React        from 'react'
 
+import { Text }     from '@serenity/ui/text'
+
 import { Button }   from './view.js'
 import { quiet }    from './appearance.js'
 import { messages } from './locales/messages.js'
@@ -25,7 +27,7 @@ export function MenuToggle({
       aria-label={intl.formatMessage(active ? messages.close : messages.open)}
       onClick={active ? onClose : onOpen}
     >
-      <span aria-hidden />
+      <Text aria-hidden />
     </Button>
   )
 }

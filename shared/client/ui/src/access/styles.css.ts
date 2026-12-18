@@ -13,6 +13,7 @@ export const frame = style({
   background: color.surface.account,
 })
 export const mast = style({
+  overflow: 'clip',
   position: 'relative',
   display: 'flex',
   justifyContent: 'center',
@@ -42,11 +43,13 @@ export const card = style({
   '@media': { [media.mobile]: { background: 'transparent', padding: 0, border: 0, maxWidth: 420 } },
 })
 export const heading = style({
-  display: 'block',
-  margin: `0 0 ${spacing.g32}`,
-  ...typography.display.md,
+  selectors: { 'h1&': { margin: `0 0 ${spacing.g32}`, ...typography.display.md } },
   '@media': {
-    [media.mobile]: { textAlign: 'center', marginBottom: spacing.g24, ...typography.display.sm },
+    [media.mobile]: {
+      selectors: {
+        'h1&': { textAlign: 'center', marginBottom: spacing.g24, ...typography.display.sm },
+      },
+    },
   },
 })
 export const badge = style({

@@ -1,3 +1,4 @@
+// Visual feedback only. Kratos makes the acceptance decision on submit.
 export function strength(value: string) {
   if (!value) return null
   if (value.length < 8) return 'weak'

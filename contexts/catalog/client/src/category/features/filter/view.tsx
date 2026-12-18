@@ -62,9 +62,9 @@ export function CategoryFilter({ check, title, activeCategory, selectCategory }:
                       }}
                     >
                       <Condition match={Boolean(check)}>
-                        <span aria-hidden className={mark}>
+                        <Text aria-hidden className={mark}>
                           ✓
-                        </span>
+                        </Text>
                       </Condition>
                       {entry.name}
                     </Button>

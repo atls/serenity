@@ -47,7 +47,10 @@ globalStyle('*, *:before, *:after', { boxSizing: 'border-box' })
 globalStyle('body :where(a,button,input)', { font: 'inherit', color: 'inherit' })
 globalStyle('body :where(a)', { textDecoration: 'none' })
 globalStyle('body :where(button)', { cursor: 'pointer' })
-globalStyle('::view-transition-old(root),::view-transition-new(root)', {
-  animation: 'none',
-  mixBlendMode: 'normal',
-})
+globalStyle(
+  ':root[data-orbit]::view-transition-old(root),:root[data-orbit]::view-transition-new(root)',
+  {
+    animation: 'none',
+    mixBlendMode: 'normal',
+  }
+)
