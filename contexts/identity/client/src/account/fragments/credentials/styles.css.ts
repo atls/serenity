@@ -1,6 +1,7 @@
 import { style }       from '@vanilla-extract/css'
 import { globalStyle } from '@vanilla-extract/css'
 
+import { media }       from '@serenity/theme/tokens'
 import { spacing }     from '@serenity/theme/tokens'
 import { color }       from '@serenity/theme/tokens'
 import { typography }  from '@serenity/theme/tokens'
@@ -45,13 +46,14 @@ export const outline = style([
     border: `1px solid ${color.border.control}`,
     padding: `0 ${spacing.g20}`,
     '@media': {
-      '(max-width:390px)': { padding: `0 ${spacing.g10}`, minWidth: 0, ...typography.label.md },
+      [media.compact]: { padding: `0 ${spacing.g10}`, minWidth: 0, ...typography.label.md },
     },
   },
 ])
+export const wrapper = style({ position: 'relative', width: '100%' })
 export const recover = style({
   position: 'absolute',
-  right: 20,
+  right: spacing.g20,
   top: '50%',
   transform: 'translateY(-50%)',
   whiteSpace: 'nowrap',

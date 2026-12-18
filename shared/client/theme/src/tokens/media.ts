@@ -1,4 +1,5 @@
 export const media = {
+  compact: '(max-width: 390px)',
   mobile: '(max-width: 640px)',
   narrow: '(max-width: 760px)',
   dark: '(prefers-color-scheme: dark)',

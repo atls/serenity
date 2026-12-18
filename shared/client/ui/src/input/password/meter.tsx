@@ -1,23 +1,18 @@
-import { useIntl }   from 'react-intl'
 import React         from 'react'
 
-import { Text }      from '@serenity/ui/text'
 import { Condition } from '@ui/condition'
 import { motion }    from '@serenity/theme/tokens'
 
-import { messages }  from '../locales/messages.js'
-import { strength }  from './strength.js'
+import { Text }      from '../../text/index.js'
 import { outline }   from './styles.css.js'
 import { beam }      from './styles.css.js'
 import { flash }     from './styles.css.js'
 import { sparks }    from './styles.css.js'
 import { spark }     from './styles.css.js'
-import { status }    from './styles.css.js'
 
 const rays = Array.from({ length: motion.strength.rays }, (_, index) => index)
-export function Meter({ value }: { value: string }) {
-  const intl = useIntl()
-  const level = strength(value)
+export type Level = 'medium' | 'strong' | 'weak'
+export function Meter({ level }: { level?: Level }) {
   if (!level) return null
   return (
     <>
@@ -34,9 +29,6 @@ export function Meter({ value }: { value: string }) {
           ))}
         </Text>
       </Condition>
-      <Text role='status' className={status}>
-        {intl.formatMessage(messages[level])}
-      </Text>
     </>
   )
 }

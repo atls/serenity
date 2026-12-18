@@ -4,6 +4,7 @@ import { it }    from 'node:test'
 import { media } from '../../media.js'
 
 it('uses inclusive compact layouts and keeps desktop as the default', () => {
+  assert.equal(media.compact, '(max-width: 390px)')
   assert.equal(media.mobile, '(max-width: 640px)')
   assert.equal(media.narrow, '(max-width: 760px)')
 })

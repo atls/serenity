@@ -13,11 +13,11 @@ import { Text }                   from '@serenity/ui/text'
 import { Condition }              from '@ui/condition'
 
 import { Destinations }           from '../navigation.js'
-import { Meter }                  from './meter.js'
 import { messages }               from '../locales/messages.js'
 import { recover }                from '../styles.css.js'
 import { notify }                 from '../styles.css.js'
-import { wrapper }                from './styles.css.js'
+import { wrapper }                from '../styles.css.js'
+import { strength }               from './strength.js'
 
 export function Password({
   inputProps,
@@ -50,12 +50,16 @@ export function Password({
         </Link>
       </Box>
     )
+  const level = strength(value)
   return (
     <>
-      <Box className={wrapper}>
-        <PasswordInput {...inputProps} {...reveal} value={value} placeholder={placeholder} />
-        <Meter value={value} />
-      </Box>
+      <PasswordInput
+        {...inputProps}
+        {...reveal}
+        value={value}
+        placeholder={placeholder}
+        feedback={level && { level, label: intl.formatMessage(messages[level]) }}
+      />
       <Condition match={confirm}>
         <PasswordInput
           {...reveal}
