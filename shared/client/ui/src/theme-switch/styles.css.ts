@@ -1,6 +1,10 @@
 import { style }       from '@vanilla-extract/css'
 import { globalStyle } from '@vanilla-extract/css'
 
+import { radii }       from '@serenity/theme/tokens'
+import { effects }     from '@serenity/theme/tokens'
+import { motion }      from '@serenity/theme/tokens'
+import { media }       from '@serenity/theme/tokens'
 import { color }       from '@serenity/theme/tokens'
 
 import { duration }    from './motion.js'
@@ -16,7 +20,7 @@ const icons = {
 }
 const drawing = (asset: URL) => `url("${asset.href}")`
 const speed = `${duration * 0.45}ms ease-in-out`
-const reduced = { '(prefers-reduced-motion: reduce)': { transition: 'none' } }
+const reduced = { [media.reducedMotion]: { transition: 'none' } }
 export const surface = style({
   selectors: {
     'button&': {
@@ -33,7 +37,7 @@ export const surface = style({
   },
 })
 export const slider = style({
-  selectors: { 'button&': { width: 88, height: 44, borderRadius: 22 } },
+  selectors: { 'button&': { width: 88, height: 44, borderRadius: radii.pill } },
 })
 export const corner = style({
   selectors: {
@@ -46,12 +50,13 @@ export const corner = style({
       borderRadius: 0,
       background: 'transparent',
       clipPath: 'circle(74px at 72px 23px)',
-      transition: 'filter 140ms',
+      transition: `filter ${motion.orbit.highlight}ms`,
     },
     'button&:hover': { filter: 'brightness(1.16)' },
   },
   '@media': {
-    '(max-width: 640px)': {
+    [media.reducedMotion]: { selectors: { 'button&': { transition: 'none' } } },
+    [media.mobile]: {
       selectors: { 'button&': { width: 57, height: 64, clipPath: 'circle(50px at 49px 14px)' } },
     },
   },
@@ -65,11 +70,11 @@ export const track = style({
     [`${corner} &`]: {
       backgroundImage: drawing(icons.dusk),
       backgroundSize: 'cover',
-      backgroundColor: '#0b1e4e',
+      backgroundColor: effects.orbit.dusk,
     },
     [`${corner}[aria-pressed=true] &`]: {
       backgroundImage: drawing(icons.dawn),
-      backgroundColor: '#571b23',
+      backgroundColor: effects.orbit.dawn,
     },
   },
   '::before': {
@@ -79,7 +84,7 @@ export const track = style({
     height: 40,
     top: 2,
     left: 2,
-    borderRadius: '50%',
+    borderRadius: radii.circle,
     backgroundColor: color.surface.control,
     transition: `transform ${speed}`,
   },
@@ -118,7 +123,7 @@ const planet = style({
   aspectRatio: '1',
   top: '40%',
   left: '56%',
-  borderRadius: '50%',
+  borderRadius: radii.circle,
   backgroundSize: 'contain',
   backgroundPosition: 'center',
   backgroundRepeat: 'no-repeat',
@@ -131,7 +136,7 @@ export const moon = style([
   planet,
   {
     backgroundImage: drawing(icons.moon),
-    boxShadow: '0 0 20px 6px #7cbefa',
+    boxShadow: `0 0 20px 6px ${effects.orbit.moonGlow}`,
     selectors: {
       [`${corner}[aria-pressed=true] &`]: {
         transform: 'translate(-135%,45%) scale(.52)',
@@ -152,8 +157,8 @@ export const sun = style([
   planet,
   {
     backgroundImage: drawing(icons.sun),
-    backgroundColor: '#ffd568',
-    boxShadow: '0 0 18px 8px #fba33b',
+    backgroundColor: effects.orbit.sun,
+    boxShadow: `0 0 18px 8px ${effects.orbit.sunGlow}`,
     selectors: {
       [`${corner}[aria-pressed=false] &`]: {
         transform: 'translate(40%,-150%) scale(.52)',

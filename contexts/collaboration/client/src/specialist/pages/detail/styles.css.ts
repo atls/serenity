@@ -1,14 +1,15 @@
 import { style }      from '@vanilla-extract/css'
 
+import { spacing }    from '@serenity/theme/tokens'
 import { color }      from '@serenity/theme/tokens'
 import { typography } from '@serenity/theme/tokens'
 import { radii }      from '@serenity/theme/tokens'
 
 export const surface = style({ width: '100%', background: color.surface.base })
 export const width = style({
-  width: 'min(1120px,100% - 48px)',
+  width: `min(1120px,100% - ${spacing.g48})`,
   marginInline: 'auto',
-  paddingBlock: 40,
+  paddingBlock: spacing.g40,
   overflowWrap: 'anywhere',
   color: color.text.body,
   ...typography.body.md,
@@ -17,26 +18,31 @@ export const header = style({
   display: 'flex',
   justifyContent: 'space-between',
   alignItems: 'center',
-  gap: 20,
+  gap: spacing.g20,
 })
-export const stats = style({ alignItems: 'center', flexWrap: 'wrap', gap: 28, paddingBottom: 36 })
+export const stats = style({
+  alignItems: 'center',
+  flexWrap: 'wrap',
+  gap: spacing.g28,
+  paddingBottom: spacing.g36,
+})
 export const about = style({
   maxWidth: 820,
-  gap: 24,
+  gap: spacing.g24,
   whiteSpace: 'pre-line',
-  paddingBlock: 32,
+  paddingBlock: spacing.g32,
   borderTop: `1px solid ${color.border.default}`,
 })
 export const more = style({
   display: 'grid',
   gridTemplateColumns: 'repeat(auto-fit,minmax(160px,1fr))',
-  gap: 16,
+  gap: spacing.g16,
 })
 export const strip = style({
-  gap: 24,
+  gap: spacing.g24,
   overflowX: 'auto',
   scrollSnapType: 'x proximity',
-  paddingBlock: 24,
+  paddingBlock: spacing.g24,
 })
 export const tile = style({
   padding: 0,
@@ -52,5 +58,5 @@ export const photo = style({
   borderRadius: radii.field,
   backgroundSize: 'cover',
   backgroundPosition: 'center',
-  marginBottom: 10,
+  marginBottom: spacing.g10,
 })

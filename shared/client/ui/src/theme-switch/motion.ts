@@ -1,8 +1,7 @@
-export const duration = 1375
-export const step = 915 / duration
+import { motion } from '@serenity/theme/tokens'
+export const { duration } = motion.orbit
+export const step = motion.orbit.switchAt / duration
 export const reveal = 0.58
-export const reduced = '(prefers-reduced-motion: reduce)'
-export const preference = '(prefers-color-scheme: dark)'
 export const clamp = (n: number) => Math.max(0, Math.min(n, 1))
 export function smooth(n: number) {
   const v = clamp(n)

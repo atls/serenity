@@ -1,30 +1,37 @@
 import { style }      from '@vanilla-extract/css'
 
+import { spacing }    from '@serenity/theme/tokens'
+import { media }      from '@serenity/theme/tokens'
 import { color }      from '@serenity/theme/tokens'
 import { typography } from '@serenity/theme/tokens'
-const mobile = '(max-width: 760px)'
 export const bar = style({
   background: color.surface.navigation,
   color: color.text['on-nav'],
   minHeight: 64,
-  padding: '12px 32px',
+  padding: `${spacing.g12} ${spacing.g32}`,
   selectors: { 'footer&': { display: 'grid' } },
   gridTemplateColumns: '1fr auto 1fr',
   alignItems: 'center',
-  gap: 12,
+  gap: spacing.g12,
   ...typography.label.md,
-  '@media': { [mobile]: { gridTemplateColumns: 'auto 1fr', padding: '16px 20px', rowGap: 18 } },
+  '@media': {
+    [media.narrow]: {
+      gridTemplateColumns: 'auto 1fr',
+      padding: `${spacing.g16} ${spacing.g20}`,
+      rowGap: spacing.g18,
+    },
+  },
 })
 export const documents = style({
   display: 'flex',
-  gap: 20,
+  gap: spacing.g20,
   flexWrap: 'wrap',
   '@media': {
-    [mobile]: {
+    [media.narrow]: {
       gridRow: 2,
       gridColumn: '1/-1',
       justifyContent: 'space-between',
-      gap: 8,
+      gap: spacing.g8,
       ...typography.label.sm,
     },
   },
@@ -34,7 +41,7 @@ export const creator = style({
   selectors: { 'a&': { color: color.text.primary } },
   whiteSpace: 'nowrap',
   '@media': {
-    [mobile]: {
+    [media.narrow]: {
       gridColumn: 1,
       gridRow: 1,
       fontSize: 0,
@@ -48,7 +55,7 @@ export const social = style({
   justifySelf: 'end',
   alignItems: 'center',
   display: 'flex',
-  gap: 16,
+  gap: spacing.g16,
   ...typography.label.sm,
 })
 export const icon = style({

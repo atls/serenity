@@ -1,5 +1,6 @@
 import { style }      from '@vanilla-extract/css'
 
+import { spacing }    from '@serenity/theme/tokens'
 import { color }      from '@serenity/theme/tokens'
 import { typography } from '@serenity/theme/tokens'
 import { radii }      from '@serenity/theme/tokens'
@@ -11,14 +12,14 @@ export const layer = style({
   zIndex: 12,
   overflowY: 'auto',
   overscrollBehavior: 'contain',
-  padding: 'clamp(16px,4vw,54px) 20px',
+  padding: `clamp(${spacing.g16},4vw,54px) ${spacing.g20}`,
   background: color.surface.page,
 })
 export const menu = style({
   display: 'block',
   margin: 'auto',
   maxWidth: 1140,
-  padding: 28,
+  padding: spacing.g28,
   borderRadius: radii.card,
   background: color.surface.base,
   columns: '230px 4',
@@ -28,14 +29,14 @@ export const group = style({
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'flex-start',
-  gap: 12,
+  gap: spacing.g12,
   breakInside: 'avoid',
-  marginBottom: 36,
+  marginBottom: spacing.g36,
 })
 export const heading = style({
   color: color.text.primary,
   ...typography.label.lg,
-  marginBottom: 12,
+  marginBottom: spacing.g12,
 })
 export const entry = style({
   selectors: { 'a&': { color: color.text.body, ...typography.label.md } },

@@ -7,6 +7,7 @@ import React                      from 'react'
 
 import { Input }                  from '@serenity/ui/input'
 import { Text }                   from '@serenity/ui/text'
+import { media }                  from '@serenity/theme/tokens'
 import { embedded }               from '@serenity/ui/input'
 
 import { messages }               from './locales/messages.js'
@@ -16,15 +17,14 @@ import { parts }                  from './styles.css.js'
 import { segment }                from './styles.css.js'
 import { caption }                from './styles.css.js'
 
-const mobile = '(max-width: 640px)'
 function subscribe(update: () => void) {
-  const media = window.matchMedia(mobile)
-  media.addEventListener('change', update)
+  const query = window.matchMedia(media.mobile)
+  query.addEventListener('change', update)
   return () => {
-    media.removeEventListener('change', update)
+    query.removeEventListener('change', update)
   }
 }
-const compact = () => window.matchMedia(mobile).matches
+const compact = () => window.matchMedia(media.mobile).matches
 const server = () => false
 
 export function Email({ inputProps }: Pick<OryNodeInputProps, 'inputProps'>) {

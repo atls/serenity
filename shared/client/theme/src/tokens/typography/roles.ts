@@ -1,20 +1,17 @@
 import { createTypography } from '@atls-ui/theme'
 
-import { families }         from './families.js'
-import { letterSpacings }   from './letter-spacings.js'
-import { lineHeights }      from './line-heights.js'
-import { fontSizes }        from './sizes.js'
-import { fontWeights }      from './weights.js'
+import { axes }             from './variables.js'
 
-const role = (size: number, weight: number, height: string) => ({
-  fontSize: `${size}px`,
+const { size: fontSizes, weight: fontWeights, height: lineHeights, tracking: letterSpacings } = axes
+const role = (size: string, weight: string, height: string) => ({
+  fontSize: size,
   fontWeight: weight,
   lineHeight: height,
   letterSpacing: letterSpacings.normal,
 })
 
 export const typography = createTypography({
-  families,
+  families: { primary: [axes.family.primary] },
   defaultFamily: 'primary',
   roles: {
     display: {
@@ -26,7 +23,17 @@ export const typography = createTypography({
       lg: role(fontSizes.massive, fontWeights.semiBold, lineHeights.heading),
       md: role(fontSizes.huge, fontWeights.bold, lineHeights.title),
     },
-    body: { md: role(fontSizes.regular, fontWeights.normal, lineHeights.body) },
+    body: {
+      lg: role(fontSizes.regular, fontWeights.medium, lineHeights.body),
+      sm: role(fontSizes.normal, fontWeights.medium, lineHeights.compact),
+      md: role(fontSizes.regular, fontWeights.normal, lineHeights.body),
+    },
+    title: { md: role(fontSizes.normal, fontWeights.semiBold, lineHeights.compact) },
+    caption: role(fontSizes.tiny, fontWeights.semiBold, lineHeights.compact),
+    overline: {
+      ...role(fontSizes.tiny, fontWeights.semiBold, lineHeights.compact),
+      letterSpacing: letterSpacings.wide,
+    },
     label: {
       md: role(fontSizes.small, fontWeights.medium, lineHeights.compact),
       lg: role(fontSizes.field, fontWeights.semiBold, lineHeights.label),

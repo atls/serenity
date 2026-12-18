@@ -2,6 +2,9 @@ import { style }       from '@vanilla-extract/css'
 import { keyframes }   from '@vanilla-extract/css'
 import { globalStyle } from '@vanilla-extract/css'
 
+import { effects }     from '@serenity/theme/tokens'
+import { motion }      from '@serenity/theme/tokens'
+import { media }       from '@serenity/theme/tokens'
 import { color }       from '@serenity/theme/tokens'
 import { radii }       from '@serenity/theme/tokens'
 const sweep = keyframes({
@@ -16,7 +19,7 @@ const impact = keyframes({
   from: { opacity: 1, transform: 'scale(.55)' },
   to: { opacity: 0, transform: 'scale(1.7)' },
 })
-const reduced = { '(prefers-reduced-motion: reduce)': { animation: 'none', opacity: 0 } }
+const reduced = { [media.reducedMotion]: { animation: 'none', opacity: 0 } }
 export const wrapper = style({ position: 'relative', width: '100%', isolation: 'isolate' })
 export const outline = style({
   position: 'absolute',
@@ -24,48 +27,47 @@ export const outline = style({
   borderRadius: radii.field,
   pointerEvents: 'none',
   border: '2px solid currentColor',
-  transition: 'clip-path 220ms ease,color 180ms',
+  transition: `clip-path ${motion.strength.outline}ms ease,color ${motion.strength.color}ms`,
   overflow: 'hidden',
   selectors: {
     '&[data-level=weak]': { clipPath: 'inset(0 67% 0 0)', color: color.text.error },
     '&[data-level=medium]': { clipPath: 'inset(0 33% 0 0)', color: color.border.active },
     '&[data-level=strong]': { clipPath: 'inset(0)', color: color.text.success },
   },
-  '@media': { '(prefers-reduced-motion: reduce)': { transition: 'none' } },
+  '@media': { [media.reducedMotion]: { transition: 'none' } },
 })
 export const beam = style({
   position: 'absolute',
   inset: 0,
-  background:
-    'linear-gradient(108deg,transparent 37%,#20dc9060 48%,#edfff8 50%,#20dc9077 52%,transparent 63%)',
-  animation: `${sweep} 375ms linear both`,
+  background: effects.strength.beam,
+  animation: `${sweep} ${motion.strength.sweep}ms linear both`,
   '@media': reduced,
 })
 export const flash = style({
   position: 'absolute',
   right: -8,
   top: 'calc(50% - 9px)',
-  borderRadius: '50%',
+  borderRadius: radii.circle,
   width: 18,
   height: 18,
-  background: '#dcffef',
-  boxShadow: '0 0 20px 8px #21e794',
+  background: effects.strength.flash,
+  boxShadow: `0 0 20px 8px ${effects.strength.glow}`,
   pointerEvents: 'none',
   opacity: 0,
-  animation: `${impact} 175ms 375ms ease-out forwards`,
+  animation: `${impact} ${motion.strength.flash}ms ${motion.strength.sweep}ms ease-out forwards`,
   '@media': reduced,
 })
 export const sparks = style({ position: 'absolute', top: '50%', right: 0, pointerEvents: 'none' })
 globalStyle(`${sparks} > i`, {
   position: 'absolute',
-  background: '#21d78f',
+  background: effects.strength.spark,
   height: 2,
   width: 'var(--size)',
   transformOrigin: 'left',
-  borderRadius: 2,
-  animation: `${scatter} 333ms 375ms ease-out forwards`,
+  borderRadius: radii.small,
+  animation: `${scatter} ${motion.strength.sparks}ms ${motion.strength.sweep}ms ease-out forwards`,
   opacity: 0,
-  boxShadow: '0 0 4px #49ffbc',
+  boxShadow: `0 0 4px ${effects.strength.sparkGlow}`,
   '@media': reduced,
 })
 export const toggle = style({
@@ -96,7 +98,7 @@ export const eye = style({
     width: 6,
     height: 6,
     background: 'currentColor',
-    borderRadius: '50%',
+    borderRadius: radii.circle,
     left: 4,
     top: 2,
   },

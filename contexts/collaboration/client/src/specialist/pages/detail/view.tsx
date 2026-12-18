@@ -15,6 +15,7 @@ import { Text }            from '@serenity/ui/text'
 import { Title }           from '@serenity/ui/text'
 import { Condition }       from '@ui/condition'
 import { Gallery }         from '@ui/gallery'
+import { spacing }         from '@serenity/theme/tokens'
 import { quiet }           from '@serenity/ui/button'
 import { title }           from '@serenity/ui/layout'
 import { heading }         from '@serenity/ui/layout'
@@ -88,7 +89,7 @@ export function SpecialistsDetail({
     <Section flexDirection='column' style={{ width: '100%', minWidth: 0 }}>
       <Box className={surface}>
         <Section className={`${width} ${header}`}>
-          <Box flexDirection='column' style={{ gap: 16 }}>
+          <Box flexDirection='column' style={{ gap: spacing.g16 }}>
             <Title className={title}>{name}</Title>
             <Text>
               {intl.formatList(item?.specialisation?.main?.map((entry) => entry.name) ?? [], {

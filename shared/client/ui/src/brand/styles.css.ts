@@ -1,6 +1,10 @@
 import { keyframes }  from '@vanilla-extract/css'
 import { style }      from '@vanilla-extract/css'
 
+import { spacing }    from '@serenity/theme/tokens'
+import { effects }    from '@serenity/theme/tokens'
+import { motion }     from '@serenity/theme/tokens'
+import { media }      from '@serenity/theme/tokens'
 import { color }      from '@serenity/theme/tokens'
 import { typography } from '@serenity/theme/tokens'
 const ice = new URL('./assets/ice.svg', import.meta.url)
@@ -12,13 +16,13 @@ export const signature = style({
   display: 'inline-flex',
   verticalAlign: 'middle',
   alignItems: 'center',
-  gap: 16,
+  gap: spacing.g16,
   height: 56,
   minWidth: 226,
   color: color.text['on-nav'],
   ...typography.display.md,
   '@media': {
-    '(max-width: 640px)': { minWidth: 160, height: 40, gap: 12, ...typography.heading.md },
+    [media.mobile]: { minWidth: 160, height: 40, gap: spacing.g12, ...typography.heading.md },
   },
 })
 
@@ -30,17 +34,17 @@ const light = keyframes({
 export const word = style({
   position: 'relative',
   '@media': {
-    '(prefers-reduced-motion:no-preference)': {
+    [media.motion]: {
       selectors: {
         ':root[data-orbit] &::before': {
           content: 'attr(data-name)',
           position: 'absolute',
           inset: 0,
-          color: '#72cbff',
-          textShadow: '0 0 10px #3489fc',
-          animation: `${light} 440ms 320ms ease-out both`,
+          color: effects.orbit.depth,
+          textShadow: `0 0 10px ${effects.orbit.glow}`,
+          animation: `${light} ${motion.orbit.lettering}ms ${motion.orbit.delay}ms ease-out both`,
         },
-        ':root[data-orbit=light] &::before': { color: '#10243c', textShadow: 'none' },
+        ':root[data-orbit=light] &::before': { color: effects.orbit.ice, textShadow: 'none' },
       },
     },
   },
@@ -63,8 +67,8 @@ export const mark = style({
   height: 47,
   background: `url("${ice.href}") center / contain no-repeat`,
   '@media': {
-    '(max-width: 640px)': { width: 37, height: 34 },
-    '(prefers-color-scheme: dark)': {
+    [media.mobile]: { width: 37, height: 34 },
+    [media.dark]: {
       selectors: { ':root:not([data-theme]) &': { backgroundImage: `url("${depth.href}")` } },
     },
   },

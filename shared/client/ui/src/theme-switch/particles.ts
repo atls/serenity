@@ -1,9 +1,9 @@
+import { effects }  from '@serenity/theme/tokens'
+import { palette }  from '@serenity/theme/tokens'
+
 import { clamp }    from './motion.js'
 import { progress } from './motion.js'
-const sources = {
-  dark: ['#2450e7', '#2181ff', '#1766db', '#26bdeb'],
-  light: ['#ffc574', '#ffd971', '#fff1b1', '#ff941d'],
-}
+
 function seed(index: number) {
   const value = Math.sin(index * 317.33 + 37.25) * 48972.21
   return value - Math.floor(value)
@@ -33,7 +33,14 @@ export function trail(
   const source = { x: box.right - box.width * 0.37, y: box.top + box.height * 0.4 }
   const end = { x: symbol.left + symbol.width * 0.5, y: symbol.top + symbol.height * 0.54 }
   const amp = Math.min(16, (source.x - end.x) * 0.045)
-  const colors = sources[target]
+  // Canvas needs resolved colors, not CSS var() references. Read the palette once per transition.
+  const styles = getComputedStyle(canvas)
+  const sourceColors = effects.orbit[target]
+  const resolve = (key: keyof typeof sourceColors) => {
+    const property = sourceColors[key].slice(4, -1)
+    return styles.getPropertyValue(property).trim() || palette.orbit[target][key]
+  }
+  const colors = [resolve('start'), resolve('middle'), resolve('flash'), resolve('end')]
   return (p: number) => {
     const { head, tail, flash } = progress(p)
     const span = head - tail
@@ -56,7 +63,7 @@ export function trail(
         const { x, y } = point(tail + (span * i) / 77, k * 1.12, 0)
         ctx.lineTo(x, y)
       }
-      ctx.strokeStyle = colors[k % 4]
+      ctx.strokeStyle = colors[k % colors.length]
       ctx.globalAlpha = (k === 0 ? 0.73 : 0.37) * clamp(span * 9)
       ctx.lineWidth = k === 0 ? 1.12 : 0.64
       ctx.stroke()
@@ -67,7 +74,7 @@ export function trail(
         (i % 6) * 1.12,
         (g.jitter - 0.5) * 8 + Math.cos(g.phase * 12 + p * 12) * 2
       )
-      ctx.fillStyle = colors[i % 4]
+      ctx.fillStyle = colors[i % colors.length]
       ctx.globalAlpha = (0.28 + 0.7 * g.alpha) * clamp(span * 9)
       ctx.beginPath()
       ctx.arc(x, y, 0.37 + g.size * 0.81, 0, Math.PI * 2)

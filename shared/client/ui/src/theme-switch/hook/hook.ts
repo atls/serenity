@@ -3,10 +3,10 @@ import { useEffect }            from 'react'
 import { useRef }               from 'react'
 import { useSyncExternalStore } from 'react'
 
+import { media }                from '@serenity/theme/tokens'
+
 import { step }                 from '../motion.js'
 import { duration }             from '../motion.js'
-import { preference }           from '../motion.js'
-import { reduced }              from '../motion.js'
 import { reveal }               from '../motion.js'
 import { trail }                from '../particles.js'
 
@@ -14,14 +14,14 @@ function dark() {
   const { theme } = document.documentElement.dataset
   return theme
     ? theme === 'dark'
-    : typeof window.matchMedia === 'function' && window.matchMedia(preference).matches
+    : typeof window.matchMedia === 'function' && window.matchMedia(media.dark).matches
 }
 function subscribe(update: () => void) {
-  const media = typeof window.matchMedia === 'function' ? window.matchMedia(preference) : undefined
-  media?.addEventListener('change', update)
+  const query = typeof window.matchMedia === 'function' ? window.matchMedia(media.dark) : undefined
+  query?.addEventListener('change', update)
   window.addEventListener('serenity-theme', update)
   return () => {
-    media?.removeEventListener('change', update)
+    query?.removeEventListener('change', update)
     window.removeEventListener('serenity-theme', update)
   }
 }
@@ -45,7 +45,7 @@ export function useThemeSwitch(initialDark: boolean) {
       !layer ||
       !symbol ||
       typeof window.matchMedia !== 'function' ||
-      window.matchMedia(reduced).matches
+      window.matchMedia(media.reducedMotion).matches
     ) {
       apply(target)
       return
@@ -71,7 +71,7 @@ export function useThemeSwitch(initialDark: boolean) {
     cleanup.current = finish
     function tick(time: number) {
       const p = (time - start) / duration
-      if (p >= 1 || window.matchMedia(reduced).matches) {
+      if (p >= 1 || window.matchMedia(media.reducedMotion).matches) {
         finish()
         return
       }

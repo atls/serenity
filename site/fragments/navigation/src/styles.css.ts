@@ -1,5 +1,7 @@
 import { style }      from '@vanilla-extract/css'
 
+import { radii }      from '@serenity/theme/tokens'
+import { spacing }    from '@serenity/theme/tokens'
 import { color }      from '@serenity/theme/tokens'
 import { typography } from '@serenity/theme/tokens'
 const small = '(max-width: 1000px)'
@@ -11,25 +13,25 @@ export const header = style({
   zIndex: 15,
   display: 'flex',
   alignItems: 'center',
-  paddingInline: 32,
-  gap: 32,
+  paddingInline: spacing.g32,
+  gap: spacing.g32,
   background: color.surface.navigation,
   color: color.text['on-nav'],
   ...typography.label.md,
-  '@media': { [small]: { paddingInline: 16, gap: 16 } },
+  '@media': { [small]: { paddingInline: spacing.g16, gap: spacing.g16 } },
 })
 export const group = style({
   display: 'flex',
-  gap: 32,
+  gap: spacing.g32,
   alignItems: 'center',
   '@media': { [small]: { display: 'none' } },
 })
 export const right = style({
   marginLeft: 'auto',
   display: 'flex',
-  gap: 24,
+  gap: spacing.g24,
   alignItems: 'center',
-  '@media': { [small]: { gap: 16 } },
+  '@media': { [small]: { gap: spacing.g16 } },
 })
 export const plain = style({
   selectors: { 'a&': { color: color.text['on-nav'] } },
@@ -42,8 +44,8 @@ export const join = style({
       alignItems: 'center',
       justifyContent: 'center',
       height: 40,
-      borderRadius: 20,
-      paddingInline: 20,
+      borderRadius: radii.large,
+      paddingInline: spacing.g20,
       color: color.surface['on-control'],
       background: color.surface.control,
       ...typography.label.lg,
@@ -62,9 +64,9 @@ export const mobile = style({ display: 'none', '@media': { [small]: { display: '
 
 export const account = style({
   minHeight: 40,
-  gap: 10,
-  paddingInline: 8,
-  borderRadius: 20,
+  gap: spacing.g10,
+  paddingInline: spacing.g8,
+  borderRadius: radii.large,
   color: color.text.primary,
   ...typography.label.md,
 })
@@ -75,9 +77,9 @@ export const tray = style({
   zIndex: 15,
   background: color.surface.navigation,
   border: `1px solid ${color.border.default}`,
-  borderRadius: 12,
-  padding: 24,
-  gap: 22,
+  borderRadius: radii.menu,
+  padding: spacing.g24,
+  gap: spacing.g22,
   alignItems: 'flex-start',
   maxHeight: 'calc(100dvh - 60px)',
   overflowY: 'auto',

@@ -1,10 +1,11 @@
 import { style }      from '@vanilla-extract/css'
 
+import { radii }      from '@serenity/theme/tokens'
 import { color }      from '@serenity/theme/tokens'
 import { typography } from '@serenity/theme/tokens'
 
 export const portrait = style({
-  borderRadius: '50%',
+  borderRadius: radii.circle,
   background: color.surface.avatar,
   color: color.surface.monogram,
   ...typography.heading.md,

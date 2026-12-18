@@ -1,17 +1,14 @@
-import { style }       from '@vanilla-extract/css'
+import { style }      from '@vanilla-extract/css'
 
-import { color }       from '@serenity/theme/tokens'
-import { fonts }       from '@serenity/theme/tokens'
-import { fontWeights } from '@serenity/theme/tokens'
-import { fontSizes }   from '@serenity/theme/tokens'
-import { radii }       from '@serenity/theme/tokens'
+import { spacing }    from '@serenity/theme/tokens'
+import { typography } from '@serenity/theme/tokens'
+import { color }      from '@serenity/theme/tokens'
+import { radii }      from '@serenity/theme/tokens'
 
 export const shape = style({
-  fontFamily: fonts.primary,
-  fontSize: fontSizes.normal,
-  fontWeight: fontWeights.semiBold,
+  ...typography.title.md,
   minHeight: 44,
-  paddingInline: 16,
+  paddingInline: spacing.g16,
   borderRadius: radii.extra,
 })
 export const secondaryLink = style([
@@ -24,7 +21,7 @@ export const secondaryLink = style([
     background: color.surface['soft-action'],
     color: color.text.action,
     width: '100%',
-    paddingInline: 12,
+    paddingInline: spacing.g12,
     boxSizing: 'border-box',
     ':hover': { background: color.surface.selection },
   },
@@ -34,7 +31,7 @@ export const menu = style({
   position: 'relative',
   width: 44,
   height: 44,
-  borderRadius: '50%',
+  borderRadius: radii.circle,
   padding: 0,
   '::before': {
     content: '""',

@@ -1,9 +1,11 @@
 import { style }      from '@vanilla-extract/css'
 
+import { spacing }    from '@serenity/theme/tokens'
+import { effects }    from '@serenity/theme/tokens'
+import { media }      from '@serenity/theme/tokens'
 import { color }      from '@serenity/theme/tokens'
 import { typography } from '@serenity/theme/tokens'
 import { radii }      from '@serenity/theme/tokens'
-const mobile = '(max-width:640px)'
 export const frame = style({
   minHeight: '100dvh',
   display: 'flex',
@@ -16,8 +18,8 @@ export const mast = style({
   justifyContent: 'center',
   alignItems: 'center',
   minHeight: 126,
-  background: 'radial-gradient(ellipse at 10% -30%,rgba(120,159,255,.18),transparent 65%)',
-  '@media': { [mobile]: { minHeight: 88 } },
+  background: effects.account,
+  '@media': { [media.mobile]: { minHeight: 88 } },
 })
 export const content = style({
   display: 'grid',
@@ -25,7 +27,7 @@ export const content = style({
   alignItems: 'center',
   justifyItems: 'center',
   justifyContent: 'center',
-  padding: '24px',
+  padding: spacing.g24,
   width: '100%',
 })
 export const card = style({
@@ -34,23 +36,25 @@ export const card = style({
   maxWidth: 464,
   borderRadius: radii.card,
   border: `1px solid ${color.border.default}`,
-  padding: '28px 31px',
+  padding: `${spacing.g28} calc(${spacing.g32} - 1px)`,
   color: color.text.title,
   ...typography.body.md,
-  '@media': { [mobile]: { background: 'transparent', padding: 0, border: 0, maxWidth: 420 } },
+  '@media': { [media.mobile]: { background: 'transparent', padding: 0, border: 0, maxWidth: 420 } },
 })
 export const heading = style({
   display: 'block',
-  margin: '0 0 32px',
+  margin: `0 0 ${spacing.g32}`,
   ...typography.display.md,
-  '@media': { [mobile]: { textAlign: 'center', marginBottom: 24, ...typography.display.sm } },
+  '@media': {
+    [media.mobile]: { textAlign: 'center', marginBottom: spacing.g24, ...typography.display.sm },
+  },
 })
 export const badge = style({
   display: 'none',
   '@media': {
-    [mobile]: {
+    [media.mobile]: {
       display: 'block',
-      margin: '0 auto 12px',
+      margin: `0 auto ${spacing.g12}`,
       width: 60,
       height: 60,
       background: `url("${new URL('./assets/login.svg', import.meta.url).href}") center/contain no-repeat`,
