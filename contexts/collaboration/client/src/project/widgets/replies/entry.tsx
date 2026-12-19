@@ -67,6 +67,7 @@ export const ProjectReplies = (props: Props) => {
   const enabled = typeof user === 'string' && user.length > 0
   const { data: response } = useQuery(ProjectRepliesDocument, {
     skip: !enabled || incoming !== undefined,
+    fetchPolicy: 'no-cache',
     variables: { projectId: id },
   })
   const me = enabled && response?.me?.id === user ? response.me : null
