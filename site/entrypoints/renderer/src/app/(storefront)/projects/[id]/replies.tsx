@@ -2,13 +2,13 @@
 
 import type { ComponentProps } from 'react'
 
-import type { destinations }   from '../../../navigation/links.js'
+import type { destinations }   from '../../../../navigation/links.js'
 
 import { useRouter }           from 'next/navigation.js'
 
 import { ProjectReplies }      from '@collaboration/client/project/replies'
 
-import { useNavigation }       from '../../../navigation/hook/hook.js'
+import { useNavigation }       from '../../../../navigation/hook/hook.js'
 
 type Props = Pick<
   ComponentProps<typeof ProjectReplies>,

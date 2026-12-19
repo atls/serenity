@@ -8,10 +8,10 @@ import { Box }                from '@serenity/ui/layout'
 import { reportBrowserError } from '@serenity/error-reporting/browser'
 export default function ErrorPage({
   error,
-  reset,
+  retry,
 }: {
   error: Error & { digest?: string }
-  reset: () => void
+  retry: () => void
 }) {
   const intl = useIntl()
   useEffect(() => {
@@ -19,7 +19,7 @@ export default function ErrorPage({
   }, [error])
   return (
     <Box role='alert'>
-      <Button onClick={reset}>
+      <Button onClick={retry}>
         {intl.formatMessage({
           id: 'storefront.retry',
           defaultMessage: 'Не удалось загрузить страницу. Повторить',

@@ -6,8 +6,8 @@ import { request }      from '@collaboration/client/project/detail/server'
 import { select }       from '@collaboration/client/project/detail/server'
 
 import { Replies }      from './replies.js'
-import { queryOptions } from '../../request.js'
-import { storefront }   from '../../request.js'
+import { queryOptions } from '../../../request.js'
+import { storefront }   from '../../../request.js'
 
 type Params = { params: Promise<{ id: string }> }
 const load = cache(async (id: string) => {

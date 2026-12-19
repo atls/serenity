@@ -8,8 +8,8 @@ import { fallbackTitle }  from '@collaboration/client/specialist/detail/server'
 import { displayName }    from '@collaboration/client/specialist/name'
 
 import { Message }        from './contact.js'
-import { queryOptions }   from '../../request.js'
-import { storefront }     from '../../request.js'
+import { queryOptions }   from '../../../request.js'
+import { storefront }     from '../../../request.js'
 
 type Params = { params: Promise<{ id: string }> }
 const load = cache(async (id: string) => {

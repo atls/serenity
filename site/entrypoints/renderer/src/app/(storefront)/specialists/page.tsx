@@ -1,14 +1,14 @@
-import type { SearchParams }        from '../request.js'
+import type { SearchParams }        from '../../request.js'
 
 import { SpecialistsPage }          from '@collaboration/client/specialist/list'
 import { FilterCategoriesDocument } from '@serenity/api/serenity/public'
 import { search }                   from '@collaboration/client/specialist/list/server'
 import { metadata as list }         from '@collaboration/client/specialist/list/server'
 
-import { accessUrl }                from '../../navigation/links.js'
-import { storefront }               from '../request.js'
-import { first }                    from '../request.js'
-import { queryOptions }             from '../request.js'
+import { accessUrl }                from '../../../navigation/links.js'
+import { storefront }               from '../../request.js'
+import { first }                    from '../../request.js'
+import { queryOptions }             from '../../request.js'
 
 export const metadata = list
 
