@@ -311,6 +311,7 @@ type Project {
   category: Category!
   description: String
   id: String!
+  isOwner: Boolean!
   legalEntitiesOnly: Boolean!
   name: String!
   owner: ProjectOwner!
@@ -330,7 +331,7 @@ type ProjectAddress {
 type ProjectOwner {
   activity: Activity
   member: CustomerMember!
-  profile: Profile!
+  profile: Profile
 }
 
 input ProjectsFilter {

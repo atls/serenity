@@ -8,8 +8,8 @@ import { CustomerMember } from './CustomerMember.js'
 
 @ObjectType()
 export class ProjectOwner {
-  @Field((type) => Profile)
-  profile: Profile
+  @Field(() => Profile, { nullable: true })
+  profile?: Profile | null
 
   @Field((type) => CustomerMember)
   member: CustomerMember

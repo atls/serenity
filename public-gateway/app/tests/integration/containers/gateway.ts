@@ -95,15 +95,17 @@ export const startGateway = async (t: TestContext) => {
       const ids = filters?.id ?? []
       reads.push(...ids)
       return {
-        rows: ids.map((id) => ({
-          id,
-          profile: {
-            type: 'customer',
-            address: { formatted: 'private' },
-            contactInformation: { phone: { number: 'private' } },
-            website: 'https://example.test',
-          },
-        })),
+        rows: ids
+          .filter((id) => id !== 'missing')
+          .map((id) => ({
+            id,
+            profile: {
+              type: 'customer',
+              address: { formatted: 'private' },
+              contactInformation: { phone: { number: 'private' } },
+              website: 'https://example.test',
+            },
+          })),
       }
     }),
     updateProfile: unary<identity.UpdateProfileRequest>(({ id }) => {
@@ -113,7 +115,12 @@ export const startGateway = async (t: TestContext) => {
   })
   await add('collaboration', 'CollaborationService', {
     getSpecialists: unary(() => ({ rows: [{ id: 'bob' }] })),
-    getProjects: unary(() => ({ rows: [{ id: 'project', customerId: 'alice' }] })),
+    getProjects: unary<{ filters?: { id?: Array<string> } }>(({ filters }) => ({
+      rows: [
+        { id: 'project', customerId: 'alice' },
+        ...(filters?.id?.includes('orphan') ? [{ id: 'orphan', customerId: 'missing' }] : []),
+      ],
+    })),
     getReplies: unary(() => ({ rows: [{ id: 'reply', projectId: 'project' }] })),
     getChatDiscussions: unary(() => ({
       rows: [{ id: 'chat', customerId: 'alice', specialistId: 'bob' }],
