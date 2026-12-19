@@ -1,0 +1,8 @@
+query Categories {
+  categories {
+    rows {
+      id
+      name
+    }
+  }
+}

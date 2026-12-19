@@ -3,6 +3,25 @@ import { defineMessages } from 'react-intl'
 const scope = 'project.reply'
 
 export default defineMessages({
+  replyFailed: {
+    id: 'project.reply.failed',
+    defaultMessage: 'Не удалось отправить отклик. Проверьте сообщение и повторите попытку.',
+  },
+  commentFailed: {
+    id: 'project.reply.comment.failed',
+    defaultMessage: 'Не удалось отправить сообщение. Попробуйте ещё раз.',
+  },
+  statusFailed: {
+    id: 'project.reply.status.failed',
+    defaultMessage: 'Не удалось изменить статус отклика.',
+  },
+  selection: { id: 'project.selection.title', defaultMessage: 'Выбор исполнителя' },
+  selectionFailed: {
+    id: 'project.selection.failed',
+    defaultMessage: 'Не удалось назначить исполнителя. Попробуйте ещё раз.',
+  },
+  cancel: { id: 'project.selection.cancel', defaultMessage: 'Отмена' },
+  assign: { id: 'project.selection.assign', defaultMessage: 'Назначить исполнителем' },
   yourResponse: {
     id: `${scope}.your_response`,
     defaultMessage: 'Ваш отклик',

@@ -1,16 +1,17 @@
-import { useIntl } from 'react-intl'
-import React       from 'react'
+import { useIntl }   from 'react-intl'
+import React         from 'react'
 
-import { Section } from '@serenity/ui/layout'
-import { Box }     from '@serenity/ui/layout'
-import { Link }    from '@serenity/ui/link'
-import { Text }    from '@serenity/ui/text'
-import { action }  from '@serenity/ui/layout'
-import { heading } from '@serenity/ui/layout'
+import { Section }   from '@serenity/ui/layout'
+import { Box }       from '@serenity/ui/layout'
+import { Link }      from '@serenity/ui/link'
+import { Text }      from '@serenity/ui/text'
+import { Condition } from '@ui/condition'
+import { action }    from '@serenity/ui/layout'
+import { heading }   from '@serenity/ui/layout'
 
-import { call }    from './styles.css.js'
-import { choices } from './styles.css.js'
-import messages    from './locales/messages.js'
+import { call }      from './styles.css.js'
+import { choices }   from './styles.css.js'
+import messages      from './locales/messages.js'
 export function Invitation({ login, registration }: { login?: string; registration?: string }) {
   const intl = useIntl()
   return (
@@ -18,14 +19,16 @@ export function Invitation({ login, registration }: { login?: string; registrati
       <Text className={heading}>{intl.formatMessage(messages.response)}</Text>
       <Text>{intl.formatMessage(messages.registration)}</Text>
       <Box className={choices}>
-        {login && (
-          <Link className={action} href={login} variant='standalone'>
-            {intl.formatMessage(messages.loginButton)}
-          </Link>
-        )}
-        {registration && (
-          <Link href={registration}>{intl.formatMessage(messages.registrationButton)}</Link>
-        )}
+        <Condition value={login}>
+          {(href) => (
+            <Link className={action} href={href} variant='standalone'>
+              {intl.formatMessage(messages.loginButton)}
+            </Link>
+          )}
+        </Condition>
+        <Condition value={registration}>
+          {(href) => <Link href={href}>{intl.formatMessage(messages.registrationButton)}</Link>}
+        </Condition>
       </Box>
     </Section>
   )

@@ -1,81 +1,94 @@
-import type { ComponentProps } from 'react'
-import type { IntlShape }      from 'react-intl'
+import type { ActiveChat } from './model/interfaces.js'
+import type { useChat }    from './hook/hook.js'
 
-import React                   from 'react'
+import { useIntl }         from 'react-intl'
+import React               from 'react'
 
-import { ChatButton }          from '@ui/chat'
-import { Chat as UIChat }      from '@ui/chat'
-import { SlideDrawer }         from '@ui/drawer'
+import { Button }          from '@serenity/ui/button'
+import { Dialog }          from '@serenity/ui/dialog'
+import { Box }             from '@serenity/ui/layout'
+import { Text }            from '@serenity/ui/text'
+import { Condition }       from '@ui/condition'
+import { displayName }     from '@collaboration/client/specialist/name'
+import { quiet }           from '@serenity/ui/button'
 
-import defaultMessages         from './locales/messages.js'
+import { Thread }          from './thread.js'
+import { launcher }        from './styles.css.js'
+import { sheet }           from './styles.css.js'
+import { bar }             from './styles.css.js'
+import { contacts }        from './styles.css.js'
+import messages            from './locales/messages.js'
 
-export const Chat = ({
-  intl,
-  visible,
-  messages,
-  loading,
-  discussions,
-  activeChat,
-  unread,
-  owner,
-  onSave,
-  onChangeMessage,
-  onOpen,
-  onClose,
-  onOpenChat,
-}: Pick<
-  ComponentProps<typeof UIChat>,
-  | 'activeChat'
-  | 'discussions'
-  | 'messages'
-  | 'onClose'
-  | 'onOpenChat'
-  | 'owner'
-> & {
-  intl: IntlShape
-  visible: boolean
-  loading: boolean
-  unread: boolean
-  onSave: (recipient: string) => void
-  onChangeMessage: (value: string, recipient: string) => void
-  onOpen: () => void
-}) => (
-  <>
-    <SlideDrawer
-      visible={!visible}
-      top='auto'
-      left='auto'
-      right={24}
-      bottom={24}
-      overflowY='visible'
-      direction='bottom'
-      lockScroll={false}
-      bg='transparent'
-    >
-      <ChatButton unread={unread} onClick={onOpen} />
-    </SlideDrawer>
-    <SlideDrawer
-      visible={visible}
-      top={[0, 'auto']}
-      left={[0, 'auto']}
-      right={[0, 24]}
-      bottom={[0, 24]}
-      direction='bottom'
-      lockScroll={false}
-    >
-      <UIChat
-        messages={messages}
-        discussions={discussions}
-        inputPlaceholder={intl.formatMessage(defaultMessages.inputPlaceholder)}
-        title={intl.formatMessage(defaultMessages.title)}
-        owner={owner}
-        disable={loading}
-        activeChat={activeChat}
-        onClose={onClose}
-        onSend={onSave}
-        onChange={onChangeMessage}
-        onOpenChat={onOpenChat}
-      />
-    </SlideDrawer>
-  </>
-)
+type Props = Omit<ReturnType<typeof useChat>, 'onAddChat'> & {
+  active?: ActiveChat
+  owner: string
+  onOpen: (chat?: ActiveChat) => void
+  onClose: () => void
+}
+export function Chat({ active, owner, onOpen, onClose, discussions, ...data }: Props) {
+  const intl = useIntl()
+  const title = intl.formatMessage(messages.title)
+  const unread = discussions.some((item) => item.messages.some((message) => !message.read))
+  if (!active)
+    return (
+      <Button
+        type='button'
+        className={launcher}
+        onClick={() => {
+          onOpen()
+        }}
+      >
+        {intl.formatMessage(unread ? messages.unread : messages.title)}
+      </Button>
+    )
+  const current = discussions.find((item) => item.recipient.id === active.id)
+  return (
+    <Dialog label={active.name || title} onClose={onClose}>
+      <Box flexDirection='column' className={sheet}>
+        <Box className={bar}>
+          <Condition match={Boolean(active.id)}>
+            <Button
+              type='button'
+              appearance={quiet}
+              onClick={() => {
+                onOpen()
+              }}
+            >
+              {title}
+            </Button>
+          </Condition>
+          <Text>{active.name || title}</Text>
+          <Button type='button' appearance={quiet} onClick={onClose}>
+            {intl.formatMessage(messages.close)}
+          </Button>
+        </Box>
+        <Condition match={!active.id}>
+          <Box className={contacts} flexDirection='column'>
+            {discussions.map(({ id, recipient, messages: history }) => {
+              const name =
+                displayName({
+                  profile: recipient.profile,
+                  interaction: recipient.member?.interaction,
+                }) || intl.formatMessage(messages.participant)
+              return (
+                <Button
+                  key={id}
+                  type='button'
+                  selected={!history.some((m) => !m.read)}
+                  onClick={() => {
+                    onOpen({ id: recipient.id, name, photo: recipient.profile.photo?.url })
+                  }}
+                >
+                  {name}
+                </Button>
+              )
+            })}
+          </Box>
+        </Condition>
+        <Condition value={current}>
+          {(item) => <Thread key={item.id} item={item} owner={owner} {...data} />}
+        </Condition>
+      </Box>
+    </Dialog>
+  )
+}

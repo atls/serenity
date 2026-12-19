@@ -11,7 +11,6 @@ import { MemoryRouterProvider }            from 'next-router-mock/MemoryRouterPr
 import { IntlProvider }                    from 'react-intl'
 import React                               from 'react'
 
-import { ThemeProvider }                   from '@ui/theme'
 import { SearchProjectsDocument as query } from '@serenity/api/serenity/public'
 
 const { Results } = await import('../../fragment.js')
@@ -37,6 +36,7 @@ it('renders a project from the category search and keeps the query visible', asy
             row,
             ...Array.from({ length: 5 }, (_, i) => ({
               ...row,
+              owner: i === 0 ? { profile: null } : row.owner,
               id: String(i),
               name: `Order ${i + 2}`,
             })),
@@ -49,14 +49,12 @@ it('renders a project from the category search and keeps the query visible', asy
     <MemoryRouterProvider url='/projects?q=floor&catId=repairs'>
       <MockedProvider mocks={[{ request, result }]}>
         <IntlProvider locale='ru' defaultLocale='ru'>
-          <ThemeProvider>
-            <Results
-              query='floor'
-              activeCategory='repairs'
-              onSearch={t.mock.fn()}
-              onReset={t.mock.fn()}
-            />
-          </ThemeProvider>
+          <Results
+            query='floor'
+            activeCategory='repairs'
+            onSearch={t.mock.fn()}
+            onReset={t.mock.fn()}
+          />
         </IntlProvider>
       </MockedProvider>
     </MemoryRouterProvider>
@@ -68,7 +66,7 @@ it('renders a project from the category search and keeps the query visible', asy
   assert.equal(view.getByRole('link', { name: 'Order 6' }).getAttribute('href'), '/projects/4')
   assert.equal(view.queryByRole('button', { name: '2' }), null)
   assert.equal(view.queryByText('6'), null)
-  assert.equal(view.getAllByText('Test Customer').length, 6)
+  assert.equal(view.getAllByText('Test Customer').length, 5)
 })
 
 it('distinguishes a failed search from no results and retries the same filters', async (t) => {
@@ -81,14 +79,12 @@ it('distinguishes a failed search from no results and retries the same filters',
     <MemoryRouterProvider url='/projects?q=floor&catId=repairs'>
       <MockedProvider mocks={mocks}>
         <IntlProvider locale='ru' defaultLocale='ru'>
-          <ThemeProvider>
-            <Results
-              query='floor'
-              activeCategory='repairs'
-              onSearch={t.mock.fn()}
-              onReset={t.mock.fn()}
-            />
-          </ThemeProvider>
+          <Results
+            query='floor'
+            activeCategory='repairs'
+            onSearch={t.mock.fn()}
+            onReset={t.mock.fn()}
+          />
         </IntlProvider>
       </MockedProvider>
     </MemoryRouterProvider>

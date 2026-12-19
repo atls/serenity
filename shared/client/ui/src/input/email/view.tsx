@@ -6,6 +6,7 @@ import React              from 'react'
 
 import { Grid }           from '@serenity/ui/layout'
 import { Text }           from '@serenity/ui/text'
+import { Condition }      from '@ui/condition'
 
 import { Input }          from '../view.js'
 import { embedded }       from '../appearance.js'
@@ -69,11 +70,11 @@ export function EmailInput({
         {submission}
         {fields.map((part) => (
           <React.Fragment key={part}>
-            {part === 'domain' && (
+            <Condition match={part === 'domain'}>
               <Text aria-hidden className={divider}>
                 @
               </Text>
-            )}
+            </Condition>
             <Input
               ref={part === 'domain' ? domain : ref}
               id={part === 'domain' ? undefined : id}

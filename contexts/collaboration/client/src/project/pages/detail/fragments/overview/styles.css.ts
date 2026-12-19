@@ -19,8 +19,6 @@ export const subtitle = style({
   color: color.text.primary,
   ...typography.heading.md,
 })
-export const pictures = style({ display: 'flex', overflowX: 'auto', gap: spacing.g12 })
-export const image = style({ width: 200, height: 144, objectFit: 'cover', flexShrink: 0 })
 
 export const facts = style({
   gridTemplateColumns: 'minmax(110px,26%) 1fr',

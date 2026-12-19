@@ -4,7 +4,7 @@ import { radii }      from '@serenity/theme/tokens'
 import { spacing }    from '@serenity/theme/tokens'
 import { color }      from '@serenity/theme/tokens'
 import { typography } from '@serenity/theme/tokens'
-const small = '(max-width: 1000px)'
+import { media }      from '@serenity/theme/tokens'
 export const header = style({
   width: '100%',
   height: 56,
@@ -18,20 +18,20 @@ export const header = style({
   background: color.surface.navigation,
   color: color.text['on-nav'],
   ...typography.label.md,
-  '@media': { [small]: { paddingInline: spacing.g16, gap: spacing.g16 } },
+  '@media': { [media.navigation]: { paddingInline: spacing.g16, gap: spacing.g16 } },
 })
 export const group = style({
   display: 'flex',
   gap: spacing.g32,
   alignItems: 'center',
-  '@media': { [small]: { display: 'none' } },
+  '@media': { [media.navigation]: { display: 'none' } },
 })
 export const right = style({
   marginLeft: 'auto',
   display: 'flex',
   gap: spacing.g24,
   alignItems: 'center',
-  '@media': { [small]: { gap: spacing.g16 } },
+  '@media': { [media.navigation]: { gap: spacing.g16 } },
 })
 export const plain = style({
   selectors: { 'a&': { color: color.text['on-nav'] } },
@@ -60,7 +60,10 @@ export const catalog = style({
   color: color.text.primary,
   ...typography.label.md,
 })
-export const mobile = style({ display: 'none', '@media': { [small]: { display: 'flex' } } })
+export const mobile = style({
+  display: 'none',
+  '@media': { [media.navigation]: { display: 'flex' } },
+})
 
 export const account = style({
   minHeight: 40,
@@ -83,5 +86,5 @@ export const tray = style({
   alignItems: 'flex-start',
   maxHeight: 'calc(100dvh - 60px)',
   overflowY: 'auto',
-  '@media': { [small]: { left: 16 } },
+  '@media': { [media.navigation]: { left: 16 } },
 })

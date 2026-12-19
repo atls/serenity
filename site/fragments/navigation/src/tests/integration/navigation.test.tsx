@@ -16,8 +16,6 @@ import { MemoryRouterProvider } from 'next-router-mock/MemoryRouterProvider/next
 import { IntlProvider }         from 'react-intl'
 import React                    from 'react'
 
-import { ThemeProvider }        from '@ui/theme'
-
 const { default: Navigation } = await import('../../index.js')
 
 const SessionProvider = UserContext.Provider as React.Provider<string | null>
@@ -61,9 +59,7 @@ it('keeps the catalog public and hides the cached profile after logout', async (
     <ApolloProvider client={client}>
       <SessionProvider value={user}>
         <IntlProvider locale='ru' defaultLocale='ru' messages={{ 'navigation.login': 'Вход' }}>
-          <ThemeProvider>
-            <Navigation {...props} projectsUrl={projectsUrl} chat='Чат' />
-          </ThemeProvider>
+          <Navigation {...props} projectsUrl={projectsUrl} />
         </IntlProvider>
       </SessionProvider>
     </ApolloProvider>
@@ -76,12 +72,10 @@ it('keeps the catalog public and hides the cached profile after logout', async (
   assert.equal(view.getByRole('link', { name: 'Заказы' }).getAttribute('href'), '/projects')
   assert.ok(view.getByRole('button', { name: 'Каталог услуг' }))
   assert.equal(view.getByRole('link', { name: 'Вход' }).getAttribute('href'), props.loginUrl)
-  assert.equal(view.queryByText('Чат'), null)
   assert.deepEqual(requests, [])
 
   view.rerender(menu('member'))
   assert.ok(await view.findByText('Алиса'))
-  assert.ok(view.getByText('Чат'))
   const account = view.getByRole('button', { name: 'Алиса' })
   fireEvent.click(account)
   const logout = view.getByRole('button', { name: 'Выйти' })
@@ -99,6 +93,5 @@ it('keeps the catalog public and hides the cached profile after logout', async (
   view.rerender(menu(null))
   assert.ok(view.getByText('Вход'))
   assert.equal(view.queryByText('Алиса'), null)
-  assert.equal(view.queryByText('Чат'), null)
   assert.deepEqual(requests, ['Me'])
 })

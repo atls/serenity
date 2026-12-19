@@ -4,9 +4,11 @@ import type { ReplyAuthor } from './model/reply.js'
 
 import React                from 'react'
 
-import { Option }           from '@ui/select'
-import { Select }           from '@ui/select'
+import { Button }           from '@serenity/ui/button'
+import { Box }              from '@serenity/ui/layout'
+import { Text }             from '@serenity/ui/text'
 
+import { choices }          from './styles.css.js'
 import messages             from './locales/messages.js'
 const options = [
   { value: 'new', label: messages.newRequest, hidden: true },
@@ -22,31 +24,26 @@ export function Status({
   status = '',
   onChangeStatus,
 }: Pick<ViewProps, 'intl' | 'onChangeStatus' | 'status'> & { reply: Reply; author: ReplyAuthor }) {
+  const current = options.find((option) => option.value === reply.status)
+  if (status !== 'published' && status !== 'draft')
+    return current ? <Text>{intl.formatMessage(current.label)}</Text> : null
   return (
-    <Select
-      rounded
-      value={reply.status}
-      optionLabelProp='label'
-      disabled={['selected', 'performed', 'completed'].includes(status)}
-      onChange={(value) => {
-        if (typeof value === 'string')
-          onChangeStatus?.(value, status, {
-            photo: author.photo,
-            personalInformation: author.personalInformation,
-            id: reply.id,
-          })
-      }}
-    >
-      {options.map(({ value, label, action, hidden }) => (
-        <Option
-          key={value}
-          className={hidden ? 'hidden' : undefined}
-          value={value}
-          label={intl.formatMessage(label)}
-        >
-          {intl.formatMessage(action ?? label)}
-        </Option>
-      ))}
-    </Select>
+    <Box className={choices}>
+      {options
+        .filter((option) => !option.hidden)
+        .map((option) => (
+          <Button
+            key={option.value}
+            type='button'
+            selected={reply.status !== option.value}
+            disabled={reply.status === option.value}
+            onClick={() => onChangeStatus?.(option.value, status, { ...author, id: reply.id })}
+          >
+            {intl.formatMessage(
+              reply.status === option.value ? option.label : (option.action ?? option.label)
+            )}
+          </Button>
+        ))}
+    </Box>
   )
 }

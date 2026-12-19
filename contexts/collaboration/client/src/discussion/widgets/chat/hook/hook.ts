@@ -1,4 +1,4 @@
-import type { ActiveChat }              from '@ui/chat'
+import type { ActiveChat }              from '../model/interfaces.js'
 
 import { useMutation }                  from '@apollo/client/react'
 import { useQuery }                     from '@apollo/client/react'

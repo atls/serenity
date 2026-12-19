@@ -1,11 +1,10 @@
-import { style }       from '@vanilla-extract/css'
-import { globalStyle } from '@vanilla-extract/css'
+import { style }      from '@vanilla-extract/css'
 
-import { color }       from '@serenity/theme/tokens'
-import { radii }       from '@serenity/theme/tokens'
-import { spacing }     from '@serenity/theme/tokens'
-import { typography }  from '@serenity/theme/tokens'
-import { media }       from '@serenity/theme/tokens'
+import { color }      from '@serenity/theme/tokens'
+import { radii }      from '@serenity/theme/tokens'
+import { spacing }    from '@serenity/theme/tokens'
+import { typography } from '@serenity/theme/tokens'
+import { media }      from '@serenity/theme/tokens'
 
 export const strip = style({
   width: '100%',
@@ -28,18 +27,6 @@ export const tile = style({
   selectors: { 'button&:focus-visible': { outlineOffset: -3 } },
   '@media': { [media.mobile]: { flexBasis: '72%', height: 122 } },
 })
-export const overlay = style({
-  position: 'fixed',
-  inset: 0,
-  zIndex: 1100,
-  background: `color-mix(in srgb, ${color.surface.mask} 86%, transparent)`,
-  alignItems: 'center',
-  justifyContent: 'center',
-  gap: spacing.g8,
-  padding: spacing.g12,
-  touchAction: 'pan-y pinch-zoom',
-})
-globalStyle(`body:has(.${overlay})`, { overflow: 'hidden' })
 export const photo = style({
   width: 'min(100%, 1120px)',
   height: 'calc(100dvh - 144px)',

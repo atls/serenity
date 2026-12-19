@@ -1,23 +1,19 @@
 import 'global-jsdom/register'
 import '@serenity/ui/tests/hyperion'
-import assert            from 'node:assert/strict'
-import { it }            from 'node:test'
+import assert           from 'node:assert/strict'
+import { it }           from 'node:test'
 
-import { render }        from '@testing-library/react'
-import { fireEvent }     from '@testing-library/react'
-import { IntlProvider }  from 'react-intl'
-import React             from 'react'
-
-import { ThemeProvider } from '@ui/theme'
+import { render }       from '@testing-library/react'
+import { fireEvent }    from '@testing-library/react'
+import { IntlProvider } from 'react-intl'
+import React            from 'react'
 
 const { Summary } = await import('../../fragments/summary/fragment.js')
 const { Portfolio } = await import('../../fragments/portfolio/fragment.js')
 it('renders the Specialists detail', (t) => {
   const view = render(
     <IntlProvider locale='ru' defaultLocale='ru' messages={{}}>
-      <ThemeProvider>
-        <Summary />
-      </ThemeProvider>
+      <Summary />
     </IntlProvider>
   )
   t.after(view.unmount)
@@ -28,19 +24,17 @@ it('renders the Specialists detail', (t) => {
 it('tracks and reverses a gallery swipe relative to where the gesture began', (t) => {
   const view = render(
     <IntlProvider locale='ru' defaultLocale='ru' messages={{}}>
-      <ThemeProvider>
-        <Portfolio
-          works={[
-            {
-              name: 'Gallery',
-              images: [
-                { id: 'one', url: '/gallery-one.png' },
-                { id: 'two', url: '/gallery-two.png' },
-              ],
-            },
-          ]}
-        />
-      </ThemeProvider>
+      <Portfolio
+        works={[
+          {
+            name: 'Gallery',
+            images: [
+              { id: 'one', url: '/gallery-one.png' },
+              { id: 'two', url: '/gallery-two.png' },
+            ],
+          },
+        ]}
+      />
     </IntlProvider>
   )
   t.after(view.unmount)

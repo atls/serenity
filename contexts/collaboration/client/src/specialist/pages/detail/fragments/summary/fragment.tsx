@@ -8,6 +8,7 @@ import { Section }         from '@serenity/ui/layout'
 import { Portrait }        from '@serenity/ui/portrait'
 import { Text }            from '@serenity/ui/text'
 import { Title }           from '@serenity/ui/text'
+import { Condition }       from '@ui/condition'
 import { spacing }         from '@serenity/theme/tokens'
 import { title }           from '@serenity/ui/layout'
 import { heading }         from '@serenity/ui/layout'
@@ -47,13 +48,19 @@ export function Summary({ item, loginUrl }: { item?: Specialist; loginUrl?: stri
             <Text className={caption}>{intl.formatMessage(messages.completedProjects)}</Text>
             <Text className={heading}>{item?.completedProjects}</Text>
           </Box>
-          {item?.interaction?.numberOfEmployees && (
-            <Box flexDirection='column'>
-              <Text className={caption}>{intl.formatMessage(messages.employees)}</Text>
-              <Text className={heading}>{item.interaction.numberOfEmployees}</Text>
-            </Box>
-          )}
-          {item && loginUrl && <Contact id={item.id} name={name} photo={avatar} href={loginUrl} />}
+          <Condition value={item?.interaction?.numberOfEmployees}>
+            {(count) => (
+              <Box flexDirection='column'>
+                <Text className={caption}>{intl.formatMessage(messages.employees)}</Text>
+                <Text className={heading}>{count}</Text>
+              </Box>
+            )}
+          </Condition>
+          <Condition value={loginUrl ? item : null}>
+            {(specialist) => (
+              <Contact id={specialist.id} name={name} photo={avatar} href={loginUrl} />
+            )}
+          </Condition>
         </Box>
       </Section>
     </>

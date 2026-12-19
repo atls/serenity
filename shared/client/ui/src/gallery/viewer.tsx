@@ -1,8 +1,8 @@
-import { createPortal }   from 'react-dom'
 import { useIntl }        from 'react-intl'
 import React              from 'react'
 
 import { Button }         from '@serenity/ui/button'
+import { Dialog }         from '@serenity/ui/dialog'
 import { Box }            from '@serenity/ui/layout'
 import { Text }           from '@serenity/ui/text'
 import { Condition }      from '@ui/condition'
@@ -12,7 +12,6 @@ import { CloseIcon }      from '@ui/icons'
 
 import { useViewer }      from './hook/hook.js'
 import { messages }       from './locales/messages.js'
-import { overlay }        from './styles.css.js'
 import { control }        from './styles.css.js'
 import { toolbar }        from './styles.css.js'
 import { caption }        from './styles.css.js'
@@ -29,18 +28,9 @@ interface Props {
 }
 export function Viewer({ name, url, index, total, onMove, onClose }: Props) {
   const intl = useIntl()
-  const events = useViewer(onMove, onClose)
-  return createPortal(
-    <Box
-      {...events}
-      role='dialog'
-      aria-modal='true'
-      aria-label={name}
-      className={overlay}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) onClose()
-      }}
-    >
+  const events = useViewer(onMove)
+  return (
+    <Dialog {...events} label={name} onClose={onClose}>
       <Button
         type='button'
         shape={close}
@@ -84,7 +74,6 @@ export function Viewer({ name, url, index, total, onMove, onClose }: Props) {
           </Button>
         </Condition>
       </Box>
-    </Box>,
-    document.body
+    </Dialog>
   )
 }

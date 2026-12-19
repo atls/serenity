@@ -1,26 +1,8 @@
-import type { TypedDocumentNode } from '@apollo/client'
+import { useQuery }           from '@apollo/client/react'
 
-import { useQuery }               from '@apollo/client/react'
-import { gql }                    from 'graphql-tag'
+import { CategoriesDocument } from '@serenity/api/serenity/public'
 
-interface Category {
-  id: string
-  name: string
-}
-
-export const query: TypedDocumentNode<{ categories?: { rows: Array<Category> } }> = gql`
-  query Categories {
-    categories {
-      rows {
-        id
-        name
-      }
-    }
-  }
-`
-
-export const useCategories = () => {
-  const { data } = useQuery(query)
-
-  return data?.categories?.rows ?? []
+export function useCategories() {
+  const { data } = useQuery(CategoriesDocument)
+  return data?.categories.rows ?? []
 }

@@ -9,7 +9,6 @@ import { fireEvent }                         from '@testing-library/react'
 import { render }                            from '@testing-library/react'
 import React                                 from 'react'
 
-import { ThemeProvider }                     from '@ui/theme'
 import { FilterCategoriesDocument as query } from '@serenity/api/serenity/public'
 const { CategoryFilter } = await import('../../index.js')
 
@@ -19,9 +18,7 @@ it('reports the selected category id after loading the group', async (t) => {
   const result = { data: { categoryGroups: { rows: [group] } } }
   const view = render(
     <MockedProvider mocks={[{ request: { query }, result }]}>
-      <ThemeProvider>
-        <CategoryFilter title='Categories' activeCategory='' selectCategory={selectCategory} />
-      </ThemeProvider>
+      <CategoryFilter title='Categories' activeCategory='' selectCategory={selectCategory} />
     </MockedProvider>
   )
   t.after(view.unmount)
@@ -31,13 +28,7 @@ it('reports the selected category id after loading the group', async (t) => {
   assert.deepEqual(selectCategory.mock.calls[0].arguments, ['repairs'])
   view.rerender(
     <MockedProvider mocks={[{ request: { query }, result }]}>
-      <ThemeProvider>
-        <CategoryFilter
-          title='Categories'
-          activeCategory='repairs'
-          selectCategory={selectCategory}
-        />
-      </ThemeProvider>
+      <CategoryFilter title='Categories' activeCategory='repairs' selectCategory={selectCategory} />
     </MockedProvider>
   )
   const selected = view.getByRole('button', { name: 'Repair' })

@@ -9,7 +9,6 @@ import { render }                             from '@testing-library/react'
 import { IntlProvider }                       from 'react-intl'
 import React                                  from 'react'
 
-import { ThemeProvider }                      from '@ui/theme'
 import { CatalogCategoriesDocument as query } from '@serenity/api/serenity/public'
 const { Catalog } = await import('../../index.js')
 
@@ -45,9 +44,7 @@ it('loads the catalog on demand and closes it on category selection', async (t) 
   const panel = (visible: boolean) => (
     <MockedProvider mocks={mocks}>
       <IntlProvider locale='ru' defaultLocale='ru'>
-        <ThemeProvider>
-          <Catalog visible={visible} close={close} />
-        </ThemeProvider>
+        <Catalog visible={visible} close={close} />
       </IntlProvider>
     </MockedProvider>
   )

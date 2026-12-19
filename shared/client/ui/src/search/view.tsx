@@ -9,6 +9,7 @@ import { useState }                          from 'react'
 import React                                 from 'react'
 
 import { Button }                            from '@serenity/ui/button'
+import { Condition }                         from '@ui/condition'
 import { ArrowForwardIcon }                  from '@ui/icons'
 
 import { quiet }                             from '../button/appearance.js'
@@ -101,19 +102,21 @@ export const Search = ({
     <SearchInput
       {...inputProps}
       trailingAddon={
-        onSelectValue && (
-          <Button
-            appearance={quiet}
-            type='button'
-            shape={submitButton}
-            aria-label={placeholder}
-            onClick={() => {
-              onSelectValue(value)
-            }}
-          >
-            <ArrowForwardIcon color='currentColor' width={24} height={24} />
-          </Button>
-        )
+        <Condition value={onSelectValue}>
+          {(submit) => (
+            <Button
+              appearance={quiet}
+              type='button'
+              shape={submitButton}
+              aria-label={placeholder}
+              onClick={() => {
+                submit(value)
+              }}
+            >
+              <ArrowForwardIcon color='currentColor' width={24} height={24} />
+            </Button>
+          )}
+        </Condition>
       }
     />
   )

@@ -45,84 +45,83 @@ export const Navigation = ({
   closeCatalog,
   menu,
 }: Props) => (
-  <>
-    <Header data-navigation='' className={header}>
-      <Brand name={menu.brand ?? 'Serenity'} href='/' compact logo={menu.logo} />
-      <Nav className={group}>
-        <Button
-          shape={catalog}
-          appearance={quiet}
-          aria-expanded={visibleCatalog}
-          onClick={visibleCatalog ? closeCatalog : openCatalog}
-        >
-          {intl.formatMessage(messages.catalog)}
-        </Button>
-        <Link className={plain} href='/specialists'>
-          {intl.formatMessage(messages.specialists)}
-        </Link>
-        <Link className={plain} href='/projects'>
-          {intl.formatMessage(messages.orders)}
-        </Link>
-      </Nav>
-      <Box className={right}>
-        <ThemeSwitch />
-        <WithUser>
-          <Box className={group}>
-            {profile.type === 'customer' && menu.projectsUrl && (
-              <Link className={plain} href={menu.projectsUrl}>
+  <Header data-navigation='' className={header}>
+    <Brand name={menu.brand ?? 'Serenity'} href='/' compact logo={menu.logo} />
+    <Nav className={group}>
+      <Button
+        shape={catalog}
+        appearance={quiet}
+        aria-expanded={visibleCatalog}
+        onClick={visibleCatalog ? closeCatalog : openCatalog}
+      >
+        {intl.formatMessage(messages.catalog)}
+      </Button>
+      <Link className={plain} href='/specialists'>
+        {intl.formatMessage(messages.specialists)}
+      </Link>
+      <Link className={plain} href='/projects'>
+        {intl.formatMessage(messages.orders)}
+      </Link>
+    </Nav>
+    <Box className={right}>
+      <ThemeSwitch />
+      <WithUser>
+        <Box className={group}>
+          <Condition value={profile.type === 'customer' ? menu.projectsUrl : null}>
+            {(href) => (
+              <Link className={plain} href={href}>
                 {intl.formatMessage(messages.myProjects)}
               </Link>
             )}
-            {profile.type === 'specialist' && menu.repliesUrl && (
-              <Link className={plain} href={menu.repliesUrl}>
+          </Condition>
+          <Condition value={profile.type === 'specialist' ? menu.repliesUrl : null}>
+            {(href) => (
+              <Link className={plain} href={href}>
                 {intl.formatMessage(messages.myReplies)}
               </Link>
             )}
-            <Button
-              type='button'
-              shape={account}
-              appearance={quiet}
-              aria-expanded={visibleMenu}
-              aria-label={profile.name || intl.formatMessage(messages.settings)}
-              onClick={visibleMenu ? closeMenu : openMenu}
-            >
-              <Portrait size={32} name={profile.name ?? ''} url={profile.photo?.url} />
-              {profile.name}
-            </Button>
-          </Box>
-        </WithUser>
-        <WithoutUser>
-          <Link className={plain} href={menu.loginUrl}>
-            {intl.formatMessage(messages.login)}
-          </Link>
-          <Box className={group}>
-            <Link className={join} variant='standalone' href={menu.registrationUrl}>
-              {intl.formatMessage(messages.register)}
-            </Link>
-          </Box>
-        </WithoutUser>
-        <Box className={mobile}>
-          <MenuToggle
-            active={visibleMenu || visibleCatalog}
-            onOpen={openMenu}
-            onClose={visibleCatalog ? closeCatalog : closeMenu}
-          />
+          </Condition>
+          <Button
+            type='button'
+            shape={account}
+            appearance={quiet}
+            aria-expanded={visibleMenu}
+            aria-label={profile.name || intl.formatMessage(messages.settings)}
+            onClick={visibleMenu ? closeMenu : openMenu}
+          >
+            <Portrait size={32} name={profile.name ?? ''} url={profile.photo?.url} />
+            {profile.name}
+          </Button>
         </Box>
+      </WithUser>
+      <WithoutUser>
+        <Link className={plain} href={menu.loginUrl}>
+          {intl.formatMessage(messages.login)}
+        </Link>
+        <Box className={group}>
+          <Link className={join} variant='standalone' href={menu.registrationUrl}>
+            {intl.formatMessage(messages.register)}
+          </Link>
+        </Box>
+      </WithoutUser>
+      <Box className={mobile}>
+        <MenuToggle
+          active={visibleMenu || visibleCatalog}
+          onOpen={openMenu}
+          onClose={visibleCatalog ? closeCatalog : closeMenu}
+        />
       </Box>
+    </Box>
 
-      <Drawer
-        signedIn={profile.signedIn}
-        type={profile.type}
-        intl={intl}
-        visible={visibleMenu}
-        menu={menu}
-        onClose={closeMenu}
-        onOpenCatalog={openCatalog}
-      />
-      <Catalog visible={visibleCatalog} close={closeCatalog} />
-    </Header>
-    <Condition match={profile.type === 'customer' || profile.account?.type === 'pro'}>
-      {menu.chat}
-    </Condition>
-  </>
+    <Drawer
+      signedIn={profile.signedIn}
+      type={profile.type}
+      intl={intl}
+      visible={visibleMenu}
+      menu={menu}
+      onClose={closeMenu}
+      onOpenCatalog={openCatalog}
+    />
+    <Catalog visible={visibleCatalog} close={closeCatalog} />
+  </Header>
 )

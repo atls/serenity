@@ -3,6 +3,7 @@ import type { IntlShape }           from 'react-intl'
 
 import type { useReplies }          from '../hook/hook.js'
 export type ViewProps = Partial<ReturnType<typeof useReplies>> & {
+  isOwner?: boolean
   ownerName?: { firstName?: string; lastName?: string }
   status?: string
   profile?: Partial<NonNullable<NonNullable<ProjectRepliesQuery['me']>['profile']>>

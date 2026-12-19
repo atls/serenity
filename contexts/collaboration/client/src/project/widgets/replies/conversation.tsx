@@ -10,6 +10,7 @@ import { Section }           from '@serenity/ui/layout'
 import { Link }              from '@serenity/ui/link'
 import { Portrait }          from '@serenity/ui/portrait'
 import { Text }              from '@serenity/ui/text'
+import { Condition }         from '@ui/condition'
 import { StarIcon }          from '@ui/icons'
 import { caption }           from '@serenity/ui/layout'
 import { identity }          from '@serenity/ui/layout'
@@ -33,34 +34,34 @@ function Author({ member, author, first }: ReplyMessage & { first: boolean }) {
         ) : (
           <Text>{name}</Text>
         )}
-        {first && member && (
+        <Condition match={first && Boolean(member)}>
           <Text className={caption}>
-            {member.rating}
+            {member?.rating}
             <StarIcon width={16} height={16} />
-            {member.specialisation?.main?.map((item) => item.name).join(', ')}
+            {member?.specialisation?.main?.map((item) => item.name).join(', ')}
             {extra ? ` +${extra}` : null}
           </Text>
-        )}
+        </Condition>
       </Box>
     </Box>
   )
 }
 type Props = Pick<
   ViewProps,
+  | 'commentErrors'
   | 'comments'
-  | 'errors'
   | 'intl'
+  | 'isOwner'
   | 'onChangeComment'
   | 'onChangeStatus'
   | 'onSaveComment'
-  | 'profile'
   | 'status'
 > & { reply: Reply }
 export function Conversation({
   reply,
-  profile,
+  isOwner,
   intl,
-  errors,
+  commentErrors,
   comments,
   status,
   onChangeStatus,
@@ -72,7 +73,7 @@ export function Conversation({
       {reply.discussion.messages.map((message, index) => (
         <Box key={message.id} className={entry} flexDirection='column'>
           <Author {...message} first={index === 0} />
-          {profile?.type === 'owner' && index === 0 && (
+          <Condition match={Boolean(isOwner) && index === 0}>
             <Status
               reply={reply}
               author={message.author}
@@ -80,15 +81,15 @@ export function Conversation({
               intl={intl}
               onChangeStatus={onChangeStatus}
             />
-          )}
+          </Condition>
           <Text>{message.content}</Text>
         </Box>
       ))}
-      {errors?.message && (
+      <Condition match={Boolean(commentErrors?.[reply.id])}>
         <Text className={problem} role='alert'>
-          {errors.message}
+          {intl.formatMessage(messages.commentFailed)}
         </Text>
-      )}
+      </Condition>
       <Input
         value={comments?.[reply.id] ?? ''}
         placeholder={intl.formatMessage(messages.commentPlaceholder)}

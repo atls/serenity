@@ -12,14 +12,14 @@ import { useSearchParams } from 'next/navigation.js'
 import { useMemo }         from 'react'
 import dynamic             from 'next/dynamic.js'
 
+import { ChatProvider }    from '@collaboration/client/discussion/session'
 import { ProjectPage }     from '@collaboration/client/project/detail'
 import { SpecialistPage }  from '@collaboration/client/specialist/detail'
 import { SpecialistsPage } from '@collaboration/client/specialist/list'
 import { Footer }          from '@serenity/ui/footer'
 import { Box }             from '@serenity/ui/layout'
 import { Main }            from '@serenity/ui/layout'
-import { ChatProvider }    from '@ui/chat'
-import { ThemeProvider }   from '@ui/theme'
+import { Condition }       from '@ui/condition'
 import { createClient }    from '@serenity/api/serenity/public/client'
 import Navigation          from '@site/navigation-fragment'
 
@@ -61,23 +61,25 @@ export function Storefront({
   return (
     <ApolloProvider client={client}>
       <Session value={user}>
-        <ThemeProvider>
-          <ChatProvider>
-            <Box flexDirection='column' className={shell}>
-              <Navigation {...menu} brand={name} logo={logo} chat={<Chat />} />
+        <ChatProvider key={user} chat={<Chat />}>
+          <Box flexDirection='column' className={shell}>
+            <Navigation {...menu} brand={name} logo={logo} />
 
-              <Main className={content}>
-                {projectId && (
-                  <ProjectPage id={projectId} navigation={menu} hitsOrigin={links.hits} />
-                )}
-                {specialists && <SpecialistsPage loginUrl={menu.loginUrl} />}
-                {specialistId && <SpecialistPage id={specialistId} loginUrl={menu.loginUrl} />}
-                {children}
-              </Main>
-              <Footer links={footer} />
-            </Box>
-          </ChatProvider>
-        </ThemeProvider>
+            <Main className={content}>
+              <Condition value={projectId}>
+                {(id) => <ProjectPage id={id} navigation={menu} hitsOrigin={links.hits} />}
+              </Condition>
+              <Condition match={Boolean(specialists)}>
+                <SpecialistsPage loginUrl={menu.loginUrl} />
+              </Condition>
+              <Condition value={specialistId}>
+                {(id) => <SpecialistPage id={id} loginUrl={menu.loginUrl} />}
+              </Condition>
+              {children}
+            </Main>
+            <Footer links={footer} />
+          </Box>
+        </ChatProvider>
       </Session>
     </ApolloProvider>
   )

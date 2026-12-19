@@ -1,5 +1,6 @@
 import type { ChatDiscussionsQuery } from '@serenity/api/serenity/public'
-import type { Discussion }           from '@ui/chat'
+
+import type { Discussion }           from './interfaces.js'
 
 type Conversation = NonNullable<ChatDiscussionsQuery['me']>['discussions'][number]
 

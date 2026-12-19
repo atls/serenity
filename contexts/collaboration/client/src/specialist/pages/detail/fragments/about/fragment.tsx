@@ -6,6 +6,7 @@ import React               from 'react'
 import { Box }             from '@serenity/ui/layout'
 import { Link }            from '@serenity/ui/link'
 import { Text }            from '@serenity/ui/text'
+import { Condition }       from '@ui/condition'
 import { heading }         from '@serenity/ui/layout'
 
 import { about }           from '../../styles.css.js'
@@ -20,23 +21,23 @@ export function About({ item }: { item: Specialist }) {
   const related = item.specialisation?.additional
   return (
     <>
-      {item.description && (
+      <Condition match={Boolean(item.description)}>
         <Box className={about} flexDirection='column'>
           <Text className={heading}>{intl.formatMessage(messages.shortInfo)}</Text>
           <Text>{item.description}</Text>
         </Box>
-      )}
-      {phone && (
+      </Condition>
+      <Condition match={Boolean(phone)}>
         <Text>
           {intl.formatMessage(messages.phone)} {phone}
         </Text>
-      )}
-      {url && <Link href={url}>{person.website}</Link>}
-      {related && related.length > 0 && (
+      </Condition>
+      <Condition value={url}>{(href) => <Link href={href}>{person.website}</Link>}</Condition>
+      <Condition match={Boolean(related?.length)}>
         <Box flexDirection='column' className={about}>
           <Text className={heading}>{intl.formatMessage(messages.additional)}</Text>
           <Box className={more}>
-            {related.map((category) => (
+            {related?.map((category) => (
               <Link
                 key={category.id}
                 href={`/specialists?catId=${encodeURIComponent(category.id)}`}
@@ -46,7 +47,7 @@ export function About({ item }: { item: Specialist }) {
             ))}
           </Box>
         </Box>
-      )}
+      </Condition>
     </>
   )
 }

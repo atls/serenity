@@ -16,7 +16,6 @@ import { IntlProvider }   from 'react-intl'
 import React              from 'react'
 
 import { Navigation }     from '@serenity/ui/tests/navigation'
-import { ThemeProvider }  from '@ui/theme'
 
 const { SpecialistsPage } = await import('../../index.js')
 
@@ -46,9 +45,7 @@ it('keeps the specialisation and unrelated URL parameters when clearing the spec
     <Navigation url='/specialists?q=floor&catId=repairs&sort=new' routes={routes}>
       <ApolloProvider client={client}>
         <IntlProvider locale='ru' defaultLocale='ru'>
-          <ThemeProvider>
-            <SpecialistsPage />
-          </ThemeProvider>
+          <SpecialistsPage />
         </IntlProvider>
       </ApolloProvider>
     </Navigation>

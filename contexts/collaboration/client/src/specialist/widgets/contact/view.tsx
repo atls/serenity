@@ -1,16 +1,19 @@
-import { useUser }  from '@atls/react-user'
-import { useIntl }  from 'react-intl'
-import React        from 'react'
+import { useUser }     from '@atls/react-user'
+import { useContext }  from 'react'
+import { useIntl }     from 'react-intl'
+import React           from 'react'
 
-import { Button }   from '@serenity/ui/button'
-import { Link }     from '@serenity/ui/link'
-import { ChatIcon } from '@ui/icons'
-import { action }   from '@serenity/ui/layout'
-import { useChat }  from '@ui/chat'
+import { Button }      from '@serenity/ui/button'
+import { Link }        from '@serenity/ui/link'
+import { Text }        from '@serenity/ui/text'
+import { ChatIcon }    from '@ui/icons'
+import { action }      from '@serenity/ui/layout'
+import { caption }     from '@serenity/ui/layout'
 
-import { icon }     from './styles.css.js'
-import { trigger }  from './styles.css.js'
-import messages     from '../../locales/messages.js'
+import { ChatSession } from '../../../discussion/session.js'
+import { icon }        from './styles.css.js'
+import { trigger }     from './styles.css.js'
+import messages        from '../../locales/messages.js'
 export function Contact({
   id,
   name,
@@ -28,7 +31,7 @@ export function Contact({
 }) {
   const user: unknown = useUser()
   const intl = useIntl()
-  const { openChat } = useChat('chat')
+  const session = useContext(ChatSession)
   const label = compact
     ? intl.formatMessage(messages.write, { name })
     : intl.formatMessage(messages.contact)
@@ -45,13 +48,15 @@ export function Contact({
       </Link>
     )
   }
+  if (user === id) return null
+  if (!session) return <Text className={caption}>{intl.formatMessage(messages.unavailable)}</Text>
   return (
     <Button
       type='button'
       aria-label={label}
       shape={shape}
       onClick={() => {
-        openChat({ id, name, photo: photo ?? null })
+        session.open({ id, name, photo: photo ?? null })
       }}
     >
       {content}

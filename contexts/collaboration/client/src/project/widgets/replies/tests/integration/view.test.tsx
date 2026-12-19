@@ -1,25 +1,27 @@
 import 'global-jsdom/register'
 import '@serenity/ui/tests/hyperion'
 
-import type { ComponentProps } from 'react'
+import type { ComponentProps }     from 'react'
 
-import assert                  from 'node:assert/strict'
-import { it }                  from 'node:test'
+import assert                      from 'node:assert/strict'
+import { it }                      from 'node:test'
 
-import { ApolloClient }        from '@apollo/client'
-import { ApolloLink }          from '@apollo/client'
-import { InMemoryCache }       from '@apollo/client'
-import { Observable }          from '@apollo/client'
-import { ApolloProvider }      from '@apollo/client/react'
-import { MockedProvider }      from '@apollo/client/testing/react'
-import { UserContext }         from '@atls/react-user'
-import { fireEvent }           from '@testing-library/react'
-import { render }              from '@testing-library/react'
-import { IntlProvider }        from 'react-intl'
-import { useIntl }             from 'react-intl'
-import React                   from 'react'
+import { ApolloClient }            from '@apollo/client'
+import { ApolloLink }              from '@apollo/client'
+import { InMemoryCache }           from '@apollo/client'
+import { Observable }              from '@apollo/client'
+import { ApolloProvider }          from '@apollo/client/react'
+import { MockedProvider }          from '@apollo/client/testing/react'
+import { UserContext }             from '@atls/react-user'
+import { fireEvent }               from '@testing-library/react'
+import { render }                  from '@testing-library/react'
+import { IntlProvider }            from 'react-intl'
+import { useIntl }                 from 'react-intl'
+import React                       from 'react'
 
-import { ThemeProvider }       from '@ui/theme'
+import { AddProjectReplyDocument } from '@serenity/api/serenity/public'
+import { ProjectRepliesDocument }  from '@serenity/api/serenity/public'
+import { AddReplyMessageDocument } from '@serenity/api/serenity/public'
 
 const { ProjectReplies } = await import('../../index.js')
 const { ProjectReply } = await import('../../view.js')
@@ -57,9 +59,7 @@ it('requests replies for the open project only after sign-in', async (t) => {
     <ApolloProvider client={client}>
       <SessionProvider value={user}>
         <IntlProvider locale='ru' defaultLocale='ru'>
-          <ThemeProvider>
-            <ProjectReplies id='project-1' loginUrl={login} registrationUrl={register} />
-          </ThemeProvider>
+          <ProjectReplies id='project-1' loginUrl={login} registrationUrl={register} />
         </IntlProvider>
       </SessionProvider>
     </ApolloProvider>
@@ -87,9 +87,7 @@ it('renders the Project reply', (t) => {
   const view = render(
     <MockedProvider mocks={[]}>
       <IntlProvider locale='ru' defaultLocale='ru' messages={{}}>
-        <ThemeProvider>
-          <TestComponent />
-        </ThemeProvider>
+        <TestComponent />
       </IntlProvider>
     </MockedProvider>
   )
@@ -119,9 +117,7 @@ it('invokes reply actions without passing the DOM click event to the mutation', 
     return (
       <SessionProvider value='test-user'>
         <IntlProvider locale='ru' defaultLocale='ru'>
-          <ThemeProvider>
-            <Reply />
-          </ThemeProvider>
+          <Reply />
         </IntlProvider>
       </SessionProvider>
     )
@@ -138,4 +134,104 @@ it('invokes reply actions without passing the DOM click event to the mutation', 
     assert.equal(action.mock.callCount(), 1)
     assert.deepEqual(action.mock.calls[0].arguments, [])
   }
+})
+
+it('shows incoming replies to the project owner and confirms the actual specialist', async (t) => {
+  const incoming = ['one', 'two'].map((id) => ({
+    id,
+    status: 'new',
+    discussion: {
+      messages: [
+        {
+          id,
+          content: `Offer ${id}`,
+          author: { personalInformation: { firstName: 'Анна', lastName: 'Иванова' }, photo: null },
+        },
+      ],
+    },
+  }))
+  const failure = {
+    request: {
+      query: AddReplyMessageDocument,
+      variables: { input: { replyId: 'two', message: 'test' } },
+    },
+    result: {
+      data: { addReplyMessage: { result: null, errors: { message: 'invalid', replyId: null } } },
+    },
+  }
+  const view = render(
+    <MockedProvider mocks={[failure]}>
+      <SessionProvider value='customer'>
+        <IntlProvider locale='ru' defaultLocale='ru'>
+          <ProjectReplies
+            id='project'
+            status='published'
+            incoming={incoming}
+            loginUrl='/login'
+            registrationUrl='/registration'
+          />
+        </IntlProvider>
+      </SessionProvider>
+    </MockedProvider>
+  )
+  t.after(view.unmount)
+  assert.ok(await view.findByText('Offer one'))
+  assert.equal(view.queryByText('Откликнуться'), null)
+  const select = view.getAllByRole('button', { name: 'Принять' })[0]
+  select.focus()
+  fireEvent.click(select)
+  const dialog = view.getByRole('dialog', { name: 'Выбор исполнителя' })
+  assert.match(dialog.textContent, /Анна Иванова/)
+  fireEvent.keyDown(dialog, { key: 'Escape' })
+  assert.equal(document.activeElement, select)
+  const inputs = view.getAllByPlaceholderText('Написать сообщение')
+  fireEvent.change(inputs[1], { target: { value: 'test' } })
+  fireEvent.keyDown(inputs[1], { key: 'Enter' })
+  const alert = await view.findByRole('alert')
+  assert.match(alert.textContent, /Не удалось отправить сообщение/)
+  assert.ok(alert.parentElement?.textContent.includes('Offer two'))
+  assert.ok(view.getByDisplayValue('test'))
+})
+it('keeps the first reply draft and shows a failed submission only to its author', async (t) => {
+  const mocks = [
+    {
+      request: { query: ProjectRepliesDocument, variables: { projectId: 'project' } },
+      result: {
+        data: { me: { id: 'bob', profile: { type: 'specialist', photo: null }, replies: [] } },
+      },
+    },
+    {
+      request: {
+        query: AddProjectReplyDocument,
+        variables: { input: { projectId: 'project', message: 'draft' } },
+      },
+      result: {
+        data: {
+          addProjectReply: { errors: { message: 'invalid', projectId: null }, result: null },
+        },
+      },
+    },
+  ]
+  const view = render(
+    <MockedProvider mocks={mocks}>
+      <SessionProvider value='bob'>
+        <IntlProvider locale='ru' defaultLocale='ru'>
+          <ProjectReplies
+            id='project'
+            status='published'
+            loginUrl='/login'
+            registrationUrl='/registration'
+          />
+        </IntlProvider>
+      </SessionProvider>
+    </MockedProvider>
+  )
+  t.after(view.unmount)
+  const draft = await view.findByPlaceholderText('Введите ваше сообщение')
+  fireEvent.change(draft, { target: { value: 'draft' } })
+  fireEvent.click(view.getByRole('button', { name: 'Откликнуться' }))
+  assert.match((await view.findByRole('alert')).textContent, /Не удалось отправить отклик/)
+  assert.ok(view.getByDisplayValue('draft'))
+  fireEvent.change(draft, { target: { value: 'fixed' } })
+  assert.equal(view.queryByRole('alert'), null)
 })

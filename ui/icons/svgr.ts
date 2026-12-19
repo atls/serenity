@@ -26,19 +26,13 @@ const defaultColors: Readonly<Record<string, string>> = {
   ForwardArrowLeftIcon: '#FFFFFF',
 }
 
-const templateFor = (themed: boolean): NonNullable<Config['template']> =>
+const templateFor = (colored: boolean): NonNullable<Config['template']> =>
   ({ componentName, jsx }, { tpl }) =>
-    themed
+    colored
       ? tpl`
     import React from 'react'
-    import { useTheme } from '@emotion/react'
     import type { IconProps } from '../icons.interfaces.js'
-
-    export const ${componentName} = (props: IconProps) => {
-      const { color } = props
-      const theme: { colors?: Readonly<Record<string, string>> } = useTheme()
-      return ${jsx}
-    }
+    export const ${componentName} = ({color,...props}: IconProps) => ${jsx}
   `
       : tpl`
     import React from 'react'
@@ -61,9 +55,7 @@ const generateIcon = async (file: string): Promise<string> => {
       template: templateFor(Boolean(color)),
       icon: true,
       typescript: true,
-      replaceAttrValues: color
-        ? { [color]: `{(color && theme.colors?.[color]) || color || '${color}'}` }
-        : {},
+      replaceAttrValues: color ? { [color]: `{color || '${color}'}` } : {},
     },
     { componentName: name }
   )

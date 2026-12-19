@@ -11,7 +11,6 @@ import { MemoryRouterProvider }               from 'next-router-mock/MemoryRoute
 import { IntlProvider }                       from 'react-intl'
 import React                                  from 'react'
 
-import { ThemeProvider }                      from '@ui/theme'
 import { SearchSpecialistsDocument as query } from '@serenity/api/serenity/public'
 
 const { Results } = await import('../../fragment.js')
@@ -35,15 +34,13 @@ it('renders a specialist from the specialisation search and keeps the query visi
     <MemoryRouterProvider url='/specialists?q=floor&catId=repairs'>
       <MockedProvider mocks={[{ request, result }]}>
         <IntlProvider locale='ru' defaultLocale='ru'>
-          <ThemeProvider>
-            <Results
-              query='floor'
-              activeCategory='repairs'
-              loginUrl='https://accounts.example.test/login?return_to=https%3A%2F%2Fsite.example.test%2F'
-              onSearch={t.mock.fn()}
-              onReset={t.mock.fn()}
-            />
-          </ThemeProvider>
+          <Results
+            query='floor'
+            activeCategory='repairs'
+            loginUrl='https://accounts.example.test/login?return_to=https%3A%2F%2Fsite.example.test%2F'
+            onSearch={t.mock.fn()}
+            onReset={t.mock.fn()}
+          />
         </IntlProvider>
       </MockedProvider>
     </MemoryRouterProvider>

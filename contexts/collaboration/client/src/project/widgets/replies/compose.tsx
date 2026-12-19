@@ -6,6 +6,7 @@ import { Button }         from '@serenity/ui/button'
 import { Textarea }       from '@serenity/ui/input'
 import { Box }            from '@serenity/ui/layout'
 import { Text }           from '@serenity/ui/text'
+import { Condition }      from '@ui/condition'
 
 import { choices }        from './styles.css.js'
 import { problem }        from './styles.css.js'
@@ -15,26 +16,27 @@ export function Compose({
   intl,
   message,
   loading,
-  errors,
+  replyFailed,
   onChangeMessage,
   onSaveMessage,
 }: Pick<
   ViewProps,
-  | 'errors'
   | 'intl'
   | 'loading'
   | 'message'
   | 'onChangeMessage'
   | 'onSaveMessage'
+  | 'replyFailed'
 >) {
   return (
     <Box className={choices} flexDirection='column'>
-      {errors?.message && (
+      <Condition match={Boolean(replyFailed)}>
         <Text className={problem} role='alert'>
-          {errors.message}
+          {intl.formatMessage(messages.replyFailed)}
         </Text>
-      )}
+      </Condition>
       <Textarea
+        disabled={loading}
         rows={6}
         value={message ?? ''}
         placeholder={intl.formatMessage(messages.messagePlaceholder)}

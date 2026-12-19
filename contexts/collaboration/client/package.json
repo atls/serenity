@@ -10,29 +10,17 @@
     "./project/replies": "./src/project/widgets/replies/index.ts",
     "./specialist/name": "./src/specialist/name.ts",
     "./project/detail": "./src/project/pages/detail/index.ts",
-    "./specialist/detail": "./src/specialist/pages/detail/index.ts"
+    "./specialist/detail": "./src/specialist/pages/detail/index.ts",
+    "./discussion/session": "./src/discussion/session.tsx"
   },
   "dependencies": {
     "@atls/react-user": "0.1.43",
     "@catalog/client": "workspace:*",
-    "@fragments/choose-specialist-modal": "workspace:*",
-    "@fragments/reviews": "workspace:*",
     "@serenity/api": "workspace:*",
     "@serenity/theme": "workspace:*",
     "@serenity/ui": "workspace:*",
-    "@ui/avatar": "workspace:*",
-    "@ui/button": "workspace:*",
-    "@ui/carousel": "workspace:*",
-    "@ui/chat": "workspace:*",
     "@ui/condition": "workspace:*",
-    "@ui/divider": "workspace:*",
-    "@ui/drawer": "workspace:*",
     "@ui/icons": "workspace:*",
-    "@ui/image": "workspace:*",
-    "@ui/input": "workspace:*",
-    "@ui/layout": "workspace:*",
-    "@ui/select": "workspace:*",
-    "@ui/text": "workspace:*",
     "@vanilla-extract/css": "1.21.3",
     "graphql": "16.14.2",
     "next": "16.5.1",
@@ -41,14 +29,10 @@
   },
   "devDependencies": {
     "@apollo/client": "4.3.9",
-    "@emotion/css": "11.1.3",
-    "@emotion/react": "11.14.0",
-    "@emotion/styled": "11.14.1",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "@ui/theme": "workspace:*",
     "global-jsdom": "31.0.0",
     "jsdom": "31.0.1",
     "next-router-mock": "1.0.5",
@@ -57,9 +41,6 @@
   },
   "peerDependencies": {
     "@apollo/client": "*",
-    "@emotion/css": "*",
-    "@emotion/react": "*",
-    "@emotion/styled": "*",
     "react-intl": "*"
   }
 }

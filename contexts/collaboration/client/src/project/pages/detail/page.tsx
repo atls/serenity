@@ -26,7 +26,8 @@ export function ProjectPage({
         key={id}
         status={project.status}
         id={id}
-        ownerName={project.owner.profile.personalInformation}
+        incoming={project.isOwner ? project.replies : undefined}
+        ownerName={project.owner.profile?.personalInformation}
         registrationUrl={navigation.registrationUrl}
         loginUrl={navigation.loginUrl}
       />

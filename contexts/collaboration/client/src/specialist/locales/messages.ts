@@ -15,6 +15,10 @@ export default {
     id: 'specialist.results.write',
     defaultMessage: 'Написать: {name}',
   }),
+  unavailable: {
+    id: 'specialist.results.unavailable',
+    defaultMessage: 'Переписка недоступна для текущего профиля',
+  },
   contact: {
     id: `${scope}.contact`,
     defaultMessage: 'Связаться',

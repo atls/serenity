@@ -1,15 +1,16 @@
-import { useState } from 'react'
-import { useIntl }  from 'react-intl'
-import React        from 'react'
+import { useState }  from 'react'
+import { useIntl }   from 'react-intl'
+import React         from 'react'
 
-import { Button }   from '@serenity/ui/button'
-import { Box }      from '@serenity/ui/layout'
-import { quiet }    from '@serenity/ui/button'
+import { Button }    from '@serenity/ui/button'
+import { Box }       from '@serenity/ui/layout'
+import { Condition } from '@ui/condition'
+import { quiet }     from '@serenity/ui/button'
 
-import { Viewer }   from './viewer.js'
-import { messages } from './locales/messages.js'
-import { strip }    from './styles.css.js'
-import { tile }     from './styles.css.js'
+import { Viewer }    from './viewer.js'
+import { messages }  from './locales/messages.js'
+import { strip }     from './styles.css.js'
+import { tile }      from './styles.css.js'
 
 interface Photo {
   id: string
@@ -41,20 +42,22 @@ export function Gallery({ photos }: { photos: ReadonlyArray<Photo> }) {
           />
         ))}
       </Box>
-      {current && (
-        <Viewer
-          name={label(current, index)}
-          url={current.url}
-          index={index}
-          total={photos.length}
-          onClose={() => {
-            setSelected(undefined)
-          }}
-          onMove={(step) => {
-            setSelected(photos[(index + step + photos.length) % photos.length].id)
-          }}
-        />
-      )}
+      <Condition value={current}>
+        {(photo) => (
+          <Viewer
+            name={label(photo, index)}
+            url={photo.url}
+            index={index}
+            total={photos.length}
+            onClose={() => {
+              setSelected(undefined)
+            }}
+            onMove={(step) => {
+              setSelected(photos[(index + step + photos.length) % photos.length].id)
+            }}
+          />
+        )}
+      </Condition>
     </>
   )
 }

@@ -17,7 +17,7 @@ import { messages }               from '../locales/messages.js'
 import { recover }                from '../styles.css.js'
 import { notify }                 from '../styles.css.js'
 import { wrapper }                from '../styles.css.js'
-import { strength }               from './strength.js'
+import { useStrength }            from './hook/hook.js'
 
 export function Password({
   inputProps,
@@ -35,6 +35,7 @@ export function Password({
     hideLabel: intl.formatMessage(messages.hide),
     autoComplete: 'new-password',
   }
+  const level = useStrength(login ? '' : value)
   if (login)
     return (
       <Box className={wrapper}>
@@ -50,7 +51,6 @@ export function Password({
         </Link>
       </Box>
     )
-  const level = strength(value)
   return (
     <>
       <PasswordInput

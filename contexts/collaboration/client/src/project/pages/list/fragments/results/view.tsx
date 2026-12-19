@@ -31,7 +31,7 @@ function Order({ item }: { item: Project }) {
     <Section className={row} flexDirection='column'>
       <Condition match={Boolean(author)}>
         <Box className={customer}>
-          <Portrait name={author} url={item.owner.profile.photo?.url} size={44} />
+          <Portrait name={author} url={item.owner.profile?.photo?.url} size={44} />
           <Box flexDirection='column'>
             <Text className={person}>{author}</Text>
             <Text className={caption}>{intl.formatMessage(messages.customer)}</Text>

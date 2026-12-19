@@ -16,7 +16,6 @@ import { IntlProvider }   from 'react-intl'
 import React              from 'react'
 
 import { Navigation }     from '@serenity/ui/tests/navigation'
-import { ThemeProvider }  from '@ui/theme'
 
 const { ProjectsPage } = await import('../../index.js')
 
@@ -46,9 +45,7 @@ it('keeps the category and unrelated URL parameters when clearing the project se
     <Navigation url='/projects?q=floor&catId=repairs&sort=new' routes={routes}>
       <ApolloProvider client={client}>
         <IntlProvider locale='ru' defaultLocale='ru'>
-          <ThemeProvider>
-            <ProjectsPage />
-          </ThemeProvider>
+          <ProjectsPage />
         </IntlProvider>
       </ApolloProvider>
     </Navigation>

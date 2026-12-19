@@ -1,5 +1,9 @@
 mutation AddProjectReply($input: AddProjectReplyInput!) {
   addProjectReply(input: $input) {
+    errors {
+      message
+      projectId
+    }
     result {
       id
       discussion {

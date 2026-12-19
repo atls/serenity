@@ -1,5 +1,9 @@
 mutation ChangeReplyStatus($input: ChangeReplyStatusInput!) {
   changeReplyStatus(input: $input) {
+    errors {
+      status
+      replyId
+    }
     result {
       id
       status

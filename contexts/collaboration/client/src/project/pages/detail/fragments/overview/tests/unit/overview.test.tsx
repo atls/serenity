@@ -13,6 +13,8 @@ const TestComponent = () => (
   <Overview
     project={{
       id: 'p1',
+      isOwner: false,
+      replies: [],
       name: 'Доставка',
       category: { name: 'Услуги' },
       description: 'Описание заказа',

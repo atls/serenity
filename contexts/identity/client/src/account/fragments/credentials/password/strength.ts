@@ -1,9 +1,11 @@
-// Visual feedback only. Kratos makes the acceptance decision on submit.
+import { ZxcvbnFactory }   from '@zxcvbn-ts/core'
+import { adjacencyGraphs } from '@zxcvbn-ts/language-common'
+import { dictionary }      from '@zxcvbn-ts/language-common'
+
+const estimator = new ZxcvbnFactory({ graphs: adjacencyGraphs, dictionary })
+const levels = ['weak', 'weak', 'medium', 'medium', 'strong'] as const
+
 export function strength(value: string) {
   if (!value) return null
-  if (value.length < 8) return 'weak'
-  const groups = [/\p{Lu}/u, /\p{Ll}/u, /\d/u, /[^\p{L}\d]/u].filter((rule) =>
-    rule.test(value)).length
-  if (value.length >= 12 && groups >= 3 && new Set(value).size >= 6) return 'strong'
-  return 'medium'
+  return levels[estimator.check(value).score]
 }

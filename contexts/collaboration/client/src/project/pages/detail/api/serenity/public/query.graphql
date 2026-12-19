@@ -3,6 +3,10 @@ query Projects($filters: ProjectsFilter) {
     rows {
       id
       name
+      isOwner
+      replies {
+        ...ReplyDetails
+      }
       status
       category {
         name

@@ -1,4 +1,4 @@
-import type { Discussion }      from '@ui/chat'
+import type { Discussion }      from '../../interfaces.js'
 
 import assert                   from 'node:assert/strict'
 import { it }                   from 'node:test'

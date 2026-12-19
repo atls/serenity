@@ -16,7 +16,6 @@ export const useProfile = () => {
       member?.interaction?.formOfWork === 'company' && member.interaction.name
         ? member.interaction.name
         : profile?.personalInformation.firstName,
-    account: member?.account,
     type: profile?.type,
     photo: profile?.photo,
   }

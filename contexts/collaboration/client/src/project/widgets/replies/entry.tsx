@@ -1,5 +1,7 @@
 import type { ProjectRepliesQuery } from '@serenity/api/serenity/public'
 
+import type { Reply }               from './model/reply.js'
+
 import { useQuery }                 from '@apollo/client/react'
 import { useUser }                  from '@atls/react-user'
 import { useState }                 from 'react'
@@ -12,6 +14,7 @@ import { ProjectReply }             from './view.js'
 import { useReplies }               from './hook/hook.js'
 
 interface Props {
+  incoming?: Array<Reply>
   loginUrl: string
   registrationUrl: string
   id: string
@@ -23,13 +26,14 @@ const Replies = ({
   id,
   status = '',
   ownerName = {},
+  incoming,
   loginUrl,
   registrationUrl,
   me,
 }: Props & { me?: ProjectRepliesQuery['me'] }) => {
   const intl = useIntl()
   const [activeFilter, setActiveFilter] = useState('')
-  const { replies: dataReplies, ...data } = useReplies(id, me?.replies)
+  const { replies: dataReplies, ...data } = useReplies(id, incoming ?? me?.replies)
   const filteredReplies = activeFilter
     ? dataReplies.filter((reply) => reply.status === activeFilter)
     : dataReplies
@@ -42,6 +46,7 @@ const Replies = ({
     <ProjectReply
       intl={intl}
       activeFilter={activeFilter}
+      isOwner={incoming !== undefined}
       profile={me?.profile ?? undefined}
       status={status}
       replies={filteredReplies}
@@ -55,13 +60,19 @@ const Replies = ({
 }
 
 export const ProjectReplies = (props: Props) => {
-  const { id } = props
+  const { id, incoming } = props
   const user: unknown = useUser()
   const enabled = typeof user === 'string' && user.length > 0
   const { data: response } = useQuery(ProjectRepliesDocument, {
-    skip: !enabled,
+    skip: !enabled || incoming !== undefined,
     variables: { projectId: id },
   })
-  const me = enabled ? response?.me : null
-  return <Replies key={`${id}:${me && enabled ? user : 'guest'}`} {...props} me={me} />
+  const me = enabled && response?.me?.id === user ? response.me : null
+  return (
+    <Replies
+      key={`${id}:${enabled ? user : 'guest'}:${incoming !== undefined ? 'incoming' : 'own'}`}
+      {...props}
+      me={me}
+    />
+  )
 }
