@@ -133,32 +133,45 @@ export class Project extends AggregateRoot implements ProjectProperties {
     )
   }
 
-  changeReplyStatus(reply: Reply, status: ReplyStatus) {
+  isOwner(customerId: string) {
+    return Boolean(customerId && customerId === this.customerId)
+  }
+
+  acceptsReply(specialistId: string) {
+    return Boolean(
+      specialistId && !this.isOwner(specialistId) && this.status === ProjectStatus.published
+    )
+  }
+
+  changeReplyStatus(reply: Reply, status: ReplyStatus, customerId: string) {
+    if (
+      !this.canReview(reply, customerId) ||
+      (status !== ReplyStatus.candidate && status !== ReplyStatus.denied)
+    )
+      return false
     reply.changeStatus(status)
+    return true
   }
 
-  chooseSpecialist(reply: Reply) {
-    if (this.status === ProjectStatus.published) {
-      reply.changeStatus(ReplyStatus.chosen)
-
-      this.when(new ProjectSpecialistSelected(this.id, reply.id))
-    }
+  chooseSpecialist(reply: Reply, customerId: string) {
+    if (!this.canReview(reply, customerId)) return false
+    reply.changeStatus(ReplyStatus.chosen)
+    this.when(new ProjectSpecialistSelected(this.id, reply.id))
+    return true
   }
 
-  rejectReply(reply: Reply) {
-    if (this.status === ProjectStatus.selected) {
-      reply.changeStatus(ReplyStatus.rejected)
-
-      this.when(new ProjectReplyRejected(this.id, reply.id))
-    }
+  rejectReply(reply: Reply, specialistId: string) {
+    if (!this.canRespond(reply, specialistId)) return false
+    reply.changeStatus(ReplyStatus.rejected)
+    this.when(new ProjectReplyRejected(this.id, reply.id))
+    return true
   }
 
-  confirmReply(reply: Reply) {
-    if (this.status === ProjectStatus.selected) {
-      reply.changeStatus(ReplyStatus.performed)
-
-      this.when(new ProjectReplyConfirmed(this.id, reply.id))
-    }
+  confirmReply(reply: Reply, specialistId: string) {
+    if (!this.canRespond(reply, specialistId)) return false
+    reply.changeStatus(ReplyStatus.performed)
+    this.when(new ProjectReplyConfirmed(this.id, reply.id))
+    return true
   }
 
   publish() {
@@ -224,5 +237,25 @@ export class Project extends AggregateRoot implements ProjectProperties {
 
   protected whenProjectReplyConfirmed(event: ProjectReplyConfirmed): void {
     this.status = ProjectStatus.performed
+  }
+
+  private canReview(reply: Reply, customerId: string) {
+    return (
+      this.isOwner(customerId) &&
+      reply.projectId === this.id &&
+      this.acceptsReply(reply.specialistId) &&
+      [ReplyStatus.new, ReplyStatus.candidate, ReplyStatus.denied].includes(reply.status)
+    )
+  }
+
+  private canRespond(reply: Reply, specialistId: string) {
+    return Boolean(
+      specialistId &&
+      reply.specialistId === specialistId &&
+      this.status === ProjectStatus.selected &&
+      reply.projectId === this.id &&
+      this.selectedReplyId === reply.id &&
+      reply.status === ReplyStatus.chosen
+    )
   }
 }

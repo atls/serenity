@@ -5,6 +5,9 @@ import { ReplyStatus } from '@collaboration/domain'
 
 export class ChangeReplyStatusCommand {
   @IsUUID('4')
+  customerId: string
+
+  @IsUUID('4')
   replyId: string
 
   @IsNotEmpty()
