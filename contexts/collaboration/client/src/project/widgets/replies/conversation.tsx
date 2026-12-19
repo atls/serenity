@@ -2,6 +2,7 @@ import type { ViewProps }    from './interfaces/view.js'
 import type { Reply }        from './model/reply.js'
 import type { ReplyMessage } from './model/reply.js'
 
+import { useIntl }           from 'react-intl'
 import React                 from 'react'
 
 import { Input }             from '@serenity/ui/input'
@@ -23,11 +24,14 @@ import { problem }           from './styles.css.js'
 import messages              from './locales/messages.js'
 
 function Author({ member, author, first }: ReplyMessage & { first: boolean }) {
-  const name = displayName({ interaction: member?.interaction, profile: author })
+  const intl = useIntl()
+  const name =
+    displayName({ interaction: member?.interaction, profile: author }) ||
+    intl.formatMessage(messages.unknownAuthor)
   const extra = member?.specialisation?.additional?.length
   return (
     <Box className={identity}>
-      <Portrait size={first ? 56 : 32} name={name} url={author.photo?.url} />
+      <Portrait size={first ? 56 : 32} name={name} url={author?.photo?.url} />
       <Box flexDirection='column'>
         {member ? (
           <Link href={`/specialists/${encodeURIComponent(member.id)}`}>{name}</Link>
@@ -73,14 +77,16 @@ export function Conversation({
       {reply.discussion.messages.map((message, index) => (
         <Box key={message.id} className={entry} flexDirection='column'>
           <Author {...message} first={index === 0} />
-          <Condition match={Boolean(isOwner) && index === 0}>
-            <Status
-              reply={reply}
-              author={message.author}
-              status={status}
-              intl={intl}
-              onChangeStatus={onChangeStatus}
-            />
+          <Condition value={isOwner && index === 0 ? message.author : null}>
+            {(author) => (
+              <Status
+                reply={reply}
+                author={author}
+                status={status}
+                intl={intl}
+                onChangeStatus={onChangeStatus}
+              />
+            )}
           </Condition>
           <Text>{message.content}</Text>
         </Box>

@@ -84,7 +84,7 @@ export type ProjectsQueryVariables = Exact<{
 }>;
 
 
-export type ProjectsQuery = { projects: { rows: Array<{ id: string, name: string, isOwner: boolean, status: string, description: string | null, beginningOfWork: string, publicationDate: string | null, budget: number, legalEntitiesOnly: boolean, views: number, replyCount: number, replies: Array<{ id: string, status: string, discussion: { id: string, messages: Array<{ id: string, content: string, author: { photo: { url: string } | null, personalInformation: { firstName: string, lastName: string } }, member: { id: string, rating: number, interaction: { formOfWork: string, name: string | null } | null, specialisation: { main: Array<{ name: string }> | null, additional: Array<{ name: string }> | null } | null } | null }> } }>, category: { name: string }, address: { formatted: string | null }, photos: Array<{ id: string, url: string }>, owner: { member: { openProjects: number, completedProjects: number }, activity: { last: string | null } | null, profile: { personalInformation: { firstName: string, lastName: string }, photo: { url: string } | null, address: { formatted: string | null } | null } | null } }> } };
+export type ProjectsQuery = { projects: { rows: Array<{ id: string, name: string, isOwner: boolean, status: string, description: string | null, beginningOfWork: string, publicationDate: string | null, budget: number, legalEntitiesOnly: boolean, views: number, replyCount: number, replies: Array<{ id: string, status: string, discussion: { id: string, messages: Array<{ id: string, content: string, author: { photo: { url: string } | null, personalInformation: { firstName: string, lastName: string } } | null, member: { id: string, rating: number, interaction: { formOfWork: string, name: string | null } | null, specialisation: { main: Array<{ name: string }> | null, additional: Array<{ name: string }> | null } | null } | null }> } }>, category: { name: string }, address: { formatted: string | null }, photos: Array<{ id: string, url: string }>, owner: { member: { openProjects: number, completedProjects: number }, activity: { last: string | null } | null, profile: { personalInformation: { firstName: string, lastName: string }, photo: { url: string } | null, address: { formatted: string | null } | null } | null } }> } };
 
 export type SearchProjectsQueryVariables = Exact<{
   filters?: SearchProjectsFilter | null | undefined;
@@ -99,14 +99,14 @@ export type AddProjectReplyMutationVariables = Exact<{
 }>;
 
 
-export type AddProjectReplyMutation = { addProjectReply: { errors: { message: string | null, projectId: string | null } | null, result: { id: string, discussion: { id: string, messages: Array<{ id: string, content: string, author: { photo: { url: string } | null, personalInformation: { firstName: string, lastName: string } } }> } } | null } };
+export type AddProjectReplyMutation = { addProjectReply: { errors: { message: string | null, projectId: string | null } | null, result: { id: string, discussion: { id: string, messages: Array<{ id: string, content: string, author: { photo: { url: string } | null, personalInformation: { firstName: string, lastName: string } } | null }> } } | null } };
 
 export type AddReplyMessageMutationVariables = Exact<{
   input: AddReplyMessageInput;
 }>;
 
 
-export type AddReplyMessageMutation = { addReplyMessage: { result: { id: string, content: string, author: { photo: { url: string } | null, personalInformation: { firstName: string, lastName: string } } } | null, errors: { replyId: string | null, message: string | null } | null } };
+export type AddReplyMessageMutation = { addReplyMessage: { result: { id: string, content: string, author: { photo: { url: string } | null, personalInformation: { firstName: string, lastName: string } } | null } | null, errors: { replyId: string | null, message: string | null } | null } };
 
 export type ChangeReplyStatusMutationVariables = Exact<{
   input: ChangeReplyStatusInput;
@@ -134,9 +134,9 @@ export type ProjectRepliesQueryVariables = Exact<{
 }>;
 
 
-export type ProjectRepliesQuery = { me: { id: string, profile: { type: string, photo: { url: string } | null } | null, replies: Array<{ id: string, status: string, discussion: { id: string, messages: Array<{ id: string, content: string, author: { photo: { url: string } | null, personalInformation: { firstName: string, lastName: string } }, member: { id: string, rating: number, interaction: { formOfWork: string, name: string | null } | null, specialisation: { main: Array<{ name: string }> | null, additional: Array<{ name: string }> | null } | null } | null }> } }> } | null };
+export type ProjectRepliesQuery = { me: { id: string, profile: { type: string, photo: { url: string } | null } | null, replies: Array<{ id: string, status: string, discussion: { id: string, messages: Array<{ id: string, content: string, author: { photo: { url: string } | null, personalInformation: { firstName: string, lastName: string } } | null, member: { id: string, rating: number, interaction: { formOfWork: string, name: string | null } | null, specialisation: { main: Array<{ name: string }> | null, additional: Array<{ name: string }> | null } | null } | null }> } }> } | null };
 
-export type ReplyDetailsFragment = { id: string, status: string, discussion: { id: string, messages: Array<{ id: string, content: string, author: { photo: { url: string } | null, personalInformation: { firstName: string, lastName: string } }, member: { id: string, rating: number, interaction: { formOfWork: string, name: string | null } | null, specialisation: { main: Array<{ name: string }> | null, additional: Array<{ name: string }> | null } | null } | null }> } };
+export type ReplyDetailsFragment = { id: string, status: string, discussion: { id: string, messages: Array<{ id: string, content: string, author: { photo: { url: string } | null, personalInformation: { firstName: string, lastName: string } } | null, member: { id: string, rating: number, interaction: { formOfWork: string, name: string | null } | null, specialisation: { main: Array<{ name: string }> | null, additional: Array<{ name: string }> | null } | null } | null }> } };
 
 export type RejectProjectReplyMutationVariables = Exact<{
   input: RejectProjectReplyInput;

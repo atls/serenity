@@ -145,7 +145,10 @@ it('shows incoming replies to the project owner and confirms the actual speciali
         {
           id,
           content: `Offer ${id}`,
-          author: { personalInformation: { firstName: 'Анна', lastName: 'Иванова' }, photo: null },
+          author:
+            id === 'one'
+              ? { personalInformation: { firstName: 'Анна', lastName: 'Иванова' }, photo: null }
+              : null,
         },
       ],
     },
@@ -177,7 +180,8 @@ it('shows incoming replies to the project owner and confirms the actual speciali
   t.after(view.unmount)
   assert.ok(await view.findByText('Offer one'))
   assert.equal(view.queryByText('Откликнуться'), null)
-  const select = view.getAllByRole('button', { name: 'Принять' })[0]
+  assert.ok(view.getByText('Автор недоступен'))
+  const select = view.getByRole('button', { name: 'Принять' })
   select.focus()
   fireEvent.click(select)
   const dialog = view.getByRole('dialog', { name: 'Выбор исполнителя' })

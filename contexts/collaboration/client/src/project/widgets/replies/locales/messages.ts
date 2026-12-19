@@ -3,6 +3,7 @@ import { defineMessages } from 'react-intl'
 const scope = 'project.reply'
 
 export default defineMessages({
+  unknownAuthor: { id: 'project.reply.unknownAuthor', defaultMessage: 'Автор недоступен' },
   replyFailed: {
     id: 'project.reply.failed',
     defaultMessage: 'Не удалось отправить отклик. Проверьте сообщение и повторите попытку.',

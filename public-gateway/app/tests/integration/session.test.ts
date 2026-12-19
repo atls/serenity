@@ -153,4 +153,22 @@ it('uses only a verified session for personal GraphQL operations', async (t) => 
       }
     )
   })
+  await t.test('keeps the order and message when its author no longer has a profile', async () => {
+    const result = await request(
+      '{ projects {rows {id replies {discussion {messages {content author {type}}}}}} }',
+      'session=valid'
+    )
+    assert.deepEqual(result, {
+      data: {
+        projects: {
+          rows: [
+            {
+              id: 'project',
+              replies: [{ discussion: { messages: [{ content: 'Offer', author: null }] } }],
+            },
+          ],
+        },
+      },
+    })
+  })
 })

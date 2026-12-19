@@ -242,7 +242,7 @@ type Interaction {
 }
 
 type Message {
-  author: Profile!
+  author: Profile
   content: String!
   id: String!
   member: SpecialistMember

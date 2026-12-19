@@ -121,7 +121,18 @@ export const startGateway = async (t: TestContext) => {
         ...(filters?.id?.includes('orphan') ? [{ id: 'orphan', customerId: 'missing' }] : []),
       ],
     })),
-    getReplies: unary(() => ({ rows: [{ id: 'reply', projectId: 'project' }] })),
+    getReplies: unary(() => ({
+      rows: [
+        {
+          id: 'reply',
+          projectId: 'project',
+          discussion: {
+            id: 'conversation',
+            messages: [{ id: 'one', authorId: 'missing', content: 'Offer' }],
+          },
+        },
+      ],
+    })),
     getChatDiscussions: unary(() => ({
       rows: [{ id: 'chat', customerId: 'alice', specialistId: 'bob' }],
     })),

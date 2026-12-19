@@ -13,8 +13,8 @@ export class Message {
   @Field()
   content: string
 
-  @Field((type) => Profile)
-  author: Profile
+  @Field(() => Profile, { nullable: true })
+  author?: Profile | null
 
   @Field((type) => SpecialistMember, { nullable: true })
   member: SpecialistMember
