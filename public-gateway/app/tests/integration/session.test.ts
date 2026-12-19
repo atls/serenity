@@ -153,6 +153,41 @@ it('uses only a verified session for personal GraphQL operations', async (t) => 
       }
     )
   })
+  await t.test('keeps specialists and reviews when individual profiles are missing', async () => {
+    const result = await request(
+      '{ specialists(filters:{id:["bob","missing"]}) {rows {id profile {type} reviews {comment customer {type}}}}}'
+    )
+    assert.deepEqual(result, {
+      data: {
+        specialists: {
+          rows: [
+            {
+              id: 'bob',
+              profile: { type: 'customer' },
+              reviews: [{ comment: 'Great', customer: null }],
+            },
+            { id: 'missing', profile: null, reviews: [] },
+          ],
+        },
+      },
+    })
+  })
+  await t.test(
+    'marks messages relative to the verified viewer without loading profiles',
+    async () => {
+      const query = '{ me { discussions { messages { isMine } } } }'
+      const [alice, bob] = await Promise.all([
+        request(query, 'session=valid'),
+        request(query, 'session=other'),
+      ])
+      assert.deepEqual(alice, {
+        data: { me: { discussions: [{ messages: [{ isMine: true }, { isMine: false }] }] } },
+      })
+      assert.deepEqual(bob, {
+        data: { me: { discussions: [{ messages: [{ isMine: false }, { isMine: true }] }] } },
+      })
+    }
+  )
   await t.test('keeps the order and message when its author no longer has a profile', async () => {
     const result = await request(
       '{ projects {rows {id replies {discussion {messages {content author {type}}}}}} }',

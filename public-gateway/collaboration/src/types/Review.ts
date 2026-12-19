@@ -14,6 +14,6 @@ export class Review {
   @Field()
   comment: string
 
-  @Field((type) => Profile)
-  customer: Profile
+  @Field(() => Profile, { nullable: true })
+  customer?: Profile | null
 }

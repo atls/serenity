@@ -19,10 +19,11 @@ import { theirs }          from './styles.css.js'
 import labels              from './locales/messages.js'
 type Props = Pick<
   ReturnType<typeof useChat>,
-  'loading' | 'messages' | 'onChangeMessage' | 'onSave'
-> & { owner: string; item: Discussion }
-export function Thread({ owner, item, messages, onSave, onChangeMessage, loading }: Props) {
+  'failed' | 'loading' | 'messages' | 'onChangeMessage' | 'onSave'
+> & { item: Discussion }
+export function Thread({ failed, item, messages, onSave, onChangeMessage, loading }: Props) {
   const intl = useIntl()
+  const input = useRef<HTMLInputElement>(null)
   const ref = useRef<HTMLDivElement>(null)
   const { id } = item.recipient
   const value = messages[id] ?? ''
@@ -35,15 +36,7 @@ export function Thread({ owner, item, messages, onSave, onChangeMessage, loading
     <>
       <Box ref={ref} className={history} flexDirection='column' role='log'>
         {item.messages.map((message) => (
-          <Box
-            key={message.id}
-            flexDirection='column'
-            className={
-              message.member?.id === owner || (!message.member && item.recipient.member)
-                ? mine
-                : theirs
-            }
-          >
+          <Box key={message.id} flexDirection='column' className={message.isMine ? mine : theirs}>
             <Text>{message.content}</Text>
             <Condition match={Boolean(message.sendDate)}>
               <Text>{message.sendDate ? intl.formatTime(message.sendDate) : null}</Text>
@@ -51,8 +44,12 @@ export function Thread({ owner, item, messages, onSave, onChangeMessage, loading
           </Box>
         ))}
       </Box>
+      <Condition match={failed?.recipientId === id && failed.message === value}>
+        <Text role='alert'>{intl.formatMessage(labels.failed)}</Text>
+      </Condition>
       <Box className={bar}>
         <Input
+          ref={input}
           value={value}
           placeholder={intl.formatMessage(labels.inputPlaceholder)}
           onChange={(event) => {
@@ -66,6 +63,7 @@ export function Thread({ owner, item, messages, onSave, onChangeMessage, loading
           type='button'
           disabled={loading || !value.trim()}
           onClick={() => {
+            input.current?.focus()
             onSave(id)
           }}
         >

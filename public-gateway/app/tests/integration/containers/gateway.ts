@@ -114,7 +114,12 @@ export const startGateway = async (t: TestContext) => {
     }),
   })
   await add('collaboration', 'CollaborationService', {
-    getSpecialists: unary(() => ({ rows: [{ id: 'bob' }] })),
+    getSpecialists: unary<{ filters?: { id?: Array<string> } }>(({ filters }) => ({
+      rows: (filters?.id ?? ['bob']).map((id) => ({ id })),
+    })),
+    getReviews: unary(() => ({
+      rows: [{ id: 'review', specialistId: 'bob', customerId: 'missing', comment: 'Great' }],
+    })),
     getProjects: unary<{ filters?: { id?: Array<string> } }>(({ filters }) => ({
       rows: [
         { id: 'project', customerId: 'alice' },
@@ -134,7 +139,17 @@ export const startGateway = async (t: TestContext) => {
       ],
     })),
     getChatDiscussions: unary(() => ({
-      rows: [{ id: 'chat', customerId: 'alice', specialistId: 'bob' }],
+      rows: [
+        {
+          id: 'chat',
+          customerId: 'alice',
+          specialistId: 'bob',
+          messages: [
+            { id: 'first', authorId: 'alice' },
+            { id: 'second', authorId: 'bob' },
+          ],
+        },
+      ],
     })),
   })
   const port = await new Promise<number>((resolve, reject) => {

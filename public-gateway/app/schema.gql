@@ -245,6 +245,7 @@ type Message {
   author: Profile
   content: String!
   id: String!
+  isMine: Boolean!
   member: SpecialistMember
   read: Boolean!
   sendDate: DateTime
@@ -387,7 +388,7 @@ type Reply {
 
 type Review {
   comment: String!
-  customer: Profile!
+  customer: Profile
   id: String!
   rating: Float!
 }
@@ -417,7 +418,7 @@ type Specialist {
   id: String!
   interaction: Interaction
   portfolio: [Portfolio!]!
-  profile: Profile!
+  profile: Profile
   rating: Float!
   reviewCount: Float!
   reviews: [Review!]!

@@ -6,14 +6,14 @@ export interface Discussion {
       photo?: { url: string } | null
       personalInformation: { firstName: string; lastName: string }
     }
-    member?: { interaction: { formOfWork: string; name: string } } | null
+    member?: { interaction: { formOfWork: string; name: string | null } | null } | null
   }
   messages: Array<{
     id: string
     read: boolean
     content: string
     sendDate?: Date | string
-    member?: { id: string } | null
+    isMine: boolean
   }>
 }
 

@@ -13,6 +13,9 @@ export class Message {
   @Field()
   content: string
 
+  @Field()
+  isMine: boolean
+
   @Field(() => Profile, { nullable: true })
   author?: Profile | null
 
