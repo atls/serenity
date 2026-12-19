@@ -11,8 +11,4 @@ export default defineMessages({
     id: `${scope}.looking`,
     defaultMessage: 'Что или кого вы ищете?',
   },
-  matches: {
-    id: `${scope}.matches`,
-    defaultMessage: 'Совпадения',
-  },
 })
