@@ -1,3 +1,5 @@
+'use client'
+
 import { useUser }     from '@atls/react-user'
 import { useContext }  from 'react'
 import { useIntl }     from 'react-intl'

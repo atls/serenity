@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect } from 'react'
 
 export const Track = ({ id, origin }: { id: string | null; origin: string | null }) => {

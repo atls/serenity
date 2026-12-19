@@ -1,17 +1,21 @@
-'use client'
+import type { SearchProjectsQuery }   from '@serenity/api/serenity/public'
+import type { FilterCategoriesQuery } from '@serenity/api/serenity/public'
 
-import React          from 'react'
+import React                          from 'react'
 
-import { Filters }    from './fragments/filters/fragment.js'
-import { Results }    from './fragments/results/fragment.js'
-import { useFilters } from '../../../hook/hook.js'
+import { Results }                    from './fragments/results/fragment.js'
+import { Projects }                   from './fragments/results/view.js'
 
-export function ProjectsPage() {
-  const { query, category, search, select, reset } = useFilters()
+interface Props {
+  items: SearchProjectsQuery['search']['projects']['rows']
+  groups: FilterCategoriesQuery['categoryGroups']['rows']
+  failed: boolean
+}
 
+export function ProjectsPage({ items, groups, failed }: Props) {
   return (
-    <Results query={query} activeCategory={category} onSearch={search} onReset={reset}>
-      <Filters active={category} onSelect={select} />
+    <Results groups={groups} failed={failed} empty={!items.length}>
+      <Projects items={items} />
     </Results>
   )
 }

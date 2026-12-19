@@ -11,7 +11,8 @@ export function Navigation({
   children,
   url,
   routes,
-}: PropsWithChildren<{ url: string; routes: Array<string> }>) {
+  refresh,
+}: PropsWithChildren<{ url: string; routes: Array<string>; refresh?: () => void }>) {
   const [current, setCurrent] = useState(url)
   const address = useMemo(() => new URL(current, 'https://example.test'), [current])
   const router = useMemo(() => {
@@ -27,9 +28,9 @@ export function Navigation({
       back: unused,
       forward: unused,
       prefetch: unused,
-      refresh: unused,
+      refresh: refresh ?? unused,
     }
-  }, [routes])
+  }, [routes, refresh])
   return (
     <AppRouterContext.Provider value={router}>
       <PathnameContext.Provider value={address.pathname}>

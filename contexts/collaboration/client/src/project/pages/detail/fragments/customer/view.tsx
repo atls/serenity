@@ -1,6 +1,5 @@
 import type { ProjectsQuery } from '@serenity/api/serenity/public'
 
-import { useIntl }            from 'react-intl'
 import React                  from 'react'
 
 import { Box }                from '@serenity/ui/layout'
@@ -13,11 +12,11 @@ import { panel }              from '@serenity/ui/layout'
 import { identity }           from '@serenity/ui/layout'
 import { caption }            from '@serenity/ui/layout'
 
+import { intl }               from '../../../../../intl.js'
 import { stats }              from './styles.css.js'
 import { person }             from './styles.css.js'
 import messages               from './locales/messages.js'
 export function Customer({ owner }: { owner: ProjectsQuery['projects']['rows'][number]['owner'] }) {
-  const intl = useIntl()
   const name = displayName(owner)
   return (
     <Section flexDirection='column' className={panel}>

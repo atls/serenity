@@ -1,35 +1,35 @@
-import { useQuery }                 from '@apollo/client/react'
-import { useState }                 from 'react'
-import React                        from 'react'
+import type { FilterCategoriesQuery } from '@serenity/api/serenity/public'
 
-import { FilterCategoriesDocument } from '@serenity/api/serenity/public'
-import { Button }                   from '@serenity/ui/button'
-import { Section }                  from '@serenity/ui/layout'
-import { Box }                      from '@serenity/ui/layout'
-import { Text }                     from '@serenity/ui/text'
-import { Condition }                from '@ui/condition'
-import { quiet }                    from '@serenity/ui/button'
+import { useState }                   from 'react'
+import React                          from 'react'
 
-import { heading }                  from './styles.css.js'
-import { panel }                    from './styles.css.js'
-import { choice }                   from './styles.css.js'
-import { toggle }                   from './styles.css.js'
-import { mark }                     from './styles.css.js'
+import { Button }                     from '@serenity/ui/button'
+import { Section }                    from '@serenity/ui/layout'
+import { Box }                        from '@serenity/ui/layout'
+import { Text }                       from '@serenity/ui/text'
+import { Condition }                  from '@ui/condition'
+import { quiet }                      from '@serenity/ui/button'
+
+import { heading }                    from './styles.css.js'
+import { panel }                      from './styles.css.js'
+import { choice }                     from './styles.css.js'
+import { toggle }                     from './styles.css.js'
+import { mark }                       from './styles.css.js'
 
 interface Props {
   check?: boolean
+  groups: FilterCategoriesQuery['categoryGroups']['rows']
   title: string
   activeCategory: string
   selectCategory: (id: string) => void
 }
-export function CategoryFilter({ check, title, activeCategory, selectCategory }: Props) {
-  const { data } = useQuery(FilterCategoriesDocument)
+export function CategoryFilter({ check, title, activeCategory, selectCategory, groups }: Props) {
   const [expanded, setExpanded] = useState<string>()
   return (
     <Section flexDirection='column'>
       <Text className={heading}>{title}</Text>
       <Box className={panel} flexDirection='column'>
-        {data?.categoryGroups.rows.map((group) => {
+        {groups.map((group) => {
           const open =
             expanded === undefined
               ? group.children.some((entry) => entry.id === activeCategory)

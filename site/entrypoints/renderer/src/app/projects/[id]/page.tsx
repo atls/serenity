@@ -1,20 +1,21 @@
-import { notFound }   from 'next/navigation'
-import { cache }      from 'react'
+import { notFound }     from 'next/navigation'
+import { cache }        from 'react'
 
-import { request }    from '@collaboration/client/project/detail/server'
-import { select }     from '@collaboration/client/project/detail/server'
+import { ProjectPage }  from '@collaboration/client/project/detail'
+import { request }      from '@collaboration/client/project/detail/server'
+import { select }       from '@collaboration/client/project/detail/server'
 
-import { Storefront } from '../../storefront.js'
-import { Detail }     from './detail.js'
-import { storefront } from '../../request.js'
+import { Replies }      from './replies.js'
+import { queryOptions } from '../../request.js'
+import { storefront }   from '../../request.js'
 
 type Params = { params: Promise<{ id: string }> }
 const load = cache(async (id: string) => {
-  const { client, context, props } = await storefront()
-  const { data } = await client.query({ ...request(id), context })
+  const { client, options } = await storefront()
+  const { data } = await client.query({ ...request(id), ...queryOptions() })
   const item = select(data, id)
   if (!item) notFound()
-  return { item, props }
+  return { item, links: options.links }
 })
 export async function generateMetadata({ params }: Params) {
   const { item } = await load((await params).id)
@@ -22,11 +23,16 @@ export async function generateMetadata({ params }: Params) {
 }
 export default async function Page({ params }: Params) {
   const { id } = await params
-  const { props } = await load(id)
-  const options = props()
+  const { item, links } = await load(id)
   return (
-    <Storefront {...options}>
-      <Detail id={id} links={options.links} />
-    </Storefront>
+    <ProjectPage project={item} hitsOrigin={links.hits}>
+      <Replies
+        id={id}
+        links={links}
+        status={item.status}
+        incoming={item.isOwner ? item.replies : undefined}
+        ownerName={item.owner.profile?.personalInformation}
+      />
+    </ProjectPage>
   )
 }

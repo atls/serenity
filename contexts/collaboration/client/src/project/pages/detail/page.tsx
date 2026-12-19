@@ -1,35 +1,25 @@
-import React              from 'react'
+import type { ProjectsQuery } from '@serenity/api/serenity/public'
+import type { ReactNode }     from 'react'
 
-import { ProjectReplies } from '@collaboration/client/project/replies'
+import React                  from 'react'
 
-import { Customer }       from './fragments/customer/view.js'
-import { Layout }         from './fragments/layout.js'
-import { Overview }       from './fragments/overview/fragment.js'
-import { Track }          from './track.js'
-import { useProject }     from './hook/hook.js'
+import { Customer }           from './fragments/customer/view.js'
+import { Layout }             from './fragments/layout.js'
+import { Overview }           from './fragments/overview/fragment.js'
+import { Track }              from './track.js'
+
 interface Props {
-  id: string
+  project: ProjectsQuery['projects']['rows'][number]
   hitsOrigin: string | null
-  loginUrl?: string
-  registrationUrl?: string
+  children: ReactNode
 }
-export function ProjectPage({ id, hitsOrigin, loginUrl, registrationUrl }: Props) {
-  const project = useProject(id)
-  if (!project) return null
+
+export function ProjectPage({ project, hitsOrigin, children }: Props) {
   return (
     <Layout customer={<Customer owner={project.owner} />}>
       <Overview project={project} />
-      <ProjectReplies
-        key={id}
-        status={project.status}
-        id={id}
-        incoming={project.isOwner ? project.replies : undefined}
-        ownerName={project.owner.profile?.personalInformation}
-        registrationUrl={registrationUrl}
-        loginUrl={loginUrl}
-      />
-
-      <Track origin={hitsOrigin} id={id} />
+      {children}
+      <Track origin={hitsOrigin} id={project.id} />
     </Layout>
   )
 }

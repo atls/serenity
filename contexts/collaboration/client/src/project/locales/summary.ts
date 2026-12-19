@@ -1,5 +1,5 @@
-import { defineMessage }  from 'react-intl'
-import { defineMessages } from 'react-intl'
+import { defineMessage }  from 'react-intl/server'
+import { defineMessages } from 'react-intl/server'
 
 const scope = 'project.summary'
 

@@ -1,4 +1,4 @@
-import type { IntlShape } from 'react-intl'
+import type { IntlShape } from 'react-intl/server'
 export function budget(intl: IntlShape, value: number) {
   return value > 0
     ? intl.formatNumber(value, {

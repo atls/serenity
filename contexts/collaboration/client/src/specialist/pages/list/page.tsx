@@ -1,21 +1,22 @@
-import React          from 'react'
+import type { SearchSpecialistsQuery } from '@serenity/api/serenity/public'
+import type { FilterCategoriesQuery }  from '@serenity/api/serenity/public'
 
-import { Filters }    from './fragments/filters/fragment.js'
-import { Results }    from './fragments/results/fragment.js'
-import { useFilters } from '../../../hook/hook.js'
+import React                           from 'react'
 
-export function SpecialistsPage({ loginUrl }: { loginUrl?: (path: string) => string }) {
-  const { query, category, search, select, reset } = useFilters()
+import { Results }                     from './fragments/results/fragment.js'
+import { Specialists }                 from './fragments/results/view.js'
 
+interface Props {
+  items: SearchSpecialistsQuery['search']['specialists']['rows']
+  groups: FilterCategoriesQuery['categoryGroups']['rows']
+  failed: boolean
+  loginUrl: (path: string) => string
+}
+
+export function SpecialistsPage({ items, groups, failed, loginUrl }: Props) {
   return (
-    <Results
-      loginUrl={loginUrl}
-      query={query}
-      activeCategory={category}
-      onSearch={search}
-      onReset={reset}
-    >
-      <Filters active={category} onSelect={select} />
+    <Results groups={groups} failed={failed} empty={!items.length}>
+      <Specialists items={items} loginUrl={loginUrl} />
     </Results>
   )
 }

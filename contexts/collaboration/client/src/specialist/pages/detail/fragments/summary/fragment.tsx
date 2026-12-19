@@ -1,6 +1,7 @@
+import type { ReactNode }  from 'react'
+
 import type { Specialist } from '../../interfaces/detail.js'
 
-import { useIntl }         from 'react-intl'
 import React               from 'react'
 
 import { Box }             from '@serenity/ui/layout'
@@ -15,15 +16,14 @@ import { title }           from '@serenity/ui/layout'
 import { heading }         from '@serenity/ui/layout'
 import { caption }         from '@serenity/ui/layout'
 
-import { Contact }         from '../../../../widgets/contact/index.js'
+import { intl }            from '../../../../../intl.js'
 import { surface }         from '../../styles.css.js'
 import { width }           from '../../styles.css.js'
 import { header }          from '../../styles.css.js'
 import { stats }           from '../../styles.css.js'
 import labels              from '../../../../locales/messages.js'
 import messages            from '../../locales/messages.js'
-export function Summary({ item, loginUrl }: { item?: Specialist; loginUrl?: string }) {
-  const intl = useIntl()
+export function Summary({ item, contact }: { item?: Specialist; contact?: ReactNode }) {
   const name = displayName(item ?? {}) || intl.formatMessage(labels.unnamed)
   const person = item?.profile
   const avatar = person?.photo?.url
@@ -57,11 +57,7 @@ export function Summary({ item, loginUrl }: { item?: Specialist; loginUrl?: stri
               </Box>
             )}
           </Condition>
-          <Condition value={item?.profile ? item : null}>
-            {(specialist) => (
-              <Contact id={specialist.id} name={name} photo={avatar} href={loginUrl} />
-            )}
-          </Condition>
+          {contact}
         </Box>
       </Section>
     </>

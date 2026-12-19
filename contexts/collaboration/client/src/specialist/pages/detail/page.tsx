@@ -1,18 +1,19 @@
-import React             from 'react'
+import type { ReactNode }  from 'react'
 
-import { About }         from './fragments/about/fragment.js'
-import { Feedback }      from './fragments/feedback/fragment.js'
-import { Portfolio }     from './fragments/portfolio/fragment.js'
-import { Profile }       from './fragments/profile.js'
-import { Summary }       from './fragments/summary/fragment.js'
-import { useSpecialist } from './hook/hook.js'
+import type { Specialist } from './interfaces/detail.js'
 
-export function SpecialistPage({ id, loginUrl }: { id: string; loginUrl?: string }) {
-  const item = useSpecialist(id)
-  if (!item) return null
+import React               from 'react'
+
+import { About }           from './fragments/about/fragment.js'
+import { Feedback }        from './fragments/feedback/fragment.js'
+import { Portfolio }       from './fragments/portfolio/fragment.js'
+import { Profile }         from './fragments/profile.js'
+import { Summary }         from './fragments/summary/fragment.js'
+
+export function SpecialistPage({ item, contact }: { item: Specialist; contact?: ReactNode }) {
   return (
     <>
-      <Summary item={item} loginUrl={loginUrl} />
+      <Summary item={item} contact={contact} />
       <Profile>
         <About item={item} />
         <Portfolio works={item.portfolio} />

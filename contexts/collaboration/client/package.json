@@ -9,6 +9,7 @@
     "./specialist/list": "./src/specialist/pages/list/page.tsx",
     "./specialist/list/server": "./src/specialist/pages/list/index.ts",
     "./project/replies": "./src/project/widgets/replies/index.ts",
+    "./specialist/contact": "./src/specialist/widgets/contact/index.ts",
     "./specialist/name": "./src/specialist/name.ts",
     "./project/detail": "./src/project/pages/detail/page.tsx",
     "./project/detail/server": "./src/project/pages/detail/api/request.ts",

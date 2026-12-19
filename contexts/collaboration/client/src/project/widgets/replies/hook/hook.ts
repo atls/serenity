@@ -17,9 +17,9 @@ import { RejectProjectReplyDocument }  from '@serenity/api/serenity/public'
 import { initialState }                from '../model/reducer.js'
 import { reducer }                     from '../model/reducer.js'
 
-const memberQueries = ['Me', 'ChatDiscussions', 'ProjectReplies']
+const memberQueries = ['ChatDiscussions', 'ProjectReplies']
 
-export const useReplies = (projectId: string, replies?: Array<Reply>) => {
+export const useReplies = (projectId: string, replies?: Array<Reply>, onUpdate?: () => void) => {
   const [state, dispatch] = useReducer(reducer, { ...initialState, replies: replies ?? [] })
   const [visible, setVisible] = useState(false)
   const [replyChooseData, setReplyChooseData] = useState<
@@ -32,6 +32,9 @@ export const useReplies = (projectId: string, replies?: Array<Reply>) => {
 
   const [onSaveMessage, { data: messageData, loading, error: replyError, reset: resetReply }] =
     useMutation(AddProjectReplyDocument, {
+      onCompleted: ({ addProjectReply }) => {
+        if (addProjectReply.result) onUpdate?.()
+      },
       variables: {
         input: {
           projectId,
@@ -69,14 +72,21 @@ export const useReplies = (projectId: string, replies?: Array<Reply>) => {
 
   const [changeStatus, { data: changed, error: statusError }] = useMutation(
     ChangeReplyStatusDocument,
-    { refetchQueries: ['Projects'] }
+    {
+      onCompleted: ({ changeReplyStatus }) => {
+        if (changeReplyStatus.result) onUpdate?.()
+      },
+    }
   )
 
   const [
     chooseSpecialist,
     { data: chooseData, loading: choosing, error: selectionError, reset: resetSelection },
   ] = useMutation(ChooseSpecialistDocument, {
-    refetchQueries: [...memberQueries, 'Projects'],
+    refetchQueries: memberQueries,
+    onCompleted: (response) => {
+      if (response.chooseSpecialist.result) onUpdate?.()
+    },
   })
 
   const onChangeStatus = (
@@ -122,7 +132,10 @@ export const useReplies = (projectId: string, replies?: Array<Reply>) => {
         projectId,
       },
     },
-    refetchQueries: [...memberQueries, 'Projects'],
+    refetchQueries: memberQueries,
+    onCompleted: ({ confirmProjectReply }) => {
+      if (confirmProjectReply.result) onUpdate?.()
+    },
   })
 
   const [onRejectProject, rejection] = useMutation(RejectProjectReplyDocument, {
@@ -131,7 +144,10 @@ export const useReplies = (projectId: string, replies?: Array<Reply>) => {
         projectId,
       },
     },
-    refetchQueries: [...memberQueries, 'Projects'],
+    refetchQueries: memberQueries,
+    onCompleted: ({ rejectProjectReply }) => {
+      if (rejectProjectReply.result) onUpdate?.()
+    },
   })
 
   const responseMessage = messageData?.addProjectReply

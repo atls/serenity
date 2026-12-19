@@ -1,7 +1,9 @@
-import React              from 'react'
+import type { CategoriesQuery } from '@serenity/api/serenity/public'
 
-import { SearchFragment } from './fragments/search/fragment.js'
+import React                    from 'react'
 
-export function HomePage() {
-  return <SearchFragment />
+import { SearchFragment }       from './fragments/search/fragment.js'
+
+export function HomePage({ categories }: { categories: CategoriesQuery['categories']['rows'] }) {
+  return <SearchFragment categories={categories} />
 }

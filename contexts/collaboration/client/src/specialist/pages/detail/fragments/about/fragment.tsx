@@ -1,6 +1,5 @@
 import type { Specialist } from '../../interfaces/detail.js'
 
-import { useIntl }         from 'react-intl'
 import React               from 'react'
 
 import { Box }             from '@serenity/ui/layout'
@@ -9,12 +8,12 @@ import { Text }            from '@serenity/ui/text'
 import { Condition }       from '@ui/condition'
 import { heading }         from '@serenity/ui/layout'
 
+import { intl }            from '../../../../../intl.js'
 import { about }           from '../../styles.css.js'
 import { more }            from '../../styles.css.js'
 import { website }         from './website.js'
 import messages            from '../../locales/messages.js'
 export function About({ item }: { item: Specialist }) {
-  const intl = useIntl()
   const person = item.profile
   const url = website(person?.website)
   const phone = person?.contactInformation?.phone?.number

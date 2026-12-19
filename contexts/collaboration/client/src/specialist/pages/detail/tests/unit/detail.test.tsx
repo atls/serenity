@@ -27,7 +27,7 @@ it('keeps feedback and details readable without either profile', (t) => {
   }
   const view = render(
     <IntlProvider locale='ru' defaultLocale='ru'>
-      <Summary item={item} loginUrl='/login' />
+      <Summary item={item} />
       <About item={item} />
       <Feedback item={item} />
     </IntlProvider>

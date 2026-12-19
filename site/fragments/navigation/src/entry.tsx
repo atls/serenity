@@ -40,7 +40,8 @@ export function Menu(props: Props) {
     }
   }, [panel])
   const intl = useIntl()
-  const profile = useProfile()
+  const { me } = props
+  const profile = useProfile(me)
 
   return (
     <Navigation

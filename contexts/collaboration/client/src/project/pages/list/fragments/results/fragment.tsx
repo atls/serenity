@@ -1,37 +1,41 @@
-import type { ReactNode } from 'react'
+'use client'
 
-import { useIntl }        from 'react-intl'
-import React              from 'react'
+import type { FilterCategoriesQuery } from '@serenity/api/serenity/public'
+import type { ReactElement }          from 'react'
 
-import { SearchResults }  from '@serenity/ui/search'
+import { useIntl }                    from 'react-intl'
+import React                          from 'react'
 
-import { Projects }       from './view.js'
-import { useResults }     from './hook/hook.js'
-import messages           from '../../locales/results.js'
+import { SearchResults }              from '@serenity/ui/search'
+
+import { Filters }                    from '../filters/fragment.js'
+import { useFilters }                 from '../../../../../hook/hook.js'
+import messages                       from '../../locales/results.js'
+
 interface Props {
-  activeCategory: string
-  query: string
-  onSearch: (text: string) => void
-  onReset: () => void
-  children?: ReactNode
+  failed: boolean
+  empty: boolean
+  groups: FilterCategoriesQuery['categoryGroups']['rows']
+  children: ReactElement
 }
-export function Results({ activeCategory, query, onSearch, onReset, children }: Props) {
+
+export function Results({ groups, failed, empty, children }: Props) {
   const intl = useIntl()
-  const { items, loading, error, retry } = useResults(query, activeCategory)
+  const { query, category, select, search, reset, retry, loading } = useFilters()
   return (
     <SearchResults
       name={intl.formatMessage(messages.orders)}
       loading={loading}
-      failed={Boolean(error)}
-      empty={items.length === 0}
+      failed={failed}
+      empty={empty}
       query={query}
       placeholder={intl.formatMessage(messages.search)}
-      filters={children}
+      filters={<Filters groups={groups} active={category} onSelect={select} />}
       onRetry={retry}
-      onReset={query || activeCategory ? onReset : undefined}
-      onSearch={onSearch}
+      onReset={query || category ? reset : undefined}
+      onSearch={search}
     >
-      <Projects items={items} />
+      {children}
     </SearchResults>
   )
 }

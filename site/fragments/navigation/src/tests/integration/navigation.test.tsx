@@ -20,7 +20,7 @@ const { default: Navigation } = await import('../../index.js')
 
 const SessionProvider = UserContext.Provider as React.Provider<string | null>
 
-it('keeps the catalog public and hides the cached profile after logout', async (t) => {
+it('keeps the catalog public and hides the server profile after logout', async (t) => {
   const requests: Array<string | undefined> = []
   const client = new ApolloClient({
     cache: new InMemoryCache(),
@@ -28,24 +28,15 @@ it('keeps the catalog public and hides the cached profile after logout', async (
       (operation) =>
         new Observable((observer) => {
           requests.push(operation.operationName)
-          observer.next({
-            data: {
-              me: {
-                id: 'member',
-                __typename: 'User',
-                profile: {
-                  type: 'customer',
-                  photo: null,
-                  personalInformation: { firstName: 'Алиса' },
-                },
-                member: null,
-              },
-            },
-          })
           observer.complete()
         })
     ),
   })
+  const me = {
+    id: 'member',
+    profile: { type: 'customer', photo: null, personalInformation: { firstName: 'Алиса' } },
+    member: null,
+  }
   t.after(() => {
     client.stop()
   })
@@ -59,7 +50,7 @@ it('keeps the catalog public and hides the cached profile after logout', async (
     <ApolloProvider client={client}>
       <SessionProvider value={user}>
         <IntlProvider locale='ru' defaultLocale='ru' messages={{ 'navigation.login': 'Вход' }}>
-          <Navigation {...props} projectsUrl={projectsUrl} />
+          <Navigation me={me} {...props} projectsUrl={projectsUrl} />
         </IntlProvider>
       </SessionProvider>
     </ApolloProvider>
@@ -84,7 +75,7 @@ it('keeps the catalog public and hides the cached profile after logout', async (
   fireEvent.click(account)
   assert.equal(view.queryByText('Вход'), null)
   assert.equal(view.queryByText('Мои отклики'), null)
-  assert.deepEqual(requests, ['Me'])
+  assert.deepEqual(requests, [])
 
   assert.equal(view.container.querySelector('a[href=""]'), null)
   const destination = 'https://cabinet.example.test/projects'
@@ -93,5 +84,5 @@ it('keeps the catalog public and hides the cached profile after logout', async (
   view.rerender(menu(null))
   assert.ok(view.getByText('Вход'))
   assert.equal(view.queryByText('Алиса'), null)
-  assert.deepEqual(requests, ['Me'])
+  assert.deepEqual(requests, [])
 })

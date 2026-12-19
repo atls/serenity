@@ -1,19 +1,17 @@
 import 'global-jsdom/register'
 import '@serenity/ui/tests/hyperion'
 
-import assert                              from 'node:assert/strict'
-import { it }                              from 'node:test'
+import assert           from 'node:assert/strict'
+import { it }           from 'node:test'
 
-import { MockedProvider }                  from '@apollo/client/testing/react'
-import { fireEvent }                       from '@testing-library/react'
-import { render }                          from '@testing-library/react'
-import { MemoryRouterProvider }            from 'next-router-mock/MemoryRouterProvider/next-13.5'
-import { IntlProvider }                    from 'react-intl'
-import React                               from 'react'
+import { fireEvent }    from '@testing-library/react'
+import { render }       from '@testing-library/react'
+import { IntlProvider } from 'react-intl'
+import React            from 'react'
 
-import { SearchProjectsDocument as query } from '@serenity/api/serenity/public'
+import { Navigation }   from '@serenity/ui/tests/navigation'
 
-const { Results } = await import('../../fragment.js')
+const { ProjectsPage } = await import('@collaboration/client/project/list')
 
 it('renders a project from the category search and keeps the query visible', async (t) => {
   const row = {
@@ -27,7 +25,6 @@ it('renders a project from the category search and keeps the query visible', asy
       profile: { personalInformation: { firstName: 'Test', lastName: 'Customer' }, photo: null },
     },
   }
-  const request = { query, variables: { query: 'floor', filters: { categoryId: 'repairs' } } }
   const result = {
     data: {
       search: {
@@ -46,18 +43,11 @@ it('renders a project from the category search and keeps the query visible', asy
     },
   }
   const view = render(
-    <MemoryRouterProvider url='/projects?q=floor&catId=repairs'>
-      <MockedProvider mocks={[{ request, result }]}>
-        <IntlProvider locale='ru' defaultLocale='ru'>
-          <Results
-            query='floor'
-            activeCategory='repairs'
-            onSearch={t.mock.fn()}
-            onReset={t.mock.fn()}
-          />
-        </IntlProvider>
-      </MockedProvider>
-    </MemoryRouterProvider>
+    <Navigation url='/projects?q=floor&catId=repairs' routes={[]}>
+      <IntlProvider locale='ru' defaultLocale='ru'>
+        <ProjectsPage items={result.data.search.projects.rows} groups={[]} failed={false} />
+      </IntlProvider>
+    </Navigation>
   )
   t.after(view.unmount)
   assert.equal(view.getByDisplayValue('floor'), view.getByRole('searchbox'))
@@ -69,30 +59,24 @@ it('renders a project from the category search and keeps the query visible', asy
   assert.equal(view.getAllByText('Test Customer').length, 5)
 })
 
-it('distinguishes a failed search from no results and retries the same filters', async (t) => {
-  const request = { query, variables: { query: 'floor', filters: { categoryId: 'repairs' } } }
-  const mocks = [
-    { request, error: new Error('failed'), delay: 20 },
-    { request, result: { data: { search: { projects: { rows: [] } } } } },
-  ]
-  const view = render(
-    <MemoryRouterProvider url='/projects?q=floor&catId=repairs'>
-      <MockedProvider mocks={mocks}>
-        <IntlProvider locale='ru' defaultLocale='ru'>
-          <Results
-            query='floor'
-            activeCategory='repairs'
-            onSearch={t.mock.fn()}
-            onReset={t.mock.fn()}
-          />
-        </IntlProvider>
-      </MockedProvider>
-    </MemoryRouterProvider>
+it('retries the server search without losing the filters or confusing failure with an empty result', (t) => {
+  const routes: Array<string> = []
+  const retry = t.mock.fn()
+  const page = (failed: boolean) => (
+    <Navigation routes={routes} url='/projects?q=floor&catId=repairs' refresh={retry}>
+      <IntlProvider locale='ru' defaultLocale='ru'>
+        <ProjectsPage items={[]} groups={[]} failed={failed} />
+      </IntlProvider>
+    </Navigation>
   )
+  const view = render(page(true))
   t.after(view.unmount)
-  assert.ok(view.getByText('Ищем результаты…'))
   assert.equal(view.queryByText('Ничего не нашли'), null)
-  fireEvent.click(await view.findByRole('button', { name: 'Повторить' }))
-  assert.ok(await view.findByText('Ничего не нашли'))
+  fireEvent.click(view.getByRole('button', { name: 'Повторить' }))
+  assert.equal(retry.mock.callCount(), 1)
+  assert.deepEqual(routes, [])
+  view.rerender(page(false))
+  assert.ok(view.getByText('Ничего не нашли'))
+  assert.ok(view.getByDisplayValue('floor'))
   assert.equal(view.queryByRole('alert'), null)
 })

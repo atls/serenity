@@ -1,6 +1,5 @@
 import type { Specialist } from '../../interfaces/detail.js'
 
-import { useIntl }         from 'react-intl'
 import React               from 'react'
 
 import { Box }             from '@serenity/ui/layout'
@@ -11,10 +10,10 @@ import { heading }         from '@serenity/ui/layout'
 import { identity }        from '@serenity/ui/layout'
 import { panel }           from '@serenity/ui/layout'
 
+import { intl }            from '../../../../../intl.js'
 import { about }           from '../../styles.css.js'
 import messages            from '../../locales/messages.js'
 export function Feedback({ item }: { item: Specialist }) {
-  const intl = useIntl()
   if (!item.reviews.length) return null
   return (
     <Box className={about} flexDirection='column'>

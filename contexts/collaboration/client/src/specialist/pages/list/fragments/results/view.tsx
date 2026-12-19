@@ -1,6 +1,5 @@
 import type { SearchSpecialistsQuery } from '@serenity/api/serenity/public'
 
-import { useIntl }                     from 'react-intl'
 import React                           from 'react'
 
 import { Box }                         from '@serenity/ui/layout'
@@ -13,6 +12,7 @@ import { caption }                     from '@serenity/ui/layout'
 
 import { Contact }                     from '../../../../widgets/contact/index.js'
 import { Works }                       from '../../../../widgets/portfolio/view.js'
+import { intl }                        from '../../../../../intl.js'
 import { header }                      from './styles.css.js'
 import { card }                        from './styles.css.js'
 import { name }                        from './styles.css.js'
@@ -25,7 +25,6 @@ export function Specialists({
   loginUrl?: (path: string) => string
   items: SearchSpecialistsQuery['search']['specialists']['rows']
 }) {
-  const intl = useIntl()
   return (
     <Box flexDirection='column'>
       {items.map((item) => {

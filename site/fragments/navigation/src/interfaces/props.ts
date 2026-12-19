@@ -1,4 +1,7 @@
+import type { MeQuery } from '@serenity/api/serenity/public'
+
 export interface Props {
+  me: MeQuery['me']
   brand?: string
   logo?: string
   registrationUrl: string

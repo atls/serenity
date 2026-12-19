@@ -10,7 +10,6 @@ import { fireEvent }                    from '@testing-library/react'
 import { IntlProvider }                 from 'react-intl'
 import React                            from 'react'
 
-import { MeDocument }                   from '@serenity/api/serenity/public'
 import { AddDiscussionMessageDocument } from '@serenity/api/serenity/public'
 import { ChatDiscussionsDocument }      from '@serenity/api/serenity/public'
 
@@ -27,7 +26,6 @@ for (const type of [null, 'customer', 'specialist']) {
       member: null,
     }
     const mocks = [
-      { request: { query: MeDocument }, result: { data: { me } }, delay: 0 },
       {
         request: {
           query: AddDiscussionMessageDocument,
@@ -44,7 +42,7 @@ for (const type of [null, 'customer', 'specialist']) {
       <MockedProvider mocks={mocks}>
         <IntlProvider locale='ru' defaultLocale='ru'>
           <Session value='viewer'>
-            <ChatProvider chat={<Chat />}>
+            <ChatProvider me={me} chat={<Chat />}>
               <Contact id='writer' name='Ann' compact />
             </ChatProvider>
           </Session>

@@ -1,37 +1,31 @@
-import type { NormalizedCacheObject } from '@apollo/client'
+import { headers }                 from 'next/headers'
+import { cache }                   from 'react'
 
-import { headers }                    from 'next/headers'
+import { MeDocument }              from '@serenity/api/serenity/public'
+import { resolveSessionUser }      from '@identity/kratos/session'
+import { createClient }            from '@serenity/api/serenity/public/client'
 
-import { CatalogCategoriesDocument }  from '@serenity/api/serenity/public'
-import { MeDocument }                 from '@serenity/api/serenity/public'
-import { resolveSessionUser }         from '@identity/kratos/session'
-import { createClient }               from '@serenity/api/serenity/public/client'
+import { publicConfig }            from '../config.js'
+import { resolveServerGatewayUrl } from '../config.js'
 
-import { publicConfig }               from '../config.js'
-import { resolveServerGatewayUrl }    from '../config.js'
-
-export async function storefront() {
+export function queryOptions() {
+  return {
+    fetchPolicy: 'no-cache' as const,
+    context: {
+      fetchOptions: { cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(10000) },
+    },
+  }
+}
+export const storefront = cache(async () => {
   const cookie = (await headers()).get('cookie') ?? undefined
   const options = publicConfig(process.env)
   const apolloUrl = resolveServerGatewayUrl(options.apolloUrl, process.env.INTERNAL_GATEWAY_URL)
   const client = createClient({ ...options, apolloUrl }, cookie)
-  const context = {
-    fetchOptions: { cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(10000) },
-  }
-  const [user] = await Promise.all([
-    resolveSessionUser(cookie),
-    client.query({ query: CatalogCategoriesDocument, context }),
-  ])
-  if (user) await client.query({ query: MeDocument, context })
-  const props = () => ({
-    ...options,
-    user,
-    apolloState: client.extract() as NormalizedCacheObject,
-    name: process.env.SERENITY_BRAND_NAME || 'Serenity',
-    logo: process.env.SERENITY_LOGO_URL,
-  })
-  return { client, context, props, user }
-}
+  const user = await resolveSessionUser(cookie)
+  const { data } = user ? await client.query({ query: MeDocument, ...queryOptions() }) : {}
+  const me = data?.me?.id === user ? data.me : null
+  return { client, options, user, me }
+})
 
 type Parameter = Array<string> | string | undefined
 export type SearchParams = Promise<{ q?: Parameter; catId?: Parameter }>

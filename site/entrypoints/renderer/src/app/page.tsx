@@ -2,7 +2,7 @@ import { HomePage }           from '@catalog/client/home'
 import { CategoriesDocument } from '@serenity/api/serenity/public'
 import { metadata as home }   from '@catalog/client/home'
 
-import { Storefront }         from './storefront.js'
+import { queryOptions }       from './request.js'
 import { storefront }         from './request.js'
 
 export function generateMetadata() {
@@ -19,11 +19,7 @@ export function generateMetadata() {
 }
 
 export default async function Page() {
-  const { client, context, props } = await storefront()
-  await client.query({ query: CategoriesDocument, context })
-  return (
-    <Storefront {...props()}>
-      <HomePage />
-    </Storefront>
-  )
+  const { client } = await storefront()
+  const { data } = await client.query({ query: CategoriesDocument, ...queryOptions() })
+  return <HomePage categories={data?.categories.rows ?? []} />
 }

@@ -1,15 +1,26 @@
-import { useIntl }        from 'react-intl'
-import React              from 'react'
+import type { FilterCategoriesQuery } from '@serenity/api/serenity/public'
 
-import { CategoryFilter } from '@catalog/client/category/filter'
+import { useIntl }                    from 'react-intl'
+import React                          from 'react'
 
-import messages           from '../../locales/messages.js'
+import { CategoryFilter }             from '@catalog/client/category/filter'
 
-export function Filters({ active, onSelect }: { active: string; onSelect: (id: string) => void }) {
+import messages                       from '../../locales/messages.js'
+
+export function Filters({
+  active,
+  onSelect,
+  groups,
+}: {
+  groups: FilterCategoriesQuery['categoryGroups']['rows']
+  active: string
+  onSelect: (id: string) => void
+}) {
   const intl = useIntl()
 
   return (
     <CategoryFilter
+      groups={groups}
       title={intl.formatMessage(messages.filterTitle)}
       activeCategory={active}
       selectCategory={onSelect}

@@ -1,6 +1,5 @@
 import type { SearchProjectsQuery } from '@serenity/api/serenity/public'
 
-import { useIntl }                  from 'react-intl'
 import React                        from 'react'
 
 import { Section }                  from '@serenity/ui/layout'
@@ -12,6 +11,7 @@ import { Condition }                from '@ui/condition'
 import { displayName }              from '@collaboration/client/specialist/name'
 import { caption }                  from '@serenity/ui/layout'
 
+import { intl }                     from '../../../../../intl.js'
 import { budget }                   from '../../../../budget.js'
 import { row }                      from './styles.css.js'
 import { line }                     from './styles.css.js'
@@ -25,7 +25,6 @@ import messages                     from '../../locales/results.js'
 type Project = SearchProjectsQuery['search']['projects']['rows'][number]
 
 function Order({ item }: { item: Project }) {
-  const intl = useIntl()
   const author = displayName(item.owner)
   return (
     <Section className={row} flexDirection='column'>
