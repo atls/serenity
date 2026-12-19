@@ -15,6 +15,7 @@ import { useReplies }               from './hook/hook.js'
 
 interface Props {
   incoming?: Array<Reply>
+  onUpdate?: () => void
   loginUrl?: string
   registrationUrl?: string
   id: string
@@ -27,13 +28,14 @@ const Replies = ({
   status = '',
   ownerName = {},
   incoming,
+  onUpdate,
   loginUrl,
   registrationUrl,
   me,
 }: Props & { me?: ProjectRepliesQuery['me'] }) => {
   const intl = useIntl()
   const [activeFilter, setActiveFilter] = useState('')
-  const { replies: dataReplies, ...data } = useReplies(id, incoming ?? me?.replies)
+  const { replies: dataReplies, ...data } = useReplies(id, incoming ?? me?.replies, onUpdate)
   const filteredReplies = activeFilter
     ? dataReplies.filter((reply) => reply.status === activeFilter)
     : dataReplies
@@ -65,6 +67,7 @@ export const ProjectReplies = (props: Props) => {
   const enabled = typeof user === 'string' && user.length > 0
   const { data: response } = useQuery(ProjectRepliesDocument, {
     skip: !enabled || incoming !== undefined,
+    fetchPolicy: 'no-cache',
     variables: { projectId: id },
   })
   const me = enabled && response?.me?.id === user ? response.me : null

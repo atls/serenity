@@ -18,7 +18,7 @@ import React                      from 'react'
 
 import { useReplies }             from '../../hook.js'
 
-it('refreshes the active profile, discussions, replies and project after accepting an offer', async (t) => {
+it('refreshes server data and active conversations after accepting an offer', async (t) => {
   const requests: Array<string> = []
   const client = new ApolloClient({
     cache: new InMemoryCache(),
@@ -75,7 +75,8 @@ it('refreshes the active profile, discussions, replies and project after accepti
     assert.equal(requests.length, queries.length)
   })
   requests.length = 0
-  const { result, unmount } = renderHook(() => useReplies('project-1'), {
+  const refresh = t.mock.fn()
+  const { result, unmount } = renderHook(() => useReplies('project-1', undefined, refresh), {
     wrapper: ({ children }: PropsWithChildren) => (
       <ApolloProvider client={client}>{children}</ApolloProvider>
     ),
@@ -85,12 +86,11 @@ it('refreshes the active profile, discussions, replies and project after accepti
     await result.current.onAcceptProject()
   })
   await waitFor(() => {
+    assert.equal(refresh.mock.callCount(), 1)
     assert.deepEqual(requests.toSorted(), [
       'ChatDiscussions',
       'ConfirmProjectReply',
-      'Me',
       'ProjectReplies',
-      'Projects',
     ])
   })
 })

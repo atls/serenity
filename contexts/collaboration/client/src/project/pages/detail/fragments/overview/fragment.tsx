@@ -1,6 +1,5 @@
 import type { ProjectsQuery } from '@serenity/api/serenity/public'
 
-import { useIntl }            from 'react-intl'
 import React                  from 'react'
 
 import { Gallery }            from '@serenity/ui/gallery'
@@ -10,22 +9,22 @@ import { Grid }               from '@serenity/ui/layout'
 import { Text }               from '@serenity/ui/text'
 import { Title }              from '@serenity/ui/text'
 import { Condition }          from '@ui/condition'
+import { intl }               from '@collaboration/client/intl'
+import { budget }             from '@collaboration/client/project/budget'
 import { title }              from '@serenity/ui/layout'
 import { panel }              from '@serenity/ui/layout'
 
-import { budget }             from '../../../../budget.js'
-import { labels }             from '../../../../locales/summary.js'
+import { labels }             from './locales/summary.js'
 import { facts }              from './styles.css.js'
 import { details }            from './styles.css.js'
 import { summary }            from './styles.css.js'
 import { description }        from './styles.css.js'
 import { subtitle }           from './styles.css.js'
-import summaryMessages        from '../../../../locales/summary.js'
-import messages               from '../../locales/messages.js'
+import messages               from './locales/messages.js'
+import summaryMessages        from './locales/summary.js'
 
 type Project = ProjectsQuery['projects']['rows'][number]
 export function Overview({ project }: { project: Project }) {
-  const intl = useIntl()
   const state = project.status
   const count = project.replyCount
   const label = Object.hasOwn(labels, state) ? labels[state as keyof typeof labels] : undefined

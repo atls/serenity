@@ -5,8 +5,9 @@ import type { Level }                        from './meter.js'
 import { PasswordInput as HyperionPassword } from '@atls-ui-parts/input'
 import React                                 from 'react'
 
-import { Box }                               from '../../layout/index.js'
-import { Text }                              from '../../text/index.js'
+import { Box }                               from '@serenity/ui/layout'
+import { Text }                              from '@serenity/ui/text'
+
 import { Meter }                             from './meter.js'
 import { appearance }                        from '../appearance.js'
 import { control }                           from '../styles.css.js'

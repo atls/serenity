@@ -67,11 +67,3 @@ globalStyle(`.${dropdownClassName} .rc-select-item-option-active`, {
   backgroundColor: color.surface.selection,
   color: color.text.action,
 })
-
-export const area = style({ gap: spacing.g16, minWidth: 0 })
-export const row = style({
-  gap: spacing.g24,
-  alignItems: 'baseline',
-  marginBottom: spacing.g8,
-  ...typography.heading.md,
-})

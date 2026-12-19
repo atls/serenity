@@ -1,10 +1,10 @@
-import type { destinations }    from '../links.js'
+import type { destinations }    from '@site/renderer-entrypoint/navigation'
 
 import { usePathname }          from 'next/navigation.js'
 import { useSearchParams }      from 'next/navigation.js'
 import { useSyncExternalStore } from 'react'
 
-import { navigation }           from '../links.js'
+import { navigation }           from '@site/renderer-entrypoint/navigation'
 
 function subscribe(update: () => void) {
   window.addEventListener('hashchange', update)

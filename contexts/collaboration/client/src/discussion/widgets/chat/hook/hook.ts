@@ -6,7 +6,6 @@ import { useCallback }                  from 'react'
 import { useEffect }                    from 'react'
 import { useState }                     from 'react'
 
-import { MeDocument }                   from '@serenity/api/serenity/public'
 import { ProjectRepliesDocument }       from '@serenity/api/serenity/public'
 import { ChatDiscussionsDocument }      from '@serenity/api/serenity/public'
 import { AddDiscussionMessageDocument } from '@serenity/api/serenity/public'
@@ -56,7 +55,7 @@ export const useChat = () => {
       variables: { input: { recipientId, message } },
       refetchQueries: ({ data: result }) =>
         result.addDiscussionMessage.result?.id
-          ? [MeDocument, ChatDiscussionsDocument, ProjectRepliesDocument]
+          ? [ChatDiscussionsDocument, ProjectRepliesDocument]
           : [],
       onCompleted: (response) => {
         if (response.addDiscussionMessage.result?.id) {

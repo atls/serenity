@@ -22,8 +22,9 @@ import React                       from 'react'
 import { AddProjectReplyDocument } from '@serenity/api/serenity/public'
 import { ProjectRepliesDocument }  from '@serenity/api/serenity/public'
 import { AddReplyMessageDocument } from '@serenity/api/serenity/public'
+import { Condition }               from '@ui/condition'
 
-const { ProjectReplies } = await import('../../index.js')
+const { ProjectReplies } = await import('@collaboration/client/project/replies')
 const { ProjectReply } = await import('../../view.js')
 
 const SessionProvider = UserContext.Provider as React.Provider<string | null>
@@ -86,6 +87,51 @@ it('requests replies for the open project only after sign-in', async (t) => {
   view.rerender(page(null, 'completed'))
   assert.equal(view.queryByRole('link', { name: 'Войти' }), null)
   assert.deepEqual(requests, [{ name: 'ProjectReplies', variables: { projectId: 'project-1' } }])
+})
+
+it('reads the saved reply on returning to a project in the same session', async (t) => {
+  const projectId = 'project'
+  const message = 'Available'
+  const request = { query: ProjectRepliesDocument, variables: { projectId } }
+  const me = { __typename: 'User', id: 'viewer', profile: { type: 'specialist', photo: null } }
+  const reply = {
+    id: 'reply',
+    status: 'new',
+    discussion: {
+      id: 'discussion',
+      messages: [{ id: 'one', content: message, author: null, member: null }],
+    },
+  }
+  const mocks = [
+    { request, result: { data: { me: { ...me, replies: [] } } } },
+    {
+      request: { query: AddProjectReplyDocument, variables: { input: { projectId, message } } },
+      result: { data: { addProjectReply: { errors: null, result: reply } } },
+    },
+    { request, result: { data: { me: { ...me, replies: [reply] } } } },
+  ]
+  const page = (open: boolean) => (
+    <MockedProvider mocks={mocks}>
+      <SessionProvider value={me.id}>
+        <IntlProvider locale='ru' defaultLocale='ru'>
+          <Condition match={open}>
+            <ProjectReplies id={projectId} status='published' />
+          </Condition>
+        </IntlProvider>
+      </SessionProvider>
+    </MockedProvider>
+  )
+  const view = render(page(true))
+  t.after(view.unmount)
+  fireEvent.change(await view.findByPlaceholderText('Введите ваше сообщение'), {
+    target: { value: message },
+  })
+  fireEvent.click(view.getByRole('button', { name: 'Откликнуться' }))
+  assert.ok(await view.findByText(message))
+  view.rerender(page(false))
+  view.rerender(page(true))
+  assert.ok(await view.findByText(message))
+  assert.equal(view.queryByRole('button', { name: 'Откликнуться' }), null)
 })
 
 const TestComponent = () => {

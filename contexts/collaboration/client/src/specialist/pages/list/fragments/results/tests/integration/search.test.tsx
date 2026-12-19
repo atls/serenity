@@ -1,19 +1,17 @@
 import 'global-jsdom/register'
 import '@serenity/ui/tests/hyperion'
 
-import assert                                 from 'node:assert/strict'
-import { it }                                 from 'node:test'
+import assert           from 'node:assert/strict'
+import { it }           from 'node:test'
 
-import { MockedProvider }                     from '@apollo/client/testing/react'
-import { fireEvent }                          from '@testing-library/react'
-import { render }                             from '@testing-library/react'
-import { MemoryRouterProvider }               from 'next-router-mock/MemoryRouterProvider/next-13.5'
-import { IntlProvider }                       from 'react-intl'
-import React                                  from 'react'
+import { fireEvent }    from '@testing-library/react'
+import { render }       from '@testing-library/react'
+import { IntlProvider } from 'react-intl'
+import React            from 'react'
 
-import { SearchSpecialistsDocument as query } from '@serenity/api/serenity/public'
+import { Navigation }   from '@serenity/ui/tests/navigation'
 
-const { Results } = await import('../../fragment.js')
+const { SpecialistsPage } = await import('@collaboration/client/specialist/list')
 
 it('renders a specialist from the specialisation search and keeps the query visible', async (t) => {
   const row = {
@@ -28,32 +26,22 @@ it('renders a specialist from the specialisation search and keeps the query visi
     ],
     rating: 0,
   }
-  const request = { query, variables: { query: 'floor', filters: { specialisationId: 'repairs' } } }
-  const result = {
-    data: {
-      search: {
-        specialists: { rows: [row, { ...row, id: 'missing', profile: null, portfolio: [] }] },
-      },
-    },
-  }
+  const items = [row, { ...row, id: 'missing', profile: null, portfolio: [] }]
   const view = render(
-    <MemoryRouterProvider url='/specialists?q=floor&catId=repairs'>
-      <MockedProvider mocks={[{ request, result }]}>
-        <IntlProvider locale='ru' defaultLocale='ru'>
-          <Results
-            query='floor'
-            activeCategory='repairs'
-            loginUrl={(path) =>
-              `https://accounts.example.test/login?return_to=${encodeURIComponent(
-                `https://site.example.test${path}`
-              )}`
-            }
-            onSearch={t.mock.fn()}
-            onReset={t.mock.fn()}
-          />
-        </IntlProvider>
-      </MockedProvider>
-    </MemoryRouterProvider>
+    <Navigation url='/specialists?q=floor&catId=repairs' routes={[]}>
+      <IntlProvider locale='ru' defaultLocale='ru'>
+        <SpecialistsPage
+          items={items}
+          groups={[]}
+          failed={false}
+          loginUrl={(path) =>
+            `https://accounts.example.test/login?return_to=${encodeURIComponent(
+              `https://site.example.test${path}`
+            )}`
+          }
+        />
+      </IntlProvider>
+    </Navigation>
   )
   t.after(view.unmount)
   assert.equal(view.getByDisplayValue('floor'), view.getByRole('searchbox'))

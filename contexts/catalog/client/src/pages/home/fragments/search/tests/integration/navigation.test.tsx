@@ -2,36 +2,28 @@ import 'global-jsdom/register'
 import '@serenity/ui/tests/resize'
 import '@serenity/ui/tests/hyperion'
 
-import type { TestContext }            from 'node:test'
+import type { TestContext } from 'node:test'
 
-import assert                          from 'node:assert/strict'
-import { it }                          from 'node:test'
+import assert               from 'node:assert/strict'
+import { it }               from 'node:test'
 
-import { MockedProvider }              from '@apollo/client/testing/react'
-import { fireEvent }                   from '@testing-library/react'
-import { render }                      from '@testing-library/react'
-import { waitFor }                     from '@testing-library/react'
-import { IntlProvider }                from 'react-intl'
-import React                           from 'react'
+import { fireEvent }        from '@testing-library/react'
+import { render }           from '@testing-library/react'
+import { waitFor }          from '@testing-library/react'
+import { IntlProvider }     from 'react-intl'
+import React                from 'react'
 
-import { Navigation }                  from '@serenity/ui/tests/navigation'
-import { CategoriesDocument as query } from '@serenity/api/serenity/public'
+import { Navigation }       from '@serenity/ui/tests/navigation'
 
 const { SearchFragment } = await import('../../fragment.js')
 
 function renderSearch(t: TestContext) {
   const routes: Array<string> = []
-  const categories = {
-    request: { query },
-    result: { data: { categories: { rows: [{ id: 'repairs', name: 'Repair' }] } } },
-  }
   const view = render(
     <Navigation url='/' routes={routes}>
-      <MockedProvider mocks={[categories]}>
-        <IntlProvider locale='ru' defaultLocale='ru'>
-          <SearchFragment />
-        </IntlProvider>
-      </MockedProvider>
+      <IntlProvider locale='ru' defaultLocale='ru'>
+        <SearchFragment categories={[{ id: 'repairs', name: 'Repair' }]} />
+      </IntlProvider>
     </Navigation>
   )
   t.after(view.unmount)

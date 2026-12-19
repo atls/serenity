@@ -9,9 +9,11 @@ import { Box }            from '@serenity/ui/layout'
 import { footerLinks }    from '@serenity/ui/footer'
 
 import { shell }          from './styles.css.js'
+
 export default async function Layout({ children }: { children: ReactNode }) {
   const locale = 'ru'
-  const value = (await cookies()).get('serenity-theme')?.value
+  const jar = await cookies()
+  const value = jar.get('serenity-theme')?.value
   const theme = value === 'light' || value === 'dark' ? value : undefined
   return (
     <html lang={locale} data-theme={theme}>

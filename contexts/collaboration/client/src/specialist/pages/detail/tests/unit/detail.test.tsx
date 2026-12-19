@@ -8,9 +8,7 @@ import { fireEvent }    from '@testing-library/react'
 import { IntlProvider } from 'react-intl'
 import React            from 'react'
 
-const { Feedback } = await import('../../fragments/feedback/fragment.js')
-const { About } = await import('../../fragments/about/fragment.js')
-const { Summary } = await import('../../fragments/summary/fragment.js')
+const { SpecialistPage } = await import('@collaboration/client/specialist/detail')
 const { Portfolio } = await import('../../fragments/portfolio/fragment.js')
 it('keeps feedback and details readable without either profile', (t) => {
   const item = {
@@ -27,9 +25,7 @@ it('keeps feedback and details readable without either profile', (t) => {
   }
   const view = render(
     <IntlProvider locale='ru' defaultLocale='ru'>
-      <Summary item={item} loginUrl='/login' />
-      <About item={item} />
-      <Feedback item={item} />
+      <SpecialistPage item={item} />
     </IntlProvider>
   )
   t.after(view.unmount)
@@ -40,15 +36,26 @@ it('keeps feedback and details readable without either profile', (t) => {
   assert.equal(view.queryByText('Связаться'), null)
 })
 
-it('renders the Specialists detail', (t) => {
-  const view = render(
-    <IntlProvider locale='ru' defaultLocale='ru' messages={{}}>
-      <Summary />
-    </IntlProvider>
-  )
+it('shows a company name and zero completed projects with the contact action', (t) => {
+  const item = {
+    id: 'company',
+    description: null,
+    profile: null,
+    interaction: { formOfWork: 'company', name: 'Studio', numberOfEmployees: '4' },
+    specialisation: null,
+    reviewCount: 0,
+    rating: 0,
+    completedProjects: 0,
+    portfolio: [],
+    reviews: [],
+  }
+  const view = render(<SpecialistPage item={item} contact='Contact' />)
   t.after(view.unmount)
-
-  assert.match(view.container.textContent, /Выполнено проектов/)
+  assert.ok(view.getByRole('heading', { name: 'Studio' }))
+  assert.ok(view.getByText('Выполнено проектов'))
+  assert.ok(view.getByText('0'))
+  assert.ok(view.getByText('4'))
+  assert.ok(view.getByText('Contact'))
 })
 
 it('tracks and reverses a gallery swipe relative to where the gesture began', (t) => {

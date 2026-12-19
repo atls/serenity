@@ -1,6 +1,6 @@
-import type { Specialist } from '../../interfaces/detail.js'
+import type { Specialist } from '@collaboration/client/specialist/detail/model'
+import type { ReactNode }  from 'react'
 
-import { useIntl }         from 'react-intl'
 import React               from 'react'
 
 import { Box }             from '@serenity/ui/layout'
@@ -9,32 +9,30 @@ import { Portrait }        from '@serenity/ui/portrait'
 import { Text }            from '@serenity/ui/text'
 import { Title }           from '@serenity/ui/text'
 import { Condition }       from '@ui/condition'
-import { displayName }     from '@collaboration/client/specialist/name'
-import { spacing }         from '@serenity/theme/tokens'
+import { intl }            from '@collaboration/client/intl'
+import { specialistTitle } from '@collaboration/client/specialist/title'
 import { title }           from '@serenity/ui/layout'
 import { heading }         from '@serenity/ui/layout'
 import { caption }         from '@serenity/ui/layout'
 
-import { Contact }         from '../../../../widgets/contact/index.js'
-import { surface }         from '../../styles.css.js'
-import { width }           from '../../styles.css.js'
-import { header }          from '../../styles.css.js'
-import { stats }           from '../../styles.css.js'
-import labels              from '../../../../locales/messages.js'
-import messages            from '../../locales/messages.js'
-export function Summary({ item, loginUrl }: { item?: Specialist; loginUrl?: string }) {
-  const intl = useIntl()
-  const name = displayName(item ?? {}) || intl.formatMessage(labels.unnamed)
-  const person = item?.profile
+import { width }           from '../layout.css.js'
+import { description }     from './styles.css.js'
+import { surface }         from './styles.css.js'
+import { header }          from './styles.css.js'
+import { stats }           from './styles.css.js'
+import messages            from './locales/messages.js'
+export function Summary({ item, contact }: { item: Specialist; contact?: ReactNode }) {
+  const name = specialistTitle(item)
+  const person = item.profile
   const avatar = person?.photo?.url
   return (
     <>
       <Box className={surface}>
         <Section className={`${width} ${header}`}>
-          <Box flexDirection='column' style={{ gap: spacing.g16 }}>
+          <Box flexDirection='column' className={description}>
             <Title className={title}>{name}</Title>
             <Text>
-              {intl.formatList(item?.specialisation?.main?.map((entry) => entry.name) ?? [], {
+              {intl.formatList(item.specialisation?.main?.map((entry) => entry.name) ?? [], {
                 type: 'unit',
               })}
             </Text>
@@ -47,9 +45,9 @@ export function Summary({ item, loginUrl }: { item?: Specialist; loginUrl?: stri
           <Text>{person?.address?.formatted}</Text>
           <Box flexDirection='column'>
             <Text className={caption}>{intl.formatMessage(messages.completedProjects)}</Text>
-            <Text className={heading}>{item?.completedProjects}</Text>
+            <Text className={heading}>{intl.formatNumber(item.completedProjects)}</Text>
           </Box>
-          <Condition value={item?.interaction?.numberOfEmployees}>
+          <Condition value={item.interaction?.numberOfEmployees}>
             {(count) => (
               <Box flexDirection='column'>
                 <Text className={caption}>{intl.formatMessage(messages.employees)}</Text>
@@ -57,11 +55,7 @@ export function Summary({ item, loginUrl }: { item?: Specialist; loginUrl?: stri
               </Box>
             )}
           </Condition>
-          <Condition value={item?.profile ? item : null}>
-            {(specialist) => (
-              <Contact id={specialist.id} name={name} photo={avatar} href={loginUrl} />
-            )}
-          </Condition>
+          {contact}
         </Box>
       </Section>
     </>
