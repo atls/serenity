@@ -8,8 +8,38 @@ import { fireEvent }    from '@testing-library/react'
 import { IntlProvider } from 'react-intl'
 import React            from 'react'
 
+const { Feedback } = await import('../../fragments/feedback/fragment.js')
+const { About } = await import('../../fragments/about/fragment.js')
 const { Summary } = await import('../../fragments/summary/fragment.js')
 const { Portfolio } = await import('../../fragments/portfolio/fragment.js')
+it('keeps feedback and details readable without either profile', (t) => {
+  const item = {
+    id: 'missing',
+    description: 'Repair',
+    profile: null,
+    interaction: null,
+    specialisation: null,
+    reviewCount: 1,
+    rating: 5,
+    completedProjects: 1,
+    portfolio: [],
+    reviews: [{ id: 'review', customer: null, rating: 5, comment: 'Great' }],
+  }
+  const view = render(
+    <IntlProvider locale='ru' defaultLocale='ru'>
+      <Summary item={item} loginUrl='/login' />
+      <About item={item} />
+      <Feedback item={item} />
+    </IntlProvider>
+  )
+  t.after(view.unmount)
+  assert.ok(view.getByText('Специалист'))
+  assert.ok(view.getByText('Repair'))
+  assert.ok(view.getByText('Автор недоступен'))
+  assert.ok(view.getByText('Great'))
+  assert.equal(view.queryByText('Связаться'), null)
+})
+
 it('renders the Specialists detail', (t) => {
   const view = render(
     <IntlProvider locale='ru' defaultLocale='ru' messages={{}}>

@@ -16,8 +16,8 @@ import messages            from '../../locales/messages.js'
 export function About({ item }: { item: Specialist }) {
   const intl = useIntl()
   const person = item.profile
-  const url = website(person.website)
-  const phone = person.contactInformation?.phone?.number
+  const url = website(person?.website)
+  const phone = person?.contactInformation?.phone?.number
   const related = item.specialisation?.additional
   return (
     <>
@@ -32,7 +32,7 @@ export function About({ item }: { item: Specialist }) {
           {intl.formatMessage(messages.phone)} {phone}
         </Text>
       </Condition>
-      <Condition value={url}>{(href) => <Link href={href}>{person.website}</Link>}</Condition>
+      <Condition value={url}>{(href) => <Link href={href}>{person?.website}</Link>}</Condition>
       <Condition match={Boolean(related?.length)}>
         <Box flexDirection='column' className={about}>
           <Text className={heading}>{intl.formatMessage(messages.additional)}</Text>

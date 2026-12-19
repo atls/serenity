@@ -19,17 +19,18 @@ export function Feedback({ item }: { item: Specialist }) {
   return (
     <Box className={about} flexDirection='column'>
       <Text className={heading}>
-        {intl.formatMessage(messages.reviews)} · {item.reviewCount}
+        {intl.formatMessage(messages.reviews)} · {intl.formatNumber(item.reviewCount)}
       </Text>
       <Text>
-        {intl.formatMessage(messages.rating)}: {item.rating}
+        {intl.formatMessage(messages.rating)}: {intl.formatNumber(item.rating)}
       </Text>
       {item.reviews.map((review) => {
-        const name = displayName({ profile: review.customer })
+        const name =
+          displayName({ profile: review.customer }) || intl.formatMessage(messages.unknownAuthor)
         return (
           <Box key={review.id} className={panel} flexDirection='column'>
             <Box className={identity}>
-              <Portrait name={name} url={review.customer.photo?.url} />
+              <Portrait name={name} url={review.customer?.photo?.url} />
               <Text>{name}</Text>
               <Text>{intl.formatNumber(review.rating)}</Text>
             </Box>

@@ -7,12 +7,9 @@ import type { storefront } from './request.js'
 
 import { ApolloProvider }  from '@apollo/client/react'
 import { UserProvider }    from '@atls/react-user'
-import { usePathname }     from 'next/navigation.js'
-import { useSearchParams } from 'next/navigation.js'
 import { useMemo }         from 'react'
 import dynamic             from 'next/dynamic.js'
 
-import { AccessContext }   from '@collaboration/client/access'
 import { ChatProvider }    from '@collaboration/client/discussion/session'
 import { Main }            from '@serenity/ui/layout'
 import { createClient }    from '@serenity/api/serenity/public/client'
@@ -38,9 +35,7 @@ export function Storefront({
   name,
   logo,
 }: Props) {
-  const pathname = usePathname()
-  const query = useSearchParams().toString()
-  const menu = useNavigation(links, `${pathname}?${query}`.replace(/\?$/u, ''))
+  const menu = useNavigation(links)
   const client = useMemo(
     () => createClient({ apolloUrl, credentials, apolloState }),
     [apolloUrl, credentials, apolloState]
@@ -49,10 +44,8 @@ export function Storefront({
     <ApolloProvider client={client}>
       <Session value={user}>
         <ChatProvider key={user} chat={<Chat />}>
-          <AccessContext value={menu}>
-            <Navigation {...menu} brand={name} logo={logo} />
-            <Main className={content}>{children}</Main>
-          </AccessContext>
+          <Navigation {...menu} brand={name} logo={logo} />
+          <Main className={content}>{children}</Main>
         </ChatProvider>
       </Session>
     </ApolloProvider>

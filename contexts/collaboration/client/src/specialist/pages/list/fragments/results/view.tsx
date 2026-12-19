@@ -7,11 +7,12 @@ import { Box }                         from '@serenity/ui/layout'
 import { Link }                        from '@serenity/ui/link'
 import { Portrait }                    from '@serenity/ui/portrait'
 import { Text }                        from '@serenity/ui/text'
+import { Condition }                   from '@ui/condition'
+import { displayName }                 from '@collaboration/client/specialist/name'
 import { caption }                     from '@serenity/ui/layout'
 
 import { Contact }                     from '../../../../widgets/contact/index.js'
 import { Works }                       from '../../../../widgets/portfolio/view.js'
-import { displayName }                 from '../../../../name.js'
 import { header }                      from './styles.css.js'
 import { card }                        from './styles.css.js'
 import { name }                        from './styles.css.js'
@@ -21,15 +22,15 @@ export function Specialists({
   items,
   loginUrl,
 }: {
-  loginUrl?: string
+  loginUrl?: (path: string) => string
   items: SearchSpecialistsQuery['search']['specialists']['rows']
 }) {
   const intl = useIntl()
   return (
     <Box flexDirection='column'>
       {items.map((item) => {
-        const title = displayName(item)
-        const photo = item.profile.photo?.url
+        const title = displayName(item) || intl.formatMessage(messages.unnamed)
+        const photo = item.profile?.photo?.url
         const url = `/specialists/${encodeURIComponent(item.id)}`
         return (
           <Box key={item.id} className={card} flexDirection='column'>
@@ -51,7 +52,9 @@ export function Specialists({
                   })}
                 </Text>
               </Box>
-              <Contact id={item.id} name={title} photo={photo} href={loginUrl} path={url} compact />
+              <Condition match={Boolean(item.profile)}>
+                <Contact id={item.id} name={title} photo={photo} href={loginUrl?.(url)} compact />
+              </Condition>
             </Box>
             <Text>{item.description}</Text>
             <Works works={item.portfolio} />

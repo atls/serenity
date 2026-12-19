@@ -9,7 +9,7 @@ import { Specialists }    from './view.js'
 import { useResults }     from './hook/hook.js'
 import messages           from '../../../../locales/messages.js'
 interface Props {
-  loginUrl?: string
+  loginUrl?: (path: string) => string
   activeCategory: string
   query: string
   onSearch: (text: string) => void

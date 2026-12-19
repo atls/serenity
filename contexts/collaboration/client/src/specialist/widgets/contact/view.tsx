@@ -19,11 +19,9 @@ export function Contact({
   name,
   photo,
   href,
-  path,
   compact = false,
 }: {
   compact?: boolean
-  path?: string
   id: string
   name: string
   photo?: string
@@ -39,11 +37,8 @@ export function Contact({
   const shape = compact ? trigger : action
   if (!user) {
     if (!href) return null
-    const login = new URL(href)
-    const back = login.searchParams.get('return_to')
-    if (path && back) login.searchParams.set('return_to', new URL(path, back).href)
     return (
-      <Link aria-label={label} className={shape} href={login.href} variant='standalone'>
+      <Link aria-label={label} className={shape} href={href} variant='standalone'>
         {content}
       </Link>
     )

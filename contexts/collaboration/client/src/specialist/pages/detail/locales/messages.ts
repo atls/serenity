@@ -3,6 +3,7 @@ import { defineMessages } from 'react-intl'
 const scope = 'specialist.details'
 
 export default defineMessages({
+  unknownAuthor: { id: 'specialist.details.unknownAuthor', defaultMessage: 'Автор недоступен' },
   pro: {
     id: `${scope}.pro`,
     defaultMessage: 'PRO',

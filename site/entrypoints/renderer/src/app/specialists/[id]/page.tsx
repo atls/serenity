@@ -1,13 +1,14 @@
-import { notFound }       from 'next/navigation'
-import { cache }          from 'react'
+import { notFound }      from 'next/navigation'
+import { cache }         from 'react'
 
-import { SpecialistPage } from '@collaboration/client/specialist/detail'
-import { request }        from '@collaboration/client/specialist/detail'
-import { select }         from '@collaboration/client/specialist/detail'
-import { displayName }    from '@collaboration/client/specialist/name'
+import { request }       from '@collaboration/client/specialist/detail/server'
+import { select }        from '@collaboration/client/specialist/detail/server'
+import { fallbackTitle } from '@collaboration/client/specialist/detail/server'
+import { displayName }   from '@collaboration/client/specialist/name'
 
-import { Storefront }     from '../../storefront.js'
-import { storefront }     from '../../request.js'
+import { Storefront }    from '../../storefront.js'
+import { Detail }        from './detail.js'
+import { storefront }    from '../../request.js'
 
 type Params = { params: Promise<{ id: string }> }
 const load = cache(async (id: string) => {
@@ -19,14 +20,15 @@ const load = cache(async (id: string) => {
 })
 export async function generateMetadata({ params }: Params) {
   const { item } = await load((await params).id)
-  return { title: displayName(item), description: item.description }
+  return { title: displayName(item) || fallbackTitle, description: item.description }
 }
 export default async function Page({ params }: Params) {
   const { id } = await params
   const { props } = await load(id)
+  const options = props()
   return (
-    <Storefront {...props()}>
-      <SpecialistPage id={id} />
+    <Storefront {...options}>
+      <Detail id={id} links={options.links} />
     </Storefront>
   )
 }

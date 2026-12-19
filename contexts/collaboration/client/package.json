@@ -4,14 +4,16 @@
   "license": "BSD-3-Clause",
   "type": "module",
   "exports": {
-    "./access": "./src/access.ts",
     "./discussion/chat": "./src/discussion/widgets/chat/index.ts",
     "./project/list": "./src/project/pages/list/index.ts",
-    "./specialist/list": "./src/specialist/pages/list/index.ts",
+    "./specialist/list": "./src/specialist/pages/list/page.tsx",
+    "./specialist/list/server": "./src/specialist/pages/list/index.ts",
     "./project/replies": "./src/project/widgets/replies/index.ts",
     "./specialist/name": "./src/specialist/name.ts",
-    "./project/detail": "./src/project/pages/detail/index.ts",
-    "./specialist/detail": "./src/specialist/pages/detail/index.ts",
+    "./project/detail": "./src/project/pages/detail/page.tsx",
+    "./project/detail/server": "./src/project/pages/detail/api/request.ts",
+    "./specialist/detail": "./src/specialist/pages/detail/page.tsx",
+    "./specialist/detail/server": "./src/specialist/pages/detail/index.ts",
     "./discussion/session": "./src/discussion/session.tsx"
   },
   "dependencies": {

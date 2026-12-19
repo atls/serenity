@@ -29,7 +29,13 @@ it('renders a specialist from the specialisation search and keeps the query visi
     rating: 0,
   }
   const request = { query, variables: { query: 'floor', filters: { specialisationId: 'repairs' } } }
-  const result = { data: { search: { specialists: { rows: [row] } } } }
+  const result = {
+    data: {
+      search: {
+        specialists: { rows: [row, { ...row, id: 'missing', profile: null, portfolio: [] }] },
+      },
+    },
+  }
   const view = render(
     <MemoryRouterProvider url='/specialists?q=floor&catId=repairs'>
       <MockedProvider mocks={[{ request, result }]}>
@@ -37,7 +43,11 @@ it('renders a specialist from the specialisation search and keeps the query visi
           <Results
             query='floor'
             activeCategory='repairs'
-            loginUrl='https://accounts.example.test/login?return_to=https%3A%2F%2Fsite.example.test%2F'
+            loginUrl={(path) =>
+              `https://accounts.example.test/login?return_to=${encodeURIComponent(
+                `https://site.example.test${path}`
+              )}`
+            }
             onSearch={t.mock.fn()}
             onReset={t.mock.fn()}
           />
@@ -53,6 +63,8 @@ it('renders a specialist from the specialisation search and keeps the query visi
     view.getByRole('link', { name: 'Профиль: Test Specialist' }).getAttribute('href'),
     '/specialists/specialist'
   )
+  assert.ok(view.getByRole('link', { name: 'Специалист' }))
+  assert.equal(view.queryByRole('link', { name: 'Написать: Специалист' }), null)
   const contact = view.getByRole('link', { name: 'Написать: Test Specialist' })
   assert.equal(
     new URL(contact.getAttribute('href') ?? '').searchParams.get('return_to'),

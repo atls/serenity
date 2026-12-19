@@ -1,3 +1,2 @@
-export { SpecialistsPage } from './page.js'
-export { metadata }        from './metadata.js'
-export { search }          from './fragments/results/api/request.js'
+export { metadata } from './metadata.js'
+export { search }   from './fragments/results/api/request.js'

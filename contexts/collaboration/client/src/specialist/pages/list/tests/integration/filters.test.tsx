@@ -17,7 +17,7 @@ import React              from 'react'
 
 import { Navigation }     from '@serenity/ui/tests/navigation'
 
-const { SpecialistsPage } = await import('../../index.js')
+const { SpecialistsPage } = await import('@collaboration/client/specialist/list')
 
 it('keeps the specialisation and unrelated URL parameters when clearing the specialist search', async (t) => {
   const routes: Array<string> = []
