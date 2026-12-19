@@ -5,10 +5,10 @@ import { useSyncExternalStore } from 'react'
 
 import { media }                from '@serenity/theme/tokens'
 
+import { dark }                 from '../../preference.js'
+import { subscribe }            from '../../preference.js'
+import { apply }                from '../../preference.js'
 import { transition }           from '../motion.js'
-import { dark }                 from '../preference.js'
-import { subscribe }            from '../preference.js'
-import { apply }                from '../preference.js'
 
 export function useThemeSwitch(initialDark: boolean, orbit: boolean) {
   const active = useSyncExternalStore(subscribe, dark, () => initialDark)

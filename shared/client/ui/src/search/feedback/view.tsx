@@ -5,6 +5,7 @@ import React                 from 'react'
 
 import { Button }            from '@serenity/ui/button'
 import { Box }               from '@serenity/ui/layout'
+import { Loader }            from '@serenity/ui/loader'
 import { Text }              from '@serenity/ui/text'
 import { Condition }         from '@ui/condition'
 
@@ -12,7 +13,6 @@ import { messages }          from './locales/messages.js'
 import { container }         from './styles.css.js'
 import { heading }           from './styles.css.js'
 import { failure }           from './styles.css.js'
-import { wave }              from './wave.css.js'
 
 interface Props {
   loading: boolean
@@ -28,7 +28,7 @@ export function Feedback({ loading, failed, empty, onRetry, onReset, children }:
   if (loading)
     return (
       <Box role='status' className={container} flexDirection='column'>
-        <Box aria-hidden className={wave} />
+        <Loader />
         <Text>{intl.formatMessage(messages.loading)}</Text>
       </Box>
     )
