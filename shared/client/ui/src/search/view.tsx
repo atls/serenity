@@ -1,53 +1,35 @@
-import type { SelectProps as RcSelectProps } from '@rc-component/select'
-import type { ComponentType }                from 'react'
+import { SearchInput }      from '@atls-ui-parts/input'
+import { useEffect }        from 'react'
+import { useEffectEvent }   from 'react'
+import { useState }         from 'react'
+import React                from 'react'
 
-import { SearchInput }                       from '@atls-ui-parts/input'
-import selectModule                          from '@rc-component/select'
-import { useEffect }                         from 'react'
-import { useEffectEvent }                    from 'react'
-import { useState }                          from 'react'
-import React                                 from 'react'
+import { Button }           from '@serenity/ui/button'
+import { Condition }        from '@ui/condition'
+import { ArrowForwardIcon } from '@ui/icons'
+import { quiet }            from '@serenity/ui/button'
+import { appearance }       from '@serenity/ui/input'
 
-import { Button }                            from '@serenity/ui/button'
-import { Condition }                         from '@ui/condition'
-import { ArrowForwardIcon }                  from '@ui/icons'
-import { quiet }                             from '@serenity/ui/button'
-import { appearance }                        from '@serenity/ui/input'
+import { container }        from './styles.css.js'
+import { shapes }           from './styles.css.js'
+import { submitButton }     from './styles.css.js'
 
-import { container }                         from './styles.css.js'
-import { dropdownClassName }                 from './styles.css.js'
-import { shapes }                            from './styles.css.js'
-import { submitButton }                      from './styles.css.js'
-
-function resolveSelect(
-  entry: ComponentType<RcSelectProps<string>> | { default: ComponentType<RcSelectProps<string>> }
-) {
-  return 'default' in entry ? entry.default : entry
-}
-
-const RcSelect = resolveSelect(selectModule)
 const searchDelay = 500
 
 interface SearchProps {
-  autoFocus?: boolean
-  children?: React.ReactNode
   defaultValue?: string
   onSearch?: (value: string) => void
-  onSelect?: (value: string) => void
-  onSelectValue?: (value: string) => void
+  onSubmit?: (value: string) => void
   placeholder: string
   size?: keyof typeof shapes
 }
 
 export const Search = ({
-  children,
   size = 'normal',
   defaultValue = '',
-  autoFocus,
   placeholder,
   onSearch,
-  onSelect,
-  onSelectValue,
+  onSubmit,
 }: SearchProps) => {
   const [value, setValue] = useState(defaultValue)
   const [submitted, setSubmitted] = useState(defaultValue)
@@ -78,31 +60,16 @@ export const Search = ({
     }
   }, [value, submitted, liveSearch])
 
-  const inputProps = {
-    'aria-label': placeholder,
-    placeholder,
-    appearance,
-    shape: shapes[size],
-  }
-
-  if (!children) {
-    return (
-      <SearchInput
-        {...inputProps}
-        className={container}
-        value={value}
-        onChange={(event) => {
-          setValue(event.currentTarget.value)
-        }}
-      />
-    )
-  }
-
-  const field = (
+  return (
     <SearchInput
-      {...inputProps}
+      aria-label={placeholder}
+      placeholder={placeholder}
+      appearance={appearance}
+      shape={shapes[size]}
+      className={container}
+      value={value}
       trailingAddon={
-        <Condition value={onSelectValue}>
+        <Condition value={onSubmit}>
           {(submit) => (
             <Button
               appearance={quiet}
@@ -118,35 +85,14 @@ export const Search = ({
           )}
         </Condition>
       }
-    />
-  )
-
-  return (
-    <RcSelect
-      className={container}
-      popupClassName={dropdownClassName}
-      components={{ input: field }}
-      notFoundContent={null}
-      autoFocus={autoFocus}
-      defaultActiveFirstOption={false}
-      value={value}
-      mode='combobox'
-      listHeight={150}
-      showSearch={{ filterOption: true, optionFilterProp: 'label' }}
-      onSelect={onSelect}
-      onChange={setValue}
+      onChange={(event) => {
+        setValue(event.currentTarget.value)
+      }}
       onKeyDown={(event) => {
-        if (
-          event.key === 'Enter' &&
-          !event.defaultPrevented &&
-          !event.nativeEvent.isComposing &&
-          event.target instanceof HTMLInputElement
-        ) {
-          onSelectValue?.(value)
+        if (event.key === 'Enter' && !event.defaultPrevented && !event.nativeEvent.isComposing) {
+          onSubmit?.(event.currentTarget.value)
         }
       }}
-    >
-      {children}
-    </RcSelect>
+    />
   )
 }
