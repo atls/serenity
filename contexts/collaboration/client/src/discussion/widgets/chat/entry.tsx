@@ -2,7 +2,8 @@ import { useContext }   from 'react'
 import { useEffect }    from 'react'
 import React            from 'react'
 
-import { ChatSession }  from '../../session.js'
+import { ChatSession }  from '@collaboration/client/discussion/session'
+
 import { Chat as View } from './view.js'
 import { useChat }      from './hook/hook.js'
 

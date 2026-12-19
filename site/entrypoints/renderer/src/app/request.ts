@@ -26,9 +26,3 @@ export const storefront = cache(async () => {
   const me = data?.me?.id === user ? data.me : null
   return { client, options, user, me }
 })
-
-type Parameter = Array<string> | string | undefined
-export type SearchParams = Promise<{ q?: Parameter; catId?: Parameter }>
-export function first(value: Parameter) {
-  return (Array.isArray(value) ? value[0] : value) ?? ''
-}

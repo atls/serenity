@@ -26,18 +26,12 @@ it('renders a specialist from the specialisation search and keeps the query visi
     ],
     rating: 0,
   }
-  const result = {
-    data: {
-      search: {
-        specialists: { rows: [row, { ...row, id: 'missing', profile: null, portfolio: [] }] },
-      },
-    },
-  }
+  const items = [row, { ...row, id: 'missing', profile: null, portfolio: [] }]
   const view = render(
     <Navigation url='/specialists?q=floor&catId=repairs' routes={[]}>
       <IntlProvider locale='ru' defaultLocale='ru'>
         <SpecialistsPage
-          items={result.data.search.specialists.rows}
+          items={items}
           groups={[]}
           failed={false}
           loginUrl={(path) =>

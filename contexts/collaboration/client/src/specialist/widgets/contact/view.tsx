@@ -5,6 +5,7 @@ import { useContext }  from 'react'
 import { useIntl }     from 'react-intl'
 import React           from 'react'
 
+import { ChatSession } from '@collaboration/client/discussion/session'
 import { Button }      from '@serenity/ui/button'
 import { Link }        from '@serenity/ui/link'
 import { Text }        from '@serenity/ui/text'
@@ -12,10 +13,9 @@ import { ChatIcon }    from '@ui/icons'
 import { action }      from '@serenity/ui/layout'
 import { caption }     from '@serenity/ui/layout'
 
-import { ChatSession } from '../../../discussion/session.js'
 import { icon }        from './styles.css.js'
 import { trigger }     from './styles.css.js'
-import messages        from '../../locales/messages.js'
+import messages        from './locales/messages.js'
 export function Contact({
   id,
   name,

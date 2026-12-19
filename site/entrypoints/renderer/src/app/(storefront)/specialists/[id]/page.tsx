@@ -1,15 +1,14 @@
-import { notFound }       from 'next/navigation'
-import { cache }          from 'react'
+import { notFound }        from 'next/navigation'
+import { cache }           from 'react'
 
-import { SpecialistPage } from '@collaboration/client/specialist/detail'
-import { request }        from '@collaboration/client/specialist/detail/server'
-import { select }         from '@collaboration/client/specialist/detail/server'
-import { fallbackTitle }  from '@collaboration/client/specialist/detail/server'
-import { displayName }    from '@collaboration/client/specialist/name'
+import { SpecialistPage }  from '@collaboration/client/specialist/detail'
+import { request }         from '@collaboration/client/specialist/detail/server'
+import { select }          from '@collaboration/client/specialist/detail/server'
+import { specialistTitle } from '@collaboration/client/specialist/title'
+import { queryOptions }    from '@site/renderer-entrypoint/request'
+import { storefront }      from '@site/renderer-entrypoint/request'
 
-import { Message }        from './contact.js'
-import { queryOptions }   from '../../../request.js'
-import { storefront }     from '../../../request.js'
+import { Message }         from './contact.js'
 
 type Params = { params: Promise<{ id: string }> }
 const load = cache(async (id: string) => {
@@ -21,7 +20,7 @@ const load = cache(async (id: string) => {
 })
 export async function generateMetadata({ params }: Params) {
   const { item } = await load((await params).id)
-  return { title: displayName(item) || fallbackTitle, description: item.description }
+  return { title: specialistTitle(item), description: item.description }
 }
 export default async function Page({ params }: Params) {
   const { id } = await params
@@ -30,7 +29,7 @@ export default async function Page({ params }: Params) {
     <Message
       links={links}
       id={item.id}
-      name={displayName(item) || fallbackTitle}
+      name={specialistTitle(item)}
       photo={item.profile.photo?.url}
     />
   ) : null

@@ -1,14 +1,14 @@
-import type { Work } from '../../interfaces/detail.js'
+import type { Work } from '@collaboration/client/specialist/detail/model'
 
 import React         from 'react'
 
+import { Works }     from '@collaboration/client/specialist/portfolio'
 import { Section }   from '@serenity/ui/layout'
 import { Text }      from '@serenity/ui/text'
+import { intl }      from '@collaboration/client/intl'
 import { heading }   from '@serenity/ui/layout'
 
-import { Works }     from '../../../../widgets/portfolio/view.js'
-import { intl }      from '../../../../../intl.js'
-import messages      from '../../locales/messages.js'
+import messages      from './locales/messages.js'
 export function Portfolio({ works }: { works: Array<Work> }) {
   if (!works.length) return null
   return (

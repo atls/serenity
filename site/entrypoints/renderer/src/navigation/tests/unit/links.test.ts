@@ -1,9 +1,9 @@
 import assert           from 'node:assert/strict'
 import { it }           from 'node:test'
 
-import { navigation }   from '../../links.js'
-import { destinations } from '../../links.js'
-import { accessUrl }    from '../../links.js'
+import { navigation }   from '@site/renderer-entrypoint/navigation'
+import { destinations } from '@site/renderer-entrypoint/navigation'
+import { accessUrl }    from '@site/renderer-entrypoint/navigation'
 
 const site = 'https://market.example.test:8447'
 const accounts = 'https://login.example.test:8449'

@@ -4,10 +4,10 @@ import { cache }        from 'react'
 import { ProjectPage }  from '@collaboration/client/project/detail'
 import { request }      from '@collaboration/client/project/detail/server'
 import { select }       from '@collaboration/client/project/detail/server'
+import { queryOptions } from '@site/renderer-entrypoint/request'
+import { storefront }   from '@site/renderer-entrypoint/request'
 
 import { Replies }      from './replies.js'
-import { queryOptions } from '../../../request.js'
-import { storefront }   from '../../../request.js'
 
 type Params = { params: Promise<{ id: string }> }
 const load = cache(async (id: string) => {

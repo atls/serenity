@@ -1,4 +1,4 @@
-import { destinations } from './navigation/links.js'
+import { destinations } from '@site/renderer-entrypoint/navigation'
 
 export function publicConfig(env: Readonly<Record<string, string | undefined>>) {
   return {

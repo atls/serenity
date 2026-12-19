@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
 
 import { Main }           from '@serenity/ui/layout'
+import { Menu }           from '@site/renderer-entrypoint/navigation/menu'
+import { storefront }     from '@site/renderer-entrypoint/request'
 
-import { Menu }           from '../../navigation/menu.js'
 import { Session }        from '../session.js'
-import { storefront }     from '../request.js'
 import { content }        from '../styles.css.js'
 
 export default async function Layout({ children }: { children: ReactNode }) {

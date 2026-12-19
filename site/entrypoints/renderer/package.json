@@ -3,6 +3,14 @@
   "private": true,
   "license": "BSD-3-Clause",
   "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./search": "./src/app/search.ts",
+    "./request": "./src/app/request.ts",
+    "./navigation": "./src/navigation/links.ts",
+    "./navigation/menu": "./src/navigation/menu.tsx",
+    "./navigation/hook": "./src/navigation/hook/hook.ts"
+  },
   "main": "src/index.ts",
   "scripts": {
     "build": "yarn renderer build",

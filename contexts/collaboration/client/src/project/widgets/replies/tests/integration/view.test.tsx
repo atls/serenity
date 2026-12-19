@@ -24,7 +24,7 @@ import { ProjectRepliesDocument }  from '@serenity/api/serenity/public'
 import { AddReplyMessageDocument } from '@serenity/api/serenity/public'
 import { Condition }               from '@ui/condition'
 
-const { ProjectReplies } = await import('../../index.js')
+const { ProjectReplies } = await import('@collaboration/client/project/replies')
 const { ProjectReply } = await import('../../view.js')
 
 const SessionProvider = UserContext.Provider as React.Provider<string | null>

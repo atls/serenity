@@ -10,12 +10,11 @@ import { fireEvent }                    from '@testing-library/react'
 import { IntlProvider }                 from 'react-intl'
 import React                            from 'react'
 
+import { ChatProvider }                 from '@collaboration/client/discussion/session'
 import { AddDiscussionMessageDocument } from '@serenity/api/serenity/public'
 import { ChatDiscussionsDocument }      from '@serenity/api/serenity/public'
-
-import { ChatProvider }                 from '../../../../../discussion/session.js'
-const { Contact } = await import('../../view.js')
-const { Chat } = await import('../../../../../discussion/widgets/chat/index.js')
+const { Contact } = await import('@collaboration/client/specialist/contact')
+const { Chat } = await import('@collaboration/client/discussion/chat')
 const Session = UserContext.Provider as React.Provider<string | null>
 for (const type of [null, 'customer', 'specialist']) {
   it(`keeps contact and chat availability aligned for ${String(type)}`, async (t) => {

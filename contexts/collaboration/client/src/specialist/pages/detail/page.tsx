@@ -1,6 +1,5 @@
+import type { Specialist } from '@collaboration/client/specialist/detail/model'
 import type { ReactNode }  from 'react'
-
-import type { Specialist } from './interfaces/detail.js'
 
 import React               from 'react'
 

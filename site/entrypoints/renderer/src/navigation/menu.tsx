@@ -1,12 +1,10 @@
 'use client'
 
 import type { MeQuery }      from '@serenity/api/serenity/public'
+import type { destinations } from '@site/renderer-entrypoint/navigation'
 
-import type { destinations } from './links.js'
-
+import { useNavigation }     from '@site/renderer-entrypoint/navigation/hook'
 import Navigation            from '@site/navigation-fragment'
-
-import { useNavigation }     from './hook/hook.js'
 
 interface Props {
   links: ReturnType<typeof destinations>

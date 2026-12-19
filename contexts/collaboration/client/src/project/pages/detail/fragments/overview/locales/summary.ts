@@ -35,7 +35,6 @@ const labels = defineMessages({
 })
 
 export default {
-  ...labels,
   replyCount: defineMessage<{ count: number }>({
     id: `${scope}.reply_count`,
     defaultMessage: `{count, plural,

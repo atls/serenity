@@ -1,9 +1,8 @@
 import { HomePage }           from '@catalog/client/home'
 import { CategoriesDocument } from '@serenity/api/serenity/public'
 import { metadata as home }   from '@catalog/client/home'
-
-import { queryOptions }       from '../request.js'
-import { storefront }         from '../request.js'
+import { queryOptions }       from '@site/renderer-entrypoint/request'
+import { storefront }         from '@site/renderer-entrypoint/request'
 
 export function generateMetadata() {
   const name = process.env.SERENITY_BRAND_NAME || 'Serenity'

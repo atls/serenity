@@ -25,27 +25,19 @@ it('renders a project from the category search and keeps the query visible', asy
       profile: { personalInformation: { firstName: 'Test', lastName: 'Customer' }, photo: null },
     },
   }
-  const result = {
-    data: {
-      search: {
-        projects: {
-          rows: [
-            row,
-            ...Array.from({ length: 5 }, (_, i) => ({
-              ...row,
-              owner: i === 0 ? { profile: null } : row.owner,
-              id: String(i),
-              name: `Order ${i + 2}`,
-            })),
-          ],
-        },
-      },
-    },
-  }
+  const items = [
+    row,
+    ...Array.from({ length: 5 }, (_, i) => ({
+      ...row,
+      owner: i === 0 ? { profile: null } : row.owner,
+      id: String(i),
+      name: `Order ${i + 2}`,
+    })),
+  ]
   const view = render(
     <Navigation url='/projects?q=floor&catId=repairs' routes={[]}>
       <IntlProvider locale='ru' defaultLocale='ru'>
-        <ProjectsPage items={result.data.search.projects.rows} groups={[]} failed={false} />
+        <ProjectsPage items={items} groups={[]} failed={false} />
       </IntlProvider>
     </Navigation>
   )
