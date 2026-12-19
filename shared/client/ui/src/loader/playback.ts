@@ -1,9 +1,8 @@
 import type { Surface } from './surface.js'
 
 import { motion }       from '@serenity/theme/tokens'
-
-import { dark }         from '../preference.js'
-import { subscribe }    from '../preference.js'
+import { dark }         from '@serenity/ui/preference'
+import { subscribe }    from '@serenity/ui/preference'
 
 const loadSurface = async () => import('./surface.js')
 export function observe(canvas: HTMLCanvasElement, reduced: MediaQueryList, load = loadSurface) {

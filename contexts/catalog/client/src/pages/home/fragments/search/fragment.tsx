@@ -14,7 +14,7 @@ import { Title }                from '@serenity/ui/text'
 import { useSpecialistSearch }  from './hook/hook.js'
 import { hero }                 from './styles.css.js'
 import { headline }             from './styles.css.js'
-import messages                 from '../../locales/search.js'
+import messages                 from './locales/messages.js'
 
 export function SearchFragment({
   categories,

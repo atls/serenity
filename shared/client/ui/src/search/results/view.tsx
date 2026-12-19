@@ -9,8 +9,8 @@ import { Title }             from '@serenity/ui/text'
 import { columns }           from '@serenity/ui/layout'
 import { title }             from '@serenity/ui/layout'
 
-import { Feedback }          from './feedback/view.js'
-import { Search }            from './view.js'
+import { Feedback }          from '../feedback/view.js'
+import { Search }            from '../view.js'
 import { row }               from './styles.css.js'
 import { area }              from './styles.css.js'
 export function SearchResults({

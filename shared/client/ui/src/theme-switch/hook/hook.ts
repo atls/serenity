@@ -4,10 +4,10 @@ import { useState }             from 'react'
 import { useSyncExternalStore } from 'react'
 
 import { media }                from '@serenity/theme/tokens'
+import { dark }                 from '@serenity/ui/preference'
+import { subscribe }            from '@serenity/ui/preference'
+import { apply }                from '@serenity/ui/preference'
 
-import { dark }                 from '../../preference.js'
-import { subscribe }            from '../../preference.js'
-import { apply }                from '../../preference.js'
 import { transition }           from '../motion.js'
 
 export function useThemeSwitch(initialDark: boolean, orbit: boolean) {

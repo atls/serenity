@@ -1,9 +1,9 @@
 import React         from 'react'
 
+import { Text }      from '@serenity/ui/text'
 import { Condition } from '@ui/condition'
 import { motion }    from '@serenity/theme/tokens'
 
-import { Text }      from '../../text/index.js'
 import { outline }   from './styles.css.js'
 import { beam }      from './styles.css.js'
 import { flash }     from './styles.css.js'
