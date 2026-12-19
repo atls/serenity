@@ -55,11 +55,16 @@ it('requests replies for the open project only after sign-in', async (t) => {
   })
   const login = 'https://accounts.example.test/login'
   const register = 'https://accounts.example.test/registration'
-  const page = (user: string | null) => (
+  const page = (user: string | null, status = 'published') => (
     <ApolloProvider client={client}>
       <SessionProvider value={user}>
         <IntlProvider locale='ru' defaultLocale='ru'>
-          <ProjectReplies id='project-1' loginUrl={login} registrationUrl={register} />
+          <ProjectReplies
+            id='project-1'
+            status={status}
+            loginUrl={login}
+            registrationUrl={register}
+          />
         </IntlProvider>
       </SessionProvider>
     </ApolloProvider>
@@ -74,13 +79,26 @@ it('requests replies for the open project only after sign-in', async (t) => {
   assert.deepEqual(requests, [])
   view.rerender(page('test-user'))
   assert.ok(await view.findByRole('button', { name: 'Откликнуться' }))
+  for (const status of ['completed', 'selected', 'performed', 'draft']) {
+    view.rerender(page('test-user', status))
+    assert.equal(view.queryByRole('button', { name: 'Откликнуться' }), null)
+  }
+  view.rerender(page(null, 'completed'))
+  assert.equal(view.queryByRole('link', { name: 'Войти' }), null)
   assert.deepEqual(requests, [{ name: 'ProjectReplies', variables: { projectId: 'project-1' } }])
 })
 
 const TestComponent = () => {
   const intl = useIntl()
 
-  return <ProjectReply intl={intl} registrationUrl='/registration' loginUrl='/login' />
+  return (
+    <ProjectReply
+      status='published'
+      intl={intl}
+      registrationUrl='/registration'
+      loginUrl='/login'
+    />
+  )
 }
 
 it('renders the Project reply', (t) => {
@@ -107,6 +125,7 @@ it('invokes reply actions without passing the DOM click event to the mutation', 
     const Reply = () => (
       <ProjectReply
         intl={useIntl()}
+        status={replies?.length ? 'selected' : 'published'}
         profile={{ type: 'specialist' }}
         replies={replies}
         onAcceptProject={accept}

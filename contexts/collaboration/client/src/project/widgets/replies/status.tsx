@@ -25,7 +25,7 @@ export function Status({
   onChangeStatus,
 }: Pick<ViewProps, 'intl' | 'onChangeStatus' | 'status'> & { reply: Reply; author: ReplyAuthor }) {
   const current = options.find((option) => option.value === reply.status)
-  if (status !== 'published' && status !== 'draft')
+  if (status !== 'published' || reply.status === 'rejected')
     return current ? <Text>{intl.formatMessage(current.label)}</Text> : null
   return (
     <Box className={choices}>

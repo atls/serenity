@@ -15,8 +15,8 @@ import { useReplies }               from './hook/hook.js'
 
 interface Props {
   incoming?: Array<Reply>
-  loginUrl: string
-  registrationUrl: string
+  loginUrl?: string
+  registrationUrl?: string
   id: string
   status?: string
   ownerName?: { firstName?: string; lastName?: string }
@@ -68,6 +68,7 @@ export const ProjectReplies = (props: Props) => {
     variables: { projectId: id },
   })
   const me = enabled && response?.me?.id === user ? response.me : null
+  if (enabled && !incoming && !me) return null
   return (
     <Replies
       key={`${id}:${enabled ? user : 'guest'}:${incoming !== undefined ? 'incoming' : 'own'}`}

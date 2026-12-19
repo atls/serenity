@@ -20,7 +20,7 @@ import { reducer }                     from '../model/reducer.js'
 const memberQueries = ['Me', 'ChatDiscussions', 'ProjectReplies']
 
 export const useReplies = (projectId: string, replies?: Array<Reply>) => {
-  const [state, dispatch] = useReducer(reducer, initialState)
+  const [state, dispatch] = useReducer(reducer, { ...initialState, replies: replies ?? [] })
   const [visible, setVisible] = useState(false)
   const [replyChooseData, setReplyChooseData] = useState<
     (ReplyAuthor & { id: string }) | undefined
@@ -84,7 +84,7 @@ export const useReplies = (projectId: string, replies?: Array<Reply>) => {
     status: string,
     replyData: ReplyAuthor & { id: string }
   ) => {
-    if (status === 'draft' || status === 'published') {
+    if (status === 'published') {
       if (value === 'chosen') {
         resetSelection()
         setReplyChooseData(replyData)
@@ -116,7 +116,7 @@ export const useReplies = (projectId: string, replies?: Array<Reply>) => {
     setVisible(false)
   }
 
-  const [onAcceptProject] = useMutation(ConfirmProjectReplyDocument, {
+  const [onAcceptProject, acceptance] = useMutation(ConfirmProjectReplyDocument, {
     variables: {
       input: {
         projectId,
@@ -125,13 +125,13 @@ export const useReplies = (projectId: string, replies?: Array<Reply>) => {
     refetchQueries: [...memberQueries, 'Projects'],
   })
 
-  const [onRejectProject] = useMutation(RejectProjectReplyDocument, {
+  const [onRejectProject, rejection] = useMutation(RejectProjectReplyDocument, {
     variables: {
       input: {
         projectId,
       },
     },
-    refetchQueries: memberQueries,
+    refetchQueries: [...memberQueries, 'Projects'],
   })
 
   const responseMessage = messageData?.addProjectReply
@@ -156,7 +156,14 @@ export const useReplies = (projectId: string, replies?: Array<Reply>) => {
     commentErrors,
     choosing,
     selectionFailed: Boolean(selectionError || (responseChoose && !responseChoose.result)),
-    statusFailed: Boolean(statusError || (changed && !changed.changeReplyStatus.result)),
+    statusFailed: Boolean(
+      statusError ||
+      (changed && !changed.changeReplyStatus.result) ||
+      acceptance.error ||
+      (acceptance.data && !acceptance.data.confirmProjectReply.result) ||
+      rejection.error ||
+      (rejection.data && !rejection.data.rejectProjectReply.result)
+    ),
     loading,
     onChangeMessage,
     onChangeComment,

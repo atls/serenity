@@ -19,11 +19,24 @@ import { call }           from './styles.css.js'
 import messages           from './locales/messages.js'
 export function ProjectReply(props: ViewProps) {
   const user: unknown = useUser()
-  const { intl, profile, isOwner, statusFailed, replies = [], registrationUrl, loginUrl } = props
-  if (!user) return <Invitation registration={registrationUrl} login={loginUrl} />
+  const {
+    intl,
+    profile,
+    isOwner,
+    status,
+    statusFailed,
+    replies = [],
+    registrationUrl,
+    loginUrl,
+  } = props
+  const published = status === 'published'
+  if (!user) {
+    if (!published || (!loginUrl && !registrationUrl)) return null
+    return <Invitation registration={registrationUrl} login={loginUrl} />
+  }
   const owner = isOwner === true
   const specialist = !owner && profile?.type === 'specialist'
-  if (!owner && !specialist) return null
+  if (!owner && (!specialist || (!published && !replies.length))) return null
   return (
     <Section className={call} flexDirection='column'>
       <Text className={heading}>
@@ -33,10 +46,10 @@ export function ProjectReply(props: ViewProps) {
       <Condition match={owner}>
         <Filters {...props} />
       </Condition>
-      <Condition match={specialist && replies.at(0)?.status === 'chosen'}>
+      <Condition match={specialist && status === 'selected' && replies.at(0)?.status === 'chosen'}>
         <Offer {...props} />
       </Condition>
-      <Condition match={specialist && replies.length === 0}>
+      <Condition match={specialist && published && replies.length === 0}>
         <Compose {...props} />
       </Condition>
       <Condition match={Boolean(statusFailed)}>
