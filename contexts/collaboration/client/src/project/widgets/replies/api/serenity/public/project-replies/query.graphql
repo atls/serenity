@@ -8,37 +8,41 @@ query ProjectReplies($projectId: ID) {
       }
     }
     replies(projectId: $projectId) {
+      ...ReplyDetails
+    }
+  }
+}
+
+fragment ReplyDetails on Reply {
+  id
+  status
+  discussion {
+    id
+    messages {
       id
-      status
-      discussion {
+      content
+      author {
+        photo {
+          url
+        }
+        personalInformation {
+          firstName
+          lastName
+        }
+      }
+      member {
         id
-        messages {
-          id
-          content
-          author {
-            photo {
-              url
-            }
-            personalInformation {
-              firstName
-              lastName
-            }
+        rating
+        interaction {
+          formOfWork
+          name
+        }
+        specialisation {
+          main {
+            name
           }
-          member {
-            id
-            rating
-            interaction {
-              formOfWork
-              name
-            }
-            specialisation {
-              main {
-                name
-              }
-              additional {
-                name
-              }
-            }
+          additional {
+            name
           }
         }
       }

@@ -1,8 +1,6 @@
-import { defineMessages } from 'react-intl'
-
 const scope = 'account.login'
 
-export default defineMessages({
+export default {
   title: {
     id: `${scope}.title`,
     defaultMessage: 'Вход',
@@ -11,4 +9,4 @@ export default defineMessages({
     id: `${scope}.description`,
     defaultMessage: 'Мы собрали лучших мастеров в одном месте',
   },
-})
+} as const

@@ -95,15 +95,17 @@ export const startGateway = async (t: TestContext) => {
       const ids = filters?.id ?? []
       reads.push(...ids)
       return {
-        rows: ids.map((id) => ({
-          id,
-          profile: {
-            type: 'customer',
-            address: { formatted: 'private' },
-            contactInformation: { phone: { number: 'private' } },
-            website: 'https://example.test',
-          },
-        })),
+        rows: ids
+          .filter((id) => id !== 'missing')
+          .map((id) => ({
+            id,
+            profile: {
+              type: 'customer',
+              address: { formatted: 'private' },
+              contactInformation: { phone: { number: 'private' } },
+              website: 'https://example.test',
+            },
+          })),
       }
     }),
     updateProfile: unary<identity.UpdateProfileRequest>(({ id }) => {
@@ -112,11 +114,42 @@ export const startGateway = async (t: TestContext) => {
     }),
   })
   await add('collaboration', 'CollaborationService', {
-    getSpecialists: unary(() => ({ rows: [{ id: 'bob' }] })),
-    getProjects: unary(() => ({ rows: [{ id: 'project', customerId: 'alice' }] })),
-    getReplies: unary(() => ({ rows: [{ id: 'reply', projectId: 'project' }] })),
+    getSpecialists: unary<{ filters?: { id?: Array<string> } }>(({ filters }) => ({
+      rows: (filters?.id ?? ['bob']).map((id) => ({ id })),
+    })),
+    getReviews: unary(() => ({
+      rows: [{ id: 'review', specialistId: 'bob', customerId: 'missing', comment: 'Great' }],
+    })),
+    getProjects: unary<{ filters?: { id?: Array<string> } }>(({ filters }) => ({
+      rows: [
+        { id: 'project', customerId: 'alice' },
+        ...(filters?.id?.includes('orphan') ? [{ id: 'orphan', customerId: 'missing' }] : []),
+      ],
+    })),
+    getReplies: unary(() => ({
+      rows: [
+        {
+          id: 'reply',
+          projectId: 'project',
+          discussion: {
+            id: 'conversation',
+            messages: [{ id: 'one', authorId: 'missing', content: 'Offer' }],
+          },
+        },
+      ],
+    })),
     getChatDiscussions: unary(() => ({
-      rows: [{ id: 'chat', customerId: 'alice', specialistId: 'bob' }],
+      rows: [
+        {
+          id: 'chat',
+          customerId: 'alice',
+          specialistId: 'bob',
+          messages: [
+            { id: 'first', authorId: 'alice' },
+            { id: 'second', authorId: 'bob' },
+          ],
+        },
+      ],
     })),
   })
   const port = await new Promise<number>((resolve, reject) => {

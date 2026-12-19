@@ -1,8 +1,7 @@
-import { defineMessages } from 'react-intl'
-
 const scope = 'project.results'
 
-export default defineMessages({
+export default {
+  customer: { id: 'project.results.customer', defaultMessage: 'Заказчик' },
   orders: {
     id: `${scope}.orders`,
     defaultMessage: 'Заказы',
@@ -11,4 +10,4 @@ export default defineMessages({
     id: `${scope}.search`,
     defaultMessage: 'Поиск заказов',
   },
-})
+}

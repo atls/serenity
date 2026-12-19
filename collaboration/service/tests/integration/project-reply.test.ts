@@ -73,10 +73,12 @@ it('creates a project and its first reply over gRPC', async (t) => {
       await app.listen()
       const client: ClientGrpc = proxy
       const service = client.getService<collaboration.CollaborationService>('CollaborationService')
+      const customerId = randomUUID()
+      const specialistId = randomUUID()
       const { result: project } = await firstValueFrom(
         service
           .createProject({
-            customerId: randomUUID(),
+            customerId,
             categoryId: randomUUID(),
             name: 'Repair',
             description: 'Repair',
@@ -89,17 +91,48 @@ it('creates a project and its first reply over gRPC', async (t) => {
           .pipe(timeout(5000))
       )
       assert.equal(project?.id, 'P000001')
+      const projectId = project.id
+      const draft = await firstValueFrom(
+        service.addProjectReply({ projectId, specialistId, message: 'Early' }).pipe(timeout(5000))
+      )
+      assert.ok(draft.errors?.projectId)
+      assert.ok(!draft.result)
+      const publication = await firstValueFrom(
+        service.publishProject({ projectId, customerId }).pipe(timeout(5000))
+      )
+      assert.equal(publication.result?.status, 'published')
       const { result: reply } = await firstValueFrom(
         service
           .addProjectReply({
             projectId: project.id,
-            specialistId: randomUUID(),
+            specialistId,
             message: 'Available',
           })
           .pipe(timeout(5000))
       )
       assert.ok(reply?.id)
       assert.equal(reply.projectId, project.id)
+      const replyId = reply.id
+      const wrong = await firstValueFrom(
+        service.chooseSpecialist({ replyId, customerId: randomUUID() }).pipe(timeout(5000))
+      )
+      assert.ok(!wrong.result)
+      const selected = await firstValueFrom(
+        service.chooseSpecialist({ replyId, customerId }).pipe(timeout(5000))
+      )
+      assert.equal(selected.result?.status, 'selected')
+      const denied = await firstValueFrom(
+        service.confirmProjectReply({ projectId, specialistId: randomUUID() }).pipe(timeout(5000))
+      )
+      assert.ok(!denied.result)
+      const rejected = await firstValueFrom(
+        service.rejectProjectReply({ projectId, specialistId }).pipe(timeout(5000))
+      )
+      assert.equal(rejected.result?.status, 'rejected')
+      const stale = await firstValueFrom(
+        service.confirmProjectReply({ projectId, specialistId }).pipe(timeout(5000))
+      )
+      assert.ok(!stale.result)
     } finally {
       proxy.close()
       await app.close()

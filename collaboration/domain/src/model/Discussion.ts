@@ -21,6 +21,10 @@ export class Discussion extends AggregateRoot {
     return new Message(randomUUID(), this.id, authorId, content)
   }
 
+  hasParticipant(id: string) {
+    return Boolean(id && (this.customerId === id || this.specialistId === id))
+  }
+
   protected whenDiscussionCreated(event: DiscussionCreated): void {
     this.specialistId = event.specialistId
     this.customerId = event.customerId

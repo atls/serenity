@@ -20,7 +20,7 @@ import { reducer }                     from '../model/reducer.js'
 const memberQueries = ['Me', 'ChatDiscussions', 'ProjectReplies']
 
 export const useReplies = (projectId: string, replies?: Array<Reply>) => {
-  const [state, dispatch] = useReducer(reducer, initialState)
+  const [state, dispatch] = useReducer(reducer, { ...initialState, replies: replies ?? [] })
   const [visible, setVisible] = useState(false)
   const [replyChooseData, setReplyChooseData] = useState<
     (ReplyAuthor & { id: string }) | undefined
@@ -30,48 +30,63 @@ export const useReplies = (projectId: string, replies?: Array<Reply>) => {
     if (replies) dispatch({ type: 'LOAD', replies })
   }, [replies])
 
-  const onChangeMessage = useCallback((value: string) => {
-    dispatch({ type: 'MESSAGE', value })
-  }, [])
-
-  const onChangeComment = useCallback((value: string, id: string) => {
-    dispatch({ type: 'COMMENT', id, value })
-  }, [])
-
-  const [onSaveMessage, { data: messageData, loading }] = useMutation(AddProjectReplyDocument, {
-    variables: {
-      input: {
-        projectId,
-        message: state.message,
-      },
-    },
-  })
-
-  const [saveComment, { data: commentData }] = useMutation(AddReplyMessageDocument)
-
-  const onSaveComment = async (id: string) => {
-    const sent = state.comments[id] ?? ''
-    const { data } = await saveComment({
+  const [onSaveMessage, { data: messageData, loading, error: replyError, reset: resetReply }] =
+    useMutation(AddProjectReplyDocument, {
       variables: {
         input: {
-          replyId: id,
-          message: sent,
+          projectId,
+          message: state.message,
         },
       },
     })
-    const result = data?.addReplyMessage.result
-    if (result) dispatch({ type: 'COMMENT_SAVED', id, sent, result })
+
+  const [commentErrors, setCommentErrors] = useState<Record<string, boolean>>({})
+  const onChangeMessage = useCallback(
+    (value: string) => {
+      if (replyError || messageData) resetReply()
+      dispatch({ type: 'MESSAGE', value })
+    },
+    [resetReply, replyError, messageData]
+  )
+  const onChangeComment = useCallback((value: string, id: string) => {
+    dispatch({ type: 'COMMENT', id, value })
+    setCommentErrors((previous) => ({ ...previous, [id]: false }))
+  }, [])
+  const [saveComment] = useMutation(AddReplyMessageDocument)
+
+  const onSaveComment = async (id: string) => {
+    const sent = state.comments[id] ?? ''
+    try {
+      const { data } = await saveComment({ variables: { input: { replyId: id, message: sent } } })
+      const result = data?.addReplyMessage.result
+      setCommentErrors((previous) => ({ ...previous, [id]: !result }))
+      if (result) dispatch({ type: 'COMMENT_SAVED', id, sent, result })
+    } catch (error) {
+      setCommentErrors((previous) => ({ ...previous, [id]: true }))
+      window.reportError(error)
+    }
   }
 
-  const [changeStatus] = useMutation(ChangeReplyStatusDocument)
+  const [changeStatus, { data: changed, error: statusError }] = useMutation(
+    ChangeReplyStatusDocument,
+    { refetchQueries: ['Projects'] }
+  )
+
+  const [
+    chooseSpecialist,
+    { data: chooseData, loading: choosing, error: selectionError, reset: resetSelection },
+  ] = useMutation(ChooseSpecialistDocument, {
+    refetchQueries: [...memberQueries, 'Projects'],
+  })
 
   const onChangeStatus = (
     value: string,
     status: string,
     replyData: ReplyAuthor & { id: string }
   ) => {
-    if (status === 'draft' || status === 'published') {
+    if (status === 'published') {
       if (value === 'chosen') {
+        resetSelection()
         setReplyChooseData(replyData)
         setVisible(true)
       } else {
@@ -89,10 +104,6 @@ export const useReplies = (projectId: string, replies?: Array<Reply>) => {
     }
   }
 
-  const [chooseSpecialist, { data: chooseData }] = useMutation(ChooseSpecialistDocument, {
-    refetchQueries: memberQueries,
-  })
-
   const onChooseSpecialist = () => {
     if (!replyChooseData) return
     const variables = { input: { replyId: replyChooseData.id } }
@@ -105,7 +116,7 @@ export const useReplies = (projectId: string, replies?: Array<Reply>) => {
     setVisible(false)
   }
 
-  const [onAcceptProject] = useMutation(ConfirmProjectReplyDocument, {
+  const [onAcceptProject, acceptance] = useMutation(ConfirmProjectReplyDocument, {
     variables: {
       input: {
         projectId,
@@ -114,21 +125,20 @@ export const useReplies = (projectId: string, replies?: Array<Reply>) => {
     refetchQueries: [...memberQueries, 'Projects'],
   })
 
-  const [onRejectProject] = useMutation(RejectProjectReplyDocument, {
+  const [onRejectProject, rejection] = useMutation(RejectProjectReplyDocument, {
     variables: {
       input: {
         projectId,
       },
     },
-    refetchQueries: memberQueries,
+    refetchQueries: [...memberQueries, 'Projects'],
   })
 
   const responseMessage = messageData?.addProjectReply
-  const responseComment = commentData?.addReplyMessage
   const responseChoose = chooseData?.chooseSpecialist
 
   useEffect(() => {
-    closeChooseSpecialist()
+    if (responseChoose?.result) closeChooseSpecialist()
   }, [responseChoose])
 
   useEffect(() => {
@@ -140,11 +150,20 @@ export const useReplies = (projectId: string, replies?: Array<Reply>) => {
     }
   }, [responseMessage])
 
-  const errors = responseComment?.errors
-
   return {
     ...state,
-    errors,
+    replyFailed: Boolean(replyError || (responseMessage && !responseMessage.result)),
+    commentErrors,
+    choosing,
+    selectionFailed: Boolean(selectionError || (responseChoose && !responseChoose.result)),
+    statusFailed: Boolean(
+      statusError ||
+      (changed && !changed.changeReplyStatus.result) ||
+      acceptance.error ||
+      (acceptance.data && !acceptance.data.confirmProjectReply.result) ||
+      rejection.error ||
+      (rejection.data && !rejection.data.rejectProjectReply.result)
+    ),
     loading,
     onChangeMessage,
     onChangeComment,

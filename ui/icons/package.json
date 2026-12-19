@@ -11,8 +11,6 @@
     "remove": "0.1.5"
   },
   "devDependencies": {
-    "@emotion/react": "11.14.0",
-    "@emotion/styled": "11.14.1",
     "@svgr/core": "8.1.0",
     "@svgr/plugin-jsx": "8.1.0",
     "@types/node": "22.13.10",
@@ -21,8 +19,6 @@
     "react": "19.3.1"
   },
   "peerDependencies": {
-    "@emotion/react": "*",
-    "@emotion/styled": "*",
     "react": "*"
   }
 }

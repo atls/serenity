@@ -1,5 +1,7 @@
 import type { destinations }    from '../links.js'
 
+import { usePathname }          from 'next/navigation.js'
+import { useSearchParams }      from 'next/navigation.js'
 import { useSyncExternalStore } from 'react'
 
 import { navigation }           from '../links.js'
@@ -11,7 +13,10 @@ function subscribe(update: () => void) {
   }
 }
 
-export function useNavigation(links: ReturnType<typeof destinations>, path: string) {
+export function useNavigation(links: ReturnType<typeof destinations>) {
+  const pathname = usePathname()
+  const query = useSearchParams().toString()
+  const path = query ? `${pathname}?${query}` : pathname
   const current = useSyncExternalStore(
     subscribe,
     () => window.location.href,

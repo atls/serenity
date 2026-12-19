@@ -1,70 +1,57 @@
 import type { SearchProjectsQuery } from '@serenity/api/serenity/public'
-import type { IntlShape }           from 'react-intl'
 
+import { useIntl }                  from 'react-intl'
 import React                        from 'react'
 
-import { Search }                   from '@serenity/ui/search'
-import { Box }                      from '@ui/layout'
-import { Column }                   from '@ui/layout'
-import { Layout }                   from '@ui/layout'
-import { Text }                     from '@ui/text'
-import ProjectShort                 from '@fragments/project-short'
+import { Section }                  from '@serenity/ui/layout'
+import { Box }                      from '@serenity/ui/layout'
+import { Link }                     from '@serenity/ui/link'
+import { Portrait }                 from '@serenity/ui/portrait'
+import { Text }                     from '@serenity/ui/text'
+import { Condition }                from '@ui/condition'
+import { displayName }              from '@collaboration/client/specialist/name'
+import { caption }                  from '@serenity/ui/layout'
 
+import { budget }                   from '../../../../budget.js'
+import { row }                      from './styles.css.js'
+import { line }                     from './styles.css.js'
+import { name }                     from './styles.css.js'
+import { price }                    from './styles.css.js'
+import { customer }                 from './styles.css.js'
+import { person }                   from './styles.css.js'
+import { address }                  from './styles.css.js'
 import messages                     from '../../locales/results.js'
 
-export const Projects = ({
-  intl,
-  projects = [],
-  searchDefaultValue = '',
-  onSearch,
-}: {
-  intl: IntlShape
-  projects?: SearchProjectsQuery['search']['projects']['rows']
-  searchDefaultValue?: string
-  onSearch?: (value: string) => void
-}) => (
-  <Column>
-    <Layout flexBasis={48} alignItems='baseline'>
-      <Text fontSize='massive' fontWeight='semiBold'>
-        {intl.formatMessage(messages.orders)}
-      </Text>
-      <Layout flexBasis={32} />
-      <Text fontSize='huge' color='silver' fontWeight='medium'>
-        {projects.length}
-      </Text>
-    </Layout>
-    <Layout flexBasis={20} />
-    <Layout>
-      <Search
-        placeholder={intl.formatMessage(messages.search)}
-        defaultValue={searchDefaultValue}
-        onSearch={onSearch}
-      />
-    </Layout>
-    <Layout flexBasis={7} />
-    <Layout>
-      <Column>
-        {projects.map((project) => (
-          <Box
-            key={project.id}
-            my='7px'
-            pt={13}
-            pb={17}
-            px={[16, 25]}
-            width='100%'
-            border='black'
-            borderRadius='extra'
-          >
-            <ProjectShort
-              intl={intl}
-              {...project}
-              description={project.description ?? undefined}
-              publicationDate={project.publicationDate ?? undefined}
-            />
+type Project = SearchProjectsQuery['search']['projects']['rows'][number]
+
+function Order({ item }: { item: Project }) {
+  const intl = useIntl()
+  const author = displayName(item.owner)
+  return (
+    <Section className={row} flexDirection='column'>
+      <Condition match={Boolean(author)}>
+        <Box className={customer}>
+          <Portrait name={author} url={item.owner.profile?.photo?.url} size={44} />
+          <Box flexDirection='column'>
+            <Text className={person}>{author}</Text>
+            <Text className={caption}>{intl.formatMessage(messages.customer)}</Text>
           </Box>
-        ))}
-      </Column>
-    </Layout>
-    <Layout flexBasis={[40, 60, 80]} />
-  </Column>
-)
+        </Box>
+      </Condition>
+      <Box className={line}>
+        <Link className={name} href={`/projects/${encodeURIComponent(item.id)}`}>
+          {item.name}
+        </Link>
+        <Text className={price}>{budget(intl, item.budget)}</Text>
+        <Condition match={Boolean(item.address.formatted)}>
+          <Text className={address}>{item.address.formatted}</Text>
+        </Condition>
+      </Box>
+      <Text className={caption}>{item.category.name}</Text>
+      <Text>{item.description}</Text>
+    </Section>
+  )
+}
+export function Projects({ items }: { items: Array<Project> }) {
+  return items.map((item) => <Order key={item.id} item={item} />)
+}

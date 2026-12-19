@@ -1,86 +1,52 @@
-import type { ComponentType }             from 'react'
-import type { PropsWithChildren }         from 'react'
+import type { Drawer as Props } from './interfaces/drawer.js'
 
-import type { Drawer as Props }           from './interfaces/drawer.js'
+import React                    from 'react'
 
-import { WithUser as BaseWithUser }       from '@atls/react-user'
-import { WithoutUser as BaseWithoutUser } from '@atls/react-user'
-import React                              from 'react'
+import { Button }               from '@serenity/ui/button'
+import { Submit }               from '@serenity/ui/button'
+import { Nav }                  from '@serenity/ui/layout'
+import { Link }                 from '@serenity/ui/link'
+import { Condition }            from '@ui/condition'
+import { quiet }                from '@serenity/ui/button'
 
-import { Link }                           from '@serenity/ui/routing'
-import { Condition }                      from '@ui/condition'
-import { Item }                           from '@ui/drawer'
-import { Drawer as UIDrawer }             from '@ui/drawer'
-import { ArrowRightIcon }                 from '@ui/icons'
-import { LogoIcon }                       from '@ui/icons'
-import { Column }                         from '@ui/layout'
-import { Layout }                         from '@ui/layout'
+import { tray }                 from './styles.css.js'
+import { catalog }              from './styles.css.js'
+import { plain }                from './styles.css.js'
+import messages                 from './locales/messages.js'
 
-import { Logout }                         from './logout.js'
-import messages                           from './locales/messages.js'
-
-const WithUser = BaseWithUser as ComponentType<PropsWithChildren>
-const WithoutUser = BaseWithoutUser as ComponentType<PropsWithChildren>
-
-export const Drawer = ({ intl, type, visible, onClose, onOpenCatalog, menu }: Props) => (
-  <UIDrawer visible={visible} onClose={onClose}>
-    <Column pt={20}>
-      <Layout pl={20}>
-        <Link href='/'>
-          <LogoIcon width={104} height={40} color='dimgray' />
-        </Link>
-      </Layout>
-      <Layout flexBasis={20} />
-      <Layout>
-        <Item
-          icon={<ArrowRightIcon color='stormdust' />}
-          onClick={() => {
-            onClose()
-            onOpenCatalog()
-          }}
-        >
-          {intl.formatMessage(messages.catalog)}
-        </Item>
-      </Layout>
-      <Layout>
-        <Item href='/specialists'>{intl.formatMessage(messages.specialists)}</Item>
-      </Layout>
-      <Layout>
-        <Item href='/projects'>{intl.formatMessage(messages.orders)}</Item>
-      </Layout>
-      <WithUser>
-        <Condition match={type === 'specialist' && Boolean(menu.repliesUrl)}>
-          <Layout>
-            <Item href={menu.repliesUrl}>{intl.formatMessage(messages.myReplies)}</Item>
-          </Layout>
-        </Condition>
-        <Condition match={type === 'specialist' && Boolean(menu.portfolioUrl)}>
-          <Layout>
-            <Item href={menu.portfolioUrl}>{intl.formatMessage(messages.portfolio)}</Item>
-          </Layout>
-        </Condition>
-        <Condition match={type === 'customer' && Boolean(menu.projectsUrl)}>
-          <Layout>
-            <Item href={menu.projectsUrl}>{intl.formatMessage(messages.myProjects)}</Item>
-          </Layout>
-        </Condition>
-        <Condition match={type === 'customer' && Boolean(menu.newProjectUrl)}>
-          <Layout>
-            <Item href={menu.newProjectUrl}>{intl.formatMessage(messages.newMyProjects)}</Item>
-          </Layout>
-        </Condition>
-        <Layout>
-          <Item href={menu.settingsUrl}>{intl.formatMessage(messages.settings)}</Item>
-        </Layout>
-      </WithUser>
-      <Layout>
-        <WithUser>
-          <Logout action={menu.logoutUrl}>{intl.formatMessage(messages.logout)}</Logout>
-        </WithUser>
-        <WithoutUser>
-          <Item href={menu.loginUrl}>{intl.formatMessage(messages.login)}</Item>
-        </WithoutUser>
-      </Layout>
-    </Column>
-  </UIDrawer>
-)
+export function Drawer({ intl, type, visible, onClose, onOpenCatalog, menu, signedIn }: Props) {
+  if (!visible) return null
+  return (
+    <Nav className={tray} flexDirection='column'>
+      <Button type='button' shape={catalog} appearance={quiet} onClick={onOpenCatalog}>
+        {intl.formatMessage(messages.catalog)}
+      </Button>
+      <Link className={plain} href='/specialists' onClick={onClose}>
+        {intl.formatMessage(messages.specialists)}
+      </Link>
+      <Link className={plain} href='/projects' onClick={onClose}>
+        {intl.formatMessage(messages.orders)}
+      </Link>
+      <Condition value={type === 'specialist' ? menu.repliesUrl : null}>
+        {(href) => <Link href={href}>{intl.formatMessage(messages.myReplies)}</Link>}
+      </Condition>
+      <Condition value={type === 'specialist' ? menu.portfolioUrl : null}>
+        {(href) => <Link href={href}>{intl.formatMessage(messages.portfolio)}</Link>}
+      </Condition>
+      <Condition value={type === 'customer' ? menu.projectsUrl : null}>
+        {(href) => <Link href={href}>{intl.formatMessage(messages.myProjects)}</Link>}
+      </Condition>
+      <Condition value={type === 'customer' ? menu.newProjectUrl : null}>
+        {(href) => <Link href={href}>{intl.formatMessage(messages.newMyProjects)}</Link>}
+      </Condition>
+      <Condition match={signedIn}>
+        <Link href={menu.settingsUrl}>{intl.formatMessage(messages.settings)}</Link>
+        <Submit action={menu.logoutUrl}>{intl.formatMessage(messages.logout)}</Submit>
+      </Condition>
+      <Condition match={!signedIn}>
+        <Link href={menu.loginUrl}>{intl.formatMessage(messages.login)}</Link>
+        <Link href={menu.registrationUrl}>{intl.formatMessage(messages.register)}</Link>
+      </Condition>
+    </Nav>
+  )
+}

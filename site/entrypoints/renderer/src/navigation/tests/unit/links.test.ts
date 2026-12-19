@@ -32,6 +32,7 @@ it('does not invent a cabinet or derive a destination from the browser host', ()
   assert.equal(links.cabinet, null)
   assert.equal(links.settings, 'http://auth.example.test:3029/settings')
   for (const current of [
+    '//outside.example.test/',
     'https://outside.example.test/',
     'https://user@market.example.test:8447/',
   ]) {
@@ -40,6 +41,11 @@ it('does not invent a cabinet or derive a destination from the browser host', ()
       `${site}/`
     )
   }
+})
+
+it('returns from sign-in to the chosen specialist on the configured site', () => {
+  const login = accessUrl(destinations(env), 'login', '/specialists/example')
+  assert.equal(new URL(login).searchParams.get('return_to'), `${site}/specialists/example`)
 })
 
 it('requires public HTTP origins, not route addresses or credentials', () => {

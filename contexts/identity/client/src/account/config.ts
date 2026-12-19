@@ -24,10 +24,3 @@ export function accountConfig(
     },
   }
 }
-
-export interface AccountPageProps {
-  origin: string
-  site: string
-  name: string
-  back: string
-}

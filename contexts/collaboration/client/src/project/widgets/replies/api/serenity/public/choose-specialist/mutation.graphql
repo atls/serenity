@@ -1,5 +1,8 @@
 mutation ChooseSpecialist($input: ChooseSpecialistInput!) {
   chooseSpecialist(input: $input) {
+    errors {
+      replyId
+    }
     result {
       id
       status

@@ -37,6 +37,9 @@ export class Project {
   @Field()
   legalEntitiesOnly: boolean
 
+  @Field()
+  isOwner: boolean
+
   @Field((type) => ProjectOwner)
   owner: ProjectOwner
 

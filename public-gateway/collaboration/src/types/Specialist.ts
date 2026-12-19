@@ -31,8 +31,8 @@ export class Specialist {
   @Field({ nullable: true })
   description: string
 
-  @Field((type) => Profile)
-  profile: Profile
+  @Field(() => Profile, { nullable: true })
+  profile?: Profile | null
 
   @Field((type) => [Portfolio])
   portfolio: Array<Portfolio>

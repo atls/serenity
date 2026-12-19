@@ -1,5 +1,5 @@
-import type { ActiveChat } from '@ui/chat'
-import type { Discussion } from '@ui/chat'
+import type { ActiveChat } from './interfaces.js'
+import type { Discussion } from './interfaces.js'
 
 interface ChatState {
   messages: Record<string, string>

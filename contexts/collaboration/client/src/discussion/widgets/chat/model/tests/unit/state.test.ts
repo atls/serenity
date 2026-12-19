@@ -1,4 +1,4 @@
-import type { Discussion }      from '@ui/chat'
+import type { Discussion }      from '../../interfaces.js'
 
 import assert                   from 'node:assert/strict'
 import { it }                   from 'node:test'
@@ -20,7 +20,7 @@ const aliceOnServer: Discussion = {
     id: 'alice',
     profile: { personalInformation: { firstName: 'Alice', lastName: '' } },
   },
-  messages: [{ id: 'message-a', read: true, content: 'From the server' }],
+  messages: [{ id: 'message-a', isMine: false, read: true, content: 'From the server' }],
 }
 
 it('drops conversations and local drafts when the session ends', () => {

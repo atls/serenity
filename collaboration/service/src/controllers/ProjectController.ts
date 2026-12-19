@@ -35,8 +35,9 @@ export class ProjectController {
   @GrpcMethod('CollaborationService', 'addProjectReply')
   @UsePipes(grpcFieldValidation)
   async addProjectReply(request: AddProjectReplyCommand) {
-    const { id } = await this.projectService.addReply(request)
-    const result = await this.replyService.findOne(id)
+    const reply = await this.projectService.addReply(request)
+    if (!reply) return { errors: { projectId: 'Unavailable' } }
+    const result = await this.replyService.findOne(reply.id)
 
     return {
       result,

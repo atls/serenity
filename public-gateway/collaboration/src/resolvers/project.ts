@@ -48,13 +48,18 @@ export class ProjectResolver {
   }
 
   @ResolveField()
+  isOwner(@Root() { customerId }: collaboration.Project, @Context('user') user: string | null) {
+    return Boolean(user && user === customerId)
+  }
+
+  @ResolveField()
   async replies(
-    @Root() { id, customerId }: collaboration.Project,
+    @Root() project: collaboration.Project,
     @Context('user') user: string | null,
     @Loader(ReplyLoader.name)
     replyLoader: ReturnType<ReplyLoader['generateDataLoader']>
   ) {
-    return id && user && customerId === user ? replyLoader.load(id) : []
+    return project.id && this.isOwner(project, user) ? replyLoader.load(project.id) : []
   }
 
   @ResolveField()

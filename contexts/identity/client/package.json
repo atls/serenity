@@ -4,36 +4,32 @@
   "license": "BSD-3-Clause",
   "type": "module",
   "exports": {
-    "./account/layout": "./src/account/layout.tsx",
     "./account/config": "./src/account/config.ts",
-    "./account/login": "./src/account/pages/login/page.tsx",
-    "./account/registration": "./src/account/pages/registration/page.tsx",
-    "./account/recovery": "./src/account/pages/recovery/page.tsx",
-    "./account/settings": "./src/account/pages/settings/page.tsx",
-    "./account/origin": "./src/account/origin.ts"
+    "./account/login": "./src/account/pages/login/index.ts",
+    "./account/registration": "./src/account/pages/registration/index.ts",
+    "./account/recovery": "./src/account/pages/recovery/index.ts",
+    "./account/settings": "./src/account/pages/settings/index.ts",
+    "./account/origin": "./src/account/origin.ts",
+    "./account/locale": "./src/account/locale.tsx"
   },
   "dependencies": {
     "@ory/elements-react": "1.5.0",
     "@ory/nextjs": "1.1.0",
+    "@serenity/theme": "workspace:*",
+    "@serenity/ui": "workspace:*",
     "@ui/condition": "workspace:*",
-    "@ui/icons": "workspace:*",
-    "@ui/layout": "workspace:*",
-    "@ui/page-metadata": "workspace:*",
-    "@ui/text": "workspace:*",
+    "@vanilla-extract/css": "1.21.3",
+    "@zxcvbn-ts/core": "4.3.0",
+    "@zxcvbn-ts/language-common": "4.2.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@emotion/react": "11.14.0",
-    "@emotion/styled": "11.14.1",
     "@types/react": "19.3.3",
-    "@ui/theme": "workspace:*",
     "next": "16.5.1",
     "react-intl": "12.2.3"
   },
   "peerDependencies": {
-    "@emotion/react": "*",
-    "@emotion/styled": "*",
     "next": "16.5.1",
     "react-intl": "*"
   }

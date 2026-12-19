@@ -3,13 +3,33 @@ import { defineMessages } from 'react-intl'
 const scope = 'project.reply'
 
 export default defineMessages({
+  unknownAuthor: { id: 'project.reply.unknownAuthor', defaultMessage: 'Автор недоступен' },
+  replyFailed: {
+    id: 'project.reply.failed',
+    defaultMessage: 'Не удалось отправить отклик. Проверьте сообщение и повторите попытку.',
+  },
+  commentFailed: {
+    id: 'project.reply.comment.failed',
+    defaultMessage: 'Не удалось отправить сообщение. Попробуйте ещё раз.',
+  },
+  statusFailed: {
+    id: 'project.reply.status.failed',
+    defaultMessage: 'Не удалось изменить статус отклика.',
+  },
+  selection: { id: 'project.selection.title', defaultMessage: 'Выбор исполнителя' },
+  selectionFailed: {
+    id: 'project.selection.failed',
+    defaultMessage: 'Не удалось назначить исполнителя. Попробуйте ещё раз.',
+  },
+  cancel: { id: 'project.selection.cancel', defaultMessage: 'Отмена' },
+  assign: { id: 'project.selection.assign', defaultMessage: 'Назначить исполнителем' },
   yourResponse: {
     id: `${scope}.your_response`,
     defaultMessage: 'Ваш отклик',
   },
   response: {
     id: `${scope}.response`,
-    defaultMessage: 'Отклик',
+    defaultMessage: 'Отклик на заказ',
   },
   responses: {
     id: `${scope}.responses`,
@@ -25,12 +45,11 @@ export default defineMessages({
   },
   registration: {
     id: `${scope}.registration`,
-    defaultMessage:
-      'Чтобы откликнуться на этот проект, вам необходимо зарегистрироваться на сервисе как исполнитель. Вы можете сделать это прямо сейчас:',
+    defaultMessage: 'Войдите или зарегистрируйтесь как исполнитель, чтобы предложить свои условия.',
   },
   registrationButton: {
     id: `${scope}.registration_button`,
-    defaultMessage: 'Зарегистрировать аккаунт',
+    defaultMessage: 'Зарегистрироваться',
   },
   loginButton: {
     id: `${scope}.login_button`,

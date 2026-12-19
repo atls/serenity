@@ -46,6 +46,7 @@ export class CustomerService {
 
   async publishProject(command: PublishProjectCommand) {
     const project = await this.projectRepository.getById(command.projectId)
+    if (!project.isOwner(command.customerId)) return null
     const customer = await this.customerRepository.getById(project.customerId)
 
     customer.publishProject(project)
@@ -58,6 +59,7 @@ export class CustomerService {
 
   async completeProject(command: CompleteProjectCommand) {
     const project = await this.projectRepository.getById(command.projectId)
+    if (!project.isOwner(command.customerId)) return null
     const customer = await this.customerRepository.getById(project.customerId)
     const reply = await this.replyRepository.getById(project.selectedReplyId)
 

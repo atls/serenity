@@ -26,9 +26,7 @@ query ChatDiscussions {
         content
         read
         sendDate
-        member {
-          id
-        }
+        isMine
       }
     }
   }

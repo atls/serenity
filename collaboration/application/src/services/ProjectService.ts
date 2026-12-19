@@ -32,6 +32,7 @@ export class ProjectService {
 
   async update(command: UpdateProjectCommand) {
     const project = await this.projectRepository.getById(command.id)
+    if (!project.isOwner(command.customerId)) return null
 
     project.update(
       command.name,
@@ -51,6 +52,7 @@ export class ProjectService {
 
   async addReply(command: AddProjectReplyCommand) {
     const project = await this.projectRepository.getById(command.projectId)
+    if (!project.acceptsReply(command.specialistId)) return null
     const specialist = await this.specialistRepository.getById(command.specialistId)
     const customer = await this.customerRepository.getById(project.customerId)
 
@@ -68,9 +70,10 @@ export class ProjectService {
 
   async rejectReply(command: RejectProjectReplyCommand) {
     const project = await this.projectRepository.getById(command.projectId)
+    if (!project.selectedReplyId) return null
     const reply = await this.replyRepository.getById(project.selectedReplyId)
 
-    project.rejectReply(reply)
+    if (!project.rejectReply(reply, command.specialistId)) return null
 
     await this.projectRepository.save(project)
     await this.replyRepository.save(reply)
@@ -80,9 +83,10 @@ export class ProjectService {
 
   async confirmReply(command: ConfirmProjectReplyCommand) {
     const project = await this.projectRepository.getById(command.projectId)
+    if (!project.selectedReplyId) return null
     const reply = await this.replyRepository.getById(project.selectedReplyId)
 
-    project.confirmReply(reply)
+    if (!project.confirmReply(reply, command.specialistId)) return null
 
     await this.projectRepository.save(project)
     await this.replyRepository.save(reply)
@@ -94,7 +98,7 @@ export class ProjectService {
     const reply = await this.replyRepository.getById(command.replyId)
     const project = await this.projectRepository.getById(reply.projectId)
 
-    project.chooseSpecialist(reply)
+    if (!project.chooseSpecialist(reply, command.customerId)) return null
 
     await this.projectRepository.save(project)
     await this.replyRepository.save(reply)

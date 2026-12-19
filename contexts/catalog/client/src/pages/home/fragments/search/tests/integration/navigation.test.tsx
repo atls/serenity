@@ -2,22 +2,20 @@ import 'global-jsdom/register'
 import '@serenity/ui/tests/resize'
 import '@serenity/ui/tests/hyperion'
 
-import type { TestContext }     from 'node:test'
+import type { TestContext }            from 'node:test'
 
-import assert                   from 'node:assert/strict'
-import { it }                   from 'node:test'
+import assert                          from 'node:assert/strict'
+import { it }                          from 'node:test'
 
-import { MockedProvider }       from '@apollo/client/testing/react'
-import { fireEvent }            from '@testing-library/react'
-import { render }               from '@testing-library/react'
-import { waitFor }              from '@testing-library/react'
-import { MemoryRouterProvider } from 'next-router-mock/MemoryRouterProvider/next-13.5'
-import { IntlProvider }         from 'react-intl'
-import React                    from 'react'
+import { MockedProvider }              from '@apollo/client/testing/react'
+import { fireEvent }                   from '@testing-library/react'
+import { render }                      from '@testing-library/react'
+import { waitFor }                     from '@testing-library/react'
+import { IntlProvider }                from 'react-intl'
+import React                           from 'react'
 
-import { ThemeProvider }        from '@ui/theme'
-
-import { query }                from '../../api/useCategories.js'
+import { Navigation }                  from '@serenity/ui/tests/navigation'
+import { CategoriesDocument as query } from '@serenity/api/serenity/public'
 
 const { SearchFragment } = await import('../../fragment.js')
 
@@ -28,20 +26,13 @@ function renderSearch(t: TestContext) {
     result: { data: { categories: { rows: [{ id: 'repairs', name: 'Repair' }] } } },
   }
   const view = render(
-    <MemoryRouterProvider
-      url='/'
-      onPush={(url) => {
-        routes.push(url)
-      }}
-    >
+    <Navigation url='/' routes={routes}>
       <MockedProvider mocks={[categories]}>
         <IntlProvider locale='ru' defaultLocale='ru'>
-          <ThemeProvider>
-            <SearchFragment />
-          </ThemeProvider>
+          <SearchFragment />
         </IntlProvider>
       </MockedProvider>
-    </MemoryRouterProvider>
+    </Navigation>
   )
   t.after(view.unmount)
   const input = view.getByRole('combobox')

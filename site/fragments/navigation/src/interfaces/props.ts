@@ -1,7 +1,6 @@
-import type { ReactNode } from 'react'
-
 export interface Props {
-  chat?: ReactNode
+  brand?: string
+  logo?: string
   registrationUrl: string
   loginUrl: string
   logoutUrl: string

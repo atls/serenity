@@ -6,7 +6,6 @@ import { createRequire } from 'node:module'
 const require = createRequire(import.meta.url)
 const { createVanillaExtractPlugin } = require('@vanilla-extract/next-plugin')
 const withPlugins = require('next-compose-plugins')
-const withImages = require('next-images')
 
 const withWorkspaces = (() => {
   try {
@@ -33,6 +32,17 @@ const nextConfig = {
     workerThreads: true,
   },
   webpack: (config, { webpack }) => {
+    config.module.rules.push({
+      test: /ScienceGothic-\d+\.ttf$/iu,
+      type: 'asset',
+      parser: { dataUrlCondition: { maxSize: 256 * 1024 } },
+    })
+    config.module.rules.push({
+      test: /\.(?:png|svg|woff2)$/iu,
+      issuer: /\.css\.ts$/,
+      type: 'asset',
+      parser: { dataUrlCondition: { maxSize: 256 * 1024 } },
+    })
     config.plugins.push(
       new webpack.NormalModuleReplacementPlugin(/^\.\.?\/.*\.js$/, (resource) => {
         const request = resource.request.slice(0, -3)
@@ -50,4 +60,4 @@ const nextConfig = {
   },
 }
 
-export default withPlugins([withWorkspaces, withImages, createVanillaExtractPlugin()], nextConfig)
+export default withPlugins([withWorkspaces, createVanillaExtractPlugin()], nextConfig)

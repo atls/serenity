@@ -1,42 +1,19 @@
-import { useUser }              from '@atls/react-user'
-import { useEffect }            from 'react'
-import { useIntl }              from 'react-intl'
-import React                    from 'react'
+import { useContext }   from 'react'
+import { useEffect }    from 'react'
+import React            from 'react'
 
-import { useChat as useUiChat } from '@ui/chat'
+import { ChatSession }  from '../../session.js'
+import { Chat as View } from './view.js'
+import { useChat }      from './hook/hook.js'
 
-import { Chat as View }         from './view.js'
-import { useChat }              from './hook/hook.js'
-
-export const Chat = () => {
-  const intl = useIntl()
-  const { onAddChat, discussions, ...data } = useChat()
-  const user: unknown = useUser()
-  const owner = typeof user === 'string' ? user : undefined
-
-  const { visible, activeChat, open, close, openChat } = useUiChat('chat')
-
+export function Chat() {
+  const session = useContext(ChatSession)
+  const { onAddChat, ...data } = useChat()
+  const active = session?.active
   useEffect(() => {
-    if (activeChat.id) {
-      onAddChat(activeChat)
-    }
-  }, [activeChat, onAddChat])
-
-  const unread = discussions.some((discussion) =>
-    discussion.messages.some((message) => !message.read))
-
-  return (
-    <View
-      visible={visible}
-      intl={intl}
-      activeChat={activeChat}
-      unread={unread}
-      discussions={discussions}
-      {...data}
-      owner={owner}
-      onOpen={open}
-      onClose={close}
-      onOpenChat={openChat}
-    />
-  )
+    if (active?.id) onAddChat(active)
+  }, [active, onAddChat])
+  if (!session) return null
+  const { open: onOpen, close: onClose } = session
+  return <View {...data} active={active} onOpen={onOpen} onClose={onClose} />
 }

@@ -14,6 +14,7 @@ mutation AddReplyMessage($input: AddReplyMessageInput!) {
       }
     }
     errors {
+      replyId
       message
     }
   }

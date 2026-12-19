@@ -10,12 +10,11 @@ import { InMemoryCache }        from '@apollo/client'
 import { Observable }           from '@apollo/client'
 import { ApolloProvider }       from '@apollo/client/react'
 import { UserContext }          from '@atls/react-user'
+import { fireEvent }            from '@testing-library/react'
 import { render }               from '@testing-library/react'
 import { MemoryRouterProvider } from 'next-router-mock/MemoryRouterProvider/next-13.5'
 import { IntlProvider }         from 'react-intl'
 import React                    from 'react'
-
-import { ThemeProvider }        from '@ui/theme'
 
 const { default: Navigation } = await import('../../index.js')
 
@@ -60,9 +59,7 @@ it('keeps the catalog public and hides the cached profile after logout', async (
     <ApolloProvider client={client}>
       <SessionProvider value={user}>
         <IntlProvider locale='ru' defaultLocale='ru' messages={{ 'navigation.login': 'Вход' }}>
-          <ThemeProvider>
-            <Navigation {...props} projectsUrl={projectsUrl} chat='Чат' />
-          </ThemeProvider>
+          <Navigation {...props} projectsUrl={projectsUrl} />
         </IntlProvider>
       </SessionProvider>
     </ApolloProvider>
@@ -75,12 +72,16 @@ it('keeps the catalog public and hides the cached profile after logout', async (
   assert.equal(view.getByRole('link', { name: 'Заказы' }).getAttribute('href'), '/projects')
   assert.ok(view.getByRole('button', { name: 'Каталог услуг' }))
   assert.equal(view.getByRole('link', { name: 'Вход' }).getAttribute('href'), props.loginUrl)
-  assert.equal(view.queryByText('Чат'), null)
   assert.deepEqual(requests, [])
 
   view.rerender(menu('member'))
   assert.ok(await view.findByText('Алиса'))
-  assert.ok(view.getByText('Чат'))
+  const account = view.getByRole('button', { name: 'Алиса' })
+  fireEvent.click(account)
+  const logout = view.getByRole('button', { name: 'Выйти' })
+  assert.equal(logout.closest('form')?.getAttribute('method'), 'post')
+  assert.equal(logout.closest('form')?.getAttribute('action'), props.logoutUrl)
+  fireEvent.click(account)
   assert.equal(view.queryByText('Вход'), null)
   assert.equal(view.queryByText('Мои отклики'), null)
   assert.deepEqual(requests, ['Me'])
@@ -92,6 +93,5 @@ it('keeps the catalog public and hides the cached profile after logout', async (
   view.rerender(menu(null))
   assert.ok(view.getByText('Вход'))
   assert.equal(view.queryByText('Алиса'), null)
-  assert.equal(view.queryByText('Чат'), null)
   assert.deepEqual(requests, ['Me'])
 })

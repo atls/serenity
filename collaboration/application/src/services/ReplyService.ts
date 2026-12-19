@@ -22,6 +22,7 @@ export class ReplyService {
   async addMessage(command: AddReplyMessageCommand) {
     const reply = await this.replyRepository.getById(command.replyId)
     const discussion = await this.discussionRepository.getById(reply.discussionId)
+    if (!discussion.hasParticipant(command.authorId)) return null
 
     const message = discussion.message(command.authorId, command.message)
 
@@ -34,7 +35,7 @@ export class ReplyService {
     const reply = await this.replyRepository.getById(command.replyId)
     const project = await this.projectRepository.getById(reply.projectId)
 
-    project.changeReplyStatus(reply, command.status)
+    if (!project.changeReplyStatus(reply, command.status, command.customerId)) return null
 
     await this.replyRepository.save(reply)
 

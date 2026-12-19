@@ -1,5 +1,6 @@
 import { Loader }       from '@atls/nestjs-dataloader'
 import { Injectable }   from '@nestjs/common'
+import { Context }      from '@nestjs/graphql'
 import { ResolveField } from '@nestjs/graphql'
 import { Resolver }     from '@nestjs/graphql'
 import { Root }         from '@nestjs/graphql'
@@ -11,6 +12,11 @@ import { Message }      from '../types/index.js'
 @Injectable()
 @Resolver(() => Message)
 export class MessageResolver {
+  @ResolveField()
+  isMine(@Root() { authorId }: { authorId?: string }, @Context('user') user: string | null) {
+    return Boolean(user && user === authorId)
+  }
+
   @ResolveField()
   async author(
     @Root() { authorId }: { authorId: string },

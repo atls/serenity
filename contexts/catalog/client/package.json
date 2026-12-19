@@ -5,30 +5,26 @@
   "type": "module",
   "exports": {
     "./home": "./src/pages/home/index.ts",
-    "./category/filter": "./src/category/features/filter/index.ts"
+    "./category/filter": "./src/category/features/filter/index.ts",
+    "./category/catalog": "./src/category/widgets/catalog/index.ts"
   },
   "dependencies": {
+    "@serenity/api": "workspace:*",
+    "@serenity/theme": "workspace:*",
     "@serenity/ui": "workspace:*",
-    "@ui/accordion": "workspace:*",
-    "@ui/icons": "workspace:*",
-    "@ui/layout": "workspace:*",
-    "@ui/text": "workspace:*",
+    "@ui/condition": "workspace:*",
+    "@vanilla-extract/css": "1.21.3",
     "graphql": "16.14.2",
-    "graphql-tag": "2.12.6",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@apollo/client": "4.3.9",
-    "@emotion/css": "11.1.3",
-    "@emotion/react": "11.14.0",
-    "@emotion/styled": "11.14.1",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "@ui/theme": "workspace:*",
     "global-jsdom": "31.0.0",
     "jsdom": "31.0.1",
     "next-router-mock": "1.0.5",
@@ -37,9 +33,6 @@
   },
   "peerDependencies": {
     "@apollo/client": "*",
-    "@emotion/css": "*",
-    "@emotion/react": "*",
-    "@emotion/styled": "*",
     "react-intl": "*"
   }
 }

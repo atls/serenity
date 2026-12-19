@@ -242,9 +242,10 @@ type Interaction {
 }
 
 type Message {
-  author: Profile!
+  author: Profile
   content: String!
   id: String!
+  isMine: Boolean!
   member: SpecialistMember
   read: Boolean!
   sendDate: DateTime
@@ -311,6 +312,7 @@ type Project {
   category: Category!
   description: String
   id: String!
+  isOwner: Boolean!
   legalEntitiesOnly: Boolean!
   name: String!
   owner: ProjectOwner!
@@ -330,7 +332,7 @@ type ProjectAddress {
 type ProjectOwner {
   activity: Activity
   member: CustomerMember!
-  profile: Profile!
+  profile: Profile
 }
 
 input ProjectsFilter {
@@ -386,7 +388,7 @@ type Reply {
 
 type Review {
   comment: String!
-  customer: Profile!
+  customer: Profile
   id: String!
   rating: Float!
 }
@@ -416,7 +418,7 @@ type Specialist {
   id: String!
   interaction: Interaction
   portfolio: [Portfolio!]!
-  profile: Profile!
+  profile: Profile
   rating: Float!
   reviewCount: Float!
   reviews: [Review!]!

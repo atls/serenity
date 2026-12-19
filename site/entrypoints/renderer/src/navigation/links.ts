@@ -22,7 +22,7 @@ export function accessUrl(
   route: 'login' | 'registration',
   current: string
 ) {
-  const page = new URL(current)
+  const page = new URL(current, links.site)
   const target = new URL(route, links.accounts)
   const allowed = page.origin === links.site && !page.username && !page.password
   target.searchParams.set('return_to', allowed ? page.href : new URL('/', links.site).href)

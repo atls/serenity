@@ -11,11 +11,11 @@ export const useProfile = () => {
   const profile = me?.profile
   const member = profile ? me.member : undefined
   return {
+    signedIn,
     name:
       member?.interaction?.formOfWork === 'company' && member.interaction.name
         ? member.interaction.name
         : profile?.personalInformation.firstName,
-    account: member?.account,
     type: profile?.type,
     photo: profile?.photo,
   }

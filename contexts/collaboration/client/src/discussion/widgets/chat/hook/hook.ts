@@ -1,4 +1,4 @@
-import type { ActiveChat }              from '@ui/chat'
+import type { ActiveChat }              from '../model/interfaces.js'
 
 import { useMutation }                  from '@apollo/client/react'
 import { useQuery }                     from '@apollo/client/react'
@@ -21,6 +21,7 @@ import { editDraft }                    from '../model/state.js'
 export const useChat = () => {
   const { data } = useQuery(ChatDiscussionsDocument, { pollInterval: 10_000 })
 
+  const [failed, setFailed] = useState<{ recipientId: string; message: string }>()
   const [state, setState] = useState(initialState)
 
   useEffect(() => {
@@ -31,6 +32,7 @@ export const useChat = () => {
   }, [data?.me])
 
   const onChangeMessage = useCallback((value: string, id: string) => {
+    setFailed((error) => (error?.recipientId === id ? undefined : error))
     setState((current) => editDraft(current, id, value))
   }, [])
 
@@ -46,23 +48,29 @@ export const useChat = () => {
     const message = state.messages[recipientId]
     if (!message.trim()) return
 
+    setFailed(undefined)
+    const reject = () => {
+      setFailed({ recipientId, message })
+    }
     saveMessage({
       variables: { input: { recipientId, message } },
-      refetchQueries: [MeDocument, ChatDiscussionsDocument, ProjectRepliesDocument],
+      refetchQueries: ({ data: result }) =>
+        result.addDiscussionMessage.result?.id
+          ? [MeDocument, ChatDiscussionsDocument, ProjectRepliesDocument]
+          : [],
       onCompleted: (response) => {
         if (response.addDiscussionMessage.result?.id) {
           setState((current) => clearSentDraft(current, recipientId, message))
-        }
+        } else reject()
       },
-    }).catch((error: unknown) => {
-      window.reportError(error)
-    })
+    }).catch(reject)
   }
 
   return {
     discussions: state.discussions,
     messages: state.messages,
     loading,
+    failed,
     onChangeMessage,
     onSave,
     onAddChat,

@@ -433,6 +433,34 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@atls-ui-parts/button@npm:1.2.4":
+  version: 1.2.4
+  resolution: "@atls-ui-parts/button@npm:1.2.4"
+  dependencies:
+    "@atls-ui-parts/theme": "npm:1.4.4"
+    "@atls-ui/theme": "npm:1.1.0"
+    clsx: "npm:2.1.1"
+    rainbow-sprinkles: "npm:1.0.0"
+  peerDependencies:
+    "@vanilla-extract/css": "*"
+    "@vanilla-extract/dynamic": "*"
+    react: "*"
+    react-dom: "*"
+  checksum: 10/caed88bc513c537ccc3a4c8b54ebbac50c06ca97f4cd510b0da50f0d580be54be67baa44e10ab057fa72e1b93022a16de7cf699a980ef146305f8fa1dc6c4fb1
+  languageName: node
+  linkType: hard
+
+"@atls-ui-parts/condition@npm:1.2.2":
+  version: 1.2.2
+  resolution: "@atls-ui-parts/condition@npm:1.2.2"
+  peerDependencies:
+    framer-motion: "*"
+    react: "*"
+    react-dom: "*"
+  checksum: 10/40bba98de0d9bd02ca5c5f06651f64265f7e2e07cb5d27a61b76dd11cbd1863ae4ec2e779bf1a6acb15057cdbf6e6415db9f74a81aa39386e15c9ead6a0eaae8
+  languageName: node
+  linkType: hard
+
 "@atls-ui-parts/icons@npm:1.0.1":
   version: 1.0.1
   resolution: "@atls-ui-parts/icons@npm:1.0.1"
@@ -461,6 +489,22 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@atls-ui-parts/layout@npm:1.0.16":
+  version: 1.0.16
+  resolution: "@atls-ui-parts/layout@npm:1.0.16"
+  dependencies:
+    "@atls-ui-parts/theme": "npm:1.4.4"
+    clsx: "npm:2.1.1"
+    rainbow-sprinkles: "npm:1.0.0"
+  peerDependencies:
+    "@vanilla-extract/css": "*"
+    "@vanilla-extract/dynamic": "*"
+    react: "*"
+    react-dom: "*"
+  checksum: 10/09b55c74bafe5b736018349c5e8f06ec7755a825900a14a61958455deadc8d2d9fc53bcf7997cabb93024114d9db8b6da917deaa65c7f04a247b7c950518bef5
+  languageName: node
+  linkType: hard
+
 "@atls-ui-parts/link@npm:2.0.1":
   version: 2.0.1
   resolution: "@atls-ui-parts/link@npm:2.0.1"
@@ -476,6 +520,24 @@ __metadata:
     react: ^19
     react-dom: ^19
   checksum: 10/4ac9234fa0b23f8ea5724197c9affd943171395a3c3c2f0049ee14096b54653cc9d41593db84bf4e469fc7464d8ed08b42b8008fc102a8d2339d5def11c12e7d
+  languageName: node
+  linkType: hard
+
+"@atls-ui-parts/text@npm:1.2.0":
+  version: 1.2.0
+  resolution: "@atls-ui-parts/text@npm:1.2.0"
+  dependencies:
+    "@atls-ui-parts/condition": "npm:1.2.2"
+    "@atls-ui-parts/theme": "npm:1.4.4"
+    clsx: "npm:2.1.1"
+    framer-motion: "npm:12.43.0"
+    rainbow-sprinkles: "npm:1.0.0"
+  peerDependencies:
+    "@vanilla-extract/css": "*"
+    "@vanilla-extract/dynamic": "*"
+    react: "*"
+    react-dom: "*"
+  checksum: 10/265274698bd5a1941eb60cf46d408983057c9ca5a4417bff542f64308a437f1bb1c59595b8cc34a88df8b17cd6b0bab7f881be88e3f84dd0c2c67360825edc2a
   languageName: node
   linkType: hard
 
@@ -2879,22 +2941,17 @@ __metadata:
   resolution: "@catalog/client@workspace:contexts/catalog/client"
   dependencies:
     "@apollo/client": "npm:4.3.9"
-    "@emotion/css": "npm:11.1.3"
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
+    "@serenity/api": "workspace:*"
+    "@serenity/theme": "workspace:*"
     "@serenity/ui": "workspace:*"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
     "@types/react": "npm:19.3.3"
     "@types/react-dom": "npm:19.3.0"
-    "@ui/accordion": "workspace:*"
-    "@ui/icons": "workspace:*"
-    "@ui/layout": "workspace:*"
-    "@ui/text": "workspace:*"
-    "@ui/theme": "workspace:*"
+    "@ui/condition": "workspace:*"
+    "@vanilla-extract/css": "npm:1.21.3"
     global-jsdom: "npm:31.0.0"
     graphql: "npm:16.14.2"
-    graphql-tag: "npm:2.12.6"
     jsdom: "npm:31.0.1"
     next: "npm:16.5.1"
     next-router-mock: "npm:1.0.5"
@@ -2904,9 +2961,6 @@ __metadata:
     rxjs: "npm:7.8.2"
   peerDependencies:
     "@apollo/client": "*"
-    "@emotion/css": "*"
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
     react-intl: "*"
   languageName: unknown
   linkType: soft
@@ -2969,15 +3023,6 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@cfcs/core@npm:^0.0.24":
-  version: 0.0.24
-  resolution: "@cfcs/core@npm:0.0.24"
-  dependencies:
-    "@egjs/component": "npm:^3.0.4"
-  checksum: 10/38c29405153c0e921f147dea59293c41b24937dccb27dacb02dc5b759b7ab2c89ddb70410bcd7c0802f8476b315b5943d3222a65d54dc4126bb502f629a924a8
-  languageName: node
-  linkType: hard
-
 "@collaboration/application@workspace:*, @collaboration/application@workspace:collaboration/application":
   version: 0.0.0-use.local
   resolution: "@collaboration/application@workspace:collaboration/application"
@@ -3010,30 +3055,16 @@ __metadata:
     "@apollo/client": "npm:4.3.9"
     "@atls/react-user": "npm:0.1.43"
     "@catalog/client": "workspace:*"
-    "@emotion/css": "npm:11.1.3"
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@fragments/choose-specialist-modal": "workspace:*"
-    "@fragments/project-short": "workspace:*"
     "@serenity/api": "workspace:*"
+    "@serenity/theme": "workspace:*"
     "@serenity/ui": "workspace:*"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
     "@types/react": "npm:19.3.3"
     "@types/react-dom": "npm:19.3.0"
-    "@ui/avatar": "workspace:*"
-    "@ui/button": "workspace:*"
-    "@ui/carousel": "workspace:*"
-    "@ui/chat": "workspace:*"
-    "@ui/divider": "workspace:*"
-    "@ui/drawer": "workspace:*"
+    "@ui/condition": "workspace:*"
     "@ui/icons": "workspace:*"
-    "@ui/image": "workspace:*"
-    "@ui/input": "workspace:*"
-    "@ui/layout": "workspace:*"
-    "@ui/select": "workspace:*"
-    "@ui/text": "workspace:*"
-    "@ui/theme": "workspace:*"
+    "@vanilla-extract/css": "npm:1.21.3"
     global-jsdom: "npm:31.0.0"
     graphql: "npm:16.14.2"
     jsdom: "npm:31.0.1"
@@ -3045,9 +3076,6 @@ __metadata:
     rxjs: "npm:7.8.2"
   peerDependencies:
     "@apollo/client": "*"
-    "@emotion/css": "*"
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
     react-intl: "*"
   languageName: unknown
   linkType: soft
@@ -3116,50 +3144,6 @@ __metadata:
     typescript: "npm:5.9.3"
   languageName: unknown
   linkType: soft
-
-"@egjs/children-differ@npm:^1.0.1":
-  version: 1.0.1
-  resolution: "@egjs/children-differ@npm:1.0.1"
-  dependencies:
-    "@egjs/list-differ": "npm:^1.0.0"
-  checksum: 10/42377610027d55f680c345fac74ca2ba05277d5c766d9b8694ad8c806ed9966718c1fb1d3e50fc4cda30285aef3b99a05c7edb2227f9397b7064a6419e76e98e
-  languageName: node
-  linkType: hard
-
-"@egjs/component@npm:^3.0.0, @egjs/component@npm:^3.0.1, @egjs/component@npm:^3.0.4":
-  version: 3.0.5
-  resolution: "@egjs/component@npm:3.0.5"
-  checksum: 10/659fb0ccf9beada46f4ecc4be9f7bdd790860c33a5e0f554122fc00eecc9a2c10f5bb2657e1c3eabfd0f0d9556e0b75b3ce6245e68ff137c1ba86c6f3e3a5f0c
-  languageName: node
-  linkType: hard
-
-"@egjs/grid@npm:1.18.1":
-  version: 1.18.1
-  resolution: "@egjs/grid@npm:1.18.1"
-  dependencies:
-    "@egjs/children-differ": "npm:^1.0.1"
-    "@egjs/component": "npm:^3.0.0"
-    "@egjs/imready": "npm:^1.4.2"
-  checksum: 10/7e65340fad9d7ade53bcd34956a46d2473cdc88e0947c6ca48a7e149b6d72fe26e3033f3e7156c7b1d6f9ddf2848bd816f4a9693003e1af645c20dd1dc9306a1
-  languageName: node
-  linkType: hard
-
-"@egjs/imready@npm:^1.4.2":
-  version: 1.4.2
-  resolution: "@egjs/imready@npm:1.4.2"
-  dependencies:
-    "@cfcs/core": "npm:^0.0.24"
-    "@egjs/component": "npm:^3.0.1"
-  checksum: 10/f5a2fc8c5d46c5833ab1dc5306af619d56b27dd44c579642a11f86326d3af91cfbe104bd7a0cd9e0bd60fe8261b4bfdf7bded1119806791150477529655b5c8f
-  languageName: node
-  linkType: hard
-
-"@egjs/list-differ@npm:^1.0.0":
-  version: 1.0.1
-  resolution: "@egjs/list-differ@npm:1.0.1"
-  checksum: 10/e6b7a3aa6206351c2586b06f2fb2aceb10df16f73209319c4323fd2c0414716ec6e5e7396260e7f0f80cbdc6303921655302f508c57b899e995426548b97a419
-  languageName: node
-  linkType: hard
 
 "@elastic/elasticsearch@npm:7.17.14":
   version: 7.17.14
@@ -4142,185 +4126,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fragments/ceilings-worksheet@workspace:*, @fragments/ceilings-worksheet@workspace:fragments/ceilings-worksheet":
-  version: 0.0.0-use.local
-  resolution: "@fragments/ceilings-worksheet@workspace:fragments/ceilings-worksheet"
-  dependencies:
-    "@serenity/ui": "workspace:*"
-    "@testing-library/dom": "npm:10.4.2"
-    "@testing-library/react": "npm:16.3.3"
-    "@types/react": "npm:19.3.3"
-    "@types/react-dom": "npm:19.3.0"
-    "@ui/button": "workspace:*"
-    "@ui/divider": "workspace:*"
-    "@ui/input": "workspace:*"
-    "@ui/layout": "workspace:*"
-    "@ui/select": "workspace:*"
-    "@ui/text": "workspace:*"
-    "@ui/theme": "workspace:*"
-    global-jsdom: "npm:31.0.0"
-    jsdom: "npm:31.0.1"
-    react: "npm:19.3.1"
-    react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-  languageName: unknown
-  linkType: soft
-
-"@fragments/choose-specialist-modal@workspace:*, @fragments/choose-specialist-modal@workspace:fragments/choose-specialist-modal":
-  version: 0.0.0-use.local
-  resolution: "@fragments/choose-specialist-modal@workspace:fragments/choose-specialist-modal"
-  dependencies:
-    "@testing-library/dom": "npm:10.4.2"
-    "@testing-library/react": "npm:16.3.3"
-    "@types/react": "npm:19.3.3"
-    "@types/react-dom": "npm:19.3.0"
-    "@ui/avatar": "workspace:*"
-    "@ui/button": "workspace:*"
-    "@ui/layout": "workspace:*"
-    "@ui/modal": "workspace:*"
-    "@ui/text": "workspace:*"
-    "@ui/theme": "workspace:*"
-    global-jsdom: "npm:31.0.0"
-    jsdom: "npm:31.0.1"
-    react: "npm:19.3.1"
-    react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-  languageName: unknown
-  linkType: soft
-
-"@fragments/floors-worksheet@workspace:*, @fragments/floors-worksheet@workspace:fragments/floors-worksheet":
-  version: 0.0.0-use.local
-  resolution: "@fragments/floors-worksheet@workspace:fragments/floors-worksheet"
-  dependencies:
-    "@testing-library/dom": "npm:10.4.2"
-    "@testing-library/react": "npm:16.3.3"
-    "@types/react": "npm:19.3.3"
-    "@types/react-dom": "npm:19.3.0"
-    "@ui/button": "workspace:*"
-    "@ui/divider": "workspace:*"
-    "@ui/input": "workspace:*"
-    "@ui/layout": "workspace:*"
-    "@ui/text": "workspace:*"
-    "@ui/theme": "workspace:*"
-    global-jsdom: "npm:31.0.0"
-    jsdom: "npm:31.0.1"
-    react: "npm:19.3.1"
-    react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-  languageName: unknown
-  linkType: soft
-
-"@fragments/home-building-worksheet@workspace:*, @fragments/home-building-worksheet@workspace:fragments/home-building-worksheet":
-  version: 0.0.0-use.local
-  resolution: "@fragments/home-building-worksheet@workspace:fragments/home-building-worksheet"
-  dependencies:
-    "@serenity/ui": "workspace:*"
-    "@testing-library/dom": "npm:10.4.2"
-    "@testing-library/react": "npm:16.3.3"
-    "@types/react": "npm:19.3.3"
-    "@types/react-dom": "npm:19.3.0"
-    "@ui/button": "workspace:*"
-    "@ui/divider": "workspace:*"
-    "@ui/input": "workspace:*"
-    "@ui/layout": "workspace:*"
-    "@ui/select": "workspace:*"
-    "@ui/text": "workspace:*"
-    "@ui/theme": "workspace:*"
-    global-jsdom: "npm:31.0.0"
-    jsdom: "npm:31.0.1"
-    react: "npm:19.3.1"
-    react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-  languageName: unknown
-  linkType: soft
-
-"@fragments/project-short@workspace:*, @fragments/project-short@workspace:fragments/project-short":
-  version: 0.0.0-use.local
-  resolution: "@fragments/project-short@workspace:fragments/project-short"
-  dependencies:
-    "@serenity/ui": "workspace:*"
-    "@testing-library/dom": "npm:10.4.2"
-    "@testing-library/react": "npm:16.3.3"
-    "@types/react": "npm:19.3.3"
-    "@types/react-dom": "npm:19.3.0"
-    "@ui/icons": "workspace:*"
-    "@ui/label": "workspace:*"
-    "@ui/layout": "workspace:*"
-    "@ui/relative-time": "workspace:*"
-    "@ui/text": "workspace:*"
-    "@ui/theme": "workspace:*"
-    global-jsdom: "npm:31.0.0"
-    jsdom: "npm:31.0.1"
-    next: "npm:16.5.1"
-    react: "npm:19.3.1"
-    react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-  languageName: unknown
-  linkType: soft
-
-"@fragments/reviews@workspace:*, @fragments/reviews@workspace:fragments/reviews":
-  version: 0.0.0-use.local
-  resolution: "@fragments/reviews@workspace:fragments/reviews"
-  dependencies:
-    "@testing-library/dom": "npm:10.4.2"
-    "@testing-library/react": "npm:16.3.3"
-    "@types/react": "npm:19.3.3"
-    "@types/react-dom": "npm:19.3.0"
-    "@ui/avatar": "workspace:*"
-    "@ui/layout": "workspace:*"
-    "@ui/rating": "workspace:*"
-    "@ui/text": "workspace:*"
-    "@ui/theme": "workspace:*"
-    global-jsdom: "npm:31.0.0"
-    jsdom: "npm:31.0.1"
-    react: "npm:19.3.1"
-    react-dom: "npm:19.3.1"
-  languageName: unknown
-  linkType: soft
-
-"@fragments/wallpapering-worksheet@workspace:*, @fragments/wallpapering-worksheet@workspace:fragments/wallpapering-worksheet":
-  version: 0.0.0-use.local
-  resolution: "@fragments/wallpapering-worksheet@workspace:fragments/wallpapering-worksheet"
-  dependencies:
-    "@testing-library/dom": "npm:10.4.2"
-    "@testing-library/react": "npm:16.3.3"
-    "@types/react": "npm:19.3.3"
-    "@types/react-dom": "npm:19.3.0"
-    "@ui/button": "workspace:*"
-    "@ui/divider": "workspace:*"
-    "@ui/input": "workspace:*"
-    "@ui/layout": "workspace:*"
-    "@ui/text": "workspace:*"
-    "@ui/theme": "workspace:*"
-    global-jsdom: "npm:31.0.0"
-    jsdom: "npm:31.0.1"
-    react: "npm:19.3.1"
-    react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-  languageName: unknown
-  linkType: soft
-
-"@fragments/welding-worksheet@workspace:*, @fragments/welding-worksheet@workspace:fragments/welding-worksheet":
-  version: 0.0.0-use.local
-  resolution: "@fragments/welding-worksheet@workspace:fragments/welding-worksheet"
-  dependencies:
-    "@testing-library/dom": "npm:10.4.2"
-    "@testing-library/react": "npm:16.3.3"
-    "@types/react": "npm:19.3.3"
-    "@types/react-dom": "npm:19.3.0"
-    "@ui/button": "workspace:*"
-    "@ui/divider": "workspace:*"
-    "@ui/layout": "workspace:*"
-    "@ui/text": "workspace:*"
-    "@ui/theme": "workspace:*"
-    global-jsdom: "npm:31.0.0"
-    jsdom: "npm:31.0.1"
-    react: "npm:19.3.1"
-    react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-  languageName: unknown
-  linkType: soft
-
 "@gar/promise-retry@npm:^1.0.0":
   version: 1.0.3
   resolution: "@gar/promise-retry@npm:1.0.3"
@@ -5255,24 +5060,20 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@identity/client@workspace:contexts/identity/client"
   dependencies:
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
     "@ory/elements-react": "npm:1.5.0"
     "@ory/nextjs": "npm:1.1.0"
+    "@serenity/theme": "workspace:*"
+    "@serenity/ui": "workspace:*"
     "@types/react": "npm:19.3.3"
     "@ui/condition": "workspace:*"
-    "@ui/icons": "workspace:*"
-    "@ui/layout": "workspace:*"
-    "@ui/page-metadata": "workspace:*"
-    "@ui/text": "workspace:*"
-    "@ui/theme": "workspace:*"
+    "@vanilla-extract/css": "npm:1.21.3"
+    "@zxcvbn-ts/core": "npm:4.3.0"
+    "@zxcvbn-ts/language-common": "npm:4.2.0"
     next: "npm:16.5.1"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
   peerDependencies:
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
     next: 16.5.1
     react-intl: "*"
   languageName: unknown
@@ -5324,30 +5125,25 @@ __metadata:
   resolution: "@identity/renderer-entrypoint@workspace:identity/entrypoints/renderer"
   dependencies:
     "@atls/next-config-with-pnp-workspaces": "npm:0.0.1"
-    "@atls/react-locale": "npm:0.1.42"
-    "@emotion/cache": "npm:11.14.0"
-    "@emotion/css": "npm:11.1.3"
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/server": "npm:11.4.0"
-    "@emotion/styled": "npm:11.14.1"
     "@identity/client": "workspace:*"
     "@identity/kratos": "workspace:*"
-    "@ory/elements-react": "npm:1.5.0"
+    "@ory/nextjs": "npm:1.1.0"
     "@serenity/error-reporting": "workspace:*"
+    "@serenity/theme": "workspace:*"
+    "@serenity/ui": "workspace:*"
     "@types/node": "npm:24.19.4"
     "@types/react": "npm:19.3.3"
     "@types/react-dom": "npm:19.3.0"
     "@typescript/lib-dom": "npm:@types/web@0.0.369"
-    "@ui/theme": "workspace:*"
+    "@vanilla-extract/css": "npm:1.21.3"
+    "@vanilla-extract/next-plugin": "npm:2.5.2"
     graphql: "npm:16.14.2"
     next: "npm:16.5.1"
     next-compose-plugins: "npm:2.2.1"
-    next-images: "npm:1.8.4"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
     typescript: "npm:5.9.3"
-    universal-cookie: "npm:4.0.4"
   languageName: unknown
   linkType: soft
 
@@ -9140,22 +8936,34 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@serenity/theme@workspace:*, @serenity/theme@workspace:shared/client/theme":
+  version: 0.0.0-use.local
+  resolution: "@serenity/theme@workspace:shared/client/theme"
+  dependencies:
+    "@atls-ui/theme": "npm:1.1.0"
+    "@types/node": "npm:24.19.4"
+    "@vanilla-extract/css": "npm:1.21.3"
+  languageName: unknown
+  linkType: soft
+
 "@serenity/ui@workspace:*, @serenity/ui@workspace:shared/client/ui":
   version: 0.0.0-use.local
   resolution: "@serenity/ui@workspace:shared/client/ui"
   dependencies:
+    "@atls-ui-parts/button": "npm:1.2.4"
     "@atls-ui-parts/input": "npm:2.0.1"
-    "@emotion/css": "npm:11.9.0"
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
+    "@atls-ui-parts/layout": "npm:1.0.16"
+    "@atls-ui-parts/link": "npm:2.0.1"
+    "@atls-ui-parts/text": "npm:1.2.0"
     "@rc-component/select": "patch:@rc-component/select@npm%3A1.13.0#~/.yarn/patches/@rc-component-select-npm-1.13.0-2a65a2dd52.patch"
+    "@serenity/theme": "workspace:*"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
     "@types/node": "npm:24.19.4"
     "@types/react": "npm:19.3.3"
     "@types/react-dom": "npm:19.3.0"
+    "@ui/condition": "workspace:*"
     "@ui/icons": "workspace:*"
-    "@ui/theme": "workspace:*"
     "@vanilla-extract/css": "npm:1.21.3"
     "@vanilla-extract/dynamic": "npm:2.1.5"
     global-jsdom: "npm:31.0.0"
@@ -9163,11 +8971,10 @@ __metadata:
     next: "npm:16.5.1"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
+    react-intl: "npm:12.2.3"
   peerDependencies:
-    "@emotion/css": "*"
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
     next: 16.5.1
+    react-intl: "*"
   languageName: unknown
   linkType: soft
 
@@ -9210,45 +9017,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@site/catalog-fragment@workspace:*, @site/catalog-fragment@workspace:site/fragments/catalog":
-  version: 0.0.0-use.local
-  resolution: "@site/catalog-fragment@workspace:site/fragments/catalog"
-  dependencies:
-    "@apollo/client": "npm:4.3.9"
-    "@egjs/grid": "npm:1.18.1"
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@serenity/ui": "workspace:*"
-    "@testing-library/dom": "npm:10.4.2"
-    "@testing-library/react": "npm:16.3.3"
-    "@types/react": "npm:19.3.3"
-    "@types/react-dom": "npm:19.3.0"
-    "@ui/button": "workspace:*"
-    "@ui/drawer": "workspace:*"
-    "@ui/hamburger": "workspace:*"
-    "@ui/layout": "workspace:*"
-    "@ui/listview": "workspace:*"
-    "@ui/text": "workspace:*"
-    "@ui/theme": "workspace:*"
-    "@ui/utils": "workspace:*"
-    global-jsdom: "npm:31.0.0"
-    graphql: "npm:16.14.2"
-    graphql-tag: "npm:2.12.6"
-    jsdom: "npm:31.0.1"
-    next: "npm:16.5.1"
-    react: "npm:19.3.1"
-    react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-    rxjs: "npm:7.8.2"
-  peerDependencies:
-    "@apollo/client": "*"
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
-    react-intl: "*"
-  languageName: unknown
-  linkType: soft
-
-"@site/footer-fragment@workspace:*, @site/footer-fragment@workspace:site/fragments/footer":
+"@site/footer-fragment@workspace:site/fragments/footer":
   version: 0.0.0-use.local
   resolution: "@site/footer-fragment@workspace:site/fragments/footer"
   dependencies:
@@ -9280,29 +9049,17 @@ __metadata:
   resolution: "@site/navigation-fragment@workspace:site/fragments/navigation"
   dependencies:
     "@apollo/client": "npm:4.3.9"
-    "@atls-ui-parts/link": "npm:2.0.1"
     "@atls/react-user": "npm:0.1.43"
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
+    "@catalog/client": "workspace:*"
     "@serenity/api": "workspace:*"
+    "@serenity/theme": "workspace:*"
     "@serenity/ui": "workspace:*"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
     "@types/react": "npm:19.3.3"
     "@types/react-dom": "npm:19.3.0"
-    "@ui/avatar": "workspace:*"
-    "@ui/button": "workspace:*"
     "@ui/condition": "workspace:*"
-    "@ui/drawer": "workspace:*"
-    "@ui/dropdown": "workspace:*"
-    "@ui/hamburger": "workspace:*"
-    "@ui/icons": "workspace:*"
-    "@ui/layout": "workspace:*"
-    "@ui/navigation": "workspace:*"
-    "@ui/text": "workspace:*"
-    "@ui/theme": "workspace:*"
     "@vanilla-extract/css": "npm:1.21.3"
-    "@vanilla-extract/dynamic": "npm:2.1.5"
     global-jsdom: "npm:31.0.0"
     graphql: "npm:16.14.2"
     jsdom: "npm:31.0.1"
@@ -9314,109 +9071,6 @@ __metadata:
     rxjs: "npm:7.8.2"
   peerDependencies:
     "@apollo/client": "*"
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
-    react-intl: "*"
-  languageName: unknown
-  linkType: soft
-
-"@site/project-customer-fragment@workspace:*, @site/project-customer-fragment@workspace:site/fragments/project-customer":
-  version: 0.0.0-use.local
-  resolution: "@site/project-customer-fragment@workspace:site/fragments/project-customer"
-  dependencies:
-    "@apollo/client": "npm:4.3.9"
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@types/react": "npm:19.3.3"
-    "@ui/avatar": "workspace:*"
-    "@ui/divider": "workspace:*"
-    "@ui/icons": "workspace:*"
-    "@ui/layout": "workspace:*"
-    "@ui/relative-time": "workspace:*"
-    "@ui/text": "workspace:*"
-    "@ui/theme": "workspace:*"
-    graphql-tag: "npm:2.12.6"
-    react: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-    rxjs: "npm:7.8.2"
-  peerDependencies:
-    "@apollo/client": "*"
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
-    react-intl: "*"
-  languageName: unknown
-  linkType: soft
-
-"@site/projects-detail-fragment@workspace:*, @site/projects-detail-fragment@workspace:site/fragments/projects-detail":
-  version: 0.0.0-use.local
-  resolution: "@site/projects-detail-fragment@workspace:site/fragments/projects-detail"
-  dependencies:
-    "@apollo/client": "npm:4.3.9"
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@fragments/ceilings-worksheet": "workspace:*"
-    "@fragments/floors-worksheet": "workspace:*"
-    "@fragments/home-building-worksheet": "workspace:*"
-    "@fragments/project-short": "workspace:*"
-    "@fragments/wallpapering-worksheet": "workspace:*"
-    "@fragments/welding-worksheet": "workspace:*"
-    "@testing-library/dom": "npm:10.4.2"
-    "@testing-library/react": "npm:16.3.3"
-    "@types/react": "npm:19.3.3"
-    "@types/react-dom": "npm:19.3.0"
-    "@ui/avatar": "workspace:*"
-    "@ui/carousel": "workspace:*"
-    "@ui/divider": "workspace:*"
-    "@ui/icons": "workspace:*"
-    "@ui/image": "workspace:*"
-    "@ui/layout": "workspace:*"
-    "@ui/text": "workspace:*"
-    "@ui/theme": "workspace:*"
-    global-jsdom: "npm:31.0.0"
-    graphql: "npm:16.14.2"
-    graphql-tag: "npm:2.12.6"
-    jsdom: "npm:31.0.1"
-    next: "npm:16.5.1"
-    react: "npm:19.3.1"
-    react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-    rxjs: "npm:7.8.2"
-  peerDependencies:
-    "@apollo/client": "*"
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
-    react-intl: "*"
-  languageName: unknown
-  linkType: soft
-
-"@site/projects-detail-page@workspace:*, @site/projects-detail-page@workspace:site/pages/projects-detail":
-  version: 0.0.0-use.local
-  resolution: "@site/projects-detail-page@workspace:site/pages/projects-detail"
-  dependencies:
-    "@apollo/client": "npm:4.3.9"
-    "@collaboration/client": "workspace:*"
-    "@emotion/css": "npm:11.1.3"
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@site/catalog-fragment": "workspace:*"
-    "@site/footer-fragment": "workspace:*"
-    "@site/navigation-fragment": "workspace:*"
-    "@site/project-customer-fragment": "workspace:*"
-    "@site/projects-detail-fragment": "workspace:*"
-    "@types/react": "npm:19.3.3"
-    "@ui/condition": "workspace:*"
-    "@ui/layout": "workspace:*"
-    "@ui/page-metadata": "workspace:*"
-    graphql: "npm:16.14.2"
-    graphql-tag: "npm:2.12.6"
-    next: "npm:16.5.1"
-    react: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-    rxjs: "npm:7.8.2"
-  peerDependencies:
-    "@apollo/client": "*"
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
     react-intl: "*"
   languageName: unknown
   linkType: soft
@@ -9427,115 +9081,33 @@ __metadata:
   dependencies:
     "@apollo/client": "npm:4.3.9"
     "@atls/next-config-with-pnp-workspaces": "npm:0.0.1"
-    "@atls/react-locale": "npm:0.1.42"
     "@atls/react-user": "npm:0.1.43"
     "@cabinet/client": "workspace:*"
     "@catalog/client": "workspace:*"
     "@collaboration/client": "workspace:*"
-    "@emotion/cache": "npm:11.14.0"
-    "@emotion/css": "npm:11.1.3"
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/server": "npm:11.4.0"
-    "@emotion/styled": "npm:11.14.1"
     "@identity/client": "workspace:*"
     "@identity/kratos": "workspace:*"
     "@serenity/api": "workspace:*"
     "@serenity/error-reporting": "workspace:*"
-    "@site/catalog-fragment": "workspace:*"
-    "@site/footer-fragment": "workspace:*"
+    "@serenity/theme": "workspace:*"
+    "@serenity/ui": "workspace:*"
     "@site/navigation-fragment": "workspace:*"
-    "@site/projects-detail-page": "workspace:*"
-    "@site/specialists-detail-page": "workspace:*"
     "@types/express": "npm:4.17.13"
     "@types/node": "npm:24.19.4"
     "@types/react": "npm:19.3.3"
     "@types/react-dom": "npm:19.3.0"
     "@typescript/lib-dom": "npm:@types/web@0.0.369"
-    "@ui/chat": "workspace:*"
-    "@ui/page-metadata": "workspace:*"
-    "@ui/theme": "workspace:*"
+    "@vanilla-extract/css": "npm:1.21.3"
     "@vanilla-extract/next-plugin": "npm:2.5.2"
     express: "npm:4.17.2"
     graphql: "npm:16.14.2"
     next: "npm:16.5.1"
     next-compose-plugins: "npm:2.2.1"
-    next-images: "npm:1.2.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     react-intl: "npm:12.2.3"
     rxjs: "npm:7.8.2"
     typescript: "npm:5.5.4"
-    universal-cookie: "npm:4.0.4"
-  languageName: unknown
-  linkType: soft
-
-"@site/specialists-detail-fragment@workspace:*, @site/specialists-detail-fragment@workspace:site/fragments/specialists-detail":
-  version: 0.0.0-use.local
-  resolution: "@site/specialists-detail-fragment@workspace:site/fragments/specialists-detail"
-  dependencies:
-    "@apollo/client": "npm:4.3.9"
-    "@collaboration/client": "workspace:*"
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@fragments/reviews": "workspace:*"
-    "@testing-library/dom": "npm:10.4.2"
-    "@testing-library/react": "npm:16.3.3"
-    "@types/react": "npm:19.3.3"
-    "@types/react-dom": "npm:19.3.0"
-    "@ui/avatar": "workspace:*"
-    "@ui/button": "workspace:*"
-    "@ui/carousel": "workspace:*"
-    "@ui/chat": "workspace:*"
-    "@ui/divider": "workspace:*"
-    "@ui/gallery": "workspace:*"
-    "@ui/icons": "workspace:*"
-    "@ui/image": "workspace:*"
-    "@ui/layout": "workspace:*"
-    "@ui/rating": "workspace:*"
-    "@ui/read-more": "workspace:*"
-    "@ui/text": "workspace:*"
-    "@ui/theme": "workspace:*"
-    global-jsdom: "npm:31.0.0"
-    jsdom: "npm:31.0.1"
-    next: "npm:16.5.1"
-    react: "npm:19.3.1"
-    react-dom: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-    rxjs: "npm:7.8.2"
-  peerDependencies:
-    "@apollo/client": "*"
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
-    react-intl: "*"
-  languageName: unknown
-  linkType: soft
-
-"@site/specialists-detail-page@workspace:*, @site/specialists-detail-page@workspace:site/pages/specialists-detail":
-  version: 0.0.0-use.local
-  resolution: "@site/specialists-detail-page@workspace:site/pages/specialists-detail"
-  dependencies:
-    "@apollo/client": "npm:4.3.9"
-    "@collaboration/client": "workspace:*"
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@site/catalog-fragment": "workspace:*"
-    "@site/footer-fragment": "workspace:*"
-    "@site/navigation-fragment": "workspace:*"
-    "@site/specialists-detail-fragment": "workspace:*"
-    "@types/react": "npm:19.3.3"
-    "@ui/layout": "workspace:*"
-    "@ui/page-metadata": "workspace:*"
-    graphql: "npm:16.14.2"
-    graphql-tag: "npm:2.12.6"
-    next: "npm:16.5.1"
-    react: "npm:19.3.1"
-    react-intl: "npm:12.2.3"
-    rxjs: "npm:7.8.2"
-  peerDependencies:
-    "@apollo/client": "*"
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
-    react-intl: "*"
   languageName: unknown
   linkType: soft
 
@@ -10579,7 +10151,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/json-schema@npm:*, @types/json-schema@npm:^7.0.6":
+"@types/json-schema@npm:*":
   version: 7.0.7
   resolution: "@types/json-schema@npm:7.0.7"
   checksum: 10/ebd22d30ae1fce6e84d271282829abd1a13b03ddb31f47d4c7e1696ae50a0141ec3eeb8520eb91ddba7aa16edea494ecabe555c662e02a4628d2275634a9980c
@@ -11129,7 +10701,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ui/accordion@workspace:*, @ui/accordion@workspace:ui/accordion":
+"@ui/accordion@workspace:ui/accordion":
   version: 0.0.0-use.local
   resolution: "@ui/accordion@workspace:ui/accordion"
   dependencies:
@@ -11168,7 +10740,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@ui/avatar@workspace:*, @ui/avatar@workspace:ui/avatar":
+"@ui/avatar@workspace:ui/avatar":
   version: 0.0.0-use.local
   resolution: "@ui/avatar@workspace:ui/avatar"
   dependencies:
@@ -11208,7 +10780,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@ui/carousel@workspace:*, @ui/carousel@workspace:ui/carousel":
+"@ui/carousel@workspace:ui/carousel":
   version: 0.0.0-use.local
   resolution: "@ui/carousel@workspace:ui/carousel"
   dependencies:
@@ -11223,31 +10795,6 @@ __metadata:
     react-swipeable: "npm:5.5.0"
     styled-system: "npm:5.1.5"
     styled-tools: "npm:1.7.2"
-  peerDependencies:
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
-  languageName: unknown
-  linkType: soft
-
-"@ui/chat@workspace:*, @ui/chat@workspace:ui/chat":
-  version: 0.0.0-use.local
-  resolution: "@ui/chat@workspace:ui/chat"
-  dependencies:
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@types/react": "npm:19.3.3"
-    "@ui/avatar": "workspace:*"
-    "@ui/button": "workspace:*"
-    "@ui/divider": "workspace:*"
-    "@ui/icons": "workspace:*"
-    "@ui/input": "workspace:*"
-    "@ui/layout": "workspace:*"
-    "@ui/relative-time": "workspace:*"
-    "@ui/text": "workspace:*"
-    "@ui/theme": "workspace:*"
-    eventemitter3: "npm:5.0.4"
-    react: "npm:19.3.1"
-    styled-tools: "npm:1.7.0"
   peerDependencies:
     "@emotion/react": "*"
     "@emotion/styled": "*"
@@ -11312,7 +10859,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@ui/dropdown@workspace:*, @ui/dropdown@workspace:ui/dropdown":
+"@ui/dropdown@workspace:ui/dropdown":
   version: 0.0.0-use.local
   resolution: "@ui/dropdown@workspace:ui/dropdown"
   dependencies:
@@ -11336,50 +10883,10 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@ui/gallery@workspace:*, @ui/gallery@workspace:ui/gallery":
-  version: 0.0.0-use.local
-  resolution: "@ui/gallery@workspace:ui/gallery"
-  dependencies:
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@types/react": "npm:19.3.3"
-    "@types/styled-system": "npm:5.1.4"
-    "@ui/button": "workspace:*"
-    "@ui/icons": "workspace:*"
-    "@ui/modal": "workspace:*"
-    "@ui/theme": "workspace:*"
-    "@ui/utils": "workspace:*"
-    react: "npm:19.3.1"
-    react-swipeable: "npm:6.1.2"
-    styled-system: "npm:5.1.5"
-    styled-tools: "npm:1.7.2"
-  peerDependencies:
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
-  languageName: unknown
-  linkType: soft
-
-"@ui/hamburger@workspace:*, @ui/hamburger@workspace:ui/hamburger":
-  version: 0.0.0-use.local
-  resolution: "@ui/hamburger@workspace:ui/hamburger"
-  dependencies:
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
-    "@types/react": "npm:19.3.3"
-    react: "npm:19.3.1"
-    styled-tools: "npm:1.7.2"
-  peerDependencies:
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
-  languageName: unknown
-  linkType: soft
-
 "@ui/icons@workspace:*, @ui/icons@workspace:ui/icons":
   version: 0.0.0-use.local
   resolution: "@ui/icons@workspace:ui/icons"
   dependencies:
-    "@emotion/react": "npm:11.14.0"
-    "@emotion/styled": "npm:11.14.1"
     "@svgr/core": "npm:8.1.0"
     "@svgr/plugin-jsx": "npm:8.1.0"
     "@types/node": "npm:22.13.10"
@@ -11388,13 +10895,11 @@ __metadata:
     react: "npm:19.3.1"
     remove: "npm:0.1.5"
   peerDependencies:
-    "@emotion/react": "*"
-    "@emotion/styled": "*"
     react: "*"
   languageName: unknown
   linkType: soft
 
-"@ui/image@workspace:*, @ui/image@workspace:ui/image":
+"@ui/image@workspace:ui/image":
   version: 0.0.0-use.local
   resolution: "@ui/image@workspace:ui/image"
   dependencies:
@@ -11410,7 +10915,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@ui/input@workspace:*, @ui/input@workspace:ui/input":
+"@ui/input@workspace:ui/input":
   version: 0.0.0-use.local
   resolution: "@ui/input@workspace:ui/input"
   dependencies:
@@ -11438,7 +10943,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@ui/label@workspace:*, @ui/label@workspace:ui/label":
+"@ui/label@workspace:ui/label":
   version: 0.0.0-use.local
   resolution: "@ui/label@workspace:ui/label"
   dependencies:
@@ -11472,7 +10977,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@ui/listview@workspace:*, @ui/listview@workspace:ui/listview":
+"@ui/listview@workspace:ui/listview":
   version: 0.0.0-use.local
   resolution: "@ui/listview@workspace:ui/listview"
   dependencies:
@@ -11481,7 +10986,6 @@ __metadata:
     "@types/react": "npm:19.3.3"
     "@ui/button": "workspace:*"
     "@ui/drawer": "workspace:*"
-    "@ui/hamburger": "workspace:*"
     "@ui/icons": "workspace:*"
     "@ui/layout": "workspace:*"
     "@ui/text": "workspace:*"
@@ -11493,7 +10997,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@ui/modal@workspace:*, @ui/modal@workspace:ui/modal":
+"@ui/modal@workspace:ui/modal":
   version: 0.0.0-use.local
   resolution: "@ui/modal@workspace:ui/modal"
   dependencies:
@@ -11516,7 +11020,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@ui/navigation@workspace:*, @ui/navigation@workspace:ui/navigation":
+"@ui/navigation@workspace:ui/navigation":
   version: 0.0.0-use.local
   resolution: "@ui/navigation@workspace:ui/navigation"
   dependencies:
@@ -11533,7 +11037,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@ui/page-metadata@workspace:*, @ui/page-metadata@workspace:ui/page-metadata":
+"@ui/page-metadata@workspace:ui/page-metadata":
   version: 0.0.0-use.local
   resolution: "@ui/page-metadata@workspace:ui/page-metadata"
   dependencies:
@@ -11545,7 +11049,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@ui/rating@workspace:*, @ui/rating@workspace:ui/rating":
+"@ui/rating@workspace:ui/rating":
   version: 0.0.0-use.local
   resolution: "@ui/rating@workspace:ui/rating"
   dependencies:
@@ -11561,7 +11065,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@ui/read-more@workspace:*, @ui/read-more@workspace:ui/read-more":
+"@ui/read-more@workspace:ui/read-more":
   version: 0.0.0-use.local
   resolution: "@ui/read-more@workspace:ui/read-more"
   dependencies:
@@ -11577,7 +11081,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@ui/relative-time@workspace:*, @ui/relative-time@workspace:ui/relative-time":
+"@ui/relative-time@workspace:ui/relative-time":
   version: 0.0.0-use.local
   resolution: "@ui/relative-time@workspace:ui/relative-time"
   dependencies:
@@ -11592,7 +11096,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@ui/select@workspace:*, @ui/select@workspace:ui/select":
+"@ui/select@workspace:ui/select":
   version: 0.0.0-use.local
   resolution: "@ui/select@workspace:ui/select"
   dependencies:
@@ -12143,6 +11647,31 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@zxcvbn-ts/core@npm:4.3.0":
+  version: 4.3.0
+  resolution: "@zxcvbn-ts/core@npm:4.3.0"
+  dependencies:
+    fastest-levenshtein: "npm:1.0.16"
+  checksum: 10/5bcffa265dde7abc24b887da2c947eedd7c5d0e68677a539dc827dbd873580cee80ff954a306978d2392baf17c110bb347132cd3a1f62cd49f2a99f598e4c23f
+  languageName: node
+  linkType: hard
+
+"@zxcvbn-ts/dictionary-compression@npm:^3.0.1":
+  version: 3.0.1
+  resolution: "@zxcvbn-ts/dictionary-compression@npm:3.0.1"
+  checksum: 10/d4c230eebed0ec5074b2b10857dfbabcb7c09f120fb70d44de749237a8e238d3852ce368607f567654cf007e4ebd592ea59f9ce926b84c1a41683ca23e48b6ec
+  languageName: node
+  linkType: hard
+
+"@zxcvbn-ts/language-common@npm:4.2.0":
+  version: 4.2.0
+  resolution: "@zxcvbn-ts/language-common@npm:4.2.0"
+  dependencies:
+    "@zxcvbn-ts/dictionary-compression": "npm:^3.0.1"
+  checksum: 10/7b21daed3fc3b63d7b7ac0039af03025dd83c081c778b9671504640e97150fd3636b3fee3c3aa8624933327788c7cc938188e07984e75a7637ad5d937ce5909c
+  languageName: node
+  linkType: hard
+
 "abab@npm:^2.0.3, abab@npm:^2.0.5":
   version: 2.0.5
   resolution: "abab@npm:2.0.5"
@@ -12331,7 +11860,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ajv@npm:^6.10.0, ajv@npm:^6.12.4, ajv@npm:^6.12.5":
+"ajv@npm:^6.10.0, ajv@npm:^6.12.4":
   version: 6.12.6
   resolution: "ajv@npm:6.12.6"
   dependencies:
@@ -17390,6 +16919,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"fastest-levenshtein@npm:1.0.16":
+  version: 1.0.16
+  resolution: "fastest-levenshtein@npm:1.0.16"
+  checksum: 10/ee85d33b5cef592033f70e1c13ae8624055950b4eb832435099cd56aa313d7f251b873bedbc06a517adfaff7b31756d139535991e2406967438e03a1bf1b008e
+  languageName: node
+  linkType: hard
+
 "fastq@npm:^1.6.0":
   version: 1.11.0
   resolution: "fastq@npm:1.11.0"
@@ -17466,18 +17002,6 @@ __metadata:
   peerDependencies:
     webpack: ^4.0.0
   checksum: 10/289f4bb8263712dca113fadc50e7daa40048195d54ce49f05570face285302571d1e304c7e8330ce44e4cad8b2f71fb5c72de4a2a75d9bd116b4511d9b94bf63
-  languageName: node
-  linkType: hard
-
-"file-loader@npm:^6.2.0":
-  version: 6.2.0
-  resolution: "file-loader@npm:6.2.0"
-  dependencies:
-    loader-utils: "npm:^2.0.0"
-    schema-utils: "npm:^3.0.0"
-  peerDependencies:
-    webpack: ^4.0.0 || ^5.0.0
-  checksum: 10/3a854be3a7501bdb0fd8a1c0d45c156c0dc8f0afced07cbdac0b13a79c2f2a03f7770d68cb555ff30b5ea7c20719df34e1b2bd896c93e3138ee31f0bdc560310
   languageName: node
   linkType: hard
 
@@ -17737,6 +17261,28 @@ __metadata:
   version: 0.2.0
   resolution: "forwarded@npm:0.2.0"
   checksum: 10/29ba9fd347117144e97cbb8852baae5e8b2acb7d1b591ef85695ed96f5b933b1804a7fac4a15dd09ca7ac7d0cdc104410e8102aae2dd3faa570a797ba07adb81
+  languageName: node
+  linkType: hard
+
+"framer-motion@npm:12.43.0":
+  version: 12.43.0
+  resolution: "framer-motion@npm:12.43.0"
+  dependencies:
+    motion-dom: "npm:^12.43.0"
+    motion-utils: "npm:^12.39.0"
+    tslib: "npm:^2.4.0"
+  peerDependencies:
+    "@emotion/is-prop-valid": "*"
+    react: ^18.0.0 || ^19.0.0
+    react-dom: ^18.0.0 || ^19.0.0
+  peerDependenciesMeta:
+    "@emotion/is-prop-valid":
+      optional: true
+    react:
+      optional: true
+    react-dom:
+      optional: true
+  checksum: 10/c8013cae9f1eec14af4fa769c6589a3af08ad7b4e7e0e9b67010d4a75ca12c347b8c735750ba798f6c5df09251e4c1f60c7650d24fb6fddc6328d022cdd7f11d
   languageName: node
   linkType: hard
 
@@ -18338,17 +17884,6 @@ __metadata:
     cosmiconfig-toml-loader:
       optional: true
   checksum: 10/e1f5988fb8915f42186eb6ddf299e26dd6fa16e26a6b7cf6bee4ceb535099fb92930e0216b412deea248f0e4f4f9b4d0952bd33aa11ca3c80e273d9b7fd8481d
-  languageName: node
-  linkType: hard
-
-"graphql-tag@npm:2.12.6":
-  version: 2.12.6
-  resolution: "graphql-tag@npm:2.12.6"
-  dependencies:
-    tslib: "npm:^2.1.0"
-  peerDependencies:
-    graphql: ^0.9.0 || ^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0 || ^14.0.0 || ^15.0.0 || ^16.0.0
-  checksum: 10/23a2bc1d3fbeae86444204e0ac08522e09dc369559ba75768e47421a7321b59f352fb5b2c9a5c37d3cf6de890dca4e5ac47e740c7cc622e728572ecaa649089e
   languageName: node
   linkType: hard
 
@@ -21439,7 +20974,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"mime-types@npm:^2.1.12, mime-types@npm:^2.1.27":
+"mime-types@npm:^2.1.12":
   version: 2.1.29
   resolution: "mime-types@npm:2.1.29"
   dependencies:
@@ -22228,10 +21763,26 @@ __metadata:
   languageName: node
   linkType: hard
 
+"motion-dom@npm:^12.43.0":
+  version: 12.43.0
+  resolution: "motion-dom@npm:12.43.0"
+  dependencies:
+    motion-utils: "npm:^12.39.0"
+  checksum: 10/ac5f7164b77e317f265bf1382156e4a106a1091b442dc1c546f9b565c119baa9e139abec2c2c55ad710ad9d69c02c1c8b96a6932b1904726b64137e7c443f82d
+  languageName: node
+  linkType: hard
+
 "motion-utils@npm:15.0.0":
   version: 15.0.0
   resolution: "motion-utils@npm:15.0.0"
   checksum: 10/37039571c89a74a3108224cbb9e778ded806c0f6a862b54bb6698565be4cb044633e8456796339281927b9898b33c2d5b7c350e830f4a92534232a170177a6a2
+  languageName: node
+  linkType: hard
+
+"motion-utils@npm:^12.39.0":
+  version: 12.39.0
+  resolution: "motion-utils@npm:12.39.0"
+  checksum: 10/5aa2972bf38c44e44e0a39a70202ce69d585d88d28b37975ca0849756b8614e28d5ebd263ed806e94886b1fe684ce28ee630c4556c465581eaa6dca420249486
   languageName: node
   linkType: hard
 
@@ -22373,18 +21924,6 @@ __metadata:
     file-loader: "npm:^4.0.0"
     url-loader: "npm:^2.0.0"
   checksum: 10/0dc8c5db1a086548b382fe505472767fafdd250cdcea81a719cfc499eba0f3960be9871b33adbba33be911e62564ca29df4a4f541a7654839cd9d9082ce7e53e
-  languageName: node
-  linkType: hard
-
-"next-images@npm:1.8.4":
-  version: 1.8.4
-  resolution: "next-images@npm:1.8.4"
-  dependencies:
-    file-loader: "npm:^6.2.0"
-    url-loader: "npm:^4.1.0"
-  peerDependencies:
-    webpack: ^4.0.0 || ^5.0.0
-  checksum: 10/712ce33e0ecac5bf15276435398090c26864651ddd722d7784c55ab29fc8d7bfcc8811541f2b697b56e2a0300ce14ef2a90e119a8129f604dddbe58e90c9cb8c
   languageName: node
   linkType: hard
 
@@ -24421,15 +23960,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-swipeable@npm:6.1.2":
-  version: 6.1.2
-  resolution: "react-swipeable@npm:6.1.2"
-  peerDependencies:
-    react: ^16.8.3 || ^17
-  checksum: 10/ef1684ed5d9964ef47f441956b0f91d27636997d01ef109505fbc92133effcf06734753315a0665984108872bef8004273ce3a8356566d7caca9e7925cda4eea
-  languageName: node
-  linkType: hard
-
 "react@npm:19.3.1":
   version: 19.3.1
   resolution: "react@npm:19.3.1"
@@ -25273,17 +24803,6 @@ __metadata:
     ajv: "npm:^6.12.4"
     ajv-keywords: "npm:^3.5.2"
   checksum: 10/86c3038798981dbc702d5f6a86d4e4a308a2ec6e8eb1bf7d1a3ea95cb3f1972491833b76ce1c86a068652417019126d5b68219c33a9ad069358dd10429d4096d
-  languageName: node
-  linkType: hard
-
-"schema-utils@npm:^3.0.0":
-  version: 3.0.0
-  resolution: "schema-utils@npm:3.0.0"
-  dependencies:
-    "@types/json-schema": "npm:^7.0.6"
-    ajv: "npm:^6.12.5"
-    ajv-keywords: "npm:^3.5.2"
-  checksum: 10/ba6ea38dd6b04470285215b421d150fb74dd2aa132786277e063d6aa7d3384688605304d3fe955bc39bfa2bad212bae288490e270141d8323869dfa26f75ab2b
   languageName: node
   linkType: hard
 
@@ -26433,13 +25952,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"styled-tools@npm:1.7.0":
-  version: 1.7.0
-  resolution: "styled-tools@npm:1.7.0"
-  checksum: 10/c74af0cc6e400512b87e95f6601bfda55ccce4b2a7761082b1375053f5072adacceb7bf5d94aaae64c504879c884afe43c43324ef5ebdfa5f107f53a71b0acb5
-  languageName: node
-  linkType: hard
-
 "styled-tools@npm:1.7.1":
   version: 1.7.1
   resolution: "styled-tools@npm:1.7.1"
@@ -27392,23 +26904,6 @@ __metadata:
     file-loader:
       optional: true
   checksum: 10/4fc93db4d54b1956b560ed88239405f07176369c79416ef15cb198998defcc2bcfc5c1c55359e4e5af9ae4df912d9f9beabfc6d5f13cd44886e091fbc29a1602
-  languageName: node
-  linkType: hard
-
-"url-loader@npm:^4.1.0":
-  version: 4.1.1
-  resolution: "url-loader@npm:4.1.1"
-  dependencies:
-    loader-utils: "npm:^2.0.0"
-    mime-types: "npm:^2.1.27"
-    schema-utils: "npm:^3.0.0"
-  peerDependencies:
-    file-loader: "*"
-    webpack: ^4.0.0 || ^5.0.0
-  peerDependenciesMeta:
-    file-loader:
-      optional: true
-  checksum: 10/f7e7258156f607bdd74469d22868a3522177bd895bb0eb1919363e32116ad7ed0c666b076d32dd700f1681c53d2edf046382bd9f6d9e77a19d4dd8ea36511da2
   languageName: node
   linkType: hard
 

@@ -6,6 +6,7 @@ export interface Drawer {
   intl: IntlShape
   menu: Props
   type?: string
+  signedIn: boolean
   visible: boolean
   onClose: () => void
   onOpenCatalog: () => void
