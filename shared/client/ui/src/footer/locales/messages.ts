@@ -1,4 +1,4 @@
-import { defineMessages } from 'react-intl'
+import { defineMessages } from 'react-intl/server'
 const scope = 'footer'
 export const messages = defineMessages({
   vk: { id: 'footer.vk', defaultMessage: 'ВКонтакте' },

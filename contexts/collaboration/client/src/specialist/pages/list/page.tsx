@@ -1,12 +1,16 @@
 'use client'
 
-import React          from 'react'
+import { useContext }    from 'react'
+import React             from 'react'
 
-import { Filters }    from './fragments/filters/fragment.js'
-import { Results }    from './fragments/results/fragment.js'
-import { useFilters } from '../../../hook/hook.js'
+import { AccessContext } from '@collaboration/client/access'
 
-export function SpecialistsPage({ loginUrl }: { loginUrl?: string }) {
+import { Filters }       from './fragments/filters/fragment.js'
+import { Results }       from './fragments/results/fragment.js'
+import { useFilters }    from '../../../hook/hook.js'
+
+export function SpecialistsPage() {
+  const loginUrl = useContext(AccessContext)?.loginUrl
   const { query, category, search, select, reset } = useFilters()
 
   return (

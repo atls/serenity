@@ -4,6 +4,7 @@
   "license": "BSD-3-Clause",
   "type": "module",
   "exports": {
+    "./access": "./src/access.ts",
     "./discussion/chat": "./src/discussion/widgets/chat/index.ts",
     "./project/list": "./src/project/pages/list/index.ts",
     "./specialist/list": "./src/specialist/pages/list/index.ts",

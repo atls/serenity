@@ -9097,7 +9097,6 @@ __metadata:
     "@types/react": "npm:19.3.3"
     "@types/react-dom": "npm:19.3.0"
     "@typescript/lib-dom": "npm:@types/web@0.0.369"
-    "@ui/condition": "workspace:*"
     "@vanilla-extract/css": "npm:1.21.3"
     "@vanilla-extract/next-plugin": "npm:2.5.2"
     express: "npm:4.17.2"

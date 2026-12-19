@@ -1,12 +1,13 @@
-import { notFound }    from 'next/navigation'
-import { cache }       from 'react'
+import { notFound }       from 'next/navigation'
+import { cache }          from 'react'
 
-import { request }     from '@collaboration/client/specialist/detail'
-import { select }      from '@collaboration/client/specialist/detail'
-import { displayName } from '@collaboration/client/specialist/name'
+import { SpecialistPage } from '@collaboration/client/specialist/detail'
+import { request }        from '@collaboration/client/specialist/detail'
+import { select }         from '@collaboration/client/specialist/detail'
+import { displayName }    from '@collaboration/client/specialist/name'
 
-import { Storefront }  from '../../storefront.js'
-import { storefront }  from '../../request.js'
+import { Storefront }     from '../../storefront.js'
+import { storefront }     from '../../request.js'
 
 type Params = { params: Promise<{ id: string }> }
 const load = cache(async (id: string) => {
@@ -23,5 +24,9 @@ export async function generateMetadata({ params }: Params) {
 export default async function Page({ params }: Params) {
   const { id } = await params
   const { props } = await load(id)
-  return <Storefront {...props()} specialistId={id} />
+  return (
+    <Storefront {...props()}>
+      <SpecialistPage id={id} />
+    </Storefront>
+  )
 }

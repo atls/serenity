@@ -1,8 +1,6 @@
-'use client'
-
 import type { footerLinks }  from './links.js'
 
-import { useIntl }           from 'react-intl'
+import { createIntl }        from 'react-intl/server'
 import React                 from 'react'
 
 import { Footer as Surface } from '@serenity/ui/layout'
@@ -28,8 +26,14 @@ const networks = [
   { key: 'telegram', Icon: TelegramIcon },
   { key: 'threads', Icon: ThreadsIcon },
 ] as const
-export function Footer({ links }: { links: ReturnType<typeof footerLinks> }) {
-  const intl = useIntl()
+export function Footer({
+  links,
+  locale,
+}: {
+  links: ReturnType<typeof footerLinks>
+  locale: string
+}) {
+  const intl = createIntl({ locale, defaultLocale: 'ru' })
   return (
     <Surface className={bar}>
       <Nav className={documents} aria-label={intl.formatMessage(messages.links)}>

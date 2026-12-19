@@ -1,5 +1,3 @@
-'use client'
-
 import type { LinkProps }       from '@atls-ui-parts/link'
 
 import { Link as HyperionLink } from '@atls-ui-parts/link'

@@ -1,12 +1,9 @@
-'use client'
-
 import type { PropsWithChildren } from 'react'
-import type { footerLinks }       from '@serenity/ui/footer'
+import type { ReactNode }         from 'react'
 
 import React                      from 'react'
 
 import { Brand }                  from '@serenity/ui/brand'
-import { Footer }                 from '@serenity/ui/footer'
 import { Box }                    from '@serenity/ui/layout'
 import { Header }                 from '@serenity/ui/layout'
 import { Main }                   from '@serenity/ui/layout'
@@ -20,9 +17,9 @@ interface Options {
   site: string
   logo?: string
   dark: boolean
-  links: ReturnType<typeof footerLinks>
+  footer: ReactNode
 }
-export function Access({ children, name, site, logo, dark, links }: PropsWithChildren<Options>) {
+export function Access({ children, name, site, logo, dark, footer }: PropsWithChildren<Options>) {
   return (
     <Box className={frame} display='flex' flexDirection='column'>
       <Header className={mast}>
@@ -30,7 +27,7 @@ export function Access({ children, name, site, logo, dark, links }: PropsWithChi
         <ThemeSwitch initialDark={dark} orbit />
       </Header>
       <Main className={content}>{children}</Main>
-      <Footer links={links} />
+      {footer}
     </Box>
   )
 }

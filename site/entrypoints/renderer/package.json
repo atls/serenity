@@ -23,7 +23,6 @@
     "@serenity/theme": "workspace:*",
     "@serenity/ui": "workspace:*",
     "@site/navigation-fragment": "workspace:*",
-    "@ui/condition": "workspace:*",
     "@vanilla-extract/css": "1.21.3",
     "@vanilla-extract/next-plugin": "2.5.2",
     "express": "4.17.2",

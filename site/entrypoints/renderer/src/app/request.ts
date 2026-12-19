@@ -6,7 +6,6 @@ import { CatalogCategoriesDocument }  from '@serenity/api/serenity/public'
 import { MeDocument }                 from '@serenity/api/serenity/public'
 import { resolveSessionUser }         from '@identity/kratos/session'
 import { createClient }               from '@serenity/api/serenity/public/client'
-import { footerLinks }                from '@serenity/ui/footer'
 
 import { publicConfig }               from '../config.js'
 import { resolveServerGatewayUrl }    from '../config.js'
@@ -30,7 +29,6 @@ export async function storefront() {
     apolloState: client.extract() as NormalizedCacheObject,
     name: process.env.SERENITY_BRAND_NAME || 'Serenity',
     logo: process.env.SERENITY_LOGO_URL,
-    footer: footerLinks(process.env),
   })
   return { client, context, props, user }
 }
