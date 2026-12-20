@@ -37,7 +37,11 @@ export const primary = style({
   padding: `0 ${spacing.g24}`,
   ...typography.control.action,
   '@media': {
-    [media.compact]: { minWidth: 'max-content', paddingInline: spacing.g12 },
+    [media.compact]: {
+      minWidth: 'max-content',
+      paddingInline: spacing.g12,
+      selectors: { 'button&:not(:only-child)': { flexBasis: 120 } },
+    },
   },
 })
 export const outline = style([
@@ -49,7 +53,7 @@ export const outline = style([
     border: `1px solid ${color.border.control}`,
     padding: `0 ${spacing.g20}`,
     '@media': {
-      [media.compact]: { padding: `0 ${spacing.g10}` },
+      [media.compact]: { padding: `0 ${spacing.g10}`, flexBasis: 196 },
     },
   },
 ])
