@@ -8,6 +8,7 @@ export const lineHeights = {
   hero: '58px',
   mobile: '33px',
   compact: '18px',
+  field: '16px',
   heading: '40px',
   title: '32px',
   body: '22px',

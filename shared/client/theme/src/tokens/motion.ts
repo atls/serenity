@@ -1,4 +1,11 @@
+import { animations } from '@atls-ui/theme/tokens'
+
 export const motion = {
+  control: {
+    transitionProperty: 'background-color, color, border-color, outline-color, box-shadow',
+    transitionDuration: animations.duration.sm,
+    transitionTimingFunction: animations.easing.easeOut,
+  },
   wave: { duration: 3500 },
   orbit: {
     duration: 1375,

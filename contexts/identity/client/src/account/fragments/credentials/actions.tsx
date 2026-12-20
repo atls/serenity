@@ -21,7 +21,7 @@ export function Submit({ buttonProps, isSubmitting }: OryNodeButtonProps) {
   return (
     <Box className={actions}>
       <Condition match={login}>
-        <Link className={outline} variant='standalone' href={paths.registration}>
+        <Link className={outline} action='secondary' variant='standalone' href={paths.registration}>
           {intl.formatMessage(messages.register)}
         </Link>
       </Condition>

@@ -99,7 +99,7 @@ export const Navigation = ({
           {intl.formatMessage(messages.login)}
         </Link>
         <Box className={group}>
-          <Link className={join} variant='standalone' href={menu.registrationUrl}>
+          <Link className={join} action='primary' variant='standalone' href={menu.registrationUrl}>
             {intl.formatMessage(messages.register)}
           </Link>
         </Box>

@@ -5,6 +5,7 @@ import React              from 'react'
 
 import { Button }         from '@serenity/ui/button'
 import { Text }           from '@serenity/ui/text'
+import { quiet }          from '@serenity/ui/button'
 
 import { useThemeSwitch } from './hook/hook.js'
 import { messages }       from './locales/messages.js'
@@ -28,6 +29,7 @@ export function ThemeSwitch({
   const intl = useIntl()
   return (
     <Button
+      appearance={quiet}
       shape={orbit ? corner : slider}
       className={surface}
       aria-pressed={active}

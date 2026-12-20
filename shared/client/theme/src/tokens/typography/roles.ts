@@ -10,7 +10,7 @@ const role = (size: string, weight: string, height: string) => ({
   letterSpacing: letterSpacings.normal,
 })
 
-export const typography = createTypography({
+const base = createTypography({
   families: { primary: [axes.family.primary] },
   defaultFamily: 'primary',
   roles: {
@@ -44,3 +44,13 @@ export const typography = createTypography({
     },
   },
 })
+
+export const typography = {
+  ...base,
+  control: {
+    action: { ...base.label.lg, fontSize: fontSizes.regular },
+    field: { ...base.body.sm, lineHeight: lineHeights.field },
+    link: { ...base.title.md, lineHeight: lineHeights.field },
+    search: { ...base.body.lg, lineHeight: lineHeights.field },
+  },
+}

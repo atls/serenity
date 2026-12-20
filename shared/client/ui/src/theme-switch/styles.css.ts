@@ -33,11 +33,15 @@ export const surface = style({
       background: color.surface.selection,
       color: color.text.primary,
     },
-    'button&:focus-visible': { outlineOffset: -3 },
+    'button&:focus-visible:not(:disabled)': { outlineOffset: -3 },
   },
 })
 export const slider = style({
-  selectors: { 'button&': { width: 88, height: 44, borderRadius: radii.pill } },
+  selectors: {
+    'button&': { width: 88, height: 44, borderRadius: radii.pill },
+    'button&:hover:not(:disabled)': { backgroundColor: color.surface.divider },
+    'button&:focus-visible:not(:disabled)': { backgroundColor: color.surface.selection },
+  },
 })
 export const corner = style({
   selectors: {
@@ -52,6 +56,7 @@ export const corner = style({
       clipPath: 'circle(74px at 72px 23px)',
       transition: `filter ${motion.orbit.highlight}ms`,
     },
+    'button&:is(:hover,:active,:focus-visible):not(:disabled)': { background: 'transparent' },
     'button&:hover': { filter: 'brightness(1.16)' },
   },
   '@media': {

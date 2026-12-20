@@ -15,10 +15,14 @@ const muted = {
   border: 'transparent',
 }
 
-const appearance = (idle: ButtonColors, hover: ButtonColors): ButtonAppearanceStates => ({
+const appearance = (
+  idle: ButtonColors,
+  hover: ButtonColors,
+  pressed: ButtonColors
+): ButtonAppearanceStates => ({
   default: idle,
   hover,
-  pressed: hover,
+  pressed,
   focused: { ...idle, border: color.border.active },
   disabled: {
     background: color.surface.subtle,
@@ -27,9 +31,11 @@ const appearance = (idle: ButtonColors, hover: ButtonColors): ButtonAppearanceSt
   },
 })
 
-export const primary = appearance(base, highlighted)
-export const secondary = appearance(muted, base)
+const pressed = { ...base, background: color.surface.inverse }
+export const primary = appearance(base, highlighted, pressed)
+export const secondary = appearance(muted, base, pressed)
 export const quiet = appearance(
   { ...muted, background: 'transparent' },
-  { ...muted, background: color.surface.selection }
+  { ...muted, background: color.surface.selection },
+  { ...muted, background: color.surface.divider }
 )

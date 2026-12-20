@@ -35,7 +35,10 @@ export const primary = style({
   minHeight: 56,
   borderRadius: radii.field,
   padding: `0 ${spacing.g24}`,
-  ...typography.label.lg,
+  ...typography.control.action,
+  '@media': {
+    [media.compact]: { minWidth: 'max-content', paddingInline: spacing.g12 },
+  },
 })
 export const outline = style([
   primary,
@@ -46,7 +49,7 @@ export const outline = style([
     border: `1px solid ${color.border.control}`,
     padding: `0 ${spacing.g20}`,
     '@media': {
-      [media.compact]: { padding: `0 ${spacing.g10}`, minWidth: 0, ...typography.label.md },
+      [media.compact]: { padding: `0 ${spacing.g10}` },
     },
   },
 ])
@@ -57,7 +60,7 @@ export const recover = style({
   top: '50%',
   transform: 'translateY(-50%)',
   whiteSpace: 'nowrap',
-  ...typography.label.md,
+  ...typography.control.link,
   textDecoration: 'underline',
 })
 export const notify = style({ color: color.text.error, ...typography.label.md })

@@ -17,7 +17,7 @@ export const header = style({
   gap: spacing.g32,
   background: color.surface.navigation,
   color: color.text['on-nav'],
-  ...typography.label.md,
+  ...typography.body.sm,
   '@media': { [media.navigation]: { paddingInline: spacing.g16, gap: spacing.g16 } },
 })
 export const group = style({
@@ -46,9 +46,6 @@ export const join = style({
       height: 40,
       borderRadius: radii.large,
       paddingInline: spacing.g20,
-      color: color.surface['on-control'],
-      background: color.surface.control,
-      ...typography.label.lg,
     },
   },
   whiteSpace: 'nowrap',
@@ -57,8 +54,8 @@ export const catalog = style({
   background: 'transparent',
   padding: 0,
   border: 0,
-  color: color.text.primary,
-  ...typography.label.md,
+  color: color.text['on-nav'],
+  ...typography.body.sm,
 })
 export const mobile = style({
   display: 'none',

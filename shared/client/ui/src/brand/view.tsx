@@ -23,7 +23,7 @@ export function Brand({
   logo?: string
 }) {
   return (
-    <Link href={href} aria-label={name}>
+    <Link href={href} aria-label={name} action='icon'>
       <Text data-signature='' className={compact ? icon : signature}>
         <Text
           data-symbol=''

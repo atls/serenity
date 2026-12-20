@@ -40,7 +40,13 @@ export function Contact({
   if (!user) {
     if (!href) return null
     return (
-      <Link aria-label={label} className={shape} href={href} variant='standalone'>
+      <Link
+        action={compact ? 'icon' : 'primary'}
+        aria-label={label}
+        className={shape}
+        href={href}
+        variant='standalone'
+      >
         {content}
       </Link>
     )
