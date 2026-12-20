@@ -55,6 +55,6 @@ jobs:
       migrationContext: >-
         ${{ contains(fromJSON('["catalog-service","collaboration-service","files-service","hits-app","hits-service","identity-service","mailer-service","portfolio-service"]'), inputs.component)
           && 'flux/blackwidow/flux-system/serenity-migrations' || '' }}
-      checkRetryCount: ${{ inputs.checkRetryCount }}
+      checkRetryCount: ${{ fromJSON(inputs.checkRetryCount) }}
     secrets:
       infrastructureToken: ${{ secrets[format('JETFIRE_INFRASTRUCTURE_TOKEN_{0}', inputs.jetfireRun)] }}
