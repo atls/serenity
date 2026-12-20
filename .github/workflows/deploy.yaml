@@ -1,0 +1,52 @@
+name: Deploy Serenity
+
+on:
+  workflow_dispatch:
+    inputs:
+      gitopsRevision:
+        description: Merge commit of the accepted BlackWidow GitOps change
+        type: string
+        required: true
+      component:
+        description: Component deployed by the GitOps change
+        type: choice
+        required: true
+        options:
+          - catalog-service
+          - collaboration-service
+          - email-renderer-entrypoint
+          - files-service
+          - hits-app
+          - hits-service
+          - identity-renderer-entrypoint
+          - identity-service
+          - mailer-service
+          - portfolio-service
+          - private-gateway-app
+          - public-gateway-app
+          - search-service
+          - site-renderer-entrypoint
+      checkRetryCount:
+        description: Maximum ten-second retries per Flux status
+        type: number
+        default: 30
+
+permissions:
+  statuses: read
+
+jobs:
+  deploy:
+    uses: atls/shared/.github/workflows/deploy.yaml@master
+    with:
+      environment: demo/${{ inputs.component }}
+      url: https://serenity.demo.atls.tech
+      infrastructure: atls/infrastructure
+      infrastructureAppClientId: ${{ vars.ATLANTIS_SUPER_BOT_CLIENT_ID }}
+      gitopsRevision: ${{ inputs.gitopsRevision }}
+      runtimeContext: flux/blackwidow/flux-system/serenity-runtime
+      migrationContext: >-
+        ${{ contains(fromJSON('["catalog-service","collaboration-service","files-service","hits-app","hits-service","identity-service","mailer-service","portfolio-service"]'), inputs.component)
+          && 'flux/blackwidow/flux-system/serenity-migrations' || '' }}
+      checkRetryCount: ${{ inputs.checkRetryCount }}
+    secrets:
+      infrastructureAppPrivateKey: ${{ secrets.ATLANTIS_SUPER_BOT_PRIVATE_KEY }}
