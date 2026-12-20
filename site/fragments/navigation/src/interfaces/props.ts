@@ -4,7 +4,6 @@ export interface Props {
   me: MeQuery['me']
   brand?: string
   logo?: string
-  registrationUrl: string
   loginUrl: string
   logoutUrl: string
   settingsUrl: string

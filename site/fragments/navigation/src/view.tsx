@@ -26,7 +26,7 @@ import { header }                         from './styles.css.js'
 import { group }                          from './styles.css.js'
 import { right }                          from './styles.css.js'
 import { plain }                          from './styles.css.js'
-import { join }                           from './styles.css.js'
+import { login }                          from './styles.css.js'
 import { catalog }                        from './styles.css.js'
 import { mobile }                         from './styles.css.js'
 import messages                           from './locales/messages.js'
@@ -95,14 +95,9 @@ export const Navigation = ({
         </Box>
       </WithUser>
       <WithoutUser>
-        <Link className={plain} href={menu.loginUrl}>
+        <Link className={login} action='primary' variant='standalone' href={menu.loginUrl}>
           {intl.formatMessage(messages.login)}
         </Link>
-        <Box className={group}>
-          <Link className={join} action='primary' variant='standalone' href={menu.registrationUrl}>
-            {intl.formatMessage(messages.register)}
-          </Link>
-        </Box>
       </WithoutUser>
       <Box className={mobile}>
         <MenuToggle

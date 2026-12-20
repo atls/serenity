@@ -37,7 +37,7 @@ export const plain = style({
   selectors: { 'a&': { color: color.text['on-nav'] } },
   whiteSpace: 'nowrap',
 })
-export const join = style({
+export const login = style({
   selectors: {
     'a&': {
       display: 'inline-flex',

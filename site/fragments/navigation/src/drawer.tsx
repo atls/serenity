@@ -43,10 +43,6 @@ export function Drawer({ intl, type, visible, onClose, onOpenCatalog, menu, sign
         <Link href={menu.settingsUrl}>{intl.formatMessage(messages.settings)}</Link>
         <Submit action={menu.logoutUrl}>{intl.formatMessage(messages.logout)}</Submit>
       </Condition>
-      <Condition match={!signedIn}>
-        <Link href={menu.loginUrl}>{intl.formatMessage(messages.login)}</Link>
-        <Link href={menu.registrationUrl}>{intl.formatMessage(messages.register)}</Link>
-      </Condition>
     </Nav>
   )
 }
