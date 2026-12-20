@@ -3,6 +3,14 @@ name: Deploy Serenity
 on:
   workflow_dispatch:
     inputs:
+      recordDeployment:
+        description: Record a deployment when waiting for Flux
+        type: boolean
+        default: true
+      jetfireRun:
+        description: Jetfire issuer run ID and attempt (<run_id>_<run_attempt>)
+        type: string
+        required: true
       gitopsRevision:
         description: Merge commit of the accepted BlackWidow GitOps change
         type: string
@@ -41,7 +49,7 @@ jobs:
       environment: demo/${{ inputs.component }}
       url: https://serenity.demo.atls.tech
       infrastructure: atls/infrastructure
-      infrastructureAppClientId: ${{ vars.ATLANTIS_SUPER_BOT_CLIENT_ID }}
+      recordDeployment: ${{ inputs.recordDeployment }}
       gitopsRevision: ${{ inputs.gitopsRevision }}
       runtimeContext: flux/blackwidow/flux-system/serenity-runtime
       migrationContext: >-
@@ -49,4 +57,4 @@ jobs:
           && 'flux/blackwidow/flux-system/serenity-migrations' || '' }}
       checkRetryCount: ${{ inputs.checkRetryCount }}
     secrets:
-      infrastructureAppPrivateKey: ${{ secrets.ATLANTIS_SUPER_BOT_PRIVATE_KEY }}
+      infrastructureToken: ${{ secrets[format('JETFIRE_INFRASTRUCTURE_TOKEN_{0}', inputs.jetfireRun)] }}
