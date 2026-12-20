@@ -78,3 +78,12 @@ jobs:
       expectedGitHead: ${{ needs.plan.outputs.gitHead }}
     secrets:
       appPrivateKey: ${{ secrets.ATLANTIS_SUPER_BOT_PRIVATE_KEY }}
+
+  tag-deployment:
+    needs: [publish, release]
+    if: needs.publish.outputs.releases != '' && needs.publish.outputs.releases != '[]'
+    permissions:
+      contents: write
+    uses: atls/shared/.github/workflows/tag-deployment.yaml@master
+    with:
+      images: ${{ needs.publish.outputs.releases }}
