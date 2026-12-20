@@ -1,60 +1,58 @@
-name: Deploy Serenity
+name: Deploy
+run-name: ${{ inputs.component }} via GitOps ${{ inputs.gitopsRevision }}
 
 on:
   workflow_dispatch:
     inputs:
-      recordDeployment:
-        description: Record a deployment when waiting for Flux
-        type: boolean
-        default: true
-      jetfireRun:
-        description: Jetfire issuer run ID and attempt (<run_id>_<run_attempt>)
-        type: string
+      component:
+        type: choice
+        options: ["catalog-service","collaboration-service","email-renderer-entrypoint","files-service","hits-app","hits-service","identity-renderer-entrypoint","identity-service","mailer-service","portfolio-service","private-gateway-app","public-gateway-app","search-service","site-renderer-entrypoint"]
         required: true
       gitopsRevision:
-        description: Merge commit of the accepted BlackWidow GitOps change
         type: string
         required: true
-      component:
-        description: Component deployed by the GitOps change
-        type: choice
+      productRevision:
+        type: string
         required: true
-        options:
-          - catalog-service
-          - collaboration-service
-          - email-renderer-entrypoint
-          - files-service
-          - hits-app
-          - hits-service
-          - identity-renderer-entrypoint
-          - identity-service
-          - mailer-service
-          - portfolio-service
-          - private-gateway-app
-          - public-gateway-app
-          - search-service
-          - site-renderer-entrypoint
-      checkRetryCount:
-        description: Maximum ten-second retries per Flux status
-        type: number
-        default: 30
+      result:
+        type: choice
+        options: [success, failure]
+        required: true
+      recordDeployment:
+        type: boolean
+        default: false
 
-permissions:
-  statuses: read
+permissions: {}
 
 jobs:
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require Jetfire and the accepted product ref
+        env:
+          ACCEPTED: >-
+            ${{ github.actor == 'jetfire-delivery[bot]' && github.triggering_actor == github.actor &&
+                github.run_attempt == 1 && github.sha == inputs.productRevision &&
+                contains(fromJSON('["catalog-service","collaboration-service","email-renderer-entrypoint","files-service","hits-app","hits-service","identity-renderer-entrypoint","identity-service","mailer-service","portfolio-service","private-gateway-app","public-gateway-app","search-service","site-renderer-entrypoint"]'), inputs.component) &&
+                ((inputs.recordDeployment && startsWith(github.ref, 'refs/tags/deploy/')) ||
+                 (!inputs.recordDeployment && github.ref == 'refs/heads/master')) }}
+        run: test "$ACCEPTED" = true
+
   deploy:
-    uses: atls/shared/.github/workflows/deploy.yaml@master
-    with:
-      environment: demo/${{ inputs.component }}
+    needs: source
+    if: inputs.recordDeployment
+    runs-on: ubuntu-latest
+    environment:
+      name: demo/${{ inputs.component }}
       url: https://serenity.demo.atls.tech
-      infrastructure: atls/infrastructure
-      recordDeployment: ${{ inputs.recordDeployment }}
-      gitopsRevision: ${{ inputs.gitopsRevision }}
-      runtimeContext: flux/blackwidow/flux-system/serenity-runtime
-      migrationContext: >-
-        ${{ contains(fromJSON('["catalog-service","collaboration-service","files-service","hits-app","hits-service","identity-service","mailer-service","portfolio-service"]'), inputs.component)
-          && 'flux/blackwidow/flux-system/serenity-migrations' || '' }}
-      checkRetryCount: ${{ fromJSON(inputs.checkRetryCount) }}
-    secrets:
-      infrastructureToken: ${{ secrets[format('JETFIRE_INFRASTRUCTURE_TOKEN_{0}', inputs.jetfireRun)] }}
+    steps: &result
+      - name: Report the Flux wait result
+        env:
+          RESULT: ${{ inputs.result }}
+        run: test "$RESULT" = success
+
+  verify:
+    needs: source
+    if: ${{ !inputs.recordDeployment }}
+    runs-on: ubuntu-latest
+    steps: *result
