@@ -24,6 +24,7 @@ import { Drawer }                         from './drawer.js'
 import { account }                        from './styles.css.js'
 import { header }                         from './styles.css.js'
 import { group }                          from './styles.css.js'
+import { links }                          from './styles.css.js'
 import { right }                          from './styles.css.js'
 import { plain }                          from './styles.css.js'
 import { login }                          from './styles.css.js'
@@ -47,7 +48,7 @@ export const Navigation = ({
 }: Props) => (
   <Header data-navigation='' className={header}>
     <Brand name={menu.brand ?? 'Serenity'} href='/' compact logo={menu.logo} />
-    <Nav className={group}>
+    <Nav className={profile.signedIn ? group : links}>
       <Button
         shape={catalog}
         appearance={quiet}
@@ -64,7 +65,6 @@ export const Navigation = ({
       </Link>
     </Nav>
     <Box className={right}>
-      <ThemeSwitch />
       <WithUser>
         <Box className={group}>
           <Condition value={profile.type === 'customer' ? menu.projectsUrl : null}>
@@ -107,6 +107,7 @@ export const Navigation = ({
         />
       </Box>
     </Box>
+    <ThemeSwitch orbit='compact' />
 
     <Drawer
       signedIn={profile.signedIn}

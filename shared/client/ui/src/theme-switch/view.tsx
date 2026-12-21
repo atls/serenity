@@ -11,6 +11,7 @@ import { useThemeSwitch } from './hook/hook.js'
 import { messages }       from './locales/messages.js'
 import { surface }        from './styles.css.js'
 import { corner }         from './styles.css.js'
+import { compact }        from './styles.css.js'
 import { slider }         from './styles.css.js'
 import { track }          from './styles.css.js'
 import { day }            from './symbols.css.js'
@@ -23,14 +24,17 @@ export function ThemeSwitch({
   orbit = false,
 }: {
   initialDark?: boolean
-  orbit?: boolean
+  orbit?: boolean | 'compact'
 }) {
-  const { active, toggle } = useThemeSwitch(initialDark, orbit)
+  const { active, toggle } = useThemeSwitch(initialDark, Boolean(orbit))
+  let shape = slider
+  if (orbit) shape = corner
+  if (orbit === 'compact') shape = compact
   const intl = useIntl()
   return (
     <Button
       appearance={quiet}
-      shape={orbit ? corner : slider}
+      shape={shape}
       className={surface}
       aria-pressed={active}
       aria-label={intl.formatMessage(active ? messages.ice : messages.depth)}

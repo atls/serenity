@@ -66,6 +66,21 @@ export const corner = style({
     },
   },
 })
+export const compact = style([
+  corner,
+  {
+    selectors: {
+      'button&&': { width: 68, height: 75, clipPath: 'circle(59px at 68px 11px)' },
+    },
+    '@media': {
+      [media.navigation]: {
+        selectors: {
+          'button&&': { width: 56, height: 56, clipPath: 'circle(49px at 56px 9px)' },
+        },
+      },
+    },
+  },
+])
 export const track = style({
   position: 'absolute',
   inset: 0,

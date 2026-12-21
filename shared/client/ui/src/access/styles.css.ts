@@ -24,10 +24,10 @@ export const mast = style({
 })
 export const content = style({
   display: 'grid',
+  gridTemplateColumns: 'minmax(0, 1fr)',
   flexGrow: 1,
   alignItems: 'center',
   justifyItems: 'center',
-  justifyContent: 'center',
   padding: spacing.g24,
   width: '100%',
 })
@@ -35,6 +35,7 @@ export const card = style({
   background: color.surface.base,
   width: '100%',
   maxWidth: 464,
+  minWidth: 0,
   borderRadius: radii.card,
   border: `1px solid ${color.border.default}`,
   padding: `${spacing.g28} calc(${spacing.g32} - 1px)`,

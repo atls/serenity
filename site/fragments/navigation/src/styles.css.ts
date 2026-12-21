@@ -13,12 +13,12 @@ export const header = style({
   zIndex: 15,
   display: 'flex',
   alignItems: 'center',
-  paddingInline: spacing.g32,
+  paddingInline: `${spacing.g32} 88px`,
   gap: spacing.g32,
   background: color.surface.navigation,
   color: color.text['on-nav'],
   ...typography.body.sm,
-  '@media': { [media.navigation]: { paddingInline: spacing.g16, gap: spacing.g16 } },
+  '@media': { [media.navigation]: { paddingInline: `${spacing.g16} 64px`, gap: spacing.g16 } },
 })
 export const group = style({
   display: 'flex',
@@ -26,8 +26,17 @@ export const group = style({
   alignItems: 'center',
   '@media': { [media.navigation]: { display: 'none' } },
 })
+export const links = style([
+  group,
+  {
+    position: 'absolute',
+    insetInlineStart: '50%',
+    transform: 'translateX(-50%)',
+    whiteSpace: 'nowrap',
+  },
+])
 export const right = style({
-  marginLeft: 'auto',
+  marginInlineStart: 'auto',
   display: 'flex',
   gap: spacing.g24,
   alignItems: 'center',
