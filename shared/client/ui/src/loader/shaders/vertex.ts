@@ -1,11 +1,10 @@
 import { particles } from './particles.js'
 import { ribbon }    from './ribbon.js'
 
-const mesh = 21 * 142
-const threads = mesh + 13 * 439
-const folds = threads + 11 * 335
-const sparks = folds + 310
-export const count = sparks + 14 * 19
+const mesh = 5000
+const threads = mesh + 2 * 11 * 273
+const sparks = threads + 665
+export const count = sparks + 460
 
 export const vertex = `#version 300 es
 precision highp float;
@@ -38,9 +37,8 @@ ${particles}
 void main(){
   int id=gl_VertexID;
   if(id<${mesh})cloth(id);
-  else if(id<${threads})filament(id-${mesh},false);
-  else if(id<${folds})filament(id-${threads},true);
-  else if(id<${sparks})grain(id-${folds});
+  else if(id<${threads})filament(id-${mesh});
+  else if(id<${sparks})grain(id-${threads});
   else tracer(id-${sparks});
 }
 `

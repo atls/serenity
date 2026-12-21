@@ -7,31 +7,33 @@ float randomValue(int index) {
 }
 
 void cloth(int id) {
-  float row=float(id/142);
-  float v=(row-10.)*.1;
-  float u=fract((float(id%142)+time*(42.+row)+1.8*v)/142.);
-  u+=.009*sin(tau*(2.*u-time)+.9*v)*sin(tau*u*.5);
-  Point point=projectRibbon(u,v,0.);
-  float front=clamp((point.position.z+6.)/12.,0.,1.);
-  emitPoint(point,vec3(.134+.049*(1.-front),.45,0.),vec3(.36+.56*front,.014+.014*front,0.),vec2(0.));
+  int seed=id*6;
+  float side=id%2==0?-1.:1.;
+  float phase=randomValue(seed+1);
+  float angle=tau*(time*float(1+id%3)+phase);
+  float u=fract(randomValue(seed)+time*float(id%4==0?2:1)+.012*sin(tau*(phase+time)));
+  float v=1.54*(randomValue(seed+5)-.5)+.14*sin(angle+u*tau*2.);
+  float drift=randomValue(seed+4)-.5;
+  Point point=identityRibbon(u,v,side,drift);
+  point.position.y+=(id%5==0?4.7:1.3)*drift*(.48+square(cos(angle+u*tau)));
+  point.gain*=fade(min(point.position.y,size.y-point.position.y),3.);
+  float near=clamp(.50+point.position.z/12.,0.,1.);
+  float radius=.075+.049*randomValue(seed+2)+.036*near;
+  float power=(.095+.68*square(randomValue(seed+3)))*(.53+.42*near);
+  emitPoint(point,vec3(radius,id%5==0?.44:radius,0.),vec3(power,id%5==0?.038*power:0.,0.),vec2(0.));
 }
 
-void filament(int id, bool fold) {
-  int columns=fold?335:439;
-  int row=id/columns;
+void filament(int id) {
+  int columns=273;
+  int row=(id/columns)/2;
+  float side=(id/columns)%2==0?-1.:1.;
   float u=float(id%columns+1)/float(columns+1);
-  float v=float(row)/(fold?5.:6.)-1.;
-  Point point=projectRibbon(u,v,fold?1.08:0.);
-  if(fold){
-    point.tint=.16+.62*point.tint;
-    float power=row==0||row==10?.20:.033;
-    emitPoint(point,vec3(.155,.63,0.),vec3(power,.09*power,0.),vec2(0.));
-  } else {
-    float edge=row==0||row==12?.47:(row==6?.21:.045);
-    float intensity=.83+.23*cos(tau*(2.*u-4.*time)+v);
-    float glow=row%4==0?.009:0.;
-    emitPoint(point,vec3(.155,.60,glow>0.?1.42:0.),intensity*vec3(edge,.116*edge,glow),vec2(0.));
-  }
+  float v=float(row)/5.-1.;
+  Point point=identityRibbon(u,v,side,0.);
+  float intensity=.58+.42*square(cos(tau*(1.31*u-time)+.7*v));
+  float edge=row==3||row==7?.50:0.;
+  emitPoint(point,vec3(.218,.154,row%4==0?1.05:.218),
+    intensity*vec3(.011+.113*exp(-square((v-.23)/.33)),edge,row%4==0?.006:0.),vec2(0.));
 }
 
 void grain(int id) {
@@ -41,7 +43,7 @@ void grain(int id) {
   float cycles=id%8==0?3.:(id%5==0?1.:2.);
   float u=fract(randomValue(seed)+cycles*time+.019*sin(tau*(orbit+2.*time)));
   float spin=tau*(orbit+time*float(1+id%3))+.74*sin(tau*(u*1.7-time));
-  Point point=projectRibbon(u,.95*sin(spin),.46*cos(spin));
+  Point point=identityRibbon(u,.95*sin(spin),id%2==0?-1.:1.,0.);
   float rise=sin(spin+.2);
   float lift=randomValue(seed+3)*(1.8+5.4*rise*rise);
   point.position+=lift*vec3(.24*cos(spin),-.95*sin(spin+.5),cos(spin));
@@ -56,15 +58,10 @@ void grain(int id) {
 }
 
 void tracer(int id) {
-  int lane=id/19;
-  int seed=1550+lane*2;
-  float offset=randomValue(seed+1);
-  float x=randomValue(seed)+(lane%3==0?3.:2.)*time+.016*sin(tau*(time+offset));
-  float tail=float(id%19);
-  float u=fract(x-.00225*tail);
-  float v=.84*sin(tau*(offset+1.37*u+time));
-  Point point=projectRibbon(u,v,.25);
-  float f=exp(-tail*.18);
-  emitPoint(point,vec3(.145+.22*f,.85,0.),f*vec3(1.9,.16,0.),vec2(.66,.15));
+  float u=float(id)/460.;
+  Point point=projectRibbon(u,.13,.3);
+  float light=square(cos(tau*(1.12*u-time)-.3));
+  point.gain*=fade(min(u-.04,.96-u),.28);
+  emitPoint(point,vec3(.26,.72,0.),light*vec3(.13,.029,0.),vec2(1.42,1.2));
 }
 `
