@@ -57,3 +57,26 @@ it('loads the catalog on demand and closes it on category selection', async (t) 
   fireEvent.click(item, { ctrlKey: true })
   assert.equal(close.mock.callCount(), 1)
 })
+
+it('distinguishes loading, failure and an empty catalog, and retries on request', async (t) => {
+  const view = render(
+    <MockedProvider
+      mocks={[
+        { request: { query }, error: new Error('Unavailable'), delay: 50 },
+        { request: { query }, result: { data: { categoryGroups: { rows: [] } } } },
+      ]}
+    >
+      <IntlProvider locale='ru' defaultLocale='ru'>
+        <Catalog visible close={() => undefined} />
+      </IntlProvider>
+    </MockedProvider>
+  )
+  t.after(view.unmount)
+  assert.match(view.getByRole('status').textContent, /Загружаем каталог/u)
+  const failure = await view.findByRole('alert')
+  assert.match(failure.textContent, /Не удалось загрузить каталог/u)
+  fireEvent.click(view.getByRole('button', { name: 'Повторить' }))
+  const empty = await view.findByText('В каталоге пока нет услуг')
+  assert.equal(empty, view.getByRole('status'))
+  assert.equal(view.queryByRole('alert'), null)
+})
