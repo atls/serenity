@@ -6,7 +6,21 @@ on:
     inputs:
       component:
         type: choice
-        options: ["catalog-service","collaboration-service","email-renderer-entrypoint","files-service","hits-app","hits-service","identity-renderer-entrypoint","identity-service","mailer-service","portfolio-service","private-gateway-app","public-gateway-app","search-service","site-renderer-entrypoint"]
+        options:
+          - "catalog-service"
+          - "collaboration-service"
+          - "email-renderer-entrypoint"
+          - "files-service"
+          - "hits-app"
+          - "hits-service"
+          - "identity-renderer-entrypoint"
+          - "identity-service"
+          - "mailer-service"
+          - "portfolio-service"
+          - "private-gateway-app"
+          - "public-gateway-app"
+          - "search-service"
+          - "site-renderer-entrypoint"
         required: true
       gitopsRevision:
         type: string
