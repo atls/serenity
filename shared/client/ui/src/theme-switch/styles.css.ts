@@ -5,77 +5,81 @@ import { radii }       from '@serenity/theme/tokens'
 import { effects }     from '@serenity/theme/tokens'
 import { motion }      from '@serenity/theme/tokens'
 import { media }       from '@serenity/theme/tokens'
-import { color }       from '@serenity/theme/tokens'
 
-import { corner }      from './variants.css.js'
-import { slider }      from './variants.css.js'
+import { scale }       from './variants.css.js'
 
-const drawing = (asset: URL) => `url("${asset.href}")`
-export const icons = {
-  moon: drawing(new URL('./assets/moon.png', import.meta.url)),
-  sun: drawing(new URL('./assets/sun.png', import.meta.url)),
-  day: drawing(new URL('./assets/day.svg', import.meta.url)),
-  night: drawing(new URL('./assets/night.svg', import.meta.url)),
-  dusk: drawing(new URL('./assets/dusk.svg', import.meta.url)),
-  dawn: drawing(new URL('./assets/dawn.svg', import.meta.url)),
-  glow: drawing(new URL('./assets/glow.svg', import.meta.url)),
-  plasma: drawing(new URL('./assets/plasma.svg', import.meta.url)),
-}
-export const speed = `${motion.orbit.slide}ms ${motion.orbit.smooth}`
-export const reduced = { [media.reducedMotion]: { transition: 'none' } }
+const { slide, smooth, highlight } = motion.orbit
+const hover = `${highlight}ms ease-out`
+const unit = (value: number) => `calc(${value}px * ${scale})`
+
 export const surface = style({
   selectors: {
     'button&': {
-      position: 'relative',
-      display: 'inline-flex',
-      overflow: 'hidden',
+      position: 'absolute',
+      insetBlockStart: 0,
+      insetInlineEnd: 0,
+      width: unit(80),
+      height: unit(88),
+      borderRadius: 0,
       border: 0,
       padding: 0,
-      flexShrink: 0,
-      background: color.surface.selection,
-      color: color.text.primary,
+      overflow: 'hidden',
+      clipPath: `circle(${unit(49)} at ${unit(72)} ${unit(15)})`,
+      WebkitTapHighlightColor: 'transparent',
     },
-    'button&:focus-visible:not(:disabled)': { outlineOffset: -3 },
+    'button&:is(:hover,:active,:focus-visible):not(:disabled)': {
+      background: 'transparent',
+      outline: 'none',
+    },
   },
 })
-export const track = style({
+globalStyle(`${surface} > span`, { position: 'static' })
+
+export const trail = style({
   position: 'absolute',
   inset: 0,
-  display: 'block',
-  isolation: 'isolate',
+  width: '100%',
+  height: '100%',
   pointerEvents: 'none',
-  selectors: {
-    [`${corner} &`]: {
-      backgroundImage: icons.dusk,
-      backgroundSize: 'cover',
-      backgroundColor: effects.orbit.dusk,
-    },
-  },
+  selectors: { ':root[data-orbit] &': { viewTransitionName: 'theme-stream' } },
+  '@media': { [media.reducedMotion]: { display: 'none' } },
+})
+
+export const track = style({
+  position: 'absolute',
+  left: unit(23),
+  top: unit(-34),
+  width: unit(98),
+  height: unit(98),
+  borderRadius: radii.circle,
+  isolation: 'isolate',
+  overflow: 'hidden',
+  pointerEvents: 'none',
+  background: effects.orbit.dusk,
   '::before': {
     content: '""',
     position: 'absolute',
-    width: 40,
-    height: 40,
-    top: 2,
-    left: 2,
-    borderRadius: radii.circle,
-    backgroundColor: color.surface.control,
-    transition: `transform ${speed}`,
+    inset: 0,
+    background: effects.orbit.dawn,
+    opacity: 0,
+  },
+  '::after': {
+    content: '""',
+    position: 'absolute',
+    inset: 0,
+    borderRadius: 'inherit',
+  },
+  selectors: {
+    [`:root:not([data-orbit]) ${surface}[aria-pressed=true] &::before, :root[data-orbit=dark] &::before`]:
+      { opacity: 1 },
+    [`${surface}:is(:hover,:focus-visible) &`]: { filter: 'brightness(1.25) saturate(1.12)' },
+    [`${surface}:is(:hover,:focus-visible) &::after`]: { boxShadow: effects.orbit.halo },
+  },
+  '@media': {
+    [media.motion]: {
+      transition: `filter ${hover}`,
+      '::before': { transition: `opacity ${slide}ms ${smooth}` },
+      '::after': { transition: `box-shadow ${hover}` },
+    },
   },
 })
-globalStyle(`${track}::before`, { '@media': reduced })
-globalStyle(`${corner} ${track}::before`, { display: 'none' })
-globalStyle(`:root[data-orbit] ${corner}`, { viewTransitionName: 'theme-orbit' })
-globalStyle(`${corner} ${track}::after`, {
-  content: '""',
-  position: 'absolute',
-  inset: 0,
-  zIndex: -1,
-  background: `${effects.orbit.dawn} ${icons.dawn} center / cover`,
-  opacity: 0,
-  transition: `opacity ${speed}`,
-  '@media': reduced,
-})
-globalStyle(`${corner}[aria-pressed=true] ${track}::after`, { opacity: 1 })
-globalStyle(`${slider}[aria-pressed=true] ${track}::before`, { transform: 'translateX(44px)' })
-globalStyle(`${surface} > span`, { position: 'static' })

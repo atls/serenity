@@ -7,6 +7,18 @@ import { disabledAction }      from '@serenity/theme/tokens'
 const base = { color: 'currentColor', textDecorationLine: 'none' }
 const active = { color: color.surface.control, textDecorationLine: 'underline' }
 const icon = { color: 'currentColor' }
+const transparent = { background: 'transparent', border: 'transparent' }
+const navigation = { ...transparent, content: color.text['on-nav'] }
+const highlighted = { ...transparent, content: active.color }
+
+export const navigationAction = {
+  default: navigation,
+  hover: highlighted,
+  focused: highlighted,
+  pressed: { ...transparent, content: color.text.primary },
+  disabled: { ...transparent, content: color.text.muted },
+}
+
 export const appearance: LinkAppearance = {
   text: {
     default: base,

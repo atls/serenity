@@ -66,7 +66,11 @@ it('keeps the catalog public and hides the server profile after logout', async (
   fireEvent.click(view.getByRole('button', { name: 'Открыть меню' }))
   assert.equal(view.getByRole('link', { name: 'Вход' }).getAttribute('href'), props.loginUrl)
   assert.equal(view.queryByRole('link', { name: 'Зарегистрироваться' }), null)
-  fireEvent.click(view.getByRole('button', { name: 'Закрыть меню' }))
+  const home = view.getByRole('link', { name: 'Serenity' })
+  assert.equal(home.getAttribute('href'), '/')
+  fireEvent.click(home)
+  assert.equal(view.queryByRole('button', { name: 'Закрыть меню' }), null)
+  assert.ok(view.getByRole('button', { name: 'Открыть меню' }))
   assert.deepEqual(requests, [])
 
   view.rerender(menu('member'))

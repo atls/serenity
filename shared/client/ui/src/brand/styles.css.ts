@@ -1,15 +1,29 @@
 import { style }      from '@vanilla-extract/css'
 
 import { spacing }    from '@serenity/theme/tokens'
-import { effects }    from '@serenity/theme/tokens'
-import { motion }     from '@serenity/theme/tokens'
 import { media }      from '@serenity/theme/tokens'
 import { color }      from '@serenity/theme/tokens'
+import { effects }    from '@serenity/theme/tokens'
+import { motion }     from '@serenity/theme/tokens'
 import { typography } from '@serenity/theme/tokens'
+
 const ice = new URL('./assets/ice.svg', import.meta.url)
 const depth = new URL('./assets/depth.svg', import.meta.url)
 const small = new URL('./assets/compact.svg', import.meta.url)
 const line = new URL('./assets/wave.svg', import.meta.url)
+export const home = style({
+  WebkitTapHighlightColor: 'transparent',
+  selectors: {
+    'a&:is(:hover,:active,:focus:not(:focus-visible))': {
+      outline: 'none',
+      background: 'transparent',
+      boxShadow: 'none',
+    },
+    'a&:focus-visible': { outline: `2px solid ${color.border.active}`, outlineOffset: 4 },
+    ':root[data-orbit] &': { viewTransitionName: 'theme-brand' },
+  },
+})
+
 export const signature = style({
   position: 'relative',
   display: 'inline-flex',
@@ -25,7 +39,6 @@ export const signature = style({
   },
 })
 
-import { light }      from './keyframes.css.js'
 export const word = style({
   position: 'relative',
   '@media': {
@@ -35,11 +48,19 @@ export const word = style({
           content: 'attr(data-name)',
           position: 'absolute',
           inset: 0,
+          clipPath: 'inset(0 0 0 var(--orbit-front, 100%))',
           color: effects.orbit.depth,
           textShadow: `0 0 10px ${effects.orbit.glow}`,
-          animation: `${light} ${motion.orbit.brand.duration}ms ${motion.orbit.brand.delay}ms ease-out both`,
         },
-        ':root[data-orbit=light] &::before': { color: effects.orbit.ice, textShadow: 'none' },
+        ':root[data-orbit=light] &::before': {
+          color: effects.orbit.ice,
+          textShadow: `0 0 6px ${effects.orbit.light.flash}`,
+        },
+        ':root[data-orbit=dark][data-theme=dark] &::before, :root[data-orbit=light][data-theme=light] &::before':
+          {
+            opacity: 0,
+            transition: `opacity ${motion.orbit.brand.duration}ms ${motion.orbit.smooth}`,
+          },
       },
     },
   },

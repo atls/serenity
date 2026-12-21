@@ -5,11 +5,9 @@ import { ice }                       from './text.js'
 export const palette = {
   account: 'radial-gradient(ellipse at 10% -30%,rgba(120,159,255,.18),transparent 65%)',
   orbit: {
-    dusk: '#0b1e4e',
-    dawn: '#571b23',
-    sun: '#ffd568',
-    sunGlow: '#fba33b',
-    moonGlow: '#7cbefa',
+    dusk: 'radial-gradient(circle closest-side, #80d6ff, #274fa1 50%, #102557)',
+    dawn: 'radial-gradient(circle closest-side, #ffd24f, #a53d12 54%, #632026)',
+    halo: 'inset 0 0 0 1.5px #ffffff90, inset 0 0 18px #ffffffe0',
     ice: ice.title,
     depth: '#72cbff',
     glow: '#3489fc',

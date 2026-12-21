@@ -1,40 +1,22 @@
 import { globalStyle } from '@vanilla-extract/css'
 
-import { media }       from '@serenity/theme/tokens'
 import { motion }      from '@serenity/theme/tokens'
 
 import { expand }      from './keyframes.css.js'
+import { dissolve }    from './keyframes.css.js'
+
+const { brand, duration, smooth, revealAt } = motion.orbit
+const layer = (name: string, part: string) => `:root[data-orbit]::view-transition-${part}(${name})`
 
 globalStyle(':root[data-orbit]::view-transition', { pointerEvents: 'none' })
-globalStyle(':root[data-orbit]::view-transition-old(root)', {
-  animation: 'none',
+globalStyle(layer('root', 'old'), { animation: 'none', mixBlendMode: 'normal' })
+globalStyle(layer('root', 'new'), {
   mixBlendMode: 'normal',
-})
-globalStyle(':root[data-orbit]::view-transition-new(root)', {
-  '@media': {
-    [media.motion]: {
-      mixBlendMode: 'normal',
-      animation: `${expand} ${motion.orbit.duration}ms linear both`,
-    },
-  },
+  animation: `${expand} ${duration - revealAt}ms ${smooth} both`,
 })
 
-globalStyle(
-  ':root[data-orbit]::view-transition-group(theme-orbit), :root[data-orbit]::view-transition-group(theme-stream)',
-  {
-    animationDuration: `${motion.orbit.duration}ms`,
-  }
-)
-globalStyle(
-  ':root[data-orbit]::view-transition-old(theme-orbit), :root[data-orbit]::view-transition-old(theme-stream)',
-  {
-    animation: 'none',
-    opacity: 0,
-  }
-)
-globalStyle(
-  ':root[data-orbit]::view-transition-new(theme-orbit), :root[data-orbit]::view-transition-new(theme-stream)',
-  {
-    animation: 'none',
-  }
-)
+globalStyle(layer('theme-stream', 'old'), { animation: 'none', opacity: 0 })
+globalStyle(layer('theme-stream', 'new'), { animation: 'none' })
+const blend = `${dissolve} ${brand.duration}ms ${smooth} ${brand.delay - revealAt}ms both`
+globalStyle(layer('theme-brand', 'old'), { animation: `${blend} reverse` })
+globalStyle(layer('theme-brand', 'new'), { animation: blend })

@@ -1,7 +1,7 @@
 import { motion } from '@serenity/theme/tokens'
 import { media }  from '@serenity/theme/tokens'
 
-const { duration } = motion.orbit
+const { duration, revealAt } = motion.orbit
 export function transition(
   target: 'dark' | 'light',
   orbit: boolean,
@@ -21,9 +21,11 @@ export function transition(
     }
   }
   let end: number | undefined
+  let capture: number | undefined
   const finish = () => {
     if (finished) return
     finished = true
+    window.clearTimeout(capture)
     window.clearTimeout(end)
     reduced.removeEventListener('change', finish)
     reveal?.skipTransition()
@@ -32,9 +34,12 @@ export function transition(
     complete()
   }
   if (orbit && typeof document.startViewTransition === 'function') {
-    reveal = document.startViewTransition(commit)
-    reveal.ready.catch(commit)
-    reveal.finished.then(finish, finish)
+    // Keep the live sky and particles visible until the background starts opening.
+    capture = window.setTimeout(() => {
+      reveal = document.startViewTransition(commit)
+      reveal.ready.catch(commit)
+      reveal.finished.then(finish, finish)
+    }, revealAt)
   } else {
     commit()
     end = window.setTimeout(finish, duration)

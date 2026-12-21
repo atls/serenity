@@ -15,7 +15,7 @@ export const header = style({
   gridTemplateColumns: 'minmax(0, 1fr) max-content minmax(0, 1fr)',
   justifyItems: 'start',
   alignItems: 'center',
-  paddingInline: `${spacing.g32} 88px`,
+  paddingInline: spacing.g32,
   gap: spacing.g32,
   background: color.surface.navigation,
   color: color.text['on-nav'],
@@ -23,7 +23,7 @@ export const header = style({
   '@media': {
     [media.navigation]: {
       gridTemplateColumns: 'max-content minmax(0, 1fr)',
-      paddingInline: `${spacing.g16} 64px`,
+      paddingInline: `${spacing.g20} 72px`,
       gap: spacing.g16,
     },
   },
@@ -41,12 +41,13 @@ export const links = style([
   },
 ])
 export const right = style({
+  marginInlineEnd: spacing.g56,
   justifySelf: 'end',
   minWidth: 0,
   display: 'flex',
   gap: spacing.g24,
   alignItems: 'center',
-  '@media': { [media.navigation]: { gap: spacing.g16 } },
+  '@media': { [media.navigation]: { gap: spacing.g16, marginInlineEnd: 0 } },
 })
 export const plain = style({
   selectors: { 'a&': { color: color.text['on-nav'] } },
@@ -66,6 +67,9 @@ export const login = style({
   whiteSpace: 'nowrap',
 })
 export const catalog = style({
+  selectors: {
+    'button&:is(:hover,:focus-visible,:active):not(:disabled)': { textDecorationLine: 'underline' },
+  },
   background: 'transparent',
   padding: 0,
   border: 0,

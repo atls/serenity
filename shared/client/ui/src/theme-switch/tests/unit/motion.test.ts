@@ -33,7 +33,8 @@ it('applies the theme immediately without View Transitions', (t) => {
   assert.equal(document.documentElement.dataset.orbit, undefined)
 })
 
-it('captures the target at the trigger and completes only once when motion is interrupted', async (t) => {
+it('starts the orbit at the trigger and captures only the background reveal', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
   const reduced = mediaQuery(t)
   const done = Promise.withResolvers<undefined>()
   const skipTransition = t.mock.fn(() => {
@@ -51,6 +52,9 @@ it('captures the target at the trigger and completes only once when motion is in
   const apply = t.mock.fn()
   const complete = t.mock.fn()
   transition('light', true, apply, complete)
+  assert.equal(document.documentElement.dataset.orbit, 'light')
+  assert.equal(start.mock.callCount(), 0)
+  t.mock.timers.tick(Math.ceil(motion.orbit.revealAt))
   assert.equal(start.mock.callCount(), 1)
   assert.equal(apply.mock.callCount(), 1)
   assert.equal(complete.mock.callCount(), 0)
@@ -58,5 +62,14 @@ it('captures the target at the trigger and completes only once when motion is in
   await done.promise
   assert.equal(skipTransition.mock.callCount(), 1)
   assert.equal(complete.mock.callCount(), 1)
+  assert.equal(document.documentElement.dataset.orbit, undefined)
+
+  const stop = transition('dark', true, apply, complete)
+  reduced.dispatchEvent(new Event('change'))
+  stop()
+  t.mock.timers.tick(motion.orbit.duration)
+  assert.equal(start.mock.callCount(), 1)
+  assert.equal(apply.mock.callCount(), 2)
+  assert.equal(complete.mock.callCount(), 2)
   assert.equal(document.documentElement.dataset.orbit, undefined)
 })

@@ -1,4 +1,5 @@
 import { style }               from '@vanilla-extract/css'
+import { globalStyle }         from '@vanilla-extract/css'
 import { assignVars }          from '@vanilla-extract/css'
 import { createThemeContract } from '@vanilla-extract/css'
 import { styleVariants }       from '@vanilla-extract/css'
@@ -18,6 +19,9 @@ export const link = style({
 })
 
 const paint = { background: null, content: null, border: null }
+globalStyle(`a.${link} > span`, {
+  '@media': { [media.motion]: motion.control, [media.reducedMotion]: { transition: 'none' } },
+})
 const vars = createThemeContract({
   default: paint,
   hover: paint,

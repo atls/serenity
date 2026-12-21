@@ -19,6 +19,7 @@ import { Portrait }                       from '@serenity/ui/portrait'
 import { ThemeSwitch }                    from '@serenity/ui/theme-switch'
 import { Condition }                      from '@ui/condition'
 import { quiet }                          from '@serenity/ui/button'
+import { navigationAction }               from '@serenity/ui/link'
 
 import { Drawer }                         from './drawer.js'
 import { account }                        from './styles.css.js'
@@ -47,20 +48,20 @@ export const Navigation = ({
   menu,
 }: Props) => (
   <Header data-navigation='' className={header}>
-    <Brand name={menu.brand ?? 'Serenity'} href='/' compact logo={menu.logo} />
+    <Brand name={menu.brand ?? 'Serenity'} href='/' compact logo={menu.logo} onClick={closeMenu} />
     <Nav className={links}>
       <Button
         shape={catalog}
-        appearance={quiet}
+        appearance={navigationAction}
         aria-expanded={visibleCatalog}
         onClick={visibleCatalog ? closeCatalog : openCatalog}
       >
         {intl.formatMessage(messages.catalog)}
       </Button>
-      <Link className={plain} href='/specialists'>
+      <Link className={plain} href='/specialists' onClick={closeMenu}>
         {intl.formatMessage(messages.specialists)}
       </Link>
-      <Link className={plain} href='/projects'>
+      <Link className={plain} href='/projects' onClick={closeMenu}>
         {intl.formatMessage(messages.orders)}
       </Link>
     </Nav>

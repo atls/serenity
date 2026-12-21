@@ -9,12 +9,11 @@ export const motion = {
   wave: { duration: 3500 },
   orbit: {
     duration: 1375,
-    reveal: 58,
-    stream: { delay: 75.6, duration: 800.3, contact: 866, fade: 351 },
+    revealAt: 797.5,
+    stream: { start: 0.055, travel: 0.49, tail: 0.194, collapse: 0.443, count: 245 },
     brand: { delay: 869, duration: 282 },
     slide: 618.75,
     smooth: 'cubic-bezier(.333, 0, .667, 1)',
-    easing: 'ease-in-out',
     highlight: 140,
   },
   strength: {
