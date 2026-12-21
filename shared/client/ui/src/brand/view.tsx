@@ -4,7 +4,7 @@ import { Link }            from '@serenity/ui/link'
 import { Text }            from '@serenity/ui/text'
 import { Condition }       from '@ui/condition'
 
-import { orbit }           from './orbit.css.js'
+import { home }            from './styles.css.js'
 import { compact as icon } from './styles.css.js'
 import { signature }       from './styles.css.js'
 import { mark }            from './styles.css.js'
@@ -16,27 +16,24 @@ export function Brand({
   href,
   compact = false,
   logo,
+  onClick,
 }: {
   name: string
   href: string
   compact?: boolean
   logo?: string
+  onClick?: () => void
 }) {
   return (
-    <Link href={href} aria-label={name}>
+    <Link href={href} aria-label={name} decoration='never' className={home} onClick={onClick}>
       <Text data-signature='' className={compact ? icon : signature}>
         <Text
-          data-symbol=''
           aria-hidden
           className={mark}
           style={logo ? { backgroundImage: `url("${logo}")` } : undefined}
-        >
-          <Condition match={!compact}>
-            <Text className={orbit} />
-          </Condition>
-        </Text>
+        />
         <Condition match={!compact}>
-          <Text data-name={name} className={word}>
+          <Text className={word}>
             {name}
             <Condition match={name === 'Serenity'}>
               <Text aria-hidden className={wave} />

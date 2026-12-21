@@ -7,7 +7,7 @@ import { Submit }               from '@serenity/ui/button'
 import { Nav }                  from '@serenity/ui/layout'
 import { Link }                 from '@serenity/ui/link'
 import { Condition }            from '@ui/condition'
-import { quiet }                from '@serenity/ui/button'
+import { navigationAction }     from '@serenity/ui/link'
 
 import { tray }                 from './styles.css.js'
 import { catalog }              from './styles.css.js'
@@ -18,7 +18,7 @@ export function Drawer({ intl, type, visible, onClose, onOpenCatalog, menu, sign
   if (!visible) return null
   return (
     <Nav className={tray} flexDirection='column'>
-      <Button type='button' shape={catalog} appearance={quiet} onClick={onOpenCatalog}>
+      <Button type='button' shape={catalog} appearance={navigationAction} onClick={onOpenCatalog}>
         {intl.formatMessage(messages.catalog)}
       </Button>
       <Link className={plain} href='/specialists' onClick={onClose}>
@@ -42,10 +42,6 @@ export function Drawer({ intl, type, visible, onClose, onOpenCatalog, menu, sign
       <Condition match={signedIn}>
         <Link href={menu.settingsUrl}>{intl.formatMessage(messages.settings)}</Link>
         <Submit action={menu.logoutUrl}>{intl.formatMessage(messages.logout)}</Submit>
-      </Condition>
-      <Condition match={!signedIn}>
-        <Link href={menu.loginUrl}>{intl.formatMessage(messages.login)}</Link>
-        <Link href={menu.registrationUrl}>{intl.formatMessage(messages.register)}</Link>
       </Condition>
     </Nav>
   )

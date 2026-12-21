@@ -14,10 +14,10 @@ import { Condition }              from '@ui/condition'
 
 import { Destinations }           from '../navigation.js'
 import { messages }               from '../locales/messages.js'
-import { recover }                from '../styles.css.js'
 import { notify }                 from '../styles.css.js'
-import { wrapper }                from '../styles.css.js'
 import { useStrength }            from './hook/hook.js'
+import { recover }                from './styles.css.js'
+import { wrapper }                from './styles.css.js'
 
 export function Password({
   inputProps,
@@ -46,7 +46,7 @@ export function Password({
           placeholder={placeholder}
           inputStyle={{ paddingRight: 112 }}
         />
-        <Link className={recover} href={recovery}>
+        <Link className={recover} href={recovery} decoration='always'>
           {intl.formatMessage(messages.recovery)}
         </Link>
       </Box>

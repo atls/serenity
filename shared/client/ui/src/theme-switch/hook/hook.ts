@@ -1,6 +1,5 @@
 import { useEffect }            from 'react'
 import { useRef }               from 'react'
-import { useState }             from 'react'
 import { useSyncExternalStore } from 'react'
 
 import { media }                from '@serenity/theme/tokens'
@@ -12,7 +11,6 @@ import { transition }           from '../motion.js'
 
 export function useThemeSwitch(initialDark: boolean, orbit: boolean) {
   const active = useSyncExternalStore(subscribe, dark, () => initialDark)
-  const [preview, setPreview] = useState<boolean>()
   const pending = useRef<() => void>(undefined)
   useEffect(() => () => pending.current?.(), [])
   function toggle() {
@@ -22,7 +20,6 @@ export function useThemeSwitch(initialDark: boolean, orbit: boolean) {
       apply(target)
       return
     }
-    setPreview(target === 'dark')
     pending.current = transition(
       target,
       orbit,
@@ -31,9 +28,8 @@ export function useThemeSwitch(initialDark: boolean, orbit: boolean) {
       },
       () => {
         pending.current = undefined
-        setPreview(undefined)
       }
     )
   }
-  return { active: preview ?? active, toggle }
+  return { active, toggle }
 }

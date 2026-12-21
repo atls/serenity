@@ -8,15 +8,20 @@ import { typography }      from '@serenity/theme/tokens'
 import { color }           from '@serenity/theme/tokens'
 import { radii }           from '@serenity/theme/tokens'
 
+import { interaction }     from '../input/styles.css.js'
+
 const shape = (large: boolean): InputShape => ({
   elevation: large ? 'lg' : 'md',
-  className: style({
-    minHeight: large ? 64 : 58,
-    paddingInline: large ? spacing.g24 : spacing.g20,
-    borderRadius: radii.field,
-    ...(large ? typography.body.lg : typography.body.sm),
-    '@media': { [media.mobile]: { paddingInline: spacing.g16 } },
-  }),
+  className: style([
+    interaction,
+    {
+      minHeight: large ? 64 : 58,
+      paddingInline: large ? spacing.g24 : spacing.g20,
+      borderRadius: radii.field,
+      ...(large ? typography.control.search : typography.control.field),
+      '@media': { [media.mobile]: { paddingInline: spacing.g16 } },
+    },
+  ]),
 })
 
 export const shapes = { large: shape(true), normal: shape(false) }

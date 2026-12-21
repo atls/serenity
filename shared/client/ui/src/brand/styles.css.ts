@@ -1,15 +1,27 @@
 import { style }      from '@vanilla-extract/css'
 
 import { spacing }    from '@serenity/theme/tokens'
-import { effects }    from '@serenity/theme/tokens'
-import { motion }     from '@serenity/theme/tokens'
 import { media }      from '@serenity/theme/tokens'
 import { color }      from '@serenity/theme/tokens'
 import { typography } from '@serenity/theme/tokens'
+
 const ice = new URL('./assets/ice.svg', import.meta.url)
 const depth = new URL('./assets/depth.svg', import.meta.url)
 const small = new URL('./assets/compact.svg', import.meta.url)
 const line = new URL('./assets/wave.svg', import.meta.url)
+export const home = style({
+  WebkitTapHighlightColor: 'transparent',
+  selectors: {
+    'a&:is(:hover,:active,:focus:not(:focus-visible))': {
+      outline: 'none',
+      background: 'transparent',
+      boxShadow: 'none',
+    },
+    'a&:focus-visible': { outline: `2px solid ${color.border.active}`, outlineOffset: 4 },
+    ':root[data-orbit] &': { viewTransitionName: 'theme-brand' },
+  },
+})
+
 export const signature = style({
   position: 'relative',
   display: 'inline-flex',
@@ -25,24 +37,8 @@ export const signature = style({
   },
 })
 
-import { light }      from './keyframes.css.js'
 export const word = style({
   position: 'relative',
-  '@media': {
-    [media.motion]: {
-      selectors: {
-        ':root[data-orbit] &::before': {
-          content: 'attr(data-name)',
-          position: 'absolute',
-          inset: 0,
-          color: effects.orbit.depth,
-          textShadow: `0 0 10px ${effects.orbit.glow}`,
-          animation: `${light} ${motion.orbit.lettering}ms ${motion.orbit.delay}ms ease-out both`,
-        },
-        ':root[data-orbit=light] &::before': { color: effects.orbit.ice, textShadow: 'none' },
-      },
-    },
-  },
 })
 export const wave = style({
   position: 'absolute',

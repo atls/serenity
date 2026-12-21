@@ -4,12 +4,24 @@ import { spacing }    from '@serenity/theme/tokens'
 import { typography } from '@serenity/theme/tokens'
 import { color }      from '@serenity/theme/tokens'
 import { radii }      from '@serenity/theme/tokens'
+import { motion }     from '@serenity/theme/tokens'
+import { media }      from '@serenity/theme/tokens'
+
+export const interaction = style({
+  '@media': { [media.motion]: motion.control },
+  selectors: {
+    'button&:focus-visible:not(:disabled)': {
+      outline: `2px solid ${color.border.active}`,
+      outlineOffset: 3,
+    },
+  },
+})
 
 export const shape = style({
-  ...typography.title.md,
+  ...typography.control.action,
   minHeight: 44,
   paddingInline: spacing.g16,
-  borderRadius: radii.extra,
+  borderRadius: radii.field,
 })
 export const secondaryLink = style([
   shape,

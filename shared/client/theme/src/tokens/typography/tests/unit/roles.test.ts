@@ -27,6 +27,25 @@ it('builds text roles from independently configurable axes', () => {
   assert.equal(typography.heading.md.fontSize, axes.size.huge)
 })
 
+it('uses the Serenity text styles for controls independently of page headings', () => {
+  const vars: Record<string, string> = assignVars(axes, defaults)
+  const { action, field, link, search } = typography.control
+  for (const [style, size, weight, height] of [
+    [action, '15px', '600', '20px'],
+    [field, '13px', '500', '16px'],
+    [link, '13px', '600', '16px'],
+    [search, '15px', '500', '16px'],
+  ] as const) {
+    assert.equal(style.fontFamily, axes.family.primary)
+    assert.ok(typeof style.fontSize === 'string')
+    assert.ok(typeof style.fontWeight === 'string')
+    assert.ok(typeof style.lineHeight === 'string')
+    assert.equal(vars[style.fontSize], size)
+    assert.equal(vars[style.fontWeight], weight)
+    assert.equal(vars[style.lineHeight], height)
+  }
+})
+
 it('loads a real Inter face for every configured weight', () => {
   assert.deepEqual(
     fontFaces.map((face) => face.weight).sort((a, b) => a - b),

@@ -25,6 +25,18 @@ export const menu = style({
   columns: '230px 4',
   columnGap: 30,
 })
+export const feedback = style({
+  alignItems: 'center',
+  textAlign: 'center',
+  marginInline: 'auto',
+  maxWidth: 1140,
+  gap: spacing.g16,
+  padding: spacing.g28,
+  borderRadius: radii.card,
+  background: color.surface.base,
+  color: color.text.body,
+  ...typography.body.md,
+})
 export const group = style({
   display: 'flex',
   flexDirection: 'column',

@@ -1,7 +1,7 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-<circle id="&#208;&#159;&#208;&#187;&#208;&#176;&#208;&#183;&#208;&#188;&#208;&#176;" opacity="0" cx="48.18" cy="48.18" r="48.18" fill="url(#paint0_radial_0_3402)"/>
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="54" height="54" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle id="Ellipse" opacity="0.7" cx="27" cy="27" r="27" fill="url(#paint0_radial_0_50)"/>
 <defs>
-<radialGradient id="paint0_radial_0_3402" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(48.18 48.18) scale(48.18)">
+<radialGradient id="paint0_radial_0_50" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(27 27) scale(27)">
 <stop stop-color="#FFD68A" stop-opacity="0.95"/>
 <stop offset="0.34" stop-color="#FF911C" stop-opacity="0.61"/>
 <stop offset="1" stop-color="#FF653B" stop-opacity="0"/>

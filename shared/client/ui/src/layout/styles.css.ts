@@ -52,9 +52,7 @@ export const action = style({
       borderRadius: radii.field,
       paddingInline: spacing.g24,
       justifyContent: 'center',
-      background: color.surface.control,
-      color: color.surface['on-control'],
-      ...typography.label.lg,
+      ...typography.control.action,
     },
   },
 })

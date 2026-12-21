@@ -3,7 +3,6 @@ import { defineMessages } from 'react-intl'
 const scope = 'navigation'
 
 export default defineMessages({
-  register: { id: `${scope}.register`, defaultMessage: 'Зарегистрироваться' },
   catalog: {
     id: `${scope}.catalog`,
     defaultMessage: 'Каталог услуг',
@@ -18,7 +17,7 @@ export default defineMessages({
   },
   login: {
     id: `${scope}.login`,
-    defaultMessage: 'Войти',
+    defaultMessage: 'Вход',
   },
   logout: {
     id: `${scope}.logout`,

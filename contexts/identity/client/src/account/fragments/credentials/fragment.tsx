@@ -17,7 +17,6 @@ import { Title }                  from '@serenity/ui/text'
 import { Condition }              from '@ui/condition'
 import { card }                   from '@serenity/ui/access'
 import { heading }                from '@serenity/ui/access'
-import { badge }                  from '@serenity/ui/access'
 
 import { Destinations }           from './navigation.js'
 import { components }             from './components.js'
@@ -59,9 +58,6 @@ export function Credentials(props: Props) {
   return (
     <Destinations.Provider value={paths}>
       <Section className={card} flexDirection='column'>
-        <Condition match={kind === 'login'}>
-          <Box aria-hidden className={badge} />
-        </Condition>
         <Title className={heading}>
           {kind === 'login' ? intl.formatMessage(messages.login) : intl.formatMessage(title)}
         </Title>

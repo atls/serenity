@@ -2,34 +2,30 @@ import type { ButtonAppearanceStates } from '@atls-ui-parts/button'
 import type { ButtonColors }           from '@atls-ui-parts/button'
 
 import { color }                       from '@serenity/theme/tokens'
-
-const base = {
-  background: color.surface.control,
-  content: color.text.inverse,
-  border: 'transparent',
-}
-const highlighted = { ...base, background: color.surface.accent }
+import { primaryAction }               from '@serenity/theme/tokens'
+import { disabledAction }              from '@serenity/theme/tokens'
 const muted = {
   background: color.surface['soft-action'],
   content: color.text.action,
   border: 'transparent',
 }
 
-const appearance = (idle: ButtonColors, hover: ButtonColors): ButtonAppearanceStates => ({
+const appearance = (
+  idle: ButtonColors,
+  hover: ButtonColors,
+  pressed: ButtonColors
+): ButtonAppearanceStates => ({
   default: idle,
   hover,
-  pressed: hover,
+  pressed,
   focused: { ...idle, border: color.border.active },
-  disabled: {
-    background: color.surface.subtle,
-    content: color.text.muted,
-    border: color.border.muted,
-  },
+  disabled: disabledAction,
 })
 
-export const primary = appearance(base, highlighted)
-export const secondary = appearance(muted, base)
+export const primary: ButtonAppearanceStates = primaryAction
+export const secondary = appearance(muted, primary.default, primary.pressed)
 export const quiet = appearance(
   { ...muted, background: 'transparent' },
-  { ...muted, background: color.surface.selection }
+  { ...muted, background: color.surface.selection },
+  { ...muted, background: color.surface.divider }
 )

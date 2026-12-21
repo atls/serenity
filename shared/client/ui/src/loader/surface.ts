@@ -45,12 +45,13 @@ export function createSurface(canvas: HTMLCanvasElement): Surface | undefined {
   gl.uniform2f(gl.getUniformLocation(program, 'size'), width, height)
   gl.uniform1f(gl.getUniformLocation(program, 'scale'), scale)
   const time = gl.getUniformLocation(program, 'time')
-  const colors = gl.getUniformLocation(program, 'colors')
+  for (const [name, [r, g, b]] of Object.entries(wave)) {
+    gl.uniform3f(gl.getUniformLocation(program, name), r / 255, g / 255, b / 255)
+  }
   const mode = gl.getUniformLocation(program, 'dark')
   return {
     palette(dark) {
       gl.uniform1i(mode, Number(dark))
-      gl.uniformMatrix3fv(colors, false, dark ? wave.depth : wave.ice)
     },
     draw(phase) {
       gl.clear(gl.COLOR_BUFFER_BIT)

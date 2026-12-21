@@ -1,95 +1,92 @@
-import { style }   from '@vanilla-extract/css'
+import { style }     from '@vanilla-extract/css'
+import { keyframes } from '@vanilla-extract/css'
 
-import { color }   from '@serenity/theme/tokens'
-import { radii }   from '@serenity/theme/tokens'
-import { effects } from '@serenity/theme/tokens'
+import { media }     from '@serenity/theme/tokens'
+import { motion }    from '@serenity/theme/tokens'
 
-import { icons }   from './styles.css.js'
-import { speed }   from './styles.css.js'
-import { reduced } from './styles.css.js'
-import { slider }  from './styles.css.js'
-import { corner }  from './styles.css.js'
-const glyph = style({
-  position: 'absolute',
-  width: 20,
-  height: 20,
-  top: 12,
-  background: color.text.body,
-  maskSize: 'contain',
-  maskRepeat: 'no-repeat',
-  maskPosition: 'center',
-  selectors: { [`${corner} &`]: { display: 'none' } },
-})
-export const day = style([
-  glyph,
-  {
-    left: 12,
-    maskImage: icons.day,
-    selectors: { [`${slider}[aria-pressed=false] &`]: { background: color.surface['on-control'] } },
-  },
-])
-export const night = style([
-  glyph,
-  {
-    right: 12,
-    maskImage: icons.night,
-    selectors: { [`${slider}[aria-pressed=true] &`]: { background: color.surface['on-control'] } },
-  },
-])
-const planet = style({
-  position: 'absolute',
-  width: '56%',
-  aspectRatio: '1',
-  top: '40%',
-  left: '56%',
-  borderRadius: radii.circle,
-  backgroundSize: 'contain',
-  backgroundPosition: 'center',
-  backgroundRepeat: 'no-repeat',
-  transition: `transform ${speed},opacity ${speed}`,
-  transform: 'translate(-50%,-50%)',
-  selectors: { [`${slider} &`]: { display: 'none' } },
-  '@media': reduced,
-})
-export const moon = style([
-  planet,
-  {
-    backgroundImage: icons.moon,
-    boxShadow: `0 0 20px 6px ${effects.orbit.moonGlow}`,
-    selectors: {
-      [`${corner}[aria-pressed=true] &`]: {
-        transform: 'translate(-135%,45%) scale(.52)',
-        opacity: 0,
-      },
-    },
+import { surface }   from './styles.css.js'
+import { scale }     from './variants.css.js'
+
+const { slide } = motion.orbit
+const phase = (visible: number, direction: number) => {
+  const angle = (1 - visible) * 2.12
+  const x = direction * Math.sin(angle) * 57
+  const y = -direction * (1 - Math.cos(angle)) * 59
+  const light = Math.min(1, visible * 1.6)
+  return {
+    transform: `translate(-50%, -50%) translate(${x}%, ${y}%) scale(${0.52 + 0.48 * visible})`,
+    opacity: light * light * (3 - 2 * light),
+  }
+}
+
+function arc(direction: number) {
+  const stops = 20
+  return keyframes(
+    Object.fromEntries(
+      Array.from({ length: stops + 1 }, (_, step) => {
+        const t = step / stops
+        return [`${100 * t}%`, phase(t * t * (3 - 2 * t), direction)]
+      })
+    )
+  )
+}
+
+const planet = (direction: number, diameter: number, texture: URL, glow: URL) => {
+  const path = arc(direction)
+  const dark = direction === 1
+  const hidden = dark ? 'false' : 'true'
+  const unit = (value: number) => `calc(${value}px * ${scale})`
+  return style({
+    position: 'absolute',
+    left: unit(32),
+    top: unit(60),
+    width: unit(diameter),
+    height: unit(diameter),
+    mixBlendMode: dark ? 'screen' : 'normal',
+    ...phase(1, direction),
     '::before': {
       content: '""',
       position: 'absolute',
-      inset: '-75%',
-      background: `center/contain no-repeat ${icons.glow}`,
-      mixBlendMode: 'screen',
-      opacity: 0.4,
+      width: unit(54),
+      height: unit(54),
+      top: '50%',
+      left: '50%',
+      transform: 'translate(-50%, -50%)',
+      background: `url("${glow.href}") center / contain no-repeat`,
     },
-  },
-])
-export const sun = style([
-  planet,
-  {
-    backgroundImage: icons.sun,
-    backgroundColor: effects.orbit.sun,
-    boxShadow: `0 0 18px 8px ${effects.orbit.sunGlow}`,
-    selectors: {
-      [`${corner}[aria-pressed=false] &`]: {
-        transform: 'translate(40%,-150%) scale(.52)',
-        opacity: 0,
-      },
-    },
-    '::before': {
+    '::after': {
       content: '""',
       position: 'absolute',
-      inset: '-55%',
-      background: `center/contain no-repeat ${icons.plasma}`,
-      mixBlendMode: 'screen',
+      inset: 0,
+      background: `url("${texture.href}") center / contain no-repeat`,
     },
-  },
-])
+    selectors: {
+      [`${surface}[aria-pressed=${hidden}] &`]: phase(0, direction),
+    },
+    '@media': {
+      [media.motion]: {
+        selectors: {
+          [`:root[data-orbit=${dark ? 'dark' : 'light'}] &`]: {
+            animation: `${path} ${slide}ms linear both`,
+          },
+          [`:root[data-orbit=${dark ? 'light' : 'dark'}] &`]: {
+            animation: `${path} ${slide}ms linear reverse both`,
+          },
+        },
+      },
+    },
+  })
+}
+
+export const moon = planet(
+  -1,
+  32,
+  new URL('./assets/moon.png', import.meta.url),
+  new URL('./assets/glow.svg', import.meta.url)
+)
+export const sun = planet(
+  1,
+  43,
+  new URL('./assets/sun.png', import.meta.url),
+  new URL('./assets/plasma.svg', import.meta.url)
+)

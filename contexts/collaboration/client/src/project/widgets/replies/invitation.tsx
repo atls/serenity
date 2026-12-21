@@ -21,7 +21,7 @@ export function Invitation({ login, registration }: { login?: string; registrati
       <Box className={choices}>
         <Condition value={login}>
           {(href) => (
-            <Link className={action} href={href} variant='standalone'>
+            <Link className={action} action='primary' href={href} variant='standalone'>
               {intl.formatMessage(messages.loginButton)}
             </Link>
           )}

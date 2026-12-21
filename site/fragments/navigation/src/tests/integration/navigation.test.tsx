@@ -41,15 +41,14 @@ it('keeps the catalog public and hides the server profile after logout', async (
     client.stop()
   })
   const props = {
-    loginUrl: '/login',
-    registrationUrl: '/registration',
+    loginUrl: '/login?return_to=%2Fprojects',
     logoutUrl: '/logout',
     settingsUrl: '/settings',
   }
   const menu = (user: string | null, projectsUrl?: string) => (
     <ApolloProvider client={client}>
       <SessionProvider value={user}>
-        <IntlProvider locale='ru' defaultLocale='ru' messages={{ 'navigation.login': 'Вход' }}>
+        <IntlProvider locale='ru' defaultLocale='ru'>
           <Navigation me={me} {...props} projectsUrl={projectsUrl} />
         </IntlProvider>
       </SessionProvider>
@@ -63,6 +62,15 @@ it('keeps the catalog public and hides the server profile after logout', async (
   assert.equal(view.getByRole('link', { name: 'Заказы' }).getAttribute('href'), '/projects')
   assert.ok(view.getByRole('button', { name: 'Каталог услуг' }))
   assert.equal(view.getByRole('link', { name: 'Вход' }).getAttribute('href'), props.loginUrl)
+  assert.equal(view.queryByRole('link', { name: 'Зарегистрироваться' }), null)
+  fireEvent.click(view.getByRole('button', { name: 'Открыть меню' }))
+  assert.equal(view.getByRole('link', { name: 'Вход' }).getAttribute('href'), props.loginUrl)
+  assert.equal(view.queryByRole('link', { name: 'Зарегистрироваться' }), null)
+  const home = view.getByRole('link', { name: 'Serenity' })
+  assert.equal(home.getAttribute('href'), '/')
+  fireEvent.click(home)
+  assert.equal(view.queryByRole('button', { name: 'Закрыть меню' }), null)
+  assert.ok(view.getByRole('button', { name: 'Открыть меню' }))
   assert.deepEqual(requests, [])
 
   view.rerender(menu('member'))

@@ -11,14 +11,22 @@ export const header = style({
   position: 'sticky',
   top: 0,
   zIndex: 15,
-  display: 'flex',
+  display: 'grid',
+  gridTemplateColumns: 'minmax(0, 1fr) max-content minmax(0, 1fr)',
+  justifyItems: 'start',
   alignItems: 'center',
   paddingInline: spacing.g32,
   gap: spacing.g32,
   background: color.surface.navigation,
   color: color.text['on-nav'],
-  ...typography.label.md,
-  '@media': { [media.navigation]: { paddingInline: spacing.g16, gap: spacing.g16 } },
+  ...typography.body.sm,
+  '@media': {
+    [media.navigation]: {
+      gridTemplateColumns: 'max-content minmax(0, 1fr)',
+      paddingInline: `${spacing.g20} 72px`,
+      gap: spacing.g16,
+    },
+  },
 })
 export const group = style({
   display: 'flex',
@@ -26,18 +34,26 @@ export const group = style({
   alignItems: 'center',
   '@media': { [media.navigation]: { display: 'none' } },
 })
+export const links = style([
+  group,
+  {
+    whiteSpace: 'nowrap',
+  },
+])
 export const right = style({
-  marginLeft: 'auto',
+  marginInlineEnd: spacing.g56,
+  justifySelf: 'end',
+  minWidth: 0,
   display: 'flex',
   gap: spacing.g24,
   alignItems: 'center',
-  '@media': { [media.navigation]: { gap: spacing.g16 } },
+  '@media': { [media.navigation]: { gap: spacing.g16, marginInlineEnd: 0 } },
 })
 export const plain = style({
   selectors: { 'a&': { color: color.text['on-nav'] } },
   whiteSpace: 'nowrap',
 })
-export const join = style({
+export const login = style({
   selectors: {
     'a&': {
       display: 'inline-flex',
@@ -46,19 +62,19 @@ export const join = style({
       height: 40,
       borderRadius: radii.large,
       paddingInline: spacing.g20,
-      color: color.surface['on-control'],
-      background: color.surface.control,
-      ...typography.label.lg,
     },
   },
   whiteSpace: 'nowrap',
 })
 export const catalog = style({
+  selectors: {
+    'button&:is(:hover,:focus-visible,:active):not(:disabled)': { textDecorationLine: 'underline' },
+  },
   background: 'transparent',
   padding: 0,
   border: 0,
-  color: color.text.primary,
-  ...typography.label.md,
+  color: color.text['on-nav'],
+  ...typography.body.sm,
 })
 export const mobile = style({
   display: 'none',
