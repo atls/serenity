@@ -34,7 +34,7 @@ export function transition(
     complete()
   }
   if (orbit && typeof document.startViewTransition === 'function') {
-    // Keep the live sky and particles visible until the background starts opening.
+    // Let the sky animate live before capturing the background reveal.
     capture = window.setTimeout(() => {
       reveal = document.startViewTransition(commit)
       reveal.ready.catch(commit)

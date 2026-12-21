@@ -3,8 +3,6 @@ import { style }      from '@vanilla-extract/css'
 import { spacing }    from '@serenity/theme/tokens'
 import { media }      from '@serenity/theme/tokens'
 import { color }      from '@serenity/theme/tokens'
-import { effects }    from '@serenity/theme/tokens'
-import { motion }     from '@serenity/theme/tokens'
 import { typography } from '@serenity/theme/tokens'
 
 const ice = new URL('./assets/ice.svg', import.meta.url)
@@ -41,29 +39,6 @@ export const signature = style({
 
 export const word = style({
   position: 'relative',
-  '@media': {
-    [media.motion]: {
-      selectors: {
-        ':root[data-orbit] &::before': {
-          content: 'attr(data-name)',
-          position: 'absolute',
-          inset: 0,
-          clipPath: 'inset(0 0 0 var(--orbit-front, 100%))',
-          color: effects.orbit.depth,
-          textShadow: `0 0 10px ${effects.orbit.glow}`,
-        },
-        ':root[data-orbit=light] &::before': {
-          color: effects.orbit.ice,
-          textShadow: `0 0 6px ${effects.orbit.light.flash}`,
-        },
-        ':root[data-orbit=dark][data-theme=dark] &::before, :root[data-orbit=light][data-theme=light] &::before':
-          {
-            opacity: 0,
-            transition: `opacity ${motion.orbit.brand.duration}ms ${motion.orbit.smooth}`,
-          },
-      },
-    },
-  },
 })
 export const wave = style({
   position: 'absolute',

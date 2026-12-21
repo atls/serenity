@@ -35,16 +35,6 @@ export const surface = style({
 })
 globalStyle(`${surface} > span`, { position: 'static' })
 
-export const trail = style({
-  position: 'absolute',
-  inset: 0,
-  width: '100%',
-  height: '100%',
-  pointerEvents: 'none',
-  selectors: { ':root[data-orbit] &': { viewTransitionName: 'theme-stream' } },
-  '@media': { [media.reducedMotion]: { display: 'none' } },
-})
-
 export const track = style({
   position: 'absolute',
   left: unit(23),

@@ -10,7 +10,6 @@ export const motion = {
   orbit: {
     duration: 1375,
     revealAt: 797.5,
-    stream: { start: 0.055, travel: 0.49, tail: 0.194, collapse: 0.443, count: 245 },
     brand: { delay: 869, duration: 282 },
     slide: 618.75,
     smooth: 'cubic-bezier(.333, 0, .667, 1)',

@@ -15,8 +15,6 @@ globalStyle(layer('root', 'new'), {
   animation: `${expand} ${duration - revealAt}ms ${smooth} both`,
 })
 
-globalStyle(layer('theme-stream', 'old'), { animation: 'none', opacity: 0 })
-globalStyle(layer('theme-stream', 'new'), { animation: 'none' })
 const blend = `${dissolve} ${brand.duration}ms ${smooth} ${brand.delay - revealAt}ms both`
 globalStyle(layer('theme-brand', 'old'), { animation: `${blend} reverse` })
 globalStyle(layer('theme-brand', 'new'), { animation: blend })

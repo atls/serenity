@@ -28,13 +28,12 @@ export function Brand({
     <Link href={href} aria-label={name} decoration='never' className={home} onClick={onClick}>
       <Text data-signature='' className={compact ? icon : signature}>
         <Text
-          data-symbol=''
           aria-hidden
           className={mark}
           style={logo ? { backgroundImage: `url("${logo}")` } : undefined}
         />
         <Condition match={!compact}>
-          <Text data-name={name} className={word}>
+          <Text className={word}>
             {name}
             <Condition match={name === 'Serenity'}>
               <Text aria-hidden className={wave} />
