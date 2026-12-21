@@ -21,7 +21,7 @@ export const icons = {
   glow: drawing(new URL('./assets/glow.svg', import.meta.url)),
   plasma: drawing(new URL('./assets/plasma.svg', import.meta.url)),
 }
-export const speed = `${motion.orbit.slide}ms ${motion.orbit.easing}`
+export const speed = `${motion.orbit.slide}ms ${motion.orbit.smooth}`
 export const reduced = { [media.reducedMotion]: { transition: 'none' } }
 export const surface = style({
   selectors: {
@@ -42,16 +42,13 @@ export const track = style({
   position: 'absolute',
   inset: 0,
   display: 'block',
+  isolation: 'isolate',
   pointerEvents: 'none',
   selectors: {
     [`${corner} &`]: {
       backgroundImage: icons.dusk,
       backgroundSize: 'cover',
       backgroundColor: effects.orbit.dusk,
-    },
-    [`${corner}[aria-pressed=true] &`]: {
-      backgroundImage: icons.dawn,
-      backgroundColor: effects.orbit.dawn,
     },
   },
   '::before': {
@@ -68,5 +65,17 @@ export const track = style({
 })
 globalStyle(`${track}::before`, { '@media': reduced })
 globalStyle(`${corner} ${track}::before`, { display: 'none' })
+globalStyle(`:root[data-orbit] ${corner}`, { viewTransitionName: 'theme-orbit' })
+globalStyle(`${corner} ${track}::after`, {
+  content: '""',
+  position: 'absolute',
+  inset: 0,
+  zIndex: -1,
+  background: `${effects.orbit.dawn} ${icons.dawn} center / cover`,
+  opacity: 0,
+  transition: `opacity ${speed}`,
+  '@media': reduced,
+})
+globalStyle(`${corner}[aria-pressed=true] ${track}::after`, { opacity: 1 })
 globalStyle(`${slider}[aria-pressed=true] ${track}::before`, { transform: 'translateX(44px)' })
 globalStyle(`${surface} > span`, { position: 'static' })

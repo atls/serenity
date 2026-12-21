@@ -1,7 +1,7 @@
 import { motion } from '@serenity/theme/tokens'
 import { media }  from '@serenity/theme/tokens'
 
-const { duration, revealAt, switchAt } = motion.orbit
+const { duration } = motion.orbit
 export function transition(
   target: 'dark' | 'light',
   orbit: boolean,
@@ -10,8 +10,8 @@ export function transition(
 ) {
   const root = document.documentElement
   const reduced = window.matchMedia(media.reducedMotion)
-  let end: number
   let applied = false
+  let finished = false
   let reveal: ViewTransition | undefined
   if (orbit) root.dataset.orbit = target
   const commit = () => {
@@ -20,17 +20,10 @@ export function transition(
       apply()
     }
   }
-  const change = window.setTimeout(
-    () => {
-      if (orbit && typeof document.startViewTransition === 'function') {
-        reveal = document.startViewTransition(commit)
-        reveal.ready.catch(commit)
-      } else commit()
-    },
-    orbit ? revealAt : switchAt
-  )
+  let end: number | undefined
   const finish = () => {
-    window.clearTimeout(change)
+    if (finished) return
+    finished = true
     window.clearTimeout(end)
     reduced.removeEventListener('change', finish)
     reveal?.skipTransition()
@@ -38,7 +31,14 @@ export function transition(
     if (orbit) delete root.dataset.orbit
     complete()
   }
-  end = window.setTimeout(finish, duration)
+  if (orbit && typeof document.startViewTransition === 'function') {
+    reveal = document.startViewTransition(commit)
+    reveal.ready.catch(commit)
+    reveal.finished.then(finish, finish)
+  } else {
+    commit()
+    end = window.setTimeout(finish, duration)
+  }
   reduced.addEventListener('change', finish)
   return finish
 }

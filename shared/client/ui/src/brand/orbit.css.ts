@@ -8,8 +8,10 @@ import { radii }     from '@serenity/theme/tokens'
 
 import { flight }    from './keyframes.css.js'
 import { contact }   from './keyframes.css.js'
+import { compact }   from './styles.css.js'
 
-const { travel, easing, highlight } = motion.orbit
+const { stream, easing } = motion.orbit
+const distance = createVar()
 const ink = createVar()
 const glow = createVar()
 const core = createVar()
@@ -22,12 +24,14 @@ const palette = (colors: typeof effects.orbit.dark) => ({
 })
 
 export const orbit = style({
+  vars: { [distance]: 'calc(50vw + 52px)' },
   position: 'absolute',
-  top: '50%',
-  left: '50%',
+  top: 'calc(50% - 15px)',
+  left: 'calc(50% - 12px)',
   pointerEvents: 'none',
   zIndex: 1,
   selectors: {
+    [`${compact} &`]: { vars: { [distance]: 'calc(100vw - 90px)' } },
     ':root[data-orbit=dark] &': { vars: palette(effects.orbit.dark) },
     ':root[data-orbit=light] &': { vars: palette(effects.orbit.light) },
   },
@@ -37,9 +41,9 @@ export const orbit = style({
         ':root[data-orbit] &::before': {
           content: '""',
           position: 'absolute',
-          left: 0,
-          top: -15,
-          width: 'calc(50vw + 52px)',
+          left: 12,
+          top: 0,
+          width: 'calc(100% - 12px)',
           height: 30,
           transformOrigin: 'left center',
           background: [
@@ -49,19 +53,24 @@ export const orbit = style({
             `linear-gradient(90deg,${core},${ink},transparent) center/100% 2px no-repeat`,
           ].join(','),
           maskImage: 'radial-gradient(ellipse,black 10%,transparent 72%)',
-          animation: `${flight} ${travel}ms ${easing} both`,
+          animation: `${flight} ${stream.duration}ms ${stream.delay}ms ${easing} both`,
         },
         ':root[data-orbit] &::after': {
           content: '""',
           position: 'absolute',
-          top: -12,
-          left: -12,
+          top: 3,
+          left: 0,
           width: 24,
           height: 24,
           borderRadius: radii.circle,
           background: `radial-gradient(circle,${core},${edge},transparent 70%)`,
           boxShadow: `0 0 16px ${glow}`,
-          animation: `${contact} ${highlight}ms ${travel - highlight}ms ease-out both`,
+          animation: `${contact} ${stream.fade}ms ${stream.contact}ms ease-out both`,
+        },
+        ':root[data-orbit] &': {
+          width: distance,
+          height: 30,
+          viewTransitionName: 'theme-stream',
         },
       },
     },

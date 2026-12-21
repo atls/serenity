@@ -37,7 +37,7 @@ export const word = style({
           inset: 0,
           color: effects.orbit.depth,
           textShadow: `0 0 10px ${effects.orbit.glow}`,
-          animation: `${light} ${motion.orbit.lettering}ms ${motion.orbit.delay}ms ease-out both`,
+          animation: `${light} ${motion.orbit.brand.duration}ms ${motion.orbit.brand.delay}ms ease-out both`,
         },
         ':root[data-orbit=light] &::before': { color: effects.orbit.ice, textShadow: 'none' },
       },

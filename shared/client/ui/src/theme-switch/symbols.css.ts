@@ -1,14 +1,15 @@
-import { style }   from '@vanilla-extract/css'
+import { style }     from '@vanilla-extract/css'
+import { createVar } from '@vanilla-extract/css'
 
-import { color }   from '@serenity/theme/tokens'
-import { radii }   from '@serenity/theme/tokens'
-import { effects } from '@serenity/theme/tokens'
+import { color }     from '@serenity/theme/tokens'
+import { radii }     from '@serenity/theme/tokens'
+import { effects }   from '@serenity/theme/tokens'
 
-import { icons }   from './styles.css.js'
-import { speed }   from './styles.css.js'
-import { reduced } from './styles.css.js'
-import { slider }  from './variants.css.js'
-import { corner }  from './variants.css.js'
+import { icons }     from './styles.css.js'
+import { speed }     from './styles.css.js'
+import { reduced }   from './styles.css.js'
+import { slider }    from './variants.css.js'
+import { corner }    from './variants.css.js'
 const glyph = style({
   position: 'absolute',
   width: 20,
@@ -36,6 +37,9 @@ export const night = style([
     selectors: { [`${slider}[aria-pressed=true] &`]: { background: color.surface['on-control'] } },
   },
 ])
+const phase = createVar({ syntax: '<number>', inherits: false, initialValue: '1' })
+const direction = createVar()
+const angle = `calc((1 - ${phase}) * 2.12rad)`
 const planet = style({
   position: 'absolute',
   width: '56%',
@@ -46,20 +50,23 @@ const planet = style({
   backgroundSize: 'contain',
   backgroundPosition: 'center',
   backgroundRepeat: 'no-repeat',
-  transition: `transform ${speed},opacity ${speed}`,
-  transform: 'translate(-50%,-50%)',
+  transition: `${phase} ${speed}`,
+  opacity: `clamp(0, ${phase} * 1.6, 1)`,
+  transform: `translate(-50%, -50%)
+    translate(calc(${direction} * sin(${angle}) * 57%), calc(-1 * ${direction} * (1 - cos(${angle})) * 59%))
+    scale(calc(.52 + .48 * ${phase}))`,
   selectors: { [`${slider} &`]: { display: 'none' } },
   '@media': reduced,
 })
 export const moon = style([
   planet,
   {
+    vars: { [direction]: '-1' },
     backgroundImage: icons.moon,
     boxShadow: `0 0 20px 6px ${effects.orbit.moonGlow}`,
     selectors: {
       [`${corner}[aria-pressed=true] &`]: {
-        transform: 'translate(-135%,45%) scale(.52)',
-        opacity: 0,
+        vars: { [phase]: '0' },
       },
     },
     '::before': {
@@ -75,13 +82,13 @@ export const moon = style([
 export const sun = style([
   planet,
   {
+    vars: { [direction]: '1' },
     backgroundImage: icons.sun,
     backgroundColor: effects.orbit.sun,
     boxShadow: `0 0 18px 8px ${effects.orbit.sunGlow}`,
     selectors: {
       [`${corner}[aria-pressed=false] &`]: {
-        transform: 'translate(40%,-150%) scale(.52)',
-        opacity: 0,
+        vars: { [phase]: '0' },
       },
     },
     '::before': {
