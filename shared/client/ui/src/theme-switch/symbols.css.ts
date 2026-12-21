@@ -7,8 +7,8 @@ import { effects } from '@serenity/theme/tokens'
 import { icons }   from './styles.css.js'
 import { speed }   from './styles.css.js'
 import { reduced } from './styles.css.js'
-import { slider }  from './styles.css.js'
-import { corner }  from './styles.css.js'
+import { slider }  from './variants.css.js'
+import { corner }  from './variants.css.js'
 const glyph = style({
   position: 'absolute',
   width: 20,

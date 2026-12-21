@@ -1,5 +1,7 @@
 'use client'
 
+import './transition.css.js'
+
 import { useIntl }        from 'react-intl'
 import React              from 'react'
 
@@ -10,14 +12,14 @@ import { quiet }          from '@serenity/ui/button'
 import { useThemeSwitch } from './hook/hook.js'
 import { messages }       from './locales/messages.js'
 import { surface }        from './styles.css.js'
-import { corner }         from './styles.css.js'
-import { compact }        from './styles.css.js'
-import { slider }         from './styles.css.js'
 import { track }          from './styles.css.js'
 import { day }            from './symbols.css.js'
 import { night }          from './symbols.css.js'
 import { moon }           from './symbols.css.js'
 import { sun }            from './symbols.css.js'
+import { corner }         from './variants.css.js'
+import { compact }        from './variants.css.js'
+import { slider }         from './variants.css.js'
 
 export function ThemeSwitch({
   initialDark = false,

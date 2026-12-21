@@ -1,12 +1,15 @@
-import { style }             from '@vanilla-extract/css'
+import { style }               from '@vanilla-extract/css'
+import { assignVars }          from '@vanilla-extract/css'
+import { createThemeContract } from '@vanilla-extract/css'
+import { styleVariants }       from '@vanilla-extract/css'
 
-import { color }             from '@serenity/theme/tokens'
-import { axes }              from '@serenity/theme/tokens'
-import { typography }        from '@serenity/theme/tokens'
-import { motion }            from '@serenity/theme/tokens'
-import { media }             from '@serenity/theme/tokens'
+import { color }               from '@serenity/theme/tokens'
+import { axes }                from '@serenity/theme/tokens'
+import { typography }          from '@serenity/theme/tokens'
+import { motion }              from '@serenity/theme/tokens'
+import { media }               from '@serenity/theme/tokens'
 
-import { primary as button } from '../button/appearance.js'
+import { actions }             from './appearance.js'
 
 export const link = style({
   color: color.text.link,
@@ -14,34 +17,27 @@ export const link = style({
   selectors: { "&[aria-current='page']": { fontWeight: axes.weight.semiBold } },
 })
 
-const primary = style({
-  ...typography.control.action,
-  backgroundColor: button.default.background,
-  color: button.default.content,
-  selectors: {
-    '&:hover:not([aria-disabled=true])': { backgroundColor: button.hover.background },
-    '&:active:not([aria-disabled=true])': { backgroundColor: button.pressed.background },
-    '&[aria-disabled=true]': { backgroundColor: button.disabled.background },
-  },
+const paint = { background: null, content: null, border: null }
+const vars = createThemeContract({
+  default: paint,
+  hover: paint,
+  pressed: paint,
+  focused: paint,
+  disabled: paint,
 })
-
-const secondary = style({
+const paintStyle = (state: typeof vars.default) => ({
+  backgroundColor: state.background,
+  color: state.content,
+  borderColor: state.border,
+})
+const action = style({
   ...typography.control.action,
-  backgroundColor: color.surface.base,
-  color: color.text.action,
+  ...paintStyle(vars.default),
   selectors: {
-    '&:hover:not([aria-disabled=true])': {
-      backgroundColor: color.surface.selection,
-      borderColor: color.border.active,
-    },
-    '&:active:not([aria-disabled=true])': {
-      backgroundColor: color.surface.control,
-      color: color.text.inverse,
-    },
-    '&[aria-disabled=true]': {
-      backgroundColor: button.disabled.background,
-      borderColor: button.disabled.border,
-    },
+    '&:hover:not([aria-disabled=true])': paintStyle(vars.hover),
+    '&:focus-visible:not(:hover):not([aria-disabled=true])': paintStyle(vars.focused),
+    '&:active:not([aria-disabled=true])': paintStyle(vars.pressed),
+    '&[aria-disabled=true]': paintStyle(vars.disabled),
   },
 })
 
@@ -49,4 +45,7 @@ const icon = style({
   selectors: { '&:active:not([aria-disabled=true])': { backgroundColor: color.surface.divider } },
 })
 
-export const actions = { primary, secondary, icon }
+export const controls = {
+  ...styleVariants(actions, (states) => [action, { vars: assignVars(vars, states) }]),
+  icon,
+}

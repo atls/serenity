@@ -7,7 +7,7 @@ import React                    from 'react'
 import { appearance }           from './appearance.js'
 import { control }              from './appearance.js'
 import { link }                 from './styles.css.js'
-import { actions }              from './styles.css.js'
+import { controls }             from './styles.css.js'
 
 const text = { typography: { font: 'inherit' } }
 
@@ -17,10 +17,10 @@ export const Link = ({
   variant = 'inline',
   ...props
 }: LinkProps & {
-  action?: keyof typeof actions
+  action?: keyof typeof controls
 }) => (
   <HyperionLink
-    className={[link, action && actions[action], className].filter(Boolean).join(' ')}
+    className={[link, action && controls[action], className].filter(Boolean).join(' ')}
     variant={variant}
     shape={{ ...linkShapes[variant], text }}
     appearance={action ? control : appearance}
