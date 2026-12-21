@@ -11,14 +11,22 @@ export const header = style({
   position: 'sticky',
   top: 0,
   zIndex: 15,
-  display: 'flex',
+  display: 'grid',
+  gridTemplateColumns: 'minmax(0, 1fr) max-content minmax(0, 1fr)',
+  justifyItems: 'start',
   alignItems: 'center',
   paddingInline: `${spacing.g32} 88px`,
   gap: spacing.g32,
   background: color.surface.navigation,
   color: color.text['on-nav'],
   ...typography.body.sm,
-  '@media': { [media.navigation]: { paddingInline: `${spacing.g16} 64px`, gap: spacing.g16 } },
+  '@media': {
+    [media.navigation]: {
+      gridTemplateColumns: 'max-content minmax(0, 1fr)',
+      paddingInline: `${spacing.g16} 64px`,
+      gap: spacing.g16,
+    },
+  },
 })
 export const group = style({
   display: 'flex',
@@ -29,14 +37,12 @@ export const group = style({
 export const links = style([
   group,
   {
-    position: 'absolute',
-    insetInlineStart: '50%',
-    transform: 'translateX(-50%)',
     whiteSpace: 'nowrap',
   },
 ])
 export const right = style({
-  marginInlineStart: 'auto',
+  justifySelf: 'end',
+  minWidth: 0,
   display: 'flex',
   gap: spacing.g24,
   alignItems: 'center',

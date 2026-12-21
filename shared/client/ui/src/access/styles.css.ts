@@ -13,7 +13,6 @@ export const frame = style({
   background: color.surface.account,
 })
 export const mast = style({
-  overflow: 'clip',
   position: 'relative',
   display: 'flex',
   justifyContent: 'center',
@@ -38,30 +37,15 @@ export const card = style({
   minWidth: 0,
   borderRadius: radii.card,
   border: `1px solid ${color.border.default}`,
-  padding: `${spacing.g28} calc(${spacing.g32} - 1px)`,
+  alignItems: 'stretch',
+  paddingBlock: spacing.g40,
+  paddingInline: 60,
   color: color.text.title,
   ...typography.body.md,
-  '@media': { [media.mobile]: { background: 'transparent', padding: 0, border: 0, maxWidth: 420 } },
+  '@media': { [media.mobile]: { background: 'transparent', padding: 0, border: 0, maxWidth: 342 } },
 })
 export const heading = style({
-  selectors: { 'h1&': { margin: `0 0 ${spacing.g32}`, ...typography.display.md } },
-  '@media': {
-    [media.mobile]: {
-      selectors: {
-        'h1&': { textAlign: 'center', marginBottom: spacing.g24, ...typography.display.sm },
-      },
-    },
-  },
-})
-export const badge = style({
-  display: 'none',
-  '@media': {
-    [media.mobile]: {
-      display: 'block',
-      margin: `0 auto ${spacing.g12}`,
-      width: 60,
-      height: 60,
-      background: `url("${new URL('./assets/login.svg', import.meta.url).href}") center/contain no-repeat`,
-    },
+  selectors: {
+    'h1&': { textAlign: 'center', margin: `0 0 ${spacing.g24}`, ...typography.display.sm },
   },
 })

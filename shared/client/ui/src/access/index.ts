@@ -1,2 +1,2 @@
-export { Access }               from './view.js'
-export { card, heading, badge } from './styles.css.js'
+export { Access }        from './view.js'
+export { card, heading } from './styles.css.js'

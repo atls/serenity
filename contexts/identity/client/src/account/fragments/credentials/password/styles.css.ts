@@ -11,5 +11,4 @@ export const recover = style({
   transform: 'translateY(-50%)',
   whiteSpace: 'nowrap',
   ...typography.control.link,
-  textDecoration: 'underline',
 })

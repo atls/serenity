@@ -29,6 +29,11 @@ export const control: LinkAppearance = {
   text: { ...appearance.text, hover: base, focused: base, pressed: base },
 }
 
+export const underlined: LinkAppearance = {
+  ...appearance,
+  text: { ...appearance.text, default: { ...base, textDecorationLine: 'underline' } },
+}
+
 const outline = {
   background: color.surface.base,
   content: color.text.action,

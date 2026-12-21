@@ -46,7 +46,7 @@ export function Password({
           placeholder={placeholder}
           inputStyle={{ paddingRight: 112 }}
         />
-        <Link className={recover} href={recovery}>
+        <Link className={recover} href={recovery} decoration='always'>
           {intl.formatMessage(messages.recovery)}
         </Link>
       </Box>

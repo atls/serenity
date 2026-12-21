@@ -48,7 +48,7 @@ export const Navigation = ({
 }: Props) => (
   <Header data-navigation='' className={header}>
     <Brand name={menu.brand ?? 'Serenity'} href='/' compact logo={menu.logo} />
-    <Nav className={profile.signedIn ? group : links}>
+    <Nav className={links}>
       <Button
         shape={catalog}
         appearance={quiet}

@@ -23,7 +23,7 @@ export function Brand({
   logo?: string
 }) {
   return (
-    <Link href={href} aria-label={name} action='icon'>
+    <Link href={href} aria-label={name} decoration='never'>
       <Text data-signature='' className={compact ? icon : signature}>
         <Text
           data-symbol=''
@@ -31,9 +31,7 @@ export function Brand({
           className={mark}
           style={logo ? { backgroundImage: `url("${logo}")` } : undefined}
         >
-          <Condition match={!compact}>
-            <Text className={orbit} />
-          </Condition>
+          <Text className={orbit} />
         </Text>
         <Condition match={!compact}>
           <Text data-name={name} className={word}>
