@@ -11,7 +11,9 @@ import { Nav }                         from '@serenity/ui/layout'
 import { Section }                     from '@serenity/ui/layout'
 import { Box }                         from '@serenity/ui/layout'
 import { Link }                        from '@serenity/ui/link'
+import { Loader }                      from '@serenity/ui/loader'
 import { Text }                        from '@serenity/ui/text'
+import { Condition }                   from '@ui/condition'
 
 import { layer }                       from './styles.css.js'
 import { menu }                        from './styles.css.js'
@@ -73,6 +75,9 @@ export function Catalog({ visible, close }: { visible: boolean; close: () => voi
   return (
     <Section className={layer} aria-label={intl.formatMessage(messages.title)}>
       <Box className={feedback} flexDirection='column'>
+        <Condition match={loading}>
+          <Loader />
+        </Condition>
         <Text role={failed ? 'alert' : 'status'}>{intl.formatMessage(messages[message])}</Text>
         {failed && (
           <Button
