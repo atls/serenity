@@ -18,12 +18,11 @@ jobs:
     uses: atls/shared/.github/workflows/publish-semantic.yaml@master
     permissions:
       contents: read
+      id-token: write
     with:
       mode: github
-      clientId: ${{ vars.ATLANTIS_SUPER_BOT_CLIENT_ID }}
+      jetfire: true
       dryRun: true
-    secrets:
-      appPrivateKey: ${{ secrets.ATLANTIS_SUPER_BOT_PRIVATE_KEY }}
 
   verify-plan:
     needs: plan
@@ -71,13 +70,12 @@ jobs:
     uses: atls/shared/.github/workflows/publish-semantic.yaml@master
     permissions:
       contents: read
+      id-token: write
     with:
       mode: github
-      clientId: ${{ vars.ATLANTIS_SUPER_BOT_CLIENT_ID }}
+      jetfire: true
       expectedVersion: ${{ needs.plan.outputs.version }}
       expectedGitHead: ${{ needs.plan.outputs.gitHead }}
-    secrets:
-      appPrivateKey: ${{ secrets.ATLANTIS_SUPER_BOT_PRIVATE_KEY }}
 
   tag-deployment:
     needs: [publish, release]
