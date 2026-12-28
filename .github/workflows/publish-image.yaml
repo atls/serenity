@@ -76,12 +76,3 @@ jobs:
       jetfire: true
       expectedVersion: ${{ needs.plan.outputs.version }}
       expectedGitHead: ${{ needs.plan.outputs.gitHead }}
-
-  tag-deployment:
-    needs: [publish, release]
-    if: needs.publish.outputs.releases != '' && needs.publish.outputs.releases != '[]'
-    permissions:
-      contents: write
-    uses: atls/shared/.github/workflows/tag-deployment.yaml@master
-    with:
-      images: ${{ needs.publish.outputs.releases }}
