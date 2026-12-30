@@ -26,7 +26,7 @@ export function Brand({
 }) {
   return (
     <Link href={href} aria-label={name} decoration='never' className={home} onClick={onClick}>
-      <Text data-signature='' className={compact ? icon : signature}>
+      <Text className={compact ? icon : signature}>
         <Text
           aria-hidden
           className={mark}
