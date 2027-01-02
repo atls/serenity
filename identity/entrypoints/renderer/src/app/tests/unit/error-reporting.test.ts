@@ -32,3 +32,17 @@ it('returns no reporting configuration when the release is missing', async ({ mo
   assert.equal(response.headers.get('cache-control'), 'no-store')
   assert.equal(await response.text(), '')
 })
+
+it('rejects a version tag in place of the reporting revision', async ({ mock }) => {
+  mock.property(process, 'env', {
+    NODE_ENV: 'production',
+    SENTRY_BROWSER_DSN: dsn,
+    SENTRY_RELEASE: '2.0.0-beta.11',
+  })
+
+  const response = GET()
+
+  assert.equal(response.status, 204)
+  assert.equal(response.headers.get('cache-control'), 'no-store')
+  assert.equal(await response.text(), '')
+})
