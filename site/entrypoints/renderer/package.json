@@ -15,7 +15,7 @@
   "scripts": {
     "build": "yarn renderer build",
     "dev": "yarn renderer dev",
-    "start": "yarn renderer start"
+    "start": "next start"
   },
   "dependencies": {
     "@apollo/client": "4.3.9",
